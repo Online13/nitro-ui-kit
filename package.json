@@ -1,0 +1,15 @@
+{
+  "name": "nitro-ui-kit",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "apps/demo/Modules/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "docs": "bun run --cwd apps/docs",
+    "demo": "bun run --cwd apps/demo",
+    "typecheck": "bun run --cwd apps/docs typecheck && bun run --cwd apps/demo typecheck && bun run --cwd packages/registry typecheck && bun run --cwd packages/kit typecheck"
+  }
+}
