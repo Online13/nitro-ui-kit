@@ -1,0 +1,148 @@
+# nitro-ui-kit: registry and CLI
+
+## Registries
+
+- The CLI reads the default kit registry, served as static JSON by the docs site (`apps/docs`) at `https://nitro-ui-kit.dev/r/<name>.json`.
+- The CLI can also read a third-party registry from a URL, as long as it uses the same item format.
+- Later (not in scope yet): a registry hosted in a GitHub repository, so anyone can publish a registry without serving JSON. Address format and build flow to be designed.
+
+## Registry format
+
+The format follows shadcn/ui, reduced to what a NitroUI kit needs. There are two levels:
+
+- **Source index** (`packages/kit/registry.json`): written by hand, lists every item. Files are paths, without content.
+- **Built items** (`apps/docs/public/r/<name>.json`): one JSON per item, produced by the build step. Same shape as an index item, with each file's source inlined in `content`. This is what the CLI downloads.
+
+Source index:
+
+```json
+{
+  "name": "nitro-ui-kit",
+  "homepage": "https://nitro-ui-kit.dev",
+  "items": [
+    {
+      "name": "button",
+      "type": "component",
+      "title": "Button",
+      "description": "Action button with variants and sizes.",
+      "files": [
+        { "path": "components/button.tsx", "type": "component" }
+      ],
+      "dependencies": [],
+      "registryDependencies": ["pressable", "text"]
+    }
+  ]
+}
+```
+
+Built item (`r/button.json`):
+
+```json
+{
+  "name": "button",
+  "type": "component",
+  "title": "Button",
+  "description": "Action button with variants and sizes.",
+  "files": [
+    {
+      "path": "components/button.tsx",
+      "type": "component",
+      "content": "import { Pressable } from \"@kit/components/pressable\"\n..."
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": ["pressable", "text"]
+}
+```
+
+| Field | Required | Meaning |
+|---|---|---|
+| `name` | yes | Item id, kebab-case. Used in `nui-kit add <name>`. |
+| `type` | yes | `component` or `hook`. |
+| `title` | yes | Display name. |
+| `description` | yes | One-line summary. |
+| `files[]` | yes | `path`, and `type` (`component` or `hook`), which picks the target folder from the config. Built items add `content`. |
+| `dependencies` | no | npm packages, with an optional version (`name@1.0.2`). |
+| `registryDependencies` | no | Other items: a bare name (same registry) or a URL to a built item. |
+
+## CLI usage
+
+The CLI binary is `nui-kit`. In a NitroUI app, the user runs:
+
+```bash
+# Set up the kit: writes the config (target folders)
+nui-kit init
+
+# Add a component from the default registry
+nui-kit add button
+
+# Add several items at once
+nui-kit add button chip input
+
+# Add an item from a third-party registry
+nui-kit add https://registry.example.com/r/card.json
+```
+
+- `init` writes `nitro-ui-kit.config.json` at the app root.
+- `add` also copies the kit items the component is built on. For example, `nui-kit add button` also adds `pressable`, `base-text` and `text`.
+- If a file already exists, `add` asks before overwriting it.
+- `add` installs the item's npm dependencies with the package manager it detects in the app.
+
+## Config file
+
+`nui-kit init` asks for the target folders and writes `nitro-ui-kit.config.json` at the app root:
+
+```json
+{
+  "registry": "https://nitro-ui-kit.dev/r",
+  "folders": {
+    "component": "src/components/ui",
+    "hook": "src/hooks"
+  }
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `registry` | Base URL of the default registry. `add <name>` fetches `<registry>/<name>.json`. Defaults to `https://nitro-ui-kit.dev/r`. Point it at a local docs server to test registry changes. |
+| `folders` | Target folder for each file type, relative to the app root. One key per file type (`component`, `hook`). |
+
+There is no import alias. NitroUI does not document support for TypeScript path aliases, so the CLI writes relative imports, which work in every app.
+
+## How `add` works
+
+`add` resolves everything first, then writes. A network or validation error stops the command before any file changes.
+
+### 1. Resolve items
+
+1. Turn each argument into a URL: a name becomes `<registry>/<name>.json`, a URL stays as is.
+2. Fetch the item and validate it against the item schema. An invalid item stops the command with its URL and the schema error.
+3. Resolve each `registryDependencies` entry the same way, with one difference: a bare name points to the registry of the item that declares it (the folder of that item's URL), not to the configured registry. A third-party item can then depend on items of its own registry.
+4. Repeat for every dependency. A set of visited URLs removes duplicates and stops on cycles. The build step rejects cycles in the kit's own registry.
+
+### 2. Write files
+
+- Each file goes to `folders[file.type]`, keeping the path that follows the type folder. `components/button.tsx` goes to `src/components/ui/button.tsx`.
+- Two items that write the same target path stop the command.
+- An existing file triggers a prompt: overwrite or skip. `--yes` overwrites without asking.
+
+### 3. Rewrite imports
+
+Registry sources import other registry files through a fixed prefix: `@kit/<type folder>/<file>`, without extension. For example:
+
+```ts
+import { Pressable } from "@kit/components/pressable"
+import { usePress } from "@kit/hooks/use-press"
+```
+
+- In `packages/kit`, `tsconfig.json` maps `@kit/*` to `./*`, so the sources type-check as they are.
+- When writing a file, the CLI replaces every `@kit/...` specifier in `import`, `export ... from` and `import()` with the relative path from the written file to the target file. For example, `@kit/hooks/use-press` in `src/components/ui/button.tsx` becomes `../../hooks/use-press`.
+- Other specifiers (`react`, `nitro-ui-core`, npm packages) stay as they are.
+- Third-party registries use the same prefix.
+
+### 4. Install npm dependencies
+
+1. Collect the `dependencies` of every resolved item into one list.
+2. Drop packages already listed in the app's `package.json` (`dependencies` or `devDependencies`), so `add` never changes a version the app chose.
+3. Detect the package manager from the nearest lockfile, searching from the app root up to the filesystem root (monorepos keep the lockfile at the root): `bun.lock` or `bun.lockb` uses `bun add`, `pnpm-lock.yaml` uses `pnpm add`, `yarn.lock` uses `yarn add`, `package-lock.json` uses `npm install`. With no lockfile, use `npm install`.
+4. Install the remaining packages in one command.
