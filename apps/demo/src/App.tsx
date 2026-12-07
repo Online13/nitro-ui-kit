@@ -1,29 +1,29 @@
-import { useMemo } from 'react'
-import { Linking, Platform } from 'nitro-ui-core'
-import { isLiquidGlassSupported, LiquidGlassView } from 'nitro-ui-glass'
+import { useMemo } from 'react';
+import { Linking, Platform } from 'nitro-ui-core';
+import { isLiquidGlassSupported, LiquidGlassView } from 'nitro-ui-glass';
 import {
   createBottomTabNavigator,
   NavigationContainer,
-} from 'nitro-ui-navigation'
+} from 'nitro-ui-navigation';
 import {
   Image,
   TapGestureRecognizer,
   Text,
   useColorScheme,
   View,
-} from 'nitro-ui-renderer'
-import exploreIcon from './assets/icons/explore.svg'
-import homeIcon from './assets/icons/home.svg'
-import logo from './assets/logo.svg'
+} from 'nitro-ui-renderer';
+import exploreIcon from './assets/icons/explore.svg';
+import homeIcon from './assets/icons/home.svg';
+import logo from './assets/logo.svg';
 
-const Tab = createBottomTabNavigator()
+const Tab = createBottomTabNavigator();
 // Android and iOS before 26 have no glass, so buttons get a plain background there.
 const buttonBackground = isLiquidGlassSupported
   ? undefined
-  : 'rgba(120, 120, 128, 0.16)'
+  : 'rgba(120, 120, 128, 0.16)';
 
 function HomeScreen() {
-  const colorScheme = useColorScheme()
+  const colorScheme = useColorScheme();
   return (
     <View layout={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
       <Image
@@ -47,18 +47,18 @@ function HomeScreen() {
         Edit src/App.tsx to get started.
       </Text>
     </View>
-  )
+  );
 }
 
 function ExploreScreen() {
-  const colorScheme = useColorScheme()
+  const colorScheme = useColorScheme();
   const openDocs = useMemo(() => {
-    const gesture = new TapGestureRecognizer()
+    const gesture = new TapGestureRecognizer();
     gesture.onTap = () => {
-      Linking.openURL('https://nitro-ui.com').catch(console.error)
-    }
-    return [gesture]
-  }, [])
+      Linking.openURL('https://nitro-ui.com').catch(console.error);
+    };
+    return [gesture];
+  }, []);
   return (
     <View layout={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
       <Text color={0x666666ff} numberOfLines={1} iosRenderer="core-text">
@@ -79,7 +79,7 @@ function ExploreScreen() {
         </Text>
       </LiquidGlassView>
     </View>
-  )
+  );
 }
 
 export function App() {
@@ -108,5 +108,5 @@ export function App() {
         />
       </Tab.Navigator>
     </NavigationContainer>
-  )
+  );
 }
