@@ -10,4 +10,5 @@ export const getStaticPaths = (async () => {
   return paths;
 }) satisfies GetStaticPaths;
 
-export const GET: APIRoute = async ({ params }) => (await docsLlms.serve(`/${params.path}`))!;
+export const GET: APIRoute = async ({ params }) =>
+  (await docsLlms.serve(`/${params.path}`))!;

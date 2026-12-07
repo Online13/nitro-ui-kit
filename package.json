@@ -1,6 +1,7 @@
 {
   "name": "nitro-ui-kit",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "workspaces": [
     "apps/*",
@@ -10,6 +11,12 @@
   "scripts": {
     "docs": "bun run --cwd apps/docs",
     "demo": "bun run --cwd apps/demo",
-    "typecheck": "bun run --cwd apps/docs typecheck && bun run --cwd apps/demo typecheck && bun run --cwd packages/registry typecheck && bun run --cwd packages/kit typecheck"
+    "typecheck": "bun run --cwd apps/docs typecheck && bun run --cwd apps/demo typecheck && bun run --cwd packages/registry typecheck && bun run --cwd packages/kit typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2"
   }
 }
