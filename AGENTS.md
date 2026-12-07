@@ -28,7 +28,7 @@ bun run format:check      # check formatting without writing
 
 - Use Bun for everything: `bun install`, `bun run`, `bunx`.
 - Root scripts call workspaces with `bun run --cwd <path>`, not `bun --filter`. `--filter` breaks interactive terminal output.
-- Format with Prettier before committing. The style is no semicolons and single quotes.
+- Format with Prettier before committing. The style is semicolons and single quotes.
 - Commit messages follow Conventional Commits: `feat`, `fix`, `refactor`, `chore`, `docs`.
 
 ## Workflow
