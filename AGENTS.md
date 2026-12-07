@@ -4,12 +4,12 @@ A component kit for NitroUI apps, distributed like shadcn/ui: the `nui-kit` CLI 
 
 ## Layout
 
-| Path | Role |
-|---|---|
-| `apps/docs` | Documentation site (Fumadocs + Astro). Also serves the registry JSON. See [apps/docs/AGENTS.md](apps/docs/AGENTS.md). |
-| `apps/demo` | NitroUI app that shows every component on iOS and Android. See [apps/demo/AGENTS.md](apps/demo/AGENTS.md). |
-| `packages/registry` | The `nui-kit` CLI, published to npm. |
-| `packages/kit` | Default registry content: `components/`, `hooks/`, `skills/`. |
+| Path                | Role                                                                                                                  |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `apps/docs`         | Documentation site (Fumadocs + Astro). Also serves the registry JSON. See [apps/docs/AGENTS.md](apps/docs/AGENTS.md). |
+| `apps/demo`         | NitroUI app that shows every component on iOS and Android. See [apps/demo/AGENTS.md](apps/demo/AGENTS.md).            |
+| `packages/registry` | The `nui-kit` CLI, published to npm.                                                                                  |
+| `packages/kit`      | Default registry content: `components/`, `hooks/`, `skills/`.                                                         |
 
 ## Commands
 

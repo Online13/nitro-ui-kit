@@ -4,12 +4,12 @@ A component kit for [NitroUI](https://nitro-ui.com) apps. Like shadcn/ui, the `n
 
 ## Repository layout
 
-| Path | Role |
-|---|---|
-| `apps/docs` | Documentation site (Fumadocs + Astro). Also serves the registry JSON. |
-| `apps/demo` | NitroUI app that shows every component on iOS and Android. |
-| `packages/registry` | The `nui-kit` CLI, published to npm. |
-| `packages/kit` | Default registry content: components, hooks, skills. |
+| Path                | Role                                                                  |
+| ------------------- | --------------------------------------------------------------------- |
+| `apps/docs`         | Documentation site (Fumadocs + Astro). Also serves the registry JSON. |
+| `apps/demo`         | NitroUI app that shows every component on iOS and Android.            |
+| `packages/registry` | The `nui-kit` CLI, published to npm.                                  |
+| `packages/kit`      | Default registry content: components, hooks, skills.                  |
 
 ## Commands
 
