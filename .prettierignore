@@ -1,0 +1,7 @@
+bun.lock
+**/.nitro/
+**/.astro/
+apps/demo/ios/
+apps/demo/android/
+dist/
+node_modules/
