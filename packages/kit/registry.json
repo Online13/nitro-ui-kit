@@ -1,0 +1,15 @@
+{
+  "name": "nitro-ui-kit",
+  "homepage": "https://nitro-ui-kit.dev",
+  "items": [
+    {
+      "name": "theme",
+      "type": "theme",
+      "title": "Theme",
+      "description": "Design tokens every component reads: colors in light and dark, typography, spacing, radius, sizes and motion.",
+      "files": [{ "path": "theme/theme.ts", "type": "theme" }],
+      "dependencies": [],
+      "registryDependencies": []
+    }
+  ]
+}
