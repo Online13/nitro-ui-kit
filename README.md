@@ -9,7 +9,7 @@ A component kit for [NitroUI](https://nitro-ui.com) apps. Like shadcn/ui, the `n
 | `apps/docs`         | Documentation site (Fumadocs + Astro). Also serves the registry JSON. |
 | `apps/demo`         | NitroUI app that shows every component on iOS and Android.            |
 | `packages/registry` | The `nui-kit` CLI, published to npm.                                  |
-| `packages/kit`      | Default registry content: components, hooks, skills.                  |
+| `packages/kit`      | Default registry content: components, hooks, theme, skills.           |
 
 ## Commands
 
@@ -17,8 +17,10 @@ A component kit for [NitroUI](https://nitro-ui.com) apps. Like shadcn/ui, the `n
 bun install            # install dependencies
 bun run docs dev       # start the docs site
 bun run demo start     # start the demo app
+bun run registry:build # build the registry JSON served by the docs site
 bun run typecheck      # type-check every workspace
 bun run format         # format the repository with Prettier
+bun run format:check   # check formatting without writing
 ```
 
 ## License
