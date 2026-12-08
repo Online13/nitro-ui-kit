@@ -1,6 +1,66 @@
 ---
 title: Introduction
-description: Placeholder page.
+description: How the components are built, how to read a component page, and the list of components.
 ---
 
-This page is a placeholder. Its content is not written yet.
+## How components are built
+
+- **Copied into your app.** `nui-kit add <name>` writes the TypeScript source of a component into your app, in the `component` folder of `nitro-ui-kit.config.json` (`src/components/ui` by default). The file is yours to change.
+- **Built on NitroUI.** Components use NitroUI primitives (`View`, `Text`, `TextInput`, `Image`, gesture recognizers, animations). Their own code has no native code.
+- **Built from each other.** Higher-level components use lower-level kit items: `Button` is built on `Pressable` and `Icon`. `nui-kit add` copies those items too, and keeps the ones your app already has.
+- **Styled by the theme.** Components read their colors, typography, spacing, radius, sizes, opacity and motion from the [theme](/docs/foundations), so they follow light and dark and change with it.
+
+## How to read a component page
+
+Each component page has the same sections.
+
+### Preview
+
+A mockup of the component in a phone frame, with a toggle between light and dark. It is drawn in HTML and CSS from the theme tokens: it shows the sizes and colors of the component, not a native rendering. The demo app shows the real components on iOS and Android.
+
+<PhonePreview>
+  <div className="kit-body" data-gap="xs">
+    <span className="kit-type-large-title">Settings</span>
+    <span className="kit-type-secondary" data-text-color="secondary">
+      A preview draws the component with the theme tokens.
+    </span>
+  </div>
+</PhonePreview>
+
+### Installation
+
+The `nui-kit add` command of the component, and the kit items it also copies.
+
+### Usage
+
+Code examples of the component in a screen.
+
+### Props
+
+A table of the props: name, type, default and description.
+
+### Related
+
+Links to the components it is built on or often used with.
+
+## Components
+
+The first set of components, from the lowest level to the highest:
+
+| Component    | Built on                                           |
+| ------------ | -------------------------------------------------- |
+| `Pressable`  | `View` + `LongPressGestureRecognizer` + animations |
+| `BaseText`   | `Text`                                             |
+| `Icon`       | `Image`                                            |
+| `Title`      | `BaseText`                                         |
+| `Text`       | `BaseText`                                         |
+| `IconButton` | `Pressable` + `Icon`                               |
+| `Button`     | `Pressable` + `Icon`                               |
+| `Chip`       | `Pressable` + `Text`                               |
+| `ChipGroup`  | `Chip`                                             |
+| `Item`       | `Pressable` + `Text`                               |
+| `Input`      | `TextInput`                                        |
+| `AppBar`     | `Title` + `IconButton`                             |
+| `Skeleton`   | `View` + animations                                |
+
+Each component will have its page in this section.
