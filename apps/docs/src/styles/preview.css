@@ -397,3 +397,37 @@
 .kit-icon[data-color='onPrimary'] {
   color: var(--kit-color-on-primary);
 }
+
+/* ---------- IconButton ---------- */
+
+/*
+ * `IconButton`: a `kit-icon` centered in a square of `sizes.hitTarget`. `data-background` with a
+ * theme color name draws the round background, `data-disabled` the disabled opacity.
+ * `data-outline` is not part of the component: it outlines the square to show its size.
+ */
+.kit-icon-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--kit-size-hit-target);
+  height: var(--kit-size-hit-target);
+}
+
+.kit-icon-button[data-background] {
+  border-radius: calc(var(--kit-size-hit-target) / 2);
+}
+.kit-icon-button[data-background='primary'] {
+  background: var(--kit-color-primary);
+}
+.kit-icon-button[data-background='muted'] {
+  background: var(--kit-color-muted);
+}
+
+.kit-icon-button[data-disabled] {
+  opacity: var(--kit-opacity-disabled);
+}
+
+.kit-icon-button[data-outline] {
+  outline: var(--kit-size-hairline) dashed var(--kit-color-on-muted);
+}

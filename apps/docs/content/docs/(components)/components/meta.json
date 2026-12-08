@@ -1,1 +1,11 @@
-{ "pages": ["index", "pressable", "base-text", "icon", "title", "text"] }
+{
+  "pages": [
+    "index",
+    "pressable",
+    "base-text",
+    "icon",
+    "title",
+    "text",
+    "icon-button"
+  ]
+}
