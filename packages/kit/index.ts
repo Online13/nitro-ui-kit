@@ -10,3 +10,4 @@ export * from './components/text';
 export * from './components/icon-button';
 export * from './components/button';
 export * from './components/chip';
+export * from './components/chip-group';
