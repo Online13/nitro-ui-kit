@@ -205,6 +205,7 @@ export const cssFontWeight: Record<FontWeight, number> = {
 };
 
 export const spacing: Record<string, number> = {
+  xxs: 2,
   xs: 4,
   sm: 8,
   md: 12,
@@ -225,6 +226,11 @@ export const sizes = {
   hitTarget: 44,
   icon: 24,
   hairline: 1,
+};
+
+export const opacity = {
+  /** Disabled controls: Button, IconButton. */
+  disabled: 0.4,
 };
 
 /** `press` and `pulse` are durations in seconds. */
