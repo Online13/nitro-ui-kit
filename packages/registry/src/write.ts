@@ -1,4 +1,10 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import type { Config } from './config.ts';
 import { CliError } from './errors.ts';
@@ -29,7 +35,11 @@ export function targetPath(
   return posix.join(folders[file.type], rest);
 }
 
-/** The files of every resolved item, with their target and rewritten imports. Two files with the same target stop the command. */
+/**
+ * The files of every resolved item, with their target and rewritten imports. Two
+ * files with the same target stop the command. Targets are compared without case:
+ * on macOS and Windows, `Card.tsx` and `card.tsx` are the same file.
+ */
 export function planFiles(
   resolved: ResolvedItem[],
   folders: Config['folders'],
@@ -46,18 +56,20 @@ export function planFiles(
     }),
   );
 
-  const owners = new Map<string, string[]>();
-  for (const { item, target } of planned) {
-    owners.set(target, [...(owners.get(target) ?? []), item]);
+  const owners = new Map<string, PlannedFile[]>();
+  for (const file of planned) {
+    const key = file.target.toLowerCase();
+    owners.set(key, [...(owners.get(key) ?? []), file]);
   }
-  const conflicts = [...owners].filter(([, items]) => items.length > 1);
+  const conflicts = [...owners.values()].filter((files) => files.length > 1);
   if (conflicts.length > 0) {
     throw new CliError(
       `Several files would be written to the same path:\n${conflicts
-        .map(
-          ([target, items]) =>
-            `- ${target}: ${items.map((name) => `"${name}"`).join(', ')}`,
-        )
+        .map((files) => {
+          const targets = [...new Set(files.map(({ target }) => target))];
+          const items = files.map(({ item }) => `"${item}"`).join(', ');
+          return `- ${targets.join(' and ')}: ${items}`;
+        })
         .join('\n')}`,
     );
   }
@@ -84,6 +96,13 @@ export async function writeFiles(
   const result: WriteResult = { written: [], skipped: [], unchanged: [] };
   const toWrite: PlannedFile[] = [];
   const conflicting: PlannedFile[] = [];
+
+  const blocked = planned.flatMap(({ target }) => blockedReason(cwd, target));
+  if (blocked.length > 0) {
+    throw new CliError(
+      `Cannot write these files:\n${blocked.map((reason) => `- ${reason}`).join('\n')}\nNothing was written.`,
+    );
+  }
 
   for (const file of planned) {
     const path = join(cwd, file.target);
@@ -116,9 +135,39 @@ export async function writeFiles(
 
   for (const file of toWrite) {
     const path = join(cwd, file.target);
-    mkdirSync(dirname(path), { recursive: true });
-    writeFileSync(path, file.content);
+    try {
+      mkdirSync(dirname(path), { recursive: true });
+      writeFileSync(path, file.content);
+    } catch (error) {
+      const written =
+        result.written.length > 0
+          ? `Files already written:\n${result.written.map((target) => `- ${target}`).join('\n')}`
+          : 'No file was written.';
+      throw new CliError(
+        `Could not write ${file.target}: ${(error as Error).message}\n${written}`,
+      );
+    }
     result.written.push(file.target);
   }
   return result;
+}
+
+/**
+ * Why `target` cannot be written, found before any write: one of its folders is a
+ * file, or the target itself is a folder. Empty when it can be written.
+ */
+function blockedReason(cwd: string, target: string): string[] {
+  const segments = target.split('/');
+  for (let index = 1; index < segments.length; index++) {
+    const folder = segments.slice(0, index).join('/');
+    const stats = statSync(join(cwd, folder), { throwIfNoEntry: false });
+    if (stats && !stats.isDirectory()) {
+      return [`${target}: ${folder} is a file, not a folder`];
+    }
+    if (!stats) return [];
+  }
+  if (statSync(join(cwd, target), { throwIfNoEntry: false })?.isDirectory()) {
+    return [`${target} is a folder`];
+  }
+  return [];
 }
