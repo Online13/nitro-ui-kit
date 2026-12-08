@@ -181,6 +181,46 @@ describe('resolveItems', () => {
     );
   });
 
+  test('a registry that does not answer stops after the timeout', async () => {
+    const stalled: Fetch = (_url, init) =>
+      new Promise((_resolve, reject) =>
+        init?.signal?.addEventListener('abort', () =>
+          reject(init.signal?.reason),
+        ),
+      );
+    await expect(
+      resolveItems(['button'], REGISTRY, stalled, 50),
+    ).rejects.toThrow(
+      `Cannot fetch ${REGISTRY}/button.json: no answer after 0.05 s.`,
+    );
+  });
+
+  test('the timeout covers real fetch, headers and body', async () => {
+    const server = Bun.serve({
+      port: 0,
+      idleTimeout: 0,
+      fetch(request) {
+        // `/headers/`: never answers. `/body/`: sends headers, never ends the body.
+        if (new URL(request.url).pathname.startsWith('/headers/')) {
+          return new Promise<Response>(() => {});
+        }
+        return new Response(new ReadableStream({ start() {} }));
+      },
+    });
+    try {
+      for (const path of ['headers', 'body']) {
+        const registry = `${server.url.origin}/${path}`;
+        await expect(
+          resolveItems(['button'], registry, fetch, 200),
+        ).rejects.toThrow(
+          `Cannot fetch ${registry}/button.json: no answer after 0.2 s.`,
+        );
+      }
+    } finally {
+      server.stop(true);
+    }
+  });
+
   test('a response that is not JSON stops with the URL', async () => {
     const html: Fetch = async () => new Response('<html>');
     await expect(resolveItems(['button'], REGISTRY, html)).rejects.toThrow(

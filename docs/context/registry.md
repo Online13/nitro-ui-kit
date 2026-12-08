@@ -62,7 +62,7 @@ Built item (`r/button.json`):
 | `title`                | yes      | Display name.                                                                                                                  |
 | `description`          | yes      | One-line summary.                                                                                                              |
 | `files[]`              | yes      | `path`, and `type` (`component`, `hook` or `theme`), which picks the target folder from the config. Built items add `content`. |
-| `dependencies`         | no       | npm packages, with an optional version (`name@1.0.2`).                                                                         |
+| `dependencies`         | no       | npm packages, with an optional version: exact, `^` `~` `x` range or tag (`name@1.0.2`, `name@^1.2.0`, `name@latest`).          |
 | `registryDependencies` | no       | Other items: a bare name (same registry) or a URL to a built item.                                                             |
 
 A file `path` starts with the folder of its type (`components/`, `hooks/` or `theme/`), uses `/` separators, and must not be absolute or contain `..`. A registry can then never write outside the target folders.
@@ -118,10 +118,10 @@ nui-kit add https://registry.example.com/r/card.json
 }
 ```
 
-| Field      | Meaning                                                                                                                                                                              |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `registry` | Base URL of the default registry. `add <name>` fetches `<registry>/<name>.json`. Defaults to `https://nitro-ui-kit.dev/r`. Point it at a local docs server to test registry changes. |
-| `folders`  | Target folder for each file type, relative to the app root. One key per file type (`component`, `hook`, `theme`). Defaults: `src/components/ui`, `src/hooks`, `src/theme`.           |
+| Field      | Meaning                                                                                                                                                                                            |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `registry` | Base URL of the default registry. `add <name>` fetches `<registry>/<name>.json`. Defaults to `https://nitro-ui-kit.dev/r`. Point it at a local docs server to test registry changes.               |
+| `folders`  | Target folder for each file type, relative to the app root and inside it (no `..`). One key per file type (`component`, `hook`, `theme`). Defaults: `src/components/ui`, `src/hooks`, `src/theme`. |
 
 There is no import alias. NitroUI does not document support for TypeScript path aliases, so the CLI writes relative imports, which work in every app.
 

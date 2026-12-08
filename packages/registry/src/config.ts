@@ -23,6 +23,9 @@ export function invalidFolderReason(folder: string): string | undefined {
   ) {
     return 'Use a path relative to the app root';
   }
+  if (folder.split(/[\\/]/).includes('..')) {
+    return 'Use a folder inside the app root, without ".."';
+  }
   return undefined;
 }
 
