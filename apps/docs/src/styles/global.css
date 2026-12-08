@@ -5,19 +5,19 @@
 @import './preview.css';
 
 /*
- * Tailwind's `dark:` follows the OS by default. Fumadocs writes `.dark` on <html>
- * from its theme switch, so the variant follows that class.
+ * The site has one palette, the dark one, in both color schemes: the scheme only changes the
+ * picture behind the pages. So `dark:` always applies, whatever class the theme switch of
+ * Fumadocs writes on <html>.
  */
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where(html, html *));
 
 /*
- * Site theme: warm cream and brown in light, warm near-black in dark, one orange accent.
- * Serif display, sans body, mono for code and labels (fonts registered in astro.config.mjs).
- * Small radii and hairline borders, no gradients.
+ * Site theme: neutral grays on a near-black canvas, and no accent color: the primary action is
+ * the foreground color. One sans family for text and headings, mono for code and labels (fonts
+ * registered in astro.config.mjs). Small radii and hairline borders.
  */
 @theme {
   --font-sans: var(--ff-body);
-  --font-display: var(--ff-display);
   --font-mono: var(--ff-mono);
 
   --radius-xs: 4px;
@@ -28,49 +28,48 @@
   --radius-2xl: 8px;
   --radius-3xl: 8px;
 
-  --color-fd-background: #f3f0e8;
-  --color-fd-foreground: #3b2720;
-  --color-fd-muted: #ebe5da;
-  --color-fd-muted-foreground: #7a685e;
-  --color-fd-popover: #faf8f3;
-  --color-fd-popover-foreground: #3b2720;
-  --color-fd-card: #faf8f3;
-  --color-fd-card-foreground: #3b2720;
-  --color-fd-border: #e4d5c8;
-  --color-fd-primary: #d94a00;
-  --color-fd-primary-foreground: #faf8f3;
-  --color-fd-secondary: #ebe5da;
-  --color-fd-secondary-foreground: #3b2720;
-  --color-fd-accent: #ebe5da;
-  --color-fd-accent-foreground: #3b2720;
-  --color-fd-ring: #d94a00;
+  --color-fd-background: #101010;
+  --color-fd-foreground: #f5f5f5;
+  --color-fd-muted: #171717;
+  --color-fd-muted-foreground: #999999;
+  --color-fd-popover: #202020;
+  --color-fd-popover-foreground: #f5f5f5;
+  --color-fd-card: #171717;
+  --color-fd-card-foreground: #f5f5f5;
+  --color-fd-border: #292929;
+  --color-fd-primary: #f5f5f5;
+  --color-fd-primary-foreground: #101010;
+  --color-fd-secondary: #202020;
+  --color-fd-secondary-foreground: #f5f5f5;
+  --color-fd-accent: #2a2a2a;
+  --color-fd-accent-foreground: #f5f5f5;
+  --color-fd-ring: #a3a3a3;
 }
 
-.dark {
-  --color-fd-background: #1a120e;
-  --color-fd-foreground: #f3f0e8;
-  --color-fd-muted: #2b1f18;
-  --color-fd-muted-foreground: #b3a396;
-  --color-fd-popover: #22180f;
-  --color-fd-popover-foreground: #f3f0e8;
-  --color-fd-card: #22180f;
-  --color-fd-card-foreground: #f3f0e8;
-  --color-fd-border: #3a2a22;
-  --color-fd-primary: #ff7a33;
-  --color-fd-primary-foreground: #1a120e;
-  --color-fd-secondary: #2b1f18;
-  --color-fd-secondary-foreground: #f3f0e8;
-  --color-fd-accent: #2b1f18;
-  --color-fd-accent-foreground: #f3f0e8;
-  --color-fd-ring: #ff7a33;
+/* Native controls and scrollbars are dark too. The theme switch sets the property inline. */
+html {
+  color-scheme: dark !important;
 }
 
-/* Headings use the serif display font. */
+/* Code takes its dark theme in the light scheme as well. */
+.shiki:not(.not-fumadocs-codeblock *) code span,
+code.shiki:not(.not-fumadocs-code *) span {
+  color: var(--shiki-dark);
+  font-style: var(--shiki-dark-font-style);
+}
+
+/* Headings are compact: medium weight, tight tracking. */
 h1,
 h2,
 h3 {
-  font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* Keyboard focus shows the same ring on links and buttons. Text fields keep their caret. */
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-fd-ring);
+  outline-offset: 2px;
 }
 
 /* Sidebar separators read as mono labels. */
@@ -112,4 +111,304 @@ html {
 html > body[data-scroll-locked] {
   margin-right: 0px !important;
   --removed-body-scroll-bar-size: 0px !important;
+}
+
+/* ---------- Page picture ---------- */
+
+/*
+ * One picture per color scheme, fixed behind every page, under a veil of the background color.
+ * Code blocks and cards keep a solid surface.
+ */
+:root {
+  --page-picture: url('../assets/home-light.webp');
+  --veil-color: #000000;
+  --veil-opacity: 81%;
+  --home-veil-opacity: 62%;
+  --home-halo-opacity: 60%;
+  --page-veil: linear-gradient(
+    color-mix(in srgb, var(--veil-color) var(--veil-opacity), transparent) 0 0
+  );
+}
+
+.dark {
+  --page-picture: url('../assets/home-dark.webp');
+}
+
+html {
+  background: var(--color-fd-background);
+}
+
+body {
+  background: transparent;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    var(--page-veil),
+    var(--page-picture) center / cover no-repeat;
+}
+
+/*
+ * The header of the docs looks like it has no surface: it repeats the picture and the veil,
+ * fixed to the viewport like the page's, so the text that scrolls under it stays hidden.
+ */
+#nd-subnav {
+  background:
+    var(--page-veil),
+    var(--page-picture) center / cover no-repeat fixed;
+  backdrop-filter: none;
+}
+
+/* On small screens the docs have a plain background. */
+@media (max-width: 767px) {
+  html:not(:has(.home-hero)) body::before {
+    display: none;
+  }
+
+  #nd-subnav {
+    background: var(--color-fd-background);
+  }
+}
+
+/*
+ * Surfaces of a docs page (cards, tables, code blocks, previews) are frosted glass: a faint white
+ * tint over a blur of what is behind, instead of a solid gray. Only the outermost surface blurs,
+ * the ones nested in it add their tint. Menus are outside the page and stay solid.
+ */
+#nd-page {
+  --color-fd-card: rgb(255 255 255 / 0.05);
+  --color-fd-secondary: rgb(255 255 255 / 0.06);
+  --color-fd-muted: rgb(255 255 255 / 0.06);
+  --color-fd-border: rgb(255 255 255 / 0.12);
+}
+
+#nd-page
+  :is(.bg-fd-card, .bg-fd-secondary, table):not(
+    button,
+    .bg-fd-card *,
+    .bg-fd-secondary *
+  ) {
+  backdrop-filter: blur(14px);
+}
+
+/*
+ * The same glass for surfaces outside a docs page. `glass` is for a surface on the page,
+ * `glass-menu` for one that opens over content: its tint is dark, so the text under it does not
+ * show through the labels.
+ */
+.glass,
+.glass-menu {
+  --color-fd-border: rgb(255 255 255 / 0.12);
+  border-color: var(--color-fd-border);
+  backdrop-filter: blur(14px);
+}
+
+.glass {
+  background: rgb(255 255 255 / 0.05);
+}
+
+button.glass:hover,
+button.glass[data-popup-open] {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.glass-menu {
+  --color-fd-accent: rgb(255 255 255 / 0.1);
+  --color-fd-secondary: rgb(255 255 255 / 0.06);
+  --color-fd-card: rgb(255 255 255 / 0.06);
+  background: rgb(16 16 16 / 0.6);
+}
+
+/* ---------- Page grid ---------- */
+
+/*
+ * One grid for every page: 1400px wide at most, with 16px of horizontal padding, then 24px from
+ * 768px. These are the paddings the docs layout gives its header, its tabs, its sidebar and its
+ * page, so the home header and the landing page (`home-container`) take the same.
+ */
+#nd-home-layout,
+#nd-notebook-layout {
+  --fd-layout-width: 1400px;
+}
+
+.home-container {
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+}
+
+.home-container,
+#nd-home-layout > #nd-nav > nav > div {
+  padding-inline: 16px;
+}
+
+@media (min-width: 768px) {
+  .home-container,
+  #nd-home-layout > #nd-nav > nav > div {
+    padding-inline: 24px;
+  }
+}
+
+/* The hero of the landing page sits further in than the header: 36px of padding, 1316px at most. */
+@media (min-width: 768px) {
+  .home-container.home-hero {
+    max-width: 1316px;
+    padding-inline: 36px;
+  }
+}
+
+/* The header lines of the docs run to the edges of the window, as in the home header. */
+/*
+ * The reading column of the docs. The body of the page is not a direct child: it sits in an
+ * island and a slot that have no box, so it is capped by its own class, or it takes the whole
+ * width when the sidebar is collapsed.
+ */
+#nd-page > *,
+#nd-page .prose {
+  max-width: 800px;
+}
+
+/* The description of a page sits close to its title: half the gap of the page. */
+#nd-page > h1 + p {
+  margin-top: -8px;
+}
+
+/*
+ * The row of tabs is 48px high instead of 40. The layout places the sidebar and the page from the
+ * height of the header, so it is told the new total: 56 + 48.
+ */
+@media (min-width: 1024px) {
+  #nd-notebook-layout {
+    --fd-header-height: 104px;
+  }
+
+  #nd-subnav > [data-header-tabs] {
+    height: 48px;
+  }
+
+  #nd-subnav > [data-header-tabs] a {
+    padding-bottom: 10px;
+  }
+}
+
+/* Tabs, sidebar and table of contents take the size of the body text. */
+#nd-subnav > [data-header-tabs] a,
+#nd-sidebar,
+#nd-sidebar a,
+#nd-toc h3,
+#nd-toc .text-sm,
+#nd-toc a {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+#nd-subnav > [data-header-body],
+#nd-subnav > [data-header-tabs] {
+  border-image: conic-gradient(var(--color-fd-border) 0 0) 0 0 1 0 / 0 0 1px 0 /
+    0 100vw;
+}
+
+/* The docs header is laid out as the home header: title on the left, search with the controls. */
+#nd-subnav > [data-header-body] > :last-child {
+  flex: none;
+}
+
+#nd-subnav > [data-header-body] > :nth-child(2):not(:last-child) {
+  max-width: 240px;
+  border-radius: 9999px;
+}
+
+#nd-subnav > [data-header-body] > :last-child > a {
+  order: 1;
+}
+
+/* ---------- Landing page (src/pages/index.astro) ---------- */
+
+.home-hero-title {
+  font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+/*
+ * The NitroUI wordmark in the title, in place of the word. Its letters take 135 of the 284 units
+ * of its height and sit 61 above its bottom edge: the size and the offset put them on the
+ * baseline of the title, at its cap height.
+ */
+.home-hero-logo {
+  display: inline-block;
+  width: auto;
+  height: 1.45em;
+  vertical-align: -0.31em;
+}
+
+.home-action {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  padding: 0.5625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    opacity 150ms;
+}
+
+.home-action[data-variant='primary'] {
+  background: var(--color-fd-primary);
+  color: var(--color-fd-primary-foreground);
+}
+
+.home-action[data-variant='primary']:hover {
+  opacity: 0.88;
+}
+
+/*
+ * The landing page shows more of the picture: its veil is lighter, and heavier behind the text
+ * in the center. Its muted text and its borders are lighter to stay readable on it.
+ */
+html:has(.home-hero) {
+  --page-veil:
+    radial-gradient(
+      ellipse 60% 55% at center,
+      color-mix(
+        in srgb,
+        var(--veil-color) var(--home-halo-opacity),
+        transparent
+      ),
+      transparent
+    ),
+    linear-gradient(
+      color-mix(
+          in srgb,
+          var(--veil-color) var(--home-veil-opacity),
+          transparent
+        )
+        0 0
+    );
+}
+
+#nd-home-layout:has(.home-hero) {
+  --color-fd-muted-foreground: #b3b3b3;
+  --color-fd-border: #3a3a3a;
+}
+
+/* At the top of the page the header is transparent: no border and no blur either. */
+#nd-home-layout:has(.home-hero)
+  > #nd-nav
+  > nav:not([class*='bg-fd-background']) {
+  border-color: transparent;
+  backdrop-filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-action {
+    transition: none;
+  }
 }

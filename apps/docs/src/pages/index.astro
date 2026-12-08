@@ -1,55 +1,106 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import { Home } from '@/components/home';
+import NitroUILogo from '@/assets/nitroui-logo.svg';
 import { appName, docsRoute, githubUrl } from '@/lib/shared';
 
 const description =
-  'Components for NitroUI apps. The nui-kit CLI copies their source code into your app, like shadcn/ui.';
+  'Building blocks for NitroUI apps: components and a theme. The nui-kit CLI copies their source code into your app, like shadcn/ui.';
 
-const commands = ['npx nui-kit init', 'npx nui-kit add button'];
+const command = 'npx nui-kit init';
 ---
 
 <Layout title={appName} description={description}>
   <Home client:load pathname={Astro.url.pathname} params={Astro.params}>
-    <div class="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center gap-10 px-6 py-20">
-      <div class="flex flex-col gap-5">
-        <p class="font-mono text-xs uppercase tracking-widest text-fd-muted-foreground">
-          {appName}
+    <section class="home-container home-hero flex flex-1 flex-col items-center justify-center py-16 text-center md:py-20">
+      <div class="flex flex-col items-center gap-8">
+        <div class="flex flex-col items-center gap-5">
+          <h1 class="home-hero-title">
+            Building blocks
+            <br />
+            for{' '}
+            <NitroUILogo
+              class="home-hero-logo"
+              role="img"
+              aria-label="NitroUI"
+            />
+          </h1>
+          <p class="max-w-md text-base text-balance leading-relaxed text-fd-muted-foreground">
+            Components and a theme for{' '}
+            <a
+              class="text-fd-foreground underline decoration-fd-border underline-offset-4 transition-colors hover:decoration-fd-foreground"
+              href="https://nitro-ui.com"
+            >
+              NitroUI
+            </a>{' '}
+            apps. A CLI copies their source into your app, and the code is yours
+            to change.
+          </p>
+        </div>
+
+        <div class="flex w-full max-w-md flex-wrap items-stretch justify-center gap-3 text-left">
+          <div class="flex min-w-0 flex-1 items-center gap-3 glass rounded-md border py-1 pr-1 pl-3.5 font-mono text-[13px]">
+            <span class="select-none text-fd-muted-foreground">$</span>
+            <code class="flex-1 overflow-x-auto whitespace-nowrap">
+              {command}
+            </code>
+            <button
+              type="button"
+              class="rounded-sm px-2 py-1 font-sans text-xs text-fd-muted-foreground transition-colors hover:bg-fd-accent hover:text-fd-foreground"
+              data-copy={command}
+              aria-label={`Copy ${command}`}
+            >
+              Copy
+            </button>
+          </div>
+          <a class="home-action" data-variant="primary" href={docsRoute}>
+            Getting started
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="border-t border-fd-border">
+      <div class="home-container flex flex-col gap-4 py-8 text-base text-fd-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <p>
+          {appName} is an independent project. It is not affiliated with
+          NitroUI.
         </p>
-        <h1 class="text-4xl leading-tight sm:text-6xl">
-          Components for NitroUI apps
-        </h1>
-        <p class="max-w-xl text-lg text-fd-muted-foreground">
-          nitro-ui-kit is a set of components for{' '}
+        <nav class="flex gap-5" aria-label="Footer">
           <a
-            class="text-fd-foreground underline underline-offset-4 hover:text-fd-primary"
+            class="transition-colors hover:text-fd-foreground"
+            href={docsRoute}
+          >
+            Docs
+          </a>
+          <a
+            class="transition-colors hover:text-fd-foreground"
+            href={githubUrl}
+          >
+            GitHub
+          </a>
+          <a
+            class="transition-colors hover:text-fd-foreground"
             href="https://nitro-ui.com"
           >
             NitroUI
-          </a>{' '}
-          apps. The{' '}
-          <code class="font-mono text-base text-fd-foreground">nui-kit</code>{' '}
-          CLI copies their TypeScript source into your app, like shadcn/ui. From
-          then on, the code is yours to change.
-        </p>
+          </a>
+        </nav>
       </div>
-
-      <pre class="overflow-x-auto rounded-lg border border-fd-border bg-fd-card px-5 py-4 font-mono text-sm leading-7"><code>{commands.map((command) => <span class="block"><span class="select-none text-fd-muted-foreground">$ </span>{command}</span>)}</code></pre>
-
-      <div class="flex flex-wrap gap-3">
-        <a
-          class="rounded-md bg-fd-primary px-4 py-2.5 text-sm font-medium text-fd-primary-foreground transition-opacity hover:opacity-90"
-          href={docsRoute}
-        >
-          Read the docs
-        </a>
-        <a
-          class="rounded-md border border-fd-border px-4 py-2.5 text-sm font-medium transition-colors hover:bg-fd-accent"
-          href={githubUrl}
-        >
-          GitHub
-        </a>
-      </div>
-    </div>
+    </footer>
   </Home>
 </Layout>
+
+<script>
+  // Copy buttons of the commands. One listener on the document, so it survives client navigation.
+  document.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest<HTMLElement>(
+      '[data-copy]',
+    );
+    if (!button) return;
+    navigator.clipboard.writeText(button.dataset.copy ?? '').then(() => {
+      button.textContent = 'Copied';
+      setTimeout(() => (button.textContent = 'Copy'), 1500);
+    });
+  });
+</script>

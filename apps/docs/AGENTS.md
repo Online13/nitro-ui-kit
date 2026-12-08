@@ -15,6 +15,12 @@ This site is built with [Fumadocs](https://fumadocs.dev) on Astro. The APIs and 
 
 The site's own colors are the `--color-fd-*` variables of `src/styles/global.css`. They are not kit colors: keep the two apart.
 
+# Code blocks
+
+- Terminal commands use the `npm` language, not `bash`: the block then has one tab per package manager (npm, pnpm, yarn, bun), each with a copy button. Write the command for npm (`npx nui-kit add button`).
+- One command per block. Two commands that run one after the other go in two blocks.
+- Code is colored with the default VS Code themes (`light-plus`, `dark-plus`), set in `astro.config.mjs`.
+
 # Component pages
 
 Every component page follows the same template. The [Components introduction](<content/docs/(components)/components/index.mdx>) describes it to readers.
@@ -35,7 +41,7 @@ description: <One sentence: what the component is for.>
 
 ## Installation
 
-```bash
+```npm
 npx nui-kit add <name>
 ```
 
@@ -59,7 +65,7 @@ import { <Component> } from '../components/ui/<name>';
 ````
 
 - **Preview**: `PhonePreview` (`src/components/preview/phone-preview.tsx`) draws a phone frame with a light / dark toggle. Props: `view` (`top`, `bottom` or `full`, default `top`) and `align` (`start`, `center`, `end`). Its content is HTML with the `kit-*` classes of `src/styles/preview.css`, in points. MDX uses `className`, not `class`.
-- **Installation**: the `nui-kit add` command, then every kit item it also copies (its `registryDependencies`, and theirs). The theme is not listed: `nui-kit init` adds it.
+- **Installation**: the `nui-kit add` command, in an `npm` code block, then every kit item it also copies (its `registryDependencies`, and theirs). The theme is not listed: `nui-kit init` adds it.
 - **Usage**: one or more code examples. The import path depends on the app: write it relative to a screen in `src/`.
 - **Props**: a Markdown table written by hand, with `Prop`, `Type`, `Default` and `Description` columns. Escape `|` in types as `\|`.
 - **Related**: the components it is built on or often used with.

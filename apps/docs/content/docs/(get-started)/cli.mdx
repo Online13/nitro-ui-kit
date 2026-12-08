@@ -5,8 +5,11 @@ description: The nui-kit commands, init and add, and their options.
 
 `nui-kit` has two commands: `init` sets up the kit in an app, and `add` copies items into it. Run them in the root folder of the app, with the package runner of your package manager: `npx`, `pnpm dlx`, `yarn dlx` or `bunx`.
 
-```bash
+```npm
 npx nui-kit init
+```
+
+```npm
 npx nui-kit add button
 ```
 
@@ -23,7 +26,7 @@ The CLI needs Node 22 or later.
 
 ## init
 
-```bash
+```npm
 npx nui-kit init
 ```
 
@@ -89,7 +92,7 @@ In both cases, `init` then adds the theme.
 
 ### `--registry`
 
-```bash
+```npm
 npx nui-kit init --registry https://registry.example.com/r
 ```
 
@@ -103,7 +106,7 @@ Without `--registry`, `init` keeps the registry of an existing config, or writes
 
 ### Items by name
 
-```bash
+```npm
 npx nui-kit add button
 ```
 
@@ -111,7 +114,7 @@ A name is looked up in the registry of the config: `button` is fetched from `<re
 
 ### Several items
 
-```bash
+```npm
 npx nui-kit add button chip input
 ```
 
@@ -119,7 +122,7 @@ npx nui-kit add button chip input
 
 ### Items by URL
 
-```bash
+```npm
 npx nui-kit add https://registry.example.com/r/card.json
 ```
 

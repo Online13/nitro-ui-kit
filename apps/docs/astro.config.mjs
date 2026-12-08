@@ -8,28 +8,27 @@ export default defineConfig({
     fumadocs({
       components: './src/components/mdx.tsx',
       includeProcessedMarkdown: true,
+      // Code is colored with the default themes of VS Code.
+      rehypeCodeOptions: {
+        themes: { light: 'light-plus', dark: 'dark-plus' },
+      },
+      // `npm` code blocks get one tab per package manager. The choice is kept across blocks.
+      remarkNpmOptions: { persist: { id: 'package-manager' } },
     }),
   ],
-  // Display, body and mono fonts, downloaded at build time and served by the site.
+  // Body and mono fonts, downloaded at build time and served by the site.
   // src/styles/global.css maps them to the Tailwind font families.
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Hedvig Letters Serif',
-      cssVariable: '--ff-display',
-      weights: [400],
-      fallbacks: ['Georgia', 'serif'],
-    },
-    {
-      provider: fontProviders.fontshare(),
-      name: 'Switzer',
+      name: 'Geist',
       cssVariable: '--ff-body',
-      weights: [400, 500, 600, 700],
+      weights: [400, 500, 600],
       fallbacks: ['system-ui', 'sans-serif'],
     },
     {
       provider: fontProviders.google(),
-      name: 'IBM Plex Mono',
+      name: 'Geist Mono',
       cssVariable: '--ff-mono',
       weights: [400, 500],
       fallbacks: ['ui-monospace', 'monospace'],
