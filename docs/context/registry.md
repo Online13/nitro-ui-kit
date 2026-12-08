@@ -62,7 +62,7 @@ Built item (`r/button.json`):
 | `title`                | yes      | Display name.                                                                                                                  |
 | `description`          | yes      | One-line summary.                                                                                                              |
 | `files[]`              | yes      | `path`, and `type` (`component`, `hook` or `theme`), which picks the target folder from the config. Built items add `content`. |
-| `dependencies`         | no       | npm packages, with an optional version (`name@1.0.2`).                                                                         |
+| `dependencies`         | no       | npm packages, with an optional version: exact, `^` `~` `x` range or tag (`name@1.0.2`, `name@^1.2.0`, `name@latest`).          |
 | `registryDependencies` | no       | Other items: a bare name (same registry) or a URL to a built item.                                                             |
 
 A file `path` starts with the folder of its type (`components/`, `hooks/` or `theme/`), uses `/` separators, and must not be absolute or contain `..`. A registry can then never write outside the target folders.
