@@ -63,6 +63,8 @@ Built item (`r/button.json`):
 | `dependencies`         | no       | npm packages, with an optional version (`name@1.0.2`).                                                                         |
 | `registryDependencies` | no       | Other items: a bare name (same registry) or a URL to a built item.                                                             |
 
+A file `path` starts with the folder of its type (`components/`, `hooks/` or `theme/`), uses `/` separators, and must not be absolute or contain `..`. A registry can then never write outside the target folders.
+
 ## Theme
 
 The kit theme holds the tokens every component reads. It is a registry item like the others, with three differences:
