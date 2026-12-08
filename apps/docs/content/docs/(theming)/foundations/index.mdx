@@ -3,7 +3,7 @@ title: Foundations
 description: The theme every component reads, where it lives in your app, and how to change it.
 ---
 
-The theme holds the design tokens of the kit: colors in light and dark, typography, spacing, radius, sizes and motion. Components never hard-code these values. They read them from the theme, so a change to the theme reaches every component.
+The theme holds the design tokens of the kit: colors in light and dark, typography, spacing, radius, sizes, opacity and motion. Components never hard-code these values. They read them from the theme, so a change to the theme reaches every component.
 
 ## Where the theme lives
 
@@ -23,27 +23,42 @@ Components import them through a relative path that the CLI writes when it copie
 Colors change with the color scheme. `ThemeColors` names them by role, and `Theme` is the type `useTheme()` returns:
 
 ```ts title="src/theme/theme.ts"
+/** Colors. One object for light, one for dark, with the same keys. */
 interface ThemeColors {
-  background: ColorValue; // screen background
-  surface: ColorValue; // cards and sheets on the background
-  text: ColorValue; // main text, icons by default
-  border: ColorValue; // borders and separators
-  primary: ColorValue; // main emphasis: primary Button background
-  onPrimary: ColorValue; // text and icons on `primary`
-  secondary: ColorValue; // second-level emphasis, next to `primary`
-  onSecondary: ColorValue; // text and icons on `secondary`
-  muted: ColorValue; // quiet fills: Skeleton, Input field, pressed Item
-  onMuted: ColorValue; // text on `muted`, and secondary text and captions
-  accent: ColorValue; // links and highlights
-  onAccent: ColorValue; // text and icons on `accent`
-  destructive: ColorValue; // destructive actions, Input error state
-  onDestructive: ColorValue; // text and icons on `destructive`
+  /** Screen background. */
+  background: ColorValue;
+  /** Cards and sheets on the background. */
+  surface: ColorValue;
+  /** Main text, icons by default. */
+  text: ColorValue;
+  /** Borders and separators. */
+  border: ColorValue;
+  /** Main emphasis: primary Button background. */
+  primary: ColorValue;
+  /** Text and icons on `primary`. */
+  onPrimary: ColorValue;
+  /** Second-level emphasis, next to `primary`. */
+  secondary: ColorValue;
+  /** Text and icons on `secondary`. */
+  onSecondary: ColorValue;
+  /** Quiet fills: Skeleton, Input field, pressed Item. */
+  muted: ColorValue;
+  /** Text on `muted`, and secondary text and captions. */
+  onMuted: ColorValue;
+  /** Links and highlights. */
+  accent: ColorValue;
+  /** Text and icons on `accent`. */
+  onAccent: ColorValue;
+  /** Destructive actions, Input error state. */
+  destructive: ColorValue;
+  /** Text and icons on `destructive`. */
+  onDestructive: ColorValue;
 }
 
 type Theme = ThemeColors;
 ```
 
-The other tokens (`typography`, `spacing`, `radius`, `sizes`, `motion`) are constants: they are the same in light and dark, and you import them directly.
+The other tokens (`typography`, `spacing`, `radius`, `sizes`, `opacity`, `motion`) are constants: they are the same in light and dark, and you import them directly. `opacity` has one key, `disabled` (`0.4`): the opacity of a disabled `Button` or `IconButton`.
 
 ## `light` and `dark`
 
