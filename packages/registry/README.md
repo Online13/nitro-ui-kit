@@ -29,7 +29,9 @@ npx nui-kit add https://registry.example.com/r/card.json
 | `-h, --help`       | Show the help                                                                                                                                                                                |
 | `-v, --version`    | Show the version                                                                                                                                                                             |
 
-Without `--registry`, `init` keeps the registry of an existing config, else uses `https://nitro-ui-kit.dev/r`. `init` then adds the theme from that registry. When a theme file already exists with other content, `init` asks before it overwrites it; `init --yes` keeps it. To replace it with the kit theme: `nui-kit add theme`.
+`init` asks questions: without a terminal and without `--yes`, it stops with an error and writes nothing.
+
+Without `--registry`, `init` keeps the registry of a valid existing config, else uses `https://nitro-ui-kit.dev/r`. A config that is not valid has no registry to keep: when `init` replaces it, it writes the default registry. `init` then adds the theme from that registry. When a theme file already exists with other content, `init` asks before it overwrites it; `init --yes` keeps it. To replace it with the kit theme: `nui-kit add theme`.
 
 When a file already exists, `add` treats it by item:
 

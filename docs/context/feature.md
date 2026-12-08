@@ -13,15 +13,15 @@
 | Component    | Built on                                           | Purpose                                                     |
 | ------------ | -------------------------------------------------- | ----------------------------------------------------------- |
 | `Pressable`  | `View` + `LongPressGestureRecognizer` + animations | Base for anything tappable: press feedback, disabled state. |
-| `BaseText`   | `Text`                                             | Typography base: font, size, weight, color.                 |
+| `BaseText`   | `Text`                                             | Typography base: font size, line height, weight, color.     |
 | `Title`      | `BaseText`                                         | Headings.                                                   |
 | `Text`       | `BaseText`                                         | Body text.                                                  |
 | `Icon`       | `Image`                                            | Icon from an image, or an SF Symbol on iOS.                 |
 | `IconButton` | `Pressable` + `Icon`                               | Tappable icon, with an optional round background.           |
-| `Button`     | `Pressable` + `Icon`                               | Action button with variants and sizes.                      |
+| `Button`     | `Pressable` + `Icon`                               | Action button with variants, colors and sizes.              |
 | `Chip`       | `Pressable` + `Text`                               | Compact tag, filter or selectable option.                   |
 | `ChipGroup`  | `Chip`                                             | Single-choice group of chips.                               |
-| `Item`       | `Pressable` + `Text`                               | List row: leading, title, subtitle, trailing.               |
+| `Item`       | `Pressable` + `Text`                               | Composable list row: media, title, description, actions.    |
 | `Skeleton`   | `View` + animations                                | Loading placeholder.                                        |
 | `AppBar`     | `View` + `Title` + `IconButton`                    | Top bar with title and actions.                             |
 | `Input`      | `TextInput`                                        | Text field with placeholder, error state.                   |
@@ -40,13 +40,13 @@ Each component ships with a page in `apps/docs` and is used in the demo app.
 
 | Tab         | Folder          | Pages                                                                                      |
 | ----------- | --------------- | ------------------------------------------------------------------------------------------ |
-| Get Started | `(get-started)` | Introduction, Why, Getting started, CLI section (`cli`, `configuration`), Roadmap          |
+| Get Started | `(get-started)` | Introduction, Why, Getting started, Roadmap, CLI section (`cli`, `configuration`)          |
 | Components  | `(components)`  | Introduction, one page per component, under `/docs/components`                             |
 | Theming     | `(theming)`     | Foundations, Colors, Typography, Spacing, Radius, Sizes, Motion, under `/docs/foundations` |
 | Agent       | `agent`         | Shown with a "Soon" tag, not clickable                                                     |
 
 - Install guide (`init`, `add`).
-- Component page template: preview, install command, usage, props.
+- Component page template: preview, install command, usage, props, related.
 - Visual style in the family of [nitro-ui.com](https://nitro-ui.com), without copying it: warm palette in light and dark, serif display (Hedvig Letters Serif), sans body (Switzer), mono for code and labels (IBM Plex Mono), small radii, hairline borders.
 
 ## Later (not in scope yet)
