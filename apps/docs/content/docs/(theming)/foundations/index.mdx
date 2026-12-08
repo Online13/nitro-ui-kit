@@ -1,6 +1,123 @@
 ---
 title: Foundations
-description: Placeholder page.
+description: The theme every component reads, where it lives in your app, and how to change it.
 ---
 
-This page is a placeholder. Its content is not written yet.
+The theme holds the design tokens of the kit: colors in light and dark, typography, spacing, radius, sizes, opacity and motion. Components never hard-code these values. They read them from the theme, so a change to the theme reaches every component.
+
+## Where the theme lives
+
+The theme has two files: `theme.ts`, with the tokens and `useTheme()`, and `types.ts`, with types the components share. `nui-kit init` adds them to your app, in the `theme` folder of `nitro-ui-kit.config.json` (`src/theme` by default):
+
+```txt
+src/
+  theme/
+    theme.ts
+    types.ts
+```
+
+Components import them through a relative path that the CLI writes when it copies them. Components don't list the theme as a dependency, so `nui-kit add` never asks to overwrite a theme you have changed.
+
+## The `Theme` contract
+
+Colors change with the color scheme. `ThemeColors` names them by role, and `Theme` is the type `useTheme()` returns:
+
+```ts title="src/theme/theme.ts"
+/** Colors. One object for light, one for dark, with the same keys. */
+interface ThemeColors {
+  /** Screen background. */
+  background: ColorValue;
+  /** Cards and sheets on the background. */
+  surface: ColorValue;
+  /** Main text, icons by default. */
+  text: ColorValue;
+  /** Borders and separators. */
+  border: ColorValue;
+  /** Main emphasis: primary Button background. */
+  primary: ColorValue;
+  /** Text and icons on `primary`. */
+  onPrimary: ColorValue;
+  /** Second-level emphasis, next to `primary`. */
+  secondary: ColorValue;
+  /** Text and icons on `secondary`. */
+  onSecondary: ColorValue;
+  /** Quiet fills: Skeleton, Input field, pressed Item. */
+  muted: ColorValue;
+  /** Text on `muted`, and secondary text and captions. */
+  onMuted: ColorValue;
+  /** Links and highlights. */
+  accent: ColorValue;
+  /** Text and icons on `accent`. */
+  onAccent: ColorValue;
+  /** Destructive actions, Input error state. */
+  destructive: ColorValue;
+  /** Text and icons on `destructive`. */
+  onDestructive: ColorValue;
+}
+
+type Theme = ThemeColors;
+```
+
+The other tokens (`typography`, `spacing`, `radius`, `sizes`, `opacity`, `motion`) are constants: they are the same in light and dark, and you import them directly. `opacity` has one key, `disabled` (`0.4`): the opacity of a disabled `Button` or `IconButton`.
+
+## `light` and `dark`
+
+The theme exports two `ThemeColors` objects with the same keys: `light` and `dark`. Both are typed as `ThemeColors`, so a key missing from one of them fails type-checking.
+
+Neither writes a color value: each token points to an entry of the base palette, the only place in the theme where colors are written. See [Colors](/docs/foundations/colors) for the palette and every token.
+
+## `useTheme()`
+
+`useTheme()` returns `light` or `dark`, from `useColorScheme()` of `nitro-ui-renderer`. The component re-renders when the color scheme changes.
+
+```tsx
+function Card({ children }: { children: ReactNode }) {
+  const theme = useTheme(); // light or dark colors, follows the color scheme
+  return (
+    <View
+      style={{
+        background: theme.surface,
+        borderColor: theme.border,
+        cornerRadius: radius.md,
+      }}
+      layout={{
+        padding: spacing.lg,
+        gap: spacing.sm,
+        borderWidth: sizes.hairline,
+      }}
+    >
+      {children}
+    </View>
+  );
+}
+```
+
+## Forcing a color scheme
+
+By default the app follows the system color scheme. `Appearance.setColorScheme()` from `nitro-ui-renderer` forces one:
+
+```ts
+import { Appearance } from 'nitro-ui-renderer';
+
+// Force a color scheme, or go back to the system one.
+Appearance.setColorScheme('dark'); // 'light' | 'dark' | 'auto'
+```
+
+The choice lasts until the app process ends. The theme doesn't store it: to keep the user's choice across launches, store it in your app and call `Appearance.setColorScheme()` when the app starts.
+
+## Customizing the theme
+
+The theme file is yours, like every file the CLI copies. Edit it to fit your design:
+
+- Point a color token to another palette entry, in `light` and in `dark`. Every component that reads it follows.
+- Change or add a palette entry. A new color goes into the palette first, then a token points to it.
+- Change a constant, for example a step of `spacing`.
+- Add a color token: add its key to `ThemeColors`, then point it to a palette entry in `light` and in `dark`.
+
+Keep the existing keys. Components read them by name, so a renamed or removed key breaks the components that use it.
+
+<Cards>
+  <Card title="Colors" href="/docs/foundations/colors">
+    The base palette, and the color tokens that pick from it in light and dark.
+  </Card>
+</Cards>

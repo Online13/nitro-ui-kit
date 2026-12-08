@@ -1,0 +1,108 @@
+---
+title: Colors
+description: The base palette, and the color tokens that pick from it in light and dark.
+---
+
+Colors come in two layers in `src/theme/theme.ts`:
+
+- The **palette** holds every color value of the kit. It is the only place where a color is written.
+- The **color tokens** (`ThemeColors`) name colors by role: a component asks for `border`, not for a gray. `light` and `dark` give each token an entry of the palette, and `useTheme()` returns the set that matches the color scheme.
+
+Components read the tokens through `useTheme()`, never the palette. The palette is not exported. See [Foundations](/docs/foundations) for how the theme works.
+
+## Palette
+
+`white`, `black`, and one gray, one blue and one red scale. In each scale, a lower step is lighter.
+
+<PaletteGrid />
+
+```ts title="src/theme/theme.ts"
+const palette = {
+  white: '#ffffff',
+  black: '#000000',
+  gray: {
+    50: '#f2f2f7',
+    100: '#e5e5ea',
+    200: '#d1d1d6',
+    400: '#aeaeb2',
+    500: '#98989f',
+    600: '#6c6c70',
+    700: '#636366',
+    800: '#38383a',
+    850: '#2c2c2e',
+    900: '#1c1c1e',
+  },
+  blue: {
+    400: '#0a84ff',
+    500: '#007aff',
+  },
+  red: {
+    400: '#ff453a',
+    500: '#ff3b30',
+  },
+} as const;
+```
+
+## Color tokens
+
+Each token, the palette entry it takes in `light` and in `dark`, its role, and the components that read it. Each swatch is drawn on the `background` of its scheme.
+
+<ColorTokens />
+
+```ts title="src/theme/theme.ts"
+export const light: ThemeColors = {
+  background: palette.white,
+  surface: palette.gray[50],
+  text: palette.black,
+  border: palette.gray[200],
+  primary: palette.gray[900],
+  onPrimary: palette.white,
+  secondary: palette.gray[700],
+  onSecondary: palette.white,
+  muted: palette.gray[100],
+  onMuted: palette.gray[700],
+  accent: palette.blue[500],
+  onAccent: palette.white,
+  destructive: palette.red[500],
+  onDestructive: palette.white,
+};
+
+export const dark: ThemeColors = {
+  background: palette.black,
+  surface: palette.gray[900],
+  text: palette.white,
+  border: palette.gray[800],
+  primary: palette.white,
+  onPrimary: palette.black,
+  secondary: palette.gray[400],
+  onSecondary: palette.black,
+  muted: palette.gray[850],
+  onMuted: palette.gray[500],
+  accent: palette.blue[400],
+  onAccent: palette.white,
+  destructive: palette.red[400],
+  onDestructive: palette.white,
+};
+```
+
+## Pairs
+
+Each emphasis color has an `on` color for the text and icons drawn on it: `primary` and `onPrimary`, `secondary` and `onSecondary`, `muted` and `onMuted`, `accent` and `onAccent`, `destructive` and `onDestructive`. When you change one color of a pair, check that the other still reads on it.
+
+`primary` is neutral: `gray[900]` in light, `white` in dark. `secondary` is gray. Both read as a background and as text on `background`, which `Button` needs for its `contained` and `ghost` variants.
+
+## Usage
+
+```tsx
+function Panel() {
+  const theme = useTheme();
+  return (
+    <View style={{ background: theme.surface, borderColor: theme.border }} />
+  );
+}
+```
+
+## Changing a color
+
+- To change what a token looks like, point it to another palette entry, in `light` and in `dark`.
+- To use a color the palette doesn't have, add it to the palette first, then point the token to it. Keep color values out of `light`, `dark` and components.
