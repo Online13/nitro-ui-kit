@@ -80,7 +80,7 @@ export const colorTokens: ColorToken[] = [
     light: 'black',
     dark: 'white',
     usedBy:
-      '`BaseText` `primary` color: `Title`, `Text`, `ItemTitle`. `Icon` default. Selected `Chip` background and border.',
+      '`BaseText` `primary` color: `Title`, `Text`, `ItemTitle`, unselected `Chip` label. `Icon` default color. Selected `Chip` background and border.',
   },
   {
     name: 'border',
@@ -124,7 +124,8 @@ export const colorTokens: ColorToken[] = [
     role: 'Quiet fills.',
     light: 'gray[50]',
     dark: 'gray[900]',
-    usedBy: '`Skeleton`. `Input` field. Pressed `Item`.',
+    usedBy:
+      '`Skeleton`. `Input` field, and its border without an error. Pressed `Item`. `ItemMedia` `variant="icon"`.',
   },
   {
     name: 'onMuted',
@@ -154,7 +155,7 @@ export const colorTokens: ColorToken[] = [
     light: 'red[500]',
     dark: 'red[400]',
     usedBy:
-      '`Button` `color="destructive"`: `fill` background, `contained` border and content, `ghost` content. `Input` error state.',
+      '`Button` `color="destructive"`: `fill` background, `contained` border and content, `ghost` content. `Input` error border and message.',
   },
   {
     name: 'onDestructive',
