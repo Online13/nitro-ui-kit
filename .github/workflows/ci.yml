@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Typecheck, format and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          # `bun check` (the typecheck of the packages) needs Bun 1.4.
+          bun-version: 1.4.x
+
+      # The CLI tests run nui-kit on Node, as users run it.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - run: bun install
+      - run: bun run typecheck
+      - run: bun run format:check
+      - run: bun test

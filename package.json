@@ -11,6 +11,7 @@
   "scripts": {
     "docs": "bun run --cwd apps/docs",
     "demo": "bun run --cwd apps/demo",
+    "registry:build": "bun run --cwd packages/registry registry:build",
     "typecheck": "bun run --cwd apps/docs typecheck && bun run --cwd apps/demo typecheck && bun run --cwd packages/registry typecheck && bun run --cwd packages/kit typecheck",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

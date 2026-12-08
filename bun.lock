@@ -57,12 +57,15 @@
       },
     },
     "packages/registry": {
-      "name": "@nitro-ui-kit/registry",
-      "devDependencies": {
-        "@types/bun": "latest",
+      "name": "nui-kit",
+      "version": "0.4.0",
+      "bin": {
+        "nui-kit": "dist/index.js",
       },
-      "peerDependencies": {
-        "typescript": "^7",
+      "devDependencies": {
+        "@clack/prompts": "^1.9.0",
+        "@types/bun": "latest",
+        "zod": "^4.6.7",
       },
     },
   },
@@ -252,8 +255,6 @@
     "@nitro-ui-kit/docs": ["@nitro-ui-kit/docs@workspace:apps/docs"],
 
     "@nitro-ui-kit/kit": ["@nitro-ui-kit/kit@workspace:packages/kit"],
-
-    "@nitro-ui-kit/registry": ["@nitro-ui-kit/registry@workspace:packages/registry"],
 
     "@oslojs/encoding": ["@oslojs/encoding@1.1.0", "", {}, "sha512-70wQhgYmndg4GCPxPPxPGevRKqTIJ2Nh4OkiMWmDAVYsTQ+Ta7Sq+rPevXyXGdzr30/qZBnyOalCszoMxlyldQ=="],
 
@@ -902,6 +903,8 @@
     "npm-to-yarn": ["npm-to-yarn@3.2.0", "", {}, "sha512-K1HmQeZT2HrjpsR6KgqbN2FAXL2NrJJmNUSD9ck7HGTVu1JKXox8n9SB+tjbU8m8JGLF4OscrroPepew/L7/Xw=="],
 
     "nth-check": ["nth-check@2.1.1", "", { "dependencies": { "boolbase": "^1.0.0" } }, "sha512-lqjrjmaOoAnWfMmBPL+XNnynZh2+swxiX3WUE0s4yEHI6m+AwrK2UZOimIRl3X/4QctVqS8AiZjFqyOGrMXb/w=="],
+
+    "nui-kit": ["nui-kit@workspace:packages/registry"],
 
     "obug": ["obug@3.0.0", "", {}, "sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw=="],
 

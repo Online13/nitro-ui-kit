@@ -11,7 +11,9 @@
 The format follows shadcn/ui, reduced to what a NitroUI kit needs. There are two levels:
 
 - **Source index** (`packages/kit/registry.json`): written by hand, lists every item. Files are paths, without content.
-- **Built items** (`apps/docs/public/r/<name>.json`): one JSON per item, produced by the build step. Same shape as an index item, with each file's source inlined in `content`. This is what the CLI downloads.
+- **Built items** (`apps/docs/public/r/<name>.json`): one JSON per item, produced by the build step (`bun run registry:build` at the repository root). Same shape as an index item, with each file's source inlined in `content`. This is what the CLI downloads.
+
+The build step stops with an error, and writes nothing, when an item does not match the schema, a file does not exist, `registryDependencies` name an unknown item or form a cycle, or a `@kit/*` import does not resolve to a file of the item itself, of one of its `registryDependencies` or of the [theme](#theme).
 
 Source index:
 
@@ -62,6 +64,8 @@ Built item (`r/button.json`):
 | `files[]`              | yes      | `path`, and `type` (`component`, `hook` or `theme`), which picks the target folder from the config. Built items add `content`. |
 | `dependencies`         | no       | npm packages, with an optional version (`name@1.0.2`).                                                                         |
 | `registryDependencies` | no       | Other items: a bare name (same registry) or a URL to a built item.                                                             |
+
+A file `path` starts with the folder of its type (`components/`, `hooks/` or `theme/`), uses `/` separators, and must not be absolute or contain `..`. A registry can then never write outside the target folders.
 
 ## Theme
 
@@ -136,7 +140,9 @@ There is no import alias. NitroUI does not document support for TypeScript path 
 
 - Each file goes to `folders[file.type]`, keeping the path that follows the type folder. `components/button.tsx` goes to `src/components/ui/button.tsx`.
 - Two items that write the same target path stop the command.
-- An existing file triggers a prompt: overwrite or skip. `--yes` overwrites without asking.
+- An existing file triggers a prompt: overwrite or skip. `--yes` overwrites without asking. Every question is asked before the first write.
+- An existing file that already has the same content is left as it is, without a question.
+- Without a terminal and without `--yes`, an existing file stops the command before any write, with the list of existing files.
 
 ### 3. Rewrite imports
 

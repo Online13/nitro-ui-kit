@@ -1,15 +1,43 @@
 {
-  "name": "@nitro-ui-kit/registry",
-  "module": "index.ts",
+  "name": "nui-kit",
+  "version": "0.4.0",
+  "description": "Copy NitroUI kit components into your app: nui-kit init, nui-kit add <item>.",
+  "keywords": [
+    "nitro-ui",
+    "react-native",
+    "components",
+    "cli",
+    "registry"
+  ],
+  "homepage": "https://nitro-ui-kit.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Online13/nitro-ui-kit.git",
+    "directory": "packages/registry"
+  },
+  "bugs": "https://github.com/Online13/nitro-ui-kit/issues",
+  "license": "MIT",
   "type": "module",
-  "private": true,
+  "bin": {
+    "nui-kit": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
+    "build": "bun build src/index.ts --target=node --outfile=dist/index.js",
+    "prepublishOnly": "bun run build",
+    "start": "node src/index.ts",
+    "registry:build": "node src/build-registry.ts",
+    "test": "bun test",
     "typecheck": "bun check"
   },
   "devDependencies": {
-    "@types/bun": "latest"
-  },
-  "peerDependencies": {
-    "typescript": "^7"
+    "@clack/prompts": "^1.9.0",
+    "@types/bun": "latest",
+    "zod": "^4.6.7"
   }
 }

@@ -1,0 +1,171 @@
+import { z } from 'zod';
+import { CliError } from './errors.ts';
+
+/** File types, and item types. Each one has a target folder in the config. */
+export const FILE_TYPES = ['component', 'hook', 'theme'] as const;
+export type FileType = (typeof FILE_TYPES)[number];
+
+/** Folder of each file type in a registry, used by file paths and `@kit/<type folder>/<file>` imports. */
+export const TYPE_FOLDERS: Record<FileType, string> = {
+  component: 'components',
+  hook: 'hooks',
+  theme: 'theme',
+};
+
+const KEBAB_CASE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+/** npm package name, with an optional version or range after `@`. */
+const NPM_DEPENDENCY =
+  /^(?:@[a-z0-9~][a-z0-9-._~]*\/)?[a-z0-9~][a-z0-9-._~]*(?:@[^\s@]+)?$/;
+
+const itemName = z.string().regex(KEBAB_CASE, 'Must be kebab-case');
+const fileType = z.enum(FILE_TYPES);
+
+/**
+ * Why a file path is unsafe, or `undefined` when it is safe. A path must be relative,
+ * with `/` separators, and must not climb out of its folder: a registry must not be
+ * able to write outside the target folders.
+ */
+export function unsafePathReason(path: string): string | undefined {
+  if (path.includes('\\')) return 'Must use "/" separators';
+  if (path.includes('\0')) return 'Must not contain a null byte';
+  if (path.startsWith('/') || /^[a-zA-Z]:/.test(path)) {
+    return 'Must be relative, not absolute';
+  }
+  const segments = path.split('/');
+  if (segments.includes('..')) return 'Must not contain ".."';
+  if (segments.some((segment) => segment === '' || segment === '.')) {
+    return 'Must not contain empty or "." segments';
+  }
+  return undefined;
+}
+
+const filePath = z.string().check((ctx) => {
+  const reason = unsafePathReason(ctx.value);
+  if (reason) {
+    ctx.issues.push({
+      code: 'custom',
+      message: `Unsafe path "${ctx.value}": ${reason}`,
+      input: ctx.value,
+    });
+  }
+});
+
+/** A file path starts with the folder of its type, followed by at least one segment: `components/button.tsx`. */
+function checkTypeFolder(
+  ctx: z.core.ParsePayload<{ path: string; type: FileType }>,
+) {
+  const { path, type } = ctx.value;
+  const folder = TYPE_FOLDERS[type];
+  if (!path.startsWith(`${folder}/`)) {
+    ctx.issues.push({
+      code: 'custom',
+      message: `A file of type "${type}" must be in "${folder}/"`,
+      input: path,
+      path: ['path'],
+    });
+  }
+}
+
+const sourceFile = z
+  .object({ path: filePath, type: fileType })
+  .check(checkTypeFolder);
+
+const builtFile = z
+  .object({ path: filePath, type: fileType, content: z.string() })
+  .check(checkTypeFolder);
+
+const registryDependency = z.string().check((ctx) => {
+  if (KEBAB_CASE.test(ctx.value) || isHttpUrl(ctx.value)) return;
+  ctx.issues.push({
+    code: 'custom',
+    message: 'Must be a kebab-case item name or an http(s) URL',
+    input: ctx.value,
+  });
+});
+
+const itemFields = {
+  name: itemName,
+  type: fileType,
+  title: z.string().min(1),
+  description: z.string().min(1),
+  dependencies: z
+    .array(
+      z
+        .string()
+        .regex(
+          NPM_DEPENDENCY,
+          'Must be an npm package name, with an optional version (name@1.0.2)',
+        ),
+    )
+    .optional(),
+  registryDependencies: z.array(registryDependency).optional(),
+};
+
+/** Item of the source index: files are paths, without content. */
+export const sourceItemSchema = z.object({
+  ...itemFields,
+  files: z.array(sourceFile).min(1),
+});
+
+/** Built item, as served by a registry: each file has its source in `content`. */
+export const builtItemSchema = z.object({
+  ...itemFields,
+  files: z.array(builtFile).min(1),
+});
+
+/** Source index, with items left unchecked: each item is validated on its own, so its error names it. */
+const sourceIndexShape = z.object({
+  name: z.string().min(1),
+  homepage: z.string().optional(),
+  items: z.array(z.unknown()),
+});
+
+export type SourceItem = z.infer<typeof sourceItemSchema>;
+export type BuiltItem = z.infer<typeof builtItemSchema>;
+export type BuiltFile = BuiltItem['files'][number];
+export interface SourceIndex {
+  name: string;
+  homepage?: string;
+  items: SourceItem[];
+}
+
+export function isHttpUrl(value: string): boolean {
+  if (!URL.canParse(value)) return false;
+  const { protocol } = new URL(value);
+  return protocol === 'http:' || protocol === 'https:';
+}
+
+function invalid(what: string, error: z.ZodError): CliError {
+  return new CliError(`Invalid ${what}:\n${z.prettifyError(error)}`);
+}
+
+/** Validates a built item. `source` (its URL or name) is named in the error. */
+export function parseBuiltItem(data: unknown, source: string): BuiltItem {
+  const result = builtItemSchema.safeParse(data);
+  if (!result.success) throw invalid(`item ${source}`, result.error);
+  return result.data;
+}
+
+/** Validates a source item. `source` (its name) is named in the error. */
+export function parseSourceItem(data: unknown, source: string): SourceItem {
+  const result = sourceItemSchema.safeParse(data);
+  if (!result.success) throw invalid(`item ${source}`, result.error);
+  return result.data;
+}
+
+/** Validates a source index (`registry.json`) and each of its items. `source` is its path. */
+export function parseSourceIndex(data: unknown, source: string): SourceIndex {
+  const result = sourceIndexShape.safeParse(data);
+  if (!result.success) throw invalid(`registry index ${source}`, result.error);
+  const items = result.data.items.map((item, index) => {
+    const name =
+      typeof item === 'object' &&
+      item !== null &&
+      'name' in item &&
+      typeof item.name === 'string'
+        ? `"${item.name}"`
+        : `items[${index}]`;
+    return parseSourceItem(item, `${name} in ${source}`);
+  });
+  return { ...result.data, items };
+}
