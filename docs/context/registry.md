@@ -84,7 +84,7 @@ nui-kit add https://registry.example.com/r/card.json
 ```
 
 - `init` writes `nitro-ui-kit.config.json` at the app root.
-- `add` also copies the kit items the component is built on. For example, `nui-kit add button` also adds `pressable` and `icon`.
+- `add` also copies the kit items the component is built on. For example, `nui-kit add button` also adds `pressable`, `base-text` and `text`.
 - If a file already exists, `add` asks before overwriting it.
 - `add` installs the item's npm dependencies with the package manager it detects in the app.
 
