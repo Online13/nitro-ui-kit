@@ -95,7 +95,7 @@ export function PinField() {
 }
 ```
 
-`ref` gives an `InputHandle`. Its `blur()` removes the focus from the field, which closes the keyboard. Here, pressing Search closes the keyboard, then runs the search:
+`ref` gives an `InputHandle`. Its `blur()` removes the focus from the field. Here, pressing Search removes the focus, then runs the search:
 
 ```tsx
 import { useRef, useState } from 'react';

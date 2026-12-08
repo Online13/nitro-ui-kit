@@ -1,13 +1,14 @@
 # docs
 
-This is an Astro application generated with [Create Fumadocs](https://github.com/fuma-nama/fumadocs).
+The documentation site of nitro-ui-kit, built with [Fumadocs](https://fumadocs.dev) on Astro. It also serves the registry: the built items are at `/r/<name>.json`.
 
-Run development server:
+Run the commands from the repository root.
 
 ```bash
-npm run dev
-# or
-pnpm dev
-# or
-yarn dev
+bun run docs dev         # start the site on a local server
+bun run registry:build   # build the registry items into apps/docs/public/r
+bun run docs build       # build the site into apps/docs/dist
+bun run docs deploy      # build the registry and the site, then deploy to Cloudflare
 ```
+
+The site is deployed by hand to [nitro-ui-kit.dev](https://nitro-ui-kit.dev). The conventions for writing pages are in [AGENTS.md](AGENTS.md).
