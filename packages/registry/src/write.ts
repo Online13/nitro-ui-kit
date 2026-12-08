@@ -8,6 +8,7 @@ import {
 import { dirname, join, posix } from 'node:path';
 import type { Config } from './config.ts';
 import { CliError } from './errors.ts';
+import { rewriteKitImports } from './imports.ts';
 import type { Prompter } from './prompts.ts';
 import type { ResolvedItem } from './resolve.ts';
 import { TYPE_FOLDERS, type BuiltFile } from './schema.ts';
@@ -20,7 +21,7 @@ export interface PlannedFile {
   file: BuiltFile;
   /** Target path, relative to the app root, with `/` separators. */
   target: string;
-  /** Content to write. */
+  /** Content to write: the file's source with `@kit/*` imports made relative. */
   content: string;
 }
 
@@ -36,19 +37,22 @@ export function targetPath(
   return posix.join(folders[file.type], rest);
 }
 
-/** The files of every resolved item, with their target. */
+/** The files of every resolved item, with their target and rewritten imports. */
 export function planFiles(
   resolved: ResolvedItem[],
   folders: Config['folders'],
 ): PlannedFile[] {
   return resolved.flatMap(({ item, requested }) =>
-    item.files.map((file) => ({
-      item: item.name,
-      requested,
-      file,
-      target: targetPath(file, folders),
-      content: file.content,
-    })),
+    item.files.map((file) => {
+      const target = targetPath(file, folders);
+      return {
+        item: item.name,
+        requested,
+        file,
+        target,
+        content: rewriteKitImports(file.content, target, folders),
+      };
+    }),
   );
 }
 
