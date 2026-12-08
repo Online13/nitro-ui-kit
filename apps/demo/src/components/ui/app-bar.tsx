@@ -62,20 +62,20 @@ export function AppBarBackButton({
   onPress,
   ...props
 }: AppBarBackButtonProps) {
-  const navigation = useNavigation();
   const source = icon ?? defaultBackIcon;
   if (source === undefined) {
     throw new Error(
       'AppBarBackButton needs an `icon` on Android: the kit ships no back image.',
     );
   }
-  return (
-    <IconButton
-      {...props}
-      icon={source}
-      onPress={onPress ?? (() => navigation.goBack())}
-    />
-  );
+  // useNavigation() throws outside a navigator, so it is only called when the app passes no onPress.
+  if (onPress === undefined) return <GoBackButton {...props} icon={source} />;
+  return <IconButton {...props} icon={source} onPress={onPress} />;
+}
+
+function GoBackButton(props: Omit<IconButtonProps, 'onPress'>) {
+  const navigation = useNavigation();
+  return <IconButton {...props} onPress={() => navigation.goBack()} />;
 }
 
 /** `Title` that fills the space between the back button and the actions. One line by default. */

@@ -1,4 +1,10 @@
-import { useImperativeHandle, useLayoutEffect, useRef, type Ref } from 'react';
+import {
+  useImperativeHandle,
+  useLayoutEffect,
+  useReducer,
+  useRef,
+  type Ref,
+} from 'react';
 import {
   Text as NativeText,
   TextInput,
@@ -39,6 +45,13 @@ export function Input({
   // The native field owns its text: it starts from `value`, and later values are pushed with
   // setText() only when they differ, so typing does not reset the caret.
   const initialValue = useRef(value);
+  // Text of the last change event. Each event also forces a render, so the sync below runs even
+  // when the app keeps `value` unchanged (a rejected or clamped edit) and React would skip it.
+  const eventText = useRef<string | null>(null);
+  const [changeCount, countChange] = useReducer(
+    (count: number) => count + 1,
+    0,
+  );
 
   useImperativeHandle(
     ref,
@@ -48,8 +61,13 @@ export function Input({
 
   useLayoutEffect(() => {
     const input = field.current;
-    if (input !== null && input.text !== value) input.setText(value);
-  }, [value]);
+    if (input === null || input.text === value) return;
+    // The user typed again before this render: the newer event brings its own sync.
+    if (eventText.current !== null && input.text !== eventText.current) return;
+    // During IME composition, NitroUI keeps the text and applies it when composition ends.
+    input.setText(value);
+    eventText.current = value;
+  }, [value, changeCount]);
 
   const hasError = error !== undefined && error !== '';
   const caption = typography.caption;
@@ -63,11 +81,12 @@ export function Input({
           gap: spacing.sm,
           height: sizes.hitTarget + spacing.xs,
           paddingHorizontal: spacing.md,
-          borderWidth: hasError ? sizes.hairline : undefined,
+          // Always a border, so the content does not move when an error shows.
+          borderWidth: sizes.hairline,
         }}
         style={{
           background: theme.muted,
-          borderColor: hasError ? theme.destructive : undefined,
+          borderColor: hasError ? theme.destructive : theme.muted,
           cornerRadius: radius.md,
           cornerCurve: 'continuous',
         }}
@@ -76,7 +95,11 @@ export function Input({
           ref={field}
           defaultValue={initialValue.current}
           placeholder={placeholder}
-          onTextChanged={(change) => onChangeText(change.text)}
+          onTextChanged={(change) => {
+            eventText.current = change.text;
+            onChangeText(change.text);
+            countChange();
+          }}
           layout={{ flex: 1, height: '100%' }}
         />
       </View>

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import {
   AnimationCurve,
   GestureRecognizerState,
@@ -10,7 +10,10 @@ import {
 import { motion } from '../../theme/theme';
 
 export interface PressableProps extends ViewProps {
-  /** Called when a press ends inside the view. */
+  /**
+   * Called when the finger lifts. On iOS a press that has begun ends wherever the finger lifts;
+   * on Android, moving more than 10 points cancels it, and `onPress` is not called.
+   */
   onPress?: () => void;
   /** Called with `true` on press-in, and `false` when the press ends or is cancelled. */
   onPressedChange?: (pressed: boolean) => void;
@@ -29,50 +32,67 @@ export function Pressable({
   gestureRecognizers,
   ...props
 }: PressableProps) {
-  // The recognizer is created once, so its callback reads the latest props from this ref.
+  // The recognizer callback reads the latest props from this ref.
   const handlers = useRef({ onPress, onPressedChange, pressScale });
   useLayoutEffect(() => {
     handlers.current = { onPress, onPressedChange, pressScale };
   });
 
-  const [recognizer] = useState(() => {
-    // A long press with no minimum duration reports `Began` on touch down, then `Ended` or
-    // `Cancelled`. A tap recognizer only reports the end, so it cannot show press-in feedback.
-    const press = new LongPressGestureRecognizer();
-    press.minimumPressDuration = 0;
-    press.onLongPress = ({ state }, view) => {
-      const current = handlers.current;
-      if (state === GestureRecognizerState.Began) {
-        animateScale(view, current.pressScale);
-        current.onPressedChange?.(true);
-      } else if (
-        state === GestureRecognizerState.Ended ||
-        state === GestureRecognizerState.Cancelled
-      ) {
-        animateScale(view, 1);
-        current.onPressedChange?.(false);
-        if (state === GestureRecognizerState.Ended) current.onPress?.();
-      }
-    };
-    return press;
-  });
+  // The recognizer is created in the same effect that disposes it, so a cleanup that does not
+  // unmount (Fast Refresh, StrictMode) is followed by a new recognizer, not a disposed one.
+  // A layout effect re-renders before paint, so the view gets the recognizer before it shows.
+  const [recognizer, setRecognizer] =
+    useState<LongPressGestureRecognizer | null>(null);
+  useLayoutEffect(() => {
+    const press = createPressRecognizer(handlers);
+    setRecognizer(press);
+    return () => press.dispose();
+  }, []);
 
   useLayoutEffect(() => {
-    recognizer.isEnabled = !disabled;
+    if (recognizer !== null) recognizer.isEnabled = !disabled;
   }, [recognizer, disabled]);
 
-  useEffect(() => () => recognizer.dispose(), [recognizer]);
+  const recognizers = recognizer === null ? [] : [recognizer];
 
   return (
     <View
       {...props}
       gestureRecognizers={
         gestureRecognizers === undefined
-          ? [recognizer]
-          : [recognizer, ...gestureRecognizers]
+          ? recognizers
+          : [...recognizers, ...gestureRecognizers]
       }
     />
   );
+}
+
+interface PressHandlers {
+  onPress?: () => void;
+  onPressedChange?: (pressed: boolean) => void;
+  pressScale: number;
+}
+
+function createPressRecognizer(handlers: { current: PressHandlers }) {
+  // A long press with no minimum duration reports `Began` on touch down, then `Ended` or
+  // `Cancelled`. A tap recognizer only reports the end, so it cannot show press-in feedback.
+  const press = new LongPressGestureRecognizer();
+  press.minimumPressDuration = 0;
+  press.onLongPress = ({ state }, view) => {
+    const current = handlers.current;
+    if (state === GestureRecognizerState.Began) {
+      animateScale(view, current.pressScale);
+      current.onPressedChange?.(true);
+    } else if (
+      state === GestureRecognizerState.Ended ||
+      state === GestureRecognizerState.Cancelled
+    ) {
+      animateScale(view, 1);
+      current.onPressedChange?.(false);
+      if (state === GestureRecognizerState.Ended) current.onPress?.();
+    }
+  };
+  return press;
 }
 
 function animateScale(view: ViewSpec, scale: number) {
