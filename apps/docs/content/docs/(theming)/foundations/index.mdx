@@ -46,7 +46,9 @@ The other tokens (`typography`, `spacing`, `radius`, `sizes`, `motion`) are cons
 
 ## `light` and `dark`
 
-The theme exports two `ThemeColors` objects with the same keys: `light` and `dark`. Both are typed as `ThemeColors`, so a key missing from one of them fails type-checking. See [Colors](/docs/foundations/colors) for every value.
+The theme exports two `ThemeColors` objects with the same keys: `light` and `dark`. Both are typed as `ThemeColors`, so a key missing from one of them fails type-checking.
+
+Neither writes a color value: each token points to an entry of the base palette, the only place in the theme where colors are written. See [Colors](/docs/foundations/colors) for the palette and every token.
 
 ## `useTheme()`
 
@@ -91,16 +93,16 @@ The choice lasts until the app process ends. The theme doesn't store it: to keep
 
 The theme file is yours, like every file the CLI copies. Edit it to fit your design:
 
-- Change a color in `light` and in `dark`. Every component that reads it follows.
+- Point a color token to another palette entry, in `light` and in `dark`. Every component that reads it follows.
+- Change or add a palette entry. A new color goes into the palette first, then a token points to it.
 - Change a constant, for example a step of `spacing`.
-- Add a color: add its key to `ThemeColors`, then give it a value in `light` and in `dark`.
+- Add a color token: add its key to `ThemeColors`, then point it to a palette entry in `light` and in `dark`.
 
 Keep the existing keys. Components read them by name, so a renamed or removed key breaks the components that use it.
 
 <Cards>
   <Card title="Colors" href="/docs/foundations/colors">
-    Every color token, its role, its light and dark values, and the components
-    that use it.
+    The base palette, and the color tokens that pick from it in light and dark.
   </Card>
   <Card title="Typography" href="/docs/foundations/typography">
     The type scale: size, line height and weight of each variant.
