@@ -573,3 +573,44 @@
 .kit-item-group > .kit-item + .kit-item {
   border-top: var(--kit-size-hairline) solid var(--kit-color-border);
 }
+
+/* ---------- AppBar ---------- */
+
+/*
+ * `AppBar` and its parts. The bar has no gap: the title starts at the edge of the back button.
+ * `kit-app-bar-title` takes the `kit-type-*` class of its `Title` size, and `data-centered`.
+ * `kit-app-bar-action` has no gap by default, `data-gap="sm"` for `layout={{ gap: spacing.sm }}`.
+ * The back button and the actions are `kit-icon-button`. `data-background="surface"` stands for
+ * `style={{ background: theme.surface }}`.
+ */
+.kit-app-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--kit-size-hit-target);
+  padding: 0 var(--kit-spacing-md);
+}
+.kit-app-bar[data-background='surface'] {
+  background: var(--kit-color-surface);
+}
+
+.kit-app-bar-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kit-app-bar-title[data-centered] {
+  text-align: center;
+}
+
+.kit-app-bar-action {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+.kit-app-bar-action[data-gap='sm'] {
+  gap: var(--kit-spacing-sm);
+}
