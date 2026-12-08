@@ -196,7 +196,7 @@ function SkeletonRow() {
         alignItems: 'center',
         gap: spacing.md,
         paddingHorizontal: spacing.lg,
-        paddingVertical: spacing.md + 2,
+        paddingVertical: spacing.md + spacing.xxs,
       }}
     >
       <Skeleton width={media} height={media} radius={radius.sm} />
