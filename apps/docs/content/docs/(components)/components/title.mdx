@@ -1,0 +1,79 @@
+---
+title: Title
+description: Headings in three sizes.
+---
+
+<PhonePreview>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-row" data-justify="between">
+      <span className="kit-type-large-title">Settings</span>
+      <span className="kit-type-caption" data-text-color="secondary">
+        large
+      </span>
+    </div>
+    <div className="kit-row" data-justify="between">
+      <span className="kit-type-title">Account</span>
+      <span className="kit-type-caption" data-text-color="secondary">
+        medium
+      </span>
+    </div>
+    <div className="kit-row" data-justify="between">
+      <span className="kit-type-heading">Notifications</span>
+      <span className="kit-type-caption" data-text-color="secondary">
+        small, the default
+      </span>
+    </div>
+    <div className="kit-row" data-justify="between">
+      <span className="kit-type-heading" data-text-color="accent">
+        What's new
+      </span>
+      <span className="kit-type-caption" data-text-color="secondary">
+        small, color accent
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+## Installation
+
+```bash
+npx nui-kit add title
+```
+
+Also copies: `base-text`.
+
+## Usage
+
+```tsx
+import { Title } from '../components/ui/title';
+```
+
+`size` picks a [typography](/docs/foundations/typography) variant: `large` is `largeTitle`, `medium` is `title`, `small` is `heading`.
+
+```tsx
+<Title size="large">Settings</Title>
+<Title size="medium">Account</Title>
+<Title>Notifications</Title>
+```
+
+`Title` is built on [BaseText](/docs/components/base-text), and takes its other props. The color is `primary` by default:
+
+```tsx
+<Title color="accent" numberOfLines={1}>
+  What's new
+</Title>
+```
+
+## Props
+
+`Title` takes every [BaseText](/docs/components/base-text) prop except `token`: `color`, `weight`, and the NitroUI `Text` props. And this one:
+
+| Prop   | Type                             | Default   | Description                                                                 |
+| ------ | -------------------------------- | --------- | --------------------------------------------------------------------------- |
+| `size` | `'large' \| 'medium' \| 'small'` | `'small'` | Size of the heading: `largeTitle`, `title` or `heading` typography variant. |
+
+## Related
+
+- [BaseText](/docs/components/base-text)
+- [Text](/docs/components/text)
+- [AppBar](/docs/components/app-bar)
