@@ -1,0 +1,29 @@
+---
+title: Colors
+description: Every color token, its role, its light and dark values, and the components that use it.
+---
+
+`ThemeColors` names colors by role, not by hue: a component asks for `border`, not for a gray. The theme gives each token a value in `light` and in `dark`, and `useTheme()` returns the set that matches the color scheme. See [Foundations](/docs/foundations) for how the theme works.
+
+<ColorTokens />
+
+Each swatch is drawn on the `background` of its scheme. `muted` is translucent, so it works on `background` and on `surface`.
+
+## Pairs
+
+Each emphasis color has an `on` color for the text and icons drawn on it: `primary` and `onPrimary`, `secondary` and `onSecondary`, `muted` and `onMuted`, `accent` and `onAccent`, `destructive` and `onDestructive`. When you change one color of a pair, check that the other still reads on it.
+
+`primary` is neutral: black in light, white in dark. `secondary` is gray. Both read as a background and as text on `background`, which `Button` needs for its `contained` and `ghost` variants.
+
+## Usage
+
+```tsx
+function Panel() {
+  const theme = useTheme();
+  return (
+    <View style={{ background: theme.surface, borderColor: theme.border }} />
+  );
+}
+```
+
+To change a color, edit its value in `light` and in `dark` in `src/theme/theme.ts`.

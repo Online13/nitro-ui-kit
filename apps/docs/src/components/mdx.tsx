@@ -1,10 +1,12 @@
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import { DocsBody } from 'fumadocs-ui/layouts/notebook/page';
 import type { MDXComponents } from 'mdx/types';
+import { ColorTokens } from '@/components/theme/color-tokens';
 
 export function getMDXComponents(components?: MDXComponents) {
   return {
     ...defaultMdxComponents,
+    ColorTokens,
     ...components,
   } satisfies MDXComponents;
 }

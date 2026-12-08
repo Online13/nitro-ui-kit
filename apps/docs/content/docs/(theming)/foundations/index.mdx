@@ -1,6 +1,105 @@
 ---
 title: Foundations
-description: Placeholder page.
+description: The theme every component reads, where it lives in your app, and how to change it.
 ---
 
-This page is a placeholder. Its content is not written yet.
+The theme holds the design tokens of the kit: colors in light and dark, typography, spacing, radius, sizes and motion. Components never hard-code these values. They read them from the theme, so a change to the theme reaches every component.
+
+## Where the theme lives
+
+The theme is one file, `theme.ts`. `nui-kit init` adds it to your app, in the `theme` folder of `nitro-ui-kit.config.json` (`src/theme` by default):
+
+```txt
+src/
+  theme/
+    theme.ts
+```
+
+Components import it through a relative path that the CLI writes when it copies them. Components don't list the theme as a dependency, so `nui-kit add` never asks to overwrite a theme you have changed.
+
+## The `Theme` contract
+
+Colors change with the color scheme. `ThemeColors` names them by role, and `Theme` is the type `useTheme()` returns:
+
+```ts title="src/theme/theme.ts"
+interface ThemeColors {
+  background: ColorValue; // screen background
+  surface: ColorValue; // cards and sheets on the background
+  text: ColorValue; // main text, icons by default
+  border: ColorValue; // borders and separators
+  primary: ColorValue; // main emphasis: primary Button background
+  onPrimary: ColorValue; // text and icons on `primary`
+  secondary: ColorValue; // second-level emphasis, next to `primary`
+  onSecondary: ColorValue; // text and icons on `secondary`
+  muted: ColorValue; // quiet fills: Skeleton, Input field, pressed Item
+  onMuted: ColorValue; // text on `muted`, and secondary text and captions
+  accent: ColorValue; // links and highlights
+  onAccent: ColorValue; // text and icons on `accent`
+  destructive: ColorValue; // destructive actions, Input error state
+  onDestructive: ColorValue; // text and icons on `destructive`
+}
+
+type Theme = ThemeColors;
+```
+
+The other tokens (`typography`, `spacing`, `radius`, `sizes`, `motion`) are constants: they are the same in light and dark, and you import them directly.
+
+## `light` and `dark`
+
+The theme exports two `ThemeColors` objects with the same keys: `light` and `dark`. Both are typed as `ThemeColors`, so a key missing from one of them fails type-checking. See [Colors](/docs/foundations/colors) for every value.
+
+## `useTheme()`
+
+`useTheme()` returns `light` or `dark`, from `useColorScheme()` of `nitro-ui-renderer`. The component re-renders when the color scheme changes.
+
+```tsx
+function Card({ children }: { children: ReactNode }) {
+  const theme = useTheme(); // light or dark colors, follows the color scheme
+  return (
+    <View
+      style={{
+        background: theme.surface,
+        borderColor: theme.border,
+        cornerRadius: radius.md,
+      }}
+      layout={{
+        padding: spacing.lg,
+        gap: spacing.sm,
+        borderWidth: sizes.hairline,
+      }}
+    >
+      {children}
+    </View>
+  );
+}
+```
+
+## `Appearance.setColorScheme()`
+
+By default the app follows the system color scheme. `Appearance.setColorScheme()` from `nitro-ui-renderer` forces one:
+
+```ts
+import { Appearance } from 'nitro-ui-renderer';
+
+// Force a color scheme, or go back to the system one.
+Appearance.setColorScheme('dark'); // 'light' | 'dark' | 'auto'
+```
+
+The choice lasts until the app process ends. The theme doesn't store it: to keep the user's choice across launches, store it in your app and call `Appearance.setColorScheme()` when the app starts.
+
+## Customizing the theme
+
+The theme file is yours, like every file the CLI copies. Edit it to fit your design:
+
+- Change a color in `light` and in `dark`. Every component that reads it follows.
+- Change a constant, for example a step of `spacing`.
+- Add a color: add its key to `ThemeColors`, then give it a value in `light` and in `dark`.
+
+Keep the existing keys. Components read them by name, so a renamed or removed key breaks the components that use it.
+
+<Cards>
+  <Card title="Colors" href="/docs/foundations/colors">
+    Every color token, its role, its light and dark values, and the components
+    that use it.
+  </Card>
+</Cards>
