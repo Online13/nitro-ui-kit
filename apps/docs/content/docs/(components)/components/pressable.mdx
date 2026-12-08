@@ -1,0 +1,114 @@
+---
+title: Pressable
+description: The base of anything tappable, with press feedback and a disabled state.
+---
+
+<PhonePreview>
+  <div className="kit-body" data-gap="md">
+    <div className="kit-pressable kit-row" data-justify="between">
+      <span>Open</span>
+      <span className="kit-type-caption" data-text-color="secondary">
+        At rest
+      </span>
+    </div>
+    <div className="kit-pressable kit-row" data-justify="between" data-pressed>
+      <span>Open</span>
+      <span className="kit-type-caption" data-text-color="secondary">
+        Pressed
+      </span>
+    </div>
+    <div
+      className="kit-pressable kit-row"
+      data-justify="between"
+      data-scale="none"
+      data-pressed
+    >
+      <span>Select</span>
+      <span className="kit-type-caption" data-text-color="secondary">
+        Pressed, pressScale 1
+      </span>
+    </div>
+    <div
+      className="kit-pressable kit-row"
+      data-justify="between"
+      data-scale="none"
+      data-disabled
+    >
+      <span>Select</span>
+      <span className="kit-type-caption" data-text-color="secondary">
+        Disabled
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+## Installation
+
+```bash
+npx nui-kit add pressable
+```
+
+Also copies: no other kit item.
+
+## Usage
+
+```tsx
+import { Pressable } from '../components/ui/pressable';
+```
+
+`Pressable` is a NitroUI `View` that handles presses. It draws nothing of its own: in the preview, the border and the text are the content of each example. While pressed, the view scales to `pressScale`, ease-out, in `motion.press` seconds. The default scale is `motion.pressScale` (`0.95`). See [Motion](/docs/foundations/motion).
+
+```tsx
+<Pressable onPress={openPhoto} layout={{ padding: spacing.lg }}>
+  <Text>Open</Text>
+</Pressable>
+```
+
+`onPressedChange` reports press-in and press-out. Use it to draw your own pressed look, and pass `pressScale={1}` to turn the scale off:
+
+```tsx
+interface SelectRowProps {
+  enabled: boolean;
+  onSelect: () => void;
+}
+
+function SelectRow({ enabled, onSelect }: SelectRowProps) {
+  const theme = useTheme();
+  const [pressed, setPressed] = useState(false);
+  return (
+    <Pressable
+      onPress={onSelect}
+      onPressedChange={setPressed}
+      pressScale={1}
+      disabled={!enabled}
+      layout={{ padding: spacing.lg }}
+      style={{ background: pressed ? theme.muted : undefined }}
+    >
+      <Text>Select</Text>
+    </Pressable>
+  );
+}
+```
+
+`disabled` stops press handling, with no change of look. The component built on `Pressable` draws the disabled state: `Button` and `IconButton` lower their opacity.
+
+`onPress` is called when the finger lifts. On iOS, a press that has begun ends wherever the finger lifts, so `onPress` is called even after the finger moves outside the view. On Android, moving more than 10 points cancels the press, and `onPress` is not called. In both cases, `onPressedChange` is called with `false`.
+
+## Props
+
+`Pressable` takes every `View` prop (`layout`, `style`, children), and these:
+
+| Prop                 | Type                         | Default                      | Description                                                                      |
+| -------------------- | ---------------------------- | ---------------------------- | -------------------------------------------------------------------------------- |
+| `onPress`            | `() => void`                 |                              | Called when the finger lifts, if the press was not cancelled.                    |
+| `onPressedChange`    | `(pressed: boolean) => void` |                              | Called with `true` on press-in, and `false` when the press ends or is cancelled. |
+| `disabled`           | `boolean`                    | `false`                      | Stops handling presses. No disabled look.                                        |
+| `pressScale`         | `number`                     | `motion.pressScale` (`0.95`) | Scale of the view while pressed. `1` turns the scale off.                        |
+| `gestureRecognizers` | `GestureRecognizer[]`        |                              | Other recognizers of the view. They are added after the press recognizer.        |
+
+## Related
+
+- [IconButton](/docs/components/icon-button)
+- [Button](/docs/components/button)
+- [Chip](/docs/components/chip)
+- [Item](/docs/components/item)
