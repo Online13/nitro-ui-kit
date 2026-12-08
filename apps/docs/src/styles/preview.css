@@ -316,6 +316,367 @@
   border-color: var(--kit-color-text);
   background: var(--kit-color-text);
   color: var(--kit-color-background);
+/* ---------- Icon ---------- */
+
+/*
+ * `Icon`: an inline SVG on a 24 grid, drawn in `currentColor`. The other component previews
+ * draw their icons with it too. `sizes.icon` by default, `data-size` for the other sizes the
+ * previews use. Theme `text` by default, `data-color` with a theme color name for another tint.
+ * A component that sets its own content color (`kit-button`) makes its icons inherit it.
+ */
+.kit-icon {
+  display: inline-flex;
+  flex: none;
+  width: var(--kit-size-icon);
+  height: var(--kit-size-icon);
+  color: var(--kit-color-text);
+}
+
+.kit-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.kit-icon[data-size='16'] {
+  width: calc(var(--kit-size-icon) - var(--kit-spacing-sm));
+  height: calc(var(--kit-size-icon) - var(--kit-spacing-sm));
+}
+.kit-icon[data-size='20'] {
+  width: calc(var(--kit-size-icon) - var(--kit-spacing-xs));
+  height: calc(var(--kit-size-icon) - var(--kit-spacing-xs));
+}
+.kit-icon[data-size='32'] {
+  width: calc(var(--kit-size-icon) + var(--kit-spacing-sm));
+  height: calc(var(--kit-size-icon) + var(--kit-spacing-sm));
+}
+
+.kit-icon[data-color='onMuted'] {
+  color: var(--kit-color-on-muted);
+}
+.kit-icon[data-color='accent'] {
+  color: var(--kit-color-accent);
+}
+.kit-icon[data-color='destructive'] {
+  color: var(--kit-color-destructive);
+}
+.kit-icon[data-color='onPrimary'] {
+  color: var(--kit-color-on-primary);
+/* Pressable */
+
+/*
+ * Pressable draws nothing: the hairline border shows the bounds of the pressed view. While
+ * pressed, the view scales to `motion.pressScale` (0.95) in `motion.press` (0.15 s), ease-out.
+ * The theme has no `--kit-*` variable for motion, so the two values are written here.
+ */
+.kit-pressable {
+  padding: var(--kit-spacing-md) var(--kit-spacing-lg);
+  border: var(--kit-size-hairline) solid var(--kit-color-border);
+  border-radius: var(--kit-radius-md);
+  transition: transform 0.15s ease-out;
+}
+
+.kit-pressable:not([data-scale='none'])[data-pressed],
+.kit-pressable:not([data-scale='none'], [data-disabled]):active {
+  transform: scale(0.95);
+}
+
+/* `pressScale={1}`, with a `muted` background drawn from `onPressedChange`. */
+.kit-pressable[data-scale='none'][data-pressed],
+.kit-pressable[data-scale='none']:not([data-disabled]):active {
+  background: var(--kit-color-muted);
+}
+
+/* BaseText */
+
+/* `weight="semibold"`: overrides the weight of the variant. 600 is `semibold` in CSS. */
+.kit-base-text[data-weight='semibold'] {
+  font-weight: 600;
+}
+
+/* A background behind the `on*` and `inverse` colors, to show them as they are used. */
+.kit-base-text-on {
+  padding: var(--kit-spacing-xs) var(--kit-spacing-sm);
+  border-radius: var(--kit-radius-sm);
+}
+
+.kit-base-text-on[data-on='accent'] {
+  background: var(--kit-color-accent);
+}
+
+.kit-base-text-on[data-on='primary'] {
+  background: var(--kit-color-primary);
+}
+
+.kit-base-text-on[data-on='text'] {
+  background: var(--kit-color-text);
+}
+
+/* ---------- IconButton ---------- */
+
+/*
+ * `IconButton`: a `kit-icon` centered in a square of `sizes.hitTarget`. `data-background` with a
+ * theme color name draws the round background, `data-disabled` the disabled opacity.
+ * `data-outline` is not part of the component: it outlines the square to show its size.
+ */
+.kit-icon-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--kit-size-hit-target);
+  height: var(--kit-size-hit-target);
+}
+
+.kit-icon-button[data-background] {
+  border-radius: calc(var(--kit-size-hit-target) / 2);
+}
+.kit-icon-button[data-background='primary'] {
+  background: var(--kit-color-primary);
+}
+.kit-icon-button[data-background='muted'] {
+  background: var(--kit-color-muted);
+}
+
+.kit-icon-button[data-disabled] {
+  opacity: var(--kit-opacity-disabled);
+}
+
+.kit-icon-button[data-outline] {
+  outline: var(--kit-size-hairline) dashed var(--kit-color-on-muted);
+}
+
+/* ---------- Button ---------- */
+
+/*
+ * `Button`: `data-variant` (`fill` by default, `contained`, `ghost`), `data-color` (`primary` by
+ * default, `secondary`, `destructive`), `data-size` (`normal` by default, `small`, `big`) and
+ * `data-disabled`. The label is a plain `span`. Icons are `kit-icon`, in the content color and
+ * the icon size of the button size. `kit-button-spinner` holds three `span` dots.
+ */
+.kit-button {
+  --kit-button-main: var(--kit-color-primary);
+  --kit-button-on: var(--kit-color-on-primary);
+  --kit-button-icon: calc(var(--kit-size-icon) - var(--kit-spacing-xs));
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kit-spacing-sm);
+  height: var(--kit-size-hit-target);
+  padding: 0 var(--kit-spacing-lg);
+  border-radius: var(--kit-radius-sm);
+  background: var(--kit-button-main);
+  color: var(--kit-button-on);
+  font-size: var(--kit-type-body-strong-size);
+  line-height: var(--kit-type-body-strong-line);
+  /* ButtonText is semibold. */
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.kit-button[data-color='secondary'] {
+  --kit-button-main: var(--kit-color-secondary);
+  --kit-button-on: var(--kit-color-on-secondary);
+}
+.kit-button[data-color='destructive'] {
+  --kit-button-main: var(--kit-color-destructive);
+  --kit-button-on: var(--kit-color-on-destructive);
+}
+
+.kit-button[data-variant='contained'] {
+  border: var(--kit-size-hairline) solid var(--kit-button-main);
+  background: none;
+  color: var(--kit-button-main);
+}
+.kit-button[data-variant='ghost'] {
+  background: none;
+  color: var(--kit-button-main);
+}
+
+.kit-button[data-size='small'] {
+  --kit-button-icon: calc(var(--kit-size-icon) - var(--kit-spacing-sm));
+  height: calc(var(--kit-size-hit-target) - var(--kit-spacing-md));
+  padding: 0 var(--kit-spacing-md);
+}
+.kit-button[data-size='big'] {
+  --kit-button-icon: var(--kit-size-icon);
+  height: calc(var(--kit-size-hit-target) + var(--kit-spacing-sm));
+  padding: 0 var(--kit-spacing-xl);
+}
+
+.kit-button[data-disabled] {
+  opacity: var(--kit-opacity-disabled);
+}
+
+/* `layout={{ flex: 1 }}`. */
+.kit-button[data-flex] {
+  flex: 1;
+}
+
+.kit-button .kit-icon {
+  width: var(--kit-button-icon);
+  height: var(--kit-button-icon);
+  color: inherit;
+}
+
+/* Three dots as wide as the icon, each a quarter of it. They pulse in turn over `motion.pulse`. */
+.kit-button-spinner {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--kit-button-icon);
+  height: var(--kit-button-icon);
+}
+
+.kit-button-spinner > span {
+  width: calc(var(--kit-button-icon) / 4);
+  height: calc(var(--kit-button-icon) / 4);
+  border-radius: 50%;
+  background: currentColor;
+  /* `motion.pulseOpacity`. */
+  opacity: 0.5;
+  animation: kit-button-dot 0.8s ease-in-out infinite;
+}
+.kit-button-spinner > span:nth-child(2) {
+  animation-delay: calc(0.8s / 3);
+}
+.kit-button-spinner > span:nth-child(3) {
+  animation-delay: calc(0.8s * 2 / 3);
+}
+
+@keyframes kit-button-dot {
+  0%,
+  66.7%,
+  100% {
+    opacity: 0.5;
+  }
+  33.3% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-button-spinner > span {
+    animation: none;
+  }
+}
+
+/* ---------- Item ---------- */
+
+/*
+ * `Item` and its parts. `data-pressed` on `kit-item` draws the pressed background.
+ * `kit-item-media` takes `data-variant` (`icon`, `image`), and none for `default`. An image is
+ * drawn as `kit-item-image`, a gradient between two theme colors that stands for a picture.
+ * Separators of `kit-item-group` are a top border on each item after the first.
+ */
+.kit-item {
+  display: flex;
+  align-items: center;
+  gap: var(--kit-spacing-md);
+  padding: calc(var(--kit-spacing-md) + var(--kit-spacing-xxs))
+    var(--kit-spacing-lg);
+}
+
+.kit-item[data-pressed] {
+  background: var(--kit-color-muted);
+}
+
+.kit-item-media {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+.kit-item-media[data-variant='icon'] {
+  width: calc(var(--kit-size-hit-target) - var(--kit-spacing-xs));
+  height: calc(var(--kit-size-hit-target) - var(--kit-spacing-xs));
+  border-radius: var(--kit-radius-sm);
+  background: var(--kit-color-muted);
+}
+.kit-item-media[data-variant='image'] {
+  width: var(--kit-size-hit-target);
+  height: var(--kit-size-hit-target);
+  overflow: hidden;
+  border-radius: var(--kit-radius-sm);
+}
+
+.kit-item-image {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    var(--kit-color-accent),
+    var(--kit-color-secondary)
+  );
+}
+
+.kit-item-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--kit-spacing-xxs);
+  min-width: 0;
+}
+
+.kit-item-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.kit-item-group {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--kit-size-hairline) solid var(--kit-color-border);
+  border-radius: var(--kit-radius-md);
+}
+
+.kit-item-group > .kit-item + .kit-item {
+  border-top: var(--kit-size-hairline) solid var(--kit-color-border);
+}
+
+/* ---------- AppBar ---------- */
+
+/*
+ * `AppBar` and its parts. The bar has no gap: the title starts at the edge of the back button.
+ * `kit-app-bar-title` takes the `kit-type-*` class of its `Title` size, and `data-centered`.
+ * `kit-app-bar-action` has no gap by default, `data-gap="sm"` for `layout={{ gap: spacing.sm }}`.
+ * The back button and the actions are `kit-icon-button`. `data-background="surface"` stands for
+ * `style={{ background: theme.surface }}`.
+ */
+.kit-app-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--kit-size-hit-target);
+  padding: 0 var(--kit-spacing-md);
+}
+.kit-app-bar[data-background='surface'] {
+  background: var(--kit-color-surface);
+}
+
+.kit-app-bar-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kit-app-bar-title[data-centered] {
+  text-align: center;
+}
+
+.kit-app-bar-action {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+.kit-app-bar-action[data-gap='sm'] {
+  gap: var(--kit-spacing-sm);
 }
 
 /* ---------- Input ---------- */
