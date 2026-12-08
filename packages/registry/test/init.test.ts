@@ -99,12 +99,25 @@ describe('nui-kit init', () => {
     });
   });
 
-  test('--yes overwrites an existing config without asking', () => {
+  test('--yes keeps a valid existing config as it is', () => {
+    const app = tempDir();
+    const text = `${JSON.stringify({
+      registry: 'http://localhost:4321/r',
+      folders: { component: 'app/ui', hook: 'app/hooks', theme: 'app/theme' },
+    })}\n`;
+    writeFileSync(join(app, CONFIG_FILE), text);
+    const result = runCli(['init', '-y'], { cwd: app });
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain(`Kept the existing ${CONFIG_FILE}`);
+    expect(readFileSync(join(app, CONFIG_FILE), 'utf8')).toBe(text);
+  });
+
+  test('--yes replaces an invalid config with the defaults', () => {
     const app = tempDir();
     writeFileSync(join(app, CONFIG_FILE), '{}');
     const result = runCli(['init', '-y'], { cwd: app });
     expect(result.status).toBe(0);
-    expect(result.stdout).toContain('overwriting it (--yes)');
+    expect(result.stdout).toContain('is not valid: replacing it (--yes)');
     expect(readJson(join(app, CONFIG_FILE))).toEqual(DEFAULT_CONFIG);
   });
 
@@ -112,6 +125,92 @@ describe('nui-kit init', () => {
     const result = runCli(['init', 'button'], { cwd: tempDir() });
     expect(result.status).toBe(1);
     expect(result.stdout + result.stderr).toContain('takes no arguments');
+  });
+});
+
+describe('nui-kit init --registry', () => {
+  const registry = 'http://localhost:4321/r';
+  const custom = {
+    registry: 'https://other.dev/r',
+    folders: { component: 'app/ui', hook: 'app/hooks', theme: 'app/theme' },
+  };
+
+  test('sets the registry of a new config', () => {
+    const app = tempDir();
+    const result = runCli(['init', '--yes', '--registry', registry], {
+      cwd: app,
+    });
+    expect(result.status).toBe(0);
+    expect(readJson(join(app, CONFIG_FILE))).toEqual({
+      ...DEFAULT_CONFIG,
+      registry,
+    });
+  });
+
+  test('with --yes, replaces the registry of an existing config and keeps its folders', () => {
+    const app = tempDir();
+    writeFileSync(join(app, CONFIG_FILE), JSON.stringify(custom));
+    const result = runCli(['init', '-y', '--registry', registry], {
+      cwd: app,
+    });
+    expect(result.status).toBe(0);
+    expect(readJson(join(app, CONFIG_FILE))).toEqual({ ...custom, registry });
+  });
+
+  test('replaces the registry when the user keeps the existing config', async () => {
+    const app = tempDir();
+    writeFileSync(join(app, CONFIG_FILE), JSON.stringify(custom));
+    const prompter = scriptedPrompter([false]);
+    expect(
+      await run(['init', '--registry', registry], { cwd: app, prompter }),
+    ).toBe(0);
+    expect(readJson(join(app, CONFIG_FILE))).toEqual({ ...custom, registry });
+  });
+
+  test('is written when the user overwrites the existing config', async () => {
+    const app = tempDir();
+    writeFileSync(join(app, CONFIG_FILE), JSON.stringify(custom));
+    const prompter = scriptedPrompter([true, 'ui', 'hooks', 'theme']);
+    expect(
+      await run(['init', '--registry', registry], { cwd: app, prompter }),
+    ).toBe(0);
+    expect(readJson(join(app, CONFIG_FILE))).toEqual({
+      registry,
+      folders: { component: 'ui', hook: 'hooks', theme: 'theme' },
+    });
+  });
+
+  test('without the flag, the existing registry is kept', () => {
+    const app = tempDir();
+    writeFileSync(join(app, CONFIG_FILE), JSON.stringify(custom));
+    runCli(['init', '-y'], { cwd: app });
+    expect(readJson(join(app, CONFIG_FILE))).toEqual(custom);
+  });
+
+  test.each(['localhost:4321/r', 'file:///tmp/r', 'not a url'])(
+    'rejects %p like the config field, and writes nothing',
+    (value) => {
+      const app = tempDir();
+      const result = runCli(['init', '--yes', '--registry', value], {
+        cwd: app,
+      });
+      expect(result.status).toBe(1);
+      expect(result.stdout + result.stderr).toContain(
+        `Invalid --registry "${value}"`,
+      );
+      expect(result.stdout + result.stderr).toContain('Must be an http(s) URL');
+      expect(existsSync(join(app, CONFIG_FILE))).toBe(false);
+    },
+  );
+
+  test('is refused by other commands', () => {
+    const result = runCli(['add', 'button', '--registry', registry], {
+      cwd: tempDir(),
+    });
+    expect(result.status).toBe(1);
+    expect(result.stdout + result.stderr).toContain(
+      '--registry is an option of nui-kit init.',
+    );
   });
 });
 

@@ -123,6 +123,13 @@ nui-kit add https://registry.example.com/r/card.json
 | `registry` | Base URL of the default registry. `add <name>` fetches `<registry>/<name>.json`. Defaults to `https://nitro-ui-kit.dev/r`. Point it at a local docs server to test registry changes.               |
 | `folders`  | Target folder for each file type, relative to the app root and inside it (no `..`). One key per file type (`component`, `hook`, `theme`). Defaults: `src/components/ui`, `src/hooks`, `src/theme`. |
 
+When the config already exists:
+
+- `nui-kit init` asks whether to overwrite it. Yes asks the folders again; No keeps it.
+- `nui-kit init --yes` keeps a valid config as it is, folders and registry included. It writes the default folders only when there is no config or it is invalid.
+
+`nui-kit init --registry <url>` sets the `registry` written to the config, so an app can start on a local or third-party registry without editing the file. The URL is validated like the `registry` field (http or https). An explicit `--registry` replaces the registry of an existing config, whether the config is kept or overwritten; without the flag, the existing registry is kept, else the default.
+
 There is no import alias. NitroUI does not document support for TypeScript path aliases, so the CLI writes relative imports, which work in every app.
 
 ## How `add` works
