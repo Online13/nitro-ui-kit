@@ -18,15 +18,16 @@ export interface CliResult {
 }
 
 /**
- * Runs the CLI on Node, as users run it, in `cwd`. Asynchronous, so a registry
+ * Runs the CLI on Node, as users run it, in `cwd`. `entry` defaults to the source
+ * entry, `src/index.ts`. Asynchronous, so a registry
  * served by the test process keeps answering.
  */
 export function runCli(
   args: string[],
-  options: { cwd?: string; env?: Record<string, string> } = {},
+  options: { cwd?: string; env?: Record<string, string>; entry?: string } = {},
 ): Promise<CliResult> {
   return new Promise((resolve, reject) => {
-    const child = spawn('node', [ENTRY, ...args], {
+    const child = spawn('node', [options.entry ?? ENTRY, ...args], {
       cwd: options.cwd ?? tmpdir(),
       env: { ...process.env, ...options.env },
       stdio: ['ignore', 'pipe', 'pipe'],
