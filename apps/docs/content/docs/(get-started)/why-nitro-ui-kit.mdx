@@ -13,11 +13,11 @@ npx nui-kit add button
 
 This writes `src/components/ui/button.tsx`, and the files of the kit items `Button` is built on, such as `pressable.tsx`. There is no runtime npm package to depend on or upgrade. When you need a new variant or a different press feedback, you edit `button.tsx` the way you edit the rest of your app.
 
-The kit can change without breaking you. A breaking change in the kit reaches your app only when `nui-kit add` writes a file you already have: when you add that component again, or add a component built on it. When a file already exists, `add` asks before it overwrites it, unless you pass `--yes`.
+The kit can change without breaking you. A breaking change in the kit reaches your app only if you run `nui-kit add` again for that component: adding a component built on it keeps the files you already have. When you add a component again, `add` asks before it overwrites its existing files, unless you pass `--yes`.
 
 ## Built for NitroUI
 
-Every component is TypeScript and React built on NitroUI primitives: `View`, `Text`, `TextInput`, gesture recognizers and animations. The kit's own code has no native code. A component can depend on a NitroUI package that has some: `AppBar` uses `nitro-ui-navigation`, which `nui-kit add app-bar` installs with it.
+Every component is TypeScript and React built on NitroUI primitives: `View`, `Text`, `TextInput`, `Image`, gesture recognizers and animations. The kit's own code has no native code. A component can depend on a NitroUI package that has some: `AppBar` uses `nitro-ui-navigation`, which `nui-kit add app-bar` installs with it.
 
 When a component needs something NitroUI does not expose, the component waits for NitroUI or is dropped. It does not ship a native workaround.
 
