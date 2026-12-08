@@ -58,6 +58,15 @@
       "files": [{ "path": "components/text.tsx", "type": "component" }],
       "dependencies": [],
       "registryDependencies": ["base-text"]
+    },
+    {
+      "name": "icon-button",
+      "type": "component",
+      "title": "IconButton",
+      "description": "Tappable icon, with an optional round background.",
+      "files": [{ "path": "components/icon-button.tsx", "type": "component" }],
+      "dependencies": [],
+      "registryDependencies": ["pressable", "icon"]
     }
   ]
 }
