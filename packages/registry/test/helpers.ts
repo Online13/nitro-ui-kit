@@ -119,15 +119,20 @@ export const DEFAULT_FOLDERS = {
   theme: 'src/theme',
 };
 
-/** A temp app with a `package.json` and a config that points at `registry`. */
+/**
+ * A temp app with a `package.json` and a config that points at `registry`. The
+ * `package.json` lists the npm dependency of the fixture kit by default, so `add`
+ * installs nothing.
+ */
 export function createApp(
   registry: string,
   folders: Record<string, string> = DEFAULT_FOLDERS,
+  dependencies: Record<string, string> = { 'fixture-color': '1.0.0' },
 ): string {
   const app = tempDir('nui-kit-app-');
   writeFileSync(
     join(app, 'package.json'),
-    JSON.stringify({ name: 'app', dependencies: {} }, null, 2),
+    JSON.stringify({ name: 'app', dependencies }, null, 2),
   );
   writeFileSync(
     join(app, CONFIG_FILE),

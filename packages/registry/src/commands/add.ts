@@ -2,7 +2,13 @@ import { intro, log, outro, spinner } from '@clack/prompts';
 import type { CommandContext } from '../cli.ts';
 import { readConfig } from '../config.ts';
 import { CliError } from '../errors.ts';
-import { resolveItems } from '../resolve.ts';
+import {
+  detectPackageManager,
+  installCommand,
+  missingDependencies,
+  runInstall,
+} from '../install.ts';
+import { resolveItems, type ResolvedItem } from '../resolve.ts';
 import { planFiles, writeFiles, type WriteResult } from '../write.ts';
 
 export async function add({
@@ -35,6 +41,7 @@ export async function add({
   const planned = planFiles(resolved, config.folders);
   const result = await writeFiles(planned, { cwd, yes, prompter });
   logWriteResult(result);
+  await installDependencies(resolved, cwd);
 
   outro('Done.');
 }
@@ -62,6 +69,21 @@ export function logWriteResult({
       )}\nTo update one, add its item by name: nui-kit add <item>`,
     );
   }
+}
+
+/** Installs the npm dependencies of the resolved items that the app does not list yet, in one command. */
+export async function installDependencies(
+  resolved: ResolvedItem[],
+  cwd: string,
+): Promise<void> {
+  const packages = missingDependencies(resolved, cwd);
+  if (packages.length === 0) return;
+  const command = installCommand(detectPackageManager(cwd), packages);
+  log.step(
+    `Installing dependencies: ${[command.command, ...command.args].join(' ')}`,
+  );
+  await runInstall(command, cwd);
+  log.success(`Installed ${packages.join(', ')}`);
 }
 
 function plural(count: number, noun: string): string {
