@@ -80,7 +80,7 @@ export const light: ThemeColors = {
   secondary: palette.gray[700],
   onSecondary: palette.white,
   muted: palette.gray[100],
-  onMuted: palette.gray[600],
+  onMuted: palette.gray[700],
   accent: palette.blue[500],
   onAccent: palette.white,
   destructive: palette.red[500],
