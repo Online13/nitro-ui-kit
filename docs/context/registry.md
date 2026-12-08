@@ -53,22 +53,35 @@ Built item (`r/button.json`):
 }
 ```
 
-| Field                  | Required | Meaning                                                                                                               |
-| ---------------------- | -------- | --------------------------------------------------------------------------------------------------------------------- |
-| `name`                 | yes      | Item id, kebab-case. Used in `nui-kit add <name>`.                                                                    |
-| `type`                 | yes      | `component` or `hook`.                                                                                                |
-| `title`                | yes      | Display name.                                                                                                         |
-| `description`          | yes      | One-line summary.                                                                                                     |
-| `files[]`              | yes      | `path`, and `type` (`component` or `hook`), which picks the target folder from the config. Built items add `content`. |
-| `dependencies`         | no       | npm packages, with an optional version (`name@1.0.2`).                                                                |
-| `registryDependencies` | no       | Other items: a bare name (same registry) or a URL to a built item.                                                    |
+| Field                  | Required | Meaning                                                                                                                        |
+| ---------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `name`                 | yes      | Item id, kebab-case. Used in `nui-kit add <name>`.                                                                             |
+| `type`                 | yes      | `component`, `hook` or `theme`.                                                                                                |
+| `title`                | yes      | Display name.                                                                                                                  |
+| `description`          | yes      | One-line summary.                                                                                                              |
+| `files[]`              | yes      | `path`, and `type` (`component`, `hook` or `theme`), which picks the target folder from the config. Built items add `content`. |
+| `dependencies`         | no       | npm packages, with an optional version (`name@1.0.2`).                                                                         |
+| `registryDependencies` | no       | Other items: a bare name (same registry) or a URL to a built item.                                                             |
+
+## Theme
+
+The kit theme holds the tokens every component reads. It is a registry item like the others, with three differences:
+
+- Its item `type` and file `type` are `theme`, so its files go to their own target folder, `folders.theme` in the config.
+- Its name is `theme`, and its files live in `packages/kit/theme/`. Components import it with the `@kit/theme/<file>` prefix (see [Rewrite imports](#3-rewrite-imports)).
+- `nui-kit init` always adds it. Components do not list it in `registryDependencies`, so `add` never asks to overwrite a theme the app has customized. The build step accepts `@kit/theme/*` imports without that entry.
+
+## CLI runtime
+
+- The CLI runs on Node, so it works with every package manager: `npx nui-kit`, `pnpm dlx nui-kit`, `yarn dlx nui-kit`, `bunx nui-kit`. The CLI source uses no Bun-only APIs.
+- Prompts and terminal output use [`@clack/prompts`](https://www.npmjs.com/package/@clack/prompts), for an experience like framework CLIs.
 
 ## CLI usage
 
 The CLI binary is `nui-kit`. In a NitroUI app, the user runs:
 
 ```bash
-# Set up the kit: writes the config (target folders)
+# Set up the kit: writes the config (target folders) and adds the theme
 nui-kit init
 
 # Add a component from the default registry
@@ -81,7 +94,7 @@ nui-kit add button chip input
 nui-kit add https://registry.example.com/r/card.json
 ```
 
-- `init` writes `nitro-ui-kit.config.json` at the app root.
+- `init` writes `nitro-ui-kit.config.json` at the app root, then adds the [theme](#theme) to `folders.theme`.
 - `add` also copies the kit items the component is built on. For example, `nui-kit add button` also adds `pressable`, `base-text` and `text`.
 - If a file already exists, `add` asks before overwriting it.
 - `add` installs the item's npm dependencies with the package manager it detects in the app.
@@ -95,7 +108,8 @@ nui-kit add https://registry.example.com/r/card.json
   "registry": "https://nitro-ui-kit.dev/r",
   "folders": {
     "component": "src/components/ui",
-    "hook": "src/hooks"
+    "hook": "src/hooks",
+    "theme": "src/theme"
   }
 }
 ```
@@ -103,7 +117,7 @@ nui-kit add https://registry.example.com/r/card.json
 | Field      | Meaning                                                                                                                                                                              |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `registry` | Base URL of the default registry. `add <name>` fetches `<registry>/<name>.json`. Defaults to `https://nitro-ui-kit.dev/r`. Point it at a local docs server to test registry changes. |
-| `folders`  | Target folder for each file type, relative to the app root. One key per file type (`component`, `hook`).                                                                             |
+| `folders`  | Target folder for each file type, relative to the app root. One key per file type (`component`, `hook`, `theme`). Defaults: `src/components/ui`, `src/hooks`, `src/theme`.           |
 
 There is no import alias. NitroUI does not document support for TypeScript path aliases, so the CLI writes relative imports, which work in every app.
 
@@ -126,7 +140,7 @@ There is no import alias. NitroUI does not document support for TypeScript path 
 
 ### 3. Rewrite imports
 
-Registry sources import other registry files through a fixed prefix: `@kit/<type folder>/<file>`, without extension. For example:
+Registry sources import other registry files through a fixed prefix: `@kit/<type folder>/<file>`, without extension. The type folders are `components` (file type `component`), `hooks` (`hook`) and `theme` (`theme`). For example:
 
 ```ts
 import { Pressable } from '@kit/components/pressable';
