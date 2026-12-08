@@ -29,7 +29,7 @@
   },
   "scripts": {
     "build": "bun build src/index.ts --target=node --outfile=dist/index.js",
-    "prepublishOnly": "bun run build",
+    "prepack": "bun run build",
     "start": "node src/index.ts",
     "registry:build": "node src/build-registry.ts",
     "test": "bun test",

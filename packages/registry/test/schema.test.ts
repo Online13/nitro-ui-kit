@@ -98,11 +98,45 @@ describe('built item', () => {
   });
 
   test('rejects invalid npm dependencies', () => {
-    for (const dependency of ['--global', 'a b', 'UPPER', '']) {
+    for (const dependency of [
+      '--global',
+      'a b',
+      'UPPER',
+      '',
+      // Shell metacharacters in the version: cmd.exe or sh would interpret them.
+      'bar@1|whoami',
+      'baz@$(id)',
+      'foo@>=1',
+      'foo@<2',
+      'foo@1&calc',
+      'foo@1;ls',
+      'foo@"1"',
+      "foo@'1'",
+      'foo@`id`',
+      'foo@%PATH%',
+      'foo@1\\',
+    ]) {
       expect(() =>
         parseBuiltItem({ ...builtItem, dependencies: [dependency] }, URL),
       ).toThrow('at dependencies[0]');
     }
+  });
+
+  test('accepts versions, ranges and tags', () => {
+    const dependencies = [
+      'react',
+      'react@18.3.1',
+      'react@^18.0.0',
+      'react@~18.2',
+      'react@18.x',
+      'react@*',
+      'react@latest',
+      '@scope/pkg@2.0.0-beta.1',
+      'pkg@1.0.0+build.5',
+    ];
+    expect(
+      parseBuiltItem({ ...builtItem, dependencies }, URL).dependencies,
+    ).toEqual(dependencies);
   });
 
   test('rejects invalid registry dependencies', () => {

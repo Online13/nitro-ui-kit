@@ -13,9 +13,15 @@ export const TYPE_FOLDERS: Record<FileType, string> = {
 };
 
 const KEBAB_CASE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-/** npm package name, with an optional version or range after `@`. */
+/**
+ * npm package name, with an optional version after `@`: an exact version, a `^`, `~`
+ * or `x` range, or a dist-tag (`1.0.2`, `^1.2.0`, `~1.2`, `1.x`, `latest`,
+ * `2.0.0-beta.1`). Comparison ranges (`>=1`), `||`, aliases and URLs are not
+ * accepted: the version must not contain shell metacharacters, since a third-party
+ * registry controls it and it ends up on the package manager's command line.
+ */
 const NPM_DEPENDENCY =
-  /^(?:@[a-z0-9~][a-z0-9-._~]*\/)?[a-z0-9~][a-z0-9-._~]*(?:@[^\s@]+)?$/;
+  /^(?:@[a-z0-9~][a-z0-9-._~]*\/)?[a-z0-9~][a-z0-9-._~]*(?:@[A-Za-z0-9.^~*+_-]+)?$/;
 
 const itemName = z.string().regex(KEBAB_CASE, 'Must be kebab-case');
 const fileType = z.enum(FILE_TYPES);
@@ -94,7 +100,7 @@ const itemFields = {
         .string()
         .regex(
           NPM_DEPENDENCY,
-          'Must be an npm package name, with an optional version (name@1.0.2)',
+          'Must be an npm package name, with an optional version, range (^, ~, x) or tag (name@1.0.2)',
         ),
     )
     .optional(),
