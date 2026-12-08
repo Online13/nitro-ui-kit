@@ -9,7 +9,7 @@
     "preview": "astro preview",
     "start": "astro dev",
     "typecheck": "astro sync && tsc --noEmit",
-    "deploy": "bun run build && wrangler deploy",
+    "deploy": "bun run --cwd ../.. registry:build && bun run build && wrangler deploy",
     "astro": "astro"
   },
   "dependencies": {
