@@ -3,8 +3,14 @@ import type { CommandContext } from '../cli.ts';
 import { readConfig } from '../config.ts';
 import { CliError } from '../errors.ts';
 import { resolveItems } from '../resolve.ts';
+import { planFiles, writeFiles, type WriteResult } from '../write.ts';
 
-export async function add({ cwd, args }: CommandContext): Promise<void> {
+export async function add({
+  cwd,
+  args,
+  yes,
+  prompter,
+}: CommandContext): Promise<void> {
   intro('nui-kit add');
   if (args.length === 0) {
     throw new CliError('Name at least one item: nui-kit add <item...>');
@@ -21,11 +27,31 @@ export async function add({ cwd, args }: CommandContext): Promise<void> {
     throw error;
   }
   progress.stop(
-    `Resolved ${resolved.length} ${resolved.length === 1 ? 'item' : 'items'}: ${resolved
+    `Resolved ${plural(resolved.length, 'item')}: ${resolved
       .map(({ item }) => item.name)
       .join(', ')}`,
   );
 
-  log.info('Writing files is not implemented yet.');
+  const planned = planFiles(resolved, config.folders);
+  const result = await writeFiles(planned, { cwd, yes, prompter });
+  logWriteResult(result);
+
   outro('Done.');
+}
+
+export function logWriteResult({ written, skipped, unchanged }: WriteResult) {
+  const list = (paths: string[]) => paths.map((path) => `  ${path}`).join('\n');
+  if (written.length > 0) {
+    log.success(`Wrote ${plural(written.length, 'file')}:\n${list(written)}`);
+  }
+  if (unchanged.length > 0) {
+    log.info(`Already up to date:\n${list(unchanged)}`);
+  }
+  if (skipped.length > 0) {
+    log.warn(`Skipped (kept your version):\n${list(skipped)}`);
+  }
+}
+
+function plural(count: number, noun: string): string {
+  return `${count} ${noun}${count === 1 ? '' : 's'}`;
 }

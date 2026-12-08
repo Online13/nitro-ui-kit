@@ -140,7 +140,9 @@ There is no import alias. NitroUI does not document support for TypeScript path 
 
 - Each file goes to `folders[file.type]`, keeping the path that follows the type folder. `components/button.tsx` goes to `src/components/ui/button.tsx`.
 - Two items that write the same target path stop the command.
-- An existing file triggers a prompt: overwrite or skip. `--yes` overwrites without asking.
+- An existing file triggers a prompt: overwrite or skip. `--yes` overwrites without asking. Every question is asked before the first write.
+- An existing file that already has the same content is left as it is, without a question.
+- Without a terminal and without `--yes`, an existing file stops the command before any write, with the list of existing files.
 
 ### 3. Rewrite imports
 
