@@ -1,5 +1,13 @@
 {
   "title": "Get Started",
   "root": true,
-  "pages": ["index", "why-nitro-ui-kit", "roadmap"]
+  "pages": [
+    "index",
+    "why-nitro-ui-kit",
+    "getting-started",
+    "roadmap",
+    "---CLI---",
+    "cli",
+    "configuration"
+  ]
 }
