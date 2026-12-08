@@ -299,3 +299,21 @@
 /* ---------- Components ---------- */
 
 /* Each component page adds the classes of its component below. */
+
+/* ---------- Chip ---------- */
+
+/* Unselected: no background, `border` border, `primary` label. `data-selected`: the selected look. */
+.kit-chip {
+  display: inline-flex;
+  flex: none;
+  padding: var(--kit-spacing-sm) var(--kit-spacing-lg);
+  border: var(--kit-size-hairline) solid var(--kit-color-border);
+  border-radius: var(--kit-radius-sm);
+  color: var(--kit-color-text);
+}
+
+.kit-chip[data-selected] {
+  border-color: var(--kit-color-text);
+  background: var(--kit-color-text);
+  color: var(--kit-color-background);
+}
