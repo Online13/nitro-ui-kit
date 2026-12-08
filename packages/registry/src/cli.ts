@@ -16,9 +16,11 @@ Usage:
   nui-kit add <item...>  Add items by name or URL, with their dependencies
 
 Options:
-  -y, --yes      Skip prompts: use the default folders, overwrite existing files
-  -h, --help     Show this help
-  -v, --version  Show the version
+  -y, --yes         Skip prompts: keep an existing config (or use the defaults),
+                    overwrite existing files
+  --registry <url>  init: registry URL to write in the config
+  -h, --help        Show this help
+  -v, --version     Show the version
 `;
 
 export interface CommandContext {
@@ -28,6 +30,8 @@ export interface CommandContext {
   args: string[];
   /** `--yes`: no prompts, defaults and overwrites. */
   yes: boolean;
+  /** `--registry <url>`, an option of `init`. */
+  registry?: string;
   prompter: Prompter;
   /** Fetches registry items. Tests replace it. */
   fetch: Fetch;
@@ -54,6 +58,7 @@ export async function run(
         help: { type: 'boolean', short: 'h' },
         version: { type: 'boolean', short: 'v' },
         yes: { type: 'boolean', short: 'y' },
+        registry: { type: 'string' },
       },
       allowPositionals: true,
     });
@@ -76,7 +81,18 @@ export async function run(
       );
     }
 
-    await command({ cwd, args, yes: values.yes ?? false, prompter, fetch });
+    if (values.registry !== undefined && name !== 'init') {
+      throw new CliError('--registry is an option of nui-kit init.');
+    }
+
+    await command({
+      cwd,
+      args,
+      yes: values.yes ?? false,
+      registry: values.registry,
+      prompter,
+      fetch,
+    });
     return 0;
   } catch (error) {
     cancel(errorMessage(error));
