@@ -67,6 +67,15 @@
       "files": [{ "path": "components/icon-button.tsx", "type": "component" }],
       "dependencies": [],
       "registryDependencies": ["pressable", "icon"]
+    },
+    {
+      "name": "button",
+      "type": "component",
+      "title": "Button",
+      "description": "Action button with variants, colors and sizes. Composed of ButtonText, ButtonIcon and ButtonSpinner.",
+      "files": [{ "path": "components/button.tsx", "type": "component" }],
+      "dependencies": [],
+      "registryDependencies": ["pressable", "text", "icon"]
     }
   ]
 }

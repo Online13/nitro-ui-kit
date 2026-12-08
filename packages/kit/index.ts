@@ -8,3 +8,4 @@ export * from './components/icon';
 export * from './components/title';
 export * from './components/text';
 export * from './components/icon-button';
+export * from './components/button';
