@@ -8,3 +8,76 @@ This site is built with [Fumadocs](https://fumadocs.dev) on Astro. The APIs and 
 - Changing the theme and colors: https://fumadocs.dev/docs/ui/theme.md
 - Upgrading Fumadocs: https://fumadocs.dev/docs/astro/upgrade.md
 - Other tasks: https://fumadocs.dev/llms.txt lists every docs page.
+
+# Kit theme values
+
+`src/lib/kit-theme.ts` holds the values of the kit theme (`packages/kit/theme/theme.ts`): the palette, the color tokens as palette entries, and the constant tokens. The Theming pages and the previews read it. The docs don't import the kit source: when the theme changes, update this file, and the code blocks of the Theming pages that quote `theme.ts`.
+
+The site's own colors are the `--color-fd-*` variables of `src/styles/global.css`. They are not kit colors: keep the two apart.
+
+# Component pages
+
+Every component page follows the same template. The [Components introduction](<content/docs/(components)/components/index.mdx>) describes it to readers.
+
+- File: `content/docs/(components)/components/<name>.mdx`, where `<name>` is the registry item name (`button`, `base-text`). URL: `/docs/components/<name>`.
+- Sidebar: add `<name>` to `pages` in `content/docs/(components)/components/meta.json`, in the order of the Components table of the introduction. A page left out of `pages` does not show in the sidebar.
+- Content: from the final body of the component issue. Do not document a prop or a behavior the issue doesn't have.
+
+````mdx
+---
+title: <Component>
+description: <One sentence: what the component is for.>
+---
+
+<PhonePreview>
+  <div className="kit-body">{/* the mockup: variants and states */}</div>
+</PhonePreview>
+
+## Installation
+
+```bash
+npx nui-kit add <name>
+```
+
+Also copies: `<item>`, `<item>`.
+
+## Usage
+
+```tsx
+import { <Component> } from '../components/ui/<name>';
+```
+
+## Props
+
+| Prop     | Type     | Default   | Description     |
+| -------- | -------- | --------- | --------------- |
+| `<prop>` | `<type>` | `<value>` | <What it does.> |
+
+## Related
+
+- [<Component>](/docs/components/<name>)
+````
+
+- **Preview**: `PhonePreview` (`src/components/preview/phone-preview.tsx`) draws a phone frame with a light / dark toggle. Props: `view` (`top`, `bottom` or `full`, default `top`) and `align` (`start`, `center`, `end`). Its content is HTML with the `kit-*` classes of `src/styles/preview.css`, in points. MDX uses `className`, not `class`.
+- **Installation**: the `nui-kit add` command, then every kit item it also copies (its `registryDependencies`, and theirs). The theme is not listed: `nui-kit init` adds it.
+- **Usage**: one or more code examples. The import path depends on the app: write it relative to a screen in `src/`.
+- **Props**: a Markdown table written by hand, with `Prop`, `Type`, `Default` and `Description` columns. Escape `|` in types as `\|`.
+- **Related**: the components it is built on or often used with.
+
+## Preview CSS
+
+`src/styles/preview.css` has the frame and the classes every component shares. `PhonePreview` sets the kit theme as CSS variables on the preview root, for the scheme of its toggle (`src/components/preview/variables.ts`):
+
+| Variable                                        | Example                          |
+| ----------------------------------------------- | -------------------------------- |
+| `--kit-palette-<entry>`                         | `--kit-palette-gray-900`         |
+| `--kit-color-<token>`                           | `--kit-color-on-primary`         |
+| `--kit-spacing-<key>`                           | `--kit-spacing-md` (`12px`)      |
+| `--kit-radius-<key>`                            | `--kit-radius-sm` (`12px`)       |
+| `--kit-size-<key>`                              | `--kit-size-hit-target`          |
+| `--kit-opacity-<key>`                           | `--kit-opacity-disabled` (`0.4`) |
+| `--kit-type-<variant>-size`, `-line`, `-weight` | `--kit-type-body-strong-size`    |
+
+Shared classes: `kit-body` (screen padding), `kit-stack` and `kit-row` (with `data-gap` set to a `spacing` key, `data-wrap`, `data-justify="between"`), `kit-grow`, `kit-fill`, `kit-surface`, `kit-separator`, one `kit-type-<variant>` class per typography variant, and `data-text-color` with a `BaseText` color name.
+
+A component page adds the classes of its component at the end of `preview.css`, under a comment with the component name, named `kit-<component>` (`kit-button`, with `data-*` attributes for variants and states). They read only `--kit-*` variables: no color value, and no `--color-fd-*`.

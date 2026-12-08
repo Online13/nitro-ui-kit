@@ -1,0 +1,36 @@
+---
+title: Introduction
+description: A component kit for NitroUI apps. The nui-kit CLI copies each component's source code into your app.
+---
+
+nitro-ui-kit is a set of components for [NitroUI](https://nitro-ui.com) apps, distributed the way shadcn/ui is. You don't install it as a package. The `nui-kit` CLI copies the TypeScript source of each component you ask for into your app, and from then on the code is yours.
+
+```bash
+npx nui-kit init
+npx nui-kit add button
+```
+
+`init` sets up the kit in your app. `add` then writes `button.tsx` into your app, along with the kit items `Button` is built on. Open the file and change it like any other file in your project.
+
+<Callout title="Alpha">
+  nitro-ui-kit is in alpha, like NitroUI itself. The CLI, the registry item
+  format and the components can change in breaking ways between releases. The
+  kit targets NitroUI `0.4`.
+</Callout>
+
+## What the docs cover
+
+- **Get Started**: why the kit is built this way, and the roadmap.
+- **Components**: how the components are built and how to read a component page. Each component will have its own page, with a preview, the install command, usage and props.
+- **Theming**: the tokens every component reads (colors, typography, spacing, radius, sizes, opacity, motion), in light and dark.
+- **Agent**: not written yet.
+
+<Cards>
+  <Card title="Why nitro-ui-kit" href="/docs/why-nitro-ui-kit">
+    Copying source instead of installing a package, and when that is the wrong
+    choice.
+  </Card>
+  <Card title="Roadmap" href="/docs/roadmap">
+    What comes first, and what comes later.
+  </Card>
+</Cards>

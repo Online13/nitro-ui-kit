@@ -1,0 +1,45 @@
+---
+title: Roadmap
+description: What comes first, and what comes later.
+---
+
+nitro-ui-kit is in alpha. The work is tracked in the [GitHub issues](https://github.com/Online13/nitro-ui-kit/issues) of the repository.
+
+## CLI
+
+The `nui-kit` CLI, published to npm. Its version follows NitroUI: `0.4.x` targets NitroUI `0.4`.
+
+- Registry item format and schema validation.
+- Build step that turns the kit sources into the JSON items the CLI downloads, served by this site at `/r`.
+- `init`: write `nitro-ui-kit.config.json` in the app (registry URL, target folders) and add the kit theme.
+- `add <name>`: copy an item and the kit items it is built on, rewrite its imports to relative paths, and install its npm dependencies.
+- `add <url>`: copy an item from a third-party registry that uses the same format.
+
+## First set of components
+
+| Component    | Built on                                           |
+| ------------ | -------------------------------------------------- |
+| `Pressable`  | `View` + `LongPressGestureRecognizer` + animations |
+| `BaseText`   | `Text`                                             |
+| `Icon`       | `Image`                                            |
+| `Title`      | `BaseText`                                         |
+| `Text`       | `BaseText`                                         |
+| `IconButton` | `Pressable` + `Icon`                               |
+| `Button`     | `Pressable` + `Icon`                               |
+| `Chip`       | `Pressable` + `Text`                               |
+| `ChipGroup`  | `Chip`                                             |
+| `Item`       | `Pressable` + `Text`                               |
+| `Input`      | `TextInput`                                        |
+| `AppBar`     | `Title` + `IconButton`                             |
+| `Skeleton`   | `View` + animations                                |
+
+Each component ships with a page in these docs and is used in the demo app.
+
+## Theme
+
+The design tokens every component reads, in light and dark: colors, typography, spacing, radius, sizes, opacity and motion. `nui-kit init` adds the theme to the app, and the app can change it.
+
+## Later
+
+- **Agent skills**: skills for coding agents, shipped with the kit. Scope to be decided.
+- **GitHub registries**: publish a registry from a GitHub repository, without serving JSON.

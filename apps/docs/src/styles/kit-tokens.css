@@ -1,0 +1,31 @@
+/*
+ * Animations of the Motion page (`MotionPreview`), driven by the kit theme `motion` values that
+ * the component passes as variables. Independent of the site theme (`--color-fd-*`).
+ */
+
+/* Press: scale to `pressScale` in `press` seconds, ease-out, as `Pressable` does. */
+.kit-motion-press {
+  cursor: pointer;
+  transition: transform var(--kit-press) ease-out;
+}
+
+.kit-motion-press:active {
+  transform: scale(var(--kit-press-scale));
+}
+
+/* Pulse: the opacity goes from 1 to `pulseOpacity` and back, `pulse` seconds each way, as `Skeleton` does. */
+.kit-motion-pulse {
+  animation: kit-pulse var(--kit-pulse) ease-in-out infinite alternate;
+}
+
+@keyframes kit-pulse {
+  to {
+    opacity: var(--kit-pulse-opacity);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-motion-pulse {
+    animation: none;
+  }
+}

@@ -1,0 +1,45 @@
+---
+title: Spacing
+description: Padding, margins and gaps.
+---
+
+`spacing` sets padding, margins and gaps, in points. The steps are the same in light and dark. `screen` is the horizontal padding of a screen.
+
+<SpacingScale />
+
+```ts title="src/theme/theme.ts"
+const spacing = {
+  xxs: 2,
+  xs: 4,
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 24,
+  xxl: 32,
+  /** Horizontal padding of a screen. */
+  screen: 16,
+};
+```
+
+## Usage
+
+```tsx
+<View layout={{ paddingHorizontal: spacing.screen, gap: spacing.sm }}>
+  {children}
+</View>
+```
+
+Components also derive sizes from these steps and [sizes](/docs/foundations/sizes). For example, a small `Button` is `sizes.hitTarget - spacing.md` (32) high.
+
+## Used by
+
+| Key      | Components                                                                                                                                                                                                                                       |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `xxs`    | `Item` vertical padding (`spacing.md + spacing.xxs`). `ItemContent` gap between title and description.                                                                                                                                           |
+| `xs`     | `Input`: space between the field and the error message, field height (`sizes.hitTarget + spacing.xs`). `ItemMedia` `variant="icon"` size (`sizes.hitTarget - spacing.xs`). `ButtonIcon` size of a `normal` `Button` (`sizes.icon - spacing.xs`). |
+| `sm`     | `Button` gap, `big` height (`sizes.hitTarget + spacing.sm`), and `ButtonIcon` size of a `small` `Button` (`sizes.icon - spacing.sm`). `Chip` vertical padding. `ChipGroup` gap. `Input` field gap.                                               |
+| `md`     | `Button` `small` height (`sizes.hitTarget - spacing.md`) and horizontal padding. `Item` gap and vertical padding (`spacing.md + spacing.xxs`). `Input` horizontal padding of the field and of the error message. `AppBar` horizontal padding.    |
+| `lg`     | `Button` `normal` horizontal padding. `Chip` horizontal padding. `Item` horizontal padding.                                                                                                                                                      |
+| `xl`     | `Button` `big` horizontal padding.                                                                                                                                                                                                               |
+| `xxl`    | No component of the first set.                                                                                                                                                                                                                   |
+| `screen` | No component of the first set. App screens.                                                                                                                                                                                                      |

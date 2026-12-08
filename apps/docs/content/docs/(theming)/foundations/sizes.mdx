@@ -1,0 +1,40 @@
+---
+title: Sizes
+description: Tappable size, icon size and the border width.
+---
+
+`sizes` holds the sizes that are not spacing, in points. The values are the same in light and dark.
+
+- `hitTarget` is the smallest size a tappable element should have.
+- `icon` is the default size of an `Icon`.
+- `hairline` is the width of borders and separators.
+
+<SizesScale />
+
+```ts title="src/theme/theme.ts"
+const sizes = {
+  /** Smallest tappable size. */
+  hitTarget: 44,
+  /** Default Icon size. */
+  icon: 24,
+  /** Borders and separators. */
+  hairline: 1,
+};
+```
+
+## Usage
+
+```tsx
+<View
+  style={{ borderColor: theme.border }}
+  layout={{ minHeight: sizes.hitTarget, borderWidth: sizes.hairline }}
+/>
+```
+
+## Used by
+
+| Key         | Components                                                                                                                |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `hitTarget` | `IconButton` size. `Button` heights. `ItemMedia` `icon` and `image` sizes. `Input` field height. `AppBar` minimum height. |
+| `icon`      | `Icon` default size. `ButtonIcon` sizes, and the width of `ButtonSpinner`.                                                |
+| `hairline`  | `Button` `contained` border. `Chip` border. `ItemGroup` border and separators. `Input` field border.                      |

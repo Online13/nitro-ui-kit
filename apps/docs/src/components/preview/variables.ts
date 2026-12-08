@@ -1,0 +1,62 @@
+import {
+  colorTokens,
+  cssFontWeight,
+  opacity,
+  palette,
+  paletteColor,
+  radius,
+  sizes,
+  spacing,
+  typography,
+} from '@/lib/kit-theme';
+
+export type Scheme = 'light' | 'dark';
+
+const kebab = (value: string) =>
+  value.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+
+function paletteVariables(): Record<string, string> {
+  const variables: Record<string, string> = {};
+  for (const [name, value] of Object.entries(palette)) {
+    if (typeof value === 'string') variables[`--kit-palette-${name}`] = value;
+    else
+      for (const [step, color] of Object.entries(value))
+        variables[`--kit-palette-${name}-${step}`] = color;
+  }
+  return variables;
+}
+
+/**
+ * The kit theme as CSS variables, for the previews of `preview.css`. Colors are the tokens of
+ * `scheme`; the other groups are the same in both schemes.
+ *
+ * - `--kit-palette-<entry>`: `--kit-palette-gray-900`
+ * - `--kit-color-<token>`: `--kit-color-on-primary`
+ * - `--kit-spacing-<key>`, `--kit-radius-<key>`, `--kit-size-<key>`: in px
+ * - `--kit-opacity-<key>`: a number, `--kit-opacity-disabled`
+ * - `--kit-type-<variant>-size`, `-line`, `-weight`
+ *
+ * They are set on the preview root only, so they never mix with the site's `--color-fd-*`.
+ */
+export function previewVariables(scheme: Scheme): Record<string, string> {
+  const variables = paletteVariables();
+  for (const token of colorTokens)
+    variables[`--kit-color-${kebab(token.name)}`] = paletteColor(token[scheme]);
+  for (const [key, value] of Object.entries(spacing))
+    variables[`--kit-spacing-${key}`] = `${value}px`;
+  for (const [key, value] of Object.entries(radius))
+    variables[`--kit-radius-${key}`] = `${value}px`;
+  for (const [key, value] of Object.entries(sizes))
+    variables[`--kit-size-${kebab(key)}`] = `${value}px`;
+  for (const [key, value] of Object.entries(opacity))
+    variables[`--kit-opacity-${kebab(key)}`] = String(value);
+  for (const [variant, style] of Object.entries(typography)) {
+    const name = kebab(variant);
+    variables[`--kit-type-${name}-size`] = `${style.fontSize}px`;
+    variables[`--kit-type-${name}-line`] = `${style.lineHeight}px`;
+    variables[`--kit-type-${name}-weight`] = String(
+      cssFontWeight[style.fontWeight],
+    );
+  }
+  return variables;
+}
