@@ -15,7 +15,7 @@ export type AppBarBackButtonProps = Omit<
   IconButtonProps,
   'icon' | 'onPress'
 > & {
-  /** Default: the back icon (`chevron.backward` SF Symbol on iOS). Required on Android. */
+  /** Default: the back icon (`chevron.backward` SF Symbol on iOS). On Android, no `icon` renders nothing. */
   icon?: IconSource;
   /** Default: `navigation.goBack()`. */
   onPress?: () => void;
@@ -27,6 +27,8 @@ export type AppBarTitleProps = TitleProps & {
 };
 
 export type AppBarActionProps = ViewProps;
+
+let warnedMissingIcon = false;
 
 /** The kit ships no image, so only iOS has a default back icon: an SF Symbol. */
 const defaultBackIcon = Platform.select<IconSource | undefined, undefined>({
@@ -64,9 +66,14 @@ export function AppBarBackButton({
 }: AppBarBackButtonProps) {
   const source = icon ?? defaultBackIcon;
   if (source === undefined) {
-    throw new Error(
-      'AppBarBackButton needs an `icon` on Android: the kit ships no back image.',
-    );
+    // Android without `icon`: nothing to show. Warn once in development builds.
+    if (__DEV__ && !warnedMissingIcon) {
+      warnedMissingIcon = true;
+      console.warn(
+        'AppBarBackButton needs an `icon` on Android: the kit ships no back image, so it renders nothing.',
+      );
+    }
+    return null;
   }
   // useNavigation() throws outside a navigator, so it is only called when the app passes no onPress.
   if (onPress === undefined) return <GoBackButton {...props} icon={source} />;
