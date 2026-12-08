@@ -498,3 +498,78 @@
     animation: none;
   }
 }
+
+/* ---------- Item ---------- */
+
+/*
+ * `Item` and its parts. `data-pressed` on `kit-item` draws the pressed background.
+ * `kit-item-media` takes `data-variant` (`icon`, `image`), and none for `default`. An image is
+ * drawn as `kit-item-image`, a gradient between two theme colors that stands for a picture.
+ * Separators of `kit-item-group` are a top border on each item after the first.
+ */
+.kit-item {
+  display: flex;
+  align-items: center;
+  gap: var(--kit-spacing-md);
+  padding: calc(var(--kit-spacing-md) + var(--kit-spacing-xxs))
+    var(--kit-spacing-lg);
+}
+
+.kit-item[data-pressed] {
+  background: var(--kit-color-muted);
+}
+
+.kit-item-media {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+.kit-item-media[data-variant='icon'] {
+  width: calc(var(--kit-size-hit-target) - var(--kit-spacing-xs));
+  height: calc(var(--kit-size-hit-target) - var(--kit-spacing-xs));
+  border-radius: var(--kit-radius-sm);
+  background: var(--kit-color-muted);
+}
+.kit-item-media[data-variant='image'] {
+  width: var(--kit-size-hit-target);
+  height: var(--kit-size-hit-target);
+  overflow: hidden;
+  border-radius: var(--kit-radius-sm);
+}
+
+.kit-item-image {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    var(--kit-color-accent),
+    var(--kit-color-secondary)
+  );
+}
+
+.kit-item-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--kit-spacing-xxs);
+  min-width: 0;
+}
+
+.kit-item-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.kit-item-group {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--kit-size-hairline) solid var(--kit-color-border);
+  border-radius: var(--kit-radius-md);
+}
+
+.kit-item-group > .kit-item + .kit-item {
+  border-top: var(--kit-size-hairline) solid var(--kit-color-border);
+}
