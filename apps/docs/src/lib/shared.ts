@@ -1,15 +1,16 @@
 import { createGetUrl } from 'fumadocs-core/source';
 
-export const appName = 'Astro';
+export const appName = 'nitro-ui-kit';
 export const docsRoute = '/docs';
 export const docsImageRoute = '/og/docs';
 
-// fill this with your actual GitHub info, for example:
 export const gitConfig = {
-  user: 'fuma-nama',
-  repo: 'fumadocs',
+  user: 'Online13',
+  repo: 'nitro-ui-kit',
   branch: 'main',
 };
+
+export const githubUrl = `https://github.com/${gitConfig.user}/${gitConfig.repo}`;
 
 const getImageUrl = createGetUrl(docsImageRoute);
 

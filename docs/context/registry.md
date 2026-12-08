@@ -25,9 +25,7 @@ Source index:
       "type": "component",
       "title": "Button",
       "description": "Action button with variants and sizes.",
-      "files": [
-        { "path": "components/button.tsx", "type": "component" }
-      ],
+      "files": [{ "path": "components/button.tsx", "type": "component" }],
       "dependencies": [],
       "registryDependencies": ["pressable", "text"]
     }
@@ -55,15 +53,15 @@ Built item (`r/button.json`):
 }
 ```
 
-| Field | Required | Meaning |
-|---|---|---|
-| `name` | yes | Item id, kebab-case. Used in `nui-kit add <name>`. |
-| `type` | yes | `component` or `hook`. |
-| `title` | yes | Display name. |
-| `description` | yes | One-line summary. |
-| `files[]` | yes | `path`, and `type` (`component` or `hook`), which picks the target folder from the config. Built items add `content`. |
-| `dependencies` | no | npm packages, with an optional version (`name@1.0.2`). |
-| `registryDependencies` | no | Other items: a bare name (same registry) or a URL to a built item. |
+| Field                  | Required | Meaning                                                                                                               |
+| ---------------------- | -------- | --------------------------------------------------------------------------------------------------------------------- |
+| `name`                 | yes      | Item id, kebab-case. Used in `nui-kit add <name>`.                                                                    |
+| `type`                 | yes      | `component` or `hook`.                                                                                                |
+| `title`                | yes      | Display name.                                                                                                         |
+| `description`          | yes      | One-line summary.                                                                                                     |
+| `files[]`              | yes      | `path`, and `type` (`component` or `hook`), which picks the target folder from the config. Built items add `content`. |
+| `dependencies`         | no       | npm packages, with an optional version (`name@1.0.2`).                                                                |
+| `registryDependencies` | no       | Other items: a bare name (same registry) or a URL to a built item.                                                    |
 
 ## CLI usage
 
@@ -102,10 +100,10 @@ nui-kit add https://registry.example.com/r/card.json
 }
 ```
 
-| Field | Meaning |
-|---|---|
+| Field      | Meaning                                                                                                                                                                              |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `registry` | Base URL of the default registry. `add <name>` fetches `<registry>/<name>.json`. Defaults to `https://nitro-ui-kit.dev/r`. Point it at a local docs server to test registry changes. |
-| `folders` | Target folder for each file type, relative to the app root. One key per file type (`component`, `hook`). |
+| `folders`  | Target folder for each file type, relative to the app root. One key per file type (`component`, `hook`).                                                                             |
 
 There is no import alias. NitroUI does not document support for TypeScript path aliases, so the CLI writes relative imports, which work in every app.
 
@@ -131,8 +129,8 @@ There is no import alias. NitroUI does not document support for TypeScript path 
 Registry sources import other registry files through a fixed prefix: `@kit/<type folder>/<file>`, without extension. For example:
 
 ```ts
-import { Pressable } from "@kit/components/pressable"
-import { usePress } from "@kit/hooks/use-press"
+import { Pressable } from '@kit/components/pressable';
+import { usePress } from '@kit/hooks/use-press';
 ```
 
 - In `packages/kit`, `tsconfig.json` maps `@kit/*` to `./*`, so the sources type-check as they are.

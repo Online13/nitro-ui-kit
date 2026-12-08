@@ -4,7 +4,7 @@
 
 nitro-ui-kit is a component kit for [NitroUI](https://nitro-ui.com) apps, distributed the way shadcn/ui is: a CLI copies component source code into the app, and the app owns that code from then on.
 
->nitro-ui-kit is in alpha, like NitroUI itself. The CLI, the registry item format and the components can change in breaking ways between releases. The kit targets the NitroUI version pinned in `apps/demo` (currently `0.4.0`).
+> nitro-ui-kit is in alpha, like NitroUI itself. The CLI, the registry item format and the components can change in breaking ways between releases. The kit targets the NitroUI version pinned in `apps/demo` (currently `0.4.0`).
 
 ## Principles
 
@@ -26,19 +26,19 @@ The CLI version follows NitroUI: major and minor match the NitroUI version the k
 
 ## Repository layout
 
-| Path | Role |
-|---|---|
+| Path                | Role                                                                                          |
+| ------------------- | --------------------------------------------------------------------------------------------- |
 | `packages/registry` | CLI: `init` an app, `add` items from a registry, resolve item dependencies. Published to npm. |
-| `packages/kit` | Default registry content: `components/`, `hooks/`, `skills/`. Built into registry JSON. |
-| `apps/demo` | NitroUI app that shows every component on iOS and Android. Used to test the kit. |
-| `apps/docs` | Documentation site (Fumadocs + Astro): install guide and one page per component. |
+| `packages/kit`      | Default registry content: `components/`, `hooks/`, `skills/`. Built into registry JSON.       |
+| `apps/demo`         | NitroUI app that shows every component on iOS and Android. Used to test the kit.              |
+| `apps/docs`         | Documentation site (Fumadocs + Astro): install guide and one page per component.              |
 
 ## Context files
 
-| File | Content |
-|---|---|
-| [registry.md](registry.md) | Registries, registry item format, CLI usage. |
-| [feature.md](feature.md) | Feature scope: registry and CLI, components, demo app, docs site, later work. |
+| File                       | Content                                                                       |
+| -------------------------- | ----------------------------------------------------------------------------- |
+| [registry.md](registry.md) | Registries, registry item format, CLI usage.                                  |
+| [feature.md](feature.md)   | Feature scope: registry and CLI, components, demo app, docs site, later work. |
 
 ## Tracking
 
