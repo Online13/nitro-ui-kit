@@ -12,16 +12,19 @@
 
 | Component   | Built on                                     | Purpose                                                     |
 | ----------- | -------------------------------------------- | ----------------------------------------------------------- |
-| `Pressable` | `View` + `TapGestureRecognizer` + animations | Base for anything tappable: press feedback, disabled state. |
+| `Pressable` | `View` + `LongPressGestureRecognizer` + animations | Base for anything tappable: press feedback, disabled state. |
 | `BaseText`  | `Text`                                       | Typography base: font, size, weight, color.                 |
 | `Title`     | `BaseText`                                   | Headings.                                                   |
 | `Text`      | `BaseText`                                   | Body text.                                                  |
-| `Button`    | `Pressable` + `Text`                         | Action button with variants and sizes.                      |
+| `Icon` | `Image` | Icon from an image, or an SF Symbol on iOS. |
+| `IconButton` | `Pressable` + `Icon` | Tappable icon, with an optional round background. |
+| `Button`    | `Pressable` + `Icon`                         | Action button with variants and sizes.                      |
 | `Chip`      | `Pressable` + `Text`                         | Compact tag, filter or selectable option.                   |
-| `Item`      | `Pressable` + `Title` / `Text`               | List row: leading, title, subtitle, trailing.               |
+| `ChipGroup` | `Chip` | Single-choice group of chips. |
+| `Item`      | `Pressable` + `Text`                         | List row: leading, title, subtitle, trailing.               |
 | `Skeleton`  | `View` + animations                          | Loading placeholder.                                        |
-| `AppBar`    | `View` + safe areas + `Title`                | Top bar with title and actions.                             |
-| `Input`     | `TextInput`                                  | Text field with label, placeholder, error state.            |
+| `AppBar`    | `View` + `Title` + `IconButton`              | Top bar with title and actions.                             |
+| `Input`     | `TextInput`                                  | Text field with placeholder, error state.                   |
 
 Each component ships with a demo screen in `apps/demo` and a page in `apps/docs`.
 
@@ -36,6 +39,5 @@ Each component ships with a demo screen in `apps/demo` and a page in `apps/docs`
 
 ## Later (not in scope yet)
 
-- **Theme and tokens:** colors, spacing, radius, typography, dark mode. Planned, designed step by step after the first components.
 - **Skills (`packages/kit/skills/`):** agent skills shipped with the kit. Scope to be decided.
 - **GitHub registries:** create a registry from a GitHub repository. See [Registries](registry.md#registries).
