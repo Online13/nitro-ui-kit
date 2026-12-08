@@ -118,10 +118,10 @@ nui-kit add https://registry.example.com/r/card.json
 }
 ```
 
-| Field      | Meaning                                                                                                                                                                              |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `registry` | Base URL of the default registry. `add <name>` fetches `<registry>/<name>.json`. Defaults to `https://nitro-ui-kit.dev/r`. Point it at a local docs server to test registry changes. |
-| `folders`  | Target folder for each file type, relative to the app root. One key per file type (`component`, `hook`, `theme`). Defaults: `src/components/ui`, `src/hooks`, `src/theme`.           |
+| Field      | Meaning                                                                                                                                                                                            |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `registry` | Base URL of the default registry. `add <name>` fetches `<registry>/<name>.json`. Defaults to `https://nitro-ui-kit.dev/r`. Point it at a local docs server to test registry changes.               |
+| `folders`  | Target folder for each file type, relative to the app root and inside it (no `..`). One key per file type (`component`, `hook`, `theme`). Defaults: `src/components/ui`, `src/hooks`, `src/theme`. |
 
 There is no import alias. NitroUI does not document support for TypeScript path aliases, so the CLI writes relative imports, which work in every app.
 

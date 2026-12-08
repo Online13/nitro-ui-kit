@@ -57,6 +57,20 @@ describe('nui-kit init', () => {
     });
   });
 
+  test('the folder prompts refuse a folder outside the app root', async () => {
+    const app = tempDir();
+    const prompter = scriptedPrompter([]);
+    const refusals: (string | undefined)[] = [];
+    prompter.text = async ({ initialValue, validate }) => {
+      refusals.push(validate?.('../ui'));
+      return initialValue;
+    };
+    expect(await run(['init'], { cwd: app, prompter })).toBe(0);
+    expect(refusals).toEqual(
+      Array(3).fill('Use a folder inside the app root, without ".."'),
+    );
+  });
+
   test('keeps an existing config when the user declines', async () => {
     const app = tempDir();
     writeFileSync(join(app, CONFIG_FILE), '{"custom": true}\n');
@@ -102,7 +116,16 @@ describe('nui-kit init', () => {
 });
 
 describe('folders', () => {
-  test.each(['', '  ', '/abs/ui', 'C:/ui'])('rejects %p', (folder) => {
+  test.each([
+    '',
+    '  ',
+    '/abs/ui',
+    'C:/ui',
+    '..',
+    '../outside',
+    'src/../../outside',
+    'src\\..\\..\\outside',
+  ])('rejects %p', (folder) => {
     expect(invalidFolderReason(folder)).toBeString();
   });
 
@@ -129,6 +152,17 @@ describe('readConfig', () => {
 
   test('tells the user to run init when there is no config', () => {
     expect(() => readConfig(tempDir())).toThrow('Run nui-kit init first.');
+  });
+
+  test('rejects a folder outside the app root', () => {
+    const app = tempDir();
+    writeFileSync(
+      join(app, CONFIG_FILE),
+      JSON.stringify({
+        folders: { ...DEFAULT_CONFIG.folders, component: '../outside' },
+      }),
+    );
+    expect(() => readConfig(app)).toThrow('at folders.component');
   });
 
   test('names the invalid field', () => {
