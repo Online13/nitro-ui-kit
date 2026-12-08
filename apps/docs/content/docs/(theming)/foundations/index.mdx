@@ -7,15 +7,16 @@ The theme holds the design tokens of the kit: colors in light and dark, typograp
 
 ## Where the theme lives
 
-The theme is one file, `theme.ts`. `nui-kit init` adds it to your app, in the `theme` folder of `nitro-ui-kit.config.json` (`src/theme` by default):
+The theme has two files: `theme.ts`, with the tokens and `useTheme()`, and `types.ts`, with types the components share. `nui-kit init` adds them to your app, in the `theme` folder of `nitro-ui-kit.config.json` (`src/theme` by default):
 
 ```txt
 src/
   theme/
     theme.ts
+    types.ts
 ```
 
-Components import it through a relative path that the CLI writes when it copies them. Components don't list the theme as a dependency, so `nui-kit add` never asks to overwrite a theme you have changed.
+Components import them through a relative path that the CLI writes when it copies them. Components don't list the theme as a dependency, so `nui-kit add` never asks to overwrite a theme you have changed.
 
 ## The `Theme` contract
 
@@ -76,7 +77,7 @@ function Card({ children }: { children: ReactNode }) {
 }
 ```
 
-## `Appearance.setColorScheme()`
+## Forcing a color scheme
 
 By default the app follows the system color scheme. `Appearance.setColorScheme()` from `nitro-ui-renderer` forces one:
 
