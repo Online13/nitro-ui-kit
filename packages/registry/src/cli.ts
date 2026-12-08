@@ -15,8 +15,9 @@ Usage:
   nui-kit add <item...>  Add items by name or URL, with their dependencies
 
 Options:
-  -y, --yes         Skip prompts: keep an existing config (or use the defaults),
-                    overwrite existing files
+  -y, --yes         Skip prompts: init keeps an existing config (or uses the
+                    defaults); add overwrites the existing files of the items
+                    you name
   --registry <url>  init: registry URL to write in the config
   -h, --help        Show this help
   -v, --version     Show the version
@@ -27,7 +28,11 @@ export interface CommandContext {
   cwd: string;
   /** Positional arguments after the command name. */
   args: string[];
-  /** `--yes`: no prompts, defaults and overwrites. */
+  /**
+   * `--yes`: no prompts. `init` keeps a valid existing config (or uses the
+   * defaults); `add` overwrites the existing files of the items you name. Existing
+   * files of dependency items are kept, with or without it.
+   */
   yes: boolean;
   /** `--registry <url>`, an option of `init`. */
   registry?: string;
