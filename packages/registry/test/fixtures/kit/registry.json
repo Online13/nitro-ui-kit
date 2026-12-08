@@ -1,0 +1,44 @@
+{
+  "name": "fixture-kit",
+  "homepage": "https://example.com",
+  "items": [
+    {
+      "name": "theme",
+      "type": "theme",
+      "title": "Theme",
+      "description": "Fixture theme.",
+      "files": [{ "path": "theme/theme.ts", "type": "theme" }]
+    },
+    {
+      "name": "use-press",
+      "type": "hook",
+      "title": "usePress",
+      "description": "Fixture hook.",
+      "files": [{ "path": "hooks/use-press.ts", "type": "hook" }]
+    },
+    {
+      "name": "pressable",
+      "type": "component",
+      "title": "Pressable",
+      "description": "Fixture pressable.",
+      "files": [{ "path": "components/pressable.tsx", "type": "component" }],
+      "registryDependencies": ["use-press"]
+    },
+    {
+      "name": "text",
+      "type": "component",
+      "title": "Text",
+      "description": "Fixture text.",
+      "files": [{ "path": "components/text.tsx", "type": "component" }]
+    },
+    {
+      "name": "button",
+      "type": "component",
+      "title": "Button",
+      "description": "Fixture button.",
+      "files": [{ "path": "components/button.tsx", "type": "component" }],
+      "dependencies": ["fixture-color@1.0.0"],
+      "registryDependencies": ["pressable", "text"]
+    }
+  ]
+}

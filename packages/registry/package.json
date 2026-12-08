@@ -11,6 +11,7 @@
   },
   "scripts": {
     "start": "node src/index.ts",
+    "registry:build": "node src/build-registry.ts",
     "test": "bun test",
     "typecheck": "bun check"
   },

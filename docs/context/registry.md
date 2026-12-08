@@ -11,7 +11,9 @@
 The format follows shadcn/ui, reduced to what a NitroUI kit needs. There are two levels:
 
 - **Source index** (`packages/kit/registry.json`): written by hand, lists every item. Files are paths, without content.
-- **Built items** (`apps/docs/public/r/<name>.json`): one JSON per item, produced by the build step. Same shape as an index item, with each file's source inlined in `content`. This is what the CLI downloads.
+- **Built items** (`apps/docs/public/r/<name>.json`): one JSON per item, produced by the build step (`bun run registry:build` at the repository root). Same shape as an index item, with each file's source inlined in `content`. This is what the CLI downloads.
+
+The build step stops with an error, and writes nothing, when an item does not match the schema, a file does not exist, `registryDependencies` name an unknown item or form a cycle, or a `@kit/*` import does not resolve to a file of the item itself, of one of its `registryDependencies` or of the [theme](#theme).
 
 Source index:
 
