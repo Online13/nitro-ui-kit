@@ -1,0 +1,35 @@
+import { useMemo } from 'react';
+import { Image, type ColorValue } from 'nitro-ui-renderer';
+import { ImageFactory } from 'nitro-ui-renderer/hybrids';
+import { sizes, useTheme } from '../../theme/theme';
+import type { IconSource } from '../../theme/types';
+
+export interface IconProps {
+  source: IconSource;
+  /** Width and height. Default: `sizes.icon`. */
+  size?: number;
+  /** Tint of every visible pixel. Default: theme `text`. */
+  color?: ColorValue;
+}
+
+/** Icon from an image, or an SF Symbol on iOS. */
+export function Icon({ source, size = sizes.icon, color }: IconProps) {
+  const theme = useTheme();
+  // Memoized on the symbol name, so an inline `{ sfSymbol }` object does not reload the symbol.
+  const key = 'sfSymbol' in source ? source.sfSymbol : source;
+  const image = useMemo(
+    () =>
+      'sfSymbol' in source
+        ? ImageFactory.loadFromSymbol(source.sfSymbol)
+        : source,
+    [key],
+  );
+  return (
+    <Image
+      image={image}
+      resizeMode="contain"
+      layout={{ width: size, height: size }}
+      style={{ tintColor: color ?? theme.text }}
+    />
+  );
+}
