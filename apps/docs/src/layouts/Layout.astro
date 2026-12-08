@@ -2,6 +2,8 @@
 import { ClientRouter } from 'astro:transitions';
 import { Font } from 'astro:assets';
 import OverlayTuner from '@/components/overlay-tuner.astro';
+import darkPicture from '@/assets/home-dark.webp?url';
+import lightPicture from '@/assets/home-light.webp?url';
 import '@/styles/global.css';
 
 interface Props {
@@ -24,6 +26,44 @@ const { title, description, image } = Astro.props;
     <Font cssVariable="--ff-body" preload />
     <Font cssVariable="--ff-mono" />
     <ClientRouter />
+    <script is:inline define:vars={{ darkPicture, lightPicture }}>
+      // The pictures behind the pages are CSS backgrounds: the browser finds them only after it
+      // has read the stylesheet. This starts the download of the current one with the HTML, then
+      // gets the other one when the page is loaded, so a change of theme shows it at once.
+      (() => {
+        if (window.pagePicturesRequested) return;
+        window.pagePicturesRequested = true;
+        // On small screens only the landing page shows the picture (see global.css).
+        if (
+          location.pathname !== '/' &&
+          !matchMedia('(min-width: 768px)').matches
+        )
+          return;
+
+        let theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch {}
+        const dark =
+          theme === 'dark' ||
+          (theme !== 'light' &&
+            matchMedia('(prefers-color-scheme: dark)').matches);
+
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'image';
+        link.fetchPriority = 'high';
+        link.href = dark ? darkPicture : lightPicture;
+        document.head.append(link);
+
+        addEventListener('load', () => {
+          const idle = window.requestIdleCallback ?? setTimeout;
+          idle(() => {
+            new Image().src = dark ? lightPicture : darkPicture;
+          });
+        });
+      })();
+    </script>
   </head>
   <body class="flex flex-col min-h-screen">
     <slot />

@@ -1,0 +1,4 @@
+# Files under /_astro have a hash of their content in their name: a changed file gets a new URL.
+# Browsers keep them for a year and never ask again.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
