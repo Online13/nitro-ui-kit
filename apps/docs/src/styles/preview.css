@@ -346,4 +346,52 @@
 }
 .kit-icon[data-color='onPrimary'] {
   color: var(--kit-color-on-primary);
+/* Pressable */
+
+/*
+ * Pressable draws nothing: the hairline border shows the bounds of the pressed view. While
+ * pressed, the view scales to `motion.pressScale` (0.95) in `motion.press` (0.15 s), ease-out.
+ * The theme has no `--kit-*` variable for motion, so the two values are written here.
+ */
+.kit-pressable {
+  padding: var(--kit-spacing-md) var(--kit-spacing-lg);
+  border: var(--kit-size-hairline) solid var(--kit-color-border);
+  border-radius: var(--kit-radius-md);
+  transition: transform 0.15s ease-out;
+}
+
+.kit-pressable:not([data-scale='none'])[data-pressed],
+.kit-pressable:not([data-scale='none'], [data-disabled]):active {
+  transform: scale(0.95);
+}
+
+/* `pressScale={1}`, with a `muted` background drawn from `onPressedChange`. */
+.kit-pressable[data-scale='none'][data-pressed],
+.kit-pressable[data-scale='none']:not([data-disabled]):active {
+  background: var(--kit-color-muted);
+}
+
+/* BaseText */
+
+/* `weight="semibold"`: overrides the weight of the variant. 600 is `semibold` in CSS. */
+.kit-base-text[data-weight='semibold'] {
+  font-weight: 600;
+}
+
+/* A background behind the `on*` and `inverse` colors, to show them as they are used. */
+.kit-base-text-on {
+  padding: var(--kit-spacing-xs) var(--kit-spacing-sm);
+  border-radius: var(--kit-radius-sm);
+}
+
+.kit-base-text-on[data-on='accent'] {
+  background: var(--kit-color-accent);
+}
+
+.kit-base-text-on[data-on='primary'] {
+  background: var(--kit-color-primary);
+}
+
+.kit-base-text-on[data-on='text'] {
+  background: var(--kit-color-text);
 }

@@ -1,0 +1,90 @@
+---
+title: BaseText
+description: The text base that reads its size, line height, weight and color from the theme tokens.
+---
+
+<PhonePreview>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-stack" data-gap="xs">
+      <span className="kit-type-large-title">largeTitle</span>
+      <span className="kit-type-title">title</span>
+      <span className="kit-type-heading">heading</span>
+      <span className="kit-type-body">body</span>
+      <span className="kit-type-body-strong">bodyStrong</span>
+      <span className="kit-type-secondary">secondary</span>
+      <span className="kit-type-caption">caption</span>
+      <span className="kit-base-text kit-type-caption" data-weight="semibold">
+        caption, weight semibold
+      </span>
+    </div>
+    <div className="kit-row" data-gap="lg">
+      <span data-text-color="primary">primary</span>
+      <span data-text-color="secondary">secondary</span>
+      <span data-text-color="accent">accent</span>
+    </div>
+    <div className="kit-row" data-gap="sm">
+      <span className="kit-base-text-on" data-on="accent">
+        <span data-text-color="onAccent">onAccent</span>
+      </span>
+      <span className="kit-base-text-on" data-on="primary">
+        <span data-text-color="onPrimary">onPrimary</span>
+      </span>
+      <span className="kit-base-text-on" data-on="text">
+        <span data-text-color="inverse">inverse</span>
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+## Installation
+
+```bash
+npx nui-kit add base-text
+```
+
+Also copies: no other kit item.
+
+## Usage
+
+```tsx
+import { BaseText } from '../components/ui/base-text';
+```
+
+`BaseText` wraps the NitroUI `Text`. `token` picks a [typography](/docs/foundations/typography) variant, which sets the font size, line height and weight. `weight` overrides the weight of the variant. The other `Text` props pass through.
+
+```tsx
+<BaseText token="body">Hello</BaseText>
+<BaseText token="caption" color="secondary" weight="semibold" numberOfLines={1}>
+  Updated 2 min ago
+</BaseText>
+```
+
+`color` picks a theme [color](/docs/foundations/colors), so the text follows light and dark:
+
+| `color`     | Theme color  | Use                                                   |
+| ----------- | ------------ | ----------------------------------------------------- |
+| `primary`   | `text`       | Main text. The default.                               |
+| `secondary` | `onMuted`    | Secondary text and captions.                          |
+| `accent`    | `accent`     | Links and highlights.                                 |
+| `onAccent`  | `onAccent`   | Text on an `accent` background.                       |
+| `onPrimary` | `onPrimary`  | Text on a `primary` background.                       |
+| `inverse`   | `background` | Text on a `text` background, as in a selected `Chip`. |
+
+Most screens use [Title](/docs/components/title) and [Text](/docs/components/text), which are built on `BaseText`. Use `BaseText` for a text that needs a variant they don't map.
+
+## Props
+
+`BaseText` takes every NitroUI `Text` prop (`numberOfLines`, `textAlign`, `ellipsizeMode`, `layout`) except `color`, `fontSize`, `fontWeight`, `lineHeight` and `font`, which come from the tokens. And these:
+
+| Prop     | Type                                                                                         | Default     | Description                                                 |
+| -------- | -------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------- |
+| `token`  | `'largeTitle' \| 'title' \| 'heading' \| 'body' \| 'bodyStrong' \| 'secondary' \| 'caption'` |             | Required. Typography variant: size, line height and weight. |
+| `color`  | `'primary' \| 'secondary' \| 'accent' \| 'onAccent' \| 'onPrimary' \| 'inverse'`             | `'primary'` | Theme color of the text.                                    |
+| `weight` | `'regular' \| 'medium' \| 'semibold' \| 'bold'`                                              |             | Overrides the weight of the variant.                        |
+
+The `token` type is `TypographyVariant` of the theme. The `color` type is exported as `TextColor`.
+
+## Related
+
+- [Title](/docs/components/title)
+- [Text](/docs/components/text)
