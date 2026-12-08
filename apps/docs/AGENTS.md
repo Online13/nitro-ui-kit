@@ -68,14 +68,15 @@ import { <Component> } from '../components/ui/<name>';
 
 `src/styles/preview.css` has the frame and the classes every component shares. `PhonePreview` sets the kit theme as CSS variables on the preview root, for the scheme of its toggle (`src/components/preview/variables.ts`):
 
-| Variable                                        | Example                       |
-| ----------------------------------------------- | ----------------------------- |
-| `--kit-palette-<entry>`                         | `--kit-palette-gray-900`      |
-| `--kit-color-<token>`                           | `--kit-color-on-primary`      |
-| `--kit-spacing-<key>`                           | `--kit-spacing-md` (`12px`)   |
-| `--kit-radius-<key>`                            | `--kit-radius-sm` (`12px`)    |
-| `--kit-size-<key>`                              | `--kit-size-hit-target`       |
-| `--kit-type-<variant>-size`, `-line`, `-weight` | `--kit-type-body-strong-size` |
+| Variable                                        | Example                          |
+| ----------------------------------------------- | -------------------------------- |
+| `--kit-palette-<entry>`                         | `--kit-palette-gray-900`         |
+| `--kit-color-<token>`                           | `--kit-color-on-primary`         |
+| `--kit-spacing-<key>`                           | `--kit-spacing-md` (`12px`)      |
+| `--kit-radius-<key>`                            | `--kit-radius-sm` (`12px`)       |
+| `--kit-size-<key>`                              | `--kit-size-hit-target`          |
+| `--kit-opacity-<key>`                           | `--kit-opacity-disabled` (`0.4`) |
+| `--kit-type-<variant>-size`, `-line`, `-weight` | `--kit-type-body-strong-size`    |
 
 Shared classes: `kit-body` (screen padding), `kit-stack` and `kit-row` (with `data-gap` set to a `spacing` key, `data-wrap`, `data-justify="between"`), `kit-grow`, `kit-fill`, `kit-surface`, `kit-separator`, one `kit-type-<variant>` class per typography variant, and `data-text-color` with a `BaseText` color name.
 

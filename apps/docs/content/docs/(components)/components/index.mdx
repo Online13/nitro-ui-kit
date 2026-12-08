@@ -7,8 +7,8 @@ description: How the components are built, how to read a component page, and the
 
 - **Copied into your app.** `nui-kit add <name>` writes the TypeScript source of a component into your app, in the `component` folder of `nitro-ui-kit.config.json` (`src/components/ui` by default). The file is yours to change.
 - **Built on NitroUI.** Components use NitroUI primitives (`View`, `Text`, `TextInput`, gesture recognizers, animations) and no native code.
-- **Built from each other.** Higher-level components use lower-level kit items: `Button` is built on `Pressable`, `Text` and `Icon`. `nui-kit add` copies those items too.
-- **Styled by the theme.** Components read their colors, typography, spacing, radius, sizes and motion from the [theme](/docs/foundations), so they follow light and dark and change with it.
+- **Built from each other.** Higher-level components use lower-level kit items: `Button` is built on `Pressable` and `Icon`. `nui-kit add` copies those items too.
+- **Styled by the theme.** Components read their colors, typography, spacing, radius, sizes, opacity and motion from the [theme](/docs/foundations), so they follow light and dark and change with it.
 
 ## How to read a component page
 
@@ -55,7 +55,7 @@ The first set of components, from the lowest level to the highest:
 | `Title`      | `BaseText`                                         |
 | `Text`       | `BaseText`                                         |
 | `IconButton` | `Pressable` + `Icon`                               |
-| `Button`     | `Pressable` + `Text` + `Icon`                      |
+| `Button`     | `Pressable` + `Icon`                               |
 | `Chip`       | `Pressable` + `Text`                               |
 | `ChipGroup`  | `Chip`                                             |
 | `Item`       | `Pressable` + `Text`                               |

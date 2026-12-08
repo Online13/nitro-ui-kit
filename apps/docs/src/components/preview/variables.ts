@@ -1,6 +1,7 @@
 import {
   colorTokens,
   cssFontWeight,
+  opacity,
   palette,
   paletteColor,
   radius,
@@ -32,6 +33,7 @@ function paletteVariables(): Record<string, string> {
  * - `--kit-palette-<entry>`: `--kit-palette-gray-900`
  * - `--kit-color-<token>`: `--kit-color-on-primary`
  * - `--kit-spacing-<key>`, `--kit-radius-<key>`, `--kit-size-<key>`: in px
+ * - `--kit-opacity-<key>`: a number, `--kit-opacity-disabled`
  * - `--kit-type-<variant>-size`, `-line`, `-weight`
  *
  * They are set on the preview root only, so they never mix with the site's `--color-fd-*`.
@@ -46,6 +48,8 @@ export function previewVariables(scheme: Scheme): Record<string, string> {
     variables[`--kit-radius-${key}`] = `${value}px`;
   for (const [key, value] of Object.entries(sizes))
     variables[`--kit-size-${kebab(key)}`] = `${value}px`;
+  for (const [key, value] of Object.entries(opacity))
+    variables[`--kit-opacity-${kebab(key)}`] = String(value);
   for (const [variant, style] of Object.entries(typography)) {
     const name = kebab(variant);
     variables[`--kit-type-${name}-size`] = `${style.fontSize}px`;

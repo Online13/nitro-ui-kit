@@ -191,6 +191,9 @@
 }
 
 /* `data-gap` takes a `spacing` key. */
+:is(.kit-body, .kit-stack, .kit-row)[data-gap='xxs'] {
+  gap: var(--kit-spacing-xxs);
+}
 :is(.kit-body, .kit-stack, .kit-row)[data-gap='xs'] {
   gap: var(--kit-spacing-xs);
 }
