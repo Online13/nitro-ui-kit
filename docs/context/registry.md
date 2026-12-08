@@ -73,7 +73,8 @@ The kit theme holds the tokens every component reads. It is a registry item like
 
 - Its item `type` and file `type` are `theme`, so its files go to their own target folder, `folders.theme` in the config.
 - Its name is `theme`, and its files live in `packages/kit/theme/`. Components import it with the `@kit/theme/<file>` prefix (see [Rewrite imports](#3-rewrite-imports)).
-- `nui-kit init` always adds it. Components do not list it in `registryDependencies`, so `add` never asks to overwrite a theme the app has customized. The build step accepts `@kit/theme/*` imports without that entry.
+- `nui-kit init` always adds it. A theme file that already exists with other content asks before it is overwritten; `init --yes` keeps it, and lists it as kept. `nui-kit add theme` replaces it, like any item named on the command line.
+- Components do not list it in `registryDependencies`, so adding a component never asks to overwrite a theme the app has customized. The build step accepts `@kit/theme/*` imports without that entry.
 
 ## CLI runtime
 

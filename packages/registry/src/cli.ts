@@ -16,9 +16,9 @@ Usage:
   nui-kit add <item...>  Add items by name or URL, with their dependencies
 
 Options:
-  -y, --yes         Skip prompts: init keeps an existing config (or uses the
-                    defaults); add overwrites the existing files of the items
-                    you name
+  -y, --yes         Skip prompts: init keeps a valid existing config (or uses
+                    the defaults) and the theme files the app already has; add
+                    overwrites the existing files of the items you name
   --registry <url>  init: registry URL to write in the config
   -h, --help        Show this help
   -v, --version     Show the version

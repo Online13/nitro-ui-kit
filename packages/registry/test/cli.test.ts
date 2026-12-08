@@ -18,9 +18,9 @@ describe('nui-kit', () => {
     expect(result.stdout).toContain('nui-kit add <item...>');
     expect(result.stdout).toContain(
       [
-        '  -y, --yes         Skip prompts: init keeps an existing config (or uses the',
-        '                    defaults); add overwrites the existing files of the items',
-        '                    you name',
+        '  -y, --yes         Skip prompts: init keeps a valid existing config (or uses',
+        '                    the defaults) and the theme files the app already has; add',
+        '                    overwrites the existing files of the items you name',
         '  --registry <url>  init: registry URL to write in the config',
       ].join('\n'),
     );

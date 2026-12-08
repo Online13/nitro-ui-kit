@@ -14,12 +14,12 @@ The CLI needs Node 22 or later.
 
 ## Options
 
-| Option             | Command       | Effect                                                                                                            |
-| ------------------ | ------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `-y, --yes`        | `init`, `add` | Skip the questions. `init` keeps a valid config or writes the defaults. `add` overwrites the files you asked for. |
-| `--registry <url>` | `init`        | The registry URL to write in the config.                                                                          |
-| `-h, --help`       |               | Show the help.                                                                                                    |
-| `-v, --version`    |               | Show the version.                                                                                                 |
+| Option             | Command       | Effect                                                                                                                                        |
+| ------------------ | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `-y, --yes`        | `init`, `add` | Skip the questions. `init` keeps a valid config or writes the defaults, and keeps your theme files. `add` overwrites the files you asked for. |
+| `--registry <url>` | `init`        | The registry URL to write in the config.                                                                                                      |
+| `-h, --help`       |               | Show the help.                                                                                                                                |
+| `-v, --version`    |               | Show the version.                                                                                                                             |
 
 ## init
 
@@ -51,12 +51,17 @@ nui-kit init asks questions, but this is not a terminal. Run nui-kit init --yes 
 
 After the config, `init` adds the `theme` item from the registry of the config: `theme.ts` and `types.ts`, in the theme folder. Components read the theme but don't list it as a dependency, so adding a component never writes the theme.
 
-When the theme files already exist, `init` treats them like the files of an item you name with `add` (see [Existing files](#existing-files)). It asks before it overwrites a theme file you changed.
+When a theme file already exists with other content, `init` asks before it overwrites it. The default is No.
 
-<Callout type="warn" title="init --yes overwrites the theme">
-  With `--yes`, `init` overwrites the theme files you changed, without a
-  question. Commit or copy your theme before you run `init --yes` again.
-</Callout>
+With `--yes`, `init` keeps the theme files you already have, and lists them:
+
+```txt
+●  Kept as they are (already in the app, init --yes does not overwrite the theme):
+│    src/theme/theme.ts (theme)
+│  To update one, add its item by name: nui-kit add <item>
+```
+
+To replace your theme with the kit theme, run `nui-kit add theme`. It asks before it overwrites each file, unless you pass `--yes`.
 
 ### An existing config
 
