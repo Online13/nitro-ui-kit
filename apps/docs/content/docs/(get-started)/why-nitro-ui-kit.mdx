@@ -25,7 +25,7 @@ The files use relative imports. The CLI rewrites the kit's internal imports to p
 
 ## Pieces that fit together
 
-The kit is made of small pieces, and the larger components are built from the smaller ones. `Title` and `Text` are built on `BaseText`. `Button` is built on `Pressable` and `Text`. `Item` is assembled from parts (`ItemMedia`, `ItemContent`, `ItemTitle`, `ItemDescription`, `ItemActions`) that you arrange in your own row.
+The kit is made of small pieces, and the larger components are built from the smaller ones. `Title` and `Text` are built on `BaseText`. `Button` is built on `Pressable` and `Icon`. `Item` is assembled from parts (`ItemMedia`, `ItemContent`, `ItemTitle`, `ItemDescription`, `ItemActions`) that you arrange in your own row.
 
 When you add a component, the CLI also adds the kit items it is built on. Each component reads its colors, spacing, radius and type from the kit theme, so the pieces you add look like they belong together.
 
