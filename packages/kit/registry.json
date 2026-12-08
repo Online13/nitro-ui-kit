@@ -76,6 +76,15 @@
       "files": [{ "path": "components/button.tsx", "type": "component" }],
       "dependencies": [],
       "registryDependencies": ["pressable", "icon"]
+    },
+    {
+      "name": "chip",
+      "type": "component",
+      "title": "Chip",
+      "description": "Compact tag, filter or selectable option.",
+      "files": [{ "path": "components/chip.tsx", "type": "component" }],
+      "dependencies": [],
+      "registryDependencies": ["pressable", "text"]
     }
   ]
 }
