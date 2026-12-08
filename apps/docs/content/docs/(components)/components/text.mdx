@@ -1,0 +1,104 @@
+---
+title: Text
+description: Body text in four variants, with a default color per variant.
+---
+
+<PhonePreview>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-row" data-justify="between">
+      <span className="kit-type-body" data-text-color="primary">
+        Body text.
+      </span>
+      <span className="kit-type-caption" data-text-color="secondary">
+        body, the default
+      </span>
+    </div>
+    <div className="kit-row" data-justify="between">
+      <span className="kit-type-body-strong" data-text-color="primary">
+        Strong text
+      </span>
+      <span className="kit-type-caption" data-text-color="secondary">
+        strong
+      </span>
+    </div>
+    <div className="kit-row" data-justify="between">
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Secondary text
+      </span>
+      <span className="kit-type-caption" data-text-color="secondary">
+        secondary
+      </span>
+    </div>
+    <div className="kit-row" data-justify="between">
+      <span className="kit-type-caption" data-text-color="secondary">
+        Updated 2 min ago
+      </span>
+      <span className="kit-type-caption" data-text-color="secondary">
+        caption
+      </span>
+    </div>
+    <div className="kit-row" data-justify="between">
+      <span className="kit-type-body-strong" data-text-color="accent">
+        Learn more
+      </span>
+      <span className="kit-type-caption" data-text-color="secondary">
+        strong, color accent
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+## Installation
+
+```bash
+npx nui-kit add text
+```
+
+Also copies: `base-text`.
+
+## Usage
+
+```tsx
+import { Text } from '../components/ui/text';
+```
+
+`variant` picks a [typography](/docs/foundations/typography) variant and a default color:
+
+| `variant`   | Typography variant | Default color |
+| ----------- | ------------------ | ------------- |
+| `body`      | `body`             | `primary`     |
+| `strong`    | `bodyStrong`       | `primary`     |
+| `secondary` | `secondary`        | `secondary`   |
+| `caption`   | `caption`          | `secondary`   |
+
+```tsx
+<Text>Body text.</Text>
+<Text variant="strong">Strong text</Text>
+<Text variant="secondary">Secondary text</Text>
+<Text variant="caption">Updated 2 min ago</Text>
+```
+
+`Text` is built on [BaseText](/docs/components/base-text), and takes its other props. A `color` you pass replaces the default color of the variant:
+
+```tsx
+<Text variant="strong" color="accent">
+  Learn more
+</Text>
+```
+
+## Props
+
+`Text` takes every [BaseText](/docs/components/base-text) prop except `token`: `color`, `weight`, and the NitroUI `Text` props. And this one:
+
+| Prop      | Type                                             | Default  | Description                                            |
+| --------- | ------------------------------------------------ | -------- | ------------------------------------------------------ |
+| `variant` | `'body' \| 'strong' \| 'secondary' \| 'caption'` | `'body'` | Typography variant, and the default color of the text. |
+
+`color` has no fixed default: it follows `variant`, as in the table above.
+
+## Related
+
+- [BaseText](/docs/components/base-text)
+- [Title](/docs/components/title)
+- [Chip](/docs/components/chip)
+- [Item](/docs/components/item)
