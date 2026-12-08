@@ -47,5 +47,5 @@ Releases are published by hand with `npm publish`. The version follows NitroUI: 
 
 1. Set `version` in `package.json` and merge it to `main`.
 2. From `packages/registry`, on an up-to-date `main`: `bun install`, `bun test`.
-3. `npm login`, then `npm publish`. `prepublishOnly` builds `dist/index.js` first; the package contains `dist/`, `README.md`, `LICENSE` and `package.json` (`npm pack --dry-run` lists them).
+3. `npm login`, then `npm publish`. The `prepack` script builds `dist/index.js` first, for `npm publish` and `npm pack` alike; the package contains `dist/`, `README.md`, `LICENSE` and `package.json` (`npm pack` then `tar -tzf nui-kit-<version>.tgz` lists them).
 4. Tag the release: `git tag nui-kit@<version> && git push origin nui-kit@<version>`.
