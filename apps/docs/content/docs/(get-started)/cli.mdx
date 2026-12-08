@@ -41,7 +41,7 @@ npx nui-kit init
 
 A folder must be inside the app root: an absolute path or a path with `..` is refused. The fields are described in [Configuration](/docs/configuration).
 
-`init` asks questions only in a terminal. In a script or CI, run `nui-kit init --yes`. Without `--yes`, `init` stops with this error:
+`init` asks questions only in a terminal: both its input and its output must be one, so `nui-kit init | tee log` does not count. In a script or CI, run `nui-kit init --yes`. Without `--yes`, `init` stops with this error:
 
 ```txt
 nui-kit init asks questions, but this is not a terminal. Run nui-kit init --yes to use the defaults.
@@ -50,6 +50,8 @@ nui-kit init asks questions, but this is not a terminal. Run nui-kit init --yes 
 ### The theme
 
 After the config, `init` adds the `theme` item from the registry of the config: `theme.ts` and `types.ts`, in the theme folder. Components read the theme but don't list it as a dependency, so adding a component never writes the theme.
+
+`init` writes the config before it fetches the theme. If the fetch fails, the config stays: correct the registry, then run `init` again.
 
 When a theme file already exists with other content, `init` asks before it overwrites it. The default is No.
 
@@ -71,6 +73,8 @@ When `nitro-ui-kit.config.json` already exists, `init` asks `nitro-ui-kit.config
 - **No**: `init` keeps the config as it is.
 
 With `--yes`, `init` keeps a valid config, folders and registry included. It replaces an invalid config with the default folders.
+
+An invalid config has no registry to keep. When `init` replaces it, it writes the default registry, unless you pass `--registry`. If you answer No, `init` keeps the invalid file and stops with its validation error.
 
 In both cases, `init` then adds the theme.
 
@@ -132,7 +136,7 @@ A URL points to an item of any registry that uses the kit item format. The `regi
 
 An item of a third-party registry can depend on items of the same registry by name. These names are looked up in the registry of that item, not in the registry of the config.
 
-`add` fetches and checks every item before it writes a file. A network error or an invalid item stops the command, and no file changes.
+`add` fetches and checks every item before it writes a file. A network error or an invalid item stops the command, and no file changes. So does a registry that gives no answer for 30 seconds.
 
 ### Imports
 

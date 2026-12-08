@@ -13,7 +13,7 @@ The format follows shadcn/ui, reduced to what a NitroUI kit needs. There are two
 - **Source index** (`packages/kit/registry.json`): written by hand, lists every item. Files are paths, without content.
 - **Built items** (`apps/docs/public/r/<name>.json`): one JSON per item, produced by the build step (`bun run registry:build` at the repository root). Same shape as an index item, with each file's source inlined in `content`. This is what the CLI downloads.
 
-The build step stops with an error, and writes nothing, when an item does not match the schema, a file does not exist, `registryDependencies` name an unknown item or form a cycle, or a `@kit/*` import does not resolve to a file of the item itself, of one of its `registryDependencies` or of the [theme](#theme).
+The build step stops with an error, and writes nothing, when an item does not match the schema, two items share a name, a file does not exist, `registryDependencies` name an unknown item or form a cycle, or a `@kit/*` import does not resolve to a file of the item itself, of one of its `registryDependencies` or of the [theme](#theme).
 
 Source index:
 
@@ -65,7 +65,7 @@ Built item (`r/button.json`):
 | `dependencies`         | no       | npm packages, with an optional version: exact, `^` `~` `x` range or tag (`name@1.0.2`, `name@^1.2.0`, `name@latest`).          |
 | `registryDependencies` | no       | Other items: a bare name (same registry) or a URL to a built item.                                                             |
 
-A file `path` starts with the folder of its type (`components/`, `hooks/` or `theme/`), uses `/` separators, and must not be absolute or contain `..`. A registry can then never write outside the target folders.
+A file `path` starts with the folder of its type (`components/`, `hooks/` or `theme/`), uses `/` separators (no `\`), and must not be absolute or contain `..`, an empty segment or a `.` segment. A registry can then never write outside the target folders.
 
 ## Theme
 
@@ -99,7 +99,8 @@ nui-kit add button chip input
 nui-kit add https://registry.example.com/r/card.json
 ```
 
-- `init` writes `nitro-ui-kit.config.json` at the app root, then adds the [theme](#theme) to `folders.theme`.
+- `init` writes `nitro-ui-kit.config.json` at the app root, then adds the [theme](#theme) to `folders.theme`. The config is written before the theme is fetched: when the fetch fails, the config stays, and running `init` again is enough.
+- `init` asks questions. Without a terminal (stdin and stdout) and without `--yes`, it stops with an error and writes nothing.
 - `add` also copies the kit items the component is built on. For example, `nui-kit add button` also adds `pressable` and `icon`.
 - If a file of a named item already exists, `add` asks before overwriting it. An existing file of an item added only as a dependency is kept as it is.
 - `add` installs the item's npm dependencies with the package manager it detects in the app.
@@ -119,15 +120,16 @@ nui-kit add https://registry.example.com/r/card.json
 }
 ```
 
-| Field      | Meaning                                                                                                                                                                                            |
+| Field | Required | Meaning |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `registry` | Base URL of the default registry. `add <name>` fetches `<registry>/<name>.json`. Defaults to `https://nitro-ui-kit.dev/r`. Point it at a local docs server to test registry changes.               |
-| `folders`  | Target folder for each file type, relative to the app root and inside it (no `..`). One key per file type (`component`, `hook`, `theme`). Defaults: `src/components/ui`, `src/hooks`, `src/theme`. |
+| `registry` | no | Base URL of the default registry. `add <name>` fetches `<registry>/<name>.json`. Defaults to `https://nitro-ui-kit.dev/r`. Point it at a local docs server to test registry changes. |
+| `folders` | yes | Target folder for each file type, relative to the app root and inside it (no `..`). One key per file type (`component`, `hook`, `theme`), all three required. `init` proposes `src/components/ui`, `src/hooks`, `src/theme`. |
 
 When the config already exists:
 
 - `nui-kit init` asks whether to overwrite it. Yes asks the folders again; No keeps it.
 - `nui-kit init --yes` keeps a valid config as it is, folders and registry included. It writes the default folders only when there is no config or it is invalid.
+- An invalid config has no registry to keep: when it is replaced (`--yes`, or Yes), the default registry is written, unless `--registry` is given. Answering No keeps the invalid file, and `init` stops with its validation error.
 
 `nui-kit init --registry <url>` sets the `registry` written to the config, so an app can start on a local or third-party registry without editing the file. The URL is validated like the `registry` field (http or https). An explicit `--registry` replaces the registry of an existing config, whether the config is kept or overwritten; without the flag, the existing registry is kept, else the default.
 
@@ -140,7 +142,7 @@ There is no import alias. NitroUI does not document support for TypeScript path 
 ### 1. Resolve items
 
 1. Turn each argument into a URL: a name becomes `<registry>/<name>.json`, a URL stays as is.
-2. Fetch the item and validate it against the item schema. An invalid item stops the command with its URL and the schema error.
+2. Fetch the item and validate it against the item schema. An invalid item stops the command with its URL and the schema error. So does a fetch with no answer after 30 seconds.
 3. Resolve each `registryDependencies` entry the same way, with one difference: a bare name points to the registry of the item that declares it (the folder of that item's URL), not to the configured registry. A third-party item can then depend on items of its own registry.
 4. Repeat for every dependency. A set of visited URLs removes duplicates and stops on cycles. The build step rejects cycles in the kit's own registry.
 
@@ -165,7 +167,7 @@ import { sizes } from '@kit/theme/theme';
 ```
 
 - In `packages/kit`, `tsconfig.json` maps `@kit/*` to `./*`, so the sources type-check as they are.
-- When writing a file, the CLI replaces every `@kit/...` specifier in `import`, `export ... from` and `import()` with the relative path from the written file to the target file. For example, `@kit/theme/theme` in `src/components/ui/button.tsx` becomes `../../theme/theme`.
+- When writing a file, the CLI replaces every `@kit/...` specifier in `import ... from`, a side-effect `import`, `export ... from` and `import()` with the relative path from the written file to the target file. For example, `@kit/theme/theme` in `src/components/ui/button.tsx` becomes `../../theme/theme`.
 - Other specifiers (`react`, `nitro-ui-core`, npm packages) stay as they are.
 - Third-party registries use the same prefix.
 

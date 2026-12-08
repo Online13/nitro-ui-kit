@@ -109,7 +109,7 @@ description: The top bar of a screen, with a back button, a title and actions.
 - `AppBarTitle`: a `Title` that fills the space between the back button and the actions. One line by default.
 - `AppBarAction`: a row of actions, usually `IconButton`s. It has no gap: set `layout.gap` for more than one action.
 
-Each part takes the props of the component it wraps (`View`, `IconButton`, `Title`). `layout` and `style` are merged over the defaults of the part.
+Each part takes the props of the component it wraps (`View`, `IconButton`, `Title`). `AppBar`, `AppBarTitle` and `AppBarAction` merge `layout` and `style` over their defaults. `AppBarBackButton` takes the `IconButton` props (`color`, `background`, `disabled`): it has no `layout` and no `style`.
 
 ## Installation
 

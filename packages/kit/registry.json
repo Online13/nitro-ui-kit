@@ -6,7 +6,7 @@
       "name": "theme",
       "type": "theme",
       "title": "Theme",
-      "description": "Design tokens every component reads (colors in light and dark, typography, spacing, radius, sizes, motion), and the types shared by kit items.",
+      "description": "Design tokens every component reads (colors in light and dark, typography, spacing, radius, sizes, opacity, motion), and the types shared by kit items.",
       "files": [
         { "path": "theme/theme.ts", "type": "theme" },
         { "path": "theme/types.ts", "type": "theme" }
