@@ -25,8 +25,12 @@ describe('nui-kit', () => {
   });
 
   test('dispatches init and add', () => {
-    expect(runCli(['init']).stdout).toContain('nui-kit init');
-    expect(runCli(['add']).stdout).toContain('nui-kit add');
+    for (const command of ['init', 'add']) {
+      const result = runCli([command]);
+      expect(result.status).toBe(0);
+      expect(result.stdout).toContain(`nui-kit ${command}`);
+      expect(result.stdout).toContain('Not implemented yet.');
+    }
   });
 
   test('an unknown command fails', () => {
