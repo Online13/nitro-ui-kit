@@ -19,6 +19,7 @@ Run them from the repository root.
 bun install
 bun run docs <script>     # run a script of apps/docs, for example `bun run docs dev`
 bun run demo <script>     # run a script of apps/demo, for example `bun run demo start`
+bun run registry:build    # build packages/kit/registry.json into apps/docs/public/r
 bun run typecheck         # type-check every workspace
 bun run format            # format with Prettier
 bun run format:check      # check formatting without writing

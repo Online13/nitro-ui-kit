@@ -5,3 +5,5 @@ apps/demo/ios/
 apps/demo/android/
 dist/
 node_modules/
+# Built registry items, written by `bun run registry:build`
+apps/docs/public/r/
