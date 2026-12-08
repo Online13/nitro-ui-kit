@@ -1,3 +1,15 @@
 {
-  "pages": ["index", "chip"]
+  "pages": [
+    "index",
+    "pressable",
+    "base-text",
+    "icon",
+    "title",
+    "text",
+    "icon-button",
+    "button",
+    "chip",
+    "item",
+    "app-bar"
+  ]
 }

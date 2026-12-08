@@ -1,0 +1,152 @@
+---
+title: IconButton
+description: A tappable icon in a square of the hit target size, with an optional round background.
+---
+
+<PhonePreview>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-caption" data-text-color="secondary">
+        No background (default), the first one outlined at 44 points
+      </span>
+      <div className="kit-row" data-gap="md">
+        <span className="kit-icon-button" data-outline>
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
+            </svg>
+          </span>
+        </span>
+        <span className="kit-icon-button">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
+            </svg>
+          </span>
+        </span>
+        <span className="kit-icon-button">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+            </svg>
+          </span>
+        </span>
+      </div>
+    </div>
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-caption" data-text-color="secondary">
+        Round background: primary, and muted
+      </span>
+      <div className="kit-row" data-gap="md">
+        <span className="kit-icon-button" data-background="primary">
+          <span className="kit-icon" data-color="onPrimary">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
+            </svg>
+          </span>
+        </span>
+        <span className="kit-icon-button" data-background="primary">
+          <span className="kit-icon" data-color="onPrimary">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+            </svg>
+          </span>
+        </span>
+        <span className="kit-icon-button" data-background="muted">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
+            </svg>
+          </span>
+        </span>
+      </div>
+    </div>
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-caption" data-text-color="secondary">
+        Disabled
+      </span>
+      <div className="kit-row" data-gap="md">
+        <span className="kit-icon-button" data-disabled>
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
+            </svg>
+          </span>
+        </span>
+        <span
+          className="kit-icon-button"
+          data-background="primary"
+          data-disabled
+        >
+          <span className="kit-icon" data-color="onPrimary">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
+            </svg>
+          </span>
+        </span>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+`IconButton` centers an `Icon` at its default size (`sizes.icon`, 24) in a square of `sizes.hitTarget` (44). Without `background`, only the icon shows. With `background`, the square becomes a circle (`radius.full(sizes.hitTarget)`) in that color.
+
+It is built on `Pressable`: while pressed, it scales to `motion.pressScale`. `disabled` sets the opacity to `opacity.disabled` (0.4) and stops press handling.
+
+## Installation
+
+```bash
+npx nui-kit add icon-button
+```
+
+Also copies: `pressable`, `icon`.
+
+## Usage
+
+```tsx
+import { IconButton } from '../components/ui/icon-button';
+```
+
+```tsx
+function Toolbar({
+  onRefresh,
+  onShare,
+}: {
+  onRefresh: () => void;
+  onShare: () => void;
+}) {
+  const theme = useTheme();
+  return (
+    <View layout={{ flexDirection: 'row', gap: spacing.sm }}>
+      <IconButton icon={icons.refresh} onPress={onRefresh} />
+      <IconButton
+        icon={icons.share}
+        onPress={onShare}
+        color={theme.onPrimary}
+        background={theme.primary}
+      />
+    </View>
+  );
+}
+```
+
+`icons` holds one `IconSource` per icon, picked per platform. See [Icon](/docs/components/icon#usage).
+
+With a `background`, pass a `color` that reads on it: the icon keeps the theme `text` color otherwise.
+
+## Props
+
+| Prop         | Type         | Default                                    | Description                                                            |
+| ------------ | ------------ | ------------------------------------------ | ---------------------------------------------------------------------- |
+| `icon`       | `IconSource` | Required                                   | The icon, drawn at `sizes.icon`.                                       |
+| `onPress`    | `() => void` | Required                                   | Called when the finger lifts.                                          |
+| `color`      | `ColorValue` | `text` color of the theme (`Icon` default) | Icon color.                                                            |
+| `background` | `ColorValue` | None                                       | Color of a round background. Without it, the button has no background. |
+| `disabled`   | `boolean`    | `false`                                    | Opacity `opacity.disabled` (0.4), and no press handling.               |
+
+## Related
+
+- [Icon](/docs/components/icon): the icon inside the button, and `IconSource`.
+- [AppBar](/docs/components/app-bar): `AppBarBackButton` is an `IconButton`, and app bar actions are often icon buttons.
+- [Pressable](/docs/components/pressable): the press handling and the press scale.
+- [Button](/docs/components/button): an action with a label.
