@@ -117,10 +117,14 @@ html > body[data-scroll-locked] {
 
 /*
  * One picture per color scheme, fixed behind every page, under a veil of the background color.
- * Code blocks and cards keep a solid surface.
+ *
+ * Under each picture sits its placeholder: the same picture 32px wide, small enough for the build
+ * to inline it in this stylesheet. It shows from the first paint, and when the theme changes,
+ * until the picture is loaded. Layout.astro preloads the pictures.
  */
 :root {
   --page-picture: url('../assets/home-light.webp');
+  --page-placeholder: url('../assets/home-light-tiny.webp');
   --veil-color: #000000;
   --veil-opacity: 81%;
   --home-veil-opacity: 62%;
@@ -132,6 +136,7 @@ html > body[data-scroll-locked] {
 
 .dark {
   --page-picture: url('../assets/home-dark.webp');
+  --page-placeholder: url('../assets/home-dark-tiny.webp');
 }
 
 html {
@@ -149,7 +154,8 @@ body::before {
   z-index: -1;
   background:
     var(--page-veil),
-    var(--page-picture) center / cover no-repeat;
+    var(--page-picture) center / cover no-repeat,
+    var(--page-placeholder) center / cover no-repeat;
 }
 
 /*
@@ -159,7 +165,8 @@ body::before {
 #nd-subnav {
   background:
     var(--page-veil),
-    var(--page-picture) center / cover no-repeat fixed;
+    var(--page-picture) center / cover no-repeat fixed,
+    var(--page-placeholder) center / cover no-repeat fixed;
   backdrop-filter: none;
 }
 
