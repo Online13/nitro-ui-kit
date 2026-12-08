@@ -300,52 +300,6 @@
 
 /* Each component page adds the classes of its component below. */
 
-/* ---------- Icon ---------- */
-
-/*
- * `Icon`: an inline SVG on a 24 grid, drawn in `currentColor`. The other component previews
- * draw their icons with it too. `sizes.icon` by default, `data-size` for the other sizes the
- * previews use. Theme `text` by default, `data-color` with a theme color name for another tint.
- * A component that sets its own content color (`kit-button`) makes its icons inherit it.
- */
-.kit-icon {
-  display: inline-flex;
-  flex: none;
-  width: var(--kit-size-icon);
-  height: var(--kit-size-icon);
-  color: var(--kit-color-text);
-}
-
-.kit-icon svg {
-  width: 100%;
-  height: 100%;
-  fill: currentColor;
-}
-
-.kit-icon[data-size='16'] {
-  width: calc(var(--kit-size-icon) - var(--kit-spacing-sm));
-  height: calc(var(--kit-size-icon) - var(--kit-spacing-sm));
-}
-.kit-icon[data-size='20'] {
-  width: calc(var(--kit-size-icon) - var(--kit-spacing-xs));
-  height: calc(var(--kit-size-icon) - var(--kit-spacing-xs));
-}
-.kit-icon[data-size='32'] {
-  width: calc(var(--kit-size-icon) + var(--kit-spacing-sm));
-  height: calc(var(--kit-size-icon) + var(--kit-spacing-sm));
-}
-
-.kit-icon[data-color='onMuted'] {
-  color: var(--kit-color-on-muted);
-}
-.kit-icon[data-color='accent'] {
-  color: var(--kit-color-accent);
-}
-.kit-icon[data-color='destructive'] {
-  color: var(--kit-color-destructive);
-}
-.kit-icon[data-color='onPrimary'] {
-  color: var(--kit-color-on-primary);
 /* Pressable */
 
 /*
@@ -394,4 +348,52 @@
 
 .kit-base-text-on[data-on='text'] {
   background: var(--kit-color-text);
+}
+
+/* ---------- Icon ---------- */
+
+/*
+ * `Icon`: an inline SVG on a 24 grid, drawn in `currentColor`. The other component previews
+ * draw their icons with it too. `sizes.icon` by default, `data-size` for the other sizes the
+ * previews use. Theme `text` by default, `data-color` with a theme color name for another tint.
+ * A component that sets its own content color (`kit-button`) makes its icons inherit it.
+ */
+.kit-icon {
+  display: inline-flex;
+  flex: none;
+  width: var(--kit-size-icon);
+  height: var(--kit-size-icon);
+  color: var(--kit-color-text);
+}
+
+.kit-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.kit-icon[data-size='16'] {
+  width: calc(var(--kit-size-icon) - var(--kit-spacing-sm));
+  height: calc(var(--kit-size-icon) - var(--kit-spacing-sm));
+}
+.kit-icon[data-size='20'] {
+  width: calc(var(--kit-size-icon) - var(--kit-spacing-xs));
+  height: calc(var(--kit-size-icon) - var(--kit-spacing-xs));
+}
+.kit-icon[data-size='32'] {
+  width: calc(var(--kit-size-icon) + var(--kit-spacing-sm));
+  height: calc(var(--kit-size-icon) + var(--kit-spacing-sm));
+}
+
+.kit-icon[data-color='onMuted'] {
+  color: var(--kit-color-on-muted);
+}
+.kit-icon[data-color='accent'] {
+  color: var(--kit-color-accent);
+}
+.kit-icon[data-color='destructive'] {
+  color: var(--kit-color-destructive);
+}
+.kit-icon[data-color='onPrimary'] {
+  color: var(--kit-color-on-primary);
 }
