@@ -14,12 +14,14 @@ export const palette = {
   black: '#000000',
   gray: {
     50: '#f2f2f7',
+    100: '#e5e5ea',
     200: '#d1d1d6',
     400: '#aeaeb2',
     500: '#98989f',
     600: '#6c6c70',
     700: '#636366',
     800: '#38383a',
+    850: '#2c2c2e',
     900: '#1c1c1e',
   },
   blue: {
@@ -122,8 +124,8 @@ export const colorTokens: ColorToken[] = [
   {
     name: 'muted',
     role: 'Quiet fills.',
-    light: 'gray[50]',
-    dark: 'gray[900]',
+    light: 'gray[100]',
+    dark: 'gray[850]',
     usedBy:
       '`Skeleton`. `Input` field, and its border without an error. Pressed `Item`. `ItemMedia` `variant="icon"`.',
   },
@@ -203,6 +205,7 @@ export const cssFontWeight: Record<FontWeight, number> = {
 };
 
 export const spacing: Record<string, number> = {
+  xxs: 2,
   xs: 4,
   sm: 8,
   md: 12,
@@ -223,6 +226,11 @@ export const sizes = {
   hitTarget: 44,
   icon: 24,
   hairline: 1,
+};
+
+export const opacity = {
+  /** Disabled controls: Button, IconButton. */
+  disabled: 0.4,
 };
 
 /** `press` and `pulse` are durations in seconds. */

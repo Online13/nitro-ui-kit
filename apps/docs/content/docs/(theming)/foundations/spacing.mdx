@@ -9,6 +9,7 @@ description: Padding, margins and gaps.
 
 ```ts title="src/theme/theme.ts"
 const spacing = {
+  xxs: 2,
   xs: 4,
   sm: 8,
   md: 12,
@@ -34,9 +35,10 @@ Components also derive sizes from these steps and [sizes](/docs/foundations/size
 
 | Key      | Components                                                                                                                                                                                                                                       |
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `xxs`    | `Item` vertical padding (`spacing.md + spacing.xxs`). `ItemContent` gap between title and description.                                                                                                                                           |
 | `xs`     | `Input`: space between the field and the error message, field height (`sizes.hitTarget + spacing.xs`). `ItemMedia` `variant="icon"` size (`sizes.hitTarget - spacing.xs`). `ButtonIcon` size of a `normal` `Button` (`sizes.icon - spacing.xs`). |
 | `sm`     | `Button` gap, `big` height (`sizes.hitTarget + spacing.sm`), and `ButtonIcon` size of a `small` `Button` (`sizes.icon - spacing.sm`). `Chip` vertical padding. `ChipGroup` gap. `Input` field gap.                                               |
-| `md`     | `Button` `small` height (`sizes.hitTarget - spacing.md`) and horizontal padding. `Item` gap and vertical padding (`spacing.md + 2`). `Input` horizontal padding of the field and of the error message. `AppBar` horizontal padding.              |
+| `md`     | `Button` `small` height (`sizes.hitTarget - spacing.md`) and horizontal padding. `Item` gap and vertical padding (`spacing.md + spacing.xxs`). `Input` horizontal padding of the field and of the error message. `AppBar` horizontal padding.    |
 | `lg`     | `Button` `normal` horizontal padding. `Chip` horizontal padding. `Item` horizontal padding.                                                                                                                                                      |
 | `xl`     | `Button` `big` horizontal padding.                                                                                                                                                                                                               |
 | `xxl`    | No component of the first set.                                                                                                                                                                                                                   |

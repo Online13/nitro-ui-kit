@@ -16,6 +16,15 @@ interface TypographyStyle {
   fontWeight: FontWeight;
 }
 
+type TypographyVariant =
+  | 'largeTitle'
+  | 'title'
+  | 'heading'
+  | 'body'
+  | 'bodyStrong'
+  | 'secondary'
+  | 'caption';
+
 const typography: Record<TypographyVariant, TypographyStyle> = {
   largeTitle: { fontSize: 34, lineHeight: 41, fontWeight: 'bold' },
   title: { fontSize: 24, lineHeight: 30, fontWeight: 'bold' },
