@@ -1,0 +1,294 @@
+/*
+ * Component previews (`PhonePreview`): the phone frame, and the drawing classes the mockups are
+ * built with. Every value reads a `--kit-*` variable that `PhonePreview` sets from the kit theme
+ * (`src/components/preview/variables.ts`), for the scheme of its light / dark toggle. Sizes are
+ * in points: the screen is 393 wide and scaled down as a whole.
+ *
+ * Only the `--kit-*` variables are read inside the screen: the site's `--color-fd-*` stay
+ * outside it, on the frame around the phone.
+ *
+ * This file holds what every component shares. A component page adds the classes of its
+ * component in its own section at the end, named `kit-<component>`.
+ */
+
+/* ---------- Frame ---------- */
+
+.kit-preview {
+  --kit-scale: 0.8;
+  /* Keeps overlays of a mockup inside the preview. */
+  isolation: isolate;
+}
+
+/* The visible part of the phone. Half views clip it, the full view keeps its ratio. */
+.kit-stage {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  padding-inline: 16px;
+}
+
+.kit-stage[data-view='top'] {
+  align-items: flex-start;
+  height: calc(438px * var(--kit-scale) + 28px);
+  padding-top: 28px;
+}
+
+.kit-stage[data-view='bottom'] {
+  align-items: flex-end;
+  height: calc(438px * var(--kit-scale) + 28px);
+  padding-bottom: 28px;
+}
+
+.kit-stage[data-view='full'] {
+  padding-block: 28px;
+}
+
+@media (max-width: 480px) {
+  .kit-preview {
+    --kit-scale: 0.7;
+  }
+}
+
+.kit-phone {
+  flex: none;
+  padding: calc(12px * var(--kit-scale));
+  border-radius: calc(60px * var(--kit-scale));
+  background: var(--kit-palette-gray-900);
+  box-shadow: inset 0 0 0 1.5px var(--kit-palette-gray-800);
+}
+
+.kit-screen,
+.kit-screen *,
+.kit-screen *::before,
+.kit-screen *::after {
+  box-sizing: border-box;
+}
+
+.kit-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 393px;
+  height: 852px;
+  zoom: var(--kit-scale);
+  overflow: hidden;
+  border-radius: 48px;
+  background: var(--kit-color-background);
+  color: var(--kit-color-text);
+  /* The system font, as in a NitroUI app. */
+  font-family:
+    system-ui,
+    -apple-system,
+    'SF Pro Text',
+    Roboto,
+    sans-serif;
+  font-size: var(--kit-type-body-size);
+  line-height: var(--kit-type-body-line);
+  font-weight: var(--kit-type-body-weight);
+  text-align: left;
+}
+
+/* iPhone 15 top safe area: the content starts below the Dynamic Island. */
+.kit-status {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: 59px;
+  padding: 0 28px 0 36px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.kit-island {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  width: 124px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--kit-palette-black);
+  transform: translateX(-50%);
+}
+
+.kit-home {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  width: 140px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--kit-color-text);
+  transform: translateX(-50%);
+}
+
+/* Where the mockup is laid out. Content taller than the view is clipped, like a scrolled screen. */
+.kit-viewport {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  height: 382px;
+}
+
+.kit-viewport > * {
+  flex-shrink: 0;
+}
+
+.kit-stage[data-view='bottom'] .kit-viewport {
+  height: 426px;
+  margin-top: auto;
+}
+
+.kit-viewport[data-view='full'] {
+  flex: 1;
+  height: auto;
+}
+
+.kit-viewport[data-align='center'] {
+  justify-content: center;
+}
+
+.kit-viewport[data-align='end'] {
+  justify-content: flex-end;
+}
+
+/* ---------- Layout ---------- */
+
+/* A block of screen content, with the screen's horizontal padding. */
+.kit-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kit-spacing-md);
+  padding: var(--kit-spacing-md) var(--kit-spacing-screen);
+}
+
+.kit-stack,
+.kit-row {
+  display: flex;
+  gap: var(--kit-spacing-sm);
+}
+
+.kit-stack {
+  flex-direction: column;
+}
+
+.kit-row {
+  flex-direction: row;
+  align-items: center;
+}
+
+.kit-row[data-wrap] {
+  flex-wrap: wrap;
+}
+
+.kit-row[data-justify='between'] {
+  justify-content: space-between;
+}
+
+/* `data-gap` takes a `spacing` key. */
+:is(.kit-body, .kit-stack, .kit-row)[data-gap='xs'] {
+  gap: var(--kit-spacing-xs);
+}
+:is(.kit-body, .kit-stack, .kit-row)[data-gap='sm'] {
+  gap: var(--kit-spacing-sm);
+}
+:is(.kit-body, .kit-stack, .kit-row)[data-gap='md'] {
+  gap: var(--kit-spacing-md);
+}
+:is(.kit-body, .kit-stack, .kit-row)[data-gap='lg'] {
+  gap: var(--kit-spacing-lg);
+}
+:is(.kit-body, .kit-stack, .kit-row)[data-gap='xl'] {
+  gap: var(--kit-spacing-xl);
+}
+:is(.kit-body, .kit-stack, .kit-row)[data-gap='xxl'] {
+  gap: var(--kit-spacing-xxl);
+}
+
+.kit-grow {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Takes the free height of the viewport, to push what follows to the bottom. */
+.kit-fill {
+  flex: 1;
+  flex-shrink: 1;
+  min-height: 0;
+}
+
+/* ---------- Surfaces ---------- */
+
+.kit-surface {
+  border-radius: var(--kit-radius-md);
+  background: var(--kit-color-surface);
+}
+
+.kit-separator {
+  height: var(--kit-size-hairline);
+  background: var(--kit-color-border);
+}
+
+/* ---------- Typography ---------- */
+
+/* One class per `typography` variant, as `BaseText` `token` sets it. */
+.kit-type-large-title {
+  font-size: var(--kit-type-large-title-size);
+  line-height: var(--kit-type-large-title-line);
+  font-weight: var(--kit-type-large-title-weight);
+}
+.kit-type-title {
+  font-size: var(--kit-type-title-size);
+  line-height: var(--kit-type-title-line);
+  font-weight: var(--kit-type-title-weight);
+}
+.kit-type-heading {
+  font-size: var(--kit-type-heading-size);
+  line-height: var(--kit-type-heading-line);
+  font-weight: var(--kit-type-heading-weight);
+}
+.kit-type-body {
+  font-size: var(--kit-type-body-size);
+  line-height: var(--kit-type-body-line);
+  font-weight: var(--kit-type-body-weight);
+}
+.kit-type-body-strong {
+  font-size: var(--kit-type-body-strong-size);
+  line-height: var(--kit-type-body-strong-line);
+  font-weight: var(--kit-type-body-strong-weight);
+}
+.kit-type-secondary {
+  font-size: var(--kit-type-secondary-size);
+  line-height: var(--kit-type-secondary-line);
+  font-weight: var(--kit-type-secondary-weight);
+}
+.kit-type-caption {
+  font-size: var(--kit-type-caption-size);
+  line-height: var(--kit-type-caption-line);
+  font-weight: var(--kit-type-caption-weight);
+}
+
+/* Text colors, by `BaseText` `color` name. */
+[data-text-color='primary'] {
+  color: var(--kit-color-text);
+}
+[data-text-color='secondary'] {
+  color: var(--kit-color-on-muted);
+}
+[data-text-color='accent'] {
+  color: var(--kit-color-accent);
+}
+[data-text-color='onAccent'] {
+  color: var(--kit-color-on-accent);
+}
+[data-text-color='onPrimary'] {
+  color: var(--kit-color-on-primary);
+}
+[data-text-color='inverse'] {
+  color: var(--kit-color-background);
+}
+
+/* ---------- Components ---------- */
+
+/* Each component page adds the classes of its component below. */

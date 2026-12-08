@@ -1,6 +1,7 @@
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import { DocsBody } from 'fumadocs-ui/layouts/notebook/page';
 import type { MDXComponents } from 'mdx/types';
+import { PhonePreview } from '@/components/preview/phone-preview';
 import { ColorTokens, PaletteGrid } from '@/components/theme/color-tokens';
 import {
   MotionPreview,
@@ -13,6 +14,7 @@ import {
 export function getMDXComponents(components?: MDXComponents) {
   return {
     ...defaultMdxComponents,
+    PhonePreview,
     PaletteGrid,
     ColorTokens,
     TypographyScale,
