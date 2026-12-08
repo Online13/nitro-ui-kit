@@ -1,5 +1,11 @@
 import { afterAll, describe, expect, test } from 'bun:test';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, join } from 'node:path';
 import type { ResolvedItem } from '../src/resolve.ts';
 import type { BuiltItem } from '../src/schema.ts';
@@ -106,6 +112,24 @@ describe('planFiles', () => {
         DEFAULT_FOLDERS,
       ),
     ).toThrow('- src/components/ui/button.tsx: "button", "button"');
+  });
+
+  test('targets that differ only by case stop the command', () => {
+    expect(() =>
+      planFiles(
+        [
+          resolvedItem('a', [
+            { path: 'components/Card.tsx', type: 'component' },
+          ]),
+          resolvedItem('b', [
+            { path: 'components/card.tsx', type: 'component' },
+          ]),
+        ],
+        DEFAULT_FOLDERS,
+      ),
+    ).toThrow(
+      '- src/components/ui/Card.tsx and src/components/ui/card.tsx: "a", "b"',
+    );
   });
 
   test('files of different types that meet in one folder stop the command', () => {
@@ -221,6 +245,76 @@ describe('writeFiles', () => {
     expect(result.written).toEqual(['src/components/ui/text.tsx']);
   });
 
+  test('a folder of a target that is a file stops the command before any write', async () => {
+    const app = tempDir();
+    mkdirSync(join(app, 'src'));
+    writeFileSync(join(app, 'src/hooks'), 'a file');
+    const files = planFiles(
+      [
+        resolvedItem('button', [
+          { path: 'components/button.tsx', type: 'component' },
+          { path: 'hooks/use-button.ts', type: 'hook' },
+        ]),
+      ],
+      DEFAULT_FOLDERS,
+    );
+    await expect(
+      writeFiles(files, {
+        cwd: app,
+        yes: true,
+        prompter: scriptedPrompter([]),
+      }),
+    ).rejects.toThrow(
+      'Cannot write these files:\n- src/hooks/use-button.ts: src/hooks is a file, not a folder\nNothing was written.',
+    );
+    expect(existsSync(join(app, 'src/components'))).toBe(false);
+  });
+
+  test('a target that is a folder stops the command before any write', async () => {
+    const app = tempDir();
+    mkdirSync(join(app, 'src/components/ui/text.tsx'), { recursive: true });
+    await expect(
+      writeFiles(planned(), {
+        cwd: app,
+        yes: true,
+        prompter: scriptedPrompter([]),
+      }),
+    ).rejects.toThrow('- src/components/ui/text.tsx is a folder');
+    expect(existsSync(join(app, 'src/components/ui/button.tsx'))).toBe(false);
+  });
+
+  test.skipIf(process.getuid?.() === 0)(
+    'an error while writing lists the files already written',
+    async () => {
+      const app = tempDir();
+      const hooks = join(app, 'src/hooks');
+      mkdirSync(hooks, { recursive: true });
+      chmodSync(hooks, 0o555);
+      const files = planFiles(
+        [
+          resolvedItem('button', [
+            { path: 'components/button.tsx', type: 'component' },
+            { path: 'hooks/use-button.ts', type: 'hook' },
+          ]),
+        ],
+        DEFAULT_FOLDERS,
+      );
+      try {
+        await expect(
+          writeFiles(files, {
+            cwd: app,
+            yes: false,
+            prompter: scriptedPrompter([]),
+          }),
+        ).rejects.toThrow(
+          /^Could not write src\/hooks\/use-button\.ts: EACCES[^\n]*\nFiles already written:\n- src\/components\/ui\/button\.tsx$/,
+        );
+      } finally {
+        chmodSync(hooks, 0o755);
+      }
+    },
+  );
+
   test('without a terminal and without --yes, an existing file stops the command before any write', async () => {
     const app = tempDir();
     writeAppFile(app, 'src/components/ui/button.tsx', 'mine');
@@ -252,6 +346,16 @@ describe('nui-kit add (write)', () => {
     ]) {
       expect(existsSync(join(app, path))).toBe(true);
     }
+  });
+
+  test('a blocked target stops with a message, not a stack trace', async () => {
+    const app = createApp(registry);
+    writeFileSync(join(app, 'src'), 'a file');
+    const result = await runCli(['add', 'button'], { cwd: app });
+    expect(result.status).toBe(1);
+    expect(result.output).toContain('src is a file, not a folder');
+    expect(result.output).toContain('Nothing was written.');
+    expect(result.output).not.toMatch(/\n\s+at /);
   });
 
   test('a second run without a terminal stops on changed files; --yes overwrites them', async () => {
