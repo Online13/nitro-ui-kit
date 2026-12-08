@@ -112,6 +112,15 @@
       "files": [{ "path": "components/input.tsx", "type": "component" }],
       "dependencies": [],
       "registryDependencies": []
+    },
+    {
+      "name": "app-bar",
+      "type": "component",
+      "title": "AppBar",
+      "description": "Top bar with a back button, a title and actions.",
+      "files": [{ "path": "components/app-bar.tsx", "type": "component" }],
+      "dependencies": ["nitro-ui-core@0.4.0", "nitro-ui-navigation@0.4.0"],
+      "registryDependencies": ["title", "icon-button"]
     }
   ]
 }
