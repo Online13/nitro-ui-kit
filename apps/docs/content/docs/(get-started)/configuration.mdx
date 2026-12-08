@@ -66,4 +66,4 @@ Invalid nitro-ui-kit.config.json:
   → at folders.component
 ```
 
-`nui-kit init` replaces an invalid config: it asks first, or replaces it with the default folders when you pass `--yes`. The new config has the default registry, unless you pass `--registry`. If you answer No, `init` stops with the same error.
+`nui-kit init` replaces an invalid config: it asks first, or replaces it with the default folders when you pass `--yes`. The new config keeps your registry when that field is valid. If you answer No, `init` keeps the file and stops.

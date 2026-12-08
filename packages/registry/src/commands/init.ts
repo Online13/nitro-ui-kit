@@ -9,6 +9,7 @@ import {
   normalizeFolder,
   parseRegistryOption,
   readConfig,
+  readRegistryField,
   writeConfig,
   type Config,
 } from '../config.ts';
@@ -32,11 +33,13 @@ export const THEME_ITEM = 'theme';
  * asks before it is overwritten without `--yes`. The config:
  * - no config: the folders asked (defaults with `--yes`);
  * - a valid config with `--yes`: kept as it is;
- * - an invalid config with `--yes`: replaced with the defaults;
- * - an existing config without `--yes`: overwritten with the folders asked, only
- *   when the user agrees.
- * `--registry` sets the `registry` written; without it, the registry of a valid
- * existing config is kept, else the default.
+ * - a valid config without `--yes`: overwritten with the folders asked, only when
+ *   the user agrees;
+ * - an invalid config with `--yes`: replaced with the default folders;
+ * - an invalid config without `--yes`: replaced with the folders asked when the
+ *   user agrees, else the command stops.
+ * `--registry` sets the `registry` written; without it, the registry of the
+ * existing config is kept when that field is valid, else the default.
  */
 export async function init(context: CommandContext): Promise<void> {
   const { cwd, args, yes, registry: registryOption, prompter } = context;
@@ -55,29 +58,35 @@ export async function init(context: CommandContext): Promise<void> {
   }
 
   const existing = existingConfig(cwd);
-  const overwrite =
-    existing === undefined ||
-    (yes && existing === 'invalid') ||
-    (!yes && (await askOverwrite(prompter)));
+  let overwrite: boolean;
+  if (existing === undefined) {
+    overwrite = true;
+  } else if ('error' in existing) {
+    if (yes) {
+      log.warn(`${CONFIG_FILE} is not valid: replacing it (--yes).`);
+    } else {
+      log.warn(existing.error);
+      if (!(await askReplace(prompter))) {
+        throw new CliError(
+          `Kept ${CONFIG_FILE}, which is not valid. Correct it, or run nui-kit init again to replace it.`,
+        );
+      }
+    }
+    overwrite = true;
+  } else {
+    overwrite = !yes && (await askOverwrite(prompter));
+  }
 
   if (overwrite) {
-    if (existing === 'invalid' && yes) {
-      log.warn(`${CONFIG_FILE} is not valid: replacing it (--yes).`);
-    }
     const folders = yes ? { ...DEFAULT_FOLDERS } : await askFolders(prompter);
-    const kept = existing === 'invalid' ? undefined : existing?.registry;
     writeConfig(cwd, {
-      registry: registry ?? kept ?? DEFAULT_REGISTRY,
+      registry: registry ?? existing?.registry ?? DEFAULT_REGISTRY,
       folders,
     });
     log.success(`Wrote ${CONFIG_FILE}.`);
-  } else if (
-    registry !== undefined &&
-    (existing === 'invalid' || registry !== existing?.registry)
-  ) {
-    // An invalid config cannot take the new registry: readConfig throws its error.
-    const config = existing === 'invalid' ? readConfig(cwd) : existing!;
-    writeConfig(cwd, { ...config, registry });
+  } else if (registry !== undefined && registry !== existing?.registry) {
+    // Not overwritten: the config exists and is valid.
+    writeConfig(cwd, { ...(existing as Config), registry });
     log.success(
       `Kept the folders of ${CONFIG_FILE}, set its registry to ${registry}.`,
     );
@@ -99,14 +108,28 @@ export async function init(context: CommandContext): Promise<void> {
   outro('Done.');
 }
 
-/** The existing config, `'invalid'` when it does not pass validation, `undefined` when there is none. */
-function existingConfig(cwd: string): Config | 'invalid' | undefined {
+/** A config file that does not pass validation: why, and its `registry` when that field is valid. */
+interface InvalidConfig {
+  error: string;
+  registry: string | undefined;
+}
+
+/** The existing config, or why it is not valid. `undefined` when there is none. */
+function existingConfig(cwd: string): Config | InvalidConfig | undefined {
   if (!configExists(cwd)) return undefined;
   try {
     return readConfig(cwd);
-  } catch {
-    return 'invalid';
+  } catch (error) {
+    if (!(error instanceof CliError)) throw error;
+    return { error: error.message, registry: readRegistryField(cwd) };
   }
+}
+
+function askReplace(prompter: Prompter): Promise<boolean> {
+  return prompter.confirm({
+    message: `${CONFIG_FILE} is not valid. Replace it?`,
+    initialValue: false,
+  });
 }
 
 function askOverwrite(prompter: Prompter): Promise<boolean> {

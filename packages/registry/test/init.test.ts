@@ -8,6 +8,7 @@ import {
 } from 'node:fs';
 import { join } from 'node:path';
 import { run } from '../src/cli.ts';
+import { init } from '../src/commands/init.ts';
 import {
   CONFIG_FILE,
   invalidFolderReason,
@@ -157,6 +158,62 @@ describe('nui-kit init', () => {
     const prompter = scriptedPrompter([]);
     expect(await run(['init', '-y'], { cwd: app, prompter, fetch })).toBe(0);
     expect(readJson(join(app, CONFIG_FILE))).toEqual(DEFAULT_CONFIG);
+  });
+
+  test('says that the config is not valid, and stops when the user keeps it', async () => {
+    const app = tempDir();
+    const text = '{"registry":"http://localhost:4000/r"}';
+    writeFileSync(join(app, CONFIG_FILE), text);
+    const prompter = scriptedPrompter([false]);
+    const context = { cwd: app, args: [], yes: false, prompter, fetch };
+    expect(init(context)).rejects.toThrow(
+      `Kept ${CONFIG_FILE}, which is not valid. Correct it, or run nui-kit init again to replace it.`,
+    );
+    expect(prompter.asked).toEqual([
+      `${CONFIG_FILE} is not valid. Replace it?`,
+    ]);
+    expect(await run(['init'], { cwd: app, prompter, fetch })).toBe(1);
+    expect(readFileSync(join(app, CONFIG_FILE), 'utf8')).toBe(text);
+    expect(readdirSync(app)).toEqual([CONFIG_FILE]);
+  });
+
+  test('--yes keeps the registry of an invalid config, when the registry is valid', async () => {
+    const app = tempDir();
+    const registry = 'https://registry.example.com/r';
+    writeFileSync(join(app, CONFIG_FILE), JSON.stringify({ registry }));
+    const prompter = scriptedPrompter([]);
+    const sameKit = folderFetch(KIT, registry);
+    expect(
+      await run(['init', '-y'], { cwd: app, prompter, fetch: sameKit }),
+    ).toBe(0);
+    expect(readJson(join(app, CONFIG_FILE))).toEqual({
+      ...DEFAULT_CONFIG,
+      registry,
+    });
+  });
+
+  test('replacing an invalid config keeps its registry, and drops a registry that is not a URL', async () => {
+    const registry = 'https://registry.example.com/r';
+    const sameKit = folderFetch(KIT, registry);
+    const app = tempDir();
+    writeFileSync(join(app, CONFIG_FILE), JSON.stringify({ registry }));
+    const prompter = scriptedPrompter([true, 'ui', 'hooks', 'theme']);
+    expect(await run(['init'], { cwd: app, prompter, fetch: sameKit })).toBe(0);
+    expect(readJson(join(app, CONFIG_FILE))).toEqual({
+      registry,
+      folders: { component: 'ui', hook: 'hooks', theme: 'theme' },
+    });
+
+    const other = tempDir();
+    writeFileSync(join(other, CONFIG_FILE), '{"registry":"ftp://x"}');
+    expect(
+      await run(['init', '-y'], {
+        cwd: other,
+        prompter: scriptedPrompter([]),
+        fetch,
+      }),
+    ).toBe(0);
+    expect(readJson(join(other, CONFIG_FILE))).toEqual(DEFAULT_CONFIG);
   });
 
   test('asks before overwriting a theme the app has changed', async () => {
