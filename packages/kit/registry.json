@@ -121,6 +121,15 @@
       "files": [{ "path": "components/app-bar.tsx", "type": "component" }],
       "dependencies": ["nitro-ui-core@0.4.0", "nitro-ui-navigation@0.4.0"],
       "registryDependencies": ["title", "icon-button"]
+    },
+    {
+      "name": "skeleton",
+      "type": "component",
+      "title": "Skeleton",
+      "description": "Loading placeholder that pulses.",
+      "files": [{ "path": "components/skeleton.tsx", "type": "component" }],
+      "dependencies": [],
+      "registryDependencies": []
     }
   ]
 }
