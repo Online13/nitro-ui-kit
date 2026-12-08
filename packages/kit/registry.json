@@ -94,6 +94,15 @@
       "files": [{ "path": "components/chip-group.tsx", "type": "component" }],
       "dependencies": [],
       "registryDependencies": ["chip"]
+    },
+    {
+      "name": "item",
+      "type": "component",
+      "title": "Item",
+      "description": "Composable list row: media, title, description and actions, grouped in ItemGroup.",
+      "files": [{ "path": "components/item.tsx", "type": "component" }],
+      "dependencies": [],
+      "registryDependencies": ["pressable", "text"]
     }
   ]
 }
