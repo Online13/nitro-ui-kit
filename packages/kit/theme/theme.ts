@@ -40,9 +40,9 @@ export type Theme = ThemeColors;
 
 /**
  * Base color palette: the only place where color values are written.
- * `light` and `dark` pick every color from it, and components read `light` and `dark` through
- * `useTheme()`, never the palette. To use a new color, add it here first.
- * In each scale, a lower step is lighter.
+ * `white`, `black`, and one gray, one blue and one red scale. In each scale, a lower step is lighter.
+ * To use a new color, add it here first. The palette is not exported: components read the
+ * semantic colors below through `useTheme()`, never the palette.
  */
 const palette = {
   white: '#ffffff',
@@ -57,11 +57,6 @@ const palette = {
     800: '#38383a',
     900: '#1c1c1e',
   },
-  /** Translucent gray fills, by opacity in percent. */
-  grayFill: {
-    12: 'rgba(120, 120, 128, 0.12)',
-    24: 'rgba(118, 118, 128, 0.24)',
-  },
   blue: {
     400: '#0a84ff',
     500: '#007aff',
@@ -72,6 +67,7 @@ const palette = {
   },
 } as const;
 
+/** Semantic colors, in one place: each key gets a palette entry for light and for dark. */
 export const light: ThemeColors = {
   background: palette.white,
   surface: palette.gray[50],
@@ -81,7 +77,7 @@ export const light: ThemeColors = {
   onPrimary: palette.white,
   secondary: palette.gray[700],
   onSecondary: palette.white,
-  muted: palette.grayFill[12],
+  muted: palette.gray[50],
   onMuted: palette.gray[600],
   accent: palette.blue[500],
   onAccent: palette.white,
@@ -98,7 +94,7 @@ export const dark: ThemeColors = {
   onPrimary: palette.black,
   secondary: palette.gray[400],
   onSecondary: palette.black,
-  muted: palette.grayFill[24],
+  muted: palette.gray[900],
   onMuted: palette.gray[500],
   accent: palette.blue[400],
   onAccent: palette.white,
