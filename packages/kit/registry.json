@@ -6,8 +6,11 @@
       "name": "theme",
       "type": "theme",
       "title": "Theme",
-      "description": "Design tokens every component reads: colors in light and dark, typography, spacing, radius, sizes and motion.",
-      "files": [{ "path": "theme/theme.ts", "type": "theme" }],
+      "description": "Design tokens every component reads (colors in light and dark, typography, spacing, radius, sizes, motion), and the types shared by kit items.",
+      "files": [
+        { "path": "theme/theme.ts", "type": "theme" },
+        { "path": "theme/types.ts", "type": "theme" }
+      ],
       "dependencies": [],
       "registryDependencies": []
     },
@@ -17,6 +20,15 @@
       "title": "Pressable",
       "description": "Base for anything tappable: press feedback and disabled state.",
       "files": [{ "path": "components/pressable.tsx", "type": "component" }],
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "base-text",
+      "type": "component",
+      "title": "BaseText",
+      "description": "Typography base: font size, line height, weight and color from the theme tokens.",
+      "files": [{ "path": "components/base-text.tsx", "type": "component" }],
       "dependencies": [],
       "registryDependencies": []
     }
