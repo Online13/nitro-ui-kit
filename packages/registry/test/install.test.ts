@@ -28,6 +28,7 @@ import {
 function withDependencies(name: string, dependencies?: string[]): ResolvedItem {
   return {
     url: `https://kit.dev/r/${name}.json`,
+    requested: true,
     item: {
       name,
       type: 'component',
