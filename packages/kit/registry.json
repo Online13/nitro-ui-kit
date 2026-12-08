@@ -40,6 +40,15 @@
       "files": [{ "path": "components/icon.tsx", "type": "component" }],
       "dependencies": [],
       "registryDependencies": []
+    },
+    {
+      "name": "title",
+      "type": "component",
+      "title": "Title",
+      "description": "Headings in three sizes.",
+      "files": [{ "path": "components/title.tsx", "type": "component" }],
+      "dependencies": [],
+      "registryDependencies": ["base-text"]
     }
   ]
 }
