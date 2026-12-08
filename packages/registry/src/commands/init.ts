@@ -12,6 +12,7 @@ import {
   type Config,
 } from '../config.ts';
 import { CliError } from '../errors.ts';
+import { addItems } from './add.ts';
 import type { Prompter } from '../prompts.ts';
 import { FILE_TYPES, type FileType } from '../schema.ts';
 
@@ -21,12 +22,11 @@ const FOLDER_LABELS: Record<FileType, string> = {
   theme: 'Folder for the theme',
 };
 
-export async function init({
-  cwd,
-  args,
-  yes,
-  prompter,
-}: CommandContext): Promise<void> {
+/** Name of the theme item, fetched from the configured registry. */
+export const THEME_ITEM = 'theme';
+
+export async function init(context: CommandContext): Promise<void> {
+  const { cwd, args, yes, prompter } = context;
   if (args.length > 0) {
     throw new CliError('nui-kit init takes no arguments.');
   }
@@ -44,6 +44,11 @@ export async function init({
   } else {
     log.info(`Kept the existing ${CONFIG_FILE}.`);
   }
+
+  // Every component reads the theme, and components do not list it as a
+  // dependency: init always adds it.
+  log.step('Adding the kit theme');
+  await addItems([THEME_ITEM], readConfig(cwd), context);
 
   outro('Done.');
 }

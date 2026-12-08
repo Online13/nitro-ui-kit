@@ -113,6 +113,24 @@ export function serveRegistries(routes: Record<string, string>) {
   });
 }
 
+/**
+ * A fetch that answers `<base>/<name>.json` with the built items of `folder`, for
+ * tests that run the CLI in-process.
+ */
+export function folderFetch(folder: string, base: string) {
+  return async (url: string): Promise<Response> => {
+    const prefix = `${base}/`;
+    if (!url.startsWith(prefix)) {
+      return new Response('Not found', { status: 404 });
+    }
+    try {
+      return new Response(readFileSync(join(folder, url.slice(prefix.length))));
+    } catch {
+      return new Response('Not found', { status: 404 });
+    }
+  };
+}
+
 export const DEFAULT_FOLDERS = {
   component: 'src/components/ui',
   hook: 'src/hooks',

@@ -5,6 +5,7 @@ import { add } from './commands/add.ts';
 import { init } from './commands/init.ts';
 import { CliError } from './errors.ts';
 import { terminalPrompter, type Prompter } from './prompts.ts';
+import type { Fetch } from './resolve.ts';
 
 export const HELP = `nui-kit ${packageJson.version}
 
@@ -28,6 +29,8 @@ export interface CommandContext {
   /** `--yes`: no prompts, defaults and overwrites. */
   yes: boolean;
   prompter: Prompter;
+  /** Fetches registry items. Tests replace it. */
+  fetch: Fetch;
 }
 
 const commands: Record<string, (context: CommandContext) => Promise<void>> = {
@@ -41,7 +44,8 @@ export async function run(
   {
     cwd = process.cwd(),
     prompter = terminalPrompter,
-  }: { cwd?: string; prompter?: Prompter } = {},
+    fetch = globalThis.fetch,
+  }: { cwd?: string; prompter?: Prompter; fetch?: Fetch } = {},
 ): Promise<number> {
   try {
     const { values, positionals } = parseArgs({
@@ -72,7 +76,7 @@ export async function run(
       );
     }
 
-    await command({ cwd, args, yes: values.yes ?? false, prompter });
+    await command({ cwd, args, yes: values.yes ?? false, prompter, fetch });
     return 0;
   } catch (error) {
     cancel(errorMessage(error));

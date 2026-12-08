@@ -1,5 +1,11 @@
-import { describe, expect, test } from 'bun:test';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { afterAll, describe, expect, test } from 'bun:test';
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from 'node:fs';
 import { join } from 'node:path';
 import { run } from '../src/cli.ts';
 import {
@@ -8,7 +14,15 @@ import {
   normalizeFolder,
   readConfig,
 } from '../src/config.ts';
-import { runCli, scriptedPrompter, tempDir } from './helpers.ts';
+import {
+  buildFixture,
+  FIXTURES,
+  folderFetch,
+  runCli,
+  scriptedPrompter,
+  serveRegistries,
+  tempDir,
+} from './helpers.ts';
 
 const DEFAULT_CONFIG = {
   registry: 'https://nitro-ui-kit.dev/r',
@@ -23,29 +37,38 @@ function readJson(path: string): unknown {
   return JSON.parse(readFileSync(path, 'utf8'));
 }
 
+const KIT = buildFixture('kit');
+const THEME = readFileSync(join(FIXTURES, 'kit', 'theme', 'theme.ts'), 'utf8');
+/** Serves the fixture kit at the default registry URL, for in-process runs. */
+const fetch = folderFetch(KIT, DEFAULT_CONFIG.registry);
+
+function writeConfigFile(app: string, config: unknown) {
+  writeFileSync(join(app, CONFIG_FILE), JSON.stringify(config));
+}
+
 describe('nui-kit init', () => {
-  test('--yes writes the config with the default folders', async () => {
+  test('--yes writes the config with the default folders and adds the theme', async () => {
     const app = tempDir();
-    const result = await runCli(['init', '--yes'], { cwd: app });
-    expect(result.status).toBe(0);
-    expect(result.stdout).toContain(`Wrote ${CONFIG_FILE}`);
+    const prompter = scriptedPrompter([]);
+    expect(await run(['init', '--yes'], { cwd: app, prompter, fetch })).toBe(0);
     expect(readJson(join(app, CONFIG_FILE))).toEqual(DEFAULT_CONFIG);
+    expect(readFileSync(join(app, 'src/theme/theme.ts'), 'utf8')).toBe(THEME);
   });
 
   test('stops without a terminal and without --yes, and writes nothing', async () => {
     const app = tempDir();
     const result = await runCli(['init'], { cwd: app });
     expect(result.status).toBe(1);
-    expect(result.stdout + result.stderr).toContain(
+    expect(result.output).toContain(
       'Run nui-kit init --yes to use the defaults.',
     );
-    expect(existsSync(join(app, CONFIG_FILE))).toBe(false);
+    expect(readdirSync(app)).toEqual([]);
   });
 
-  test('asks for each target folder', async () => {
+  test('asks for each target folder, and adds the theme to its folder', async () => {
     const app = tempDir();
     const prompter = scriptedPrompter(['./app/ui/', undefined, 'app\\theme']);
-    expect(await run(['init'], { cwd: app, prompter })).toBe(0);
+    expect(await run(['init'], { cwd: app, prompter, fetch })).toBe(0);
     expect(prompter.asked).toEqual([
       'Folder for components',
       'Folder for hooks',
@@ -55,49 +78,99 @@ describe('nui-kit init', () => {
       ...DEFAULT_CONFIG,
       folders: { component: 'app/ui', hook: 'src/hooks', theme: 'app/theme' },
     });
+    expect(existsSync(join(app, 'app/theme/theme.ts'))).toBe(true);
   });
 
-  test('keeps an existing config when the user declines', async () => {
+  test('keeps an existing config when the user declines, and adds the theme with it', async () => {
     const app = tempDir();
-    writeFileSync(join(app, CONFIG_FILE), '{"custom": true}\n');
+    const config = {
+      ...DEFAULT_CONFIG,
+      folders: { ...DEFAULT_CONFIG.folders, theme: 'styles' },
+    };
+    writeConfigFile(app, config);
+    const before = readFileSync(join(app, CONFIG_FILE), 'utf8');
     const prompter = scriptedPrompter([false]);
-    expect(await run(['init'], { cwd: app, prompter })).toBe(0);
+    expect(await run(['init'], { cwd: app, prompter, fetch })).toBe(0);
     expect(prompter.asked).toEqual([
       `${CONFIG_FILE} already exists. Overwrite it?`,
     ]);
-    expect(readFileSync(join(app, CONFIG_FILE), 'utf8')).toBe(
-      '{"custom": true}\n',
-    );
+    expect(readFileSync(join(app, CONFIG_FILE), 'utf8')).toBe(before);
+    expect(existsSync(join(app, 'styles/theme.ts'))).toBe(true);
   });
 
   test('overwrites an existing config when the user agrees, keeping its registry', async () => {
     const app = tempDir();
     const registry = 'http://localhost:4321/r';
-    writeFileSync(
-      join(app, CONFIG_FILE),
-      JSON.stringify({ ...DEFAULT_CONFIG, registry }),
-    );
+    writeConfigFile(app, { ...DEFAULT_CONFIG, registry });
     const prompter = scriptedPrompter([true, 'ui', 'hooks', 'theme']);
-    expect(await run(['init'], { cwd: app, prompter })).toBe(0);
+    expect(
+      await run(['init'], {
+        cwd: app,
+        prompter,
+        fetch: folderFetch(KIT, registry),
+      }),
+    ).toBe(0);
     expect(readJson(join(app, CONFIG_FILE))).toEqual({
       registry,
       folders: { component: 'ui', hook: 'hooks', theme: 'theme' },
     });
+    expect(existsSync(join(app, 'theme/theme.ts'))).toBe(true);
   });
 
   test('--yes overwrites an existing config without asking', async () => {
     const app = tempDir();
     writeFileSync(join(app, CONFIG_FILE), '{}');
-    const result = await runCli(['init', '-y'], { cwd: app });
-    expect(result.status).toBe(0);
-    expect(result.stdout).toContain('overwriting it (--yes)');
+    const prompter = scriptedPrompter([]);
+    expect(await run(['init', '-y'], { cwd: app, prompter, fetch })).toBe(0);
     expect(readJson(join(app, CONFIG_FILE))).toEqual(DEFAULT_CONFIG);
+  });
+
+  test('asks before overwriting a theme the app has changed', async () => {
+    const app = tempDir();
+    writeConfigFile(app, DEFAULT_CONFIG);
+    mkdirSync(join(app, 'src/theme'), { recursive: true });
+    writeFileSync(join(app, 'src/theme/theme.ts'), 'mine');
+    const prompter = scriptedPrompter([false, false]);
+    expect(await run(['init'], { cwd: app, prompter, fetch })).toBe(0);
+    expect(prompter.asked[1]).toBe(
+      'src/theme/theme.ts already exists. Overwrite it?',
+    );
+    expect(readFileSync(join(app, 'src/theme/theme.ts'), 'utf8')).toBe('mine');
   });
 
   test('rejects arguments', async () => {
     const result = await runCli(['init', 'button'], { cwd: tempDir() });
     expect(result.status).toBe(1);
-    expect(result.stdout + result.stderr).toContain('takes no arguments');
+    expect(result.output).toContain('takes no arguments');
+  });
+
+  describe('on Node, against a served registry', () => {
+    const server = serveRegistries({ '/r': KIT, '/empty/r': tempDir() });
+    afterAll(() => server.stop());
+
+    test('init --yes adds the theme from the registry of the config', async () => {
+      const app = tempDir();
+      const registry = `${server.url.origin}/r`;
+      writeConfigFile(app, { ...DEFAULT_CONFIG, registry });
+      const result = await runCli(['init', '--yes'], { cwd: app });
+      expect(result.status).toBe(0);
+      expect(result.output).toContain('Adding the kit theme');
+      expect(result.output).toContain('src/theme/theme.ts');
+      expect(readFileSync(join(app, 'src/theme/theme.ts'), 'utf8')).toBe(THEME);
+    });
+
+    test('a registry without a theme stops init after writing the config', async () => {
+      const app = tempDir();
+      const registry = `${server.url.origin}/empty/r`;
+      writeConfigFile(app, { ...DEFAULT_CONFIG, registry });
+      const result = await runCli(['init', '--yes'], { cwd: app });
+      expect(result.status).toBe(1);
+      expect(result.output).toContain(`Cannot fetch ${registry}/theme.json`);
+      expect(readJson(join(app, CONFIG_FILE))).toEqual({
+        ...DEFAULT_CONFIG,
+        registry,
+      });
+    });
   });
 });
 
