@@ -1,3 +1,3 @@
 {
-  "pages": ["index", "pressable", "base-text"]
+  "pages": ["index", "pressable", "base-text", "title"]
 }
