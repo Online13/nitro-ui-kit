@@ -5,6 +5,11 @@ export interface ResolvedItem {
   /** URL the item was fetched from. */
   url: string;
   item: BuiltItem;
+  /**
+   * Named on the command line (by name or URL). `false` for an item resolved only
+   * because a requested item lists it in `registryDependencies`, directly or not.
+   */
+  requested: boolean;
 }
 
 export type Fetch = (
@@ -21,7 +26,8 @@ const ITEM_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export function argumentUrl(argument: string, registry: string): string {
   if (isHttpUrl(argument)) return new URL(argument).href;
   if (ITEM_NAME.test(argument)) {
-    return `${registry.replace(/\/+$/, '')}/${argument}.json`;
+    // Normalized like dependency URLs, so the same item gets the same URL.
+    return new URL(`${registry.replace(/\/+$/, '')}/${argument}.json`).href;
   }
   throw new CliError(
     `"${argument}" is not an item name (kebab-case) or an http(s) URL.`,
@@ -41,8 +47,8 @@ export function dependencyUrl(
 }
 
 /**
- * Fetches and validates the items named by `args` and, recursively, their
- * `registryDependencies`. Each URL is fetched once, so duplicates and cycles stop.
+ * Fetches and validates the items named by `args` (requested items) and,
+ * recursively, their `registryDependencies` (dependency items). Each URL is fetched once, so duplicates and cycles stop.
  * Returns the items in breadth-first order: the arguments first.
  */
 export async function resolveItems(
@@ -54,6 +60,9 @@ export async function resolveItems(
   const visited = new Set<string>();
   const resolved: ResolvedItem[] = [];
   let level = args.map((argument) => argumentUrl(argument, registry));
+  // The arguments are the first level, so an item that is both named and a
+  // dependency of another named item is requested.
+  const requested = new Set(level);
 
   while (level.length > 0) {
     const urls = level.filter((url) => !visited.has(url));
@@ -66,7 +75,7 @@ export async function resolveItems(
     level = [];
     unique.forEach((url, index) => {
       const item = items[index]!;
-      resolved.push({ url, item });
+      resolved.push({ url, item, requested: requested.has(url) });
       for (const dependency of item.registryDependencies ?? []) {
         level.push(dependencyUrl(dependency, url));
       }

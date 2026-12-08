@@ -100,7 +100,7 @@ nui-kit add https://registry.example.com/r/card.json
 
 - `init` writes `nitro-ui-kit.config.json` at the app root, then adds the [theme](#theme) to `folders.theme`.
 - `add` also copies the kit items the component is built on. For example, `nui-kit add button` also adds `pressable`, `base-text` and `text`.
-- If a file already exists, `add` asks before overwriting it.
+- If a file of a named item already exists, `add` asks before overwriting it. An existing file of an item added only as a dependency is kept as it is.
 - `add` installs the item's npm dependencies with the package manager it detects in the app.
 
 ## Config file
@@ -146,10 +146,13 @@ There is no import alias. NitroUI does not document support for TypeScript path 
 ### 2. Write files
 
 - Each file goes to `folders[file.type]`, keeping the path that follows the type folder. `components/button.tsx` goes to `src/components/ui/button.tsx`.
-- Two items that write the same target path stop the command.
-- An existing file triggers a prompt: overwrite or skip. `--yes` overwrites without asking. Every question is asked before the first write.
-- An existing file that already has the same content is left as it is, without a question.
-- Without a terminal and without `--yes`, an existing file stops the command before any write, with the list of existing files.
+- A **requested item** is an item named on the command line, by name or URL. A **dependency item** is resolved only because a requested item lists it in `registryDependencies`, directly or through other items. An item both named and depended on is requested. `init` adds the theme as a requested item.
+- Files of a requested item:
+  - An existing file that already has the same content is left as it is, without a question ("already up to date").
+  - An existing file with other content triggers a prompt: overwrite or skip (default: skip). `--yes` overwrites without asking. Every question is asked before the first write.
+  - Without a terminal and without `--yes`, such a file stops the command before any write, with the list of existing files.
+- Files of a dependency item: an existing file is kept as it is, whatever its content, with no question, also with `--yes` and without a terminal. Code copied into the app belongs to the app: after the app runs its formatter, the copied files differ from the registry, and adding `chip` must not offer to overwrite `pressable`. The output lists the kept files and says once how to update one: `nui-kit add <item>`, which makes it a requested item. A file that does not exist is written.
+- Checks before any write, for every file that will be written: two files with the same target path, also when they differ only by case, stop the command; so does a target whose folder is a file, or a target that is a folder. A kept file is not written, so it does not fail these checks, except a target path claimed by a kept file and by a file that will be written.
 
 ### 3. Rewrite imports
 
