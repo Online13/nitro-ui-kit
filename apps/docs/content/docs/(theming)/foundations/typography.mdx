@@ -1,0 +1,66 @@
+---
+title: Typography
+description: The type scale every text component reads.
+---
+
+`typography` sets the size, line height and weight of text. Each variant is a `TypographyStyle`, and the same in light and dark. Text color comes from the [colors](/docs/foundations/colors), not from here.
+
+<TypographyScale />
+
+The samples use the system font of this browser. In the app, NitroUI draws them with the system font of the device.
+
+```ts title="src/theme/theme.ts"
+interface TypographyStyle {
+  fontSize: number;
+  lineHeight: number;
+  fontWeight: FontWeight;
+}
+
+const typography: Record<TypographyVariant, TypographyStyle> = {
+  largeTitle: { fontSize: 34, lineHeight: 41, fontWeight: 'bold' },
+  title: { fontSize: 24, lineHeight: 30, fontWeight: 'bold' },
+  heading: { fontSize: 20, lineHeight: 25, fontWeight: 'semibold' },
+  body: { fontSize: 17, lineHeight: 22, fontWeight: 'regular' },
+  bodyStrong: { fontSize: 17, lineHeight: 22, fontWeight: 'medium' },
+  secondary: { fontSize: 15, lineHeight: 20, fontWeight: 'regular' },
+  caption: { fontSize: 13, lineHeight: 18, fontWeight: 'regular' },
+};
+```
+
+## Usage
+
+Components pick a variant by name. `BaseText` takes it as its `token` prop:
+
+```tsx
+<BaseText token="caption" color="secondary">
+  Updated 2 min ago
+</BaseText>
+```
+
+To use a variant on a NitroUI `Text`, spread its values:
+
+```tsx
+const style = typography.heading;
+
+<Text
+  fontSize={style.fontSize}
+  lineHeight={style.lineHeight}
+  fontWeight={style.fontWeight}
+>
+  Settings
+</Text>;
+```
+
+## Used by
+
+| Variant      | Components                                                                    |
+| ------------ | ----------------------------------------------------------------------------- |
+| `largeTitle` | `Title` `size="large"`.                                                       |
+| `title`      | `Title` `size="medium"`.                                                      |
+| `heading`    | `Title` `size="small"`, the default.                                          |
+| `body`       | `Text` `variant="body"`, the default.                                         |
+| `bodyStrong` | `Text` `variant="strong"`. `Chip` label. `Button` label size and line height. |
+| `secondary`  | `Text` `variant="secondary"`.                                                 |
+| `caption`    | `Text` `variant="caption"`. `Input` error message.                            |
+
+`Title` and `Text` are built on `BaseText`, which reads the variant.

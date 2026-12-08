@@ -1,0 +1,43 @@
+---
+title: Spacing
+description: Padding, margins and gaps.
+---
+
+`spacing` sets padding, margins and gaps, in points. The steps are the same in light and dark. `screen` is the horizontal padding of a screen.
+
+<SpacingScale />
+
+```ts title="src/theme/theme.ts"
+const spacing = {
+  xs: 4,
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 24,
+  xxl: 32,
+  /** Horizontal padding of a screen. */
+  screen: 16,
+};
+```
+
+## Usage
+
+```tsx
+<View layout={{ paddingHorizontal: spacing.screen, gap: spacing.sm }}>
+  {children}
+</View>
+```
+
+Components also derive sizes from these steps and [sizes](/docs/foundations/sizes). For example, a small `Button` is `sizes.hitTarget - spacing.md` (32) high.
+
+## Used by
+
+| Key      | Components                                                                                                                                              |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `xs`     | `Input`: space between the field and the error message, field height (`sizes.hitTarget + spacing.xs`). `Item` `icon` size. `Button` `normal` icon size. |
+| `sm`     | `Button` gap, `big` height and `small` icon size. `Chip` padding. `ChipGroup` gap. `Input` field gap.                                                   |
+| `md`     | `Button` `small` height and horizontal padding. `Item` gap and padding. `Input` field horizontal padding. `AppBar` horizontal padding.                  |
+| `lg`     | `Button` `normal` horizontal padding. `Chip` padding. `Item` padding.                                                                                   |
+| `xl`     | `Button` `big` horizontal padding.                                                                                                                      |
+| `xxl`    | No component of the first set.                                                                                                                          |
+| `screen` | No component of the first set. App screens.                                                                                                             |

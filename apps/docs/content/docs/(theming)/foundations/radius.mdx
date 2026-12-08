@@ -1,0 +1,39 @@
+---
+title: Radius
+description: Corner rounding of controls and surfaces.
+---
+
+`radius` sets corner rounding, in points. The values are the same in light and dark. `radius.full` is a function: `radius.full(size)` returns `size / 2`, a circle for a square of `size`.
+
+<RadiusScale />
+
+```ts title="src/theme/theme.ts"
+const radius = {
+  sm: 12,
+  md: 16,
+  lg: 20,
+  /** A circle for a square of `size`. */
+  full: (size: number) => size / 2,
+};
+```
+
+## Usage
+
+```tsx
+<>
+  <View
+    style={{ background: theme.surface, cornerRadius: radius.md }}
+    layout={{ padding: spacing.lg }}
+  />
+  <Skeleton width={44} height={44} radius={radius.full(44)} />
+</>
+```
+
+## Used by
+
+| Key    | Components                                                      |
+| ------ | --------------------------------------------------------------- |
+| `sm`   | `Button` and `Chip` corners. `Item` `icon` and `image` corners. |
+| `md`   | `ItemGroup` corners. `Input` field corners. `Skeleton` default. |
+| `lg`   | No component of the first set.                                  |
+| `full` | `IconButton` with a background: `radius.full(sizes.hitTarget)`. |

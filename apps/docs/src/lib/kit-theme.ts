@@ -129,3 +129,62 @@ export const schemeBackground = {
   light: background.light,
   dark: background.dark,
 };
+
+/* The constant tokens: the same in light and dark. */
+
+export type FontWeight = 'regular' | 'medium' | 'semibold' | 'bold';
+
+export interface TypographyStyle {
+  fontSize: number;
+  lineHeight: number;
+  fontWeight: FontWeight;
+}
+
+export const typography: Record<string, TypographyStyle> = {
+  largeTitle: { fontSize: 34, lineHeight: 41, fontWeight: 'bold' },
+  title: { fontSize: 24, lineHeight: 30, fontWeight: 'bold' },
+  heading: { fontSize: 20, lineHeight: 25, fontWeight: 'semibold' },
+  body: { fontSize: 17, lineHeight: 22, fontWeight: 'regular' },
+  bodyStrong: { fontSize: 17, lineHeight: 22, fontWeight: 'medium' },
+  secondary: { fontSize: 15, lineHeight: 20, fontWeight: 'regular' },
+  caption: { fontSize: 13, lineHeight: 18, fontWeight: 'regular' },
+};
+
+/** The CSS weight of each `FontWeight`, for the docs visuals. */
+export const cssFontWeight: Record<FontWeight, number> = {
+  regular: 400,
+  medium: 500,
+  semibold: 600,
+  bold: 700,
+};
+
+export const spacing: Record<string, number> = {
+  xs: 4,
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 24,
+  xxl: 32,
+  screen: 16,
+};
+
+/** Without `full`, a function (`size / 2`) that `RadiusScale` draws on its own. */
+export const radius: Record<string, number> = {
+  sm: 12,
+  md: 16,
+  lg: 20,
+};
+
+export const sizes = {
+  hitTarget: 44,
+  icon: 24,
+  hairline: 1,
+};
+
+/** `press` and `pulse` are durations in seconds. */
+export const motion = {
+  press: 0.15,
+  pressScale: 0.95,
+  pulse: 0.8,
+  pulseOpacity: 0.5,
+};
