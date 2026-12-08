@@ -1,0 +1,120 @@
+---
+title: Chip
+description: Compact tag, filter or selectable option.
+---
+
+<PhonePreview>
+  <div className="kit-body" data-gap="xl">
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-caption" data-text-color="secondary">
+        Unselected
+      </span>
+      <div className="kit-row" data-wrap>
+        <span className="kit-chip">
+          <span className="kit-type-body-strong">Romance</span>
+        </span>
+        <span className="kit-chip">
+          <span className="kit-type-body-strong">Gothic</span>
+        </span>
+        <span className="kit-chip">
+          <span className="kit-type-body-strong">Classic</span>
+        </span>
+      </div>
+    </div>
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-caption" data-text-color="secondary">
+        Selected
+      </span>
+      <div className="kit-row" data-wrap>
+        <span className="kit-chip" data-selected>
+          <span className="kit-type-body-strong">Nature</span>
+        </span>
+      </div>
+    </div>
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-caption" data-text-color="secondary">
+        Mixed
+      </span>
+      <div className="kit-row" data-wrap>
+        <span className="kit-chip" data-selected>
+          <span className="kit-type-body-strong">Fantasy</span>
+        </span>
+        <span className="kit-chip">
+          <span className="kit-type-body-strong">Adventure</span>
+        </span>
+        <span className="kit-chip" data-selected>
+          <span className="kit-type-body-strong">Children</span>
+        </span>
+        <span className="kit-chip">
+          <span className="kit-type-body-strong">Science fiction</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+## Installation
+
+```bash
+npx nui-kit add chip
+```
+
+Also copies: `pressable`, `text`, `base-text`.
+
+## Usage
+
+```tsx
+import { Chip } from '../components/ui/chip';
+```
+
+A chip with `onPress` is a toggle. The app keeps the `selected` state.
+
+```tsx
+import { useState } from 'react';
+import { Chip } from '../components/ui/chip';
+
+export function NatureFilter() {
+  const [selected, setSelected] = useState(false);
+  return (
+    <Chip
+      label="Nature"
+      selected={selected}
+      onPress={() => setSelected(!selected)}
+    />
+  );
+}
+```
+
+A chip without `onPress` is a plain tag. It does not handle presses and shows no press feedback.
+
+```tsx
+import { View } from 'nitro-ui-renderer';
+import { Chip } from '../components/ui/chip';
+import { spacing } from '../theme/theme';
+
+export function BookTags({ tags }: { tags: string[] }) {
+  return (
+    <View layout={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+      {tags.map((tag) => (
+        <Chip key={tag} label={tag} />
+      ))}
+    </View>
+  );
+}
+```
+
+For a single choice among several chips, use [ChipGroup](/docs/components/chip-group).
+
+## Props
+
+| Prop       | Type         | Default  | Description                                                                                                                |
+| ---------- | ------------ | -------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `label`    | `string`     | Required | The text of the chip, in the `Text` `strong` variant.                                                                      |
+| `selected` | `boolean`    | `false`  | Selected look: `text` background and border, `inverse` label. Unselected: no background, `border` border, `primary` label. |
+| `onPress`  | `() => void` | None     | Called when the chip is pressed. Without it, the chip does not handle presses and shows no press feedback.                 |
+
+## Related
+
+- [ChipGroup](/docs/components/chip-group)
+- [Pressable](/docs/components/pressable)
+- [Text](/docs/components/text)
