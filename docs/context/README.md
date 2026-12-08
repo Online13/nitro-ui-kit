@@ -9,7 +9,7 @@ nitro-ui-kit is a component kit for [NitroUI](https://nitro-ui.com) apps, distri
 ## Principles
 
 - **Copy, not install.** Components are copied into the app as TypeScript source. There is no runtime npm package to depend on or upgrade.
-- **No native code.** Every component is TypeScript and React built on NitroUI primitives (`View`, `Text`, `TextInput`, gesture recognizers, animations). If a component needs something NitroUI does not expose, it waits for NitroUI or is dropped.
+- **No native code.** Every component is TypeScript and React built on NitroUI primitives (`View`, `Text`, `TextInput`, `Image`, gesture recognizers, animations). If a component needs something NitroUI does not expose, it waits for NitroUI or is dropped.
 - **Small, composable pieces.** Higher-level components are built from lower-level kit items (for example, `Button` uses `Pressable` and `Icon`). The CLI installs those dependencies with the component.
 
 ## Distribution
