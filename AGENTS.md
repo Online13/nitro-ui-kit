@@ -38,6 +38,10 @@ Every change starts from a GitHub issue.
 1. Create a branch for the issue, linked to it: `gh issue develop <number> --name <branch> --base main`.
 2. Open a pull request that summarizes the changes and contains `Closes #<number>`.
 
+The issue body is the specification. When the implementation departs from it, update the issue body to match what was built, and add a comment on the issue that says what changed and why.
+
+New component issues use the [component template](.github/ISSUE_TEMPLATE/component.md).
+
 ### Branch names
 
 `<type>/<issue number>-<short-topic>`, for example `feat/12-button-component`.
