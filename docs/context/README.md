@@ -10,7 +10,7 @@ nitro-ui-kit is a component kit for [NitroUI](https://nitro-ui.com) apps, distri
 
 - **Copy, not install.** Components are copied into the app as TypeScript source. There is no runtime npm package to depend on or upgrade.
 - **No native code.** Every component is TypeScript and React built on NitroUI primitives (`View`, `Text`, `TextInput`, gesture recognizers, animations). If a component needs something NitroUI does not expose, it waits for NitroUI or is dropped.
-- **Small, composable pieces.** Higher-level components are built from lower-level kit items (for example, `Button` uses `Pressable` and `Text`). The CLI installs those dependencies with the component.
+- **Small, composable pieces.** Higher-level components are built from lower-level kit items (for example, `Button` uses `Pressable` and `Icon`). The CLI installs those dependencies with the component.
 
 ## Distribution
 
@@ -26,12 +26,12 @@ The CLI version follows NitroUI: major and minor match the NitroUI version the k
 
 ## Repository layout
 
-| Path                | Role                                                                                          |
-| ------------------- | --------------------------------------------------------------------------------------------- |
-| `packages/registry` | CLI: `init` an app, `add` items from a registry, resolve item dependencies. Published to npm. |
-| `packages/kit`      | Default registry content: `components/`, `hooks/`, `skills/`. Built into registry JSON.       |
-| `apps/demo`         | NitroUI app that shows every component on iOS and Android. Used to test the kit.              |
-| `apps/docs`         | Documentation site (Fumadocs + Astro): install guide and one page per component.              |
+| Path                | Role                                                                                              |
+| ------------------- | ------------------------------------------------------------------------------------------------- |
+| `packages/registry` | CLI: `init` an app, `add` items from a registry, resolve item dependencies. Published to npm.     |
+| `packages/kit`      | Default registry content: `components/`, `hooks/`, `theme/`, `skills/`. Built into registry JSON. |
+| `apps/demo`         | NitroUI app that shows every component on iOS and Android. Used to test the kit.                  |
+| `apps/docs`         | Documentation site (Fumadocs + Astro): install guide and one page per component.                  |
 
 ## Context files
 

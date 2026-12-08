@@ -29,7 +29,7 @@ Source index:
       "description": "Action button with variants and sizes.",
       "files": [{ "path": "components/button.tsx", "type": "component" }],
       "dependencies": [],
-      "registryDependencies": ["pressable", "text"]
+      "registryDependencies": ["pressable", "icon"]
     }
   ]
 }
@@ -51,7 +51,7 @@ Built item (`r/button.json`):
     }
   ],
   "dependencies": [],
-  "registryDependencies": ["pressable", "text"]
+  "registryDependencies": ["pressable", "icon"]
 }
 ```
 
@@ -99,7 +99,7 @@ nui-kit add https://registry.example.com/r/card.json
 ```
 
 - `init` writes `nitro-ui-kit.config.json` at the app root, then adds the [theme](#theme) to `folders.theme`.
-- `add` also copies the kit items the component is built on. For example, `nui-kit add button` also adds `pressable`, `base-text` and `text`.
+- `add` also copies the kit items the component is built on. For example, `nui-kit add button` also adds `pressable` and `icon`.
 - If a file of a named item already exists, `add` asks before overwriting it. An existing file of an item added only as a dependency is kept as it is.
 - `add` installs the item's npm dependencies with the package manager it detects in the app.
 
@@ -160,11 +160,11 @@ Registry sources import other registry files through a fixed prefix: `@kit/<type
 
 ```ts
 import { Pressable } from '@kit/components/pressable';
-import { usePress } from '@kit/hooks/use-press';
+import { sizes } from '@kit/theme/theme';
 ```
 
 - In `packages/kit`, `tsconfig.json` maps `@kit/*` to `./*`, so the sources type-check as they are.
-- When writing a file, the CLI replaces every `@kit/...` specifier in `import`, `export ... from` and `import()` with the relative path from the written file to the target file. For example, `@kit/hooks/use-press` in `src/components/ui/button.tsx` becomes `../../hooks/use-press`.
+- When writing a file, the CLI replaces every `@kit/...` specifier in `import`, `export ... from` and `import()` with the relative path from the written file to the target file. For example, `@kit/theme/theme` in `src/components/ui/button.tsx` becomes `../../theme/theme`.
 - Other specifiers (`react`, `nitro-ui-core`, npm packages) stay as they are.
 - Third-party registries use the same prefix.
 
