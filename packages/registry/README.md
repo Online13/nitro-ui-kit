@@ -12,6 +12,9 @@ Run it in the root of a NitroUI app, with the package runner of your package man
 # Write nitro-ui-kit.config.json (target folders) and add the kit theme
 npx nui-kit init
 
+# Start on another registry, for example the docs site served locally
+npx nui-kit init --registry http://localhost:4321/r
+
 # Add items by name, with the kit items they are built on
 npx nui-kit add button chip
 
@@ -19,11 +22,14 @@ npx nui-kit add button chip
 npx nui-kit add https://registry.example.com/r/card.json
 ```
 
-| Option          | Meaning                                                         |
-| --------------- | --------------------------------------------------------------- |
-| `-y, --yes`     | Skip prompts: use the default folders, overwrite existing files |
-| `-h, --help`    | Show the help                                                   |
-| `-v, --version` | Show the version                                                |
+| Option             | Meaning                                                                                                    |
+| ------------------ | ---------------------------------------------------------------------------------------------------------- |
+| `-y, --yes`        | Skip prompts. `init` keeps a valid existing config, or writes the default folders; `add` overwrites files. |
+| `--registry <url>` | `init` only: the registry URL written to the config. It replaces the registry of an existing config.       |
+| `-h, --help`       | Show the help                                                                                              |
+| `-v, --version`    | Show the version                                                                                           |
+
+Without `--registry`, `init` keeps the registry of an existing config, else uses `https://nitro-ui-kit.dev/r`. `init` then adds the theme from that registry.
 
 `add` rewrites the `@kit/*` imports of the copied files to relative paths, and installs their npm dependencies with the package manager of the app's lockfile. The design is in [docs/context/registry.md](https://github.com/Online13/nitro-ui-kit/blob/main/docs/context/registry.md).
 
