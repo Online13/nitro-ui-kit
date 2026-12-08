@@ -1,5 +1,5 @@
 import type { ColorValue } from 'nitro-ui-renderer';
-import { radius, sizes } from '../../theme/theme';
+import { opacity, radius, sizes } from '../../theme/theme';
 import type { IconSource } from '../../theme/types';
 import { Icon } from './icon';
 import { Pressable } from './pressable';
@@ -11,7 +11,7 @@ export interface IconButtonProps {
   color?: ColorValue;
   /** Round background. Default: none. */
   background?: ColorValue;
-  /** Default: false. */
+  /** Opacity `opacity.disabled`, and no press handling. Default: false. */
   disabled?: boolean;
 }
 
@@ -33,11 +33,12 @@ export function IconButton({
         alignItems: 'center',
         justifyContent: 'center',
       }}
-      style={
-        background === undefined
-          ? undefined
-          : { background, cornerRadius: radius.full(sizes.hitTarget) }
-      }
+      style={{
+        background,
+        cornerRadius:
+          background === undefined ? undefined : radius.full(sizes.hitTarget),
+        opacity: disabled ? opacity.disabled : 1,
+      }}
     >
       <Icon source={icon} color={color} />
     </Pressable>
