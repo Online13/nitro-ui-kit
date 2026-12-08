@@ -381,3 +381,120 @@
 .kit-icon-button[data-outline] {
   outline: var(--kit-size-hairline) dashed var(--kit-color-on-muted);
 }
+
+/* ---------- Button ---------- */
+
+/*
+ * `Button`: `data-variant` (`fill` by default, `contained`, `ghost`), `data-color` (`primary` by
+ * default, `secondary`, `destructive`), `data-size` (`normal` by default, `small`, `big`) and
+ * `data-disabled`. The label is a plain `span`. Icons are `kit-icon`, in the content color and
+ * the icon size of the button size. `kit-button-spinner` holds three `span` dots.
+ */
+.kit-button {
+  --kit-button-main: var(--kit-color-primary);
+  --kit-button-on: var(--kit-color-on-primary);
+  --kit-button-icon: calc(var(--kit-size-icon) - var(--kit-spacing-xs));
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kit-spacing-sm);
+  height: var(--kit-size-hit-target);
+  padding: 0 var(--kit-spacing-lg);
+  border-radius: var(--kit-radius-sm);
+  background: var(--kit-button-main);
+  color: var(--kit-button-on);
+  font-size: var(--kit-type-body-strong-size);
+  line-height: var(--kit-type-body-strong-line);
+  /* ButtonText is semibold. */
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.kit-button[data-color='secondary'] {
+  --kit-button-main: var(--kit-color-secondary);
+  --kit-button-on: var(--kit-color-on-secondary);
+}
+.kit-button[data-color='destructive'] {
+  --kit-button-main: var(--kit-color-destructive);
+  --kit-button-on: var(--kit-color-on-destructive);
+}
+
+.kit-button[data-variant='contained'] {
+  border: var(--kit-size-hairline) solid var(--kit-button-main);
+  background: none;
+  color: var(--kit-button-main);
+}
+.kit-button[data-variant='ghost'] {
+  background: none;
+  color: var(--kit-button-main);
+}
+
+.kit-button[data-size='small'] {
+  --kit-button-icon: calc(var(--kit-size-icon) - var(--kit-spacing-sm));
+  height: calc(var(--kit-size-hit-target) - var(--kit-spacing-md));
+  padding: 0 var(--kit-spacing-md);
+}
+.kit-button[data-size='big'] {
+  --kit-button-icon: var(--kit-size-icon);
+  height: calc(var(--kit-size-hit-target) + var(--kit-spacing-sm));
+  padding: 0 var(--kit-spacing-xl);
+}
+
+.kit-button[data-disabled] {
+  opacity: var(--kit-opacity-disabled);
+}
+
+/* `layout={{ flex: 1 }}`. */
+.kit-button[data-flex] {
+  flex: 1;
+}
+
+.kit-button .kit-icon {
+  width: var(--kit-button-icon);
+  height: var(--kit-button-icon);
+  color: inherit;
+}
+
+/* Three dots as wide as the icon, each a quarter of it. They pulse in turn over `motion.pulse`. */
+.kit-button-spinner {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--kit-button-icon);
+  height: var(--kit-button-icon);
+}
+
+.kit-button-spinner > span {
+  width: calc(var(--kit-button-icon) / 4);
+  height: calc(var(--kit-button-icon) / 4);
+  border-radius: 50%;
+  background: currentColor;
+  /* `motion.pulseOpacity`. */
+  opacity: 0.5;
+  animation: kit-button-dot 0.8s ease-in-out infinite;
+}
+.kit-button-spinner > span:nth-child(2) {
+  animation-delay: calc(0.8s / 3);
+}
+.kit-button-spinner > span:nth-child(3) {
+  animation-delay: calc(0.8s * 2 / 3);
+}
+
+@keyframes kit-button-dot {
+  0%,
+  66.7%,
+  100% {
+    opacity: 0.5;
+  }
+  33.3% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-button-spinner > span {
+    animation: none;
+  }
+}
