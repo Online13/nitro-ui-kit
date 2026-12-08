@@ -193,6 +193,24 @@ describe('nui-kit init', () => {
       expect(readFileSync(join(app, 'src/theme/theme.ts'), 'utf8')).toBe(THEME);
     });
 
+    test('init --yes keeps a theme the app has changed, and says how to replace it', async () => {
+      const app = tempDir();
+      const registry = `${server.url.origin}/r`;
+      writeConfigFile(app, { ...DEFAULT_CONFIG, registry });
+      mkdirSync(join(app, 'src/theme'), { recursive: true });
+      writeFileSync(join(app, 'src/theme/theme.ts'), 'mine');
+      const result = await runCli(['init', '--yes'], { cwd: app });
+      expect(result.status).toBe(0);
+      expect(readFileSync(join(app, 'src/theme/theme.ts'), 'utf8')).toBe(
+        'mine',
+      );
+      expect(result.output).toContain(
+        'Kept as they are (already in the app, init --yes does not overwrite the theme):',
+      );
+      expect(result.output).toContain('src/theme/theme.ts (theme)');
+      expect(result.output).toContain('nui-kit add <item>');
+    });
+
     test('a registry without a theme stops init after writing the config', async () => {
       const app = tempDir();
       const registry = `${server.url.origin}/empty/r`;

@@ -25,11 +25,16 @@ export async function add(context: CommandContext): Promise<void> {
  * Adds items to the app: resolves them and their dependencies, writes their files
  * with relative imports, then installs their npm dependencies. Used by `add`, and
  * by `init` for the theme.
+ *
+ * With `keepExisting`, the named items are written like dependency items: a file
+ * that already exists is kept as it is, also with `--yes`. `keepExisting` is the
+ * reason, shown with the kept files.
  */
 export async function addItems(
   args: string[],
   config: Config,
   { cwd, yes, prompter, fetch }: CommandContext,
+  { keepExisting }: { keepExisting?: string } = {},
 ): Promise<void> {
   const progress = spinner();
   progress.start('Resolving items');
@@ -46,13 +51,19 @@ export async function addItems(
       .join(', ')}`,
   );
 
+  if (keepExisting !== undefined) {
+    resolved = resolved.map((item) => ({ ...item, requested: false }));
+  }
   const planned = planFiles(resolved, config.folders);
   const result = await writeFiles(planned, { cwd, yes, prompter });
-  logWriteResult(result);
+  logWriteResult(result, keepExisting ?? 'added as dependencies');
   await installDependencies(resolved, cwd);
 }
 
-function logWriteResult({ written, skipped, unchanged, kept }: WriteResult) {
+function logWriteResult(
+  { written, skipped, unchanged, kept }: WriteResult,
+  keptReason: string,
+) {
   const list = (paths: string[]) => paths.map((path) => `  ${path}`).join('\n');
   if (written.length > 0) {
     log.success(`Wrote ${plural(written.length, 'file')}:\n${list(written)}`);
@@ -65,7 +76,7 @@ function logWriteResult({ written, skipped, unchanged, kept }: WriteResult) {
   }
   if (kept.length > 0) {
     log.info(
-      `Kept as they are (already in the app, added as dependencies):\n${list(
+      `Kept as they are (already in the app, ${keptReason}):\n${list(
         kept.map(({ target, item }) => `${target} (${item})`),
       )}\nTo update one, add its item by name: nui-kit add <item>`,
     );

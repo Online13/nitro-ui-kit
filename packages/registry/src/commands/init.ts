@@ -27,7 +27,9 @@ const FOLDER_LABELS: Record<FileType, string> = {
 export const THEME_ITEM = 'theme';
 
 /**
- * Writes the config, then adds the theme from the registry of the config:
+ * Writes the config, then adds the theme from the registry of the config. A
+ * theme file that already exists with other content is kept with `--yes`, and
+ * asks before it is overwritten without `--yes`. The config:
  * - no config: the folders asked (defaults with `--yes`);
  * - a valid config with `--yes`: kept as it is;
  * - an invalid config with `--yes`: replaced with the defaults;
@@ -84,9 +86,15 @@ export async function init(context: CommandContext): Promise<void> {
   }
 
   // Every component reads the theme, and components do not list it as a
-  // dependency: init always adds it.
+  // dependency: init always adds it. With --yes there is no question to ask, so
+  // a theme the app already has is kept: the app may have changed it.
   log.step('Adding the kit theme');
-  await addItems([THEME_ITEM], readConfig(cwd), context);
+  await addItems(
+    [THEME_ITEM],
+    readConfig(cwd),
+    context,
+    yes ? { keepExisting: 'init --yes does not overwrite the theme' } : {},
+  );
 
   outro('Done.');
 }
