@@ -14,3 +14,4 @@ export * from './components/chip-group';
 export * from './components/item';
 export * from './components/input';
 export * from './components/app-bar';
+export * from './components/skeleton';
