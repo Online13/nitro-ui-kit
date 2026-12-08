@@ -1,0 +1,97 @@
+---
+title: Getting started
+description: Set up the kit in a NitroUI app and add your first component.
+---
+
+This page takes a NitroUI app to its first kit component in two commands: `nui-kit init`, then `nui-kit add button`.
+
+## Requirements
+
+- A [NitroUI](https://nitro-ui.com) app. The kit targets NitroUI `0.4`.
+- Node 22 or later. The `nui-kit` CLI runs on Node, with any package manager.
+
+Run every command in the root folder of the app, where its `package.json` is.
+
+## Set up the kit
+
+```bash
+npx nui-kit init
+```
+
+`init` asks for three folders, relative to the app root. Press Enter to keep the default.
+
+| Question              | Default             |
+| --------------------- | ------------------- |
+| Folder for components | `src/components/ui` |
+| Folder for hooks      | `src/hooks`         |
+| Folder for the theme  | `src/theme`         |
+
+Then it writes two things:
+
+- `nitro-ui-kit.config.json` at the app root, with the registry URL and the folders. See [Configuration](/docs/configuration).
+- The kit theme, in the theme folder: `theme.ts` and `types.ts`. Every component reads its colors, typography, spacing and radius from it. See [Foundations](/docs/foundations).
+
+To skip the questions and use the default folders, run `npx nui-kit init --yes`.
+
+## Add a component
+
+```bash
+npx nui-kit add button
+```
+
+`add` downloads `button` from the registry, with the kit items `Button` is built on, and writes their files in the component folder:
+
+```txt
+┌  nui-kit add
+│
+◇  Resolved 3 items: button, pressable, icon
+│
+◆  Wrote 3 files:
+│    src/components/ui/button.tsx
+│    src/components/ui/pressable.tsx
+│    src/components/ui/icon.tsx
+│
+└  Done.
+```
+
+The files import each other and the theme through relative paths, such as `'./pressable'` and `'../../theme/theme'`. They work without a path alias.
+
+## Use it
+
+Import the component from the file `add` wrote. From a screen in `src/screens`:
+
+```tsx title="src/screens/HomeScreen.tsx"
+import { Button, ButtonText } from '../components/ui/button';
+
+export function HomeScreen() {
+  function save() {
+    // ...
+  }
+
+  return (
+    <Button onPress={save}>
+      <ButtonText>Save</ButtonText>
+    </Button>
+  );
+}
+```
+
+`button.tsx` is now part of your app. Change it like any other file. When you run `nui-kit add button` again, it asks before it overwrites your version, unless you pass `--yes`.
+
+## Next steps
+
+<Cards>
+  <Card title="CLI" href="/docs/cli">
+    Everything `init` and `add` do: several items, URLs, existing files and npm
+    dependencies.
+  </Card>
+  <Card title="Configuration" href="/docs/configuration">
+    The fields of `nitro-ui-kit.config.json`.
+  </Card>
+  <Card title="Components" href="/docs/components">
+    The components of the kit, and how to read a component page.
+  </Card>
+  <Card title="Theming" href="/docs/foundations">
+    The tokens every component reads, and how to change them.
+  </Card>
+</Cards>

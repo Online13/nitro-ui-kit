@@ -5,7 +5,7 @@ description: Why the kit copies source code into your app, and what that changes
 
 ## You own the code
 
-`nui-kit add` doesn't add a dependency to your app. It writes TypeScript files into a folder you choose at `nui-kit init`, `src/components/ui` by default:
+`nui-kit add` doesn't add a dependency to your app. It writes TypeScript files into a folder you choose at `nui-kit init`, `src/components/ui` by default (see [Configuration](/docs/configuration)):
 
 ```bash
 npx nui-kit add button
@@ -13,7 +13,7 @@ npx nui-kit add button
 
 This writes `src/components/ui/button.tsx`, and the files of the kit items `Button` is built on, such as `pressable.tsx`. There is no runtime npm package to depend on or upgrade. When you need a new variant or a different press feedback, you edit `button.tsx` the way you edit the rest of your app.
 
-The kit can change without breaking you. A breaking change in the kit reaches your app only if you run `nui-kit add` again for that component: adding a component built on it keeps the files you already have. When you add a component again, `add` asks before it overwrites its existing files, unless you pass `--yes`.
+The kit can change without breaking you. A breaking change in the kit reaches your app only if you run `nui-kit add` again for that component: adding a component built on it keeps the files you already have. When you add a component again, `add` asks before it overwrites its existing files, unless you pass `--yes`. The [CLI](/docs/cli#existing-files) page lists every case.
 
 ## Built for NitroUI
 

@@ -1,0 +1,185 @@
+---
+title: CLI
+description: The nui-kit commands, init and add, and their options.
+---
+
+`nui-kit` has two commands: `init` sets up the kit in an app, and `add` copies items into it. Run them in the root folder of the app, with the package runner of your package manager: `npx`, `pnpm dlx`, `yarn dlx` or `bunx`.
+
+```bash
+npx nui-kit init
+npx nui-kit add button
+```
+
+The CLI needs Node 22 or later.
+
+## Options
+
+| Option             | Command       | Effect                                                                                                            |
+| ------------------ | ------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `-y, --yes`        | `init`, `add` | Skip the questions. `init` keeps a valid config or writes the defaults. `add` overwrites the files you asked for. |
+| `--registry <url>` | `init`        | The registry URL to write in the config.                                                                          |
+| `-h, --help`       |               | Show the help.                                                                                                    |
+| `-v, --version`    |               | Show the version.                                                                                                 |
+
+## init
+
+```bash
+npx nui-kit init
+```
+
+`init` writes `nitro-ui-kit.config.json` at the app root, then adds the kit theme. It takes no arguments.
+
+### Questions
+
+`init` asks for the folder of each file type, relative to the app root:
+
+| Question              | Default             |
+| --------------------- | ------------------- |
+| Folder for components | `src/components/ui` |
+| Folder for hooks      | `src/hooks`         |
+| Folder for the theme  | `src/theme`         |
+
+A folder must be inside the app root: an absolute path or a path with `..` is refused. The fields are described in [Configuration](/docs/configuration).
+
+`init` asks questions only in a terminal. In a script or CI, run `nui-kit init --yes`. Without `--yes`, `init` stops with this error:
+
+```txt
+nui-kit init asks questions, but this is not a terminal. Run nui-kit init --yes to use the defaults.
+```
+
+### The theme
+
+After the config, `init` adds the `theme` item from the registry of the config: `theme.ts` and `types.ts`, in the theme folder. Components read the theme but don't list it as a dependency, so adding a component never writes the theme.
+
+When the theme files already exist, `init` treats them like the files of an item you name with `add` (see [Existing files](#existing-files)). It asks before it overwrites a theme file you changed.
+
+<Callout type="warn" title="init --yes overwrites the theme">
+  With `--yes`, `init` overwrites the theme files you changed, without a
+  question. Commit or copy your theme before you run `init --yes` again.
+</Callout>
+
+### An existing config
+
+When `nitro-ui-kit.config.json` already exists, `init` asks `nitro-ui-kit.config.json already exists. Overwrite it?`. The default is No.
+
+- **Yes**: `init` asks for the folders again and writes a new config. It keeps the registry of the old config, if the old config is valid.
+- **No**: `init` keeps the config as it is.
+
+With `--yes`, `init` keeps a valid config, folders and registry included. It replaces an invalid config with the default folders.
+
+In both cases, `init` then adds the theme.
+
+### `--registry`
+
+```bash
+npx nui-kit init --registry https://registry.example.com/r
+```
+
+`--registry` sets the `registry` field of the config. The URL must start with `http://` or `https://`. It replaces the registry of an existing config, whether `init` keeps the folders or asks for them again. `init` then adds the theme from that registry.
+
+Without `--registry`, `init` keeps the registry of an existing config, or writes the default, `https://nitro-ui-kit.dev/r`.
+
+## add
+
+`add` copies one or more items into your app. It needs a `nitro-ui-kit.config.json`: run `init` first.
+
+### Items by name
+
+```bash
+npx nui-kit add button
+```
+
+A name is looked up in the registry of the config: `button` is fetched from `<registry>/button.json`. Names are kebab-case, as on the component pages: `icon-button`, `base-text`.
+
+### Several items
+
+```bash
+npx nui-kit add button chip input
+```
+
+`add` resolves every item, then writes all their files in one pass.
+
+### Items by URL
+
+```bash
+npx nui-kit add https://registry.example.com/r/card.json
+```
+
+A URL points to an item of any registry that uses the kit item format. The `registry` field of the config is not used for it. Names and URLs can be mixed in one command.
+
+### Kit items it is built on
+
+`add` also copies the kit items an item is built on, and the items those are built on:
+
+```txt
+┌  nui-kit add
+│
+◇  Resolved 4 items: chip, pressable, text, base-text
+│
+◆  Wrote 4 files:
+│    src/components/ui/chip.tsx
+│    src/components/ui/pressable.tsx
+│    src/components/ui/text.tsx
+│    src/components/ui/base-text.tsx
+│
+└  Done.
+```
+
+An item of a third-party registry can depend on items of the same registry by name. These names are looked up in the registry of that item, not in the registry of the config.
+
+`add` fetches and checks every item before it writes a file. A network error or an invalid item stops the command, and no file changes.
+
+### Imports
+
+Kit sources import each other with `@kit/` paths, such as `@kit/components/pressable` and `@kit/theme/theme`. `add` rewrites them to paths relative to the file it writes, from the folders of the config:
+
+```tsx title="src/components/ui/button.tsx"
+import type { DistributiveOmit, IconSource } from '../../theme/types';
+import { Icon } from './icon';
+import { Pressable } from './pressable';
+```
+
+The other imports, such as `react` and `nitro-ui-renderer`, stay as they are.
+
+### Existing files
+
+When a file already exists, `add` decides by item. An item you name, by name or URL, is a requested item. An item added only because another item is built on it is a dependency item.
+
+| The existing file                                | Requested item                              | Dependency item   |
+| ------------------------------------------------ | ------------------------------------------- | ----------------- |
+| Has the same content as the registry             | Left as it is ("Already up to date")        | Left as it is     |
+| Has other content                                | Question: overwrite it? The default is No.  | Kept, no question |
+| Has other content, with `--yes`                  | Overwritten                                 | Kept              |
+| Has other content, not in a terminal, no `--yes` | The command stops before it writes any file | Kept              |
+
+For a requested item, `add` asks `<path> already exists. Overwrite it?` for each file, before it writes anything. A file you keep is listed as skipped.
+
+A dependency item is never overwritten: once copied, the code is yours, and a formatter or an edit makes it differ from the registry. `nui-kit add chip` keeps the `pressable.tsx` you changed, and lists it:
+
+```txt
+●  Kept as they are (already in the app, added as dependencies):
+│    src/components/ui/pressable.tsx (pressable)
+│  To update one, add its item by name: nui-kit add <item>
+```
+
+To update a dependency item, add it by name: `nui-kit add pressable`.
+
+### npm dependencies
+
+Some items need npm packages. `AppBar` needs `nitro-ui-navigation`, for example. After it writes the files, `add` installs the packages the items list, in one command.
+
+- A package that the app's `package.json` already lists, in `dependencies` or `devDependencies`, is not installed. `add` never changes a version your app chose.
+- The package manager comes from the nearest lockfile, in the app root or a parent folder, so a monorepo works:
+
+| Lockfile                    | Command       |
+| --------------------------- | ------------- |
+| `bun.lock` or `bun.lockb`   | `bun add`     |
+| `pnpm-lock.yaml`            | `pnpm add`    |
+| `yarn.lock`                 | `yarn add`    |
+| `package-lock.json` or none | `npm install` |
+
+```txt
+◇  Installing dependencies: bun add nitro-ui-navigation@0.4.0
+```
+
+If the install fails, the files stay written. `add` prints the command that failed, and you can run the install yourself.

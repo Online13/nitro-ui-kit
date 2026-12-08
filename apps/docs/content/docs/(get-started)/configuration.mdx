@@ -1,0 +1,69 @@
+---
+title: Configuration
+description: The fields of nitro-ui-kit.config.json.
+---
+
+`nui-kit init` writes `nitro-ui-kit.config.json` at the app root. `nui-kit add` reads it to find the registry and the folders to write to. You can edit it by hand.
+
+```json title="nitro-ui-kit.config.json"
+{
+  "registry": "https://nitro-ui-kit.dev/r",
+  "folders": {
+    "component": "src/components/ui",
+    "hook": "src/hooks",
+    "theme": "src/theme"
+  }
+}
+```
+
+| Field      | Required | Default                      |
+| ---------- | -------- | ---------------------------- |
+| `registry` | no       | `https://nitro-ui-kit.dev/r` |
+| `folders`  | yes      |                              |
+
+## registry
+
+The base URL of the registry that item names are looked up in. `nui-kit add button` fetches `<registry>/button.json`.
+
+- It must be an `http://` or `https://` URL.
+- Without the field, `add` uses `https://nitro-ui-kit.dev/r`.
+- `nui-kit init --registry <url>` writes it. See [`--registry`](/docs/cli#--registry).
+- An item added by URL ignores it: `nui-kit add https://registry.example.com/r/card.json` fetches that URL.
+
+To use a registry that runs on your machine, point it at its URL, for example `http://localhost:4321/r`.
+
+## folders
+
+The folder each file type is written to, relative to the app root. The object needs the three keys.
+
+| Key         | Files                        | Default             |
+| ----------- | ---------------------------- | ------------------- |
+| `component` | Components, such as `button` | `src/components/ui` |
+| `hook`      | Hooks                        | `src/hooks`         |
+| `theme`     | The theme, added by `init`   | `src/theme`         |
+
+A folder must be inside the app root:
+
+- not empty;
+- not an absolute path, such as `/src` or `C:\src`;
+- without `..`.
+
+Every file of an item has a type, and goes to the folder of that type. `button.tsx` goes to `src/components/ui/button.tsx`. `add` creates the folder if it does not exist.
+
+`add` also writes the imports between kit files as relative paths between these folders. A component in `src/components/ui` imports the theme from `../../theme/theme`.
+
+If you change a folder, the CLI doesn't move the files already written. Files written after the change go to the new folder, and their imports point to the new folders. Move the existing files yourself, so that the imports of new files find them.
+
+## Errors
+
+`add` checks the config before it does anything else. A missing file, invalid JSON or an invalid field stops the command:
+
+```txt
+Invalid nitro-ui-kit.config.json:
+✖ Must be an http(s) URL
+  → at registry
+✖ Use a folder inside the app root, without ".."
+  → at folders.component
+```
+
+`nui-kit init` replaces an invalid config: it asks first, or replaces it with the default folders when you pass `--yes`.
