@@ -76,6 +76,7 @@ import { <Component> } from '../components/ui/<name>';
 | `--kit-radius-<key>`                            | `--kit-radius-sm` (`12px`)       |
 | `--kit-size-<key>`                              | `--kit-size-hit-target`          |
 | `--kit-opacity-<key>`                           | `--kit-opacity-disabled` (`0.4`) |
+| `--kit-motion-<key>`                            | `--kit-motion-pulse` (`0.8`)     |
 | `--kit-type-<variant>-size`, `-line`, `-weight` | `--kit-type-body-strong-size`    |
 
 Shared classes: `kit-body` (screen padding), `kit-stack` and `kit-row` (with `data-gap` set to a `spacing` key, `data-wrap`, `data-justify="between"`), `kit-grow`, `kit-fill`, `kit-surface`, `kit-separator`, one `kit-type-<variant>` class per typography variant, and `data-text-color` with a `BaseText` color name.

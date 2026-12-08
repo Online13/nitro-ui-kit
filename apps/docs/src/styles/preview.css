@@ -354,3 +354,43 @@
   padding: 0 var(--kit-spacing-md);
   color: var(--kit-color-destructive);
 }
+
+/* ---------- Skeleton ---------- */
+
+/*
+ * A `muted` block, corners `radius.md` by default. Width and height are set on the element, as
+ * the `width` and `height` props. `data-radius` takes a `radius` key, or `full` for a circle.
+ * The opacity goes from 1 to `motion.pulseOpacity` and back, `motion.pulse` seconds each way.
+ */
+.kit-skeleton {
+  flex: none;
+  border-radius: var(--kit-radius-md);
+  background: var(--kit-color-muted);
+  animation: kit-skeleton-pulse calc(var(--kit-motion-pulse) * 1s) ease-in-out
+    infinite alternate;
+}
+
+.kit-skeleton[data-radius='sm'] {
+  border-radius: var(--kit-radius-sm);
+}
+
+.kit-skeleton[data-radius='lg'] {
+  border-radius: var(--kit-radius-lg);
+}
+
+/* `radius.full(size)` on a square of `size`. */
+.kit-skeleton[data-radius='full'] {
+  border-radius: 50%;
+}
+
+@keyframes kit-skeleton-pulse {
+  to {
+    opacity: var(--kit-motion-pulse-opacity);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-skeleton {
+    animation: none;
+  }
+}

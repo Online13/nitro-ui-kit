@@ -1,0 +1,160 @@
+---
+title: Skeleton
+description: Loading placeholder, a muted block whose opacity pulses.
+---
+
+<PhonePreview view="full">
+  <div className="kit-body" data-gap="xl">
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-caption" data-text-color="secondary">
+        Lines, default radius
+      </span>
+      <div className="kit-skeleton" style={{ width: '100%', height: 16 }} />
+      <div className="kit-skeleton" style={{ width: '85%', height: 16 }} />
+      <div className="kit-skeleton" style={{ width: '60%', height: 16 }} />
+    </div>
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-caption" data-text-color="secondary">
+        Circle, radius.full(44)
+      </span>
+      <div className="kit-row" data-gap="md">
+        <div
+          className="kit-skeleton"
+          data-radius="full"
+          style={{ width: 44, height: 44 }}
+        />
+        <div className="kit-stack kit-grow" data-gap="sm">
+          <div className="kit-skeleton" style={{ width: '70%', height: 16 }} />
+          <div className="kit-skeleton" style={{ width: '45%', height: 14 }} />
+        </div>
+      </div>
+    </div>
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-caption" data-text-color="secondary">
+        Block, radius.lg
+      </span>
+      <div
+        className="kit-skeleton"
+        data-radius="lg"
+        style={{ width: '100%', height: 200 }}
+      />
+    </div>
+    <div className="kit-stack" data-gap="lg">
+      <span className="kit-type-caption" data-text-color="secondary">
+        List rows, radius.sm
+      </span>
+      <div className="kit-row" data-gap="md">
+        <div
+          className="kit-skeleton"
+          data-radius="sm"
+          style={{ width: 40, height: 40 }}
+        />
+        <div className="kit-stack kit-grow" data-gap="sm">
+          <div className="kit-skeleton" style={{ width: '70%', height: 16 }} />
+          <div className="kit-skeleton" style={{ width: '45%', height: 14 }} />
+        </div>
+      </div>
+      <div className="kit-row" data-gap="md">
+        <div
+          className="kit-skeleton"
+          data-radius="sm"
+          style={{ width: 40, height: 40 }}
+        />
+        <div className="kit-stack kit-grow" data-gap="sm">
+          <div className="kit-skeleton" style={{ width: '55%', height: 16 }} />
+          <div className="kit-skeleton" style={{ width: '45%', height: 14 }} />
+        </div>
+      </div>
+      <div className="kit-row" data-gap="md">
+        <div
+          className="kit-skeleton"
+          data-radius="sm"
+          style={{ width: 40, height: 40 }}
+        />
+        <div className="kit-stack kit-grow" data-gap="sm">
+          <div className="kit-skeleton" style={{ width: '80%', height: 16 }} />
+          <div className="kit-skeleton" style={{ width: '45%', height: 14 }} />
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+## Installation
+
+```bash
+npx nui-kit add skeleton
+```
+
+Also copies: no other kit item.
+
+## Usage
+
+```tsx
+import { Skeleton } from '../components/ui/skeleton';
+```
+
+Give each skeleton the size and corners of the content it stands for.
+
+```tsx
+import { View } from 'nitro-ui-renderer';
+import { Skeleton } from '../components/ui/skeleton';
+import { radius, spacing } from '../theme/theme';
+
+export function ArticlePlaceholder() {
+  return (
+    <View layout={{ gap: spacing.lg }}>
+      <Skeleton width="100%" height={200} radius={radius.lg} />
+      <View
+        layout={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}
+      >
+        <Skeleton width={44} height={44} radius={radius.full(44)} />
+        <View layout={{ flex: 1, gap: spacing.sm }}>
+          <Skeleton width="70%" height={16} />
+          <Skeleton width="45%" height={14} />
+        </View>
+      </View>
+    </View>
+  );
+}
+```
+
+Show skeletons while the data loads, then the content:
+
+```tsx
+import { View } from 'nitro-ui-renderer';
+import { Skeleton } from '../components/ui/skeleton';
+import { Text } from '../components/ui/text';
+import { spacing } from '../theme/theme';
+
+export function Summary({ text }: { text: string | null }) {
+  if (text === null)
+    return (
+      <View layout={{ gap: spacing.sm }}>
+        <Skeleton width="100%" height={16} />
+        <Skeleton width="60%" height={16} />
+      </View>
+    );
+  return <Text>{text}</Text>;
+}
+```
+
+The opacity pulses from 1 to `motion.pulseOpacity` (0.5) and back, `motion.pulse` (0.8 s) each way, with an ease-in-out curve. The pulse stops when the skeleton unmounts.
+
+## Props
+
+`SkeletonProps` extends the NitroUI `ViewProps`: other `View` props go to the view.
+
+| Prop     | Type                  | Default     | Description                                                               |
+| -------- | --------------------- | ----------- | ------------------------------------------------------------------------- |
+| `width`  | `LayoutLength`        | None        | Width: a number of points, or a percentage such as `'70%'`.               |
+| `height` | `LayoutLength`        | None        | Height: a number of points, or a percentage.                              |
+| `radius` | `number`              | `radius.md` | Corner radius. `radius.full(size)` gives a circle for a square of `size`. |
+| `layout` | `ViewProps['layout']` | None        | Merged over `width` and `height`: its keys win.                           |
+| `style`  | `ViewProps['style']`  | None        | Merged over the `muted` background and the corners: its keys win.         |
+
+## Related
+
+- [Item](/docs/components/item)
+- [Radius](/docs/foundations/radius)
+- [Motion](/docs/foundations/motion)
