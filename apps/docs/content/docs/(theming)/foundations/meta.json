@@ -1,4 +1,12 @@
 {
   "title": "Foundations",
-  "pages": ["index", "colors"]
+  "pages": [
+    "index",
+    "colors",
+    "typography",
+    "spacing",
+    "radius",
+    "sizes",
+    "motion"
+  ]
 }

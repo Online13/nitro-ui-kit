@@ -1,0 +1,55 @@
+---
+title: Motion
+description: Durations and values of the press and pulse animations.
+---
+
+`motion` holds the values of the kit animations. They are the same in light and dark.
+
+- `press` and `pressScale`: the press feedback of `Pressable`. While pressed, the view scales to `pressScale` in `press` seconds, ease-out, and scales back to 1 when the press ends.
+- `pulse` and `pulseOpacity`: the loading pulse of `Skeleton`. Every `pulse` seconds, the opacity animates between 1 and `pulseOpacity`, ease-in-out.
+
+<MotionPreview />
+
+The previews are CSS animations with the same values.
+
+```ts title="src/theme/theme.ts"
+const motion = {
+  /** Pressable press animation, in seconds. */
+  press: 0.15,
+  /** Pressable scale while pressed. */
+  pressScale: 0.95,
+  /** Skeleton pulse, in seconds. */
+  pulse: 0.8,
+  /** Skeleton dimmed opacity. */
+  pulseOpacity: 0.5,
+};
+```
+
+## Usage
+
+`Pressable` reads `motion.pressScale` as the default of its `pressScale` prop. Pass `1` to turn the scale off:
+
+```tsx
+<Pressable onPress={openPhoto} pressScale={1}>
+  {children}
+</Pressable>
+```
+
+To animate a view with the same timing:
+
+```tsx
+view
+  .animate(motion.press, AnimationCurve.EaseOut, () => {
+    view.setScale(motion.pressScale, motion.pressScale, motion.pressScale);
+  })
+  .startAnimation();
+```
+
+## Used by
+
+| Key            | Components                                                                     |
+| -------------- | ------------------------------------------------------------------------------ |
+| `press`        | `Pressable` press animation, and so `IconButton`, `Button`, `Chip` and `Item`. |
+| `pressScale`   | `Pressable` scale while pressed. `Item` turns it off with `pressScale` 1.      |
+| `pulse`        | `Skeleton` pulse. `ButtonSpinner` dots, one step every `motion.pulse / 3`.     |
+| `pulseOpacity` | `Skeleton` dimmed opacity. `ButtonSpinner` dots that are not lit.              |
