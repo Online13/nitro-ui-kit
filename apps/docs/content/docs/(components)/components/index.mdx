@@ -6,8 +6,8 @@ description: How the components are built, how to read a component page, and the
 ## How components are built
 
 - **Copied into your app.** `nui-kit add <name>` writes the TypeScript source of a component into your app, in the `component` folder of `nitro-ui-kit.config.json` (`src/components/ui` by default). The file is yours to change.
-- **Built on NitroUI.** Components use NitroUI primitives (`View`, `Text`, `TextInput`, gesture recognizers, animations) and no native code.
-- **Built from each other.** Higher-level components use lower-level kit items: `Button` is built on `Pressable` and `Icon`. `nui-kit add` copies those items too.
+- **Built on NitroUI.** Components use NitroUI primitives (`View`, `Text`, `TextInput`, `Image`, gesture recognizers, animations). Their own code has no native code.
+- **Built from each other.** Higher-level components use lower-level kit items: `Button` is built on `Pressable` and `Icon`. `nui-kit add` copies those items too, and keeps the ones your app already has.
 - **Styled by the theme.** Components read their colors, typography, spacing, radius, sizes, opacity and motion from the [theme](/docs/foundations), so they follow light and dark and change with it.
 
 ## How to read a component page
@@ -63,4 +63,4 @@ The first set of components, from the lowest level to the highest:
 | `AppBar`     | `Title` + `IconButton`                             |
 | `Skeleton`   | `View` + animations                                |
 
-Each component gets its page in this section when it is added to the registry.
+Each component will have its page in this section.
