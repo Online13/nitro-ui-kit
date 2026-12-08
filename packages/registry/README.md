@@ -1,14 +1,62 @@
-# registry
+# nui-kit
 
-The `nui-kit` CLI: `init` sets up the kit in a NitroUI app, `add` copies registry items and their dependencies into it. Published to npm as `nui-kit`.
+The CLI of [nitro-ui-kit](https://github.com/Online13/nitro-ui-kit): it copies component source code into a [NitroUI](https://nitro-ui.com) app, the way shadcn/ui does. The app owns the copied code.
+
+> nitro-ui-kit is in alpha, like NitroUI. Commands, the registry format and the components can change in breaking ways between releases. Version `0.4.x` targets NitroUI `0.4`.
+
+## Usage
+
+Run it in the root of a NitroUI app, with the package runner of your package manager (`npx`, `pnpm dlx`, `yarn dlx` or `bunx`):
+
+```bash
+# Write nitro-ui-kit.config.json (target folders) and add the kit theme
+npx nui-kit init
+
+# Start on another registry, for example the docs site served locally
+npx nui-kit init --registry http://localhost:4321/r
+
+# Add items by name, with the kit items they are built on
+npx nui-kit add button chip
+
+# Add an item from another registry
+npx nui-kit add https://registry.example.com/r/card.json
+```
+
+| Option             | Meaning                                                                                                                                       |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `-y, --yes`        | Skip prompts. `init` keeps a valid existing config, or writes the default folders; `add` overwrites the existing files of the items you name. |
+| `--registry <url>` | `init` only: the registry URL written to the config. It replaces the registry of an existing config.                                          |
+| `-h, --help`       | Show the help                                                                                                                                 |
+| `-v, --version`    | Show the version                                                                                                                              |
+
+Without `--registry`, `init` keeps the registry of an existing config, else uses `https://nitro-ui-kit.dev/r`. `init` then adds the theme from that registry.
+
+When a file already exists, `add` treats it by item:
+
+- An item you name (by name or URL): a file with other content asks before being overwritten (default: keep it), is overwritten with `--yes`, and stops the command without a terminal and without `--yes`.
+- An item added only because another item depends on it: an existing file is kept as it is, without a question, also with `--yes`. The copied code belongs to your app, so `add chip` never overwrites the `pressable.tsx` you formatted or changed. The output lists these kept files; to update one, add its item by name: `nui-kit add pressable`.
+
+`add` rewrites the `@kit/*` imports of the copied files to relative paths, and installs their npm dependencies with the package manager of the app's lockfile. The design is in [docs/context/registry.md](https://github.com/Online13/nitro-ui-kit/blob/main/docs/context/registry.md).
+
+Requires Node 22 or later.
 
 ## Development
 
-The CLI runs on Node (22.18 or later, which runs TypeScript directly). Its source uses no Bun-only APIs; tests use `bun test`.
+This package lives in `packages/registry` of the nitro-ui-kit repository. The CLI source runs on Node (22.18 or later runs the TypeScript directly) and uses no Bun-only APIs; the tests use `bun test`.
 
 ```bash
 node src/index.ts --help   # run the CLI from source
 bun test                   # run the tests
+bun run build              # bundle the CLI for Node into dist/index.js
 ```
 
 `test/fixtures/` holds fixture items: throwaway registry items for tests, not the real kit components.
+
+## Release
+
+Releases are published by hand with `npm publish`. The version follows NitroUI: major and minor match the NitroUI version the kit targets, patch releases are the kit's own.
+
+1. Set `version` in `package.json` and merge it to `main`.
+2. From `packages/registry`, on an up-to-date `main`: `bun install`, `bun test`.
+3. `npm login`, then `npm publish`. The `prepack` script builds `dist/index.js` first, for `npm publish` and `npm pack` alike; the package contains `dist/`, `README.md`, `LICENSE` and `package.json` (`npm pack` then `tar -tzf nui-kit-<version>.tgz` lists them).
+4. Tag the release: `git tag nui-kit@<version> && git push origin nui-kit@<version>`.
