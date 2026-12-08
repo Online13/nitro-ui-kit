@@ -129,7 +129,8 @@ When the config already exists:
 
 - `nui-kit init` asks whether to overwrite it. Yes asks the folders again; No keeps it.
 - `nui-kit init --yes` keeps a valid config as it is, folders and registry included. It writes the default folders only when there is no config or it is invalid.
-- An invalid config has no registry to keep: when it is replaced (`--yes`, or Yes), the default registry is written, unless `--registry` is given. Answering No keeps the invalid file, and `init` stops with its validation error.
+- An invalid config: `nui-kit init` prints why it is not valid and asks whether to replace it. Yes asks the folders and writes a new config. No keeps the file and stops the command, with nothing written. `nui-kit init --yes` replaces it with the default folders.
+- A replaced invalid config keeps its `registry` when that field is a valid URL, else the default registry is written. `--registry` wins in both cases.
 
 `nui-kit init --registry <url>` sets the `registry` written to the config, so an app can start on a local or third-party registry without editing the file. The URL is validated like the `registry` field (http or https). An explicit `--registry` replaces the registry of an existing config, whether the config is kept or overwritten; without the flag, the existing registry is kept, else the default.
 

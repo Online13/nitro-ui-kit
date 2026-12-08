@@ -91,6 +91,22 @@ export function readConfig(cwd: string): Config {
   return result.data;
 }
 
+/**
+ * The `registry` of the config file in `cwd`, when that field is a valid URL. For a
+ * file that does not pass validation as a whole: `init` keeps its registry when it
+ * replaces it.
+ */
+export function readRegistryField(cwd: string): string | undefined {
+  try {
+    const data: unknown = JSON.parse(readFileSync(configPath(cwd), 'utf8'));
+    const field = (data as { registry?: unknown } | null)?.registry;
+    const result = registrySchema.safeParse(field);
+    return result.success ? result.data : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export function writeConfig(cwd: string, config: Config): void {
   writeFileSync(configPath(cwd), `${JSON.stringify(config, null, 2)}\n`);
 }

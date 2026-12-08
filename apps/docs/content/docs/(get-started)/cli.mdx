@@ -69,12 +69,21 @@ To replace your theme with the kit theme, run `nui-kit add theme`. It asks befor
 
 When `nitro-ui-kit.config.json` already exists, `init` asks `nitro-ui-kit.config.json already exists. Overwrite it?`. The default is No.
 
-- **Yes**: `init` asks for the folders again and writes a new config. It keeps the registry of the old config, if the old config is valid.
+- **Yes**: `init` asks for the folders again and writes a new config. It keeps the registry of the old config.
 - **No**: `init` keeps the config as it is.
 
 With `--yes`, `init` keeps a valid config, folders and registry included. It replaces an invalid config with the default folders.
 
-An invalid config has no registry to keep. When `init` replaces it, it writes the default registry, unless you pass `--registry`. If you answer No, `init` keeps the invalid file and stops with its validation error.
+When the config is not valid, `init` prints the reason and asks `nitro-ui-kit.config.json is not valid. Replace it?`. The default is No.
+
+- **Yes**: `init` asks for the folders and writes a new config.
+- **No**: `init` keeps the file and stops. It writes nothing:
+
+```txt
+Kept nitro-ui-kit.config.json, which is not valid. Correct it, or run nui-kit init again to replace it.
+```
+
+The new config keeps the registry of the invalid one when that field is a valid URL. Otherwise it gets the default registry. `--registry` wins in both cases.
 
 In both cases, `init` then adds the theme.
 
