@@ -43,7 +43,7 @@ export function Item({ onPress, layout, style, ...props }: ItemProps) {
         alignItems: 'center',
         gap: spacing.md,
         paddingHorizontal: spacing.lg,
-        paddingVertical: spacing.md + 2,
+        paddingVertical: spacing.md + spacing.xxs,
         ...layout,
       }}
       style={{
@@ -98,7 +98,7 @@ export function ItemContent({ layout, ...props }: ItemContentProps) {
   return (
     <View
       {...props}
-      layout={{ flexDirection: 'column', flex: 1, gap: 2, ...layout }}
+      layout={{ flexDirection: 'column', flex: 1, gap: spacing.xxs, ...layout }}
     />
   );
 }

@@ -49,12 +49,14 @@ const palette = {
   black: '#000000',
   gray: {
     50: '#f2f2f7',
+    100: '#e5e5ea',
     200: '#d1d1d6',
     400: '#aeaeb2',
     500: '#98989f',
     600: '#6c6c70',
     700: '#636366',
     800: '#38383a',
+    850: '#2c2c2e',
     900: '#1c1c1e',
   },
   blue: {
@@ -77,7 +79,7 @@ export const light: ThemeColors = {
   onPrimary: palette.white,
   secondary: palette.gray[700],
   onSecondary: palette.white,
-  muted: palette.gray[50],
+  muted: palette.gray[100],
   onMuted: palette.gray[600],
   accent: palette.blue[500],
   onAccent: palette.white,
@@ -94,7 +96,7 @@ export const dark: ThemeColors = {
   onPrimary: palette.black,
   secondary: palette.gray[400],
   onSecondary: palette.black,
-  muted: palette.gray[900],
+  muted: palette.gray[850],
   onMuted: palette.gray[500],
   accent: palette.blue[400],
   onAccent: palette.white,
@@ -138,6 +140,7 @@ export const typography: Record<TypographyVariant, TypographyStyle> = {
 };
 
 export const spacing = {
+  xxs: 2,
   xs: 4,
   sm: 8,
   md: 12,
@@ -163,6 +166,11 @@ export const sizes = {
   icon: 24,
   /** Borders and separators. */
   hairline: 1,
+};
+
+export const opacity = {
+  /** Disabled controls: Button, IconButton. */
+  disabled: 0.4,
 };
 
 export const motion = {
