@@ -12,3 +12,4 @@ export * from './components/button';
 export * from './components/chip';
 export * from './components/chip-group';
 export * from './components/item';
+export * from './components/input';

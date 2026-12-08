@@ -103,6 +103,15 @@
       "files": [{ "path": "components/item.tsx", "type": "component" }],
       "dependencies": [],
       "registryDependencies": ["pressable", "text"]
+    },
+    {
+      "name": "input",
+      "type": "component",
+      "title": "Input",
+      "description": "Text field with a placeholder and an error message.",
+      "files": [{ "path": "components/input.tsx", "type": "component" }],
+      "dependencies": [],
+      "registryDependencies": []
     }
   ]
 }
