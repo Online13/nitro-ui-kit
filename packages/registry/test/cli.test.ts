@@ -1,0 +1,60 @@
+import { describe, expect, test } from 'bun:test';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import packageJson from '../package.json' with { type: 'json' };
+import { runCli } from './helpers.ts';
+
+describe('nui-kit', () => {
+  test('--version prints the package version', () => {
+    const result = runCli(['--version']);
+    expect(result.status).toBe(0);
+    expect(result.stdout.trim()).toBe(packageJson.version);
+  });
+
+  test('--help lists the commands', () => {
+    const result = runCli(['--help']);
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain('nui-kit init');
+    expect(result.stdout).toContain('nui-kit add <item...>');
+  });
+
+  test('no argument prints the help', () => {
+    const result = runCli([]);
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain('Usage:');
+  });
+
+  test('dispatches init and add', () => {
+    expect(runCli(['init']).stdout).toContain('nui-kit init');
+    expect(runCli(['add']).stdout).toContain('nui-kit add');
+  });
+
+  test('an unknown command fails', () => {
+    const result = runCli(['remove']);
+    expect(result.status).toBe(1);
+    expect(result.stdout + result.stderr).toContain('Unknown command "remove"');
+  });
+
+  test('an unknown option fails', () => {
+    const result = runCli(['--nope']);
+    expect(result.status).toBe(1);
+    expect(result.stdout + result.stderr).toContain("Unknown option '--nope'");
+  });
+});
+
+describe('runtime', () => {
+  test('the CLI source uses no Bun-only APIs', () => {
+    const src = join(import.meta.dir, '..', 'src');
+    const files = readdirSync(src, { recursive: true, encoding: 'utf8' });
+    for (const file of files.filter((name) => name.endsWith('.ts'))) {
+      const source = readFileSync(join(src, file), 'utf8');
+      expect({
+        file,
+        bun: /\bBun\.|from ['"]bun(:[\w-]+)?['"]/.test(source),
+      }).toEqual({
+        file,
+        bun: false,
+      });
+    }
+  });
+});
