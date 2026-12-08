@@ -5,51 +5,52 @@ import packageJson from '../package.json' with { type: 'json' };
 import { runCli, tempDir } from './helpers.ts';
 
 describe('nui-kit', () => {
-  test('--version prints the package version', () => {
-    const result = runCli(['--version']);
+  test('--version prints the package version', async () => {
+    const result = await runCli(['--version']);
     expect(result.status).toBe(0);
     expect(result.stdout.trim()).toBe(packageJson.version);
   });
 
-  test('--help lists the commands', () => {
-    const result = runCli(['--help']);
+  test('--help lists the commands', async () => {
+    const result = await runCli(['--help']);
     expect(result.status).toBe(0);
     expect(result.stdout).toContain('nui-kit init');
     expect(result.stdout).toContain('nui-kit add <item...>');
   });
 
-  test('no argument prints the help', () => {
-    const result = runCli([]);
+  test('no argument prints the help', async () => {
+    const result = await runCli([]);
     expect(result.status).toBe(0);
     expect(result.stdout).toContain('Usage:');
   });
 
-  test('dispatches init and add', () => {
+  test('dispatches init and add', async () => {
     // Without a terminal, init stops with a message of its own.
-    const init = runCli(['init'], { cwd: tempDir() });
+    const init = await runCli(['init'], { cwd: tempDir() });
     expect(init.status).toBe(1);
-    expect(init.stdout + init.stderr).toContain('nui-kit init asks questions');
+    expect(init.output).toContain('nui-kit init asks questions');
 
-    const add = runCli(['add']);
-    expect(add.status).toBe(0);
-    expect(add.stdout).toContain('Not implemented yet.');
+    // Without an item, add stops with a message of its own.
+    const add = await runCli(['add']);
+    expect(add.status).toBe(1);
+    expect(add.output).toContain('Name at least one item');
   });
 
-  test('an unknown command fails', () => {
-    const result = runCli(['remove']);
+  test('an unknown command fails', async () => {
+    const result = await runCli(['remove']);
     expect(result.status).toBe(1);
     expect(result.stdout + result.stderr).toContain('Unknown command "remove"');
   });
 
-  test('an unknown option fails', () => {
-    const result = runCli(['--nope']);
+  test('an unknown option fails', async () => {
+    const result = await runCli(['--nope']);
     expect(result.status).toBe(1);
     expect(result.stdout + result.stderr).toContain("Unknown option '--nope'");
   });
 });
 
 describe('runtime', () => {
-  test('the CLI source uses no Bun-only APIs', () => {
+  test('the CLI source uses no Bun-only APIs', async () => {
     const src = join(import.meta.dir, '..', 'src');
     const files = readdirSync(src, { recursive: true, encoding: 'utf8' });
     for (const file of files.filter((name) => name.endsWith('.ts'))) {

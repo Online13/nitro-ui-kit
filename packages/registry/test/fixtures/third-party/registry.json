@@ -1,0 +1,20 @@
+{
+  "name": "fixture-third-party",
+  "items": [
+    {
+      "name": "badge",
+      "type": "component",
+      "title": "Badge",
+      "description": "Third-party fixture badge.",
+      "files": [{ "path": "components/badge.tsx", "type": "component" }]
+    },
+    {
+      "name": "card",
+      "type": "component",
+      "title": "Card",
+      "description": "Third-party fixture card.",
+      "files": [{ "path": "components/card.tsx", "type": "component" }],
+      "registryDependencies": ["badge"]
+    }
+  ]
+}

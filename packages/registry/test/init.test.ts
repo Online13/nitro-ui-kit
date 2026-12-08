@@ -24,17 +24,17 @@ function readJson(path: string): unknown {
 }
 
 describe('nui-kit init', () => {
-  test('--yes writes the config with the default folders', () => {
+  test('--yes writes the config with the default folders', async () => {
     const app = tempDir();
-    const result = runCli(['init', '--yes'], { cwd: app });
+    const result = await runCli(['init', '--yes'], { cwd: app });
     expect(result.status).toBe(0);
     expect(result.stdout).toContain(`Wrote ${CONFIG_FILE}`);
     expect(readJson(join(app, CONFIG_FILE))).toEqual(DEFAULT_CONFIG);
   });
 
-  test('stops without a terminal and without --yes, and writes nothing', () => {
+  test('stops without a terminal and without --yes, and writes nothing', async () => {
     const app = tempDir();
-    const result = runCli(['init'], { cwd: app });
+    const result = await runCli(['init'], { cwd: app });
     expect(result.status).toBe(1);
     expect(result.stdout + result.stderr).toContain(
       'Run nui-kit init --yes to use the defaults.',
@@ -99,30 +99,30 @@ describe('nui-kit init', () => {
     });
   });
 
-  test('--yes keeps a valid existing config as it is', () => {
+  test('--yes keeps a valid existing config as it is', async () => {
     const app = tempDir();
     const text = `${JSON.stringify({
       registry: 'http://localhost:4321/r',
       folders: { component: 'app/ui', hook: 'app/hooks', theme: 'app/theme' },
     })}\n`;
     writeFileSync(join(app, CONFIG_FILE), text);
-    const result = runCli(['init', '-y'], { cwd: app });
+    const result = await runCli(['init', '-y'], { cwd: app });
     expect(result.status).toBe(0);
     expect(result.stdout).toContain(`Kept the existing ${CONFIG_FILE}`);
     expect(readFileSync(join(app, CONFIG_FILE), 'utf8')).toBe(text);
   });
 
-  test('--yes replaces an invalid config with the defaults', () => {
+  test('--yes replaces an invalid config with the defaults', async () => {
     const app = tempDir();
     writeFileSync(join(app, CONFIG_FILE), '{}');
-    const result = runCli(['init', '-y'], { cwd: app });
+    const result = await runCli(['init', '-y'], { cwd: app });
     expect(result.status).toBe(0);
     expect(result.stdout).toContain('is not valid: replacing it (--yes)');
     expect(readJson(join(app, CONFIG_FILE))).toEqual(DEFAULT_CONFIG);
   });
 
-  test('rejects arguments', () => {
-    const result = runCli(['init', 'button'], { cwd: tempDir() });
+  test('rejects arguments', async () => {
+    const result = await runCli(['init', 'button'], { cwd: tempDir() });
     expect(result.status).toBe(1);
     expect(result.stdout + result.stderr).toContain('takes no arguments');
   });
@@ -135,9 +135,9 @@ describe('nui-kit init --registry', () => {
     folders: { component: 'app/ui', hook: 'app/hooks', theme: 'app/theme' },
   };
 
-  test('sets the registry of a new config', () => {
+  test('sets the registry of a new config', async () => {
     const app = tempDir();
-    const result = runCli(['init', '--yes', '--registry', registry], {
+    const result = await runCli(['init', '--yes', '--registry', registry], {
       cwd: app,
     });
     expect(result.status).toBe(0);
@@ -147,10 +147,10 @@ describe('nui-kit init --registry', () => {
     });
   });
 
-  test('with --yes, replaces the registry of an existing config and keeps its folders', () => {
+  test('with --yes, replaces the registry of an existing config and keeps its folders', async () => {
     const app = tempDir();
     writeFileSync(join(app, CONFIG_FILE), JSON.stringify(custom));
-    const result = runCli(['init', '-y', '--registry', registry], {
+    const result = await runCli(['init', '-y', '--registry', registry], {
       cwd: app,
     });
     expect(result.status).toBe(0);
@@ -180,18 +180,18 @@ describe('nui-kit init --registry', () => {
     });
   });
 
-  test('without the flag, the existing registry is kept', () => {
+  test('without the flag, the existing registry is kept', async () => {
     const app = tempDir();
     writeFileSync(join(app, CONFIG_FILE), JSON.stringify(custom));
-    runCli(['init', '-y'], { cwd: app });
+    await runCli(['init', '-y'], { cwd: app });
     expect(readJson(join(app, CONFIG_FILE))).toEqual(custom);
   });
 
   test.each(['localhost:4321/r', 'file:///tmp/r', 'not a url'])(
     'rejects %p like the config field, and writes nothing',
-    (value) => {
+    async (value) => {
       const app = tempDir();
-      const result = runCli(['init', '--yes', '--registry', value], {
+      const result = await runCli(['init', '--yes', '--registry', value], {
         cwd: app,
       });
       expect(result.status).toBe(1);
@@ -203,8 +203,8 @@ describe('nui-kit init --registry', () => {
     },
   );
 
-  test('is refused by other commands', () => {
-    const result = runCli(['add', 'button', '--registry', registry], {
+  test('is refused by other commands', async () => {
+    const result = await runCli(['add', 'button', '--registry', registry], {
       cwd: tempDir(),
     });
     expect(result.status).toBe(1);
@@ -240,7 +240,7 @@ describe('folders', () => {
 });
 
 describe('readConfig', () => {
-  test('reads a config, with the default registry when it is left out', () => {
+  test('reads a config, with the default registry when it is left out', async () => {
     const app = tempDir();
     writeFileSync(
       join(app, CONFIG_FILE),
@@ -249,7 +249,7 @@ describe('readConfig', () => {
     expect(readConfig(app)).toEqual(DEFAULT_CONFIG);
   });
 
-  test('tells the user to run init when there is no config', () => {
+  test('tells the user to run init when there is no config', async () => {
     expect(() => readConfig(tempDir())).toThrow('Run nui-kit init first.');
   });
 

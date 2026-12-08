@@ -1,0 +1,118 @@
+import { CliError } from './errors.ts';
+import { isHttpUrl, parseBuiltItem, type BuiltItem } from './schema.ts';
+
+export interface ResolvedItem {
+  /** URL the item was fetched from. */
+  url: string;
+  item: BuiltItem;
+  /**
+   * Named on the command line (by name or URL). `false` for an item resolved only
+   * because a requested item lists it in `registryDependencies`, directly or not.
+   */
+  requested: boolean;
+}
+
+export type Fetch = (
+  url: string,
+  init?: { signal?: AbortSignal },
+) => Promise<Response>;
+
+/** Time allowed to fetch one item, body included. A stalled registry must not hang `add`. */
+export const FETCH_TIMEOUT_MS = 30_000;
+
+const ITEM_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** URL of an `add` argument: a name is looked up in the configured registry, a URL stays as is. */
+export function argumentUrl(argument: string, registry: string): string {
+  if (isHttpUrl(argument)) return new URL(argument).href;
+  if (ITEM_NAME.test(argument)) {
+    // Normalized like dependency URLs, so the same item gets the same URL.
+    return new URL(`${registry.replace(/\/+$/, '')}/${argument}.json`).href;
+  }
+  throw new CliError(
+    `"${argument}" is not an item name (kebab-case) or an http(s) URL.`,
+  );
+}
+
+/**
+ * URL of a `registryDependencies` entry. A bare name points to the registry of the
+ * item that declares it (the folder of its URL), not to the configured registry.
+ */
+export function dependencyUrl(
+  dependency: string,
+  declaringUrl: string,
+): string {
+  if (isHttpUrl(dependency)) return new URL(dependency).href;
+  return new URL(`${dependency}.json`, declaringUrl).href;
+}
+
+/**
+ * Fetches and validates the items named by `args` (requested items) and,
+ * recursively, their `registryDependencies` (dependency items). Each URL is fetched once, so duplicates and cycles stop.
+ * Returns the items in breadth-first order: the arguments first.
+ */
+export async function resolveItems(
+  args: string[],
+  registry: string,
+  fetchItem: Fetch = fetch,
+  timeoutMs: number = FETCH_TIMEOUT_MS,
+): Promise<ResolvedItem[]> {
+  const visited = new Set<string>();
+  const resolved: ResolvedItem[] = [];
+  let level = args.map((argument) => argumentUrl(argument, registry));
+  // The arguments are the first level, so an item that is both named and a
+  // dependency of another named item is requested.
+  const requested = new Set(level);
+
+  while (level.length > 0) {
+    const urls = level.filter((url) => !visited.has(url));
+    for (const url of urls) visited.add(url);
+    const unique = [...new Set(urls)];
+    const items = await Promise.all(
+      unique.map((url) => fetchBuiltItem(url, fetchItem, timeoutMs)),
+    );
+
+    level = [];
+    unique.forEach((url, index) => {
+      const item = items[index]!;
+      resolved.push({ url, item, requested: requested.has(url) });
+      for (const dependency of item.registryDependencies ?? []) {
+        level.push(dependencyUrl(dependency, url));
+      }
+    });
+  }
+  return resolved;
+}
+
+async function fetchBuiltItem(
+  url: string,
+  fetchItem: Fetch,
+  timeoutMs: number,
+): Promise<BuiltItem> {
+  const timedOut = () =>
+    new CliError(`Cannot fetch ${url}: no answer after ${timeoutMs / 1000} s.`);
+  const signal = AbortSignal.timeout(timeoutMs);
+  let response: Response;
+  try {
+    response = await fetchItem(url, { signal });
+  } catch (error) {
+    if (signal.aborted) throw timedOut();
+    const cause = (error as Error).cause ?? error;
+    throw new CliError(
+      `Cannot fetch ${url}: ${cause instanceof Error ? cause.message : String(cause)}`,
+    );
+  }
+  if (!response.ok) {
+    throw new CliError(
+      `Cannot fetch ${url}: HTTP ${response.status}${response.status === 404 ? ' (no such item)' : ''}`,
+    );
+  }
+  let data: unknown;
+  try {
+    data = await response.json();
+  } catch {
+    if (signal.aborted) throw timedOut();
+    throw new CliError(`${url} is not valid JSON.`);
+  }
+  return parseBuiltItem(data, url);
+}
