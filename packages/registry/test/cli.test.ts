@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import packageJson from '../package.json' with { type: 'json' };
-import { runCli } from './helpers.ts';
+import { runCli, tempDir } from './helpers.ts';
 
 describe('nui-kit', () => {
   test('--version prints the package version', async () => {
@@ -25,8 +25,15 @@ describe('nui-kit', () => {
   });
 
   test('dispatches init and add', async () => {
-    expect((await runCli(['init'])).stdout).toContain('nui-kit init');
-    expect((await runCli(['add'])).stdout).toContain('nui-kit add');
+    // Without a terminal, init stops with a message of its own.
+    const init = await runCli(['init'], { cwd: tempDir() });
+    expect(init.status).toBe(1);
+    expect(init.output).toContain('nui-kit init asks questions');
+
+    // Without an item, add stops with a message of its own.
+    const add = await runCli(['add']);
+    expect(add.status).toBe(1);
+    expect(add.output).toContain('Name at least one item');
   });
 
   test('an unknown command fails', async () => {

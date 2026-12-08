@@ -63,7 +63,11 @@ export function rewriteKitImports(
 
       const target = posix.join(folders[type], ...rest);
       let relative = posix.relative(posix.dirname(from), target);
-      if (!relative.startsWith('.')) relative = `./${relative}`;
+      // `posix.relative` never starts with `./`. A path that does not climb out
+      // with `..` gets `./`, even if it starts with a dot-named folder (`.hooks`).
+      if (relative !== '..' && !relative.startsWith('../')) {
+        relative = `./${relative}`;
+      }
       return `${before}${quote}${relative}${quote}`;
     },
   );
