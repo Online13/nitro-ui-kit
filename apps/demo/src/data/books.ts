@@ -149,3 +149,23 @@ export function loadBooks(): Promise<Book[]> {
 export function getBook(id: string): Book | undefined {
   return books.find((book) => book.id === id);
 }
+
+/** Simulated network delay of `addBook`, in milliseconds. */
+export const ADDING_DELAY_MS = 1200;
+
+/** Ids of the books added by the reader, kept in memory until the app restarts. */
+const added = new Set<string>();
+
+export function isBookAdded(id: string): boolean {
+  return added.has(id);
+}
+
+/** Adds the book to the reader's books, after `ADDING_DELAY_MS`. */
+export function addBook(id: string): Promise<void> {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      added.add(id);
+      resolve();
+    }, ADDING_DELAY_MS);
+  });
+}

@@ -8,13 +8,12 @@ const Stack = createStackNavigator<Routes>();
 export function App() {
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName="Library">
-        <Stack.Screen
-          name="Library"
-          component={LibraryScreen}
-          // The screen draws its own bar with the kit AppBar.
-          options={{ headerShown: false }}
-        />
+      <Stack.Navigator
+        initialRouteName="Library"
+        // Each screen draws its own bar with the kit AppBar.
+        screenOptions={{ headerShown: false }}
+      >
+        <Stack.Screen name="Library" component={LibraryScreen} />
         <Stack.Screen name="Detail" component={DetailScreen} />
       </Stack.Navigator>
     </NavigationContainer>
