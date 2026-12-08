@@ -6,6 +6,7 @@
     "icon",
     "title",
     "text",
-    "icon-button"
+    "icon-button",
+    "button"
   ]
 }
