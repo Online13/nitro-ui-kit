@@ -4,6 +4,7 @@ import packageJson from '../package.json' with { type: 'json' };
 import { add } from './commands/add.ts';
 import { init } from './commands/init.ts';
 import { CliError } from './errors.ts';
+import { terminalPrompter, type Prompter } from './prompts.ts';
 
 export const HELP = `nui-kit ${packageJson.version}
 
@@ -14,6 +15,7 @@ Usage:
   nui-kit add <item...>  Add items by name or URL, with their dependencies
 
 Options:
+  -y, --yes      Skip prompts: use the default folders, overwrite existing files
   -h, --help     Show this help
   -v, --version  Show the version
 `;
@@ -23,6 +25,9 @@ export interface CommandContext {
   cwd: string;
   /** Positional arguments after the command name. */
   args: string[];
+  /** `--yes`: no prompts, defaults and overwrites. */
+  yes: boolean;
+  prompter: Prompter;
 }
 
 const commands: Record<string, (context: CommandContext) => Promise<void>> = {
@@ -33,7 +38,10 @@ const commands: Record<string, (context: CommandContext) => Promise<void>> = {
 /** Runs the CLI with the given arguments (without `node` and the script path). Returns the exit code. */
 export async function run(
   argv: string[],
-  cwd: string = process.cwd(),
+  {
+    cwd = process.cwd(),
+    prompter = terminalPrompter,
+  }: { cwd?: string; prompter?: Prompter } = {},
 ): Promise<number> {
   try {
     const { values, positionals } = parseArgs({
@@ -41,6 +49,7 @@ export async function run(
       options: {
         help: { type: 'boolean', short: 'h' },
         version: { type: 'boolean', short: 'v' },
+        yes: { type: 'boolean', short: 'y' },
       },
       allowPositionals: true,
     });
@@ -63,7 +72,7 @@ export async function run(
       );
     }
 
-    await command({ cwd, args });
+    await command({ cwd, args, yes: values.yes ?? false, prompter });
     return 0;
   } catch (error) {
     cancel(errorMessage(error));
