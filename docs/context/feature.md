@@ -26,11 +26,12 @@
 | `AppBar`     | `View` + `Title` + `IconButton`                    | Top bar with title and actions.                             |
 | `Input`      | `TextInput`                                        | Text field with placeholder, error state.                   |
 
-Each component ships with a demo screen in `apps/demo` and a page in `apps/docs`.
+Each component ships with a page in `apps/docs` and is used in the demo app.
 
 ## Demo app
 
-- Catalog screen listing every component, each opening its own demo screen.
+- One example app, a library to browse, built with kit components: a Library screen (search, sort, list) and a Detail screen.
+- The docs present each component; the demo shows the components working together. There is no screen per component.
 
 ## Docs site
 
