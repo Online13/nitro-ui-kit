@@ -1,5 +1,95 @@
 import { describe, expect, test } from 'bun:test';
-import { findKitImports, resolveKitImport } from '../src/imports.ts';
+import {
+  findKitImports,
+  resolveKitImport,
+  rewriteKitImports,
+} from '../src/imports.ts';
+
+describe('rewriteKitImports', () => {
+  const folders = {
+    component: 'src/components/ui',
+    hook: 'src/hooks',
+    theme: 'src/theme',
+  };
+  const from = 'src/components/ui/button.tsx';
+
+  test('rewrites the example of registry.md', () => {
+    expect(
+      rewriteKitImports(
+        "import { usePress } from '@kit/hooks/use-press';",
+        from,
+        folders,
+      ),
+    ).toBe("import { usePress } from '../../hooks/use-press';");
+  });
+
+  test('rewrites every import form and keeps the quotes', () => {
+    const source = [
+      "import { Pressable } from '@kit/components/pressable';",
+      'import type { Text } from "@kit/components/text";',
+      "import '@kit/theme/global';",
+      "export { colors } from '@kit/theme/colors';",
+      "export * from '@kit/hooks/use-press';",
+      "const lazy = import('@kit/components/sheet');",
+    ].join('\n');
+    expect(rewriteKitImports(source, from, folders)).toBe(
+      [
+        "import { Pressable } from './pressable';",
+        'import type { Text } from "./text";',
+        "import '../../theme/global';",
+        "export { colors } from '../../theme/colors';",
+        "export * from '../../hooks/use-press';",
+        "const lazy = import('./sheet');",
+      ].join('\n'),
+    );
+  });
+
+  test('maps each type folder to its target folder', () => {
+    const custom = {
+      component: 'app/ui',
+      hook: 'app/ui/hooks',
+      theme: 'theme',
+    };
+    expect(
+      rewriteKitImports(
+        [
+          "import { A } from '@kit/components/card/header';",
+          "import { B } from '@kit/hooks/use-b';",
+          "import { C } from '@kit/theme/colors';",
+        ].join('\n'),
+        'app/ui/card/index.tsx',
+        custom,
+      ),
+    ).toBe(
+      [
+        "import { A } from './header';",
+        "import { B } from '../hooks/use-b';",
+        "import { C } from '../../../theme/colors';",
+      ].join('\n'),
+    );
+  });
+
+  test('leaves other specifiers as they are', () => {
+    const source = [
+      "import React from 'react';",
+      "import { View } from 'nitro-ui-core';",
+      "import { x } from '@kitten/core';",
+      "import { y } from '@kit/pages/home';",
+      "import { z } from '@kit/components';",
+      "const path = '@kit/components/button';",
+    ].join('\n');
+    expect(rewriteKitImports(source, from, folders)).toBe(source);
+  });
+
+  test('a file in the same folder as its target gets a ./ prefix', () => {
+    expect(
+      rewriteKitImports("import { t } from '@kit/theme/colors';", 'index.ts', {
+        ...folders,
+        theme: '.',
+      }),
+    ).toBe("import { t } from './colors';");
+  });
+});
 
 describe('findKitImports', () => {
   test('finds @kit specifiers in every import form', () => {

@@ -254,6 +254,26 @@ describe('nui-kit add (write)', () => {
     }
   });
 
+  test('rewrites @kit imports to relative paths', async () => {
+    const app = createApp(registry, {
+      component: 'app/ui',
+      hook: 'app/hooks',
+      theme: 'theme',
+    });
+    const result = await runCli(['add', 'button'], { cwd: app });
+    expect(result.status).toBe(0);
+    const button = read(app, 'app/ui/button.tsx');
+    expect(button).toContain("import { Pressable } from './pressable';");
+    expect(button).toContain("import { colors } from '../../theme/theme';");
+    expect(button).toContain(
+      "export type { Pressable as Base } from './pressable';",
+    );
+    expect(button).not.toContain('@kit/');
+    expect(read(app, 'app/ui/pressable.tsx')).toContain(
+      "import { usePress } from '../hooks/use-press';",
+    );
+  });
+
   test('a second run without a terminal stops on changed files; --yes overwrites them', async () => {
     const app = createApp(registry);
     await runCli(['add', 'text'], { cwd: app });
