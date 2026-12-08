@@ -16,6 +16,15 @@ describe('nui-kit', () => {
     expect(result.status).toBe(0);
     expect(result.stdout).toContain('nui-kit init');
     expect(result.stdout).toContain('nui-kit add <item...>');
+    expect(result.stdout).toContain(
+      [
+        '  -y, --yes         Skip prompts: init keeps an existing config (or uses the',
+        '                    defaults); add overwrites the existing files of the items',
+        '                    you name',
+        '  --registry <url>  init: registry URL to write in the config',
+      ].join('\n'),
+    );
+    expect(result.stdout).not.toContain('overwrite existing files');
   });
 
   test('no argument prints the help', async () => {
