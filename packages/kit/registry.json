@@ -75,7 +75,7 @@
       "description": "Action button with variants, colors and sizes. Composed of ButtonText, ButtonIcon and ButtonSpinner.",
       "files": [{ "path": "components/button.tsx", "type": "component" }],
       "dependencies": [],
-      "registryDependencies": ["pressable", "text", "icon"]
+      "registryDependencies": ["pressable", "icon"]
     },
     {
       "name": "chip",

@@ -11,11 +11,13 @@ import {
   Text as NativeText,
   View,
   type ColorValue,
+  type TextProps as NativeTextProps,
   type ViewProps,
   type ViewRef,
 } from 'nitro-ui-renderer';
 import {
   motion,
+  opacity,
   radius,
   sizes,
   spacing,
@@ -26,7 +28,6 @@ import {
 import type { DistributiveOmit, IconSource } from '@kit/theme/types';
 import { Icon } from '@kit/components/icon';
 import { Pressable } from '@kit/components/pressable';
-import type { TextProps } from '@kit/components/text';
 
 export type ButtonVariant = 'fill' | 'contained' | 'ghost';
 export type ButtonColor = 'primary' | 'secondary' | 'destructive';
@@ -48,9 +49,10 @@ export interface ButtonProps {
   layout?: ViewProps['layout'];
 }
 
+/** NitroUI `Text` props without the typography and color, which come from the Button. */
 export type ButtonTextProps = DistributiveOmit<
-  TextProps,
-  'variant' | 'color' | 'weight'
+  NativeTextProps,
+  'color' | 'fontSize' | 'fontWeight' | 'lineHeight' | 'font'
 > & {
   children: string;
 };
@@ -92,9 +94,6 @@ const themeColors: Record<
   secondary: { main: 'secondary', on: 'onSecondary' },
   destructive: { main: 'destructive', on: 'onDestructive' },
 };
-
-/** Opacity of a disabled button. */
-const disabledOpacity = 0.4;
 
 interface ButtonContextValue {
   /** Color of the text, icons and spinner. */
@@ -146,7 +145,7 @@ export function Button({
           borderColor: variant === 'contained' ? main : undefined,
           cornerRadius: radius.sm,
           cornerCurve: 'continuous',
-          opacity: disabled ? disabledOpacity : 1,
+          opacity: disabled ? opacity.disabled : 1,
         }}
       >
         {children}
@@ -200,10 +199,10 @@ export function ButtonSpinner(_props: ButtonSpinnerProps) {
       dots.forEach((dotRef, index) => {
         const view = dotRef.current;
         if (view === null) return;
-        const opacity = index === active ? 1 : motion.pulseOpacity;
+        const dotOpacity = index === active ? 1 : motion.pulseOpacity;
         view
           .animate(step, AnimationCurve.EaseInOut, () => {
-            view.opacity = opacity;
+            view.opacity = dotOpacity;
           })
           .startAnimation();
       });
