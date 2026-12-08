@@ -324,3 +324,28 @@
 .kit-pressable[data-scale='none']:not([data-disabled]):active {
   background: var(--kit-color-muted);
 }
+
+/* BaseText */
+
+/* `weight="semibold"`: overrides the weight of the variant. 600 is `semibold` in CSS. */
+.kit-base-text[data-weight='semibold'] {
+  font-weight: 600;
+}
+
+/* A background behind the `on*` and `inverse` colors, to show them as they are used. */
+.kit-base-text-on {
+  padding: var(--kit-spacing-xs) var(--kit-spacing-sm);
+  border-radius: var(--kit-radius-sm);
+}
+
+.kit-base-text-on[data-on='accent'] {
+  background: var(--kit-color-accent);
+}
+
+.kit-base-text-on[data-on='primary'] {
+  background: var(--kit-color-primary);
+}
+
+.kit-base-text-on[data-on='text'] {
+  background: var(--kit-color-text);
+}
