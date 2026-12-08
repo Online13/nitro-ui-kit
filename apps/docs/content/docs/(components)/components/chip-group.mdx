@@ -1,0 +1,99 @@
+---
+title: ChipGroup
+description: Single-choice group of chips, in a wrapping row.
+---
+
+<PhonePreview>
+  <div className="kit-body" data-gap="xl">
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-caption" data-text-color="secondary">
+        Sort
+      </span>
+      <div className="kit-row" data-wrap data-gap="sm">
+        <span className="kit-chip" data-selected>
+          <span className="kit-type-body-strong">Popular</span>
+        </span>
+        <span className="kit-chip">
+          <span className="kit-type-body-strong">Latest</span>
+        </span>
+      </div>
+    </div>
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-caption" data-text-color="secondary">
+        Genre
+      </span>
+      <div className="kit-row" data-wrap data-gap="sm">
+        <span className="kit-chip">
+          <span className="kit-type-body-strong">All</span>
+        </span>
+        <span className="kit-chip">
+          <span className="kit-type-body-strong">Romance</span>
+        </span>
+        <span className="kit-chip" data-selected>
+          <span className="kit-type-body-strong">Gothic</span>
+        </span>
+        <span className="kit-chip">
+          <span className="kit-type-body-strong">Adventure</span>
+        </span>
+        <span className="kit-chip">
+          <span className="kit-type-body-strong">Fantasy</span>
+        </span>
+        <span className="kit-chip">
+          <span className="kit-type-body-strong">Science fiction</span>
+        </span>
+        <span className="kit-chip">
+          <span className="kit-type-body-strong">Coming of age</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+## Installation
+
+```bash
+npx nui-kit add chip-group
+```
+
+Also copies: `chip`, `pressable`, `text`, `base-text`.
+
+## Usage
+
+```tsx
+import { ChipGroup, type ChipOption } from '../components/ui/chip-group';
+```
+
+The group shows one chip per option. The chip whose `value` matches is selected. Pressing another chip calls `onChange` with its `value`. Pressing the selected chip again does nothing.
+
+```tsx
+import { useState } from 'react';
+import { ChipGroup, type ChipOption } from '../components/ui/chip-group';
+
+type Order = 'popular' | 'latest';
+
+const orderOptions: readonly ChipOption<Order>[] = [
+  { value: 'popular', label: 'Popular' },
+  { value: 'latest', label: 'Latest' },
+];
+
+export function OrderPicker() {
+  const [order, setOrder] = useState<Order>('popular');
+  return <ChipGroup options={orderOptions} value={order} onChange={setOrder} />;
+}
+```
+
+The value type comes from the options: `onChange` gets an `Order`, not any `string`. The row wraps when the chips do not fit on one line, with a `spacing.sm` gap.
+
+## Props
+
+`ChipGroup` is generic: `T` is the union of the option values, a subtype of `string`.
+
+| Prop       | Type                       | Default  | Description                                                                  |
+| ---------- | -------------------------- | -------- | ---------------------------------------------------------------------------- |
+| `options`  | `readonly ChipOption<T>[]` | Required | The chips, in order. `ChipOption<T>` is `{ value: T; label: string }`.       |
+| `value`    | `T`                        | Required | The value of the selected chip.                                              |
+| `onChange` | `(value: T) => void`       | Required | Called with the value of the pressed chip. Not called for the selected chip. |
+
+## Related
+
+- [Chip](/docs/components/chip)

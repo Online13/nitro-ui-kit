@@ -9,6 +9,7 @@
     "icon-button",
     "button",
     "chip",
+    "chip-group",
     "item",
     "app-bar"
   ]
