@@ -7,3 +7,5 @@ dist/
 node_modules/
 # Built registry items, written by `bun run registry:build`
 apps/docs/public/r/
+# Local agent files and worktrees
+.claude/
