@@ -38,38 +38,72 @@ export interface ThemeColors {
 
 export type Theme = ThemeColors;
 
+/**
+ * Base color palette: the only place where color values are written.
+ * `light` and `dark` pick every color from it, and components read `light` and `dark` through
+ * `useTheme()`, never the palette. To use a new color, add it here first.
+ * In each scale, a lower step is lighter.
+ */
+const palette = {
+  white: '#ffffff',
+  black: '#000000',
+  gray: {
+    50: '#f2f2f7',
+    200: '#d1d1d6',
+    400: '#aeaeb2',
+    500: '#98989f',
+    600: '#6c6c70',
+    700: '#636366',
+    800: '#38383a',
+    900: '#1c1c1e',
+  },
+  /** Translucent gray fills, by opacity in percent. */
+  grayFill: {
+    12: 'rgba(120, 120, 128, 0.12)',
+    24: 'rgba(118, 118, 128, 0.24)',
+  },
+  blue: {
+    400: '#0a84ff',
+    500: '#007aff',
+  },
+  red: {
+    400: '#ff453a',
+    500: '#ff3b30',
+  },
+} as const;
+
 export const light: ThemeColors = {
-  background: '#ffffff',
-  surface: '#f2f2f7',
-  text: '#000000',
-  border: '#d1d1d6',
-  primary: '#1c1c1e',
-  onPrimary: '#ffffff',
-  secondary: '#636366',
-  onSecondary: '#ffffff',
-  muted: 'rgba(120, 120, 128, 0.12)',
-  onMuted: '#6c6c70',
-  accent: '#007aff',
-  onAccent: '#ffffff',
-  destructive: '#ff3b30',
-  onDestructive: '#ffffff',
+  background: palette.white,
+  surface: palette.gray[50],
+  text: palette.black,
+  border: palette.gray[200],
+  primary: palette.gray[900],
+  onPrimary: palette.white,
+  secondary: palette.gray[700],
+  onSecondary: palette.white,
+  muted: palette.grayFill[12],
+  onMuted: palette.gray[600],
+  accent: palette.blue[500],
+  onAccent: palette.white,
+  destructive: palette.red[500],
+  onDestructive: palette.white,
 };
 
 export const dark: ThemeColors = {
-  background: '#000000',
-  surface: '#1c1c1e',
-  text: '#ffffff',
-  border: '#38383a',
-  primary: '#ffffff',
-  onPrimary: '#000000',
-  secondary: '#aeaeb2',
-  onSecondary: '#000000',
-  muted: 'rgba(118, 118, 128, 0.24)',
-  onMuted: '#98989f',
-  accent: '#0a84ff',
-  onAccent: '#ffffff',
-  destructive: '#ff453a',
-  onDestructive: '#ffffff',
+  background: palette.black,
+  surface: palette.gray[900],
+  text: palette.white,
+  border: palette.gray[800],
+  primary: palette.white,
+  onPrimary: palette.black,
+  secondary: palette.gray[400],
+  onSecondary: palette.black,
+  muted: palette.grayFill[24],
+  onMuted: palette.gray[500],
+  accent: palette.blue[400],
+  onAccent: palette.white,
+  destructive: palette.red[400],
+  onDestructive: palette.white,
 };
 
 /**
