@@ -1,3 +1,4 @@
 // Every kit item, for code in this repository that imports the kit directly.
 // Apps do not use this file: the CLI copies each item into the app.
 export * from './theme/theme';
+export * from './components/pressable';

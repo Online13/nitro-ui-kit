@@ -10,6 +10,15 @@
       "files": [{ "path": "theme/theme.ts", "type": "theme" }],
       "dependencies": [],
       "registryDependencies": []
+    },
+    {
+      "name": "pressable",
+      "type": "component",
+      "title": "Pressable",
+      "description": "Base for anything tappable: press feedback and disabled state.",
+      "files": [{ "path": "components/pressable.tsx", "type": "component" }],
+      "dependencies": [],
+      "registryDependencies": []
     }
   ]
 }
