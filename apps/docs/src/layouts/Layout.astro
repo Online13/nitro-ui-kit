@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import { Font } from 'astro:assets';
 import '@/styles/global.css';
 
 interface Props {
@@ -19,6 +20,9 @@ const { title, description, image } = Astro.props;
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     {image && <meta property="og:image" content={image} />}
+    <Font cssVariable="--ff-display" preload />
+    <Font cssVariable="--ff-body" preload />
+    <Font cssVariable="--ff-mono" />
     <ClientRouter />
   </head>
   <body class="flex flex-col min-h-screen">

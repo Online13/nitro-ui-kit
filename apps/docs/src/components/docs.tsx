@@ -3,16 +3,41 @@ import {
   useFumadocsLoader,
 } from 'fumadocs-core/source/client';
 import type { TOCItemType } from 'fumadocs-core/toc';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'fumadocs-ui/layouts/notebook';
 import {
   DocsDescription,
   DocsPage,
   DocsTitle,
   MarkdownCopyButton,
   ViewOptionsPopover,
-} from 'fumadocs-ui/layouts/docs/page';
+} from 'fumadocs-ui/layouts/notebook/page';
+import type { GetLayoutTabsOptions } from 'fumadocs-ui/layouts/shared';
 import { Provider, type ProviderProps } from '@/components/provider';
 import { baseOptions } from '@/lib/layout.shared';
+
+// Tabs whose section is not written yet: a "Soon" tag, and the tab is not a link.
+const soonTabs = new Set(['/docs/agent']);
+
+const tabs: GetLayoutTabsOptions = {
+  transform: (tab) =>
+    soonTabs.has(tab.url)
+      ? {
+          ...tab,
+          title: (
+            <>
+              {tab.title}
+              <span className="docs-soon-tag">Soon</span>
+            </>
+          ),
+          props: {
+            'aria-disabled': true,
+            tabIndex: -1,
+            onClick: (event) => event.preventDefault(),
+            className: 'docs-soon-tab',
+          },
+        }
+      : tab,
+};
 
 export interface DocsProps extends ProviderProps {
   tree: SerializedPageTree;
@@ -37,10 +62,19 @@ export function Docs({
   ...props
 }: DocsProps) {
   const data = useFumadocsLoader({ tree });
+  const base = baseOptions();
 
   return (
     <Provider {...props}>
-      <DocsLayout {...baseOptions()} tree={data.tree}>
+      <DocsLayout
+        {...base}
+        tree={data.tree}
+        // Root folders become tabs, on their own row under the header.
+        tabMode="navbar"
+        tabs={tabs}
+        // The logo and the search sit in a full-width header, not in the sidebar.
+        nav={{ ...base.nav, mode: 'top' }}
+      >
         <DocsPage toc={toc}>
           <DocsTitle>{title}</DocsTitle>
           <DocsDescription>{description}</DocsDescription>

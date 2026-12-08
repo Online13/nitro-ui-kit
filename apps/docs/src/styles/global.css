@@ -1,6 +1,107 @@
 @import 'tailwindcss';
-@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/lib/default-colors.css';
 @import 'fumadocs-ui/css/preset.css';
+
+/*
+ * Tailwind's `dark:` follows the OS by default. Fumadocs writes `.dark` on <html>
+ * from its theme switch, so the variant follows that class.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Site theme: warm cream and brown in light, warm near-black in dark, one orange accent.
+ * Serif display, sans body, mono for code and labels (fonts registered in astro.config.mjs).
+ * Small radii and hairline borders, no gradients.
+ */
+@theme {
+  --font-sans: var(--ff-body);
+  --font-display: var(--ff-display);
+  --font-mono: var(--ff-mono);
+
+  --radius-xs: 4px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+  --radius-2xl: 8px;
+  --radius-3xl: 8px;
+
+  --color-fd-background: #f3f0e8;
+  --color-fd-foreground: #3b2720;
+  --color-fd-muted: #ebe5da;
+  --color-fd-muted-foreground: #7a685e;
+  --color-fd-popover: #faf8f3;
+  --color-fd-popover-foreground: #3b2720;
+  --color-fd-card: #faf8f3;
+  --color-fd-card-foreground: #3b2720;
+  --color-fd-border: #e4d5c8;
+  --color-fd-primary: #d94a00;
+  --color-fd-primary-foreground: #faf8f3;
+  --color-fd-secondary: #ebe5da;
+  --color-fd-secondary-foreground: #3b2720;
+  --color-fd-accent: #ebe5da;
+  --color-fd-accent-foreground: #3b2720;
+  --color-fd-ring: #d94a00;
+}
+
+.dark {
+  --color-fd-background: #1a120e;
+  --color-fd-foreground: #f3f0e8;
+  --color-fd-muted: #2b1f18;
+  --color-fd-muted-foreground: #b3a396;
+  --color-fd-popover: #22180f;
+  --color-fd-popover-foreground: #f3f0e8;
+  --color-fd-card: #22180f;
+  --color-fd-card-foreground: #f3f0e8;
+  --color-fd-border: #3a2a22;
+  --color-fd-primary: #ff7a33;
+  --color-fd-primary-foreground: #1a120e;
+  --color-fd-secondary: #2b1f18;
+  --color-fd-secondary-foreground: #f3f0e8;
+  --color-fd-accent: #2b1f18;
+  --color-fd-accent-foreground: #f3f0e8;
+  --color-fd-ring: #ff7a33;
+}
+
+/* Headings use the serif display font. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+/* Sidebar separators read as mono labels. */
+#nd-sidebar p {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* "Soon" tag on docs tabs whose section is not written yet (see docs.tsx). */
+.docs-soon-tag {
+  margin-inline-start: 0.375rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 4px;
+  padding: 0 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-fd-muted-foreground);
+}
+
+/* A tab with the "Soon" tag is not a link: no pointer, no hover. */
+.docs-soon-tab {
+  pointer-events: none;
+  cursor: default;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
 
 html {
   scrollbar-gutter: stable;

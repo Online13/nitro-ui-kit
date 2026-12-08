@@ -3,7 +3,7 @@ import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import Layout from '@/layouts/Layout.astro';
 import { Docs } from '@/components/docs';
 import { source } from '@/lib/source';
-import { getPageImageUrl, gitConfig } from '@/lib/shared';
+import { getPageImageUrl, gitConfig, githubUrl } from '@/lib/shared';
 
 export const prerender = true;
 
@@ -36,7 +36,7 @@ const pageTree = await source.serializePageTree(source.getPageTree());
     description={page.data.description}
     toc={toc}
     markdownUrl={`${page.url}.md`}
-    githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${encodeURI(page.path)}`}
+    githubUrl={`${githubUrl}/blob/${gitConfig.branch}/apps/docs/content/docs/${encodeURI(page.path)}`}
   >
     <Content />
   </Docs>

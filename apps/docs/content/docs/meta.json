@@ -1,3 +1,3 @@
 {
-  "pages": ["..."]
+  "pages": ["(get-started)", "(components)", "(theming)", "agent"]
 }

@@ -31,8 +31,19 @@ Each component ships with a demo screen in `apps/demo` and a page in `apps/docs`
 
 ## Docs site
 
+- Landing page at `/`, docs at `/docs`.
+- The docs have four tabs. Each tab is a root folder of `apps/docs/content/docs` (`"root": true` in its `meta.json`):
+
+| Tab         | Folder          | Pages                                                                                      |
+| ----------- | --------------- | ------------------------------------------------------------------------------------------ |
+| Get Started | `(get-started)` | Introduction, Why, Getting started, CLI section (`cli`, `configuration`), Roadmap          |
+| Components  | `(components)`  | Introduction, one page per component, under `/docs/components`                             |
+| Theming     | `(theming)`     | Foundations, Colors, Typography, Spacing, Radius, Sizes, Motion, under `/docs/foundations` |
+| Agent       | `agent`         | Shown with a "Soon" tag, not clickable                                                     |
+
 - Install guide (`init`, `add`).
 - Component page template: preview, install command, usage, props.
+- Visual style in the family of [nitro-ui.com](https://nitro-ui.com), without copying it: warm palette in light and dark, serif display (Hedvig Letters Serif), sans body (Switzer), mono for code and labels (IBM Plex Mono), small radii, hairline borders.
 
 ## Later (not in scope yet)
 
