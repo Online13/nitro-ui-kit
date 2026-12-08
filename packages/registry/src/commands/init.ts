@@ -13,6 +13,7 @@ import {
   type Config,
 } from '../config.ts';
 import { CliError } from '../errors.ts';
+import { addItems } from './add.ts';
 import type { Prompter } from '../prompts.ts';
 import { FILE_TYPES, type FileType } from '../schema.ts';
 
@@ -22,8 +23,11 @@ const FOLDER_LABELS: Record<FileType, string> = {
   theme: 'Folder for the theme',
 };
 
+/** Name of the theme item, fetched from the configured registry. */
+export const THEME_ITEM = 'theme';
+
 /**
- * Writes the config:
+ * Writes the config, then adds the theme from the registry of the config:
  * - no config: the folders asked (defaults with `--yes`);
  * - a valid config with `--yes`: kept as it is;
  * - an invalid config with `--yes`: replaced with the defaults;
@@ -32,13 +36,8 @@ const FOLDER_LABELS: Record<FileType, string> = {
  * `--registry` sets the `registry` written; without it, the registry of a valid
  * existing config is kept, else the default.
  */
-export async function init({
-  cwd,
-  args,
-  yes,
-  registry: registryOption,
-  prompter,
-}: CommandContext): Promise<void> {
+export async function init(context: CommandContext): Promise<void> {
+  const { cwd, args, yes, registry: registryOption, prompter } = context;
   if (args.length > 0) {
     throw new CliError('nui-kit init takes no arguments.');
   }
@@ -83,6 +82,11 @@ export async function init({
   } else {
     log.info(`Kept the existing ${CONFIG_FILE}.`);
   }
+
+  // Every component reads the theme, and components do not list it as a
+  // dependency: init always adds it.
+  log.step('Adding the kit theme');
+  await addItems([THEME_ITEM], readConfig(cwd), context);
 
   outro('Done.');
 }

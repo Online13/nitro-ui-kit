@@ -1,6 +1,6 @@
 import { intro, log, outro, spinner } from '@clack/prompts';
 import type { CommandContext } from '../cli.ts';
-import { readConfig } from '../config.ts';
+import { readConfig, type Config } from '../config.ts';
 import { CliError } from '../errors.ts';
 import {
   detectPackageManager,
@@ -11,23 +11,31 @@ import {
 import { resolveItems, type ResolvedItem } from '../resolve.ts';
 import { planFiles, writeFiles, type WriteResult } from '../write.ts';
 
-export async function add({
-  cwd,
-  args,
-  yes,
-  prompter,
-}: CommandContext): Promise<void> {
+export async function add(context: CommandContext): Promise<void> {
   intro('nui-kit add');
-  if (args.length === 0) {
+  if (context.args.length === 0) {
     throw new CliError('Name at least one item: nui-kit add <item...>');
   }
-  const config = readConfig(cwd);
+  const config = readConfig(context.cwd);
+  await addItems(context.args, config, context);
+  outro('Done.');
+}
 
+/**
+ * Adds items to the app: resolves them and their dependencies, writes their files
+ * with relative imports, then installs their npm dependencies. Used by `add`, and
+ * by `init` for the theme.
+ */
+export async function addItems(
+  args: string[],
+  config: Config,
+  { cwd, yes, prompter, fetch }: CommandContext,
+): Promise<void> {
   const progress = spinner();
   progress.start('Resolving items');
   let resolved;
   try {
-    resolved = await resolveItems(args, config.registry);
+    resolved = await resolveItems(args, config.registry, fetch);
   } catch (error) {
     progress.error('Could not resolve the items');
     throw error;
@@ -42,16 +50,9 @@ export async function add({
   const result = await writeFiles(planned, { cwd, yes, prompter });
   logWriteResult(result);
   await installDependencies(resolved, cwd);
-
-  outro('Done.');
 }
 
-export function logWriteResult({
-  written,
-  skipped,
-  unchanged,
-  kept,
-}: WriteResult) {
+function logWriteResult({ written, skipped, unchanged, kept }: WriteResult) {
   const list = (paths: string[]) => paths.map((path) => `  ${path}`).join('\n');
   if (written.length > 0) {
     log.success(`Wrote ${plural(written.length, 'file')}:\n${list(written)}`);
@@ -72,7 +73,7 @@ export function logWriteResult({
 }
 
 /** Installs the npm dependencies of the resolved items that the app does not list yet, in one command. */
-export async function installDependencies(
+async function installDependencies(
   resolved: ResolvedItem[],
   cwd: string,
 ): Promise<void> {
