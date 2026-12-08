@@ -132,7 +132,7 @@ export const colorTokens: ColorToken[] = [
   {
     name: 'onMuted',
     role: 'Text on `muted`, secondary text and captions.',
-    light: 'gray[600]',
+    light: 'gray[700]',
     dark: 'gray[500]',
     usedBy:
       '`BaseText` `secondary` color: `Text` `secondary` and `caption`, `ItemDescription`.',
