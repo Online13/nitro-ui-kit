@@ -1,0 +1,292 @@
+---
+title: Button
+description: An action button in three variants, three colors and three sizes, built from a label, icons and a spinner.
+---
+
+<PhonePreview view="full">
+  <div className="kit-body" data-gap="xl">
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-caption" data-text-color="secondary">
+        fill, contained and ghost, in primary, secondary and destructive
+      </span>
+      <div className="kit-row">
+        <span className="kit-button">
+          <span>Save</span>
+        </span>
+        <span className="kit-button" data-color="secondary">
+          <span>Edit</span>
+        </span>
+        <span className="kit-button" data-color="destructive">
+          <span>Delete</span>
+        </span>
+      </div>
+      <div className="kit-row">
+        <span className="kit-button" data-variant="contained">
+          <span>Save</span>
+        </span>
+        <span
+          className="kit-button"
+          data-variant="contained"
+          data-color="secondary"
+        >
+          <span>Edit</span>
+        </span>
+        <span
+          className="kit-button"
+          data-variant="contained"
+          data-color="destructive"
+        >
+          <span>Delete</span>
+        </span>
+      </div>
+      <div className="kit-row">
+        <span className="kit-button" data-variant="ghost">
+          <span>Save</span>
+        </span>
+        <span
+          className="kit-button"
+          data-variant="ghost"
+          data-color="secondary"
+        >
+          <span>Edit</span>
+        </span>
+        <span
+          className="kit-button"
+          data-variant="ghost"
+          data-color="destructive"
+        >
+          <span>Delete</span>
+        </span>
+      </div>
+    </div>
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-caption" data-text-color="secondary">
+        small, normal and big
+      </span>
+      <div className="kit-row">
+        <span className="kit-button" data-size="small">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+            </svg>
+          </span>
+          <span>Small</span>
+        </span>
+        <span className="kit-button">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+            </svg>
+          </span>
+          <span>Normal</span>
+        </span>
+        <span className="kit-button" data-size="big">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+            </svg>
+          </span>
+          <span>Big</span>
+        </span>
+      </div>
+    </div>
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-caption" data-text-color="secondary">
+        Icon before or after the text, and the spinner
+      </span>
+      <div className="kit-row">
+        <span className="kit-button">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+            </svg>
+          </span>
+          <span>Add</span>
+        </span>
+        <span className="kit-button" data-variant="contained">
+          <span>Next</span>
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+            </svg>
+          </span>
+        </span>
+        <span className="kit-button">
+          <span className="kit-button-spinner">
+            <span />
+            <span />
+            <span />
+          </span>
+          <span>Adding</span>
+        </span>
+      </div>
+    </div>
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-caption" data-text-color="secondary">
+        Disabled
+      </span>
+      <div className="kit-row">
+        <span className="kit-button" data-disabled>
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+            </svg>
+          </span>
+          <span>Added</span>
+        </span>
+        <span className="kit-button" data-variant="contained" data-disabled>
+          <span>Cancel</span>
+        </span>
+        <span className="kit-button" data-variant="ghost" data-disabled>
+          <span>Skip</span>
+        </span>
+      </div>
+    </div>
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-caption" data-text-color="secondary">
+        Two buttons with layout flex 1, sharing a row
+      </span>
+      <div className="kit-row">
+        <span className="kit-button" data-variant="contained" data-flex>
+          <span>Cancel</span>
+        </span>
+        <span className="kit-button" data-flex>
+          <span>Save</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+`Button` holds its parts: `ButtonText`, `ButtonIcon` and `ButtonSpinner`. It lays them out in a row, in the order you write them, with a `spacing.sm` gap. The parts take their color and size from the `Button`.
+
+`variant` sets the style. `color` picks the theme colors: `primary`, `secondary` or `destructive`, and their `on` pair (`onPrimary`, `onSecondary`, `onDestructive`).
+
+| `variant`   | Background | Border                       | Text, icons and spinner  |
+| ----------- | ---------- | ---------------------------- | ------------------------ |
+| `fill`      | `color`    | None                         | The `on` pair of `color` |
+| `contained` | None       | `sizes.hairline`, in `color` | `color`                  |
+| `ghost`     | None       | None                         | `color`                  |
+
+`size` sets a fixed height, the horizontal padding and the icon size:
+
+| `size`   | Height                              | Horizontal padding | Icon size                      |
+| -------- | ----------------------------------- | ------------------ | ------------------------------ |
+| `small`  | `sizes.hitTarget - spacing.md` (32) | `spacing.md` (12)  | `sizes.icon - spacing.sm` (16) |
+| `normal` | `sizes.hitTarget` (44)              | `spacing.lg` (16)  | `sizes.icon - spacing.xs` (20) |
+| `big`    | `sizes.hitTarget + spacing.sm` (52) | `spacing.xl` (24)  | `sizes.icon` (24)              |
+
+Corners are `radius.sm`, with the `continuous` curve. The button is built on `Pressable`: while pressed, it scales to `motion.pressScale`. `disabled` sets the opacity to `opacity.disabled` (0.4) and stops press handling.
+
+## Installation
+
+```bash
+npx nui-kit add button
+```
+
+Also copies: `pressable`, `icon`.
+
+## Usage
+
+```tsx
+import {
+  Button,
+  ButtonIcon,
+  ButtonSpinner,
+  ButtonText,
+} from '../components/ui/button';
+```
+
+```tsx
+<Button onPress={add}>
+  <ButtonIcon source={icons.add} />
+  <ButtonText>Add</ButtonText>
+</Button>
+
+<Button variant="contained" color="secondary" size="small" onPress={cancel}>
+  <ButtonText>Cancel</ButtonText>
+</Button>
+
+<Button variant="ghost" color="destructive" onPress={remove}>
+  <ButtonText>Delete</ButtonText>
+</Button>
+```
+
+`icons` holds one `IconSource` per icon, picked per platform. See [Icon](/docs/components/icon#usage).
+
+### Loading
+
+`ButtonSpinner` shows three dots that pulse in turn, as wide as a `ButtonIcon` of the same size. Showing it does not disable the button: pass `disabled` while the action runs.
+
+```tsx
+function AddButton({ onAdd }: { onAdd: () => Promise<void> }) {
+  const [adding, setAdding] = useState(false);
+  const add = () => {
+    setAdding(true);
+    onAdd().finally(() => setAdding(false));
+  };
+  return (
+    <Button onPress={add} disabled={adding}>
+      {adding ? <ButtonSpinner /> : <ButtonIcon source={icons.add} />}
+      <ButtonText>{adding ? 'Adding' : 'Add'}</ButtonText>
+    </Button>
+  );
+}
+```
+
+### Layout
+
+`layout` is merged into the button layout. Two buttons that share a row:
+
+```tsx
+<View layout={{ flexDirection: 'row', gap: spacing.sm }}>
+  <Button variant="contained" onPress={cancel} layout={{ flex: 1 }}>
+    <ButtonText>Cancel</ButtonText>
+  </Button>
+  <Button onPress={save} layout={{ flex: 1 }}>
+    <ButtonText>Save</ButtonText>
+  </Button>
+</View>
+```
+
+`ButtonText`, `ButtonIcon` and `ButtonSpinner` throw an error outside a `Button`.
+
+## Props
+
+### Button
+
+| Prop       | Type                                        | Default     | Description                                                   |
+| ---------- | ------------------------------------------- | ----------- | ------------------------------------------------------------- |
+| `children` | `ReactNode`                                 | Required    | `ButtonText`, `ButtonIcon` and `ButtonSpinner`, in any order. |
+| `onPress`  | `() => void`                                | Required    | Called when the finger lifts.                                 |
+| `variant`  | `'fill' \| 'contained' \| 'ghost'`          | `'fill'`    | The style. See the table above.                               |
+| `color`    | `'primary' \| 'secondary' \| 'destructive'` | `'primary'` | The theme colors.                                             |
+| `size`     | `'small' \| 'normal' \| 'big'`              | `'normal'`  | Height, horizontal padding and icon size.                     |
+| `disabled` | `boolean`                                   | `false`     | Opacity `opacity.disabled` (0.4), and no press handling.      |
+| `layout`   | `ViewProps['layout']`                       | None        | Merged into the button layout.                                |
+
+### ButtonText
+
+The label, with the `bodyStrong` size and line height, semibold, in the content color. It is a NitroUI `Text`: it takes the NitroUI `Text` props, except `color`, `fontSize`, `fontWeight`, `lineHeight` and `font`, which come from the button.
+
+| Prop       | Type     | Default  | Description |
+| ---------- | -------- | -------- | ----------- |
+| `children` | `string` | Required | The label.  |
+
+### ButtonIcon
+
+An `Icon` in the content color, at the icon size of the button `size`.
+
+| Prop     | Type         | Default  | Description                                        |
+| -------- | ------------ | -------- | -------------------------------------------------- |
+| `source` | `IconSource` | Required | The icon. See [Icon](/docs/components/icon#usage). |
+
+### ButtonSpinner
+
+Three dots in the content color, as wide as a `ButtonIcon`. It has no props.
+
+## Related
+
+- [Icon](/docs/components/icon): `ButtonIcon` is an `Icon`, and `IconSource` is its source.
+- [IconButton](/docs/components/icon-button): an action with an icon and no label.
+- [Pressable](/docs/components/pressable): the press handling and the press scale.
