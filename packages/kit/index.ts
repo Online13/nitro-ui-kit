@@ -4,3 +4,4 @@ export * from './theme/theme';
 export * from './theme/types';
 export * from './components/pressable';
 export * from './components/base-text';
+export * from './components/icon';
