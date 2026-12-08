@@ -42,11 +42,11 @@ const folder = z.string().check((ctx) => {
   }
 });
 
+/** The `registry` field, also used for `init --registry`. */
+const registrySchema = z.string().refine(isHttpUrl, 'Must be an http(s) URL');
+
 export const configSchema = z.object({
-  registry: z
-    .string()
-    .refine(isHttpUrl, 'Must be an http(s) URL')
-    .default(DEFAULT_REGISTRY),
+  registry: registrySchema.default(DEFAULT_REGISTRY),
   folders: z.object(
     Object.fromEntries(FILE_TYPES.map((type) => [type, folder])) as Record<
       FileType,
@@ -93,4 +93,15 @@ export function readConfig(cwd: string): Config {
 
 export function writeConfig(cwd: string, config: Config): void {
   writeFileSync(configPath(cwd), `${JSON.stringify(config, null, 2)}\n`);
+}
+
+/** Validates a registry URL given on the command line, like the config's `registry` field. */
+export function parseRegistryOption(value: string): string {
+  const result = registrySchema.safeParse(value);
+  if (!result.success) {
+    throw new CliError(
+      `Invalid --registry "${value}":\n${z.prettifyError(result.error)}`,
+    );
+  }
+  return result.data;
 }
