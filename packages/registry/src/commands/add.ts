@@ -39,7 +39,12 @@ export async function add({
   outro('Done.');
 }
 
-export function logWriteResult({ written, skipped, unchanged }: WriteResult) {
+export function logWriteResult({
+  written,
+  skipped,
+  unchanged,
+  kept,
+}: WriteResult) {
   const list = (paths: string[]) => paths.map((path) => `  ${path}`).join('\n');
   if (written.length > 0) {
     log.success(`Wrote ${plural(written.length, 'file')}:\n${list(written)}`);
@@ -49,6 +54,13 @@ export function logWriteResult({ written, skipped, unchanged }: WriteResult) {
   }
   if (skipped.length > 0) {
     log.warn(`Skipped (kept your version):\n${list(skipped)}`);
+  }
+  if (kept.length > 0) {
+    log.info(
+      `Kept as they are (already in the app, added as dependencies):\n${list(
+        kept.map(({ target, item }) => `${target} (${item})`),
+      )}\nTo update one, add its item by name: nui-kit add <item>`,
+    );
   }
 }
 
