@@ -317,3 +317,40 @@
   background: var(--kit-color-text);
   color: var(--kit-color-background);
 }
+
+/* ---------- Input ---------- */
+
+/* The field, then the error message under it. `data-error` on `kit-input`: the error look. */
+.kit-input {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kit-spacing-xs);
+}
+
+/* Always a border, `muted` on `muted` without an error, so the content does not move. */
+.kit-input-field {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--kit-spacing-sm);
+  height: calc(var(--kit-size-hit-target) + var(--kit-spacing-xs));
+  padding: 0 var(--kit-spacing-md);
+  border: var(--kit-size-hairline) solid var(--kit-color-muted);
+  border-radius: var(--kit-radius-md);
+  background: var(--kit-color-muted);
+  color: var(--kit-color-text);
+}
+
+/* The platform draws the placeholder: `onMuted` stands in for its gray. */
+.kit-input-field [data-placeholder] {
+  color: var(--kit-color-on-muted);
+}
+
+.kit-input[data-error] .kit-input-field {
+  border-color: var(--kit-color-destructive);
+}
+
+.kit-input-error {
+  padding: 0 var(--kit-spacing-md);
+  color: var(--kit-color-destructive);
+}
