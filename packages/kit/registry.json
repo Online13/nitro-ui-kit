@@ -85,6 +85,15 @@
       "files": [{ "path": "components/chip.tsx", "type": "component" }],
       "dependencies": [],
       "registryDependencies": ["pressable", "text"]
+    },
+    {
+      "name": "chip-group",
+      "type": "component",
+      "title": "ChipGroup",
+      "description": "Single-choice group of chips.",
+      "files": [{ "path": "components/chip-group.tsx", "type": "component" }],
+      "dependencies": [],
+      "registryDependencies": ["chip"]
     }
   ]
 }
