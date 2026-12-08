@@ -53,14 +53,14 @@ const style = typography.heading;
 
 ## Used by
 
-| Variant      | Components                                                                    |
-| ------------ | ----------------------------------------------------------------------------- |
-| `largeTitle` | `Title` `size="large"`.                                                       |
-| `title`      | `Title` `size="medium"`.                                                      |
-| `heading`    | `Title` `size="small"`, the default.                                          |
-| `body`       | `Text` `variant="body"`, the default.                                         |
-| `bodyStrong` | `Text` `variant="strong"`. `Chip` label. `Button` label size and line height. |
-| `secondary`  | `Text` `variant="secondary"`.                                                 |
-| `caption`    | `Text` `variant="caption"`. `Input` error message.                            |
+| Variant      | Components                                                                                                       |
+| ------------ | ---------------------------------------------------------------------------------------------------------------- |
+| `largeTitle` | `Title` `size="large"`.                                                                                          |
+| `title`      | `Title` `size="medium"`.                                                                                         |
+| `heading`    | `Title` `size="small"`, the default, and so `AppBarTitle` by default.                                            |
+| `body`       | `Text` `variant="body"`, the default.                                                                            |
+| `bodyStrong` | `Text` `variant="strong"`: `Chip` label, `ItemTitle`. `ButtonText` size and line height, with weight `semibold`. |
+| `secondary`  | `Text` `variant="secondary"`: `ItemDescription`.                                                                 |
+| `caption`    | `Text` `variant="caption"`. `Input` error message.                                                               |
 
 `Title` and `Text` are built on `BaseText`, which reads the variant.

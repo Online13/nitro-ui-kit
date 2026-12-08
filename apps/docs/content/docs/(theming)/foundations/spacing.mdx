@@ -32,12 +32,12 @@ Components also derive sizes from these steps and [sizes](/docs/foundations/size
 
 ## Used by
 
-| Key      | Components                                                                                                                                              |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `xs`     | `Input`: space between the field and the error message, field height (`sizes.hitTarget + spacing.xs`). `Item` `icon` size. `Button` `normal` icon size. |
-| `sm`     | `Button` gap, `big` height and `small` icon size. `Chip` padding. `ChipGroup` gap. `Input` field gap.                                                   |
-| `md`     | `Button` `small` height and horizontal padding. `Item` gap and padding. `Input` field horizontal padding. `AppBar` horizontal padding.                  |
-| `lg`     | `Button` `normal` horizontal padding. `Chip` padding. `Item` padding.                                                                                   |
-| `xl`     | `Button` `big` horizontal padding.                                                                                                                      |
-| `xxl`    | No component of the first set.                                                                                                                          |
-| `screen` | No component of the first set. App screens.                                                                                                             |
+| Key      | Components                                                                                                                                                                                                                                       |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `xs`     | `Input`: space between the field and the error message, field height (`sizes.hitTarget + spacing.xs`). `ItemMedia` `variant="icon"` size (`sizes.hitTarget - spacing.xs`). `ButtonIcon` size of a `normal` `Button` (`sizes.icon - spacing.xs`). |
+| `sm`     | `Button` gap, `big` height (`sizes.hitTarget + spacing.sm`), and `ButtonIcon` size of a `small` `Button` (`sizes.icon - spacing.sm`). `Chip` vertical padding. `ChipGroup` gap. `Input` field gap.                                               |
+| `md`     | `Button` `small` height (`sizes.hitTarget - spacing.md`) and horizontal padding. `Item` gap and vertical padding (`spacing.md + 2`). `Input` horizontal padding of the field and of the error message. `AppBar` horizontal padding.              |
+| `lg`     | `Button` `normal` horizontal padding. `Chip` horizontal padding. `Item` horizontal padding.                                                                                                                                                      |
+| `xl`     | `Button` `big` horizontal padding.                                                                                                                                                                                                               |
+| `xxl`    | No component of the first set.                                                                                                                                                                                                                   |
+| `screen` | No component of the first set. App screens.                                                                                                                                                                                                      |
