@@ -1,0 +1,151 @@
+---
+title: Input
+description: Text field with a placeholder and an error message. No label.
+---
+
+<PhonePreview>
+  <div className="kit-body" data-gap="xl">
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-caption" data-text-color="secondary">
+        Empty
+      </span>
+      <div className="kit-input">
+        <div className="kit-input-field">
+          <span className="kit-type-body" data-placeholder>
+            Search by title or author
+          </span>
+        </div>
+      </div>
+    </div>
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-caption" data-text-color="secondary">
+        Filled
+      </span>
+      <div className="kit-input">
+        <div className="kit-input-field">
+          <span className="kit-type-body">Frankenstein</span>
+        </div>
+      </div>
+    </div>
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-caption" data-text-color="secondary">
+        Error
+      </span>
+      <div className="kit-input" data-error>
+        <div className="kit-input-field">
+          <span className="kit-type-body">Dracula</span>
+        </div>
+        <span className="kit-input-error kit-type-caption">
+          No books match "Dracula".
+        </span>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+## Installation
+
+```bash
+npx nui-kit add input
+```
+
+Also copies: no other kit item.
+
+## Usage
+
+```tsx
+import { Input } from '../components/ui/input';
+```
+
+The app owns the text: it passes `value` and updates it in `onChangeText`. A non-empty `error` shows the message under the field and gives the field a `destructive` border.
+
+```tsx
+import { useState } from 'react';
+import { Input } from '../components/ui/input';
+
+export function EmailField() {
+  const [email, setEmail] = useState('');
+  const invalid = email !== '' && !email.includes('@');
+  return (
+    <Input
+      value={email}
+      onChangeText={setEmail}
+      placeholder="Email"
+      error={invalid ? 'Enter a valid email' : undefined}
+    />
+  );
+}
+```
+
+The app can reject or change an edit. The field then shows `value`, even when `value` stays the same. Here the field keeps four digits at most:
+
+```tsx
+import { useState } from 'react';
+import { Input } from '../components/ui/input';
+
+export function PinField() {
+  const [pin, setPin] = useState('');
+  return (
+    <Input
+      value={pin}
+      onChangeText={(text) => setPin(text.replace(/\D/g, '').slice(0, 4))}
+      placeholder="PIN"
+    />
+  );
+}
+```
+
+`ref` gives an `InputHandle`. Its `blur()` removes the focus from the field, which closes the keyboard. Here, pressing Search closes the keyboard, then runs the search:
+
+```tsx
+import { useRef, useState } from 'react';
+import { View } from 'nitro-ui-renderer';
+import { Button, ButtonText } from '../components/ui/button';
+import { Input, type InputHandle } from '../components/ui/input';
+import { spacing } from '../theme/theme';
+
+export function SearchForm({
+  onSearch,
+}: {
+  onSearch: (query: string) => void;
+}) {
+  const field = useRef<InputHandle>(null);
+  const [query, setQuery] = useState('');
+  const search = () => {
+    field.current?.blur();
+    onSearch(query);
+  };
+  return (
+    <View layout={{ gap: spacing.md }}>
+      <Input
+        ref={field}
+        value={query}
+        onChangeText={setQuery}
+        placeholder="Search by title or author"
+      />
+      <Button onPress={search}>
+        <ButtonText>Search</ButtonText>
+      </Button>
+    </View>
+  );
+}
+```
+
+The text and placeholder colors are the platform defaults: NitroUI `TextInput` has no prop for them.
+
+## Props
+
+| Prop           | Type                     | Default  | Description                                                                                                          |
+| -------------- | ------------------------ | -------- | -------------------------------------------------------------------------------------------------------------------- |
+| `value`        | `string`                 | Required | The text of the field.                                                                                               |
+| `onChangeText` | `(text: string) => void` | Required | Called with the new text on each change.                                                                             |
+| `placeholder`  | `string`                 | None     | Shown when the field is empty.                                                                                       |
+| `error`        | `string`                 | None     | Shown under the field in `caption` `destructive`, with a `destructive` border on the field. `''` counts as no error. |
+| `ref`          | `Ref<InputHandle>`       | None     | Gives `blur()`, which removes the focus from the field.                                                              |
+
+`InputHandle` is `{ blur: () => void }`.
+
+## Related
+
+- [Button](/docs/components/button)
+- [ChipGroup](/docs/components/chip-group)

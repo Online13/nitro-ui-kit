@@ -11,6 +11,7 @@
     "chip",
     "chip-group",
     "item",
+    "input",
     "app-bar"
   ]
 }
