@@ -1,0 +1,135 @@
+{
+  "name": "nitro-ui-kit",
+  "homepage": "https://nitro-ui-kit.dev",
+  "items": [
+    {
+      "name": "theme",
+      "type": "theme",
+      "title": "Theme",
+      "description": "Design tokens every component reads (colors in light and dark, typography, spacing, radius, sizes, motion), and the types shared by kit items.",
+      "files": [
+        { "path": "theme/theme.ts", "type": "theme" },
+        { "path": "theme/types.ts", "type": "theme" }
+      ],
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "pressable",
+      "type": "component",
+      "title": "Pressable",
+      "description": "Base for anything tappable: press feedback and disabled state.",
+      "files": [{ "path": "components/pressable.tsx", "type": "component" }],
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "base-text",
+      "type": "component",
+      "title": "BaseText",
+      "description": "Typography base: font size, line height, weight and color from the theme tokens.",
+      "files": [{ "path": "components/base-text.tsx", "type": "component" }],
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "icon",
+      "type": "component",
+      "title": "Icon",
+      "description": "Icon from an image, or an SF Symbol on iOS.",
+      "files": [{ "path": "components/icon.tsx", "type": "component" }],
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "title",
+      "type": "component",
+      "title": "Title",
+      "description": "Headings in three sizes.",
+      "files": [{ "path": "components/title.tsx", "type": "component" }],
+      "dependencies": [],
+      "registryDependencies": ["base-text"]
+    },
+    {
+      "name": "text",
+      "type": "component",
+      "title": "Text",
+      "description": "Body text: body, strong, secondary and caption.",
+      "files": [{ "path": "components/text.tsx", "type": "component" }],
+      "dependencies": [],
+      "registryDependencies": ["base-text"]
+    },
+    {
+      "name": "icon-button",
+      "type": "component",
+      "title": "IconButton",
+      "description": "Tappable icon, with an optional round background.",
+      "files": [{ "path": "components/icon-button.tsx", "type": "component" }],
+      "dependencies": [],
+      "registryDependencies": ["pressable", "icon"]
+    },
+    {
+      "name": "button",
+      "type": "component",
+      "title": "Button",
+      "description": "Action button with variants, colors and sizes. Composed of ButtonText, ButtonIcon and ButtonSpinner.",
+      "files": [{ "path": "components/button.tsx", "type": "component" }],
+      "dependencies": [],
+      "registryDependencies": ["pressable", "text", "icon"]
+    },
+    {
+      "name": "chip",
+      "type": "component",
+      "title": "Chip",
+      "description": "Compact tag, filter or selectable option.",
+      "files": [{ "path": "components/chip.tsx", "type": "component" }],
+      "dependencies": [],
+      "registryDependencies": ["pressable", "text"]
+    },
+    {
+      "name": "chip-group",
+      "type": "component",
+      "title": "ChipGroup",
+      "description": "Single-choice group of chips.",
+      "files": [{ "path": "components/chip-group.tsx", "type": "component" }],
+      "dependencies": [],
+      "registryDependencies": ["chip"]
+    },
+    {
+      "name": "item",
+      "type": "component",
+      "title": "Item",
+      "description": "Composable list row: media, title, description and actions, grouped in ItemGroup.",
+      "files": [{ "path": "components/item.tsx", "type": "component" }],
+      "dependencies": [],
+      "registryDependencies": ["pressable", "text"]
+    },
+    {
+      "name": "input",
+      "type": "component",
+      "title": "Input",
+      "description": "Text field with a placeholder and an error message.",
+      "files": [{ "path": "components/input.tsx", "type": "component" }],
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "app-bar",
+      "type": "component",
+      "title": "AppBar",
+      "description": "Top bar with a back button, a title and actions.",
+      "files": [{ "path": "components/app-bar.tsx", "type": "component" }],
+      "dependencies": ["nitro-ui-core@0.4.0", "nitro-ui-navigation@0.4.0"],
+      "registryDependencies": ["title", "icon-button"]
+    },
+    {
+      "name": "skeleton",
+      "type": "component",
+      "title": "Skeleton",
+      "description": "Loading placeholder that pulses.",
+      "files": [{ "path": "components/skeleton.tsx", "type": "component" }],
+      "dependencies": [],
+      "registryDependencies": []
+    }
+  ]
+}

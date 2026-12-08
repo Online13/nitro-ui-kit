@@ -50,7 +50,11 @@
     "packages/kit": {
       "name": "@nitro-ui-kit/kit",
       "devDependencies": {
-        "@types/bun": "latest",
+        "@types/react": "19.3.0",
+        "nitro-ui-core": "0.4.0",
+        "nitro-ui-navigation": "0.4.0",
+        "nitro-ui-renderer": "0.4.0",
+        "react": "19.3.0",
       },
       "peerDependencies": {
         "typescript": "^7",
