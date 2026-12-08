@@ -1,19 +1,55 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import { Home } from '@/components/home';
-import { appName, docsRoute } from '@/lib/shared';
+import { appName, docsRoute, githubUrl } from '@/lib/shared';
+
+const description =
+  'Components for NitroUI apps. The nui-kit CLI copies their source code into your app, like shadcn/ui.';
+
+const commands = ['npx nui-kit init', 'npx nui-kit add button'];
 ---
 
-<Layout title={appName}>
+<Layout title={appName} description={description}>
   <Home client:load pathname={Astro.url.pathname} params={Astro.params}>
-    <div class="p-4 flex flex-col items-center justify-center text-center flex-1">
-      <h1 class="text-3xl mb-4">{appName}</h1>
-      <a
-        class="text-sm bg-fd-primary text-fd-primary-foreground rounded-md font-medium px-4 py-2.5"
-        href={docsRoute}
-      >
-        Open the docs
-      </a>
+    <div class="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center gap-10 px-6 py-20">
+      <div class="flex flex-col gap-5">
+        <p class="font-mono text-xs uppercase tracking-widest text-fd-muted-foreground">
+          {appName}
+        </p>
+        <h1 class="text-4xl leading-tight sm:text-6xl">
+          Components for NitroUI apps
+        </h1>
+        <p class="max-w-xl text-lg text-fd-muted-foreground">
+          nitro-ui-kit is a set of components for{' '}
+          <a
+            class="text-fd-foreground underline underline-offset-4 hover:text-fd-primary"
+            href="https://nitro-ui.com"
+          >
+            NitroUI
+          </a>{' '}
+          apps. The{' '}
+          <code class="font-mono text-base text-fd-foreground">nui-kit</code>{' '}
+          CLI copies their TypeScript source into your app, like shadcn/ui. From
+          then on, the code is yours to change.
+        </p>
+      </div>
+
+      <pre class="overflow-x-auto rounded-lg border border-fd-border bg-fd-card px-5 py-4 font-mono text-sm leading-7"><code>{commands.map((command) => <span class="block"><span class="select-none text-fd-muted-foreground">$ </span>{command}</span>)}</code></pre>
+
+      <div class="flex flex-wrap gap-3">
+        <a
+          class="rounded-md bg-fd-primary px-4 py-2.5 text-sm font-medium text-fd-primary-foreground transition-opacity hover:opacity-90"
+          href={docsRoute}
+        >
+          Read the docs
+        </a>
+        <a
+          class="rounded-md border border-fd-border px-4 py-2.5 text-sm font-medium transition-colors hover:bg-fd-accent"
+          href={githubUrl}
+        >
+          GitHub
+        </a>
+      </div>
     </div>
   </Home>
 </Layout>
