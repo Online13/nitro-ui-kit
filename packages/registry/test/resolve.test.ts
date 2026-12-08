@@ -100,6 +100,63 @@ describe('resolveItems', () => {
     expect(resolved[1]?.url).toBe(`${REGISTRY}/pressable.json`);
   });
 
+  describe('requested and dependency items', () => {
+    const fetchItem = () =>
+      fakeFetch({
+        [`${REGISTRY}/button.json`]: item('button', ['pressable', 'text']),
+        [`${REGISTRY}/pressable.json`]: item('pressable', ['use-press']),
+        [`${REGISTRY}/text.json`]: item('text'),
+        [`${REGISTRY}/use-press.json`]: item('use-press'),
+        'https://other.dev/r/card.json': item('card', ['badge']),
+        'https://other.dev/r/badge.json': item('badge'),
+      });
+    const flags = (
+      resolved: { item: { name: string }; requested: boolean }[],
+    ) =>
+      Object.fromEntries(
+        resolved.map(({ item, requested }) => [item.name, requested]),
+      );
+
+    test('named items are requested; direct and transitive dependencies are not', async () => {
+      const resolved = await resolveItems(['button'], REGISTRY, fetchItem());
+      expect(flags(resolved)).toEqual({
+        button: true,
+        pressable: false,
+        text: false,
+        'use-press': false,
+      });
+    });
+
+    test('an item both named and depended on is requested', async () => {
+      const resolved = await resolveItems(
+        ['button', 'text', 'use-press'],
+        REGISTRY,
+        fetchItem(),
+      );
+      expect(flags(resolved)).toEqual({
+        button: true,
+        text: true,
+        'use-press': true,
+        pressable: false,
+      });
+    });
+
+    test('an item named by URL is requested, as is the same item by name', async () => {
+      const resolved = await resolveItems(
+        ['https://other.dev/r/card.json', `${REGISTRY}/text.json`],
+        REGISTRY,
+        fetchItem(),
+      );
+      expect(flags(resolved)).toEqual({ card: true, text: true, badge: false });
+      const again = await resolveItems(
+        ['button', `${REGISTRY}/text.json`],
+        REGISTRY,
+        fetchItem(),
+      );
+      expect(flags(again).text).toBe(true);
+    });
+  });
+
   test('fetches each URL once', async () => {
     const fetchItem = fakeFetch({
       [`${REGISTRY}/button.json`]: item('button', ['text']),
