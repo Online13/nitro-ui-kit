@@ -7,7 +7,13 @@ export interface ResolvedItem {
   item: BuiltItem;
 }
 
-export type Fetch = (url: string) => Promise<Response>;
+export type Fetch = (
+  url: string,
+  init?: { signal?: AbortSignal },
+) => Promise<Response>;
+
+/** Time allowed to fetch one item, body included. A stalled registry must not hang `add`. */
+export const FETCH_TIMEOUT_MS = 30_000;
 
 const ITEM_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -43,6 +49,7 @@ export async function resolveItems(
   args: string[],
   registry: string,
   fetchItem: Fetch = fetch,
+  timeoutMs: number = FETCH_TIMEOUT_MS,
 ): Promise<ResolvedItem[]> {
   const visited = new Set<string>();
   const resolved: ResolvedItem[] = [];
@@ -53,7 +60,7 @@ export async function resolveItems(
     for (const url of urls) visited.add(url);
     const unique = [...new Set(urls)];
     const items = await Promise.all(
-      unique.map((url) => fetchBuiltItem(url, fetchItem)),
+      unique.map((url) => fetchBuiltItem(url, fetchItem, timeoutMs)),
     );
 
     level = [];
@@ -71,11 +78,16 @@ export async function resolveItems(
 async function fetchBuiltItem(
   url: string,
   fetchItem: Fetch,
+  timeoutMs: number,
 ): Promise<BuiltItem> {
+  const timedOut = () =>
+    new CliError(`Cannot fetch ${url}: no answer after ${timeoutMs / 1000} s.`);
+  const signal = AbortSignal.timeout(timeoutMs);
   let response: Response;
   try {
-    response = await fetchItem(url);
+    response = await fetchItem(url, { signal });
   } catch (error) {
+    if (signal.aborted) throw timedOut();
     const cause = (error as Error).cause ?? error;
     throw new CliError(
       `Cannot fetch ${url}: ${cause instanceof Error ? cause.message : String(cause)}`,
@@ -90,6 +102,7 @@ async function fetchBuiltItem(
   try {
     data = await response.json();
   } catch {
+    if (signal.aborted) throw timedOut();
     throw new CliError(`${url} is not valid JSON.`);
   }
   return parseBuiltItem(data, url);

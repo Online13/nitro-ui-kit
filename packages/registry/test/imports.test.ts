@@ -81,6 +81,23 @@ describe('rewriteKitImports', () => {
     expect(rewriteKitImports(source, from, folders)).toBe(source);
   });
 
+  test('a target in a dot-named folder gets a ./ prefix', () => {
+    expect(
+      rewriteKitImports(
+        "import { usePress } from '@kit/hooks/use-press';",
+        'src/ui/button.tsx',
+        { ...folders, component: 'src/ui', hook: 'src/ui/.hooks' },
+      ),
+    ).toBe("import { usePress } from './.hooks/use-press';");
+    expect(
+      rewriteKitImports(
+        'import { Base } from "@kit/components/.internal/base";',
+        'src/components/ui/button.tsx',
+        folders,
+      ),
+    ).toBe('import { Base } from "./.internal/base";');
+  });
+
   test('a file in the same folder as its target gets a ./ prefix', () => {
     expect(
       rewriteKitImports("import { t } from '@kit/theme/colors';", 'index.ts', {

@@ -9,9 +9,12 @@ import {
 import { join } from 'node:path';
 import {
   detectPackageManager,
+  findWindowsCommand,
   installCommand,
   missingDependencies,
   packageName,
+  quoteCmdArgument,
+  windowsSpawnPlan,
 } from '../src/install.ts';
 import type { ResolvedItem } from '../src/resolve.ts';
 import {
@@ -116,7 +119,20 @@ describe('detectPackageManager', () => {
   });
 
   test('npm without a lockfile', () => {
-    expect(detectPackageManager(tempDir())).toBe('npm');
+    // Stop at the temp folder: a lockfile above it must not change the result.
+    const root = tempDir();
+    const app = join(root, 'app');
+    mkdirSync(app);
+    expect(detectPackageManager(app, root)).toBe('npm');
+  });
+
+  test('stops at the given folder', () => {
+    const root = tempDir();
+    writeFileSync(join(root, 'yarn.lock'), '');
+    const app = join(root, 'app');
+    mkdirSync(app);
+    expect(detectPackageManager(app, app)).toBe('npm');
+    expect(detectPackageManager(app, root)).toBe('yarn');
   });
 });
 
@@ -130,6 +146,128 @@ describe('installCommand', () => {
     expect(installCommand(manager, ['a', 'b@1.0.0'])).toEqual({
       command: manager,
       args: [verb, 'a', 'b@1.0.0'],
+    });
+  });
+});
+
+/** What cmd.exe does to `^`: drops it and keeps the next character as is. */
+const cmdUnescape = (line: string) => line.replace(/\^(.)/g, '$1');
+
+/**
+ * How the Windows C runtime reads one quoted argument: inside the quotes, 2n
+ * backslashes before a quote give n backslashes, 2n+1 give n and a literal quote.
+ */
+function crtUnquote(quoted: string): string {
+  return quoted
+    .slice(1, -1)
+    .replace(
+      /(\\*)\\"/g,
+      (_, slashes: string) => `${slashes.slice(slashes.length / 2)}"`,
+    )
+    .replace(/(\\+)$/, (slashes: string) => slashes.slice(slashes.length / 2));
+}
+
+/** Whether every cmd.exe metacharacter of `line` is escaped with `^`. */
+function fullyEscaped(line: string): boolean {
+  for (let index = 0; index < line.length; index++) {
+    if (line[index] === '^') index++;
+    else if (/[()\][%!^"`<>&|;, *?]/.test(line[index]!)) return false;
+  }
+  return true;
+}
+
+describe('quoteCmdArgument', () => {
+  test('escapes ^ so cmd.exe keeps it', () => {
+    expect(quoteCmdArgument('react@^18.0.0', false)).toBe('^"react@^^18.0.0^"');
+    expect(quoteCmdArgument('react@^18.0.0', true)).toBe(
+      '^^^"react@^^^^18.0.0^^^"',
+    );
+  });
+
+  const hostile = [
+    'react@^18.0.0',
+    'bar@1|whoami',
+    'baz@$(id)',
+    'foo@>=1',
+    'a&calc',
+    'x;y',
+    '%PATH%',
+    '!VAR!',
+    'a b',
+    'say"hi',
+    'end\\',
+    'back\\"slash',
+  ];
+
+  test.each(hostile)(
+    '%p reaches a .cmd shim unchanged and inert',
+    (argument) => {
+      const line = quoteCmdArgument(argument, true);
+      // cmd.exe parses the line, then the shim's batch file parses it again:
+      // each parse sees every metacharacter escaped.
+      expect(fullyEscaped(line)).toBe(true);
+      expect(fullyEscaped(cmdUnescape(line))).toBe(true);
+      // What is left is one argument quoted for the C runtime.
+      const quoted = cmdUnescape(cmdUnescape(line));
+      expect(quoted.startsWith('"') && quoted.endsWith('"')).toBe(true);
+      const inner = quoted.slice(1, -1);
+      // Read back by the C runtime, it gives the argument.
+      expect(crtUnquote(quoted)).toBe(argument);
+    },
+  );
+
+  test.each(hostile)('%p reaches an .exe unchanged and inert', (argument) => {
+    const line = quoteCmdArgument(argument, false);
+    expect(fullyEscaped(line)).toBe(true);
+    expect(cmdUnescape(line).startsWith('"')).toBe(true);
+  });
+});
+
+describe('windowsSpawnPlan', () => {
+  const env = {
+    PATH: 'C:\\Tools;C:\\Program Files\\nodejs',
+    PATHEXT: '.COM;.EXE;.BAT;.CMD',
+    ComSpec: 'C:\\Windows\\system32\\cmd.exe',
+  };
+  const files = new Set([
+    'C:\\Program Files\\nodejs\\npm.cmd',
+    'C:\\Tools\\bun.exe',
+  ]);
+  const exists = (path: string) => files.has(path);
+
+  test('finds a command with PATH and PATHEXT', () => {
+    expect(findWindowsCommand('npm', env, exists)).toBe(
+      'C:\\Program Files\\nodejs\\npm.cmd',
+    );
+    expect(findWindowsCommand('bun', env, exists)).toBe('C:\\Tools\\bun.exe');
+    expect(findWindowsCommand('yarn', env, exists)).toBeUndefined();
+  });
+
+  test('a .cmd shim runs through cmd.exe with an escaped, verbatim line', () => {
+    const plan = windowsSpawnPlan(
+      { command: 'npm', args: ['install', 'react@^18.0.0', 'bar@1|whoami'] },
+      env,
+      exists,
+    );
+    expect(plan).toEqual({
+      file: 'C:\\Windows\\system32\\cmd.exe',
+      args: [
+        '/d',
+        '/s',
+        '/c',
+        '"C:\\Program^ Files\\nodejs\\npm.cmd ^^^"install^^^" ^^^"react@^^^^18.0.0^^^" ^^^"bar@1^^^|whoami^^^""',
+      ],
+      windowsVerbatimArguments: true,
+    });
+  });
+
+  test('an .exe starts directly, without cmd.exe', () => {
+    expect(
+      windowsSpawnPlan({ command: 'bun', args: ['add', 'a@^1'] }, env, exists),
+    ).toEqual({
+      file: 'C:\\Tools\\bun.exe',
+      args: ['add', 'a@^1'],
+      windowsVerbatimArguments: false,
     });
   });
 });
@@ -157,8 +295,10 @@ describe('nui-kit add (install)', () => {
     return { env, calls };
   }
 
-  test('installs the missing dependencies with npm when there is no lockfile', async () => {
+  test('installs the missing dependencies in one command', async () => {
+    // A lockfile in the app, so a lockfile above the temp folder does not matter.
     const app = createApp(registry, undefined, {});
+    writeFileSync(join(app, 'package-lock.json'), '{}');
     const { env, calls } = fakePackageManagers();
     const result = await runCli(['add', 'button'], { cwd: app, env });
     expect(result.status).toBe(0);
@@ -187,6 +327,7 @@ describe('nui-kit add (install)', () => {
 
   test('a failed install stops with the command', async () => {
     const app = createApp(registry, undefined, {});
+    writeFileSync(join(app, 'package-lock.json'), '{}');
     const { env } = fakePackageManagers(1);
     const result = await runCli(['add', 'button'], { cwd: app, env });
     expect(result.status).toBe(1);

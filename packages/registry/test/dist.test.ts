@@ -1,9 +1,15 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import packageJson from '../package.json' with { type: 'json' };
-import { buildFixture, createApp, runCli, serveRegistries } from './helpers.ts';
+import {
+  buildFixture,
+  createApp,
+  runCli,
+  serveRegistries,
+  tempDir,
+} from './helpers.ts';
 
 const PACKAGE = join(import.meta.dir, '..');
 const DIST = join(PACKAGE, packageJson.bin['nui-kit']);
@@ -49,5 +55,27 @@ describe('Node build', () => {
     expect(
       readFileSync(join(app, 'src/components/ui/button.tsx'), 'utf8'),
     ).toContain("from './pressable'");
+  });
+});
+
+describe('npm pack', () => {
+  test('builds the CLI first, so the tarball has dist/index.js', () => {
+    // As in a clean clone: no build yet.
+    rmSync(join(PACKAGE, 'dist'), { recursive: true, force: true });
+    const out = tempDir();
+    const pack = spawnSync('npm', ['pack', '--pack-destination', out], {
+      cwd: PACKAGE,
+      encoding: 'utf8',
+    });
+    expect(pack.status).toBe(0);
+    // The build prints to stdout too, so read the tarball itself.
+    const tarball = join(out, `nui-kit-${packageJson.version}.tgz`);
+    const list = spawnSync('tar', ['-tzf', tarball], { encoding: 'utf8' });
+    expect(list.stdout.trim().split('\n').sort()).toEqual([
+      'package/LICENSE',
+      'package/README.md',
+      'package/dist/index.js',
+      'package/package.json',
+    ]);
   });
 });
