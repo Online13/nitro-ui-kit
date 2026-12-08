@@ -26,12 +26,12 @@ The CLI version follows NitroUI: major and minor match the NitroUI version the k
 
 ## Repository layout
 
-| Path                | Role                                                                                          |
-| ------------------- | --------------------------------------------------------------------------------------------- |
-| `packages/registry` | CLI: `init` an app, `add` items from a registry, resolve item dependencies. Published to npm. |
+| Path                | Role                                                                                              |
+| ------------------- | ------------------------------------------------------------------------------------------------- |
+| `packages/registry` | CLI: `init` an app, `add` items from a registry, resolve item dependencies. Published to npm.     |
 | `packages/kit`      | Default registry content: `components/`, `hooks/`, `theme/`, `skills/`. Built into registry JSON. |
-| `apps/demo`         | NitroUI app that shows every component on iOS and Android. Used to test the kit.              |
-| `apps/docs`         | Documentation site (Fumadocs + Astro): install guide and one page per component.              |
+| `apps/demo`         | NitroUI app that shows every component on iOS and Android. Used to test the kit.                  |
+| `apps/docs`         | Documentation site (Fumadocs + Astro): install guide and one page per component.                  |
 
 ## Context files
 
