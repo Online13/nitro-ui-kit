@@ -49,6 +49,15 @@
       "files": [{ "path": "components/title.tsx", "type": "component" }],
       "dependencies": [],
       "registryDependencies": ["base-text"]
+    },
+    {
+      "name": "text",
+      "type": "component",
+      "title": "Text",
+      "description": "Body text: body, strong, secondary and caption.",
+      "files": [{ "path": "components/text.tsx", "type": "component" }],
+      "dependencies": [],
+      "registryDependencies": ["base-text"]
     }
   ]
 }

@@ -6,3 +6,4 @@ export * from './components/pressable';
 export * from './components/base-text';
 export * from './components/icon';
 export * from './components/title';
+export * from './components/text';
