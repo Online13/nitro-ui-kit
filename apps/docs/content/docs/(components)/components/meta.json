@@ -1,3 +1,14 @@
 {
-  "pages": ["index", "icon", "icon-button", "button", "item", "app-bar"]
+  "pages": [
+    "index",
+    "pressable",
+    "base-text",
+    "icon",
+    "title",
+    "text",
+    "icon-button",
+    "button",
+    "item",
+    "app-bar"
+  ]
 }
