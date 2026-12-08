@@ -123,12 +123,16 @@
   transform: translateX(-50%);
 }
 
-/* Where the mockup is laid out. Content taller than the view is clipped, like a scrolled screen. */
+/*
+ * Where the mockup is laid out. Content taller than the view is clipped, like a scrolled screen.
+ * A half view shows 438 points of the phone: the frame padding (12) plus, in `top`, the status
+ * bar (59) and 367 of viewport; in `bottom`, 426 of viewport.
+ */
 .kit-viewport {
   display: flex;
   flex: none;
   flex-direction: column;
-  height: 382px;
+  height: 367px;
 }
 
 .kit-viewport > * {
@@ -270,22 +274,22 @@
 }
 
 /* Text colors, by `BaseText` `color` name. */
-[data-text-color='primary'] {
+.kit-screen [data-text-color='primary'] {
   color: var(--kit-color-text);
 }
-[data-text-color='secondary'] {
+.kit-screen [data-text-color='secondary'] {
   color: var(--kit-color-on-muted);
 }
-[data-text-color='accent'] {
+.kit-screen [data-text-color='accent'] {
   color: var(--kit-color-accent);
 }
-[data-text-color='onAccent'] {
+.kit-screen [data-text-color='onAccent'] {
   color: var(--kit-color-on-accent);
 }
-[data-text-color='onPrimary'] {
+.kit-screen [data-text-color='onPrimary'] {
   color: var(--kit-color-on-primary);
 }
-[data-text-color='inverse'] {
+.kit-screen [data-text-color='inverse'] {
   color: var(--kit-color-background);
 }
 
