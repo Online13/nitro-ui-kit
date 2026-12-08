@@ -1,0 +1,196 @@
+---
+/*
+ * A floating panel to tune the veil over the page picture, by hand, in the browser. Layout.astro
+ * renders it in development only. The values are kept in localStorage: copy them into
+ * global.css, and into `initial` below, to make them the defaults.
+ */
+---
+
+<script>
+  const KEY = 'overlay-tuner';
+  const controls = [
+    { name: '--veil-color', label: 'Color', type: 'color', initial: '#000000' },
+    {
+      name: '--veil-opacity',
+      label: 'Docs veil',
+      type: 'range',
+      initial: '81',
+    },
+    {
+      name: '--home-veil-opacity',
+      label: 'Home veil',
+      type: 'range',
+      initial: '62',
+    },
+    {
+      name: '--home-halo-opacity',
+      label: 'Home halo',
+      type: 'range',
+      initial: '60',
+    },
+  ];
+  type Values = Record<string, string>;
+
+  // The styles are written from here, so the production build carries nothing of the panel.
+  const styles = `
+  #overlay-tuner {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    z-index: 100;
+    display: grid;
+    gap: 8px;
+    width: 250px;
+    max-width: calc(100vw - 24px);
+    border: 1px solid var(--color-fd-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: var(--color-fd-popover);
+    color: var(--color-fd-popover-foreground);
+    font: 12px var(--font-mono);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.4);
+  }
+
+  #overlay-tuner:not([open]) {
+    width: auto;
+  }
+
+  #overlay-tuner summary {
+    cursor: pointer;
+    user-select: none;
+  }
+
+  #overlay-tuner label {
+    display: grid;
+    grid-template-columns: 68px 1fr 56px;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  #overlay-tuner input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  #overlay-tuner output {
+    text-align: right;
+    color: var(--color-fd-muted-foreground);
+  }
+
+  #overlay-tuner div {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  #overlay-tuner button {
+    flex: 1;
+    border: 1px solid var(--color-fd-border);
+    border-radius: 4px;
+    padding: 4px 8px;
+  }
+
+  #overlay-tuner button:hover {
+    background: var(--color-fd-accent);
+  }
+`;
+
+  function read(): Values {
+    try {
+      return JSON.parse(localStorage.getItem(KEY) ?? '{}');
+    } catch {
+      return {};
+    }
+  }
+
+  function css(name: string, value: string) {
+    return name === '--veil-color' ? value : `${value}%`;
+  }
+
+  // Client navigation resets the attributes of <html>, so the values are written again.
+  function apply() {
+    const values = read();
+    for (const { name } of controls) {
+      if (name in values) {
+        document.documentElement.style.setProperty(
+          name,
+          css(name, values[name]),
+        );
+      } else {
+        document.documentElement.style.removeProperty(name);
+      }
+    }
+  }
+
+  function render() {
+    document.getElementById('overlay-tuner')?.remove();
+    const values = read();
+    const panel = document.createElement('details');
+    panel.id = 'overlay-tuner';
+    panel.open = localStorage.getItem(`${KEY}-open`) !== '0';
+    panel.innerHTML = `<summary>Overlay</summary>
+      ${controls
+        .map(({ name, label, type, initial }) => {
+          const value = values[name] ?? initial;
+          const range = type === 'range' ? 'min="0" max="100"' : '';
+          return `<label><span>${label}</span>
+            <input type="${type}" ${range} data-var="${name}" value="${value}" />
+            <output>${css(name, value)}</output></label>`;
+        })
+        .join('')}
+      <div><button type="button" data-tuner="copy">Copy CSS</button>
+      <button type="button" data-tuner="reset">Reset</button></div>`;
+    panel.addEventListener('toggle', () =>
+      localStorage.setItem(`${KEY}-open`, panel.open ? '1' : '0'),
+    );
+    document.body.append(panel);
+    if (!document.getElementById('overlay-tuner-styles')) {
+      const style = document.createElement('style');
+      style.id = 'overlay-tuner-styles';
+      style.textContent = styles;
+      document.head.append(style);
+    }
+  }
+
+  document.addEventListener('input', (event) => {
+    const input = event.target as HTMLInputElement;
+    const name = input.dataset?.var;
+    if (!name) return;
+    localStorage.setItem(
+      KEY,
+      JSON.stringify({ ...read(), [name]: input.value }),
+    );
+    input.nextElementSibling!.textContent = css(name, input.value);
+    apply();
+  });
+
+  document.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest<HTMLElement>(
+      '[data-tuner]',
+    );
+    if (!button) return;
+    if (button.dataset.tuner === 'reset') {
+      localStorage.removeItem(KEY);
+      apply();
+      render();
+      return;
+    }
+    const values = read();
+    const text = controls
+      .map(
+        ({ name, initial }) =>
+          `${name}: ${css(name, values[name] ?? initial)};`,
+      )
+      .join('\n');
+    navigator.clipboard.writeText(text).then(() => {
+      button.textContent = 'Copied';
+      setTimeout(() => (button.textContent = 'Copy CSS'), 1500);
+    });
+  });
+
+  document.addEventListener('astro:page-load', () => {
+    apply();
+    render();
+  });
+</script>

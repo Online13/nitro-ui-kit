@@ -21,7 +21,7 @@ export default function DefaultSearchDialog(props: SharedProps) {
   return (
     <SearchDialog {...search} {...props}>
       <SearchDialogOverlay />
-      <SearchDialogContent>
+      <SearchDialogContent className="glass-menu">
         <SearchDialogHeader>
           <SearchDialogIcon />
           <SearchDialogInput />

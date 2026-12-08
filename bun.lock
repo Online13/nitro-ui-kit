@@ -29,6 +29,7 @@
       "version": "0.0.66",
       "dependencies": {
         "@astrojs/react": "^7.1.9",
+        "@base-ui/react": "^1.9.0",
         "@fumadocs/astro": "0.3.2",
         "astro": "^7.4.14",
         "fumadocs-core": "16.19.11",

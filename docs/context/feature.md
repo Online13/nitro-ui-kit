@@ -47,7 +47,7 @@ Each component ships with a page in `apps/docs` and is used in the demo app.
 
 - Install guide (`init`, `add`).
 - Component page template: preview, install command, usage, props, related.
-- Visual style in the family of [nitro-ui.com](https://nitro-ui.com), without copying it: warm palette in light and dark, serif display (Hedvig Letters Serif), sans body (Switzer), mono for code and labels (IBM Plex Mono), small radii, hairline borders.
+- Visual style of its own, distinct from [nitro-ui.com](https://nitro-ui.com): neutral grays on a dark canvas in both color schemes, over a fixed picture that changes with the scheme (day in light, night in dark), one sans family for text and headings (Geist), mono for code and labels (Geist Mono), small radii, hairline borders.
 
 ## Later (not in scope yet)
 
