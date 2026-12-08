@@ -1,0 +1,8 @@
+{
+  "registry": "https://nitro-ui-kit.dev/r",
+  "folders": {
+    "component": "src/components/ui",
+    "hook": "src/hooks",
+    "theme": "src/theme"
+  }
+}
