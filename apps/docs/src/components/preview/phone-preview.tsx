@@ -1,4 +1,9 @@
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import {
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type ReactNode,
+} from 'react';
 import { asMarkdown } from 'fumadocs-core/server';
 import { previewVariables, type Scheme } from './variables';
 
@@ -8,6 +13,12 @@ export interface PhonePreviewProps {
    * home indicator) or `full` (the whole screen). Default: `top`.
    */
   view?: 'top' | 'bottom' | 'full';
+  /**
+   * `phone` (default) draws the phone frame. `none` draws the mockup alone, centered, at full size,
+   * on the card of the preview and with no screen background: for the top preview of a component
+   * page. It starts in the color scheme of the site. `view` and `align` do not apply to it.
+   */
+  frame?: 'phone' | 'none';
   /** Where the content sits in the visible part of the screen. Default: `start`, `end` for `bottom`. */
   align?: 'start' | 'center' | 'end';
   /** The mockup, drawn with the `kit-*` classes of `preview.css`. */
@@ -15,6 +26,20 @@ export interface PhonePreviewProps {
 }
 
 const schemes: Scheme[] = ['light', 'dark'];
+
+/** The color scheme of the site: Fumadocs sets the `dark` class on the root element. */
+function subscribeToSiteScheme(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['class'],
+  });
+  return () => observer.disconnect();
+}
+
+function siteScheme(): Scheme {
+  return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+}
 
 /**
  * A phone frame holding an HTML/CSS mockup of kit components, with a light / dark toggle. The
@@ -28,8 +53,20 @@ export function PhonePreview(props: PhonePreviewProps) {
   return <Preview {...props} />;
 }
 
-function Preview({ view = 'top', align, children }: PhonePreviewProps) {
-  const [scheme, setScheme] = useState<Scheme>('light');
+function Preview({
+  view = 'top',
+  align,
+  frame = 'phone',
+  children,
+}: PhonePreviewProps) {
+  const [chosen, setScheme] = useState<Scheme | null>(null);
+  const site = useSyncExternalStore<Scheme>(
+    subscribeToSiteScheme,
+    siteScheme,
+    () => 'light',
+  );
+  // Without a phone the mockup sits on the card of the site: it starts in the scheme of the site.
+  const scheme = chosen ?? (frame === 'none' ? site : 'light');
 
   return (
     <div
@@ -60,21 +97,27 @@ function Preview({ view = 'top', align, children }: PhonePreviewProps) {
           ))}
         </div>
       </div>
-      <div className="kit-stage" data-view={view}>
-        <div className="kit-phone">
-          <div className="kit-screen">
-            {view !== 'bottom' && <StatusBar />}
-            <div
-              className="kit-viewport"
-              data-view={view}
-              data-align={align ?? (view === 'bottom' ? 'end' : 'start')}
-            >
-              {children}
+      {frame === 'none' ? (
+        <div className="kit-screen" data-frame="none">
+          {children}
+        </div>
+      ) : (
+        <div className="kit-stage" data-view={view}>
+          <div className="kit-phone">
+            <div className="kit-screen">
+              {view !== 'bottom' && <StatusBar />}
+              <div
+                className="kit-viewport"
+                data-view={view}
+                data-align={align ?? (view === 'bottom' ? 'end' : 'start')}
+              >
+                {children}
+              </div>
+              {view !== 'top' && <div className="kit-home" aria-hidden />}
             </div>
-            {view !== 'top' && <div className="kit-home" aria-hidden />}
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

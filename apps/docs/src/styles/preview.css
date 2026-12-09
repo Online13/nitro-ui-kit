@@ -88,6 +88,22 @@
   text-align: left;
 }
 
+/*
+ * `frame="none"`: no phone and no screen background. The mockup sits alone, centered, at full size
+ * (one point is one pixel), on the card of the preview. It starts in the color scheme of the site.
+ */
+.kit-screen[data-frame='none'] {
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  min-height: 220px;
+  padding: var(--kit-spacing-xxl) 0;
+  zoom: 1;
+  border-radius: 0;
+  background: none;
+}
+
 /* iPhone 15 top safe area: the content starts below the Dynamic Island. */
 .kit-status {
   position: relative;
@@ -190,6 +206,16 @@
   justify-content: space-between;
 }
 
+/* Puts the row items at the end, as `justifyContent: 'flex-end'`. */
+.kit-row[data-justify='end'] {
+  justify-content: flex-end;
+}
+
+/* `data-align="center"`: centers the children across the axis, as `alignItems: 'center'`. */
+:is(.kit-body, .kit-stack)[data-align='center'] {
+  align-items: center;
+}
+
 /* `data-gap` takes a `spacing` key. */
 :is(.kit-body, .kit-stack, .kit-row)[data-gap='xxs'] {
   gap: var(--kit-spacing-xxs);
@@ -225,11 +251,25 @@
   min-height: 0;
 }
 
+/*
+ * `data-safe-area="bottom"` on `kit-body`: the iPhone 15 bottom safe area (34), as
+ * `paddingBottom: insets.bottom`. For content at the bottom of a `bottom` or `full` view, above
+ * the home indicator.
+ */
+.kit-body[data-safe-area='bottom'] {
+  padding-bottom: 34px;
+}
+
 /* ---------- Surfaces ---------- */
 
 .kit-surface {
   border-radius: var(--kit-radius-md);
   background: var(--kit-color-surface);
+}
+
+/* `data-padding="lg"`: a card, as `layout={{ padding: spacing.lg }}`. */
+.kit-surface[data-padding='lg'] {
+  padding: var(--kit-spacing-lg);
 }
 
 .kit-separator {
@@ -294,6 +334,43 @@
 }
 .kit-screen [data-text-color='inverse'] {
   color: var(--kit-color-background);
+}
+
+/* ---------- Touch indicator ---------- */
+
+/*
+ * A fingertip that taps the component in a top preview, to show what it does. It is not part
+ * of any component. `kit-touch-area` is the box the indicator moves in: put the component and
+ * one `kit-touch` in it. The indicator is centered on its `left` and `top`. A component page
+ * moves it with its own keyframes on `left`, `top`, `opacity` and `scale` (smaller while it
+ * touches), on the same loop as the states of the component it drives. It is hidden until
+ * those keyframes show it, and with reduced motion.
+ */
+.kit-touch-area {
+  position: relative;
+}
+
+.kit-touch {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  border: 1px solid color-mix(in srgb, var(--kit-color-text) 24%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--kit-color-text) 18%, transparent);
+  /* A ring in the background color keeps it visible on a `primary` fill. */
+  box-shadow: 0 0 0 1.5px
+    color-mix(in srgb, var(--kit-color-background) 60%, transparent);
+  opacity: 0;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-touch {
+    display: none;
+  }
 }
 
 /* ---------- Components ---------- */
@@ -458,6 +535,12 @@
   /* ButtonText is semibold. */
   font-weight: 600;
   white-space: nowrap;
+  transition: transform calc(var(--kit-motion-press) * 1s) ease-out;
+}
+
+/* Built on Pressable: while pressed, it scales to `motion.pressScale` in `motion.press`. */
+.kit-button:not([data-disabled]):active {
+  transform: scale(var(--kit-motion-press-scale));
 }
 
 .kit-button[data-color='secondary'] {
@@ -544,6 +627,205 @@
 
 @media (prefers-reduced-motion: reduce) {
   .kit-button-spinner > span {
+    animation: none;
+  }
+}
+
+/*
+ * Top preview of the Button page: a `kit-touch` taps the `data-demo-press="1"` button, which
+ * shows its loading state, then taps the `data-demo-press="2"` button. Two equal columns, the
+ * first button across both: the button centers are at known points of the box, for the
+ * indicator. `kit-button-demo-swap` stacks the two states of the first button, `data-demo-state`
+ * `idle` and `loading`, in one cell, and shows one at a time.
+ *
+ * The loop lasts 6.4 seconds, 8 `motion.pulse`, so the spinner starts each loop on its first
+ * dot. In seconds: the indicator fades in (0.32 to 0.64), glides onto the first button (to
+ * 1.22), presses (1.28), releases (1.6), and glides aside. The loading state shows from the
+ * release to 3.2. The indicator glides onto the second button (3.36 to 3.94), presses (4),
+ * releases (4.32) and fades out (4.64 to 5.12). A press scales the button to
+ * `motion.pressScale` in `motion.press` (0.15, 2.34375% of the loop), ease-out, and back.
+ */
+.kit-button-demo {
+  --kit-button-demo-loop: 6.4s;
+  /* Indicator points, from the box: right of it, the row centers and the second button. */
+  --kit-button-demo-aside: calc(100% + 40px);
+  --kit-button-demo-row-1: calc(var(--kit-size-hit-target) / 2);
+  --kit-button-demo-row-2: calc(
+    var(--kit-size-hit-target) * 1.5 + var(--kit-spacing-md)
+  );
+  --kit-button-demo-column-2: calc(100% - (100% - var(--kit-spacing-sm)) / 4);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--kit-spacing-md) var(--kit-spacing-sm);
+  justify-items: center;
+}
+
+.kit-button-demo-swap {
+  display: grid;
+  grid-column: 1 / -1;
+  justify-items: center;
+}
+
+.kit-button-demo-swap > .kit-button {
+  grid-area: 1 / 1;
+}
+
+.kit-button-demo-swap > [data-demo-state='loading'] {
+  visibility: hidden;
+}
+
+.kit-button-demo [data-demo-press='1'] {
+  animation: kit-button-demo-press-1 var(--kit-button-demo-loop) infinite;
+}
+.kit-button-demo [data-demo-press='2'] {
+  animation: kit-button-demo-press-2 var(--kit-button-demo-loop) infinite;
+}
+.kit-button-demo-swap > [data-demo-state='idle'] {
+  animation: kit-button-demo-idle var(--kit-button-demo-loop) step-end infinite;
+}
+.kit-button-demo-swap > [data-demo-state='loading'] {
+  animation: kit-button-demo-loading var(--kit-button-demo-loop) step-end
+    infinite;
+}
+.kit-button-demo > .kit-touch {
+  animation:
+    kit-button-demo-touch var(--kit-button-demo-loop) infinite,
+    kit-button-demo-touch-press var(--kit-button-demo-loop) infinite;
+}
+
+@keyframes kit-button-demo-press-1 {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.34375%,
+  25% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  27.34375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-button-demo-press-2 {
+  0%,
+  62.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  64.84375%,
+  67.5% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  69.84375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-button-demo-idle {
+  0% {
+    visibility: visible;
+  }
+  25% {
+    visibility: hidden;
+  }
+  50%,
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-button-demo-loading {
+  0% {
+    visibility: hidden;
+  }
+  25% {
+    visibility: visible;
+  }
+  50%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-button-demo-touch {
+  0%,
+  5% {
+    left: var(--kit-button-demo-aside);
+    top: calc(var(--kit-button-demo-row-1) + 16px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    left: var(--kit-button-demo-aside);
+    top: calc(var(--kit-button-demo-row-1) + 16px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  19%,
+  30% {
+    left: 50%;
+    top: var(--kit-button-demo-row-1);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  40%,
+  52.5% {
+    left: var(--kit-button-demo-aside);
+    top: calc(var(--kit-size-hit-target) + var(--kit-spacing-md) / 2);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  61.5%,
+  72.5% {
+    left: var(--kit-button-demo-column-2);
+    top: var(--kit-button-demo-row-2);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  80%,
+  100% {
+    left: calc(var(--kit-button-demo-column-2) + 10px);
+    top: calc(var(--kit-button-demo-row-2) + 14px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-button-demo-touch-press {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.34375%,
+  25% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  27.34375%,
+  62.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  64.84375%,
+  67.5% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  69.84375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-button-demo [data-demo-press],
+  .kit-button-demo-swap > .kit-button {
     animation: none;
   }
 }

@@ -3,115 +3,19 @@ title: Button
 description: An action button in three variants, three colors and three sizes, built from a label, icons and a spinner.
 ---
 
-<PhonePreview view="full">
-  <div className="kit-body" data-gap="xl">
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-caption" data-text-color="secondary">
-        fill, contained and ghost, in primary, secondary and destructive
-      </span>
-      <div className="kit-row">
-        <span className="kit-button">
-          <span>Save</span>
-        </span>
-        <span className="kit-button" data-color="secondary">
-          <span>Edit</span>
-        </span>
-        <span className="kit-button" data-color="destructive">
-          <span>Delete</span>
-        </span>
-      </div>
-      <div className="kit-row">
-        <span className="kit-button" data-variant="contained">
-          <span>Save</span>
-        </span>
-        <span
-          className="kit-button"
-          data-variant="contained"
-          data-color="secondary"
-        >
-          <span>Edit</span>
-        </span>
-        <span
-          className="kit-button"
-          data-variant="contained"
-          data-color="destructive"
-        >
-          <span>Delete</span>
-        </span>
-      </div>
-      <div className="kit-row">
-        <span className="kit-button" data-variant="ghost">
-          <span>Save</span>
-        </span>
-        <span
-          className="kit-button"
-          data-variant="ghost"
-          data-color="secondary"
-        >
-          <span>Edit</span>
-        </span>
-        <span
-          className="kit-button"
-          data-variant="ghost"
-          data-color="destructive"
-        >
-          <span>Delete</span>
-        </span>
-      </div>
-    </div>
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-caption" data-text-color="secondary">
-        small, normal and big
-      </span>
-      <div className="kit-row">
-        <span className="kit-button" data-size="small">
+<PhonePreview frame="none">
+  <div className="kit-body" data-align="center">
+    <div className="kit-touch-area kit-button-demo">
+      <span className="kit-button-demo-swap" data-demo-press="1">
+        <span className="kit-button" data-demo-state="idle">
           <span className="kit-icon">
             <svg viewBox="0 0 24 24">
               <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
             </svg>
           </span>
-          <span>Small</span>
+          <span>Add to library</span>
         </span>
-        <span className="kit-button">
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
-            </svg>
-          </span>
-          <span>Normal</span>
-        </span>
-        <span className="kit-button" data-size="big">
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
-            </svg>
-          </span>
-          <span>Big</span>
-        </span>
-      </div>
-    </div>
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-caption" data-text-color="secondary">
-        Icon before or after the text, and the spinner
-      </span>
-      <div className="kit-row">
-        <span className="kit-button">
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
-            </svg>
-          </span>
-          <span>Add</span>
-        </span>
-        <span className="kit-button" data-variant="contained">
-          <span>Next</span>
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
-            </svg>
-          </span>
-        </span>
-        <span className="kit-button">
+        <span className="kit-button" data-demo-state="loading" data-disabled>
           <span className="kit-button-spinner">
             <span />
             <span />
@@ -119,41 +23,14 @@ description: An action button in three variants, three colors and three sizes, b
           </span>
           <span>Adding</span>
         </span>
-      </div>
-    </div>
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-caption" data-text-color="secondary">
-        Disabled
       </span>
-      <div className="kit-row">
-        <span className="kit-button" data-disabled>
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-            </svg>
-          </span>
-          <span>Added</span>
-        </span>
-        <span className="kit-button" data-variant="contained" data-disabled>
-          <span>Cancel</span>
-        </span>
-        <span className="kit-button" data-variant="ghost" data-disabled>
-          <span>Skip</span>
-        </span>
-      </div>
-    </div>
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-caption" data-text-color="secondary">
-        Two buttons with layout flex 1, sharing a row
+      <span className="kit-button" data-variant="ghost">
+        <span>Share</span>
       </span>
-      <div className="kit-row">
-        <span className="kit-button" data-variant="contained" data-flex>
-          <span>Cancel</span>
-        </span>
-        <span className="kit-button" data-flex>
-          <span>Save</span>
-        </span>
-      </div>
+      <span className="kit-button" data-variant="contained" data-demo-press="2">
+        <span>Sample</span>
+      </span>
+      <span className="kit-touch" aria-hidden />
     </div>
   </div>
 </PhonePreview>
@@ -214,9 +91,279 @@ import {
 
 `icons` holds one `IconSource` per icon, picked per platform. See [Icon](/docs/components/icon#usage).
 
-### Loading
+`ButtonText`, `ButtonIcon` and `ButtonSpinner` throw an error outside a `Button`.
+
+## Use cases
+
+### Primary and secondary action
+
+A `fill` button for the action you expect, and a `ghost` button next to it for the other choice. The `ghost` button has no background, so the `fill` button stands out.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Today</span>
+  </div>
+  <div className="kit-body" data-gap="xl">
+    <div className="kit-surface kit-stack" data-padding="lg" data-gap="md">
+      <div className="kit-stack" data-gap="xs">
+        <span className="kit-type-heading">Read every day</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Get a reminder at 9 PM to keep your reading streak.
+        </span>
+      </div>
+      <div className="kit-row" data-justify="end">
+        <span className="kit-button" data-variant="ghost">
+          <span>Not now</span>
+        </span>
+        <span className="kit-button">
+          <span>Turn on</span>
+        </span>
+      </div>
+    </div>
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-heading">Continue reading</span>
+      <div className="kit-item-group">
+        <div className="kit-item">
+          <div className="kit-item-media" data-variant="image">
+            <span className="kit-item-image" />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Middlemarch</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              George Eliot
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function ReminderCard({
+  onTurnOn,
+  onDismiss,
+}: {
+  onTurnOn: () => void;
+  onDismiss: () => void;
+}) {
+  const theme = useTheme();
+  return (
+    <View
+      layout={{ gap: spacing.md, padding: spacing.lg }}
+      style={{ background: theme.surface, cornerRadius: radius.md }}
+    >
+      <View layout={{ gap: spacing.xs }}>
+        <Title>Read every day</Title>
+        <Text variant="secondary">
+          Get a reminder at 9 PM to keep your reading streak.
+        </Text>
+      </View>
+      <View
+        layout={{
+          flexDirection: 'row',
+          justifyContent: 'flex-end',
+          gap: spacing.sm,
+        }}
+      >
+        <Button variant="ghost" onPress={onDismiss}>
+          <ButtonText>Not now</ButtonText>
+        </Button>
+        <Button onPress={onTurnOn}>
+          <ButtonText>Turn on</ButtonText>
+        </Button>
+      </View>
+    </View>
+  );
+}
+```
+
+### Destructive action
+
+`color="destructive"` marks an action that deletes data. Put it in a confirmation, with a way out next to it.
+
+<PhonePreview view="bottom">
+  <div className="kit-body" data-safe-area="bottom">
+    <div className="kit-surface kit-stack" data-padding="lg" data-gap="lg">
+      <div className="kit-stack" data-gap="xs">
+        <span className="kit-type-heading">Delete "Summer reads"?</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          The list is deleted on all your devices. Its 12 books stay in your
+          library.
+        </span>
+      </div>
+      <div className="kit-stack" data-gap="xs">
+        <span className="kit-button" data-color="destructive">
+          <span>Delete list</span>
+        </span>
+        <span className="kit-button" data-variant="ghost">
+          <span>Cancel</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<View
+  layout={{ gap: spacing.lg, padding: spacing.lg }}
+  style={{ background: theme.surface, cornerRadius: radius.md }}
+>
+  <View layout={{ gap: spacing.xs }}>
+    <Title>Delete "Summer reads"?</Title>
+    <Text variant="secondary">
+      The list is deleted on all your devices. Its 12 books stay in your
+      library.
+    </Text>
+  </View>
+  <View layout={{ gap: spacing.xs }}>
+    <Button color="destructive" onPress={deleteList}>
+      <ButtonText>Delete list</ButtonText>
+    </Button>
+    <Button variant="ghost" onPress={close}>
+      <ButtonText>Cancel</ButtonText>
+    </Button>
+  </View>
+</View>
+```
+
+### Button with an icon
+
+`ButtonIcon` goes before or after `ButtonText`: the button lays out its parts in the order you write them. An icon before the label shows the action. An icon after it shows where the button leads.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+  </div>
+  <div className="kit-body" data-gap="xl">
+    <div className="kit-stack" data-gap="lg">
+      <div className="kit-stack" data-gap="xs">
+        <span className="kit-type-large-title">Middlemarch</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          George Eliot, 1871
+        </span>
+      </div>
+      <div className="kit-row">
+        <span className="kit-button">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+            </svg>
+          </span>
+          <span>Add</span>
+        </span>
+        <span className="kit-button" data-variant="contained">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
+            </svg>
+          </span>
+          <span>Share</span>
+        </span>
+      </div>
+    </div>
+    <div className="kit-stack" data-gap="xs">
+      <div className="kit-row" data-justify="between">
+        <span className="kit-type-heading">More by George Eliot</span>
+        <span className="kit-button" data-variant="ghost">
+          <span>See all</span>
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+            </svg>
+          </span>
+        </span>
+      </div>
+      <div className="kit-item-group">
+        <div className="kit-item">
+          <div className="kit-item-media" data-variant="image">
+            <span className="kit-item-image" />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Silas Marner</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              George Eliot, 1861
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<View layout={{ flexDirection: 'row', gap: spacing.sm }}>
+  <Button onPress={add}>
+    <ButtonIcon source={icons.add} />
+    <ButtonText>Add</ButtonText>
+  </Button>
+  <Button variant="contained" onPress={share}>
+    <ButtonIcon source={icons.share} />
+    <ButtonText>Share</ButtonText>
+  </Button>
+</View>
+
+<View
+  layout={{
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  }}
+>
+  <Title>More by George Eliot</Title>
+  <Button variant="ghost" onPress={showAuthor}>
+    <ButtonText>See all</ButtonText>
+    <ButtonIcon source={icons.chevronForward} />
+  </Button>
+</View>
+```
+
+### Loading state
 
 `ButtonSpinner` shows three dots that pulse in turn, as wide as a `ButtonIcon` of the same size. Showing it does not disable the button: pass `disabled` while the action runs.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+  </div>
+  <div className="kit-body" data-gap="xl">
+    <div className="kit-stack" data-gap="lg">
+      <div className="kit-stack" data-gap="xs">
+        <span className="kit-type-large-title">Moby-Dick</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Herman Melville, 1851
+        </span>
+      </div>
+      <span className="kit-button" data-disabled>
+        <span className="kit-button-spinner">
+          <span />
+          <span />
+          <span />
+        </span>
+        <span>Adding</span>
+      </span>
+    </div>
+    <div className="kit-stack" data-gap="xs">
+      <span className="kit-type-heading">About</span>
+      <span>
+        Ishmael signs on to the whaler Pequod. Its captain, Ahab, hunts the
+        white whale that took his leg, and will risk the whole crew to find it.
+      </span>
+    </div>
+  </div>
+</PhonePreview>
 
 ```tsx
 function AddButton({ onAdd }: { onAdd: () => Promise<void> }) {
@@ -234,22 +381,213 @@ function AddButton({ onAdd }: { onAdd: () => Promise<void> }) {
 }
 ```
 
-### Layout
+### Sizes
 
-`layout` is merged into the button layout. Two buttons that share a row:
+`small` fits in a list row, next to text. `big` suits the main action at the bottom of a screen.
+
+<PhonePreview view="bottom">
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-stack" data-gap="xs">
+      <span className="kit-type-title">Follow authors</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Their new books show up in your feed.
+      </span>
+    </div>
+    <div className="kit-item-group">
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="icon">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+            </svg>
+          </span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Jane Austen</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            6 books
+          </span>
+        </div>
+        <div className="kit-item-actions">
+          <span
+            className="kit-button"
+            data-variant="contained"
+            data-size="small"
+          >
+            <span>Follow</span>
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="icon">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+            </svg>
+          </span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Charles Dickens</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            15 books
+          </span>
+        </div>
+        <div className="kit-item-actions">
+          <span
+            className="kit-button"
+            data-variant="contained"
+            data-size="small"
+          >
+            <span>Follow</span>
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="icon">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+            </svg>
+          </span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Mary Shelley</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            7 books
+          </span>
+        </div>
+        <div className="kit-item-actions">
+          <span
+            className="kit-button"
+            data-variant="contained"
+            data-size="small"
+          >
+            <span>Follow</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div className="kit-body" data-safe-area="bottom">
+    <span className="kit-button" data-size="big">
+      <span>Continue</span>
+    </span>
+  </div>
+</PhonePreview>
 
 ```tsx
-<View layout={{ flexDirection: 'row', gap: spacing.sm }}>
-  <Button variant="contained" onPress={cancel} layout={{ flex: 1 }}>
-    <ButtonText>Cancel</ButtonText>
-  </Button>
-  <Button onPress={save} layout={{ flex: 1 }}>
-    <ButtonText>Save</ButtonText>
+<Item>
+  <ItemMedia variant="icon">
+    <Icon source={icons.person} />
+  </ItemMedia>
+  <ItemContent>
+    <ItemTitle>Jane Austen</ItemTitle>
+    <ItemDescription>6 books</ItemDescription>
+  </ItemContent>
+  <ItemActions>
+    <Button variant="contained" size="small" onPress={follow}>
+      <ButtonText>Follow</ButtonText>
+    </Button>
+  </ItemActions>
+</Item>
+
+<View
+  layout={{ paddingHorizontal: spacing.screen, paddingBottom: insets.bottom }}
+>
+  <Button size="big" onPress={next}>
+    <ButtonText>Continue</ButtonText>
   </Button>
 </View>
 ```
 
-`ButtonText`, `ButtonIcon` and `ButtonSpinner` throw an error outside a `Button`.
+### Full width
+
+`layout` is merged into the button layout. With `layout={{ flex: 1 }}`, a button takes the free width of its row, and two buttons share it in equal parts.
+
+<PhonePreview view="bottom">
+  <div className="kit-body" data-gap="xl">
+    <div className="kit-row">
+      <span className="kit-chip">Classic</span>
+      <span className="kit-chip">Adventure</span>
+      <span className="kit-chip">Sea</span>
+    </div>
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-heading">Details</span>
+      <div className="kit-item-group">
+        <div className="kit-item">
+          <div className="kit-item-content">
+            <span data-text-color="secondary">Author</span>
+          </div>
+          <div className="kit-item-actions">
+            <span>Herman Melville</span>
+          </div>
+        </div>
+        <div className="kit-item">
+          <div className="kit-item-content">
+            <span data-text-color="secondary">Pages</span>
+          </div>
+          <div className="kit-item-actions">
+            <span>635</span>
+          </div>
+        </div>
+        <div className="kit-item">
+          <div className="kit-item-content">
+            <span data-text-color="secondary">Published</span>
+          </div>
+          <div className="kit-item-actions">
+            <span>1851</span>
+          </div>
+        </div>
+        <div className="kit-item">
+          <div className="kit-item-content">
+            <span data-text-color="secondary">Language</span>
+          </div>
+          <div className="kit-item-actions">
+            <span>English</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div className="kit-body" data-safe-area="bottom">
+    <div className="kit-row">
+      <span
+        className="kit-button"
+        data-variant="contained"
+        data-size="big"
+        data-flex
+      >
+        <span>Sample</span>
+      </span>
+      <span className="kit-button" data-size="big" data-flex>
+        <span>Borrow</span>
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<View
+  layout={{
+    flexDirection: 'row',
+    gap: spacing.sm,
+    paddingHorizontal: spacing.screen,
+    paddingBottom: insets.bottom,
+  }}
+>
+  <Button
+    variant="contained"
+    size="big"
+    onPress={readSample}
+    layout={{ flex: 1 }}
+  >
+    <ButtonText>Sample</ButtonText>
+  </Button>
+  <Button size="big" onPress={borrow} layout={{ flex: 1 }}>
+    <ButtonText>Borrow</ButtonText>
+  </Button>
+</View>
+```
 
 ## Props
 
