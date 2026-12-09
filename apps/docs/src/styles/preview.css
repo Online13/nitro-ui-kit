@@ -89,8 +89,8 @@
 }
 
 /*
- * `frame="none"`: no phone and no screen background. The mockup sits alone, centered, at full size
- * (one point is one pixel), on the card of the preview. It starts in the color scheme of the site.
+ * `frame="none"`: no phone. The mockup sits alone, centered, at full size (one point is one
+ * pixel), on the screen background of the chosen scheme, which fills the card under the toolbar.
  */
 .kit-screen[data-frame='none'] {
   align-items: center;
@@ -101,7 +101,6 @@
   padding: var(--kit-spacing-xxl) 0;
   zoom: 1;
   border-radius: 0;
-  background: none;
 }
 
 /* iPhone 15 top safe area: the content starts below the Dynamic Island. */
@@ -380,13 +379,12 @@
 /* Pressable */
 
 /*
- * Pressable draws nothing: the hairline border shows the bounds of the pressed view. While
- * pressed, the view scales to `motion.pressScale` in `motion.press` seconds, ease-out.
+ * `Pressable` draws nothing: the classes it is put on draw the view. `kit-pressable` adds the
+ * press: while pressed, the view scales to `motion.pressScale` in `motion.press` seconds,
+ * ease-out. `data-scale="none"` is `pressScale={1}`, `data-pressed` shows the pressed state and
+ * `data-disabled` stops the press.
  */
 .kit-pressable {
-  padding: var(--kit-spacing-md) var(--kit-spacing-lg);
-  border: var(--kit-size-hairline) solid var(--kit-color-border);
-  border-radius: var(--kit-radius-md);
   transition: transform calc(var(--kit-motion-press) * 1s) ease-out;
 }
 
@@ -401,6 +399,228 @@
   background: var(--kit-color-muted);
 }
 
+/* `style={{ opacity: opacity.disabled }}`, the disabled look a screen draws itself. */
+.kit-pressable[data-opacity='disabled'] {
+  opacity: var(--kit-opacity-disabled);
+}
+
+/* A row as wide as the screen, as `paddingHorizontal: spacing.screen`. */
+.kit-pressable-row {
+  display: flex;
+  align-items: center;
+  gap: var(--kit-spacing-md);
+  padding: var(--kit-spacing-md) var(--kit-spacing-screen);
+}
+
+/*
+ * A book cover, a flat theme color that stands for a picture. `data-cover` picks another color.
+ * The size is set by the class it is used with.
+ */
+.kit-pressable-cover {
+  flex: none;
+  border-radius: var(--kit-radius-sm);
+  background: var(--kit-color-accent);
+}
+
+.kit-pressable-cover[data-cover='2'] {
+  background: var(--kit-color-muted);
+}
+
+/* The cover of a card in a row, a square as `layout={{ width: 56, height: 56 }}`. */
+.kit-pressable-cover[data-size='small'] {
+  width: 56px;
+  height: 56px;
+}
+
+/* The cover as the image of an `ItemMedia`, which clips it. */
+.kit-pressable-cover[data-size='fill'] {
+  width: 100%;
+  height: 100%;
+}
+
+/*
+ * Top preview of the Pressable page: four things an app builds on `Pressable`. A card across
+ * the box (a cover, a title and an author in a row, on `surface`), then three equal columns
+ * with a round avatar, a pill button and a text link, each centered in its column. The centers
+ * are known from the box, for the indicator. A `kit-touch` presses the card, the avatar, the
+ * pill and the link in turn (`data-demo-press` 1 to 4).
+ *
+ * The loop lasts 8 seconds. In seconds: the indicator fades in right of the card (0.32 to
+ * 0.64), glides onto it (to 1.2), presses (1.28) and releases (1.6). It does the same on the
+ * avatar (presses at 2.88), the pill (4.48) and the link (6.08), then fades out (6.72 to 7.36).
+ * A press scales the view to `motion.pressScale` in `motion.press` (0.15, 1.875% of the loop),
+ * ease-out, and back. The views share one press keyframes, moved by `animation-delay` to their
+ * turn: 1.6 seconds (20% of the loop) apart.
+ */
+.kit-pressable-demo {
+  --kit-pressable-demo-loop: 8s;
+  /* Indicator points, from the box: the card center, the row of the three columns. */
+  --kit-pressable-demo-card: calc((56px + var(--kit-spacing-md) * 2) / 2);
+  --kit-pressable-demo-row: calc(
+    56px + var(--kit-spacing-md) * 2 + var(--kit-spacing-xl) +
+      var(--kit-size-hit-target) / 2
+  );
+  --kit-pressable-demo-column-1: calc((100% - var(--kit-spacing-md) * 2) / 6);
+  --kit-pressable-demo-column-3: calc(
+    100% - (100% - var(--kit-spacing-md) * 2) / 6
+  );
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--kit-spacing-xl) var(--kit-spacing-md);
+  align-items: center;
+  justify-items: center;
+  width: 300px;
+  max-width: 100%;
+}
+
+/* The card: `layout={{ padding: spacing.md, gap: spacing.md }}` on `surface`. */
+.kit-pressable-demo-card {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  padding: var(--kit-spacing-md);
+}
+
+/*
+ * A round avatar of `sizes.hitTarget` on `muted`, with an icon, as
+ * `cornerRadius: radius.full(sizes.hitTarget)`.
+ */
+.kit-pressable-demo-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--kit-size-hit-target);
+  height: var(--kit-size-hit-target);
+  border-radius: 50%;
+}
+
+/* A pill on `primary`: `paddingVertical: spacing.sm`, `paddingHorizontal: spacing.lg`. */
+.kit-pressable-demo-pill {
+  padding: var(--kit-spacing-sm) var(--kit-spacing-lg);
+  border-radius: 999px;
+  background: var(--kit-color-primary);
+  color: var(--kit-color-on-primary);
+}
+
+.kit-pressable-demo [data-demo-press] {
+  animation: kit-pressable-demo-press var(--kit-pressable-demo-loop) infinite;
+}
+.kit-pressable-demo [data-demo-press='2'] {
+  animation-delay: calc(var(--kit-pressable-demo-loop) * 0.2);
+}
+.kit-pressable-demo [data-demo-press='3'] {
+  animation-delay: calc(var(--kit-pressable-demo-loop) * 0.4);
+}
+.kit-pressable-demo [data-demo-press='4'] {
+  animation-delay: calc(var(--kit-pressable-demo-loop) * 0.6);
+}
+.kit-pressable-demo > .kit-touch {
+  animation:
+    kit-pressable-demo-touch var(--kit-pressable-demo-loop) infinite,
+    kit-pressable-demo-touch-press var(--kit-pressable-demo-loop) infinite;
+}
+
+@keyframes kit-pressable-demo-press {
+  0%,
+  16% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  17.875%,
+  20% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  21.875%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-pressable-demo-touch {
+  0%,
+  4% {
+    left: calc(100% - 24px);
+    top: calc(var(--kit-pressable-demo-card) + 28px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  8% {
+    left: calc(100% - 24px);
+    top: calc(var(--kit-pressable-demo-card) + 28px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  15%,
+  24% {
+    left: 50%;
+    top: var(--kit-pressable-demo-card);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  35%,
+  44% {
+    left: var(--kit-pressable-demo-column-1);
+    top: var(--kit-pressable-demo-row);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  55%,
+  64% {
+    left: 50%;
+    top: var(--kit-pressable-demo-row);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  75%,
+  84% {
+    left: var(--kit-pressable-demo-column-3);
+    top: var(--kit-pressable-demo-row);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  92%,
+  100% {
+    left: calc(var(--kit-pressable-demo-column-3) + 10px);
+    top: calc(var(--kit-pressable-demo-row) + 14px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-pressable-demo-touch-press {
+  0%,
+  16%,
+  36%,
+  56%,
+  76% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  17.875%,
+  20%,
+  37.875%,
+  40%,
+  57.875%,
+  60%,
+  77.875%,
+  80% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  21.875%,
+  41.875%,
+  61.875%,
+  81.875%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-pressable-demo [data-demo-press] {
+    animation: none;
+  }
+}
+
 /* BaseText */
 
 /* `weight="semibold"`: overrides the weight of the variant. 600 is `semibold` in CSS. */
@@ -408,22 +628,21 @@
   font-weight: 600;
 }
 
-/* A background behind the `on*` and `inverse` colors, to show them as they are used. */
-.kit-base-text-on {
-  padding: var(--kit-spacing-xs) var(--kit-spacing-sm);
-  border-radius: var(--kit-radius-sm);
+/* `textAlign="center"`. */
+.kit-base-text[data-align='center'] {
+  text-align: center;
 }
 
-.kit-base-text-on[data-on='accent'] {
+/* A card on an `accent` background, for the `onAccent` color. */
+.kit-base-text-banner {
+  padding: var(--kit-spacing-lg);
+  border-radius: var(--kit-radius-md);
   background: var(--kit-color-accent);
 }
 
-.kit-base-text-on[data-on='primary'] {
-  background: var(--kit-color-primary);
-}
-
-.kit-base-text-on[data-on='text'] {
-  background: var(--kit-color-text);
+/* Top preview of the BaseText page: a chapter opening, centered, as wide as a narrow column. */
+.kit-base-text-demo {
+  max-width: 300px;
 }
 
 /* ---------- Icon ---------- */
@@ -460,6 +679,16 @@
   width: calc(var(--kit-size-icon) + var(--kit-spacing-sm));
   height: calc(var(--kit-size-icon) + var(--kit-spacing-sm));
 }
+.kit-icon[data-size='48'] {
+  width: calc(var(--kit-size-icon) * 2);
+  height: calc(var(--kit-size-icon) * 2);
+}
+
+/* An empty state of the Icon page: the icon, the text and the button centered in a column. */
+.kit-icon-empty {
+  padding-top: var(--kit-spacing-xxl);
+  text-align: center;
+}
 
 .kit-icon[data-color='onMuted'] {
   color: var(--kit-color-on-muted);
@@ -479,7 +708,6 @@
 /*
  * `IconButton`: a `kit-icon` centered in a square of `sizes.hitTarget`. `data-background` with a
  * theme color name draws the round background, `data-disabled` the disabled opacity.
- * `data-outline` is not part of the component: it outlines the square to show its size.
  */
 .kit-icon-button {
   display: inline-flex;
@@ -488,6 +716,12 @@
   justify-content: center;
   width: var(--kit-size-hit-target);
   height: var(--kit-size-hit-target);
+  transition: transform calc(var(--kit-motion-press) * 1s) ease-out;
+}
+
+/* Built on Pressable: while pressed, it scales to `motion.pressScale` in `motion.press`. */
+.kit-icon-button:not([data-disabled]):active {
+  transform: scale(var(--kit-motion-press-scale));
 }
 
 .kit-icon-button[data-background] {
@@ -504,8 +738,228 @@
   opacity: var(--kit-opacity-disabled);
 }
 
-.kit-icon-button[data-outline] {
-  outline: var(--kit-size-hairline) dashed var(--kit-color-on-muted);
+/*
+ * Top preview of the IconButton page: the previous, play and next buttons of a player, play with
+ * a `primary` background. A `kit-touch` taps play (`data-demo-press="1"`), which then shows its
+ * `playing` icon, taps next (`data-demo-press="2"`), then taps play again, which shows its
+ * `paused` icon. Three columns of `sizes.hitTarget`: the button centers are at known points of
+ * the box, for the indicator. Play stacks its two icons, `data-demo-state` `paused` and
+ * `playing`, and shows one at a time.
+ *
+ * The loop lasts 6.4 seconds. In seconds: the indicator fades in (0.26 to 0.51), glides onto
+ * play (to 0.96), presses (1.09) and releases (1.41): the icon changes on the release, when
+ * `onPress` runs. It glides onto next (1.79 to 2.37), presses (2.5), releases (2.82), glides back
+ * onto play (3.2 to 3.78), presses (3.9), releases (4.22) and fades out (4.61 to 5.12). A press
+ * scales the button to `motion.pressScale` in `motion.press` (0.15, 2.34375% of the loop),
+ * ease-out, and back.
+ */
+.kit-icon-button-demo {
+  --kit-icon-button-demo-loop: 6.4s;
+  /* Indicator points, from the box: the row center and the third column. */
+  --kit-icon-button-demo-row: calc(var(--kit-size-hit-target) / 2);
+  --kit-icon-button-demo-column-3: calc(100% - var(--kit-size-hit-target) / 2);
+  display: grid;
+  grid-template-columns: repeat(3, var(--kit-size-hit-target));
+  column-gap: var(--kit-spacing-xl);
+}
+
+.kit-icon-button-demo [data-demo-press='1'] {
+  display: inline-grid;
+  place-items: center;
+  animation: kit-icon-button-demo-press-1 var(--kit-icon-button-demo-loop)
+    infinite;
+}
+.kit-icon-button-demo [data-demo-press='2'] {
+  animation: kit-icon-button-demo-press-2 var(--kit-icon-button-demo-loop)
+    infinite;
+}
+
+.kit-icon-button-demo [data-demo-state] {
+  grid-area: 1 / 1;
+}
+.kit-icon-button-demo [data-demo-state='paused'] {
+  animation: kit-icon-button-demo-paused var(--kit-icon-button-demo-loop)
+    step-end infinite;
+}
+.kit-icon-button-demo [data-demo-state='playing'] {
+  visibility: hidden;
+  animation: kit-icon-button-demo-playing var(--kit-icon-button-demo-loop)
+    step-end infinite;
+}
+
+.kit-icon-button-demo > .kit-touch {
+  animation:
+    kit-icon-button-demo-touch var(--kit-icon-button-demo-loop) infinite,
+    kit-icon-button-demo-touch-press var(--kit-icon-button-demo-loop) infinite;
+}
+
+@keyframes kit-icon-button-demo-press-1 {
+  0%,
+  17% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  19.34375%,
+  22% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  24.34375%,
+  61% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  63.34375%,
+  66% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  68.34375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-icon-button-demo-press-2 {
+  0%,
+  39% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  41.34375%,
+  44% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  46.34375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-icon-button-demo-paused {
+  0% {
+    visibility: visible;
+  }
+  22% {
+    visibility: hidden;
+  }
+  66%,
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-icon-button-demo-playing {
+  0% {
+    visibility: hidden;
+  }
+  22% {
+    visibility: visible;
+  }
+  66%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-icon-button-demo-touch {
+  0%,
+  4% {
+    left: calc(50% + 28px);
+    top: calc(var(--kit-icon-button-demo-row) + 28px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  8% {
+    left: calc(50% + 28px);
+    top: calc(var(--kit-icon-button-demo-row) + 28px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  15%,
+  28% {
+    left: 50%;
+    top: var(--kit-icon-button-demo-row);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  37%,
+  50% {
+    left: var(--kit-icon-button-demo-column-3);
+    top: var(--kit-icon-button-demo-row);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  59%,
+  72% {
+    left: 50%;
+    top: var(--kit-icon-button-demo-row);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  80%,
+  100% {
+    left: calc(50% + 10px);
+    top: calc(var(--kit-icon-button-demo-row) + 14px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-icon-button-demo-touch-press {
+  0%,
+  17% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  19.34375%,
+  22% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  24.34375%,
+  39% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  41.34375%,
+  44% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  46.34375%,
+  61% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  63.34375%,
+  66% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  68.34375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-icon-button-demo [data-demo-press],
+  .kit-icon-button-demo [data-demo-state] {
+    animation: none;
+  }
+}
+
+/* ---------- Text ---------- */
+
+/* Top preview of the Text page: a short block, narrow enough for the paragraph to wrap. */
+.kit-text-demo {
+  max-width: 320px;
+}
+
+/* Helper text under an `Input`, as `layout={{ paddingHorizontal: spacing.md }}`. */
+.kit-text-helper {
+  padding: 0 var(--kit-spacing-md);
 }
 
 /* ---------- Button ---------- */
@@ -879,6 +1333,29 @@
   );
 }
 
+/* `data-cover`: other pairs of theme colors, so the pictures of a list differ. */
+.kit-item-image[data-cover='2'] {
+  background: linear-gradient(
+    135deg,
+    var(--kit-color-destructive),
+    var(--kit-color-secondary)
+  );
+}
+.kit-item-image[data-cover='3'] {
+  background: linear-gradient(
+    135deg,
+    var(--kit-color-secondary),
+    var(--kit-color-text)
+  );
+}
+.kit-item-image[data-cover='4'] {
+  background: linear-gradient(
+    135deg,
+    var(--kit-color-accent),
+    var(--kit-color-text)
+  );
+}
+
 .kit-item-content {
   display: flex;
   flex: 1;
@@ -903,6 +1380,175 @@
 
 .kit-item-group > .kit-item + .kit-item {
   border-top: var(--kit-size-hairline) solid var(--kit-color-border);
+}
+
+/* `data-pressable`: an `Item` with `onPress`. While pressed, its background is `muted`. */
+.kit-item[data-pressable]:active {
+  background: var(--kit-color-muted);
+}
+
+/* `layout={{ gap: spacing.xs }}` on `ItemActions`. */
+.kit-item-actions[data-gap='xs'] {
+  gap: var(--kit-spacing-xs);
+}
+
+/*
+ * Top preview of the Item page: four standalone items with different parts, in a column as
+ * wide as the content of a phone screen, with a `spacing.md` gap. From the top: an image, two
+ * lines and a small button (72 points high: the 44 point image and the 14 point padding), an
+ * icon, a title and a chevron (68: the 40 point icon square), a title and a value (50: one
+ * line), and an item on `surface` with `radius.md` corners, an icon, two lines and an
+ * `IconButton` (72). A `kit-touch` presses the second item (`data-demo-press="1"`), then the
+ * last one (`data-demo-press="2"`). A pressed item has a `muted` background from press-in to
+ * release, with no transition and no scale, as `Item` sets it from `onPressedChange`. The
+ * indicator rests right of the column, and the centers of the pressed items come from the item
+ * heights.
+ *
+ * The loop lasts 6.4 seconds, as the Button demo. In seconds: the indicator fades in right of
+ * the column (0.32 to 0.64), glides onto the second item (to 1.22), presses (1.28), releases
+ * (1.6), and glides aside. It glides onto the last item (3.04 to 3.62), presses (3.68),
+ * releases (4), and fades out (4.32 to 4.8).
+ */
+.kit-item-demo {
+  --kit-item-demo-loop: 6.4s;
+  --kit-item-demo-padding: calc(var(--kit-spacing-md) + var(--kit-spacing-xxs));
+  --kit-item-demo-aside: calc(100% + 32px);
+  --kit-item-demo-press-1: calc(
+    var(--kit-size-hit-target) + var(--kit-item-demo-padding) * 2 +
+      var(--kit-spacing-md) +
+      (var(--kit-size-hit-target) - var(--kit-spacing-xs)) / 2 +
+      var(--kit-item-demo-padding)
+  );
+  --kit-item-demo-press-2: calc(
+    100% - var(--kit-size-hit-target) / 2 - var(--kit-item-demo-padding)
+  );
+  display: flex;
+  flex-direction: column;
+  gap: var(--kit-spacing-md);
+  width: calc(393px - var(--kit-spacing-screen) * 2);
+  max-width: 100%;
+}
+
+/* The background of a pressed item when it is not pressed: none, or `surface` for the card. */
+.kit-item-demo [data-demo-press] {
+  --kit-item-demo-rest: transparent;
+}
+.kit-item-demo [data-demo-press].kit-surface {
+  --kit-item-demo-rest: var(--kit-color-surface);
+}
+
+.kit-item-demo [data-demo-press='1'] {
+  animation: kit-item-demo-press-1 var(--kit-item-demo-loop) step-end infinite;
+}
+.kit-item-demo [data-demo-press='2'] {
+  animation: kit-item-demo-press-2 var(--kit-item-demo-loop) step-end infinite;
+}
+.kit-item-demo > .kit-touch {
+  animation:
+    kit-item-demo-touch var(--kit-item-demo-loop) infinite,
+    kit-item-demo-touch-press var(--kit-item-demo-loop) infinite;
+}
+
+@keyframes kit-item-demo-press-1 {
+  0% {
+    background-color: var(--kit-item-demo-rest);
+  }
+  20% {
+    background-color: var(--kit-color-muted);
+  }
+  25%,
+  100% {
+    background-color: var(--kit-item-demo-rest);
+  }
+}
+
+@keyframes kit-item-demo-press-2 {
+  0% {
+    background-color: var(--kit-item-demo-rest);
+  }
+  57.5% {
+    background-color: var(--kit-color-muted);
+  }
+  62.5%,
+  100% {
+    background-color: var(--kit-item-demo-rest);
+  }
+}
+
+@keyframes kit-item-demo-touch {
+  0%,
+  5% {
+    left: var(--kit-item-demo-aside);
+    top: calc(var(--kit-item-demo-press-1) + 20px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    left: var(--kit-item-demo-aside);
+    top: calc(var(--kit-item-demo-press-1) + 20px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  19%,
+  30% {
+    left: 60%;
+    top: var(--kit-item-demo-press-1);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  40%,
+  47.5% {
+    left: var(--kit-item-demo-aside);
+    top: calc(var(--kit-item-demo-press-2) - 16px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  56.5%,
+  67.5% {
+    left: 60%;
+    top: var(--kit-item-demo-press-2);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  75%,
+  100% {
+    left: calc(60% + 10px);
+    top: calc(var(--kit-item-demo-press-2) + 14px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-item-demo-touch-press {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.34375%,
+  25% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  27.34375%,
+  57.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  59.84375%,
+  62.5% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  64.84375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-item-demo [data-demo-press] {
+    animation: none;
+  }
 }
 
 /* ---------- AppBar ---------- */
@@ -946,6 +1592,163 @@
   gap: var(--kit-spacing-sm);
 }
 
+/*
+ * `data-inset-top`: `insetTop={insets.top}`, the iPhone 15 top inset (59), as top padding. The bar
+ * starts at the top of the screen, under the status bar of the preview, which is drawn over it.
+ */
+.kit-app-bar[data-inset-top] {
+  min-height: calc(var(--kit-size-hit-target) + 59px);
+  margin-top: -59px;
+  padding-top: 59px;
+}
+
+/*
+ * Top preview of the AppBar page: two bars as the kit draws them by default, with no background
+ * and no corners, as wide as a phone screen (393 points). Each is 44 points high
+ * (`sizes.hitTarget`): with no `insetTop`, the min height, and the height of its `IconButton`s.
+ * A `kit-touch` taps the back button of the first bar (`data-demo-press="1"`), then the action
+ * of the second (`data-demo-press="2"`). Both are `IconButton`s, built on `Pressable`: while
+ * pressed, they scale to `motion.pressScale` in `motion.press`, ease-out. The title does not
+ * react to touch. The button centers are known from the box: `spacing.md` and half a
+ * `sizes.hitTarget` from the edges, and the second bar starts a `spacing.xl` gap below the first.
+ *
+ * The loop lasts 6.4 seconds. In seconds: the indicator fades in (0.32 to 0.64), glides onto
+ * the back button (to 1.22), presses (1.28), releases (1.6), glides onto the action (1.92 to
+ * 2.94), presses (3.04), releases (3.36) and fades out (3.68 to 4.16). A press is `motion.press`
+ * (0.15, 2.34375% of the loop).
+ */
+.kit-app-bar-demo {
+  --kit-app-bar-demo-loop: 6.4s;
+  --kit-app-bar-demo-edge: calc(
+    var(--kit-spacing-md) + var(--kit-size-hit-target) / 2
+  );
+  --kit-app-bar-demo-row-1: calc(var(--kit-size-hit-target) / 2);
+  --kit-app-bar-demo-row-2: calc(
+    var(--kit-size-hit-target) * 1.5 + var(--kit-spacing-xl)
+  );
+  display: flex;
+  flex-direction: column;
+  gap: var(--kit-spacing-xl);
+  /* The width of the phone screen. */
+  width: 393px;
+  max-width: 100%;
+}
+
+.kit-app-bar-demo [data-demo-press='1'] {
+  animation: kit-app-bar-demo-press-1 var(--kit-app-bar-demo-loop) infinite;
+}
+.kit-app-bar-demo [data-demo-press='2'] {
+  animation: kit-app-bar-demo-press-2 var(--kit-app-bar-demo-loop) infinite;
+}
+.kit-app-bar-demo > .kit-touch {
+  animation:
+    kit-app-bar-demo-touch var(--kit-app-bar-demo-loop) infinite,
+    kit-app-bar-demo-touch-press var(--kit-app-bar-demo-loop) infinite;
+}
+
+@keyframes kit-app-bar-demo-press-1 {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.34375%,
+  25% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  27.34375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-app-bar-demo-press-2 {
+  0%,
+  47.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  49.84375%,
+  52.5% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  54.84375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-app-bar-demo-touch {
+  0%,
+  5% {
+    left: calc(var(--kit-app-bar-demo-edge) + 24px);
+    top: calc(var(--kit-app-bar-demo-row-1) + 28px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    left: calc(var(--kit-app-bar-demo-edge) + 24px);
+    top: calc(var(--kit-app-bar-demo-row-1) + 28px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  19%,
+  30% {
+    left: var(--kit-app-bar-demo-edge);
+    top: var(--kit-app-bar-demo-row-1);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  46%,
+  57.5% {
+    left: calc(100% - var(--kit-app-bar-demo-edge));
+    top: var(--kit-app-bar-demo-row-2);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  65%,
+  100% {
+    left: calc(100% - var(--kit-app-bar-demo-edge) - 10px);
+    top: calc(var(--kit-app-bar-demo-row-2) + 14px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-app-bar-demo-touch-press {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.34375%,
+  25% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  27.34375%,
+  47.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  49.84375%,
+  52.5% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  54.84375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-app-bar-demo [data-demo-press] {
+    animation: none;
+  }
+}
+
 /* ---------- Chip ---------- */
 
 /* Unselected: no background, `border` border, `primary` label. `data-selected`: the selected look. */
@@ -962,6 +1765,367 @@
   border-color: var(--kit-color-text);
   background: var(--kit-color-text);
   color: var(--kit-color-background);
+}
+
+/*
+ * `data-pressable`: a chip with `onPress`. Built on Pressable, it scales to `motion.pressScale`
+ * in `motion.press` while pressed. A chip without `onPress` does not handle presses.
+ */
+.kit-chip[data-pressable] {
+  transition: transform calc(var(--kit-motion-press) * 1s) ease-out;
+}
+
+.kit-chip[data-pressable]:active {
+  transform: scale(var(--kit-motion-press-scale));
+}
+
+/*
+ * Top preview of the Chip page: a `kit-touch` taps the chip of `kit-chip-demo` twice. The first
+ * tap selects it, the second one clears it. `kit-chip-demo` is the box of that chip, so the
+ * indicator points are its center and points under it.
+ *
+ * The loop lasts 6.4 seconds. In seconds: the indicator fades in under the chip (0.32 to 0.64),
+ * glides onto it (to 1.22), presses (1.28), releases (1.6), and glides under it. The chip is
+ * selected from the release, as `onPress` runs when the finger lifts. The indicator glides back
+ * onto the chip (3.04 to 3.62), presses (3.68), releases (4), and fades out (4.32 to 4.8). The
+ * chip is clear again from the release. A press scales the chip to `motion.pressScale` in
+ * `motion.press` (0.15, 2.34375% of the loop), ease-out, and back.
+ */
+.kit-chip-demo {
+  --kit-chip-demo-loop: 6.4s;
+  /* Under the chip, where the indicator rests between the taps. */
+  --kit-chip-demo-under: calc(100% + 24px);
+  display: flex;
+}
+
+.kit-chip-demo > .kit-chip {
+  animation:
+    kit-chip-demo-press var(--kit-chip-demo-loop) infinite,
+    kit-chip-demo-selected var(--kit-chip-demo-loop) step-end infinite;
+}
+
+.kit-chip-demo > .kit-touch {
+  animation:
+    kit-chip-demo-touch var(--kit-chip-demo-loop) infinite,
+    kit-chip-demo-touch-press var(--kit-chip-demo-loop) infinite;
+}
+
+@keyframes kit-chip-demo-press {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.34375%,
+  25% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  27.34375%,
+  57.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  59.84375%,
+  62.5% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  64.84375%,
+  100% {
+    scale: 1;
+  }
+}
+
+/* The selected look of `.kit-chip[data-selected]`, from the first release to the second. */
+@keyframes kit-chip-demo-selected {
+  0% {
+    border-color: var(--kit-color-border);
+    background-color: transparent;
+    color: var(--kit-color-text);
+  }
+  25% {
+    border-color: var(--kit-color-text);
+    background-color: var(--kit-color-text);
+    color: var(--kit-color-background);
+  }
+  62.5%,
+  100% {
+    border-color: var(--kit-color-border);
+    background-color: transparent;
+    color: var(--kit-color-text);
+  }
+}
+
+@keyframes kit-chip-demo-touch {
+  0%,
+  5% {
+    left: 75%;
+    top: calc(var(--kit-chip-demo-under) + 8px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    left: 75%;
+    top: calc(var(--kit-chip-demo-under) + 8px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  19%,
+  30% {
+    left: 50%;
+    top: 50%;
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  40%,
+  47.5% {
+    left: 65%;
+    top: var(--kit-chip-demo-under);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  56.5%,
+  67.5% {
+    left: 50%;
+    top: 50%;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  75%,
+  100% {
+    left: 70%;
+    top: calc(var(--kit-chip-demo-under) + 8px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-chip-demo-touch-press {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.34375%,
+  25% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  27.34375%,
+  57.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  59.84375%,
+  62.5% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  64.84375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-chip-demo > .kit-chip {
+    animation: none;
+  }
+}
+
+/* ---------- ChipGroup ---------- */
+
+/*
+ * Top preview of the ChipGroup page: six chips in a wrapping row, 330 wide, so they wrap onto
+ * two lines. `All` is selected. A `kit-touch` taps `Science` on the second line, then `Poetry`
+ * and `All` on the first line, and the selection moves to each one. The selected chip has no
+ * `onPress`: the indicator never taps it. Chips are as wide as their label, so the indicator
+ * reads the chip centers with anchor positioning (`anchor-name` on the tapped chips). Where
+ * anchor positioning is not supported, the indicator is hidden.
+ *
+ * The loop lasts 8 seconds. In seconds: the indicator fades in under `Science` (0.32 to 0.64),
+ * glides onto it (to 1.2), presses (1.28) and releases (1.6). It glides onto `Poetry` (1.92 to
+ * 3.12), presses (3.2), releases (3.52), glides onto `All` (3.84 to 5.04), presses (5.12),
+ * releases (5.44) and fades out (5.76 to 6.4). The selection moves at each release, as
+ * `onChange` runs when the finger lifts. A press scales the chip to `motion.pressScale` in
+ * `motion.press` (0.15, 1.875% of the loop), ease-out, and back. The chips share one press
+ * keyframes, moved by `animation-delay` to their turn: 1.92 seconds (24% of the loop) apart.
+ */
+.kit-chip-group-demo {
+  --kit-chip-group-demo-loop: 8s;
+  width: 330px;
+  max-width: 100%;
+}
+
+.kit-chip-group-demo > [data-demo-chip='science'] {
+  anchor-name: --kit-chip-group-demo-science;
+}
+.kit-chip-group-demo > [data-demo-chip='poetry'] {
+  anchor-name: --kit-chip-group-demo-poetry;
+}
+.kit-chip-group-demo > [data-demo-chip='all'] {
+  anchor-name: --kit-chip-group-demo-all;
+}
+
+/* Clear, selected from its release to the next one. `Poetry` runs it one turn later. */
+.kit-chip-group-demo
+  > :is([data-demo-chip='science'], [data-demo-chip='poetry']) {
+  animation:
+    kit-chip-group-demo-press var(--kit-chip-group-demo-loop) infinite,
+    kit-chip-group-demo-on var(--kit-chip-group-demo-loop) step-end infinite;
+}
+.kit-chip-group-demo > [data-demo-chip='poetry'] {
+  animation-delay: calc(var(--kit-chip-group-demo-loop) * 0.24);
+}
+
+/* Selected, clear from the first release to the last one. Pressed on the third turn. */
+.kit-chip-group-demo > [data-demo-chip='all'] {
+  animation:
+    kit-chip-group-demo-press var(--kit-chip-group-demo-loop) infinite,
+    kit-chip-group-demo-off var(--kit-chip-group-demo-loop) step-end infinite;
+  animation-delay: calc(var(--kit-chip-group-demo-loop) * 0.48), 0s;
+}
+
+.kit-chip-group-demo > .kit-touch {
+  animation:
+    kit-chip-group-demo-touch var(--kit-chip-group-demo-loop) infinite,
+    kit-chip-group-demo-touch-press var(--kit-chip-group-demo-loop) infinite;
+}
+
+@keyframes kit-chip-group-demo-press {
+  0%,
+  16% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  17.875%,
+  20% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  21.875%,
+  100% {
+    scale: 1;
+  }
+}
+
+/* The selected look of `.kit-chip[data-selected]`, from the first release to the second. */
+@keyframes kit-chip-group-demo-on {
+  0% {
+    border-color: var(--kit-color-border);
+    background-color: transparent;
+    color: var(--kit-color-text);
+  }
+  20% {
+    border-color: var(--kit-color-text);
+    background-color: var(--kit-color-text);
+    color: var(--kit-color-background);
+  }
+  44%,
+  100% {
+    border-color: var(--kit-color-border);
+    background-color: transparent;
+    color: var(--kit-color-text);
+  }
+}
+
+@keyframes kit-chip-group-demo-off {
+  0% {
+    border-color: var(--kit-color-text);
+    background-color: var(--kit-color-text);
+    color: var(--kit-color-background);
+  }
+  20% {
+    border-color: var(--kit-color-border);
+    background-color: transparent;
+    color: var(--kit-color-text);
+  }
+  68%,
+  100% {
+    border-color: var(--kit-color-text);
+    background-color: var(--kit-color-text);
+    color: var(--kit-color-background);
+  }
+}
+
+@keyframes kit-chip-group-demo-touch {
+  0%,
+  4% {
+    left: calc(anchor(--kit-chip-group-demo-science center) + 16px);
+    top: calc(anchor(--kit-chip-group-demo-science bottom) + 28px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  8% {
+    left: calc(anchor(--kit-chip-group-demo-science center) + 16px);
+    top: calc(anchor(--kit-chip-group-demo-science bottom) + 28px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  15%,
+  24% {
+    left: anchor(--kit-chip-group-demo-science center);
+    top: anchor(--kit-chip-group-demo-science center);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  39%,
+  48% {
+    left: anchor(--kit-chip-group-demo-poetry center);
+    top: anchor(--kit-chip-group-demo-poetry center);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  63%,
+  72% {
+    left: anchor(--kit-chip-group-demo-all center);
+    top: anchor(--kit-chip-group-demo-all center);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  80%,
+  100% {
+    left: calc(anchor(--kit-chip-group-demo-all center) + 10px);
+    top: calc(anchor(--kit-chip-group-demo-all center) + 14px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-chip-group-demo-touch-press {
+  0%,
+  16%,
+  40%,
+  64% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  17.875%,
+  20%,
+  41.875%,
+  44%,
+  65.875%,
+  68% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  21.875%,
+  45.875%,
+  69.875%,
+  100% {
+    scale: 1;
+  }
+}
+
+@supports not (anchor-name: --kit-chip-group-demo-all) {
+  .kit-chip-group-demo > .kit-touch {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-chip-group-demo > [data-demo-chip] {
+    animation: none;
+  }
 }
 
 /* ---------- Input ---------- */
@@ -999,6 +2163,282 @@
 .kit-input-error {
   padding: 0 var(--kit-spacing-md);
   color: var(--kit-color-destructive);
+}
+
+/* A `Text` of the app under the field, as `layout={{ paddingHorizontal: spacing.md }}`. */
+.kit-input-hint {
+  padding: 0 var(--kit-spacing-md);
+}
+
+/*
+ * Top preview of the Input page: the email field of the Usage example. A `kit-touch` taps the
+ * field, which takes the focus: the caret shows. "ada" is typed, which is not a valid email: the
+ * error shows. "@mail.com" is typed, and the error goes away. The field has no focus look and no
+ * transition: the caret is the platform's, and the error look switches at once.
+ *
+ * The loop lasts 8 seconds. In seconds: the indicator fades in (0.4 to 0.8), glides onto the
+ * field (to 1.5), touches it (1.5 to 1.8) and leaves (to 2.6). The caret shows on the release
+ * (1.8) and blinks. The letters are typed every 0.12, from 2.8: "ada", then "@mail.com" from 4.4.
+ * The error shows from 2.8 to 4.4. At 7.2 the field is back to its idle state.
+ *
+ * `kit-input-demo-typed` holds one `span` per letter. A letter shows from its own time, set by
+ * its delay, until the end of the typing window of `kit-input-demo-typed` (2.8 to 7.2), which
+ * hides the letters outside it.
+ */
+.kit-input-demo {
+  --kit-input-demo-loop: 8s;
+  /* Indicator points, from the box: right of it, and on the field. */
+  --kit-input-demo-aside: calc(100% + 40px);
+  --kit-input-demo-field: calc(
+    (var(--kit-size-hit-target) + var(--kit-spacing-xs)) / 2
+  );
+  width: 320px;
+}
+
+.kit-input-demo-value {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.kit-input-demo-typed {
+  display: flex;
+  max-width: 0;
+  overflow: hidden;
+}
+
+.kit-input-demo-typed > span {
+  font-size: 0;
+}
+
+/* The platform draws the caret in its tint: `accent` stands in for it. */
+.kit-input-demo-caret {
+  position: relative;
+  flex: none;
+  width: 0;
+  height: var(--kit-type-body-line);
+  visibility: hidden;
+}
+
+.kit-input-demo-caret::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--kit-color-accent);
+  content: '';
+}
+
+.kit-input-demo .kit-input-error {
+  visibility: hidden;
+}
+
+.kit-input-demo .kit-input-field {
+  animation: kit-input-demo-border var(--kit-input-demo-loop) step-end infinite;
+}
+.kit-input-demo .kit-input-error {
+  animation: kit-input-demo-error var(--kit-input-demo-loop) step-end infinite;
+}
+.kit-input-demo-placeholder {
+  animation: kit-input-demo-placeholder var(--kit-input-demo-loop) step-end
+    infinite;
+}
+.kit-input-demo-typed {
+  animation: kit-input-demo-typed var(--kit-input-demo-loop) step-end infinite;
+}
+.kit-input-demo-typed > span {
+  animation: kit-input-demo-letter var(--kit-input-demo-loop) step-end infinite;
+}
+.kit-input-demo-caret {
+  animation: kit-input-demo-caret var(--kit-input-demo-loop) step-end infinite;
+}
+.kit-input-demo > .kit-touch {
+  animation:
+    kit-input-demo-touch var(--kit-input-demo-loop) infinite,
+    kit-input-demo-touch-press var(--kit-input-demo-loop) infinite;
+}
+
+/* The time of each letter after the first, at 2.8 seconds. */
+.kit-input-demo-typed > span:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.kit-input-demo-typed > span:nth-child(3) {
+  animation-delay: 0.24s;
+}
+.kit-input-demo-typed > span:nth-child(4) {
+  animation-delay: 1.6s;
+}
+.kit-input-demo-typed > span:nth-child(5) {
+  animation-delay: 1.72s;
+}
+.kit-input-demo-typed > span:nth-child(6) {
+  animation-delay: 1.84s;
+}
+.kit-input-demo-typed > span:nth-child(7) {
+  animation-delay: 1.96s;
+}
+.kit-input-demo-typed > span:nth-child(8) {
+  animation-delay: 2.08s;
+}
+.kit-input-demo-typed > span:nth-child(9) {
+  animation-delay: 2.2s;
+}
+.kit-input-demo-typed > span:nth-child(10) {
+  animation-delay: 2.32s;
+}
+.kit-input-demo-typed > span:nth-child(11) {
+  animation-delay: 2.44s;
+}
+.kit-input-demo-typed > span:nth-child(12) {
+  animation-delay: 2.56s;
+}
+
+@keyframes kit-input-demo-letter {
+  0% {
+    font-size: 0;
+  }
+  35%,
+  100% {
+    font-size: var(--kit-type-body-size);
+  }
+}
+
+@keyframes kit-input-demo-typed {
+  0% {
+    max-width: 0;
+  }
+  35% {
+    max-width: 100%;
+  }
+  90%,
+  100% {
+    max-width: 0;
+  }
+}
+
+@keyframes kit-input-demo-placeholder {
+  0% {
+    visibility: visible;
+  }
+  35% {
+    visibility: hidden;
+  }
+  90%,
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-input-demo-border {
+  0% {
+    border-color: var(--kit-color-muted);
+  }
+  35% {
+    border-color: var(--kit-color-destructive);
+  }
+  55%,
+  100% {
+    border-color: var(--kit-color-muted);
+  }
+}
+
+@keyframes kit-input-demo-error {
+  0% {
+    visibility: hidden;
+  }
+  35% {
+    visibility: visible;
+  }
+  55%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+/* Blinks before and after the typing, and stays on while the letters come. */
+@keyframes kit-input-demo-caret {
+  0% {
+    visibility: hidden;
+  }
+  22.5% {
+    visibility: visible;
+  }
+  28.75% {
+    visibility: hidden;
+  }
+  35% {
+    visibility: visible;
+  }
+  73.25% {
+    visibility: hidden;
+  }
+  79.5% {
+    visibility: visible;
+  }
+  85.75%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-input-demo-touch {
+  0%,
+  5% {
+    left: var(--kit-input-demo-aside);
+    top: calc(var(--kit-input-demo-field) + 16px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    left: var(--kit-input-demo-aside);
+    top: calc(var(--kit-input-demo-field) + 16px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  18.75%,
+  22.5% {
+    left: 35%;
+    top: var(--kit-input-demo-field);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  32.5%,
+  100% {
+    left: calc(35% + 10px);
+    top: calc(var(--kit-input-demo-field) + 14px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-input-demo-touch-press {
+  0%,
+  18.75% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  20.625%,
+  22.5% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  24.375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-input-demo .kit-input-field,
+  .kit-input-demo .kit-input-error,
+  .kit-input-demo-placeholder,
+  .kit-input-demo-typed,
+  .kit-input-demo-typed > span,
+  .kit-input-demo-caret {
+    animation: none;
+  }
 }
 
 /* ---------- Skeleton ---------- */
@@ -1039,4 +2479,9 @@
   .kit-skeleton {
     animation: none;
   }
+}
+
+/* Top preview of the Skeleton page: a row with an avatar and a paragraph, 320 wide. */
+.kit-skeleton-demo {
+  width: 320px;
 }

@@ -3,46 +3,23 @@ title: Text
 description: Body text in four variants, with a default color per variant.
 ---
 
-<PhonePreview>
-  <div className="kit-body" data-gap="lg">
-    <div className="kit-row" data-justify="between">
+<PhonePreview frame="none">
+  <div className="kit-body" data-align="center">
+    <div className="kit-stack kit-text-demo" data-gap="md">
+      <div className="kit-stack" data-gap="xxs">
+        <span className="kit-type-body-strong" data-text-color="primary">
+          Pride and Prejudice
+        </span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Jane Austen
+        </span>
+      </div>
       <span className="kit-type-body" data-text-color="primary">
-        Body text.
+        It is a truth universally acknowledged, that a single man in possession
+        of a good fortune, must be in want of a wife.
       </span>
       <span className="kit-type-caption" data-text-color="secondary">
-        body, the default
-      </span>
-    </div>
-    <div className="kit-row" data-justify="between">
-      <span className="kit-type-body-strong" data-text-color="primary">
-        Strong text
-      </span>
-      <span className="kit-type-caption" data-text-color="secondary">
-        strong
-      </span>
-    </div>
-    <div className="kit-row" data-justify="between">
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Secondary text
-      </span>
-      <span className="kit-type-caption" data-text-color="secondary">
-        secondary
-      </span>
-    </div>
-    <div className="kit-row" data-justify="between">
-      <span className="kit-type-caption" data-text-color="secondary">
-        Updated 2 min ago
-      </span>
-      <span className="kit-type-caption" data-text-color="secondary">
-        caption
-      </span>
-    </div>
-    <div className="kit-row" data-justify="between">
-      <span className="kit-type-body-strong" data-text-color="accent">
-        Learn more
-      </span>
-      <span className="kit-type-caption" data-text-color="secondary">
-        strong, color accent
+        Chapter 1
       </span>
     </div>
   </div>
@@ -84,6 +61,235 @@ import { Text } from '../components/ui/text';
 <Text variant="strong" color="accent">
   Learn more
 </Text>
+```
+
+## Use cases
+
+### Paragraph
+
+`body`, the default variant, is for running text. Give each paragraph its own `Text`.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+  </div>
+  <div className="kit-body">
+    <span className="kit-type-title">Chapter 1</span>
+    <span className="kit-type-body">
+      It is a truth universally acknowledged, that a single man in possession of
+      a good fortune, must be in want of a wife.
+    </span>
+    <span className="kit-type-body">
+      However little known the feelings or views of such a man may be on his
+      first entering a neighbourhood, this truth is so well fixed in the minds
+      of the surrounding families, that he is considered as the rightful
+      property of some one or other of their daughters.
+    </span>
+  </div>
+</PhonePreview>
+
+```tsx
+<View layout={{ gap: spacing.md, paddingHorizontal: spacing.screen }}>
+  <Title size="medium">Chapter 1</Title>
+  {chapter.paragraphs.map((paragraph, index) => (
+    <Text key={index}>{paragraph}</Text>
+  ))}
+</View>
+```
+
+### Emphasized label
+
+`strong` has the size of `body` with a heavier weight. It sets a short label apart from the text around it.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+    <span className="kit-app-bar-title kit-type-heading">Highlights</span>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-stack" data-gap="xs">
+      <span className="kit-type-body-strong">Chapter 5</span>
+      <span className="kit-type-body">
+        I could easily forgive his pride, if he had not mortified mine.
+      </span>
+    </div>
+    <div className="kit-separator" />
+    <div className="kit-stack" data-gap="xs">
+      <span className="kit-type-body-strong">Chapter 31</span>
+      <span className="kit-type-body">
+        There is a stubbornness about me that never can bear to be frightened at
+        the will of others.
+      </span>
+    </div>
+    <div className="kit-separator" />
+    <div className="kit-stack" data-gap="xs">
+      <span className="kit-type-body-strong">Chapter 36</span>
+      <span className="kit-type-body">
+        Till this moment I never knew myself.
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<View layout={{ gap: spacing.xs }}>
+  <Text variant="strong">Chapter 5</Text>
+  <Text>I could easily forgive his pride, if he had not mortified mine.</Text>
+</View>
+```
+
+### Helper text
+
+`secondary` is smaller and in the `secondary` color, for text that explains something next to it, such as a field.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+    <span className="kit-app-bar-title kit-type-heading">New list</span>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-stack" data-gap="xs">
+      <div className="kit-input">
+        <div className="kit-input-field">
+          <span>Summer reads</span>
+        </div>
+      </div>
+      <span
+        className="kit-type-secondary kit-text-helper"
+        data-text-color="secondary"
+      >
+        Only you can see the list until you share it.
+      </span>
+    </div>
+    <div className="kit-stack" data-gap="xs">
+      <div className="kit-input">
+        <div className="kit-input-field">
+          <span data-placeholder>Description</span>
+        </div>
+      </div>
+      <span
+        className="kit-type-secondary kit-text-helper"
+        data-text-color="secondary"
+      >
+        Up to 200 characters.
+      </span>
+    </div>
+    <span className="kit-button">
+      <span>Create list</span>
+    </span>
+  </div>
+</PhonePreview>
+
+```tsx
+<View layout={{ gap: spacing.lg, paddingHorizontal: spacing.screen }}>
+  <View layout={{ gap: spacing.xs }}>
+    <Input value={name} onChangeText={setName} placeholder="Name" />
+    <Text variant="secondary" layout={{ paddingHorizontal: spacing.md }}>
+      Only you can see the list until you share it.
+    </Text>
+  </View>
+  <View layout={{ gap: spacing.xs }}>
+    <Input
+      value={description}
+      onChangeText={setDescription}
+      placeholder="Description"
+    />
+    <Text variant="secondary" layout={{ paddingHorizontal: spacing.md }}>
+      Up to 200 characters.
+    </Text>
+  </View>
+  <Button onPress={create}>
+    <ButtonText>Create list</ButtonText>
+  </Button>
+</View>
+```
+
+### Caption
+
+`caption` is the smallest variant, for details such as a date or a count.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+    <span className="kit-app-bar-title kit-type-heading">Reviews</span>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-stack" data-gap="xs">
+      <div className="kit-row" data-justify="between">
+        <span className="kit-type-body-strong">Anna</span>
+        <span className="kit-type-caption" data-text-color="secondary">
+          2 days ago
+        </span>
+      </div>
+      <span className="kit-type-body">
+        Funnier than I expected. Mrs. Bennet steals every scene she is in.
+      </span>
+    </div>
+    <div className="kit-separator" />
+    <div className="kit-stack" data-gap="xs">
+      <div className="kit-row" data-justify="between">
+        <span className="kit-type-body-strong">Tom</span>
+        <span className="kit-type-caption" data-text-color="secondary">
+          1 week ago
+        </span>
+      </div>
+      <span className="kit-type-body">
+        Slow start, then I could not put it down.
+      </span>
+    </div>
+    <div className="kit-separator" />
+    <div className="kit-stack" data-gap="xs">
+      <div className="kit-row" data-justify="between">
+        <span className="kit-type-body-strong">Léa</span>
+        <span className="kit-type-caption" data-text-color="secondary">
+          3 weeks ago
+        </span>
+      </div>
+      <span className="kit-type-body">
+        My third read, and Darcy's letter still gets me.
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<View layout={{ gap: spacing.xs }}>
+  <View
+    layout={{
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+    }}
+  >
+    <Text variant="strong">{review.author}</Text>
+    <Text variant="caption">{review.date}</Text>
+  </View>
+  <Text>{review.text}</Text>
+</View>
 ```
 
 ## Props

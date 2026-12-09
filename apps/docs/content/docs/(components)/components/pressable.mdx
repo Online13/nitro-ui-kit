@@ -3,41 +3,47 @@ title: Pressable
 description: The base of anything tappable, with press feedback and a disabled state.
 ---
 
-<PhonePreview>
-  <div className="kit-body" data-gap="md">
-    <div className="kit-pressable kit-row" data-justify="between">
-      <span>Open</span>
-      <span className="kit-type-caption" data-text-color="secondary">
-        At rest
+<PhonePreview frame="none">
+  <div className="kit-body" data-align="center">
+    <div className="kit-touch-area kit-pressable-demo">
+      <div
+        className="kit-pressable kit-surface kit-row kit-pressable-demo-card"
+        data-gap="md"
+        data-demo-press="1"
+      >
+        <span className="kit-pressable-cover" data-size="small" />
+        <div className="kit-stack" data-gap="xxs">
+          <span className="kit-type-body-strong">Middlemarch</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            George Eliot
+          </span>
+        </div>
+      </div>
+      <span
+        className="kit-pressable kit-pressable-cover kit-pressable-demo-avatar"
+        data-cover="2"
+        data-demo-press="2"
+      >
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+          </svg>
+        </span>
       </span>
-    </div>
-    <div className="kit-pressable kit-row" data-justify="between" data-pressed>
-      <span>Open</span>
-      <span className="kit-type-caption" data-text-color="secondary">
-        Pressed
+      <span
+        className="kit-pressable kit-pressable-demo-pill kit-type-body-strong"
+        data-demo-press="3"
+      >
+        Follow
       </span>
-    </div>
-    <div
-      className="kit-pressable kit-row"
-      data-justify="between"
-      data-scale="none"
-      data-pressed
-    >
-      <span>Select</span>
-      <span className="kit-type-caption" data-text-color="secondary">
-        Pressed, pressScale 1
+      <span
+        className="kit-pressable kit-type-body-strong"
+        data-text-color="accent"
+        data-demo-press="4"
+      >
+        See all
       </span>
-    </div>
-    <div
-      className="kit-pressable kit-row"
-      data-justify="between"
-      data-scale="none"
-      data-disabled
-    >
-      <span>Select</span>
-      <span className="kit-type-caption" data-text-color="secondary">
-        Disabled
-      </span>
+      <span className="kit-touch" aria-hidden />
     </div>
   </div>
 </PhonePreview>
@@ -56,7 +62,7 @@ Also copies: no other kit item.
 import { Pressable } from '../components/ui/pressable';
 ```
 
-`Pressable` is a NitroUI `View` that handles presses. It draws nothing of its own: in the preview, the border and the text are the content of each example. While pressed, the view scales to `pressScale`, ease-out, in `motion.press` seconds. The default scale is `motion.pressScale` (`0.95`). See [Motion](/docs/foundations/motion).
+`Pressable` is a NitroUI `View` that handles presses. It draws nothing of its own: in the previews, the cards and the text are the content of each example. While pressed, the view scales to `pressScale`, ease-out, in `motion.press` seconds. The default scale is `motion.pressScale` (`0.95`). See [Motion](/docs/foundations/motion).
 
 ```tsx
 <Pressable onPress={openPhoto} layout={{ padding: spacing.lg }}>
@@ -64,35 +70,290 @@ import { Pressable } from '../components/ui/pressable';
 </Pressable>
 ```
 
-`onPressedChange` reports press-in and press-out. Use it to draw your own pressed look, and pass `pressScale={1}` to turn the scale off:
+`onPress` is called when the finger lifts. On iOS, a press that has begun ends wherever the finger lifts, so `onPress` is called even after the finger moves outside the view. On Android, moving more than 10 points cancels the press, and `onPress` is not called. In both cases, `onPressedChange` is called with `false`.
+
+## Use cases
+
+### Tappable card
+
+Wrap a whole card in a `Pressable` to open what it shows. The card and everything in it scale together while pressed.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Reading now</span>
+  </div>
+  <div className="kit-body" data-gap="xl">
+    <div
+      className="kit-pressable kit-surface kit-row"
+      data-padding="lg"
+      data-gap="lg"
+    >
+      <span className="kit-pressable-cover" data-size="small" />
+      <div className="kit-stack kit-grow" data-gap="xxs">
+        <span className="kit-type-body-strong">Middlemarch</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          George Eliot
+        </span>
+        <span className="kit-type-caption" data-text-color="secondary">
+          Chapter 12 of 86
+        </span>
+      </div>
+    </div>
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-heading">Up next</span>
+      <div className="kit-item-group">
+        <div className="kit-item">
+          <div className="kit-item-media" data-variant="image">
+            <span
+              className="kit-pressable-cover"
+              data-size="fill"
+              data-cover="2"
+            />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Persuasion</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Jane Austen
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
 
 ```tsx
-interface SelectRowProps {
-  enabled: boolean;
-  onSelect: () => void;
-}
-
-function SelectRow({ enabled, onSelect }: SelectRowProps) {
+function ContinueCard({ onOpen }: { onOpen: () => void }) {
   const theme = useTheme();
-  const [pressed, setPressed] = useState(false);
   return (
     <Pressable
-      onPress={onSelect}
-      onPressedChange={setPressed}
-      pressScale={1}
-      disabled={!enabled}
-      layout={{ padding: spacing.lg }}
-      style={{ background: pressed ? theme.muted : undefined }}
+      onPress={onOpen}
+      layout={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: spacing.lg,
+        padding: spacing.lg,
+      }}
+      style={{ background: theme.surface, cornerRadius: radius.md }}
     >
-      <Text>Select</Text>
+      <Image
+        image={covers.middlemarch}
+        resizeMode="cover"
+        layout={{ width: 56, height: 56 }}
+        style={{ cornerRadius: radius.sm }}
+      />
+      <View layout={{ flex: 1, gap: spacing.xxs }}>
+        <Text variant="strong">Middlemarch</Text>
+        <Text variant="secondary">George Eliot</Text>
+        <Text variant="caption">Chapter 12 of 86</Text>
+      </View>
     </Pressable>
   );
 }
 ```
 
-`disabled` stops press handling, with no change of look. The component built on `Pressable` draws the disabled state: `Button` and `IconButton` lower their opacity.
+### Custom feedback with `pressScale`
 
-`onPress` is called when the finger lifts. On iOS, a press that has begun ends wherever the finger lifts, so `onPress` is called even after the finger moves outside the view. On Android, moving more than 10 points cancels the press, and `onPress` is not called. In both cases, `onPressedChange` is called with `false`.
+A row as wide as the screen looks wrong when it shrinks. `pressScale={1}` turns the scale off, and `onPressedChange` reports press-in and press-out, so the row can draw its own pressed look. `Item` does the same.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+    <span className="kit-app-bar-title kit-type-heading">Contents</span>
+  </div>
+  <div>
+    <div className="kit-pressable kit-pressable-row" data-scale="none">
+      <div className="kit-stack kit-grow" data-gap="xxs">
+        <span className="kit-type-caption" data-text-color="secondary">
+          Book 1
+        </span>
+        <span className="kit-type-body-strong">Miss Brooke</span>
+      </div>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        p. 3
+      </span>
+    </div>
+    <div
+      className="kit-pressable kit-pressable-row"
+      data-scale="none"
+      data-pressed
+    >
+      <div className="kit-stack kit-grow" data-gap="xxs">
+        <span className="kit-type-caption" data-text-color="secondary">
+          Book 2
+        </span>
+        <span className="kit-type-body-strong">Old and Young</span>
+      </div>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        p. 97
+      </span>
+    </div>
+    <div className="kit-pressable kit-pressable-row" data-scale="none">
+      <div className="kit-stack kit-grow" data-gap="xxs">
+        <span className="kit-type-caption" data-text-color="secondary">
+          Book 3
+        </span>
+        <span className="kit-type-body-strong">Waiting for Death</span>
+      </div>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        p. 189
+      </span>
+    </div>
+    <div className="kit-pressable kit-pressable-row" data-scale="none">
+      <div className="kit-stack kit-grow" data-gap="xxs">
+        <span className="kit-type-caption" data-text-color="secondary">
+          Book 4
+        </span>
+        <span className="kit-type-body-strong">Three Love Problems</span>
+      </div>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        p. 285
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+interface ChapterRowProps {
+  label: string;
+  title: string;
+  page: number;
+  onOpen: () => void;
+}
+
+function ChapterRow({ label, title, page, onOpen }: ChapterRowProps) {
+  const theme = useTheme();
+  const [pressed, setPressed] = useState(false);
+  return (
+    <Pressable
+      onPress={onOpen}
+      onPressedChange={setPressed}
+      pressScale={1}
+      layout={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: spacing.md,
+        paddingHorizontal: spacing.screen,
+        paddingVertical: spacing.md,
+      }}
+      style={{ background: pressed ? theme.muted : undefined }}
+    >
+      <View layout={{ flex: 1, gap: spacing.xxs }}>
+        <Text variant="caption">{label}</Text>
+        <Text variant="strong">{title}</Text>
+      </View>
+      <Text variant="secondary">{`p. ${page}`}</Text>
+    </Pressable>
+  );
+}
+```
+
+### Disabled state
+
+`disabled` stops press handling: no scale, and no `onPress`. It does not change the look. Draw the disabled state yourself, as `Button` and `IconButton` do: they lower their opacity to `opacity.disabled`.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+  </div>
+  <div className="kit-body" data-gap="xl">
+    <div className="kit-stack" data-gap="xs">
+      <span className="kit-type-large-title">Moby-Dick</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Herman Melville, 1851
+      </span>
+    </div>
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-heading">Formats</span>
+      <div className="kit-row">
+        <div
+          className="kit-pressable kit-surface kit-stack kit-grow"
+          data-padding="lg"
+        >
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z" />
+            </svg>
+          </span>
+          <div className="kit-stack" data-gap="xxs">
+            <span className="kit-type-body-strong">Ebook</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              635 pages
+            </span>
+          </div>
+        </div>
+        <div
+          className="kit-pressable kit-surface kit-stack kit-grow"
+          data-padding="lg"
+          data-disabled
+          data-opacity="disabled"
+        >
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z" />
+            </svg>
+          </span>
+          <div className="kit-stack" data-gap="xxs">
+            <span className="kit-type-body-strong">Audiobook</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Not available
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+interface FormatCardProps {
+  icon: IconSource;
+  title: string;
+  detail: string;
+  available: boolean;
+  onOpen: () => void;
+}
+
+function FormatCard({
+  icon,
+  title,
+  detail,
+  available,
+  onOpen,
+}: FormatCardProps) {
+  const theme = useTheme();
+  return (
+    <Pressable
+      onPress={onOpen}
+      disabled={!available}
+      layout={{ flex: 1, gap: spacing.sm, padding: spacing.lg }}
+      style={{
+        background: theme.surface,
+        cornerRadius: radius.md,
+        opacity: available ? 1 : opacity.disabled,
+      }}
+    >
+      <Icon source={icon} />
+      <View layout={{ gap: spacing.xxs }}>
+        <Text variant="strong">{title}</Text>
+        <Text variant="secondary">{detail}</Text>
+      </View>
+    </Pressable>
+  );
+}
+```
 
 ## Props
 

@@ -3,34 +3,26 @@ title: BaseText
 description: The text base that reads its size, line height, weight and color from the theme tokens.
 ---
 
-<PhonePreview>
-  <div className="kit-body" data-gap="lg">
-    <div className="kit-stack" data-gap="xs">
-      <span className="kit-type-large-title">largeTitle</span>
-      <span className="kit-type-title">title</span>
-      <span className="kit-type-heading">heading</span>
-      <span className="kit-type-body">body</span>
-      <span className="kit-type-body-strong">bodyStrong</span>
-      <span className="kit-type-secondary">secondary</span>
-      <span className="kit-type-caption">caption</span>
-      <span className="kit-base-text kit-type-caption" data-weight="semibold">
-        caption, weight semibold
-      </span>
-    </div>
-    <div className="kit-row" data-gap="lg">
-      <span data-text-color="primary">primary</span>
-      <span data-text-color="secondary">secondary</span>
-      <span data-text-color="accent">accent</span>
-    </div>
-    <div className="kit-row" data-gap="sm">
-      <span className="kit-base-text-on" data-on="accent">
-        <span data-text-color="onAccent">onAccent</span>
-      </span>
-      <span className="kit-base-text-on" data-on="primary">
-        <span data-text-color="onPrimary">onPrimary</span>
-      </span>
-      <span className="kit-base-text-on" data-on="text">
-        <span data-text-color="inverse">inverse</span>
+<PhonePreview frame="none">
+  <div className="kit-body" data-align="center">
+    <div
+      className="kit-stack kit-base-text kit-base-text-demo"
+      data-align="center"
+      data-gap="md"
+    >
+      <div className="kit-stack" data-align="center" data-gap="xs">
+        <span
+          className="kit-base-text kit-type-caption"
+          data-weight="semibold"
+          data-text-color="secondary"
+        >
+          Chapter 1
+        </span>
+        <span className="kit-type-large-title">Miss Brooke</span>
+      </div>
+      <span className="kit-type-body">
+        Miss Brooke had that kind of beauty which seems to be thrown into relief
+        by poor dress.
       </span>
     </div>
   </div>
@@ -71,6 +63,205 @@ import { BaseText } from '../components/ui/base-text';
 | `inverse`   | `background` | Text on a `text` background, as in a selected `Chip`. |
 
 Most screens use [Title](/docs/components/title) and [Text](/docs/components/text), which are built on `BaseText`. Use `BaseText` for a text that needs a variant they don't map.
+
+## Use cases
+
+### Choose a token
+
+`token` sets the size, line height and weight of a typography variant. A number in a stats card is not a title, but reads best in a large size: `token="largeTitle"` gives it that size.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Your year</span>
+  </div>
+  <div className="kit-body" data-gap="xl">
+    <div className="kit-row">
+      <div
+        className="kit-surface kit-stack kit-grow"
+        data-padding="lg"
+        data-gap="xxs"
+      >
+        <span className="kit-type-large-title">28</span>
+        <span className="kit-type-caption" data-text-color="secondary">
+          Books read
+        </span>
+      </div>
+      <div
+        className="kit-surface kit-stack kit-grow"
+        data-padding="lg"
+        data-gap="xxs"
+      >
+        <span className="kit-type-large-title">9,412</span>
+        <span className="kit-type-caption" data-text-color="secondary">
+          Pages
+        </span>
+      </div>
+    </div>
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-heading">Finished this month</span>
+      <div className="kit-item-group">
+        <div className="kit-item">
+          <div className="kit-item-media" data-variant="image">
+            <span className="kit-item-image" />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Middlemarch</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              George Eliot
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function Stat({ value, label }: { value: string; label: string }) {
+  const theme = useTheme();
+  return (
+    <View
+      layout={{ flex: 1, gap: spacing.xxs, padding: spacing.lg }}
+      style={{ background: theme.surface, cornerRadius: radius.md }}
+    >
+      <BaseText token="largeTitle">{value}</BaseText>
+      <BaseText token="caption" color="secondary">
+        {label}
+      </BaseText>
+    </View>
+  );
+}
+
+<View layout={{ flexDirection: 'row', gap: spacing.sm }}>
+  <Stat value="28" label="Books read" />
+  <Stat value="9,412" label="Pages" />
+</View>;
+```
+
+### Change the color
+
+`color` takes the name of a theme color. `onAccent` keeps the text readable on an `accent` background, and `accent` marks a link.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Home</span>
+  </div>
+  <div className="kit-body" data-gap="xl">
+    <div className="kit-base-text-banner kit-stack" data-gap="xs">
+      <span className="kit-type-heading" data-text-color="onAccent">
+        Reading challenge
+      </span>
+      <span className="kit-type-secondary" data-text-color="onAccent">
+        Read 2 more books to reach 30 this year.
+      </span>
+    </div>
+    <div className="kit-stack" data-gap="sm">
+      <div className="kit-row" data-justify="between">
+        <span className="kit-type-heading">For you</span>
+        <span className="kit-type-body-strong" data-text-color="accent">
+          See all
+        </span>
+      </div>
+      <div className="kit-item-group">
+        <div className="kit-item">
+          <div className="kit-item-media" data-variant="image">
+            <span className="kit-item-image" />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Persuasion</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Jane Austen
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<View
+  layout={{ gap: spacing.xs, padding: spacing.lg }}
+  style={{ background: theme.accent, cornerRadius: radius.md }}
+>
+  <BaseText token="heading" color="onAccent">
+    Reading challenge
+  </BaseText>
+  <BaseText token="secondary" color="onAccent">
+    Read 2 more books to reach 30 this year.
+  </BaseText>
+</View>
+
+<View
+  layout={{
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  }}
+>
+  <BaseText token="heading">For you</BaseText>
+  <BaseText token="bodyStrong" color="accent">
+    See all
+  </BaseText>
+</View>
+```
+
+### Change the weight
+
+`weight` overrides the weight of the variant and keeps its size. Two `caption` texts, one `semibold`, tell a label from the detail next to it.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Highlights</span>
+  </div>
+  <div className="kit-body">
+    <div className="kit-surface kit-stack" data-padding="lg">
+      <div className="kit-row" data-justify="between">
+        <span className="kit-base-text kit-type-caption" data-weight="semibold">
+          Pride and Prejudice
+        </span>
+        <span className="kit-type-caption" data-text-color="secondary">
+          Chapter 1
+        </span>
+      </div>
+      <span className="kit-type-body">
+        It is a truth universally acknowledged, that a single man in possession
+        of a good fortune, must be in want of a wife.
+      </span>
+    </div>
+    <div className="kit-surface kit-stack" data-padding="lg">
+      <div className="kit-row" data-justify="between">
+        <span className="kit-base-text kit-type-caption" data-weight="semibold">
+          Moby-Dick
+        </span>
+        <span className="kit-type-caption" data-text-color="secondary">
+          Chapter 1
+        </span>
+      </div>
+      <span className="kit-type-body">Call me Ishmael.</span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<View
+  layout={{ gap: spacing.sm, padding: spacing.lg }}
+  style={{ background: theme.surface, cornerRadius: radius.md }}
+>
+  <View layout={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+    <BaseText token="caption" weight="semibold">
+      Pride and Prejudice
+    </BaseText>
+    <BaseText token="caption" color="secondary">
+      Chapter 1
+    </BaseText>
+  </View>
+  <BaseText token="body">
+    It is a truth universally acknowledged, that a single man in possession of a
+    good fortune, must be in want of a wife.
+  </BaseText>
+</View>
+```
 
 ## Props
 
