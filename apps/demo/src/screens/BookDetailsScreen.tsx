@@ -1,23 +1,331 @@
-import { useSafeAreaInsets, View } from 'nitro-ui-renderer';
-import { ScreenHeader } from '../components/ScreenHeader';
-import { AppBar, AppBarBackButton } from '../components/ui/app-bar';
+import type { ReactNode } from 'react';
+import {
+  ScrollView,
+  ScrollViewContent,
+  useSafeAreaInsets,
+  View,
+} from 'nitro-ui-renderer';
+import { BookCover } from '../components/BookCover';
+import { FavoriteButton } from '../components/FavoriteButton';
+import { NetworkError } from '../components/NetworkError';
+import { RatingLine } from '../components/RatingLine';
+import { Shelf } from '../components/Shelf';
+import {
+  AppBar,
+  AppBarAction,
+  AppBarBackButton,
+} from '../components/ui/app-bar';
+import { Button, ButtonIcon, ButtonText } from '../components/ui/button';
+import { Chip } from '../components/ui/chip';
+import {
+  EmptyState,
+  EmptyStateActions,
+  EmptyStateDescription,
+  EmptyStateTitle,
+} from '../components/ui/empty-state';
+import { Text } from '../components/ui/text';
+import { Title } from '../components/ui/title';
+import { firstPublishedLine } from '../data/format';
 import { icons } from '../icons';
 import type { RootScreenProps } from '../navigation';
-import { useTheme } from '../theme/theme';
+import { covers, sizes, spacing, typography, useTheme } from '../theme/theme';
+import {
+  EditionCard,
+  EditionSkeleton,
+  editionRows,
+  LineSkeleton,
+  Section,
+  SectionError,
+  SubjectsSkeleton,
+  SummarySkeleton,
+} from './book-details/parts';
+import { useBookDetails } from './book-details/useBookDetails';
 
-/** BookDetails screen. Placeholder: the screen is built in #144. */
-export function BookDetailsScreen({ route }: RootScreenProps<'BookDetails'>) {
+/** The shelf under the large cover: wider than the cover on each side. */
+const shelfWidth = covers.large.width + 2 * (spacing.xxl + spacing.xl);
+
+/**
+ * Book details: the snapshot of the previous screen at once (cover, title, author, rating, year),
+ * then the summary and subjects of the work, and the details of one edition. Each part loads on
+ * its own, with its own placeholder and its own retry.
+ */
+export function BookDetailsScreen({
+  route,
+  navigation,
+}: RootScreenProps<'BookDetails'>) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
+  const { workId, snapshot } = route.params;
+  const details = useBookDetails(snapshot);
+  const { book, work } = details;
+
+  const notFound = work.status === 'error' && work.error?.kind === 'not-found';
+  const workUnreachable =
+    work.status === 'error' && work.error?.isUnreachable === true;
+
+  const retryAll = () => {
+    work.retry();
+    if (details.edition.status === 'error') details.edition.retry();
+  };
+
   return (
     <View layout={{ flex: 1 }} style={{ background: theme.background }}>
       <AppBar insetTop={insets.top}>
         <AppBarBackButton icon={icons.back} />
+        <AppBarAction>
+          <FavoriteButton book={book} />
+        </AppBarAction>
       </AppBar>
-      <ScreenHeader
-        title={route.params.snapshot.title}
-        subtitle="Placeholder, built in #144."
-      />
+      {notFound ? (
+        <EmptyState layout={{ paddingBottom: insets.bottom }}>
+          <EmptyStateTitle>Book not found</EmptyStateTitle>
+          <EmptyStateDescription>
+            Open Library has no record of this book any more. It may have been
+            merged with another one or removed.
+          </EmptyStateDescription>
+          <EmptyStateActions>
+            <Button
+              onPress={() => navigation.goBack()}
+              layout={{ paddingHorizontal: spacing.xl }}
+            >
+              <ButtonText>Go back</ButtonText>
+            </Button>
+          </EmptyStateActions>
+        </EmptyState>
+      ) : (
+        <ScrollView layout={{ flex: 1 }} contentInsetAdjustmentBehavior="never">
+          <ScrollViewContent
+            layout={{
+              flexDirection: 'column',
+              paddingHorizontal: spacing.screen,
+              paddingTop: spacing.xl,
+              paddingBottom: insets.bottom + spacing.xxl,
+              gap: spacing.xl,
+            }}
+          >
+            <View layout={{ flexDirection: 'column', alignItems: 'center' }}>
+              <BookCover
+                workId={workId}
+                title={book.title}
+                author={book.author}
+                size="large"
+                onShelf
+              />
+              <Shelf layout={{ alignSelf: 'center', width: shelfWidth }} />
+            </View>
+
+            <Heading details={details} navigation={navigation} />
+
+            {workUnreachable ? (
+              <NetworkError
+                onRetry={retryAll}
+                layout={{
+                  flex: 0,
+                  paddingHorizontal: 0,
+                  paddingVertical: spacing.xl,
+                }}
+              />
+            ) : (
+              <>
+                <WorkSections details={details} navigation={navigation} />
+                <EditionSection details={details} />
+              </>
+            )}
+          </ScrollViewContent>
+        </ScrollView>
+      )}
     </View>
+  );
+}
+
+type Details = ReturnType<typeof useBookDetails>;
+type Navigation = RootScreenProps<'BookDetails'>['navigation'];
+
+/** Title, author link, rating and first publication year. */
+function Heading({
+  details,
+  navigation,
+}: {
+  details: Details;
+  navigation: Navigation;
+}) {
+  const { book, author, rating, year } = details;
+  const authorId = book.authorId;
+  const caption = typography.secondary;
+  return (
+    <View layout={{ flexDirection: 'column', gap: spacing.xs }}>
+      <View layout={{ flexDirection: 'column', gap: spacing.xxs }}>
+        <Title size="medium">{book.title}</Title>
+        {author.status === 'loading' && (
+          <AuthorLine>
+            <LineSkeleton
+              fontSize={typography.bodyStrong.fontSize}
+              width="45%"
+            />
+          </AuthorLine>
+        )}
+        {author.status === 'ready' &&
+          author.value !== undefined &&
+          (authorId !== undefined ? (
+            <Button
+              variant="link"
+              color="accent"
+              size="small"
+              onPress={() =>
+                navigation.push('AuthorProfile', {
+                  authorId,
+                  name: author.value,
+                })
+              }
+              layout={{ alignSelf: 'flex-start' }}
+            >
+              <ButtonText>{author.value}</ButtonText>
+              <ButtonIcon source={icons.chevronForward} />
+            </Button>
+          ) : (
+            // No author id yet: the name, without the link.
+            <AuthorLine>
+              <Text variant="strong" color="accent">
+                {author.value}
+              </Text>
+            </AuthorLine>
+          ))}
+      </View>
+      <View layout={{ flexDirection: 'column', gap: spacing.sm }}>
+        {rating.status === 'loading' && (
+          <LineSkeleton fontSize={caption.fontSize} width="40%" />
+        )}
+        {rating.status === 'ready' && rating.value !== undefined && (
+          <RatingLine
+            average={rating.value?.average}
+            count={rating.value?.count}
+          />
+        )}
+        {year.status === 'loading' && (
+          <LineSkeleton fontSize={caption.fontSize} width="50%" />
+        )}
+        {year.status === 'ready' && year.value !== undefined && (
+          <Text variant="secondary">{firstPublishedLine(year.value)!}</Text>
+        )}
+      </View>
+    </View>
+  );
+}
+
+/** A row as tall as the author link, for its placeholder and its plain-text form. */
+function AuthorLine({ children }: { children: ReactNode }) {
+  return (
+    <View
+      layout={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        minHeight: sizes.hitTarget,
+      }}
+    >
+      {children}
+    </View>
+  );
+}
+
+/** Summary and subjects, from `/works/{workId}.json`. */
+function WorkSections({
+  details,
+  navigation,
+}: {
+  details: Details;
+  navigation: Navigation;
+}) {
+  const { work, subjects } = details;
+  if (work.status === 'loading' || work.status === 'idle') {
+    return (
+      <>
+        <Section title="Summary">
+          <SummarySkeleton />
+        </Section>
+        <Section title="Subjects">
+          <SubjectsSkeleton />
+        </Section>
+      </>
+    );
+  }
+  if (work.status === 'error') {
+    return (
+      <SectionError
+        message="The summary and the subjects of this book could not be loaded."
+        onRetry={work.retry}
+      />
+    );
+  }
+  const description = work.data?.description;
+  return (
+    <>
+      {description !== undefined && (
+        <Section title="Summary">
+          <Text>{description}</Text>
+        </Section>
+      )}
+      {subjects.length > 0 && (
+        <Section title="Subjects">
+          <View
+            layout={{
+              flexDirection: 'row',
+              flexWrap: 'wrap',
+              gap: spacing.sm,
+            }}
+          >
+            {subjects.map((subject) => (
+              <Chip
+                key={subject}
+                label={subject}
+                variant="filled"
+                size="big"
+                onPress={() =>
+                  navigation.push('Subject', {
+                    label: subject,
+                    subject: subject.toLowerCase(),
+                  })
+                }
+              />
+            ))}
+          </View>
+        </Section>
+      )}
+    </>
+  );
+}
+
+const editionCaption =
+  'These details describe this edition, not the work as a whole.';
+
+/** One edition: its own placeholder and its own retry. Hidden when there is nothing to show. */
+function EditionSection({ details }: { details: Details }) {
+  const { edition } = details;
+  if (edition.status === 'loading') {
+    return (
+      <Section title="One edition" caption={editionCaption}>
+        <EditionSkeleton />
+      </Section>
+    );
+  }
+  if (edition.status === 'error') {
+    return (
+      <Section title="One edition">
+        <SectionError
+          message={
+            edition.error.isUnreachable
+              ? "Open Library can't be reached right now, so the edition details could not be loaded."
+              : 'The edition details could not be loaded.'
+          }
+          onRetry={edition.retry}
+        />
+      </Section>
+    );
+  }
+  const rows = edition.value === undefined ? [] : editionRows(edition.value);
+  if (rows.length === 0) return null;
+  return (
+    <Section title="One edition" caption={editionCaption}>
+      <EditionCard rows={rows} />
+    </Section>
   );
 }
