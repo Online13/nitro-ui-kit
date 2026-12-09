@@ -1,18 +1,169 @@
-import { useSafeAreaInsets, View } from 'nitro-ui-renderer';
+import {
+  ScrollView,
+  ScrollViewContent,
+  useSafeAreaInsets,
+  View,
+  type LayoutLength,
+} from 'nitro-ui-renderer';
+import { BookCover } from '../components/BookCover';
+import { FavoriteButton } from '../components/FavoriteButton';
 import { ScreenHeader } from '../components/ScreenHeader';
-import type { TabScreenProps } from '../navigation';
-import { spacing, useTheme } from '../theme/theme';
+import { Button, ButtonText } from '../components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardMedia,
+  CardOverlay,
+  CardTitle,
+} from '../components/ui/card';
+import {
+  EmptyState,
+  EmptyStateActions,
+  EmptyStateDescription,
+  EmptyStateMedia,
+  EmptyStateTitle,
+} from '../components/ui/empty-state';
+import { Icon } from '../components/ui/icon';
+import { formatCount } from '../data/format';
+import type { BookSnapshot } from '../data/types';
+import { icons } from '../icons';
+import { useRootNavigation, type TabScreenProps } from '../navigation';
+import { useFavorites } from '../storage';
+import { covers, sizes, spacing, useTheme } from '../theme/theme';
 
-/** Favorites tab. Placeholder: the screen is built in #146. */
-export function FavoritesScreen(_props: TabScreenProps<'Favorites'>) {
+/** Columns of the grid. */
+const COLUMNS = 3;
+
+/**
+ * Width of one grid cell, a share of the grid width. Rounded down, so the cells of a row never add
+ * up to more than 100% and wrap to a new row too early.
+ */
+const CELL_WIDTH: LayoutLength = `${Math.floor(100_000 / COLUMNS) / 1000}%`;
+
+/** Half the space between two columns: each cell pads both sides by it. */
+const HALF_GAP = spacing.sm;
+
+/** "5 books saved on this device", "1 book saved on this device". */
+function countLine(count: number): string {
+  return `${formatCount(count)} ${count === 1 ? 'book' : 'books'} saved on this device`;
+}
+
+/**
+ * Favorites tab: the books saved on the device, in a three-column grid, most recently added first.
+ * It reads the local store only, so it works offline. `useFavorites()` reads the storage
+ * synchronously before the first render, so the grid never shows a partial list.
+ */
+export function FavoritesScreen({ navigation }: TabScreenProps<'Favorites'>) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
+  const favorites = useFavorites();
+
+  if (favorites.length === 0) {
+    return (
+      <View
+        layout={{
+          flex: 1,
+          paddingTop: insets.top + spacing.lg,
+          paddingBottom: insets.bottom,
+        }}
+        style={{ background: theme.background }}
+      >
+        <ScreenHeader title="Favorites" />
+        <EmptyState>
+          <EmptyStateMedia layout={{ marginBottom: spacing.lg }}>
+            <Icon source={icons.heart} size={sizes.iconLarge} />
+          </EmptyStateMedia>
+          <EmptyStateTitle>No favorites yet</EmptyStateTitle>
+          <EmptyStateDescription>
+            Tap the heart on a book to save it here. Your favorites stay on this
+            device.
+          </EmptyStateDescription>
+          <EmptyStateActions>
+            <Button
+              onPress={() => navigation.jumpTo('Discover')}
+              layout={{ paddingHorizontal: spacing.xl }}
+            >
+              <ButtonText>Discover books</ButtonText>
+            </Button>
+          </EmptyStateActions>
+        </EmptyState>
+      </View>
+    );
+  }
+
   return (
-    <View
-      layout={{ flex: 1, paddingTop: insets.top + spacing.lg }}
+    <ScrollView
+      layout={{ flex: 1 }}
       style={{ background: theme.background }}
+      contentInsetAdjustmentBehavior="never"
     >
-      <ScreenHeader title="Favorites" subtitle="Placeholder, built in #146." />
-    </View>
+      <ScrollViewContent
+        layout={{
+          paddingTop: insets.top + spacing.lg,
+          paddingBottom: insets.bottom + spacing.xl,
+        }}
+      >
+        <ScreenHeader
+          title="Favorites"
+          subtitle={countLine(favorites.length)}
+        />
+        <View
+          layout={{
+            flexDirection: 'row',
+            flexWrap: 'wrap',
+            rowGap: spacing.lg,
+            marginTop: spacing.xl,
+            paddingHorizontal: spacing.screen - HALF_GAP,
+          }}
+        >
+          {favorites.map((book) => (
+            <FavoriteTile key={book.workId} book={book} />
+          ))}
+        </View>
+      </ScrollViewContent>
+    </ScrollView>
+  );
+}
+
+/** One saved book: the cover with the heart over it, then the title and the author. */
+function FavoriteTile({ book }: { book: BookSnapshot }) {
+  const rootNavigation = useRootNavigation();
+  return (
+    <Card
+      onPress={() =>
+        rootNavigation.push('BookDetails', {
+          workId: book.workId,
+          snapshot: book,
+        })
+      }
+      layout={{ width: CELL_WIDTH, paddingHorizontal: HALF_GAP }}
+    >
+      <CardMedia style={{ cornerRadius: covers.radius }}>
+        <BookCover
+          workId={book.workId}
+          title={book.title}
+          size="medium"
+          layout={{
+            width: '100%',
+            height: undefined,
+            aspectRatio: covers.medium.width / covers.medium.height,
+          }}
+        />
+        <CardOverlay>
+          <FavoriteButton book={book} variant="overlay" />
+        </CardOverlay>
+      </CardMedia>
+      <CardContent>
+        <CardTitle numberOfLines={1} ellipsizeMode="tail">
+          {book.title}
+        </CardTitle>
+        {book.author !== undefined && book.author !== '' && (
+          <CardDescription numberOfLines={1} ellipsizeMode="tail">
+            {book.author}
+          </CardDescription>
+        )}
+      </CardContent>
+    </Card>
   );
 }
