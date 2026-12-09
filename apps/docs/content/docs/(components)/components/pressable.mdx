@@ -7,10 +7,11 @@ description: The base of anything tappable, with press feedback and a disabled s
   <div className="kit-body" data-align="center">
     <div className="kit-touch-area kit-pressable-demo">
       <div
-        className="kit-pressable kit-pressable-demo-tile"
+        className="kit-pressable kit-surface kit-row kit-pressable-demo-card"
+        data-gap="md"
         data-demo-press="1"
       >
-        <span className="kit-pressable-cover" />
+        <span className="kit-pressable-cover" data-size="small" />
         <div className="kit-stack" data-gap="xxs">
           <span className="kit-type-body-strong">Middlemarch</span>
           <span className="kit-type-secondary" data-text-color="secondary">
@@ -18,18 +19,24 @@ description: The base of anything tappable, with press feedback and a disabled s
           </span>
         </div>
       </div>
-      <div
-        className="kit-pressable kit-pressable-demo-tile"
+      <span
+        className="kit-pressable kit-pressable-cover kit-pressable-demo-avatar"
+        data-cover="2"
         data-demo-press="2"
+      />
+      <span
+        className="kit-pressable kit-pressable-demo-pill kit-type-body-strong"
+        data-demo-press="3"
       >
-        <span className="kit-pressable-cover" data-cover="2" />
-        <div className="kit-stack" data-gap="xxs">
-          <span className="kit-type-body-strong">Persuasion</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Jane Austen
-          </span>
-        </div>
-      </div>
+        Follow
+      </span>
+      <span
+        className="kit-pressable kit-type-body-strong"
+        data-text-color="accent"
+        data-demo-press="4"
+      >
+        See all
+      </span>
       <span className="kit-touch" aria-hidden />
     </div>
   </div>

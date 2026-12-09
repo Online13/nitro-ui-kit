@@ -15,8 +15,9 @@ export interface PhonePreviewProps {
   view?: 'top' | 'bottom' | 'full';
   /**
    * `phone` (default) draws the phone frame. `none` draws the mockup alone, centered, at full size,
-   * on the card of the preview and with no screen background: for the top preview of a component
-   * page. It starts in the color scheme of the site. `view` and `align` do not apply to it.
+   * with no phone, on the screen background that fills the card under the toolbar: for the top
+   * preview of a component page. It starts in the color scheme of the site. `view` and `align` do
+   * not apply to it.
    */
   frame?: 'phone' | 'none';
   /** Where the content sits in the visible part of the screen. Default: `start`, `end` for `bottom`. */
@@ -65,7 +66,8 @@ function Preview({
     siteScheme,
     () => 'light',
   );
-  // Without a phone the mockup sits on the card of the site: it starts in the scheme of the site.
+  // Without a phone the screen background fills the card of the site: it starts in the scheme of
+  // the site.
   const scheme = chosen ?? (frame === 'none' ? site : 'light');
 
   return (
