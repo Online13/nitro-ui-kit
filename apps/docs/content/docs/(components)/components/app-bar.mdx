@@ -3,102 +3,43 @@ title: AppBar
 description: The top bar of a screen, with a back button, a title and actions.
 ---
 
-<PhonePreview>
-  <div className="kit-body">
-    <span className="kit-type-caption" data-text-color="secondary">
-      Medium title and one action
-    </span>
-  </div>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Library</span>
-    <div className="kit-app-bar-action">
-      <span className="kit-icon-button">
-        <span className="kit-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
-          </svg>
+<PhonePreview frame="none">
+  <div className="kit-body" data-align="center">
+    <div className="kit-touch-area kit-app-bar-demo">
+      <div className="kit-app-bar" data-background="surface">
+        <span className="kit-icon-button" data-demo-press="1">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+            </svg>
+          </span>
         </span>
-      </span>
-    </div>
-  </div>
-  <div className="kit-body">
-    <span className="kit-type-caption" data-text-color="secondary">
-      Back button, centered title and one action
-    </span>
-  </div>
-  <div className="kit-app-bar">
-    <span className="kit-icon-button">
-      <span className="kit-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
-        </svg>
-      </span>
-    </span>
-    <span className="kit-app-bar-title kit-type-heading" data-centered>
-      Details
-    </span>
-    <div className="kit-app-bar-action">
-      <span className="kit-icon-button">
-        <span className="kit-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
-          </svg>
+        <span className="kit-app-bar-title kit-type-heading" data-centered>
+          Middlemarch
         </span>
-      </span>
-    </div>
-  </div>
-  <div className="kit-body">
-    <span className="kit-type-caption" data-text-color="secondary">
-      Back button and one action, no title
-    </span>
-  </div>
-  <div className="kit-app-bar">
-    <span className="kit-icon-button">
-      <span className="kit-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
-        </svg>
-      </span>
-    </span>
-    <div className="kit-app-bar-action">
-      <span className="kit-icon-button">
-        <span className="kit-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
-          </svg>
-        </span>
-      </span>
-    </div>
-  </div>
-  <div className="kit-body">
-    <span className="kit-type-caption" data-text-color="secondary">
-      Surface background, medium title, two actions with a gap
-    </span>
-  </div>
-  <div className="kit-app-bar" data-background="surface">
-    <span className="kit-icon-button">
-      <span className="kit-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
-        </svg>
-      </span>
-    </span>
-    <span className="kit-app-bar-title kit-type-title">Edit profile</span>
-    <div className="kit-app-bar-action" data-gap="sm">
-      <span className="kit-icon-button">
-        <span className="kit-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
-          </svg>
-        </span>
-      </span>
-      <span className="kit-icon-button">
-        <span className="kit-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
-          </svg>
-        </span>
-      </span>
+        <div className="kit-app-bar-action">
+          <span className="kit-icon-button">
+            <span className="kit-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
+              </svg>
+            </span>
+          </span>
+        </div>
+      </div>
+      <div className="kit-app-bar" data-background="surface">
+        <span className="kit-app-bar-title kit-type-title">Library</span>
+        <div className="kit-app-bar-action">
+          <span className="kit-icon-button" data-demo-press="2">
+            <span className="kit-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+              </svg>
+            </span>
+          </span>
+        </div>
+      </div>
+      <span className="kit-touch" aria-hidden />
     </div>
   </div>
 </PhonePreview>
@@ -148,28 +89,6 @@ function LibraryBar({ onReload }: { onReload: () => void }) {
 
 `icons` holds one `IconSource` per icon, picked per platform. See [Icon](/docs/components/icon#usage).
 
-### Safe area
-
-`AppBar` does not read the safe area. The screen passes the top inset in `insetTop`, for example `useSafeAreaInsets().top`, and `AppBar` adds it as top padding. The minimum height is `sizes.hitTarget + insetTop`, so the bar row stays `sizes.hitTarget` high below the inset. A `layout.paddingTop` or `layout.minHeight` replaces these defaults.
-
-### Back button
-
-`AppBarBackButton` calls `navigation.goBack()` (`useNavigation()` of `nitro-ui-navigation`) when you pass no `onPress`. With an `onPress`, it does not use the navigation, so it also works outside a navigator.
-
-Its default icon is the `chevron.backward` SF Symbol on iOS. The kit ships no image, so Android has no default: without `icon`, the button renders nothing on Android, and development builds log one warning. Pass an `icon` that works on both platforms:
-
-```tsx
-<AppBar insetTop={top}>
-  <AppBarBackButton icon={icons.back} />
-  <AppBarTitle centered>Details</AppBarTitle>
-  <AppBarAction>
-    <IconButton icon={icons.share} onPress={share} />
-  </AppBarAction>
-</AppBar>
-```
-
-`centered` centers the title in the space left between the back button and the actions, not on the screen.
-
 ### Styling the parts
 
 ```tsx
@@ -187,6 +106,284 @@ Its default icon is the `chevron.backward` SF Symbol on iOS. The kit ships no im
     <IconButton icon={icons.share} onPress={share} />
   </AppBarAction>
 </AppBar>
+```
+
+## Use cases
+
+### Bar with back and title
+
+`AppBarBackButton` calls `navigation.goBack()` (`useNavigation()` of `nitro-ui-navigation`) when you pass no `onPress`. With an `onPress`, it does not use the navigation, so it also works outside a navigator.
+
+Its default icon is the `chevron.backward` SF Symbol on iOS. The kit ships no image, so Android has no default: without `icon`, the button renders nothing on Android, and development builds log one warning. Pass an `icon` that works on both platforms.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+    <span className="kit-app-bar-title kit-type-heading">Reading history</span>
+  </div>
+  <div className="kit-body" data-gap="sm">
+    <span className="kit-type-heading">2026</span>
+    <div className="kit-item-group">
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <span className="kit-item-image" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Middlemarch</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Finished in November
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <span className="kit-item-image" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Moby-Dick</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Finished in August
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <span className="kit-item-image" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Frankenstein</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Finished in March
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<AppBar insetTop={insets.top}>
+  <AppBarBackButton icon={icons.back} />
+  <AppBarTitle>Reading history</AppBarTitle>
+</AppBar>
+```
+
+### Centered title
+
+`centered` centers the title in the space left between the back button and the actions, not on the screen. With a back button and one action, both `sizes.hitTarget` wide, that space is in the middle of the screen.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+    <span className="kit-app-bar-title kit-type-heading" data-centered>
+      Details
+    </span>
+    <div className="kit-app-bar-action">
+      <span className="kit-icon-button">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
+          </svg>
+        </span>
+      </span>
+    </div>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-stack" data-gap="xs">
+      <span className="kit-type-large-title">Middlemarch</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        George Eliot, 1871
+      </span>
+    </div>
+    <div className="kit-row">
+      <span className="kit-chip">Classic</span>
+      <span className="kit-chip">Novel</span>
+    </div>
+    <span>
+      In a small English town, Dorothea Brooke marries for her ideals and learns
+      what they cost. Around her, a young doctor, a banker and their neighbors
+      make their own choices.
+    </span>
+  </div>
+</PhonePreview>
+
+```tsx
+<AppBar insetTop={insets.top}>
+  <AppBarBackButton icon={icons.back} />
+  <AppBarTitle centered>Details</AppBarTitle>
+  <AppBarAction>
+    <IconButton icon={icons.share} onPress={share} />
+  </AppBarAction>
+</AppBar>
+```
+
+### Bar with actions
+
+`AppBarAction` holds the actions at the end of the bar, usually `IconButton`s. It has no gap: set `layout.gap` for more than one action.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+    <span className="kit-app-bar-title kit-type-heading">Summer reads</span>
+    <div className="kit-app-bar-action" data-gap="sm">
+      <span className="kit-icon-button">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+          </svg>
+        </span>
+      </span>
+      <span className="kit-icon-button">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
+          </svg>
+        </span>
+      </span>
+    </div>
+  </div>
+  <div className="kit-body" data-gap="sm">
+    <span className="kit-type-secondary" data-text-color="secondary">
+      3 books
+    </span>
+    <div className="kit-item-group">
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <span className="kit-item-image" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Persuasion</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Jane Austen
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <span className="kit-item-image" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Great Expectations</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Charles Dickens
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <span className="kit-item-image" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Middlemarch</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            George Eliot
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<AppBar insetTop={insets.top}>
+  <AppBarBackButton icon={icons.back} />
+  <AppBarTitle>Summer reads</AppBarTitle>
+  <AppBarAction layout={{ gap: spacing.sm }}>
+    <IconButton icon={icons.add} onPress={addBook} />
+    <IconButton icon={icons.share} onPress={shareList} />
+  </AppBarAction>
+</AppBar>
+```
+
+### Safe area with `insetTop`
+
+`AppBar` does not read the safe area. The screen passes the top inset in `insetTop`, for example `useSafeAreaInsets().top`, and `AppBar` adds it as top padding. The minimum height is `sizes.hitTarget + insetTop`, so the bar row stays `sizes.hitTarget` high below the inset. A `layout.paddingTop` or `layout.minHeight` replaces these defaults.
+
+The inset is inside the bar: a background on the bar also fills the area under the status bar.
+
+<PhonePreview>
+  <div className="kit-app-bar" data-background="surface" data-inset-top>
+    <span className="kit-app-bar-title kit-type-title">Library</span>
+    <div className="kit-app-bar-action">
+      <span className="kit-icon-button">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+          </svg>
+        </span>
+      </span>
+    </div>
+  </div>
+  <div className="kit-body" data-gap="sm">
+    <div className="kit-item-group">
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <span className="kit-item-image" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Persuasion</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Jane Austen
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <span className="kit-item-image" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Moby-Dick</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Herman Melville
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <span className="kit-item-image" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Frankenstein</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Mary Shelley
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function LibraryBar({ onAdd }: { onAdd: () => void }) {
+  const insets = useSafeAreaInsets();
+  const theme = useTheme();
+  return (
+    <AppBar insetTop={insets.top} style={{ background: theme.surface }}>
+      <AppBarTitle size="medium">Library</AppBarTitle>
+      <AppBarAction>
+        <IconButton icon={icons.add} onPress={onAdd} />
+      </AppBarAction>
+    </AppBar>
+  );
+}
 ```
 
 ## Props

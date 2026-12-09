@@ -946,6 +946,166 @@
   gap: var(--kit-spacing-sm);
 }
 
+/*
+ * `data-inset-top`: `insetTop={insets.top}`, the iPhone 15 top inset (59), as top padding. The bar
+ * starts at the top of the screen, under the status bar of the preview, which is drawn over it.
+ */
+.kit-app-bar[data-inset-top] {
+  min-height: calc(var(--kit-size-hit-target) + 59px);
+  margin-top: -59px;
+  padding-top: 59px;
+}
+
+/*
+ * Top preview of the AppBar page: two bars, as wide as the phone screen (393), on a `surface`
+ * background that shows their bounds. A `kit-touch` taps the back button of the first bar
+ * (`data-demo-press="1"`), then the action of the second (`data-demo-press="2"`). Both are
+ * `IconButton`s, built on `Pressable`: while pressed, they scale to `motion.pressScale` in
+ * `motion.press`, ease-out. The title does not react to touch. The button centers are known
+ * from the box: `spacing.md` and half a `sizes.hitTarget` from the edges, and the second bar
+ * starts a `spacing.xl` gap below the first.
+ *
+ * The loop lasts 6.4 seconds. In seconds: the indicator fades in (0.32 to 0.64), glides onto
+ * the back button (to 1.22), presses (1.28), releases (1.6), glides onto the action (1.92 to
+ * 2.94), presses (3.04), releases (3.36) and fades out (3.68 to 4.16). A press is `motion.press`
+ * (0.15, 2.34375% of the loop).
+ */
+.kit-app-bar-demo {
+  --kit-app-bar-demo-loop: 6.4s;
+  --kit-app-bar-demo-edge: calc(
+    var(--kit-spacing-md) + var(--kit-size-hit-target) / 2
+  );
+  --kit-app-bar-demo-row-1: calc(var(--kit-size-hit-target) / 2);
+  --kit-app-bar-demo-row-2: calc(
+    var(--kit-size-hit-target) * 1.5 + var(--kit-spacing-xl)
+  );
+  display: flex;
+  flex-direction: column;
+  gap: var(--kit-spacing-xl);
+  width: 393px;
+  max-width: 100%;
+}
+
+/* The corners are not part of the bar: they round the strip of `surface` in the preview. */
+.kit-app-bar-demo > .kit-app-bar {
+  border-radius: var(--kit-radius-md);
+}
+
+.kit-app-bar-demo [data-demo-press='1'] {
+  animation: kit-app-bar-demo-press-1 var(--kit-app-bar-demo-loop) infinite;
+}
+.kit-app-bar-demo [data-demo-press='2'] {
+  animation: kit-app-bar-demo-press-2 var(--kit-app-bar-demo-loop) infinite;
+}
+.kit-app-bar-demo > .kit-touch {
+  animation:
+    kit-app-bar-demo-touch var(--kit-app-bar-demo-loop) infinite,
+    kit-app-bar-demo-touch-press var(--kit-app-bar-demo-loop) infinite;
+}
+
+@keyframes kit-app-bar-demo-press-1 {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.34375%,
+  25% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  27.34375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-app-bar-demo-press-2 {
+  0%,
+  47.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  49.84375%,
+  52.5% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  54.84375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-app-bar-demo-touch {
+  0%,
+  5% {
+    left: calc(var(--kit-app-bar-demo-edge) + 24px);
+    top: calc(var(--kit-app-bar-demo-row-1) + 28px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    left: calc(var(--kit-app-bar-demo-edge) + 24px);
+    top: calc(var(--kit-app-bar-demo-row-1) + 28px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  19%,
+  30% {
+    left: var(--kit-app-bar-demo-edge);
+    top: var(--kit-app-bar-demo-row-1);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  46%,
+  57.5% {
+    left: calc(100% - var(--kit-app-bar-demo-edge));
+    top: var(--kit-app-bar-demo-row-2);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  65%,
+  100% {
+    left: calc(100% - var(--kit-app-bar-demo-edge) - 10px);
+    top: calc(var(--kit-app-bar-demo-row-2) + 14px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-app-bar-demo-touch-press {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.34375%,
+  25% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  27.34375%,
+  47.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  49.84375%,
+  52.5% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  54.84375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-app-bar-demo [data-demo-press] {
+    animation: none;
+  }
+}
+
 /* ---------- Chip ---------- */
 
 /* Unselected: no background, `border` border, `primary` label. `data-selected`: the selected look. */
