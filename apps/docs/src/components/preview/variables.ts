@@ -6,6 +6,7 @@ import {
   palette,
   paletteColor,
   radius,
+  radiusControl,
   sizes,
   spacing,
   typography,
@@ -33,7 +34,8 @@ function paletteVariables(): Record<string, string> {
  *
  * - `--kit-palette-<entry>`: `--kit-palette-gray-900`
  * - `--kit-color-<token>`: `--kit-color-on-primary`
- * - `--kit-spacing-<key>`, `--kit-radius-<key>`, `--kit-size-<key>`: in px
+ * - `--kit-spacing-<key>`, `--kit-radius-<key>`, `--kit-size-<key>`: in px. `--kit-radius-control` is
+ *   what `radius.control(height)` returns in the kit, for every height.
  * - `--kit-opacity-<key>`: a number, `--kit-opacity-disabled`
  * - `--kit-motion-<key>`: a number, `--kit-motion-pulse` (seconds: `calc(var(--kit-motion-pulse) * 1s)`)
  * - `--kit-type-<variant>-size`, `-line`, `-weight`
@@ -48,6 +50,8 @@ export function previewVariables(scheme: Scheme): Record<string, string> {
     variables[`--kit-spacing-${key}`] = `${value}px`;
   for (const [key, value] of Object.entries(radius))
     variables[`--kit-radius-${key}`] = `${value}px`;
+  // `radius.control(height)`: the kit returns the same corner for every height.
+  variables['--kit-radius-control'] = `${radiusControl}px`;
   for (const [key, value] of Object.entries(sizes))
     variables[`--kit-size-${kebab(key)}`] = `${value}px`;
   for (const [key, value] of Object.entries(opacity))

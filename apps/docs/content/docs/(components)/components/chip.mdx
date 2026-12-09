@@ -1,6 +1,6 @@
 ---
 title: Chip
-description: Compact tag, filter or selectable option.
+description: Compact tag, filter or selectable option, with an optional remove action.
 ---
 
 <PhonePreview frame="none">
@@ -28,7 +28,9 @@ description: Compact tag, filter or selectable option.
 npx nui-kit add chip
 ```
 
-Also copies: `pressable`, `text`, `base-text`.
+Also copies: `pressable`, `text`, `base-text`, `icon`.
+
+It also installs the npm package `nitro-ui-core`, when your app does not list it yet.
 
 ## Usage
 
@@ -55,6 +57,23 @@ export function NatureFilter() {
 ```
 
 For a single choice among several chips, use [ChipGroup](/docs/components/chip-group).
+
+`variant` sets the look when the chip is not selected: `outline`, with no background, or `filled`, with a `surface` background. Both have a `border` border. The selected look is the same for both: `text` background and border, `inverse` label.
+
+`size` sets the vertical padding, and so the height:
+
+| `size`   | Vertical padding  | Height |
+| -------- | ----------------- | ------ |
+| `normal` | `spacing.sm` (8)  | 40     |
+| `big`    | `spacing.md` (12) | 48     |
+
+The height is the `bodyStrong` line (22), the padding and the `sizes.hairline` border. The horizontal padding is `spacing.lg`. Corners are `radius.control(height)`, with the `continuous` curve: 12 in the kit theme. Return `height / 2` from `radius.control` in your theme to make every chip a pill. See [Radius](/docs/foundations/radius).
+
+With `onRemove`, a close icon shows after the label, in its own press area, and pressing it calls `onRemove`. A chip can have both `onPress` and `onRemove`.
+
+```tsx
+<Chip label="French" onRemove={() => setLanguage(null)} />
+```
 
 ## Use cases
 
@@ -209,16 +228,215 @@ export function BookTags({ tags }: { tags: string[] }) {
 }
 ```
 
+### Remove action
+
+`onRemove` adds a close icon after the label. Here, each active filter of a search is a chip that removes its filter.
+
+The close icon is 16 points (`sizes.icon - spacing.sm`), in the label color. Its press area is a square as high as the inside of the chip, 38 points for `normal` and 46 for `big`: it replaces the vertical and trailing padding, so the chip keeps its height. The default icon is the `xmark` SF Symbol on iOS. The kit ships no image, so on Android, pass `removeIcon`: without it, the chip shows no close icon, and warns once in development builds.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+    <span className="kit-app-bar-title kit-type-heading">Search</span>
+  </div>
+  <div className="kit-body">
+    <div className="kit-input">
+      <div className="kit-input-field">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+          </svg>
+        </span>
+        <span className="kit-input-text kit-type-body">space</span>
+      </div>
+    </div>
+    <div className="kit-row" data-wrap>
+      <span className="kit-chip" data-removable>
+        <span className="kit-type-body-strong">Science fiction</span>
+        <span className="kit-chip-remove">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+            </svg>
+          </span>
+        </span>
+      </span>
+      <span className="kit-chip" data-removable>
+        <span className="kit-type-body-strong">French</span>
+        <span className="kit-chip-remove">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+            </svg>
+          </span>
+        </span>
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <span className="kit-item-image" data-cover="4" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">From the Earth to the Moon</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Jules Verne
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <span className="kit-item-image" data-cover="2" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Little Prince</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Antoine de Saint-Exupéry
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+type Filter = { id: string; label: string };
+
+function ActiveFilters({
+  filters,
+  onRemove,
+}: {
+  filters: Filter[];
+  onRemove: (id: string) => void;
+}) {
+  return (
+    <View layout={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+      {filters.map((filter) => (
+        <Chip
+          key={filter.id}
+          label={filter.label}
+          onRemove={() => onRemove(filter.id)}
+          removeIcon={icons.close}
+        />
+      ))}
+    </View>
+  );
+}
+```
+
+`icons.close` is an `IconSource` picked per platform. See [Icon](/docs/components/icon#usage).
+
+### Filled look and big size
+
+`variant="filled"` gives the chip a `surface` background, and `size="big"` makes it 48 points high. Here, the subjects of a book, each a chip that opens the books of its subject.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-stack" data-gap="xs">
+      <span className="kit-type-large-title">Dune</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Frank Herbert, 1965
+      </span>
+    </div>
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-heading">Subjects</span>
+      <div className="kit-row" data-wrap>
+        <span
+          className="kit-chip"
+          data-variant="filled"
+          data-size="big"
+          data-pressable
+        >
+          <span className="kit-type-body-strong">Science fiction</span>
+        </span>
+        <span
+          className="kit-chip"
+          data-variant="filled"
+          data-size="big"
+          data-pressable
+        >
+          <span className="kit-type-body-strong">Desert</span>
+        </span>
+        <span
+          className="kit-chip"
+          data-variant="filled"
+          data-size="big"
+          data-pressable
+        >
+          <span className="kit-type-body-strong">Politics</span>
+        </span>
+        <span
+          className="kit-chip"
+          data-variant="filled"
+          data-size="big"
+          data-pressable
+        >
+          <span className="kit-type-body-strong">Ecology</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function Subjects({
+  subjects,
+  onOpen,
+}: {
+  subjects: string[];
+  onOpen: (subject: string) => void;
+}) {
+  return (
+    <View layout={{ gap: spacing.sm }}>
+      <Title>Subjects</Title>
+      <View
+        layout={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}
+      >
+        {subjects.map((subject) => (
+          <Chip
+            key={subject}
+            label={subject}
+            variant="filled"
+            size="big"
+            onPress={() => onOpen(subject)}
+          />
+        ))}
+      </View>
+    </View>
+  );
+}
+```
+
 ## Props
 
-| Prop       | Type         | Default  | Description                                                                                                                |
-| ---------- | ------------ | -------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `label`    | `string`     | Required | The text of the chip, in the `Text` `strong` variant.                                                                      |
-| `selected` | `boolean`    | `false`  | Selected look: `text` background and border, `inverse` label. Unselected: no background, `border` border, `primary` label. |
-| `onPress`  | `() => void` | None     | Called when the chip is pressed. Without it, the chip does not handle presses and shows no press feedback.                 |
+| Prop         | Type                    | Default                  | Description                                                                                                                     |
+| ------------ | ----------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| `label`      | `string`                | Required                 | The text of the chip, in the `Text` `strong` variant.                                                                           |
+| `selected`   | `boolean`               | `false`                  | Selected look: `text` background and border, `inverse` label. Unselected: the `variant` look, `border` border, `primary` label. |
+| `onPress`    | `() => void`            | None                     | Called when the chip is pressed. Without it, the chip does not handle presses and shows no press feedback.                      |
+| `onRemove`   | `() => void`            | None                     | Set: a close icon shows after the label, in its own press area, and pressing it calls `onRemove`.                               |
+| `removeIcon` | `IconSource`            | `xmark` SF Symbol on iOS | The close icon. On Android there is no default: without it, the chip shows no close icon.                                       |
+| `variant`    | `'outline' \| 'filled'` | `'outline'`              | Look when not selected. `outline`: no background. `filled`: `surface` background.                                               |
+| `size`       | `'normal' \| 'big'`     | `'normal'`               | `normal`: 40 points high. `big`: 48 points high.                                                                                |
+
+The types of `variant` and `size` are exported as `ChipVariant` and `ChipSize`.
 
 ## Related
 
 - [ChipGroup](/docs/components/chip-group)
+- [Icon](/docs/components/icon): the close icon, and `IconSource`.
 - [Pressable](/docs/components/pressable)
 - [Text](/docs/components/text)

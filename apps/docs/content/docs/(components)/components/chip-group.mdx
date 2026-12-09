@@ -1,6 +1,6 @@
 ---
 title: ChipGroup
-description: Single-choice group of chips, in a wrapping row.
+description: Single-choice group of chips, in a wrapping row. With `deselectable`, the choice can be cleared.
 ---
 
 <PhonePreview frame="none">
@@ -35,7 +35,9 @@ description: Single-choice group of chips, in a wrapping row.
 npx nui-kit add chip-group
 ```
 
-Also copies: `chip`, `pressable`, `text`, `base-text`.
+Also copies: `chip`, `pressable`, `text`, `base-text`, `icon`.
+
+It also installs the npm package `nitro-ui-core`, which `chip` needs, when your app does not list it yet.
 
 ## Usage
 
@@ -43,7 +45,7 @@ Also copies: `chip`, `pressable`, `text`, `base-text`.
 import { ChipGroup, type ChipOption } from '../components/ui/chip-group';
 ```
 
-The group shows one chip per option. The chip whose `value` matches is selected. Pressing another chip calls `onChange` with its `value`. Pressing the selected chip again does nothing.
+The group shows one chip per option. The chip whose `value` matches is selected. Pressing another chip calls `onChange` with its `value`. Pressing the selected chip again does nothing: the selected chip has no `onPress`.
 
 ```tsx
 import { useState } from 'react';
@@ -62,11 +64,40 @@ export function OrderPicker() {
 }
 ```
 
+With `deselectable`, the choice is optional. `value` can be `null`: no chip is selected. Pressing the selected chip calls `onChange(null)`, and the selected chip has the press feedback of the other chips.
+
+```tsx
+import { useState } from 'react';
+import { ChipGroup, type ChipOption } from '../components/ui/chip-group';
+
+type Subject = 'fiction' | 'history' | 'poetry';
+
+const subjectOptions: readonly ChipOption<Subject>[] = [
+  { value: 'fiction', label: 'Fiction' },
+  { value: 'history', label: 'History' },
+  { value: 'poetry', label: 'Poetry' },
+];
+
+export function SubjectPicker() {
+  const [subject, setSubject] = useState<Subject | null>(null);
+  return (
+    <ChipGroup
+      options={subjectOptions}
+      value={subject}
+      onChange={setSubject}
+      deselectable
+    />
+  );
+}
+```
+
+`variant` and `size` go to every chip of the group. See [Chip](/docs/components/chip#usage).
+
 ## Use cases
 
 ### Sort order
 
-A group above a list picks how the list is sorted. One order is always selected: the group has no empty state.
+A group above a list picks how the list is sorted. The group is not `deselectable`, so one order is always selected.
 
 <PhonePreview>
   <div className="kit-app-bar">
@@ -266,15 +297,148 @@ function DiscoverHeader() {
 }
 ```
 
+### Optional filter
+
+With `deselectable`, the user can clear the choice by pressing the selected chip again. Here, a filter sheet: a book can match any subject, or one. The Language group keeps an "All" chip, so it is not `deselectable`. Both groups pass `variant="filled"` and `size="big"` to their chips.
+
+<PhonePreview view="bottom">
+  <div className="kit-body" data-safe-area="bottom" data-gap="lg">
+    <span className="kit-type-title">Filters</span>
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-heading">Subject</span>
+      <div className="kit-row" data-wrap>
+        <span
+          className="kit-chip"
+          data-variant="filled"
+          data-size="big"
+          data-selected
+          data-pressable
+        >
+          <span className="kit-type-body-strong">Science fiction</span>
+        </span>
+        <span
+          className="kit-chip"
+          data-variant="filled"
+          data-size="big"
+          data-pressable
+        >
+          <span className="kit-type-body-strong">History</span>
+        </span>
+        <span
+          className="kit-chip"
+          data-variant="filled"
+          data-size="big"
+          data-pressable
+        >
+          <span className="kit-type-body-strong">Poetry</span>
+        </span>
+        <span
+          className="kit-chip"
+          data-variant="filled"
+          data-size="big"
+          data-pressable
+        >
+          <span className="kit-type-body-strong">Travel</span>
+        </span>
+      </div>
+    </div>
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-heading">Language</span>
+      <div className="kit-row" data-wrap>
+        <span
+          className="kit-chip"
+          data-variant="filled"
+          data-size="big"
+          data-selected
+        >
+          <span className="kit-type-body-strong">All</span>
+        </span>
+        <span
+          className="kit-chip"
+          data-variant="filled"
+          data-size="big"
+          data-pressable
+        >
+          <span className="kit-type-body-strong">French</span>
+        </span>
+        <span
+          className="kit-chip"
+          data-variant="filled"
+          data-size="big"
+          data-pressable
+        >
+          <span className="kit-type-body-strong">English</span>
+        </span>
+      </div>
+    </div>
+    <span className="kit-button" data-size="big">
+      <span>Show results</span>
+    </span>
+  </div>
+</PhonePreview>
+
+```tsx
+type Subject = 'fiction' | 'history' | 'poetry' | 'travel';
+type Language = 'all' | 'fr' | 'en';
+
+const subjectOptions: readonly ChipOption<Subject>[] = [
+  { value: 'fiction', label: 'Science fiction' },
+  { value: 'history', label: 'History' },
+  { value: 'poetry', label: 'Poetry' },
+  { value: 'travel', label: 'Travel' },
+];
+
+const languageOptions: readonly ChipOption<Language>[] = [
+  { value: 'all', label: 'All' },
+  { value: 'fr', label: 'French' },
+  { value: 'en', label: 'English' },
+];
+
+function Filters() {
+  const [subject, setSubject] = useState<Subject | null>('fiction');
+  const [language, setLanguage] = useState<Language>('all');
+  return (
+    <View layout={{ gap: spacing.lg }}>
+      <View layout={{ gap: spacing.sm }}>
+        <Title>Subject</Title>
+        <ChipGroup
+          options={subjectOptions}
+          value={subject}
+          onChange={setSubject}
+          deselectable
+          variant="filled"
+          size="big"
+        />
+      </View>
+      <View layout={{ gap: spacing.sm }}>
+        <Title>Language</Title>
+        <ChipGroup
+          options={languageOptions}
+          value={language}
+          onChange={setLanguage}
+          variant="filled"
+          size="big"
+        />
+      </View>
+    </View>
+  );
+}
+```
+
 ## Props
 
-`ChipGroup` is generic: `T` is the union of the option values, a subtype of `string`.
+`ChipGroup` is generic: `T` is the union of the option values, a subtype of `string`. `T` comes from `options` only, so a `useState<Subject | null>` setter type-checks as `onChange` of a `deselectable` group.
 
-| Prop       | Type                       | Default  | Description                                                                  |
-| ---------- | -------------------------- | -------- | ---------------------------------------------------------------------------- |
-| `options`  | `readonly ChipOption<T>[]` | Required | The chips, in order. `ChipOption<T>` is `{ value: T; label: string }`.       |
-| `value`    | `T`                        | Required | The value of the selected chip.                                              |
-| `onChange` | `(value: T) => void`       | Required | Called with the value of the pressed chip. Not called for the selected chip. |
+`ChipGroupProps<T>` is a union on `deselectable`. Without it, `value` is a `T` and `onChange` gets a `T`. With `deselectable`, `value` can be `null`, and `onChange` can get `null`.
+
+| Prop           | Type                                                                      | Default                         | Description                                                                                                                                                         |
+| -------------- | ------------------------------------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `options`      | `readonly ChipOption<T>[]`                                                | Required                        | The chips, in order. `ChipOption<T>` is `{ value: T; label: string }`.                                                                                              |
+| `value`        | `T`, or `T \| null` with `deselectable`                                   | Required                        | The value of the selected chip. `null`: no chip is selected.                                                                                                        |
+| `onChange`     | `(value: T) => void`, or `(value: T \| null) => void` with `deselectable` | Required                        | Called with the value of the pressed chip. With `deselectable`, called with `null` when the selected chip is pressed. Without it, not called for the selected chip. |
+| `deselectable` | `boolean`                                                                 | `false`                         | Pressing the selected chip clears the choice.                                                                                                                       |
+| `variant`      | `ChipVariant`                                                             | `'outline'`, the `Chip` default | `variant` of every chip: `'outline'` or `'filled'`.                                                                                                                 |
+| `size`         | `ChipSize`                                                                | `'normal'`, the `Chip` default  | `size` of every chip: `'normal'` or `'big'`.                                                                                                                        |
 
 ## Related
 

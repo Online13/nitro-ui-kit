@@ -706,8 +706,9 @@
 /* ---------- IconButton ---------- */
 
 /*
- * `IconButton`: a `kit-icon` centered in a square of `sizes.hitTarget`. `data-background` with a
- * theme color name draws the round background, `data-disabled` the disabled opacity.
+ * `IconButton`: a `kit-icon` centered in a square. `data-size` (`normal` by default, `small`,
+ * `big`) sets the square and the icon size. `data-background` with a theme color name draws the
+ * round background, `data-disabled` the disabled opacity.
  */
 .kit-icon-button {
   display: inline-flex;
@@ -724,14 +725,55 @@
   transform: scale(var(--kit-motion-press-scale));
 }
 
+.kit-icon-button[data-size='small'] {
+  width: calc(var(--kit-size-hit-target) - var(--kit-spacing-md));
+  height: calc(var(--kit-size-hit-target) - var(--kit-spacing-md));
+}
+.kit-icon-button[data-size='small'] .kit-icon {
+  width: calc(var(--kit-size-icon) - var(--kit-spacing-sm));
+  height: calc(var(--kit-size-icon) - var(--kit-spacing-sm));
+}
+.kit-icon-button[data-size='big'] {
+  width: calc(var(--kit-size-hit-target) + var(--kit-spacing-sm));
+  height: calc(var(--kit-size-hit-target) + var(--kit-spacing-sm));
+}
+
+/* `radius.full` of the square. */
 .kit-icon-button[data-background] {
-  border-radius: calc(var(--kit-size-hit-target) / 2);
+  border-radius: 50%;
 }
 .kit-icon-button[data-background='primary'] {
   background: var(--kit-color-primary);
 }
 .kit-icon-button[data-background='muted'] {
   background: var(--kit-color-muted);
+}
+.kit-icon-button[data-background='surface'] {
+  background: var(--kit-color-surface);
+}
+
+/*
+ * Covers in a grid of three columns. Each cover has an `IconButton` laid over its bottom-end
+ * corner, as `layout={{ position: 'absolute', right: spacing.sm, bottom: spacing.sm }}`.
+ */
+.kit-icon-button-covers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--kit-spacing-md);
+}
+
+.kit-icon-button-cover {
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--kit-radius-sm);
+}
+
+.kit-icon-button-cover > .kit-icon-button {
+  position: absolute;
+  right: var(--kit-spacing-sm);
+  bottom: var(--kit-spacing-sm);
 }
 
 .kit-icon-button[data-disabled] {
@@ -965,10 +1007,11 @@
 /* ---------- Button ---------- */
 
 /*
- * `Button`: `data-variant` (`fill` by default, `contained`, `ghost`), `data-color` (`primary` by
- * default, `secondary`, `destructive`), `data-size` (`normal` by default, `small`, `big`) and
- * `data-disabled`. The label is a plain `span`. Icons are `kit-icon`, in the content color and
- * the icon size of the button size. `kit-button-spinner` holds three `span` dots.
+ * `Button`: `data-variant` (`fill` by default, `contained`, `ghost`, `link`), `data-color`
+ * (`primary` by default, `secondary`, `destructive`, `accent`), `data-size` (`normal` by default,
+ * `small`, `big`) and `data-disabled`. The label is a plain `span`. Icons are `kit-icon`, in the
+ * content color and the icon size of the button size. `kit-button-spinner` holds three `span`
+ * dots. Corners are `radius.control(height)`, which the kit returns as one value for every height.
  */
 .kit-button {
   --kit-button-main: var(--kit-color-primary);
@@ -981,7 +1024,7 @@
   gap: var(--kit-spacing-sm);
   height: var(--kit-size-hit-target);
   padding: 0 var(--kit-spacing-lg);
-  border-radius: var(--kit-radius-sm);
+  border-radius: var(--kit-radius-control);
   background: var(--kit-button-main);
   color: var(--kit-button-on);
   font-size: var(--kit-type-body-strong-size);
@@ -1005,6 +1048,10 @@
   --kit-button-main: var(--kit-color-destructive);
   --kit-button-on: var(--kit-color-on-destructive);
 }
+.kit-button[data-color='accent'] {
+  --kit-button-main: var(--kit-color-accent);
+  --kit-button-on: var(--kit-color-on-accent);
+}
 
 .kit-button[data-variant='contained'] {
   border: var(--kit-size-hairline) solid var(--kit-button-main);
@@ -1027,6 +1074,19 @@
   padding: 0 var(--kit-spacing-xl);
 }
 
+/*
+ * `link`: no background, no border, no corner, no horizontal padding and no fixed height, only a
+ * minimum height of `sizes.hitTarget`. After the sizes, which then set only the icon size.
+ */
+.kit-button[data-variant='link'] {
+  height: auto;
+  min-height: var(--kit-size-hit-target);
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--kit-button-main);
+}
+
 .kit-button[data-disabled] {
   opacity: var(--kit-opacity-disabled);
 }
@@ -1034,6 +1094,11 @@
 /* `layout={{ flex: 1 }}`. */
 .kit-button[data-flex] {
   flex: 1;
+}
+
+/* `layout={{ alignSelf: 'flex-start' }}`: in a column, the button keeps its own width. */
+.kit-button[data-self='start'] {
+  align-self: flex-start;
 }
 
 .kit-button .kit-icon {
@@ -1751,14 +1816,66 @@
 
 /* ---------- Chip ---------- */
 
-/* Unselected: no background, `border` border, `primary` label. `data-selected`: the selected look. */
+/*
+ * Unselected: no background, `border` border, `primary` label. `data-variant="filled"`: the
+ * `surface` background when not selected. `data-selected`: the selected look, the same for both
+ * variants. `data-size="big"`: the `spacing.md` vertical padding, 48 high. Corners are
+ * `radius.control(height)`, which the kit returns as one value for every height.
+ */
 .kit-chip {
   display: inline-flex;
   flex: none;
+  align-items: center;
   padding: var(--kit-spacing-sm) var(--kit-spacing-lg);
   border: var(--kit-size-hairline) solid var(--kit-color-border);
-  border-radius: var(--kit-radius-sm);
+  border-radius: var(--kit-radius-control);
   color: var(--kit-color-text);
+}
+
+.kit-chip[data-variant='filled'] {
+  background: var(--kit-color-surface);
+}
+
+.kit-chip[data-size='big'] {
+  padding: var(--kit-spacing-md) var(--kit-spacing-lg);
+}
+
+/*
+ * `data-removable`: a chip with `onRemove`. The close press area, `kit-chip-remove`, is a square
+ * as high as the inside of the chip, and replaces the vertical and trailing padding. It holds a
+ * 16 point `kit-icon` (`sizes.icon - spacing.sm`) in the label color.
+ */
+.kit-chip[data-removable] {
+  padding: 0 0 0 var(--kit-spacing-lg);
+}
+
+.kit-chip-remove {
+  --kit-chip-remove-size: calc(
+    var(--kit-type-body-strong-line) + var(--kit-spacing-sm) * 2
+  );
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--kit-chip-remove-size);
+  height: var(--kit-chip-remove-size);
+  transition: transform calc(var(--kit-motion-press) * 1s) ease-out;
+}
+
+.kit-chip[data-size='big'] .kit-chip-remove {
+  --kit-chip-remove-size: calc(
+    var(--kit-type-body-strong-line) + var(--kit-spacing-md) * 2
+  );
+}
+
+.kit-chip-remove:active {
+  transform: scale(var(--kit-motion-press-scale));
+}
+
+.kit-chip-remove .kit-icon {
+  width: calc(var(--kit-size-icon) - var(--kit-spacing-sm));
+  height: calc(var(--kit-size-icon) - var(--kit-spacing-sm));
+  color: inherit;
 }
 
 .kit-chip[data-selected] {
@@ -2130,7 +2247,12 @@
 
 /* ---------- Input ---------- */
 
-/* The field, then the error message under it. `data-error` on `kit-input`: the error look. */
+/*
+ * The field, then the error message under it. On `kit-input`: `data-variant="outline"` for the
+ * outline look, `data-error` for the error look. The field row holds the `leading` content (a
+ * `kit-icon` or a text `span`), then the text. Corners are `radius.control(48)`, which the kit
+ * returns as one value for every height.
+ */
 .kit-input {
   display: flex;
   flex-direction: column;
@@ -2146,9 +2268,37 @@
   height: calc(var(--kit-size-hit-target) + var(--kit-spacing-xs));
   padding: 0 var(--kit-spacing-md);
   border: var(--kit-size-hairline) solid var(--kit-color-muted);
-  border-radius: var(--kit-radius-md);
+  border-radius: var(--kit-radius-control);
   background: var(--kit-color-muted);
   color: var(--kit-color-text);
+}
+
+/* `variant="outline"`: `surface` fill, `border` border. Before the error look, which wins. */
+.kit-input[data-variant='outline'] .kit-input-field {
+  border-color: var(--kit-color-border);
+  background: var(--kit-color-surface);
+}
+
+/*
+ * `data-pressable` on the field: a press-only field (`onPress`). It is a `Pressable`: while
+ * pressed, it scales to `motion.pressScale` in `motion.press`. Its text is a kit `Text` on one
+ * line: the value in `primary`, the placeholder (`data-placeholder`) in `secondary`.
+ */
+.kit-input-field[data-pressable] {
+  transition: transform calc(var(--kit-motion-press) * 1s) ease-out;
+}
+
+.kit-input-field[data-pressable]:active {
+  transform: scale(var(--kit-motion-press-scale));
+}
+
+/* The text after the `leading` content takes the free width, on one line. */
+.kit-input-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* The platform draws the placeholder: `onMuted` stands in for its gray. */
