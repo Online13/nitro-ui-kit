@@ -1,66 +1,23 @@
 ---
 title: Introduction
-description: How the components are built, how to read a component page, and the list of components.
+description: Every component of the kit, with a link to its page.
 ---
 
-## How components are built
+## Core
 
-- **Copied into your app.** `nui-kit add <name>` writes the TypeScript source of a component into your app, in the `component` folder of `nitro-ui-kit.config.json` (`src/components/ui` by default). The file is yours to change.
-- **Built on NitroUI.** Components use NitroUI primitives (`View`, `Text`, `TextInput`, `Image`, gesture recognizers, animations). Their own code has no native code.
-- **Built from each other.** Higher-level components use lower-level kit items: `Button` is built on `Pressable` and `Icon`. `nui-kit add` copies those items too, and keeps the ones your app already has.
-- **Styled by the theme.** Components read their colors, typography, spacing, radius, sizes, opacity and motion from the [theme](/docs/foundations), so they follow light and dark and change with it.
-
-## How to read a component page
-
-Each component page has the same sections.
-
-### Preview
-
-A mockup of the component in a phone frame, with a toggle between light and dark. It is drawn in HTML and CSS from the theme tokens: it shows the sizes and colors of the component, not a native rendering. The demo app shows the real components on iOS and Android.
-
-<PhonePreview>
-  <div className="kit-body" data-gap="xs">
-    <span className="kit-type-large-title">Settings</span>
-    <span className="kit-type-secondary" data-text-color="secondary">
-      A preview draws the component with the theme tokens.
-    </span>
-  </div>
-</PhonePreview>
-
-### Installation
-
-The `nui-kit add` command of the component, and the kit items it also copies.
-
-### Usage
-
-Code examples of the component in a screen.
-
-### Props
-
-A table of the props: name, type, default and description.
-
-### Related
-
-Links to the components it is built on or often used with.
+- [Pressable](/docs/components/pressable): The base of anything tappable, with press feedback and a disabled state.
+- [BaseText](/docs/components/base-text): The text base that reads its size, line height, weight and color from the theme tokens.
 
 ## Components
 
-The first set of components, from the lowest level to the highest:
-
-| Component    | Built on                                           |
-| ------------ | -------------------------------------------------- |
-| `Pressable`  | `View` + `LongPressGestureRecognizer` + animations |
-| `BaseText`   | `Text`                                             |
-| `Icon`       | `Image`                                            |
-| `Title`      | `BaseText`                                         |
-| `Text`       | `BaseText`                                         |
-| `IconButton` | `Pressable` + `Icon`                               |
-| `Button`     | `Pressable` + `Icon`                               |
-| `Chip`       | `Pressable` + `Text`                               |
-| `ChipGroup`  | `Chip`                                             |
-| `Item`       | `Pressable` + `Text`                               |
-| `Input`      | `TextInput`                                        |
-| `AppBar`     | `View` + `Title` + `IconButton`                    |
-| `Skeleton`   | `View` + animations                                |
-
-Each component has its page in this section.
+- [Icon](/docs/components/icon): An icon from an image, or an SF Symbol on iOS, tinted with one color.
+- [Title](/docs/components/title): Headings in three sizes.
+- [Text](/docs/components/text): Body text in four variants, with a default color per variant.
+- [IconButton](/docs/components/icon-button): A tappable icon in a square of the hit target size, with an optional round background.
+- [Button](/docs/components/button): An action button in three variants, three colors and three sizes, built from a label, icons and a spinner.
+- [Chip](/docs/components/chip): Compact tag, filter or selectable option.
+- [ChipGroup](/docs/components/chip-group): Single-choice group of chips, in a wrapping row.
+- [Item](/docs/components/item): A list row built from parts (media, title, description and actions), and a group that frames rows.
+- [Input](/docs/components/input): Text field with a placeholder and an error message. No label.
+- [AppBar](/docs/components/app-bar): The top bar of a screen, with a back button, a title and actions.
+- [Skeleton](/docs/components/skeleton): Loading placeholder, a muted block whose opacity pulses.
