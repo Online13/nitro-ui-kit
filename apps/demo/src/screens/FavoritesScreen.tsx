@@ -143,6 +143,7 @@ function FavoriteTile({ book }: { book: BookSnapshot }) {
         <BookCover
           workId={book.workId}
           title={book.title}
+          coverId={book.coverId}
           size="medium"
           layout={{
             width: '100%',

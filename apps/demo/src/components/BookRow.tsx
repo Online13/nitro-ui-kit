@@ -63,7 +63,12 @@ export function BookRow({
       }}
     >
       <ItemMedia>
-        <BookCover workId={book.workId} title={book.title} size="small" />
+        <BookCover
+          workId={book.workId}
+          title={book.title}
+          coverId={book.coverId}
+          size="small"
+        />
       </ItemMedia>
       <ItemContent>
         <ItemTitle numberOfLines={2}>{book.title}</ItemTitle>

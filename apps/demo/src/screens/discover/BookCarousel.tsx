@@ -81,6 +81,7 @@ function BookTile({ book, onPress }: BookTileProps) {
         <BookCover
           workId={book.workId}
           title={book.title}
+          coverId={book.coverId}
           author={coverName(book.author)}
           size="medium"
           onShelf

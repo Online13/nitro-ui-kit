@@ -1,3 +1,4 @@
+import { authorPhoto } from '../../data/covers';
 import { View } from 'nitro-ui-renderer';
 import { Avatar } from '../../components/ui/avatar';
 import { Skeleton } from '../../components/ui/skeleton';
@@ -18,6 +19,8 @@ export interface AuthorHeaderData {
   loading: boolean;
   /** From the profile, or from the previous screen while the profile loads. */
   name?: string;
+  /** The first photo of the profile. Without it, the initials show. */
+  photoId?: number;
   /** "1920 – 1986", "Born 1920". */
   years?: string;
   bio?: string;
@@ -44,11 +47,17 @@ function LineSkeleton({
 }
 
 /**
- * The top of the profile: the round photo placeholder with the initials, the name, the years and
+ * The top of the profile: the round photo, or the initials when the author has none, the name, the years and
  * the biography. While the profile loads, the name passed by the previous screen shows at once,
  * and the other parts are skeletons. Once loaded, a missing part is left out.
  */
-export function AuthorHeader({ loading, name, years, bio }: AuthorHeaderData) {
+export function AuthorHeader({
+  loading,
+  name,
+  photoId,
+  years,
+  bio,
+}: AuthorHeaderData) {
   return (
     <View
       layout={{
@@ -67,6 +76,7 @@ export function AuthorHeader({ loading, name, years, bio }: AuthorHeaderData) {
       ) : (
         <Avatar
           size="large"
+          source={photoId === undefined ? undefined : authorPhoto(photoId)}
           fallback={name === undefined ? undefined : initialsOf(name)}
         />
       )}

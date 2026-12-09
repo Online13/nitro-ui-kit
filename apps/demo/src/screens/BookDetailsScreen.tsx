@@ -107,6 +107,7 @@ export function BookDetailsScreen({
               <BookCover
                 workId={workId}
                 title={book.title}
+                coverId={book.coverId}
                 author={book.author}
                 size="large"
                 onShelf

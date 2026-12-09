@@ -112,13 +112,15 @@ export function AuthorProfileScreen({
   const name = profile?.name ?? knownName;
   const years = lifeYears(profile?.birthDate, profile?.deathDate);
   const bio = profile?.bio;
+  // Open Library lists `-1` for a removed photo.
+  const photoId = profile?.photoIds?.find((id) => id > 0);
 
   useEffect(() => {
     const rows: Row[] = [
       {
         type: 'profile',
         key: 'profile',
-        data: { loading: profileLoading, name, years, bio },
+        data: { loading: profileLoading, name, photoId, years, bio },
       },
       { type: 'heading', key: 'heading', data: null },
     ];
@@ -156,6 +158,7 @@ export function AuthorProfileScreen({
     source,
     profileLoading,
     name,
+    photoId,
     years,
     bio,
     works.status,
