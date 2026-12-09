@@ -1,16 +1,20 @@
 import { useEffect } from 'react';
-import { View } from 'nitro-ui-renderer';
+import { useSafeAreaInsets, View } from 'nitro-ui-renderer';
 import { Logo } from '../components/Logo';
+import { Text } from '../components/ui/text';
 import type { RootScreenProps } from '../navigation';
 import { readStartupState } from '../storage';
-import { useTheme } from '../theme/theme';
+import { spacing, useTheme } from '../theme/theme';
 
 /**
- * Splash. Placeholder: the screen is built in #135. It already reads the local data and replaces
- * itself with Onboarding or the tabs, so the app can be used meanwhile.
+ * Splash: the logo and the Open Library attribution while the app reads its local data, the
+ * onboarding marker and the favorites. Then it replaces itself with Onboarding (marker absent, or
+ * storage failed) or the tabs (marker present). No minimum display time: storage reads
+ * synchronously, so Splash may show for only a moment.
  */
 export function SplashScreen({ navigation }: RootScreenProps<'Splash'>) {
   const theme = useTheme();
+  const insets = useSafeAreaInsets();
   useEffect(() => {
     const { onboardingDone } = readStartupState();
     navigation.replace(onboardingDone ? 'Tabs' : 'Onboarding');
@@ -21,6 +25,20 @@ export function SplashScreen({ navigation }: RootScreenProps<'Splash'>) {
       style={{ background: theme.background }}
     >
       <Logo size="large" />
+      {/* Absolute, so the logo stays centered on the whole screen. */}
+      <View
+        layout={{
+          position: 'absolute',
+          left: spacing.screen,
+          right: spacing.screen,
+          bottom: insets.bottom + spacing.md,
+          alignItems: 'center',
+        }}
+      >
+        <Text variant="caption" textAlign="center">
+          Book data from Open Library
+        </Text>
+      </View>
     </View>
   );
 }
