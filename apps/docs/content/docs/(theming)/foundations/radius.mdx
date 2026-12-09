@@ -3,7 +3,7 @@ title: Radius
 description: Corner rounding of controls and surfaces.
 ---
 
-`radius` sets corner rounding, in points. The values are the same in light and dark. `radius.full` is a function: `radius.full(size)` returns `size / 2`, a circle for a square of `size`.
+`radius` sets corner rounding, in points. The values are the same in light and dark. `radius.full` is a function: `radius.full(size)` returns `size / 2`, a circle for a square of `size`. `radius.control` is a function too: it gets the height of a control and returns its corner radius, 12 by default. Return `height / 2` from it to make every control a pill.
 
 <RadiusScale />
 
@@ -14,6 +14,11 @@ const radius = {
   lg: 20,
   /** A circle for a square of `size`. */
   full: (size: number) => size / 2,
+  /**
+   * Corners of the controls: Button, Chip, Input, SegmentedControl. Gets the height of the control.
+   * Return `height / 2` to make every control a pill.
+   */
+  control: (_height: number): number => 12,
 };
 ```
 

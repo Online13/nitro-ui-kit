@@ -157,6 +157,11 @@ export const radius = {
   lg: 20,
   /** A circle for a square of `size`. */
   full: (size: number) => size / 2,
+  /**
+   * Corners of the controls: Button, Chip, Input, SegmentedControl. Gets the height of the control.
+   * Return `height / 2` to make every control a pill.
+   */
+  control: (_height: number): number => 12,
 };
 
 export const sizes = {
