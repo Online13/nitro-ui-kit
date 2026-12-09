@@ -22,6 +22,7 @@ The Registry tab (`content/docs/registry/`) documents the registry format, the b
 # Code blocks
 
 - Terminal commands use the `npm` language, not `bash`: the block then has one tab per package manager (npm, pnpm, yarn, bun), each with a copy button. Write the command for npm (`npx nui-kit add button`).
+- A command that is not a package manager command (`git clone`, a `bun run` script of this repository) uses `bash`: its four tabs would all show the same text.
 - One command per block. Two commands that run one after the other go in two blocks.
 - Code is colored with the default VS Code themes (`light-plus`, `dark-plus`), set in `astro.config.mjs`.
 

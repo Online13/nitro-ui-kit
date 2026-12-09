@@ -89,19 +89,19 @@ The component imports the hook with the `@kit/` prefix: `@kit/hooks/use-elapsed-
 
 Clone the nitro-ui-kit repository next to `my-registry`:
 
-```npm
+```bash
 git clone https://github.com/Online13/nitro-ui-kit.git
 ```
 
 In the `nitro-ui-kit` folder, install its dependencies:
 
-```npm
+```bash
 bun install
 ```
 
 Then run the build step. `--index` is your `registry.json`, `--out` the folder to write the items to. Relative paths are relative to the `nitro-ui-kit` folder:
 
-```npm
+```bash
 bun run registry:build --index ../my-registry/registry.json --out ../my-registry/public/r
 ```
 
