@@ -879,6 +879,29 @@
   );
 }
 
+/* `data-cover`: other pairs of theme colors, so the pictures of a list differ. */
+.kit-item-image[data-cover='2'] {
+  background: linear-gradient(
+    135deg,
+    var(--kit-color-destructive),
+    var(--kit-color-secondary)
+  );
+}
+.kit-item-image[data-cover='3'] {
+  background: linear-gradient(
+    135deg,
+    var(--kit-color-secondary),
+    var(--kit-color-text)
+  );
+}
+.kit-item-image[data-cover='4'] {
+  background: linear-gradient(
+    135deg,
+    var(--kit-color-accent),
+    var(--kit-color-text)
+  );
+}
+
 .kit-item-content {
   display: flex;
   flex: 1;
@@ -962,6 +985,172 @@
   border-color: var(--kit-color-text);
   background: var(--kit-color-text);
   color: var(--kit-color-background);
+}
+
+/*
+ * `data-pressable`: a chip with `onPress`. Built on Pressable, it scales to `motion.pressScale`
+ * in `motion.press` while pressed. A chip without `onPress` does not handle presses.
+ */
+.kit-chip[data-pressable] {
+  transition: transform calc(var(--kit-motion-press) * 1s) ease-out;
+}
+
+.kit-chip[data-pressable]:active {
+  transform: scale(var(--kit-motion-press-scale));
+}
+
+/*
+ * Top preview of the Chip page: a `kit-touch` taps the chip of `kit-chip-demo` twice. The first
+ * tap selects it, the second one clears it. `kit-chip-demo` is the box of that chip, so the
+ * indicator points are its center and points under it.
+ *
+ * The loop lasts 6.4 seconds. In seconds: the indicator fades in under the chip (0.32 to 0.64),
+ * glides onto it (to 1.22), presses (1.28), releases (1.6), and glides under it. The chip is
+ * selected from the release, as `onPress` runs when the finger lifts. The indicator glides back
+ * onto the chip (3.04 to 3.62), presses (3.68), releases (4), and fades out (4.32 to 4.8). The
+ * chip is clear again from the release. A press scales the chip to `motion.pressScale` in
+ * `motion.press` (0.15, 2.34375% of the loop), ease-out, and back.
+ */
+.kit-chip-demo {
+  --kit-chip-demo-loop: 6.4s;
+  /* Under the chip, where the indicator rests between the taps. */
+  --kit-chip-demo-under: calc(100% + 24px);
+  display: flex;
+}
+
+.kit-chip-demo > .kit-chip {
+  animation:
+    kit-chip-demo-press var(--kit-chip-demo-loop) infinite,
+    kit-chip-demo-selected var(--kit-chip-demo-loop) step-end infinite;
+}
+
+.kit-chip-demo > .kit-touch {
+  animation:
+    kit-chip-demo-touch var(--kit-chip-demo-loop) infinite,
+    kit-chip-demo-touch-press var(--kit-chip-demo-loop) infinite;
+}
+
+@keyframes kit-chip-demo-press {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.34375%,
+  25% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  27.34375%,
+  57.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  59.84375%,
+  62.5% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  64.84375%,
+  100% {
+    scale: 1;
+  }
+}
+
+/* The selected look of `.kit-chip[data-selected]`, from the first release to the second. */
+@keyframes kit-chip-demo-selected {
+  0% {
+    border-color: var(--kit-color-border);
+    background-color: transparent;
+    color: var(--kit-color-text);
+  }
+  25% {
+    border-color: var(--kit-color-text);
+    background-color: var(--kit-color-text);
+    color: var(--kit-color-background);
+  }
+  62.5%,
+  100% {
+    border-color: var(--kit-color-border);
+    background-color: transparent;
+    color: var(--kit-color-text);
+  }
+}
+
+@keyframes kit-chip-demo-touch {
+  0%,
+  5% {
+    left: 75%;
+    top: calc(var(--kit-chip-demo-under) + 8px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    left: 75%;
+    top: calc(var(--kit-chip-demo-under) + 8px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  19%,
+  30% {
+    left: 50%;
+    top: 50%;
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  40%,
+  47.5% {
+    left: 65%;
+    top: var(--kit-chip-demo-under);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  56.5%,
+  67.5% {
+    left: 50%;
+    top: 50%;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  75%,
+  100% {
+    left: 70%;
+    top: calc(var(--kit-chip-demo-under) + 8px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-chip-demo-touch-press {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.34375%,
+  25% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  27.34375%,
+  57.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  59.84375%,
+  62.5% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  64.84375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-chip-demo > .kit-chip {
+    animation: none;
+  }
 }
 
 /* ---------- Input ---------- */
