@@ -3,88 +3,48 @@ title: IconButton
 description: A tappable icon in a square of the hit target size, with an optional round background.
 ---
 
-<PhonePreview>
-  <div className="kit-body" data-gap="lg">
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-caption" data-text-color="secondary">
-        No background (default), the first one outlined at 44 points
+<PhonePreview frame="none">
+  <div className="kit-body" data-align="center">
+    <div className="kit-touch-area kit-icon-button-demo">
+      <span className="kit-icon-button">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
+          </svg>
+        </span>
       </span>
-      <div className="kit-row" data-gap="md">
-        <span className="kit-icon-button" data-outline>
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
-            </svg>
-          </span>
-        </span>
-        <span className="kit-icon-button">
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
-            </svg>
-          </span>
-        </span>
-        <span className="kit-icon-button">
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
-            </svg>
-          </span>
-        </span>
-      </div>
-    </div>
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-caption" data-text-color="secondary">
-        Round background: primary, and muted
-      </span>
-      <div className="kit-row" data-gap="md">
-        <span className="kit-icon-button" data-background="primary">
-          <span className="kit-icon" data-color="onPrimary">
-            <svg viewBox="0 0 24 24">
-              <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
-            </svg>
-          </span>
-        </span>
-        <span className="kit-icon-button" data-background="primary">
-          <span className="kit-icon" data-color="onPrimary">
-            <svg viewBox="0 0 24 24">
-              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
-            </svg>
-          </span>
-        </span>
-        <span className="kit-icon-button" data-background="muted">
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
-            </svg>
-          </span>
-        </span>
-      </div>
-    </div>
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-caption" data-text-color="secondary">
-        Disabled
-      </span>
-      <div className="kit-row" data-gap="md">
-        <span className="kit-icon-button" data-disabled>
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
-            </svg>
-          </span>
+      <span
+        className="kit-icon-button"
+        data-background="primary"
+        data-demo-press="1"
+      >
+        <span
+          className="kit-icon"
+          data-color="onPrimary"
+          data-demo-state="paused"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" />
+          </svg>
         </span>
         <span
-          className="kit-icon-button"
-          data-background="primary"
-          data-disabled
+          className="kit-icon"
+          data-color="onPrimary"
+          data-demo-state="playing"
         >
-          <span className="kit-icon" data-color="onPrimary">
-            <svg viewBox="0 0 24 24">
-              <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
-            </svg>
-          </span>
+          <svg viewBox="0 0 24 24">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+          </svg>
         </span>
-      </div>
+      </span>
+      <span className="kit-icon-button" data-demo-press="2">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+          </svg>
+        </span>
+      </span>
+      <span className="kit-touch" aria-hidden />
     </div>
   </div>
 </PhonePreview>
@@ -133,6 +93,218 @@ function Toolbar({
 `icons` holds one `IconSource` per icon, picked per platform. See [Icon](/docs/components/icon#usage).
 
 With a `background`, pass a `color` that reads on it: the icon keeps the theme `text` color otherwise.
+
+## Use cases
+
+### Action in a bar
+
+Without `background`, only the icon shows: it fits in a bar, next to the title or the back button. `AppBarAction` holds the actions of an `AppBar`.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+    <div className="kit-app-bar-action">
+      <span className="kit-icon-button">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15-5-2.18L7 18V5h10v13z" />
+          </svg>
+        </span>
+      </span>
+      <span className="kit-icon-button">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
+          </svg>
+        </span>
+      </span>
+    </div>
+  </div>
+  <div className="kit-body" data-gap="xl">
+    <div className="kit-stack" data-gap="xs">
+      <span className="kit-type-large-title">Jane Eyre</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Charlotte Brontë, 1847
+      </span>
+    </div>
+    <div className="kit-row">
+      <span className="kit-button">
+        <span>Read</span>
+      </span>
+      <span className="kit-button" data-variant="contained">
+        <span>Sample</span>
+      </span>
+    </div>
+    <div className="kit-stack" data-gap="xs">
+      <span className="kit-type-heading">About</span>
+      <span>
+        An orphan becomes the governess of Thornfield Hall, and falls in love
+        with its master, Mr. Rochester, who hides a secret in the house.
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<AppBar insetTop={insets.top}>
+  <AppBarBackButton icon={icons.back} />
+  <AppBarAction>
+    <IconButton icon={icons.bookmark} onPress={save} />
+    <IconButton icon={icons.share} onPress={share} />
+  </AppBarAction>
+</AppBar>
+```
+
+### Round background
+
+`background` draws a circle behind the icon, for the main action of a block, such as play in a player.
+
+<PhonePreview view="bottom">
+  <div className="kit-body">
+    <span className="kit-type-heading">Chapters</span>
+    <div className="kit-item-group">
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Chapter 2</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Finished
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Chapter 3</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            12 min left
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Chapter 4</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            24 min
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div className="kit-body" data-safe-area="bottom">
+    <div className="kit-surface">
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="icon">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z" />
+            </svg>
+          </span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Jane Eyre</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Chapter 3
+          </span>
+        </div>
+        <div className="kit-item-actions">
+          <span className="kit-icon-button" data-background="primary">
+            <span className="kit-icon" data-color="onPrimary">
+              <svg viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<Item
+  onPress={openPlayer}
+  style={{ background: theme.surface, cornerRadius: radius.md }}
+>
+  <ItemMedia variant="icon">
+    <Icon source={icons.book} />
+  </ItemMedia>
+  <ItemContent>
+    <ItemTitle>Jane Eyre</ItemTitle>
+    <ItemDescription>Chapter 3</ItemDescription>
+  </ItemContent>
+  <ItemActions>
+    <IconButton
+      icon={playing ? icons.pause : icons.play}
+      onPress={togglePlay}
+      color={theme.onPrimary}
+      background={theme.primary}
+    />
+  </ItemActions>
+</Item>
+```
+
+### Disabled state
+
+`disabled` dims the button to `opacity.disabled` and ignores presses. Disable an action that has nothing to act on, such as the previous chapter on the first one.
+
+<PhonePreview view="bottom">
+  <div className="kit-body">
+    <span>
+      Mr. Bennet was so odd a mixture of quick parts, sarcastic humour, reserve,
+      and caprice, that the experience of three-and-twenty years had been
+      insufficient to make his wife understand his character. Her mind was less
+      difficult to develop. She was a woman of mean understanding, little
+      information, and uncertain temper. When she was discontented, she fancied
+      herself nervous. The business of her life was to get her daughters
+      married; its solace was visiting and news.
+    </span>
+  </div>
+  <div className="kit-separator" />
+  <div className="kit-body" data-safe-area="bottom">
+    <div className="kit-row" data-justify="between">
+      <span className="kit-icon-button" data-disabled>
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+          </svg>
+        </span>
+      </span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Chapter 1 of 61
+      </span>
+      <span className="kit-icon-button">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+          </svg>
+        </span>
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<View
+  layout={{
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  }}
+>
+  <IconButton icon={icons.back} onPress={previous} disabled={chapter === 1} />
+  <Text variant="secondary">{`Chapter ${chapter} of ${chapters}`}</Text>
+  <IconButton
+    icon={icons.chevronForward}
+    onPress={next}
+    disabled={chapter === chapters}
+  />
+</View>
+```
 
 ## Props
 
