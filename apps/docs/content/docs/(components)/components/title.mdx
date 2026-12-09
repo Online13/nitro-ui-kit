@@ -3,33 +3,12 @@ title: Title
 description: Headings in three sizes.
 ---
 
-<PhonePreview>
-  <div className="kit-body" data-gap="lg">
-    <div className="kit-row" data-justify="between">
-      <span className="kit-type-large-title">Settings</span>
-      <span className="kit-type-caption" data-text-color="secondary">
-        large
-      </span>
-    </div>
-    <div className="kit-row" data-justify="between">
-      <span className="kit-type-title">Account</span>
-      <span className="kit-type-caption" data-text-color="secondary">
-        medium
-      </span>
-    </div>
-    <div className="kit-row" data-justify="between">
-      <span className="kit-type-heading">Notifications</span>
-      <span className="kit-type-caption" data-text-color="secondary">
-        small, the default
-      </span>
-    </div>
-    <div className="kit-row" data-justify="between">
-      <span className="kit-type-heading" data-text-color="accent">
-        What's new
-      </span>
-      <span className="kit-type-caption" data-text-color="secondary">
-        small, color accent
-      </span>
+<PhonePreview frame="none">
+  <div className="kit-body" data-align="center">
+    <div className="kit-stack" data-gap="md">
+      <span className="kit-type-large-title">Library</span>
+      <span className="kit-type-title">Reading now</span>
+      <span className="kit-type-heading">Pride and Prejudice</span>
     </div>
   </div>
 </PhonePreview>
@@ -62,6 +41,197 @@ import { Title } from '../components/ui/title';
 <Title color="accent" numberOfLines={1}>
   What's new
 </Title>
+```
+
+## Use cases
+
+### Screen title
+
+`size="large"` names the screen. It sits at the top of the content, under the status bar.
+
+<PhonePreview>
+  <div className="kit-body" data-gap="lg">
+    <span className="kit-type-large-title">Library</span>
+    <div className="kit-row">
+      <span className="kit-chip" data-selected>
+        All
+      </span>
+      <span className="kit-chip">Reading</span>
+      <span className="kit-chip">Finished</span>
+    </div>
+    <div className="kit-item-group">
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="icon">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z" />
+            </svg>
+          </span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Pride and Prejudice</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Jane Austen
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="icon">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z" />
+            </svg>
+          </span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Jane Eyre</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Charlotte Brontë
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="icon">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z" />
+            </svg>
+          </span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Middlemarch</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            George Eliot
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<View layout={{ gap: spacing.lg, paddingHorizontal: spacing.screen }}>
+  <Title size="large">Library</Title>
+  <ChipGroup options={shelves} value={shelf} onChange={setShelf} />
+  <ItemGroup>
+    {books.map((book) => (
+      <Item key={book.id} onPress={() => open(book)}>
+        <ItemMedia variant="icon">
+          <Icon source={icons.book} />
+        </ItemMedia>
+        <ItemContent>
+          <ItemTitle>{book.title}</ItemTitle>
+          <ItemDescription>{book.author}</ItemDescription>
+        </ItemContent>
+      </Item>
+    ))}
+  </ItemGroup>
+</View>
+```
+
+### Section title
+
+`size="medium"` heads a section of a screen, above the content it names.
+
+<PhonePreview>
+  <div className="kit-body" data-gap="xl">
+    <div className="kit-stack" data-gap="md">
+      <span className="kit-type-title">Continue reading</span>
+      <div className="kit-item-group">
+        <div className="kit-item">
+          <div className="kit-item-media" data-variant="image">
+            <span className="kit-item-image" />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Middlemarch</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Chapter 12 of 86
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div className="kit-stack" data-gap="md">
+      <span className="kit-type-title">Your lists</span>
+      <div className="kit-item-group">
+        <div className="kit-item">
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Summer reads</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              12 books
+            </span>
+          </div>
+        </div>
+        <div className="kit-item">
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">To read</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              31 books
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <View layout={{ gap: spacing.md }}>
+      <Title size="medium">{title}</Title>
+      {children}
+    </View>
+  );
+}
+
+<View layout={{ gap: spacing.xl, paddingHorizontal: spacing.screen }}>
+  <Section title="Continue reading">
+    <ItemGroup>{/* The book you are reading. */}</ItemGroup>
+  </Section>
+  <Section title="Your lists">
+    <ItemGroup>{/* One Item per list. */}</ItemGroup>
+  </Section>
+</View>;
+```
+
+### Card title
+
+`small`, the default size, titles a card or a short block of content.
+
+<PhonePreview>
+  <div className="kit-body">
+    <span className="kit-type-large-title">Activity</span>
+    <div className="kit-surface kit-stack" data-padding="lg" data-gap="xs">
+      <span className="kit-type-heading">Reading goal</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        12 of 20 books this year.
+      </span>
+    </div>
+    <div className="kit-surface kit-stack" data-padding="lg" data-gap="xs">
+      <span className="kit-type-heading">Book club</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Tuesday at 7 PM. Read chapters 10 to 18 of Middlemarch before the
+        meeting.
+      </span>
+    </div>
+    <div className="kit-surface kit-stack" data-padding="lg" data-gap="xs">
+      <span className="kit-type-heading">Daily streak</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        6 days in a row. Read today to keep it.
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<View
+  layout={{ gap: spacing.xs, padding: spacing.lg }}
+  style={{ background: theme.surface, cornerRadius: radius.md }}
+>
+  <Title>Reading goal</Title>
+  <Text variant="secondary">12 of 20 books this year.</Text>
+</View>
 ```
 
 ## Props
