@@ -606,22 +606,21 @@
   font-weight: 600;
 }
 
-/* A background behind the `on*` and `inverse` colors, to show them as they are used. */
-.kit-base-text-on {
-  padding: var(--kit-spacing-xs) var(--kit-spacing-sm);
-  border-radius: var(--kit-radius-sm);
+/* `textAlign="center"`. */
+.kit-base-text[data-align='center'] {
+  text-align: center;
 }
 
-.kit-base-text-on[data-on='accent'] {
+/* A card on an `accent` background, for the `onAccent` color. */
+.kit-base-text-banner {
+  padding: var(--kit-spacing-lg);
+  border-radius: var(--kit-radius-md);
   background: var(--kit-color-accent);
 }
 
-.kit-base-text-on[data-on='primary'] {
-  background: var(--kit-color-primary);
-}
-
-.kit-base-text-on[data-on='text'] {
-  background: var(--kit-color-text);
+/* Top preview of the BaseText page: a chapter opening, centered, as wide as a narrow column. */
+.kit-base-text-demo {
+  max-width: 300px;
 }
 
 /* ---------- Icon ---------- */
