@@ -40,9 +40,9 @@ title: <Component>
 description: <One sentence: what the component is for.>
 ---
 
-<PhonePreview>
-  <div className="kit-body">
-    {/* the mockup: the component in a realistic screen */}
+<PhonePreview align="center">
+  <div className="kit-body" data-align="center">
+    {/* the component alone, with a kit-touch that taps it */}
   </div>
 </PhonePreview>
 
@@ -85,7 +85,7 @@ import { <Component> } from '../components/ui/<name>';
 - [<Component>](/docs/components/<name>)
 ````
 
-- **Preview**: `PhonePreview` (`src/components/preview/phone-preview.tsx`) draws a phone frame with a light / dark toggle. Props: `view` (`top`, `bottom` or `full`, default `top`) and `align` (`start`, `center`, `end`). Its content is HTML with the `kit-*` classes of `src/styles/preview.css`, in points. MDX uses `className`, not `class`. The top preview shows the component in a realistic app screen, with real content (the demo app is a book app), not a list of its variants with captions. The tables and text under it describe the variants.
+- **Preview**: `PhonePreview` (`src/components/preview/phone-preview.tsx`) draws a phone frame with a light / dark toggle. Props: `view` (`top`, `bottom` or `full`, default `top`) and `align` (`start`, `center`, `end`). Its content is HTML with the `kit-*` classes of `src/styles/preview.css`, in points. MDX uses `className`, not `class`. The top preview shows the component alone, centered (`align="center"`), with nothing else on the screen: one or two instances with a few variants, as the kit draws them by default. A touch indicator (`kit-touch`) taps them in a loop to show what they do. Show only what the component does: no effect it does not have, such as a ripple, a glow or a color change on press. Realistic app screens belong to the use cases. The tables and text under the preview describe the variants.
 - **Installation**: the `nui-kit add` command, in an `npm` code block, then every kit item it also copies (its `registryDependencies`, and theirs). The theme is not listed: `nui-kit init` adds it.
 - **Usage**: one or more code examples. The import path depends on the app: write it relative to a screen in `src/`.
 - **Use cases**: what to do with the component, where Usage shows how to call it. Each use case is an `###` heading, one or two sentences, a `PhonePreview` of it in a realistic screen, then the `tsx` code of what the preview shows. Use `view="top"` (367 points of viewport) or `view="bottom"` (426) to keep the page short, and make the content fit without cutting an element in half.
@@ -107,6 +107,10 @@ import { <Component> } from '../components/ui/<name>';
 | `--kit-motion-<key>`                            | `--kit-motion-pulse` (`0.8`)     |
 | `--kit-type-<variant>-size`, `-line`, `-weight` | `--kit-type-body-strong-size`    |
 
-Shared classes: `kit-body` (screen padding, `data-safe-area="bottom"` for the 34 point bottom safe area above the home indicator), `kit-stack` and `kit-row` (with `data-gap` set to a `spacing` key, `data-wrap`, `data-justify="between"` or `"end"`), `kit-grow`, `kit-fill`, `kit-surface` (`data-padding="lg"` for a card), `kit-separator`, one `kit-type-<variant>` class per typography variant, and `data-text-color` with a `BaseText` color name.
+Shared classes: `kit-body` (screen padding, `data-safe-area="bottom"` for the 34 point bottom safe area above the home indicator), `kit-stack` and `kit-row` (with `data-gap` set to a `spacing` key, `data-wrap`, `data-justify="between"` or `"end"`; `data-align="center"` on `kit-body` and `kit-stack` centers the children), `kit-grow`, `kit-fill`, `kit-surface` (`data-padding="lg"` for a card), `kit-separator`, one `kit-type-<variant>` class per typography variant, and `data-text-color` with a `BaseText` color name.
+
+Touch indicator: `kit-touch-area` is the box the indicator moves in (`position: relative`). Put the component and one `kit-touch` in it (`aria-hidden`). `kit-touch` is a 30 point translucent circle drawn from `--kit-color-text`, centered on its `left` and `top`. It is hidden until a page shows it, and with `prefers-reduced-motion: reduce`. The page animates it with its own keyframes, in the section of its component: `left` and `top` to move it, `opacity` to show it, `scale` (0.85) while it touches. The component states it drives (press scale, loading) run on the same loop, so they stay in sync. Lay out the component so that the indicator points are known from the box (centered, equal columns), and derive the timings of the component from the `--kit-motion-*` variables. With reduced motion, stop the loop and show the idle state. The Button section (`kit-button-demo`) is the model.
+
+`kit-button` scales to `--kit-motion-press-scale` while pressed (`:active`), in every preview, as every `Button` is built on `Pressable`.
 
 A component page adds the classes of its component at the end of `preview.css`, under a comment with the component name, named `kit-<component>` (`kit-button`, with `data-*` attributes for variants and states). They read only `--kit-*` variables: no color value, and no `--color-fd-*`.

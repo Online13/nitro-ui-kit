@@ -3,121 +3,35 @@ title: Button
 description: An action button in three variants, three colors and three sizes, built from a label, icons and a spinner.
 ---
 
-<PhonePreview view="full">
-  <div className="kit-app-bar">
-    <span className="kit-icon-button">
-      <span className="kit-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
-        </svg>
+<PhonePreview align="center">
+  <div className="kit-body" data-align="center">
+    <div className="kit-touch-area kit-button-demo">
+      <span className="kit-button-demo-swap" data-demo-press="1">
+        <span className="kit-button" data-demo-state="idle">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+            </svg>
+          </span>
+          <span>Add to library</span>
+        </span>
+        <span className="kit-button" data-demo-state="loading" data-disabled>
+          <span className="kit-button-spinner">
+            <span />
+            <span />
+            <span />
+          </span>
+          <span>Adding</span>
+        </span>
       </span>
-    </span>
-    <span className="kit-app-bar-title kit-type-heading" data-centered>
-      Checkout
-    </span>
-    <span className="kit-icon-button" aria-hidden />
-  </div>
-  <div className="kit-body" data-gap="xl">
-    <div className="kit-item-group">
-      <div className="kit-item">
-        <div className="kit-item-media" data-variant="image">
-          <span className="kit-item-image" />
-        </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Middlemarch</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            George Eliot
-          </span>
-        </div>
-        <div className="kit-item-actions">
-          <span className="kit-type-body">$14.99</span>
-        </div>
-      </div>
-      <div className="kit-item">
-        <div className="kit-item-media" data-variant="image">
-          <span className="kit-item-image" />
-        </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Moby-Dick</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Herman Melville
-          </span>
-        </div>
-        <div className="kit-item-actions">
-          <span className="kit-type-body">$12.99</span>
-        </div>
-      </div>
+      <span className="kit-button" data-variant="ghost">
+        <span>Share</span>
+      </span>
+      <span className="kit-button" data-variant="contained" data-demo-press="2">
+        <span>Sample</span>
+      </span>
+      <span className="kit-touch" aria-hidden />
     </div>
-    <div className="kit-item-group">
-      <div className="kit-item">
-        <div className="kit-item-media" data-variant="icon">
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-            </svg>
-          </span>
-        </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Home</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            12 Rue des Lilas, Paris
-          </span>
-        </div>
-        <div className="kit-item-actions">
-          <span className="kit-icon" data-size="20" data-color="onMuted">
-            <svg viewBox="0 0 24 24">
-              <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
-            </svg>
-          </span>
-        </div>
-      </div>
-      <div className="kit-item">
-        <div className="kit-item-media" data-variant="icon">
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z" />
-            </svg>
-          </span>
-        </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Card ending in 4242</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Expires 08/29
-          </span>
-        </div>
-        <div className="kit-item-actions">
-          <span className="kit-icon" data-size="20" data-color="onMuted">
-            <svg viewBox="0 0 24 24">
-              <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
-            </svg>
-          </span>
-        </div>
-      </div>
-    </div>
-    <div className="kit-stack" data-gap="sm">
-      <div className="kit-row" data-justify="between">
-        <span data-text-color="secondary">Subtotal</span>
-        <span>$27.98</span>
-      </div>
-      <div className="kit-row" data-justify="between">
-        <span data-text-color="secondary">Delivery</span>
-        <span>Free</span>
-      </div>
-      <div className="kit-separator" />
-      <div className="kit-row" data-justify="between">
-        <span className="kit-type-heading">Total</span>
-        <span className="kit-type-heading">$27.98</span>
-      </div>
-    </div>
-  </div>
-  <div className="kit-fill" />
-  <div className="kit-body" data-gap="xs" data-safe-area="bottom">
-    <span className="kit-button" data-size="big">
-      <span>Pay now</span>
-    </span>
-    <span className="kit-button" data-variant="ghost" data-size="big">
-      <span>Cancel</span>
-    </span>
   </div>
 </PhonePreview>
 
