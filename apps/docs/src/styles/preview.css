@@ -414,31 +414,23 @@
 }
 
 /*
- * A book cover, a gradient between two theme colors that stands for a picture. `data-cover`
- * picks another pair. The size is set by the class it is used with.
+ * A book cover, a flat theme color that stands for a picture. `data-cover` picks another color.
+ * The size is set by the class it is used with.
  */
 .kit-pressable-cover {
   flex: none;
   border-radius: var(--kit-radius-sm);
-  background: linear-gradient(
-    135deg,
-    var(--kit-color-accent),
-    var(--kit-color-secondary)
-  );
+  background: var(--kit-color-accent);
 }
 
 .kit-pressable-cover[data-cover='2'] {
-  background: linear-gradient(
-    135deg,
-    var(--kit-color-destructive),
-    var(--kit-color-secondary)
-  );
+  background: var(--kit-color-muted);
 }
 
-/* The cover of a card in a row, as `layout={{ width: 56, height: 84 }}`. */
+/* The cover of a card in a row, a square as `layout={{ width: 56, height: 56 }}`. */
 .kit-pressable-cover[data-size='small'] {
   width: 56px;
-  height: 84px;
+  height: 56px;
 }
 
 /* The cover as the image of an `ItemMedia`, which clips it. */
@@ -464,9 +456,9 @@
 .kit-pressable-demo {
   --kit-pressable-demo-loop: 8s;
   /* Indicator points, from the box: the card center, the row of the three columns. */
-  --kit-pressable-demo-card: calc((84px + var(--kit-spacing-md) * 2) / 2);
+  --kit-pressable-demo-card: calc((56px + var(--kit-spacing-md) * 2) / 2);
   --kit-pressable-demo-row: calc(
-    84px + var(--kit-spacing-md) * 2 + var(--kit-spacing-xl) +
+    56px + var(--kit-spacing-md) * 2 + var(--kit-spacing-xl) +
       var(--kit-size-hit-target) / 2
   );
   --kit-pressable-demo-column-1: calc((100% - var(--kit-spacing-md) * 2) / 6);
@@ -489,8 +481,14 @@
   padding: var(--kit-spacing-md);
 }
 
-/* A round picture of `sizes.hitTarget`, as `cornerRadius: radius.full(sizes.hitTarget)`. */
+/*
+ * A round avatar of `sizes.hitTarget` on `muted`, with an icon, as
+ * `cornerRadius: radius.full(sizes.hitTarget)`.
+ */
 .kit-pressable-demo-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: var(--kit-size-hit-target);
   height: var(--kit-size-hit-target);
   border-radius: 50%;
@@ -1607,7 +1605,7 @@
 
 /*
  * Top preview of the AppBar page: two bars as the kit draws them by default, with no background
- * and no corners, as wide as the preview, like a bar spans the screen. Each is 44 points high
+ * and no corners, as wide as a phone screen (393 points). Each is 44 points high
  * (`sizes.hitTarget`): with no `insetTop`, the min height, and the height of its `IconButton`s.
  * A `kit-touch` taps the back button of the first bar (`data-demo-press="1"`), then the action
  * of the second (`data-demo-press="2"`). Both are `IconButton`s, built on `Pressable`: while
@@ -1632,7 +1630,9 @@
   display: flex;
   flex-direction: column;
   gap: var(--kit-spacing-xl);
-  align-self: stretch;
+  /* The width of the phone screen. */
+  width: 393px;
+  max-width: 100%;
 }
 
 .kit-app-bar-demo [data-demo-press='1'] {

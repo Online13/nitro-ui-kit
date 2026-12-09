@@ -23,7 +23,13 @@ description: The base of anything tappable, with press feedback and a disabled s
         className="kit-pressable kit-pressable-cover kit-pressable-demo-avatar"
         data-cover="2"
         data-demo-press="2"
-      />
+      >
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+          </svg>
+        </span>
+      </span>
       <span
         className="kit-pressable kit-pressable-demo-pill kit-type-body-strong"
         data-demo-press="3"
@@ -133,7 +139,7 @@ function ContinueCard({ onOpen }: { onOpen: () => void }) {
       <Image
         image={covers.middlemarch}
         resizeMode="cover"
-        layout={{ width: 56, height: 84 }}
+        layout={{ width: 56, height: 56 }}
         style={{ cornerRadius: radius.sm }}
       />
       <View layout={{ flex: 1, gap: spacing.xxs }}>
