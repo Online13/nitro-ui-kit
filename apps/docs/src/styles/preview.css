@@ -686,7 +686,6 @@
 /*
  * `IconButton`: a `kit-icon` centered in a square of `sizes.hitTarget`. `data-background` with a
  * theme color name draws the round background, `data-disabled` the disabled opacity.
- * `data-outline` is not part of the component: it outlines the square to show its size.
  */
 .kit-icon-button {
   display: inline-flex;
@@ -695,6 +694,12 @@
   justify-content: center;
   width: var(--kit-size-hit-target);
   height: var(--kit-size-hit-target);
+  transition: transform calc(var(--kit-motion-press) * 1s) ease-out;
+}
+
+/* Built on Pressable: while pressed, it scales to `motion.pressScale` in `motion.press`. */
+.kit-icon-button:not([data-disabled]):active {
+  transform: scale(var(--kit-motion-press-scale));
 }
 
 .kit-icon-button[data-background] {
@@ -711,8 +716,228 @@
   opacity: var(--kit-opacity-disabled);
 }
 
-.kit-icon-button[data-outline] {
-  outline: var(--kit-size-hairline) dashed var(--kit-color-on-muted);
+/*
+ * Top preview of the IconButton page: the previous, play and next buttons of a player, play with
+ * a `primary` background. A `kit-touch` taps play (`data-demo-press="1"`), which then shows its
+ * `playing` icon, taps next (`data-demo-press="2"`), then taps play again, which shows its
+ * `paused` icon. Three columns of `sizes.hitTarget`: the button centers are at known points of
+ * the box, for the indicator. Play stacks its two icons, `data-demo-state` `paused` and
+ * `playing`, and shows one at a time.
+ *
+ * The loop lasts 6.4 seconds. In seconds: the indicator fades in (0.26 to 0.51), glides onto
+ * play (to 0.96), presses (1.09) and releases (1.41): the icon changes on the release, when
+ * `onPress` runs. It glides onto next (1.79 to 2.37), presses (2.5), releases (2.82), glides back
+ * onto play (3.2 to 3.78), presses (3.9), releases (4.22) and fades out (4.61 to 5.12). A press
+ * scales the button to `motion.pressScale` in `motion.press` (0.15, 2.34375% of the loop),
+ * ease-out, and back.
+ */
+.kit-icon-button-demo {
+  --kit-icon-button-demo-loop: 6.4s;
+  /* Indicator points, from the box: the row center and the third column. */
+  --kit-icon-button-demo-row: calc(var(--kit-size-hit-target) / 2);
+  --kit-icon-button-demo-column-3: calc(100% - var(--kit-size-hit-target) / 2);
+  display: grid;
+  grid-template-columns: repeat(3, var(--kit-size-hit-target));
+  column-gap: var(--kit-spacing-xl);
+}
+
+.kit-icon-button-demo [data-demo-press='1'] {
+  display: inline-grid;
+  place-items: center;
+  animation: kit-icon-button-demo-press-1 var(--kit-icon-button-demo-loop)
+    infinite;
+}
+.kit-icon-button-demo [data-demo-press='2'] {
+  animation: kit-icon-button-demo-press-2 var(--kit-icon-button-demo-loop)
+    infinite;
+}
+
+.kit-icon-button-demo [data-demo-state] {
+  grid-area: 1 / 1;
+}
+.kit-icon-button-demo [data-demo-state='paused'] {
+  animation: kit-icon-button-demo-paused var(--kit-icon-button-demo-loop)
+    step-end infinite;
+}
+.kit-icon-button-demo [data-demo-state='playing'] {
+  visibility: hidden;
+  animation: kit-icon-button-demo-playing var(--kit-icon-button-demo-loop)
+    step-end infinite;
+}
+
+.kit-icon-button-demo > .kit-touch {
+  animation:
+    kit-icon-button-demo-touch var(--kit-icon-button-demo-loop) infinite,
+    kit-icon-button-demo-touch-press var(--kit-icon-button-demo-loop) infinite;
+}
+
+@keyframes kit-icon-button-demo-press-1 {
+  0%,
+  17% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  19.34375%,
+  22% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  24.34375%,
+  61% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  63.34375%,
+  66% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  68.34375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-icon-button-demo-press-2 {
+  0%,
+  39% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  41.34375%,
+  44% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  46.34375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-icon-button-demo-paused {
+  0% {
+    visibility: visible;
+  }
+  22% {
+    visibility: hidden;
+  }
+  66%,
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-icon-button-demo-playing {
+  0% {
+    visibility: hidden;
+  }
+  22% {
+    visibility: visible;
+  }
+  66%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-icon-button-demo-touch {
+  0%,
+  4% {
+    left: calc(50% + 28px);
+    top: calc(var(--kit-icon-button-demo-row) + 28px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  8% {
+    left: calc(50% + 28px);
+    top: calc(var(--kit-icon-button-demo-row) + 28px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  15%,
+  28% {
+    left: 50%;
+    top: var(--kit-icon-button-demo-row);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  37%,
+  50% {
+    left: var(--kit-icon-button-demo-column-3);
+    top: var(--kit-icon-button-demo-row);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  59%,
+  72% {
+    left: 50%;
+    top: var(--kit-icon-button-demo-row);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  80%,
+  100% {
+    left: calc(50% + 10px);
+    top: calc(var(--kit-icon-button-demo-row) + 14px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-icon-button-demo-touch-press {
+  0%,
+  17% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  19.34375%,
+  22% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  24.34375%,
+  39% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  41.34375%,
+  44% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  46.34375%,
+  61% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  63.34375%,
+  66% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  68.34375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-icon-button-demo [data-demo-press],
+  .kit-icon-button-demo [data-demo-state] {
+    animation: none;
+  }
+}
+
+/* ---------- Text ---------- */
+
+/* Top preview of the Text page: a short block, narrow enough for the paragraph to wrap. */
+.kit-text-demo {
+  max-width: 320px;
+}
+
+/* Helper text under an `Input`, as `layout={{ paddingHorizontal: spacing.md }}`. */
+.kit-text-helper {
+  padding: 0 var(--kit-spacing-md);
 }
 
 /* ---------- Button ---------- */
