@@ -77,5 +77,6 @@ describe('npm pack', () => {
       'package/dist/index.js',
       'package/package.json',
     ]);
-  });
+    // `npm pack` builds the CLI: slower than the default 5 seconds on a busy CI runner.
+  }, 60_000);
 });
