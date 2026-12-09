@@ -928,6 +928,160 @@
   border-top: var(--kit-size-hairline) solid var(--kit-color-border);
 }
 
+/* `data-pressable`: an `Item` with `onPress`. While pressed, its background is `muted`. */
+.kit-item[data-pressable]:active {
+  background: var(--kit-color-muted);
+}
+
+/* `layout={{ gap: spacing.xs }}` on `ItemActions`. */
+.kit-item-actions[data-gap='xs'] {
+  gap: var(--kit-spacing-xs);
+}
+
+/*
+ * Top preview of the Item page: an `ItemGroup` of three rows, as wide as the content of a phone
+ * screen. A `kit-touch` presses the `data-demo-press="1"` row, then the `data-demo-press="2"`
+ * row. A pressed row has a `muted` background from press-in to release, with no transition and
+ * no scale, as `Item` sets it from `onPressedChange`. `kit-item-demo` is the box of the group:
+ * the indicator rests right of it, and the centers of the pressed rows come from the row sizes.
+ * The first two rows are 72 points high (two lines, or a 44 point image, and the 14 point
+ * padding), the last one holds a 24 point icon.
+ *
+ * The loop lasts 6.4 seconds, as the Button demo. In seconds: the indicator fades in right of
+ * the group (0.32 to 0.64), glides onto the second row (to 1.22), presses (1.28), releases
+ * (1.6), and glides aside. It glides onto the last row (3.04 to 3.62), presses (3.68), releases
+ * (4), and fades out (4.32 to 4.8).
+ */
+.kit-item-demo {
+  --kit-item-demo-loop: 6.4s;
+  --kit-item-demo-padding: calc(var(--kit-spacing-md) + var(--kit-spacing-xxs));
+  --kit-item-demo-aside: calc(100% + 32px);
+  --kit-item-demo-press-1: calc(
+    var(--kit-size-hairline) * 2 + var(--kit-size-hit-target) * 1.5 +
+      var(--kit-item-demo-padding) * 3
+  );
+  --kit-item-demo-press-2: calc(
+    100% - var(--kit-size-hairline) - var(--kit-item-demo-padding) -
+      var(--kit-size-icon) / 2
+  );
+  width: calc(393px - var(--kit-spacing-screen) * 2);
+  max-width: 100%;
+}
+
+.kit-item-demo [data-demo-press='1'] {
+  animation: kit-item-demo-press-1 var(--kit-item-demo-loop) step-end infinite;
+}
+.kit-item-demo [data-demo-press='2'] {
+  animation: kit-item-demo-press-2 var(--kit-item-demo-loop) step-end infinite;
+}
+.kit-item-demo > .kit-touch {
+  animation:
+    kit-item-demo-touch var(--kit-item-demo-loop) infinite,
+    kit-item-demo-touch-press var(--kit-item-demo-loop) infinite;
+}
+
+@keyframes kit-item-demo-press-1 {
+  0% {
+    background-color: transparent;
+  }
+  20% {
+    background-color: var(--kit-color-muted);
+  }
+  25%,
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes kit-item-demo-press-2 {
+  0% {
+    background-color: transparent;
+  }
+  57.5% {
+    background-color: var(--kit-color-muted);
+  }
+  62.5%,
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes kit-item-demo-touch {
+  0%,
+  5% {
+    left: var(--kit-item-demo-aside);
+    top: calc(var(--kit-item-demo-press-1) + 20px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    left: var(--kit-item-demo-aside);
+    top: calc(var(--kit-item-demo-press-1) + 20px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  19%,
+  30% {
+    left: 60%;
+    top: var(--kit-item-demo-press-1);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  40%,
+  47.5% {
+    left: var(--kit-item-demo-aside);
+    top: calc(var(--kit-item-demo-press-2) - 16px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  56.5%,
+  67.5% {
+    left: 60%;
+    top: var(--kit-item-demo-press-2);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  75%,
+  100% {
+    left: calc(60% + 10px);
+    top: calc(var(--kit-item-demo-press-2) + 14px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-item-demo-touch-press {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.34375%,
+  25% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  27.34375%,
+  57.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  59.84375%,
+  62.5% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  64.84375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-item-demo [data-demo-press] {
+    animation: none;
+  }
+}
+
 /* ---------- AppBar ---------- */
 
 /*
