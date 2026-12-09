@@ -657,6 +657,16 @@
   width: calc(var(--kit-size-icon) + var(--kit-spacing-sm));
   height: calc(var(--kit-size-icon) + var(--kit-spacing-sm));
 }
+.kit-icon[data-size='48'] {
+  width: calc(var(--kit-size-icon) * 2);
+  height: calc(var(--kit-size-icon) * 2);
+}
+
+/* An empty state of the Icon page: the icon, the text and the button centered in a column. */
+.kit-icon-empty {
+  padding-top: var(--kit-spacing-xxl);
+  text-align: center;
+}
 
 .kit-icon[data-color='onMuted'] {
   color: var(--kit-color-on-muted);
