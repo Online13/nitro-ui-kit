@@ -1,18 +1,182 @@
+import { useEffect, useRef, useState } from 'react';
 import { useSafeAreaInsets, View } from 'nitro-ui-renderer';
-import { ScreenHeader } from '../components/ScreenHeader';
-import type { TabScreenProps } from '../navigation';
-import { spacing, useTheme } from '../theme/theme';
+import { BookRowSkeleton } from '../components/BookRowSkeleton';
+import { NetworkError } from '../components/NetworkError';
+import { SearchHeader } from '../components/SearchHeader';
+import { Button, ButtonText } from '../components/ui/button';
+import {
+  EmptyState,
+  EmptyStateActions,
+  EmptyStateDescription,
+  EmptyStateMedia,
+  EmptyStateTitle,
+} from '../components/ui/empty-state';
+import { Icon } from '../components/ui/icon';
+import type { InputHandle } from '../components/ui/input';
+import {
+  SEARCH_DEBOUNCE_MS,
+  useDebouncedValue,
+  usePagedBooks,
+  useRequest,
+} from '../data/hooks';
+import { PAGE_SIZE, searchAuthors, searchCatalog } from '../data/openLibrary';
+import { buildSearchQuery } from '../data/search';
+import { useRootNavigation, type TabScreenProps } from '../navigation';
+import {
+  applySearchFilters,
+  useSearchFilters,
+  useSearchFocusRequest,
+} from '../state/search';
+import { icons } from '../icons';
+import { sizes, spacing, useTheme } from '../theme/theme';
+import { AuthorSection } from './search/AuthorSection';
+import { NoResults } from './search/NoResults';
+import { ResultList } from './search/ResultList';
 
-/** Search tab. Placeholder: the screen is built in #140. */
-export function SearchScreen(_props: TabScreenProps<'Search'>) {
+/** Skeleton rows while the first page loads: enough to fill the screen. */
+const SKELETON_ROWS = 6;
+
+/** Before any input: nothing is searched yet. */
+function SearchPrompt() {
+  const theme = useTheme();
+  return (
+    <EmptyState>
+      <EmptyStateMedia layout={{ marginBottom: spacing.lg }}>
+        <Icon
+          source={icons.search}
+          size={sizes.iconLarge}
+          color={theme.onMuted}
+        />
+      </EmptyStateMedia>
+      <EmptyStateTitle>Search the catalog</EmptyStateTitle>
+      <EmptyStateDescription>
+        Type a title or an author. The filters button narrows the search by
+        genre, language and years.
+      </EmptyStateDescription>
+    </EmptyState>
+  );
+}
+
+/** The search failed for a reason other than the network, for example a query Open Library rejects. */
+function SearchFailed({ onRetry }: { onRetry: () => void }) {
+  return (
+    <EmptyState>
+      <EmptyStateTitle>The search didn't work</EmptyStateTitle>
+      <EmptyStateDescription>
+        Open Library couldn't run this search. Try other words, or try again.
+      </EmptyStateDescription>
+      <EmptyStateActions>
+        <Button onPress={onRetry} layout={{ paddingHorizontal: spacing.xl }}>
+          <ButtonText>Try again</ButtonText>
+        </Button>
+      </EmptyStateActions>
+    </EmptyState>
+  );
+}
+
+/**
+ * Search tab: the search field and the filters, then the result count, the first matching author
+ * and the books. The typed text is debounced; the filters come from Filters and sort through
+ * `state/search.ts`. Each new text or filter restarts at page 1.
+ */
+export function SearchScreen({ navigation }: TabScreenProps<'Search'>) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
+  const rootNavigation = useRootNavigation();
+  const inputRef = useRef<InputHandle>(null);
+  const [query, setQuery] = useState('');
+  const filters = useSearchFilters();
+  const text = useDebouncedValue(query, SEARCH_DEBOUNCE_MS).trim();
+
+  // Discover's field asks for the focus, then opens this tab.
+  const focusRequest = useSearchFocusRequest();
+  useEffect(() => {
+    if (focusRequest > 0) inputRef.current?.focus();
+  }, [focusRequest]);
+
+  // The key is the built query: no text and no filter gives `null`, and no request.
+  const built = buildSearchQuery(text, filters);
+  const booksKey =
+    built === null ? null : JSON.stringify([built.q, built.sort ?? null]);
+  const books = usePagedBooks(booksKey, (page) =>
+    searchCatalog(text, filters, page).then(
+      (result) => result ?? { items: [], page, limit: PAGE_SIZE },
+    ),
+  );
+  // The author card has its own request, without the book filters.
+  const authors = useRequest(text === '' ? null : `authors:${text}`, () =>
+    searchAuthors(text),
+  );
+  const author = authors.status === 'success' ? authors.data?.[0] : undefined;
+
+  const retryAll = () => {
+    books.retry();
+    if (authors.status === 'error') authors.retry();
+  };
+
+  let body;
+  if (booksKey === null || books.status === 'idle') {
+    body = <SearchPrompt />;
+  } else if (books.status === 'error') {
+    body =
+      books.error?.isUnreachable === false ? (
+        <SearchFailed onRetry={retryAll} />
+      ) : (
+        <NetworkError onRetry={retryAll} />
+      );
+  } else if (books.status === 'loading') {
+    body = (
+      <View
+        layout={{
+          flexDirection: 'column',
+          flex: 1,
+          gap: spacing.xs,
+          paddingTop: spacing.lg,
+          overflow: 'hidden',
+        }}
+      >
+        <AuthorSection authors={authors} />
+        <BookRowSkeleton count={SKELETON_ROWS} />
+      </View>
+    );
+  } else if (books.items.length === 0) {
+    body = (
+      <View layout={{ flexDirection: 'column', flex: 1 }}>
+        <AuthorSection authors={authors} layout={{ paddingTop: spacing.lg }} />
+        <NoResults
+          text={text}
+          filters={filters}
+          onChangeFilters={applySearchFilters}
+          onBrowseGenres={() => navigation.jumpTo('Explore')}
+        />
+      </View>
+    );
+  } else {
+    body = (
+      <ResultList
+        searchKey={booksKey}
+        sort={filters.sort}
+        books={books}
+        author={author}
+        onRetryAuthor={authors.status === 'error' ? authors.retry : undefined}
+      />
+    );
+  }
+
   return (
     <View
       layout={{ flex: 1, paddingTop: insets.top + spacing.lg }}
       style={{ background: theme.background }}
     >
-      <ScreenHeader title="Search" subtitle="Placeholder, built in #140." />
+      <SearchHeader
+        inputRef={inputRef}
+        query={query}
+        onChangeQuery={setQuery}
+        filters={filters}
+        onChangeFilters={applySearchFilters}
+        onPressFilters={() => rootNavigation.push('Filters', { filters })}
+      />
+      <View layout={{ flexDirection: 'column', flex: 1 }}>{body}</View>
     </View>
   );
 }
