@@ -1153,6 +1153,148 @@
   }
 }
 
+/* ---------- ChipGroup ---------- */
+
+/*
+ * Top preview of the ChipGroup page: a group of three chips, drawn with `kit-chip`, the first
+ * one selected. A `kit-touch` taps the last chip, and the selection moves to it. Then it taps
+ * the first chip, and the selection moves back. The selected chip has no `onPress`: the
+ * indicator does not tap it. Chips are as wide as their label, so the indicator points sit at a
+ * fixed distance from the ends of the row (`--kit-chip-group-demo-inset`), inside the first and
+ * the last chip.
+ *
+ * Same loop and times as the Chip demo (`kit-chip-demo`), whose indicator press keyframes it
+ * reuses: the first tap presses at 1.28 and releases at 1.6, the second presses at 3.68 and
+ * releases at 4. The selection moves at each release, as `onChange` runs when the finger lifts.
+ */
+.kit-chip-group-demo {
+  --kit-chip-group-demo-loop: 6.4s;
+  --kit-chip-group-demo-inset: 42px;
+  --kit-chip-group-demo-under: calc(100% + 24px);
+}
+
+.kit-chip-group-demo > [data-demo-chip='first'] {
+  animation:
+    kit-chip-group-demo-press-first var(--kit-chip-group-demo-loop) infinite,
+    kit-chip-group-demo-first var(--kit-chip-group-demo-loop) step-end infinite;
+}
+
+/* Clear, selected at the first release, clear again at the second: as the Chip demo chip. */
+.kit-chip-group-demo > [data-demo-chip='last'] {
+  animation:
+    kit-chip-group-demo-press-last var(--kit-chip-group-demo-loop) infinite,
+    kit-chip-demo-selected var(--kit-chip-group-demo-loop) step-end infinite;
+}
+
+.kit-chip-group-demo > .kit-touch {
+  animation:
+    kit-chip-group-demo-touch var(--kit-chip-group-demo-loop) infinite,
+    kit-chip-demo-touch-press var(--kit-chip-group-demo-loop) infinite;
+}
+
+@keyframes kit-chip-group-demo-press-last {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.34375%,
+  25% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  27.34375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-chip-group-demo-press-first {
+  0%,
+  57.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  59.84375%,
+  62.5% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  64.84375%,
+  100% {
+    scale: 1;
+  }
+}
+
+/* Selected, clear from the first release, selected again from the second. */
+@keyframes kit-chip-group-demo-first {
+  0% {
+    border-color: var(--kit-color-text);
+    background-color: var(--kit-color-text);
+    color: var(--kit-color-background);
+  }
+  25% {
+    border-color: var(--kit-color-border);
+    background-color: transparent;
+    color: var(--kit-color-text);
+  }
+  62.5%,
+  100% {
+    border-color: var(--kit-color-text);
+    background-color: var(--kit-color-text);
+    color: var(--kit-color-background);
+  }
+}
+
+@keyframes kit-chip-group-demo-touch {
+  0%,
+  5% {
+    left: calc(100% - var(--kit-chip-group-demo-inset) / 2);
+    top: calc(var(--kit-chip-group-demo-under) + 8px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    left: calc(100% - var(--kit-chip-group-demo-inset) / 2);
+    top: calc(var(--kit-chip-group-demo-under) + 8px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  19%,
+  30% {
+    left: calc(100% - var(--kit-chip-group-demo-inset));
+    top: 50%;
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  40%,
+  47.5% {
+    left: 50%;
+    top: var(--kit-chip-group-demo-under);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  56.5%,
+  67.5% {
+    left: var(--kit-chip-group-demo-inset);
+    top: 50%;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  75%,
+  100% {
+    left: calc(var(--kit-chip-group-demo-inset) + 16px);
+    top: calc(var(--kit-chip-group-demo-under) + 8px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-chip-group-demo > [data-demo-chip] {
+    animation: none;
+  }
+}
+
 /* ---------- Input ---------- */
 
 /* The field, then the error message under it. `data-error` on `kit-input`: the error look. */
