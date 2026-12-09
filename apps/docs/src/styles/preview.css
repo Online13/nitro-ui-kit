@@ -91,7 +91,6 @@
 /*
  * `frame="none"`: no phone. The mockup sits alone, centered, at full size (one point is one
  * pixel), on the screen background of the chosen scheme, which fills the card under the toolbar.
- * It starts in the color scheme of the site.
  */
 .kit-screen[data-frame='none'] {
   align-items: center;

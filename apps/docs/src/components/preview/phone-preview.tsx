@@ -1,9 +1,4 @@
-import {
-  useState,
-  useSyncExternalStore,
-  type CSSProperties,
-  type ReactNode,
-} from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { asMarkdown } from 'fumadocs-core/server';
 import { previewVariables, type Scheme } from './variables';
 
@@ -16,8 +11,7 @@ export interface PhonePreviewProps {
   /**
    * `phone` (default) draws the phone frame. `none` draws the mockup alone, centered, at full size,
    * with no phone, on the screen background that fills the card under the toolbar: for the top
-   * preview of a component page. It starts in the color scheme of the site. `view` and `align` do
-   * not apply to it.
+   * preview of a component page. `view` and `align` do not apply to it.
    */
   frame?: 'phone' | 'none';
   /** Where the content sits in the visible part of the screen. Default: `start`, `end` for `bottom`. */
@@ -27,20 +21,6 @@ export interface PhonePreviewProps {
 }
 
 const schemes: Scheme[] = ['light', 'dark'];
-
-/** The color scheme of the site: Fumadocs sets the `dark` class on the root element. */
-function subscribeToSiteScheme(onChange: () => void) {
-  const observer = new MutationObserver(onChange);
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['class'],
-  });
-  return () => observer.disconnect();
-}
-
-function siteScheme(): Scheme {
-  return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-}
 
 /**
  * A phone frame holding an HTML/CSS mockup of kit components, with a light / dark toggle. The
@@ -60,15 +40,7 @@ function Preview({
   frame = 'phone',
   children,
 }: PhonePreviewProps) {
-  const [chosen, setScheme] = useState<Scheme | null>(null);
-  const site = useSyncExternalStore<Scheme>(
-    subscribeToSiteScheme,
-    siteScheme,
-    () => 'light',
-  );
-  // Without a phone the screen background fills the card of the site: it starts in the scheme of
-  // the site.
-  const scheme = chosen ?? (frame === 'none' ? site : 'light');
+  const [scheme, setScheme] = useState<Scheme>('light');
 
   return (
     <div
