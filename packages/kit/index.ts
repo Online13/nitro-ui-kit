@@ -15,3 +15,8 @@ export * from './components/item';
 export * from './components/input';
 export * from './components/app-bar';
 export * from './components/skeleton';
+export * from './components/section-header';
+export * from './components/card';
+export * from './components/empty-state';
+export * from './components/avatar';
+export * from './components/segmented-control';
