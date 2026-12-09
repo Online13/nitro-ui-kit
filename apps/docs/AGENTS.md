@@ -15,9 +15,14 @@ This site is built with [Fumadocs](https://fumadocs.dev) on Astro. The APIs and 
 
 The site's own colors are the `--color-fd-*` variables of `src/styles/global.css`. They are not kit colors: keep the two apart.
 
+# Registry pages
+
+The Registry tab (`content/docs/registry/`) documents the registry format, the build script and how the CLI reads a registry. Its source of truth is the code in `packages/registry` (`schema.ts`, `build.ts`, `build-registry.ts`, `resolve.ts`, `imports.ts`): when that code changes, update these pages. Do not document what the code does not do yet.
+
 # Code blocks
 
 - Terminal commands use the `npm` language, not `bash`: the block then has one tab per package manager (npm, pnpm, yarn, bun), each with a copy button. Write the command for npm (`npx nui-kit add button`).
+- A command that is not a package manager command (`git clone`, a `bun run` script of this repository) uses `bash`: its four tabs would all show the same text.
 - One command per block. Two commands that run one after the other go in two blocks.
 - Code is colored with the default VS Code themes (`light-plus`, `dark-plus`), set in `astro.config.mjs`.
 

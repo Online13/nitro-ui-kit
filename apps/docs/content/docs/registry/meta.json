@@ -1,0 +1,5 @@
+{
+  "title": "Registry",
+  "root": true,
+  "pages": ["index", "getting-started", "registry-json", "build-and-hosting"]
+}
