@@ -3,42 +3,35 @@ title: Input
 description: Text field with a placeholder and an error message. No label.
 ---
 
-<PhonePreview>
-  <div className="kit-body" data-gap="xl">
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-caption" data-text-color="secondary">
-        Empty
-      </span>
-      <div className="kit-input">
-        <div className="kit-input-field">
-          <span className="kit-type-body" data-placeholder>
-            Search by title or author
+<PhonePreview frame="none">
+  <div className="kit-body" data-align="center">
+    <div className="kit-touch-area kit-input kit-input-demo">
+      <div className="kit-input-field">
+        <span className="kit-input-demo-value">
+          <span className="kit-input-demo-typed">
+            <span>a</span>
+            <span>d</span>
+            <span>a</span>
+            <span>@</span>
+            <span>m</span>
+            <span>a</span>
+            <span>i</span>
+            <span>l</span>
+            <span>.</span>
+            <span>c</span>
+            <span>o</span>
+            <span>m</span>
           </span>
-        </div>
-      </div>
-    </div>
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-caption" data-text-color="secondary">
-        Filled
-      </span>
-      <div className="kit-input">
-        <div className="kit-input-field">
-          <span className="kit-type-body">Frankenstein</span>
-        </div>
-      </div>
-    </div>
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-caption" data-text-color="secondary">
-        Error
-      </span>
-      <div className="kit-input" data-error>
-        <div className="kit-input-field">
-          <span className="kit-type-body">Dracula</span>
-        </div>
-        <span className="kit-input-error kit-type-caption">
-          No books match "Dracula".
+          <span className="kit-input-demo-caret" />
+          <span className="kit-input-demo-placeholder" data-placeholder>
+            Email
+          </span>
         </span>
       </div>
+      <span className="kit-input-error kit-type-caption">
+        Enter a valid email
+      </span>
+      <span className="kit-touch" aria-hidden />
     </div>
   </div>
 </PhonePreview>
@@ -95,7 +88,159 @@ export function PinField() {
 }
 ```
 
-`ref` gives an `InputHandle`. Its `blur()` removes the focus from the field. Here, pressing Search removes the focus, then runs the search:
+The text and placeholder colors are the platform defaults: NitroUI `TextInput` has no prop for them.
+
+## Use cases
+
+### Plain field with a placeholder
+
+The field has no label: the placeholder says what to type. It shows while the field is empty.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+    <span className="kit-app-bar-title kit-type-heading">New list</span>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-stack" data-gap="sm">
+      <div className="kit-input">
+        <div className="kit-input-field">
+          <span className="kit-type-body" data-placeholder>
+            List name
+          </span>
+        </div>
+      </div>
+      <span
+        className="kit-input-hint kit-type-secondary"
+        data-text-color="secondary"
+      >
+        Only you can see your lists.
+      </span>
+    </div>
+    <span className="kit-button" data-disabled>
+      <span>Create list</span>
+    </span>
+  </div>
+</PhonePreview>
+
+```tsx
+function NewListForm({ onCreate }: { onCreate: (name: string) => void }) {
+  const [name, setName] = useState('');
+  return (
+    <View layout={{ gap: spacing.lg }}>
+      <View layout={{ gap: spacing.sm }}>
+        <Input value={name} onChangeText={setName} placeholder="List name" />
+        <Text variant="secondary" layout={{ paddingHorizontal: spacing.md }}>
+          Only you can see your lists.
+        </Text>
+      </View>
+      <Button onPress={() => onCreate(name)} disabled={name === ''}>
+        <ButtonText>Create list</ButtonText>
+      </Button>
+    </View>
+  );
+}
+```
+
+### Field with an error
+
+Check the text as it changes, and pass the message in `error`. The field gets a `destructive` border, and the message shows under it. Pass `undefined` while the text is valid or empty.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+    <span className="kit-app-bar-title kit-type-heading">Reading goal</span>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-stack" data-gap="xs">
+      <span className="kit-type-title">How many books in 2027?</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Your goal shows on the Today screen.
+      </span>
+    </div>
+    <div className="kit-input" data-error>
+      <div className="kit-input-field">
+        <span className="kit-type-body">twelve</span>
+      </div>
+      <span className="kit-input-error kit-type-caption">
+        Enter a number of books
+      </span>
+    </div>
+    <span className="kit-button" data-disabled>
+      <span>Save goal</span>
+    </span>
+  </div>
+</PhonePreview>
+
+```tsx
+function GoalForm({ onSave }: { onSave: (books: number) => void }) {
+  const [goal, setGoal] = useState('');
+  const books = Number(goal);
+  const valid = Number.isInteger(books) && books > 0;
+  return (
+    <View layout={{ gap: spacing.lg }}>
+      <Input
+        value={goal}
+        onChangeText={setGoal}
+        placeholder="Number of books"
+        error={goal !== '' && !valid ? 'Enter a number of books' : undefined}
+      />
+      <Button onPress={() => onSave(books)} disabled={!valid}>
+        <ButtonText>Save goal</ButtonText>
+      </Button>
+    </View>
+  );
+}
+```
+
+### Remove the focus with `ref`
+
+`ref` gives an `InputHandle`. Its `blur()` removes the focus from the field. Here, pressing Search removes the focus, then runs the search.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Search</span>
+  </div>
+  <div className="kit-body" data-gap="xl">
+    <div className="kit-stack" data-gap="md">
+      <div className="kit-input">
+        <div className="kit-input-field">
+          <span className="kit-type-body">Jane Austen</span>
+        </div>
+      </div>
+      <span className="kit-button">
+        <span>Search</span>
+      </span>
+    </div>
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-heading">Recent searches</span>
+      <div className="kit-item-group">
+        <div className="kit-item">
+          <div className="kit-item-content">
+            <span>Middlemarch</span>
+          </div>
+        </div>
+        <div className="kit-item">
+          <div className="kit-item-content">
+            <span>Mary Shelley</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
 
 ```tsx
 import { useRef, useState } from 'react';
@@ -130,8 +275,6 @@ export function SearchForm({
   );
 }
 ```
-
-The text and placeholder colors are the platform defaults: NitroUI `TextInput` has no prop for them.
 
 ## Props
 

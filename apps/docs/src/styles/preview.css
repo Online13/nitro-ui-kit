@@ -1378,6 +1378,166 @@
   gap: var(--kit-spacing-sm);
 }
 
+/*
+ * `data-inset-top`: `insetTop={insets.top}`, the iPhone 15 top inset (59), as top padding. The bar
+ * starts at the top of the screen, under the status bar of the preview, which is drawn over it.
+ */
+.kit-app-bar[data-inset-top] {
+  min-height: calc(var(--kit-size-hit-target) + 59px);
+  margin-top: -59px;
+  padding-top: 59px;
+}
+
+/*
+ * Top preview of the AppBar page: two bars, as wide as the phone screen (393), on a `surface`
+ * background that shows their bounds. A `kit-touch` taps the back button of the first bar
+ * (`data-demo-press="1"`), then the action of the second (`data-demo-press="2"`). Both are
+ * `IconButton`s, built on `Pressable`: while pressed, they scale to `motion.pressScale` in
+ * `motion.press`, ease-out. The title does not react to touch. The button centers are known
+ * from the box: `spacing.md` and half a `sizes.hitTarget` from the edges, and the second bar
+ * starts a `spacing.xl` gap below the first.
+ *
+ * The loop lasts 6.4 seconds. In seconds: the indicator fades in (0.32 to 0.64), glides onto
+ * the back button (to 1.22), presses (1.28), releases (1.6), glides onto the action (1.92 to
+ * 2.94), presses (3.04), releases (3.36) and fades out (3.68 to 4.16). A press is `motion.press`
+ * (0.15, 2.34375% of the loop).
+ */
+.kit-app-bar-demo {
+  --kit-app-bar-demo-loop: 6.4s;
+  --kit-app-bar-demo-edge: calc(
+    var(--kit-spacing-md) + var(--kit-size-hit-target) / 2
+  );
+  --kit-app-bar-demo-row-1: calc(var(--kit-size-hit-target) / 2);
+  --kit-app-bar-demo-row-2: calc(
+    var(--kit-size-hit-target) * 1.5 + var(--kit-spacing-xl)
+  );
+  display: flex;
+  flex-direction: column;
+  gap: var(--kit-spacing-xl);
+  width: 393px;
+  max-width: 100%;
+}
+
+/* The corners are not part of the bar: they round the strip of `surface` in the preview. */
+.kit-app-bar-demo > .kit-app-bar {
+  border-radius: var(--kit-radius-md);
+}
+
+.kit-app-bar-demo [data-demo-press='1'] {
+  animation: kit-app-bar-demo-press-1 var(--kit-app-bar-demo-loop) infinite;
+}
+.kit-app-bar-demo [data-demo-press='2'] {
+  animation: kit-app-bar-demo-press-2 var(--kit-app-bar-demo-loop) infinite;
+}
+.kit-app-bar-demo > .kit-touch {
+  animation:
+    kit-app-bar-demo-touch var(--kit-app-bar-demo-loop) infinite,
+    kit-app-bar-demo-touch-press var(--kit-app-bar-demo-loop) infinite;
+}
+
+@keyframes kit-app-bar-demo-press-1 {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.34375%,
+  25% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  27.34375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-app-bar-demo-press-2 {
+  0%,
+  47.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  49.84375%,
+  52.5% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  54.84375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-app-bar-demo-touch {
+  0%,
+  5% {
+    left: calc(var(--kit-app-bar-demo-edge) + 24px);
+    top: calc(var(--kit-app-bar-demo-row-1) + 28px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    left: calc(var(--kit-app-bar-demo-edge) + 24px);
+    top: calc(var(--kit-app-bar-demo-row-1) + 28px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  19%,
+  30% {
+    left: var(--kit-app-bar-demo-edge);
+    top: var(--kit-app-bar-demo-row-1);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  46%,
+  57.5% {
+    left: calc(100% - var(--kit-app-bar-demo-edge));
+    top: var(--kit-app-bar-demo-row-2);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  65%,
+  100% {
+    left: calc(100% - var(--kit-app-bar-demo-edge) - 10px);
+    top: calc(var(--kit-app-bar-demo-row-2) + 14px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-app-bar-demo-touch-press {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.34375%,
+  25% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  27.34375%,
+  47.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  49.84375%,
+  52.5% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  54.84375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-app-bar-demo [data-demo-press] {
+    animation: none;
+  }
+}
+
 /* ---------- Chip ---------- */
 
 /* Unselected: no background, `border` border, `primary` label. `data-selected`: the selected look. */
@@ -1433,6 +1593,282 @@
   color: var(--kit-color-destructive);
 }
 
+/* A `Text` of the app under the field, as `layout={{ paddingHorizontal: spacing.md }}`. */
+.kit-input-hint {
+  padding: 0 var(--kit-spacing-md);
+}
+
+/*
+ * Top preview of the Input page: the email field of the Usage example. A `kit-touch` taps the
+ * field, which takes the focus: the caret shows. "ada" is typed, which is not a valid email: the
+ * error shows. "@mail.com" is typed, and the error goes away. The field has no focus look and no
+ * transition: the caret is the platform's, and the error look switches at once.
+ *
+ * The loop lasts 8 seconds. In seconds: the indicator fades in (0.4 to 0.8), glides onto the
+ * field (to 1.5), touches it (1.5 to 1.8) and leaves (to 2.6). The caret shows on the release
+ * (1.8) and blinks. The letters are typed every 0.12, from 2.8: "ada", then "@mail.com" from 4.4.
+ * The error shows from 2.8 to 4.4. At 7.2 the field is back to its idle state.
+ *
+ * `kit-input-demo-typed` holds one `span` per letter. A letter shows from its own time, set by
+ * its delay, until the end of the typing window of `kit-input-demo-typed` (2.8 to 7.2), which
+ * hides the letters outside it.
+ */
+.kit-input-demo {
+  --kit-input-demo-loop: 8s;
+  /* Indicator points, from the box: right of it, and on the field. */
+  --kit-input-demo-aside: calc(100% + 40px);
+  --kit-input-demo-field: calc(
+    (var(--kit-size-hit-target) + var(--kit-spacing-xs)) / 2
+  );
+  width: 320px;
+}
+
+.kit-input-demo-value {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.kit-input-demo-typed {
+  display: flex;
+  max-width: 0;
+  overflow: hidden;
+}
+
+.kit-input-demo-typed > span {
+  font-size: 0;
+}
+
+/* The platform draws the caret in its tint: `accent` stands in for it. */
+.kit-input-demo-caret {
+  position: relative;
+  flex: none;
+  width: 0;
+  height: var(--kit-type-body-line);
+  visibility: hidden;
+}
+
+.kit-input-demo-caret::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--kit-color-accent);
+  content: '';
+}
+
+.kit-input-demo .kit-input-error {
+  visibility: hidden;
+}
+
+.kit-input-demo .kit-input-field {
+  animation: kit-input-demo-border var(--kit-input-demo-loop) step-end infinite;
+}
+.kit-input-demo .kit-input-error {
+  animation: kit-input-demo-error var(--kit-input-demo-loop) step-end infinite;
+}
+.kit-input-demo-placeholder {
+  animation: kit-input-demo-placeholder var(--kit-input-demo-loop) step-end
+    infinite;
+}
+.kit-input-demo-typed {
+  animation: kit-input-demo-typed var(--kit-input-demo-loop) step-end infinite;
+}
+.kit-input-demo-typed > span {
+  animation: kit-input-demo-letter var(--kit-input-demo-loop) step-end infinite;
+}
+.kit-input-demo-caret {
+  animation: kit-input-demo-caret var(--kit-input-demo-loop) step-end infinite;
+}
+.kit-input-demo > .kit-touch {
+  animation:
+    kit-input-demo-touch var(--kit-input-demo-loop) infinite,
+    kit-input-demo-touch-press var(--kit-input-demo-loop) infinite;
+}
+
+/* The time of each letter after the first, at 2.8 seconds. */
+.kit-input-demo-typed > span:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.kit-input-demo-typed > span:nth-child(3) {
+  animation-delay: 0.24s;
+}
+.kit-input-demo-typed > span:nth-child(4) {
+  animation-delay: 1.6s;
+}
+.kit-input-demo-typed > span:nth-child(5) {
+  animation-delay: 1.72s;
+}
+.kit-input-demo-typed > span:nth-child(6) {
+  animation-delay: 1.84s;
+}
+.kit-input-demo-typed > span:nth-child(7) {
+  animation-delay: 1.96s;
+}
+.kit-input-demo-typed > span:nth-child(8) {
+  animation-delay: 2.08s;
+}
+.kit-input-demo-typed > span:nth-child(9) {
+  animation-delay: 2.2s;
+}
+.kit-input-demo-typed > span:nth-child(10) {
+  animation-delay: 2.32s;
+}
+.kit-input-demo-typed > span:nth-child(11) {
+  animation-delay: 2.44s;
+}
+.kit-input-demo-typed > span:nth-child(12) {
+  animation-delay: 2.56s;
+}
+
+@keyframes kit-input-demo-letter {
+  0% {
+    font-size: 0;
+  }
+  35%,
+  100% {
+    font-size: var(--kit-type-body-size);
+  }
+}
+
+@keyframes kit-input-demo-typed {
+  0% {
+    max-width: 0;
+  }
+  35% {
+    max-width: 100%;
+  }
+  90%,
+  100% {
+    max-width: 0;
+  }
+}
+
+@keyframes kit-input-demo-placeholder {
+  0% {
+    visibility: visible;
+  }
+  35% {
+    visibility: hidden;
+  }
+  90%,
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-input-demo-border {
+  0% {
+    border-color: var(--kit-color-muted);
+  }
+  35% {
+    border-color: var(--kit-color-destructive);
+  }
+  55%,
+  100% {
+    border-color: var(--kit-color-muted);
+  }
+}
+
+@keyframes kit-input-demo-error {
+  0% {
+    visibility: hidden;
+  }
+  35% {
+    visibility: visible;
+  }
+  55%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+/* Blinks before and after the typing, and stays on while the letters come. */
+@keyframes kit-input-demo-caret {
+  0% {
+    visibility: hidden;
+  }
+  22.5% {
+    visibility: visible;
+  }
+  28.75% {
+    visibility: hidden;
+  }
+  35% {
+    visibility: visible;
+  }
+  73.25% {
+    visibility: hidden;
+  }
+  79.5% {
+    visibility: visible;
+  }
+  85.75%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-input-demo-touch {
+  0%,
+  5% {
+    left: var(--kit-input-demo-aside);
+    top: calc(var(--kit-input-demo-field) + 16px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    left: var(--kit-input-demo-aside);
+    top: calc(var(--kit-input-demo-field) + 16px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  18.75%,
+  22.5% {
+    left: 35%;
+    top: var(--kit-input-demo-field);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  32.5%,
+  100% {
+    left: calc(35% + 10px);
+    top: calc(var(--kit-input-demo-field) + 14px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-input-demo-touch-press {
+  0%,
+  18.75% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  20.625%,
+  22.5% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  24.375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-input-demo .kit-input-field,
+  .kit-input-demo .kit-input-error,
+  .kit-input-demo-placeholder,
+  .kit-input-demo-typed,
+  .kit-input-demo-typed > span,
+  .kit-input-demo-caret {
+    animation: none;
+  }
+}
+
 /* ---------- Skeleton ---------- */
 
 /*
@@ -1471,4 +1907,9 @@
   .kit-skeleton {
     animation: none;
   }
+}
+
+/* Top preview of the Skeleton page: a row with an avatar and a paragraph, 320 wide. */
+.kit-skeleton-demo {
+  width: 320px;
 }
