@@ -89,8 +89,8 @@
 }
 
 /*
- * `frame="none"`: no phone and no background. The mockup sits alone, centered, at full size (one
- * point is one pixel), on the page. The preview follows the color scheme of the site.
+ * `frame="none"`: no phone and no screen background. The mockup sits alone, centered, at full size
+ * (one point is one pixel), on the card of the preview. It starts in the color scheme of the site.
  */
 .kit-screen[data-frame='none'] {
   align-items: center;

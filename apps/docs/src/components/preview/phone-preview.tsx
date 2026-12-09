@@ -14,9 +14,9 @@ export interface PhonePreviewProps {
    */
   view?: 'top' | 'bottom' | 'full';
   /**
-   * `phone` (default) draws the phone frame. `none` draws the mockup alone, centered, at full size
-   * and with no background: for the top preview of a component page. It has no toggle: it follows
-   * the color scheme of the site. `view` and `align` do not apply to it.
+   * `phone` (default) draws the phone frame. `none` draws the mockup alone, centered, at full size,
+   * on the card of the preview and with no screen background: for the top preview of a component
+   * page. It starts in the color scheme of the site. `view` and `align` do not apply to it.
    */
   frame?: 'phone' | 'none';
   /** Where the content sits in the visible part of the screen. Default: `start`, `end` for `bottom`. */
@@ -59,27 +59,14 @@ function Preview({
   frame = 'phone',
   children,
 }: PhonePreviewProps) {
-  const [chosen, setScheme] = useState<Scheme>('light');
+  const [chosen, setScheme] = useState<Scheme | null>(null);
   const site = useSyncExternalStore<Scheme>(
     subscribeToSiteScheme,
     siteScheme,
     () => 'light',
   );
-
-  if (frame === 'none')
-    return (
-      <div
-        className="kit-preview not-prose my-6 overflow-hidden rounded-lg border"
-        data-scheme={site}
-        style={previewVariables(site) as CSSProperties}
-      >
-        <div className="kit-screen" data-frame="none">
-          {children}
-        </div>
-      </div>
-    );
-
-  const scheme = chosen;
+  // Without a phone the mockup sits on the card of the site: it starts in the scheme of the site.
+  const scheme = chosen ?? (frame === 'none' ? site : 'light');
 
   return (
     <div
@@ -110,21 +97,27 @@ function Preview({
           ))}
         </div>
       </div>
-      <div className="kit-stage" data-view={view}>
-        <div className="kit-phone">
-          <div className="kit-screen">
-            {view !== 'bottom' && <StatusBar />}
-            <div
-              className="kit-viewport"
-              data-view={view}
-              data-align={align ?? (view === 'bottom' ? 'end' : 'start')}
-            >
-              {children}
+      {frame === 'none' ? (
+        <div className="kit-screen" data-frame="none">
+          {children}
+        </div>
+      ) : (
+        <div className="kit-stage" data-view={view}>
+          <div className="kit-phone">
+            <div className="kit-screen">
+              {view !== 'bottom' && <StatusBar />}
+              <div
+                className="kit-viewport"
+                data-view={view}
+                data-align={align ?? (view === 'bottom' ? 'end' : 'start')}
+              >
+                {children}
+              </div>
+              {view !== 'top' && <div className="kit-home" aria-hidden />}
             </div>
-            {view !== 'top' && <div className="kit-home" aria-hidden />}
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
