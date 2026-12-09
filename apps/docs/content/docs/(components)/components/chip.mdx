@@ -3,52 +3,21 @@ title: Chip
 description: Compact tag, filter or selectable option.
 ---
 
-<PhonePreview>
-  <div className="kit-body" data-gap="xl">
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-caption" data-text-color="secondary">
-        Unselected
+<PhonePreview frame="none">
+  <div className="kit-body" data-align="center">
+    <div className="kit-row">
+      <span className="kit-chip" data-selected data-pressable>
+        <span className="kit-type-body-strong">Fiction</span>
       </span>
-      <div className="kit-row" data-wrap>
-        <span className="kit-chip">
-          <span className="kit-type-body-strong">Romance</span>
+      <span className="kit-touch-area kit-chip-demo">
+        <span className="kit-chip" data-pressable>
+          <span className="kit-type-body-strong">Poetry</span>
         </span>
-        <span className="kit-chip">
-          <span className="kit-type-body-strong">Gothic</span>
-        </span>
-        <span className="kit-chip">
-          <span className="kit-type-body-strong">Classic</span>
-        </span>
-      </div>
-    </div>
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-caption" data-text-color="secondary">
-        Selected
+        <span className="kit-touch" aria-hidden />
       </span>
-      <div className="kit-row" data-wrap>
-        <span className="kit-chip" data-selected>
-          <span className="kit-type-body-strong">Nature</span>
-        </span>
-      </div>
-    </div>
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-caption" data-text-color="secondary">
-        Mixed
+      <span className="kit-chip" data-pressable>
+        <span className="kit-type-body-strong">History</span>
       </span>
-      <div className="kit-row" data-wrap>
-        <span className="kit-chip" data-selected>
-          <span className="kit-type-body-strong">Fantasy</span>
-        </span>
-        <span className="kit-chip">
-          <span className="kit-type-body-strong">Adventure</span>
-        </span>
-        <span className="kit-chip" data-selected>
-          <span className="kit-type-body-strong">Children</span>
-        </span>
-        <span className="kit-chip">
-          <span className="kit-type-body-strong">Science fiction</span>
-        </span>
-      </div>
     </div>
   </div>
 </PhonePreview>
@@ -85,7 +54,144 @@ export function NatureFilter() {
 }
 ```
 
+For a single choice among several chips, use [ChipGroup](/docs/components/chip-group).
+
+## Use cases
+
+### Toggle filter
+
+A row of chips that each turn a filter on or off. Each chip keeps its own state, so several filters can be on at once.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">My books</span>
+  </div>
+  <div className="kit-body">
+    <div className="kit-row" data-wrap>
+      <span className="kit-chip" data-selected data-pressable>
+        <span className="kit-type-body-strong">Unread</span>
+      </span>
+      <span className="kit-chip" data-selected data-pressable>
+        <span className="kit-type-body-strong">Offline</span>
+      </span>
+      <span className="kit-chip" data-pressable>
+        <span className="kit-type-body-strong">Short reads</span>
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <span className="kit-item-image" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">Middlemarch</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        George Eliot
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <span className="kit-item-image" data-cover="2" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Count of Monte Cristo</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Alexandre Dumas
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <span className="kit-item-image" data-cover="3" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">Moby-Dick</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Herman Melville
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+type Filter = 'unread' | 'offline' | 'short';
+
+const filters: { value: Filter; label: string }[] = [
+  { value: 'unread', label: 'Unread' },
+  { value: 'offline', label: 'Offline' },
+  { value: 'short', label: 'Short reads' },
+];
+
+function BookFilters() {
+  const [active, setActive] = useState<Filter[]>(['unread', 'offline']);
+  const toggle = (filter: Filter) =>
+    setActive((current) =>
+      current.includes(filter)
+        ? current.filter((value) => value !== filter)
+        : [...current, filter],
+    );
+  return (
+    <View layout={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+      {filters.map((filter) => (
+        <Chip
+          key={filter.value}
+          label={filter.label}
+          selected={active.includes(filter.value)}
+          onPress={() => toggle(filter.value)}
+        />
+      ))}
+    </View>
+  );
+}
+```
+
+### Read-only tags
+
 A chip without `onPress` is a plain tag. It does not handle presses and shows no press feedback.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-stack" data-gap="xs">
+      <span className="kit-type-large-title">Middlemarch</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        George Eliot, 1871
+      </span>
+    </div>
+    <div className="kit-row" data-wrap>
+      <span className="kit-chip">
+        <span className="kit-type-body-strong">Classic</span>
+      </span>
+      <span className="kit-chip">
+        <span className="kit-type-body-strong">Victorian</span>
+      </span>
+      <span className="kit-chip">
+        <span className="kit-type-body-strong">Romance</span>
+      </span>
+    </div>
+    <span>
+      Dorothea Brooke marries an old scholar she admires, and soon regrets it.
+      In the same town, a young doctor's plans sink into debt.
+    </span>
+    <span className="kit-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+        </svg>
+      </span>
+      <span>Add</span>
+    </span>
+  </div>
+</PhonePreview>
 
 ```tsx
 import { View } from 'nitro-ui-renderer';
@@ -102,8 +208,6 @@ export function BookTags({ tags }: { tags: string[] }) {
   );
 }
 ```
-
-For a single choice among several chips, use [ChipGroup](/docs/components/chip-group).
 
 ## Props
 
