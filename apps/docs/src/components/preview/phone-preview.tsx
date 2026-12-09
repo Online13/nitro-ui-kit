@@ -1,4 +1,9 @@
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import {
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type ReactNode,
+} from 'react';
 import { asMarkdown } from 'fumadocs-core/server';
 import { previewVariables, type Scheme } from './variables';
 
@@ -9,9 +14,9 @@ export interface PhonePreviewProps {
    */
   view?: 'top' | 'bottom' | 'full';
   /**
-   * `phone` (default) draws the phone frame. `none` draws the mockup alone, centered on the screen
-   * background, at full size: for the top preview of a component page. `view` and `align` do not
-   * apply to it.
+   * `phone` (default) draws the phone frame. `none` draws the mockup alone, centered, at full size
+   * and with no background: for the top preview of a component page. It has no toggle: it follows
+   * the color scheme of the site. `view` and `align` do not apply to it.
    */
   frame?: 'phone' | 'none';
   /** Where the content sits in the visible part of the screen. Default: `start`, `end` for `bottom`. */
@@ -21,6 +26,20 @@ export interface PhonePreviewProps {
 }
 
 const schemes: Scheme[] = ['light', 'dark'];
+
+/** The color scheme of the site: Fumadocs sets the `dark` class on the root element. */
+function subscribeToSiteScheme(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['class'],
+  });
+  return () => observer.disconnect();
+}
+
+function siteScheme(): Scheme {
+  return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+}
 
 /**
  * A phone frame holding an HTML/CSS mockup of kit components, with a light / dark toggle. The
@@ -40,7 +59,27 @@ function Preview({
   frame = 'phone',
   children,
 }: PhonePreviewProps) {
-  const [scheme, setScheme] = useState<Scheme>('light');
+  const [chosen, setScheme] = useState<Scheme>('light');
+  const site = useSyncExternalStore<Scheme>(
+    subscribeToSiteScheme,
+    siteScheme,
+    () => 'light',
+  );
+
+  if (frame === 'none')
+    return (
+      <div
+        className="kit-preview not-prose my-6 overflow-hidden rounded-lg border"
+        data-scheme={site}
+        style={previewVariables(site) as CSSProperties}
+      >
+        <div className="kit-screen" data-frame="none">
+          {children}
+        </div>
+      </div>
+    );
+
+  const scheme = chosen;
 
   return (
     <div
@@ -71,27 +110,21 @@ function Preview({
           ))}
         </div>
       </div>
-      {frame === 'none' ? (
-        <div className="kit-screen" data-frame="none">
-          {children}
-        </div>
-      ) : (
-        <div className="kit-stage" data-view={view}>
-          <div className="kit-phone">
-            <div className="kit-screen">
-              {view !== 'bottom' && <StatusBar />}
-              <div
-                className="kit-viewport"
-                data-view={view}
-                data-align={align ?? (view === 'bottom' ? 'end' : 'start')}
-              >
-                {children}
-              </div>
-              {view !== 'top' && <div className="kit-home" aria-hidden />}
+      <div className="kit-stage" data-view={view}>
+        <div className="kit-phone">
+          <div className="kit-screen">
+            {view !== 'bottom' && <StatusBar />}
+            <div
+              className="kit-viewport"
+              data-view={view}
+              data-align={align ?? (view === 'bottom' ? 'end' : 'start')}
+            >
+              {children}
             </div>
+            {view !== 'top' && <div className="kit-home" aria-hidden />}
           </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }

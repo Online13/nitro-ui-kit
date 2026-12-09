@@ -89,8 +89,8 @@
 }
 
 /*
- * `frame="none"`: no phone. The mockup sits alone, centered on the screen background, at full
- * size (one point is one pixel).
+ * `frame="none"`: no phone and no background. The mockup sits alone, centered, at full size (one
+ * point is one pixel), on the page. The preview follows the color scheme of the site.
  */
 .kit-screen[data-frame='none'] {
   align-items: center;
@@ -101,6 +101,7 @@
   padding: var(--kit-spacing-xxl) 0;
   zoom: 1;
   border-radius: 0;
+  background: none;
 }
 
 /* iPhone 15 top safe area: the content starts below the Dynamic Island. */
