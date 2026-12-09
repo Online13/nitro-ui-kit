@@ -380,13 +380,12 @@
 /* Pressable */
 
 /*
- * Pressable draws nothing: the hairline border shows the bounds of the pressed view. While
- * pressed, the view scales to `motion.pressScale` in `motion.press` seconds, ease-out.
+ * `Pressable` draws nothing: the classes it is put on draw the view. `kit-pressable` adds the
+ * press: while pressed, the view scales to `motion.pressScale` in `motion.press` seconds,
+ * ease-out. `data-scale="none"` is `pressScale={1}`, `data-pressed` shows the pressed state and
+ * `data-disabled` stops the press.
  */
 .kit-pressable {
-  padding: var(--kit-spacing-md) var(--kit-spacing-lg);
-  border: var(--kit-size-hairline) solid var(--kit-color-border);
-  border-radius: var(--kit-radius-md);
   transition: transform calc(var(--kit-motion-press) * 1s) ease-out;
 }
 
@@ -399,6 +398,205 @@
 .kit-pressable[data-scale='none'][data-pressed],
 .kit-pressable[data-scale='none']:not([data-disabled]):active {
   background: var(--kit-color-muted);
+}
+
+/* `style={{ opacity: opacity.disabled }}`, the disabled look a screen draws itself. */
+.kit-pressable[data-opacity='disabled'] {
+  opacity: var(--kit-opacity-disabled);
+}
+
+/* A row as wide as the screen, as `paddingHorizontal: spacing.screen`. */
+.kit-pressable-row {
+  display: flex;
+  align-items: center;
+  gap: var(--kit-spacing-md);
+  padding: var(--kit-spacing-md) var(--kit-spacing-screen);
+}
+
+/*
+ * A book cover, a gradient between two theme colors that stands for a picture. `data-cover`
+ * picks another pair. The size is set by the class it is used with.
+ */
+.kit-pressable-cover {
+  flex: none;
+  border-radius: var(--kit-radius-sm);
+  background: linear-gradient(
+    135deg,
+    var(--kit-color-accent),
+    var(--kit-color-secondary)
+  );
+}
+
+.kit-pressable-cover[data-cover='2'] {
+  background: linear-gradient(
+    135deg,
+    var(--kit-color-destructive),
+    var(--kit-color-secondary)
+  );
+}
+
+/* The cover of a card in a row, as `layout={{ width: 56, height: 84 }}`. */
+.kit-pressable-cover[data-size='small'] {
+  width: 56px;
+  height: 84px;
+}
+
+/* The cover as the image of an `ItemMedia`, which clips it. */
+.kit-pressable-cover[data-size='fill'] {
+  width: 100%;
+  height: 100%;
+}
+
+/*
+ * Top preview of the Pressable page: two book tiles, each a `Pressable` on a `surface` card.
+ * A `kit-touch` presses the first tile, then the second. Two equal columns: the tile centers
+ * are at known points of the box, for the indicator.
+ *
+ * The loop lasts 6 seconds. In seconds: the indicator fades in under the first tile (0.3 to
+ * 0.6), glides onto it (to 1.14), presses (1.2), releases (1.5), glides onto the second tile
+ * (1.8 to 2.52), presses (2.7), releases (3), and fades out (3.3 to 3.9). A press scales the
+ * tile to `motion.pressScale` in `motion.press` (0.15, 2.5% of the loop), ease-out, and back.
+ */
+.kit-pressable-demo {
+  --kit-pressable-demo-loop: 6s;
+  /* Indicator points, from the box: the column centers and under the box. */
+  --kit-pressable-demo-column-1: calc((100% - var(--kit-spacing-md)) / 4);
+  --kit-pressable-demo-column-2: calc(
+    100% - (100% - var(--kit-spacing-md)) / 4
+  );
+  --kit-pressable-demo-below: calc(100% + 24px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--kit-spacing-md);
+}
+
+.kit-pressable-demo-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kit-spacing-md);
+  width: 152px;
+  padding: var(--kit-spacing-md);
+  border-radius: var(--kit-radius-md);
+  background: var(--kit-color-surface);
+}
+
+.kit-pressable-demo-tile > .kit-pressable-cover {
+  height: 168px;
+}
+
+.kit-pressable-demo-tile[data-demo-press='1'] {
+  animation: kit-pressable-demo-press-1 var(--kit-pressable-demo-loop) infinite;
+}
+.kit-pressable-demo-tile[data-demo-press='2'] {
+  animation: kit-pressable-demo-press-2 var(--kit-pressable-demo-loop) infinite;
+}
+.kit-pressable-demo > .kit-touch {
+  animation:
+    kit-pressable-demo-touch var(--kit-pressable-demo-loop) infinite,
+    kit-pressable-demo-touch-press var(--kit-pressable-demo-loop) infinite;
+}
+
+@keyframes kit-pressable-demo-press-1 {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.5%,
+  25% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  27.5%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-pressable-demo-press-2 {
+  0%,
+  45% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  47.5%,
+  50% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  52.5%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-pressable-demo-touch {
+  0%,
+  5% {
+    left: var(--kit-pressable-demo-column-1);
+    top: var(--kit-pressable-demo-below);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    left: var(--kit-pressable-demo-column-1);
+    top: var(--kit-pressable-demo-below);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  19%,
+  30% {
+    left: var(--kit-pressable-demo-column-1);
+    top: 50%;
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  42%,
+  55% {
+    left: var(--kit-pressable-demo-column-2);
+    top: 50%;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  65%,
+  100% {
+    left: calc(var(--kit-pressable-demo-column-2) + 10px);
+    top: calc(50% + 14px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-pressable-demo-touch-press {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.5%,
+  25% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  27.5%,
+  45% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  47.5%,
+  50% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  52.5%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-pressable-demo-tile[data-demo-press] {
+    animation: none;
+  }
 }
 
 /* BaseText */
