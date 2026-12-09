@@ -508,6 +508,18 @@
   outline: var(--kit-size-hairline) dashed var(--kit-color-on-muted);
 }
 
+/* ---------- Text ---------- */
+
+/* Top preview of the Text page: a short block, narrow enough for the paragraph to wrap. */
+.kit-text-demo {
+  max-width: 320px;
+}
+
+/* Helper text under an `Input`, as `layout={{ paddingHorizontal: spacing.md }}`. */
+.kit-text-helper {
+  padding: 0 var(--kit-spacing-md);
+}
+
 /* ---------- Button ---------- */
 
 /*
