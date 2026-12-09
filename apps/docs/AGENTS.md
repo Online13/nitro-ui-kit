@@ -28,10 +28,10 @@ The Registry tab (`content/docs/registry/`) documents the registry format, the b
 
 # Component pages
 
-Every component page follows the same template. The [Components introduction](<content/docs/(components)/components/index.mdx>) describes it to readers.
+Every component page follows the same template. The [Components introduction](<content/docs/(components)/components/index.mdx>) lists every component page, in the sections of the sidebar: add a new page to it.
 
 - File: `content/docs/(components)/components/<name>.mdx`, where `<name>` is the registry item name (`button`, `base-text`). URL: `/docs/components/<name>`.
-- Sidebar: add `<name>` to `pages` in `content/docs/(components)/components/meta.json`, in the order of the Components table of the introduction. A page left out of `pages` does not show in the sidebar.
+- Sidebar: add `<name>` to `pages` in `content/docs/(components)/components/meta.json`, under its section: `---Core---` for the bases other components are built on (`pressable`, `base-text`), `---Components---` for the others. Use the same sections and order in the list of the introduction. A page left out of `pages` does not show in the sidebar.
 - Content: from the final body of the component issue. Do not document a prop or a behavior the issue doesn't have.
 
 ````mdx

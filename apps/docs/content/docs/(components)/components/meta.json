@@ -1,8 +1,10 @@
 {
   "pages": [
     "index",
+    "---Core---",
     "pressable",
     "base-text",
+    "---Components---",
     "icon",
     "title",
     "text",
