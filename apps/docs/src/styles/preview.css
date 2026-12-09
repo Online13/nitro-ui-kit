@@ -1476,3 +1476,8 @@
     animation: none;
   }
 }
+
+/* Top preview of the Skeleton page: a row with an avatar and a paragraph, 320 wide. */
+.kit-skeleton-demo {
+  width: 320px;
+}
