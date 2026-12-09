@@ -41,7 +41,9 @@ description: <One sentence: what the component is for.>
 ---
 
 <PhonePreview>
-  <div className="kit-body">{/* the mockup: variants and states */}</div>
+  <div className="kit-body">
+    {/* the mockup: the component in a realistic screen */}
+  </div>
 </PhonePreview>
 
 ## Installation
@@ -58,6 +60,20 @@ Also copies: `<item>`, `<item>`.
 import { <Component> } from '../components/ui/<name>';
 ```
 
+## Use cases
+
+### <Use case>
+
+<One or two sentences: what the use case is for.>
+
+<PhonePreview>
+  <div className="kit-body">{/* the mockup of the use case */}</div>
+</PhonePreview>
+
+```tsx
+// The code of what the preview shows.
+```
+
 ## Props
 
 | Prop     | Type     | Default   | Description     |
@@ -69,9 +85,10 @@ import { <Component> } from '../components/ui/<name>';
 - [<Component>](/docs/components/<name>)
 ````
 
-- **Preview**: `PhonePreview` (`src/components/preview/phone-preview.tsx`) draws a phone frame with a light / dark toggle. Props: `view` (`top`, `bottom` or `full`, default `top`) and `align` (`start`, `center`, `end`). Its content is HTML with the `kit-*` classes of `src/styles/preview.css`, in points. MDX uses `className`, not `class`.
+- **Preview**: `PhonePreview` (`src/components/preview/phone-preview.tsx`) draws a phone frame with a light / dark toggle. Props: `view` (`top`, `bottom` or `full`, default `top`) and `align` (`start`, `center`, `end`). Its content is HTML with the `kit-*` classes of `src/styles/preview.css`, in points. MDX uses `className`, not `class`. The top preview shows the component in a realistic app screen, with real content (the demo app is a book app), not a list of its variants with captions. The tables and text under it describe the variants.
 - **Installation**: the `nui-kit add` command, in an `npm` code block, then every kit item it also copies (its `registryDependencies`, and theirs). The theme is not listed: `nui-kit init` adds it.
 - **Usage**: one or more code examples. The import path depends on the app: write it relative to a screen in `src/`.
+- **Use cases**: what to do with the component, where Usage shows how to call it. Each use case is an `###` heading, one or two sentences, a `PhonePreview` of it in a realistic screen, then the `tsx` code of what the preview shows. Use `view="top"` (367 points of viewport) or `view="bottom"` (426) to keep the page short, and make the content fit without cutting an element in half.
 - **Props**: a Markdown table written by hand, with `Prop`, `Type`, `Default` and `Description` columns. Escape `|` in types as `\|`.
 - **Related**: the components it is built on or often used with.
 
@@ -90,6 +107,6 @@ import { <Component> } from '../components/ui/<name>';
 | `--kit-motion-<key>`                            | `--kit-motion-pulse` (`0.8`)     |
 | `--kit-type-<variant>-size`, `-line`, `-weight` | `--kit-type-body-strong-size`    |
 
-Shared classes: `kit-body` (screen padding), `kit-stack` and `kit-row` (with `data-gap` set to a `spacing` key, `data-wrap`, `data-justify="between"`), `kit-grow`, `kit-fill`, `kit-surface`, `kit-separator`, one `kit-type-<variant>` class per typography variant, and `data-text-color` with a `BaseText` color name.
+Shared classes: `kit-body` (screen padding, `data-safe-area="bottom"` for the 34 point bottom safe area above the home indicator), `kit-stack` and `kit-row` (with `data-gap` set to a `spacing` key, `data-wrap`, `data-justify="between"` or `"end"`), `kit-grow`, `kit-fill`, `kit-surface` (`data-padding="lg"` for a card), `kit-separator`, one `kit-type-<variant>` class per typography variant, and `data-text-color` with a `BaseText` color name.
 
 A component page adds the classes of its component at the end of `preview.css`, under a comment with the component name, named `kit-<component>` (`kit-button`, with `data-*` attributes for variants and states). They read only `--kit-*` variables: no color value, and no `--color-fd-*`.

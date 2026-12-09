@@ -190,6 +190,11 @@
   justify-content: space-between;
 }
 
+/* Puts the row items at the end, as `justifyContent: 'flex-end'`. */
+.kit-row[data-justify='end'] {
+  justify-content: flex-end;
+}
+
 /* `data-gap` takes a `spacing` key. */
 :is(.kit-body, .kit-stack, .kit-row)[data-gap='xxs'] {
   gap: var(--kit-spacing-xxs);
@@ -225,11 +230,25 @@
   min-height: 0;
 }
 
+/*
+ * `data-safe-area="bottom"` on `kit-body`: the iPhone 15 bottom safe area (34), as
+ * `paddingBottom: insets.bottom`. For content at the bottom of a `bottom` or `full` view, above
+ * the home indicator.
+ */
+.kit-body[data-safe-area='bottom'] {
+  padding-bottom: 34px;
+}
+
 /* ---------- Surfaces ---------- */
 
 .kit-surface {
   border-radius: var(--kit-radius-md);
   background: var(--kit-color-surface);
+}
+
+/* `data-padding="lg"`: a card, as `layout={{ padding: spacing.lg }}`. */
+.kit-surface[data-padding='lg'] {
+  padding: var(--kit-spacing-lg);
 }
 
 .kit-separator {
