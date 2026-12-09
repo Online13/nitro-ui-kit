@@ -1,0 +1,132 @@
+---
+title: Build and hosting
+description: Build the registry into the JSON items the CLI downloads, and serve them where it can read them.
+---
+
+The CLI doesn't read `registry.json` or your source files. It downloads built items: one JSON file per item, with the source of each file inside. The build step makes them, and you serve them over HTTP.
+
+## Build
+
+The build step is the `registry:build` script of the [nitro-ui-kit repository](https://github.com/Online13/nitro-ui-kit). It is not part of the `nui-kit` package. Run it in a clone of the repository, after `bun install`. It needs Node 22.18 or later.
+
+```npm
+bun run registry:build --index ../my-registry/registry.json --out ../my-registry/public/r
+```
+
+| Option    | Value                                   | Default                      |
+| --------- | --------------------------------------- | ---------------------------- |
+| `--index` | The `registry.json` of the registry.    | `packages/kit/registry.json` |
+| `--out`   | The folder to write the built items to. | `apps/docs/public/r`         |
+
+Relative paths are relative to the root of the clone, not to the folder you run the command in. The defaults build the kit registry: always pass both options for your own registry.
+
+### Output
+
+The build writes `<name>.json` in the `--out` folder for each item of `registry.json`, and creates the folder if needed. A built item has the fields of the item, and each file gets a `content` field with its source:
+
+```json title="public/r/elapsed-time.json"
+{
+  "name": "elapsed-time",
+  "type": "component",
+  "title": "ElapsedTime",
+  "description": "Text that shows the seconds since it mounted.",
+  "files": [
+    {
+      "path": "components/elapsed-time.tsx",
+      "type": "component",
+      "content": "import { Text } from 'nitro-ui-renderer';\nimport { useElapsedSeconds } from '@kit/hooks/use-elapsed-seconds';\n..."
+    }
+  ],
+  "registryDependencies": ["use-elapsed-seconds"]
+}
+```
+
+The `@kit/` imports stay as they are in `content`. `add` rewrites them when it writes the file in an app.
+
+The build doesn't delete files. An item you remove from `registry.json` keeps its old JSON file in the `--out` folder until you delete it.
+
+### Checks
+
+The build checks the registry before it writes anything. On an error, it writes no file and exits with code 1.
+
+First, the index and each item must match the format of [`registry.json`](/docs/registry/registry-json), including the [path rules](/docs/registry/registry-json#path-rules). The build stops at the first item that doesn't. Then it checks the rest, and lists every problem it finds:
+
+- two items have the same name;
+- a file listed in `files` doesn't exist;
+- a name in `registryDependencies` is not an item of `registry.json`;
+- the names in `registryDependencies` form a cycle;
+- a `@kit/` import doesn't point to a file the item can import. See [Imports](/docs/registry/registry-json#imports).
+
+```txt
+The registry build failed:
+- Item "elapsed-time" depends on "use-elapsed-second", which is not in the registry.
+- Item "elapsed-time": components/elapsed-time.tsx imports "@kit/hooks/use-elapsed-seconds", which is not a file of the item, of its registryDependencies or of the theme.
+```
+
+## Hosting
+
+Serve the `--out` folder as static files, over `http://` or `https://`. Any host that serves static files works. The CLI needs:
+
+- each item at `<registry URL>/<name>.json`, for example `https://registry.example.com/r/elapsed-time.json`;
+- all the items of the registry in the same folder: a name in `registryDependencies` is looked up next to the item that lists it;
+- a success status and the JSON of the item. Another status stops `add`, with `HTTP 404 (no such item)` for a missing item;
+- an answer within 30 seconds, body included.
+
+`add` checks every item it downloads against the item format, and stops before it writes any file when one is not valid.
+
+The kit registry works this way: the build writes it to `apps/docs/public/r`, and this site serves it at `https://nitro-ui-kit.dev/r`.
+
+### Test it locally
+
+Serve the folder that holds `r` with any static file server, for example on `http://localhost:3000`. Then, in an app, add an item by its URL:
+
+```npm
+npx nui-kit add http://localhost:3000/r/elapsed-time.json
+```
+
+After a change to the sources, run the build again, then add the item again. `add` asks before it overwrites a file of the item that changed, unless you pass `--yes`. It keeps the files of the items it depends on: add those by URL too to update them.
+
+## Use the registry in an app
+
+### By URL
+
+An app that ran `nui-kit init` can add any item by its URL. The `registry` field of its config is not used:
+
+```npm
+npx nui-kit add https://registry.example.com/r/elapsed-time.json
+```
+
+The items it is built on come from the same registry.
+
+### By name
+
+To add items by name, set the `registry` field of the app's config to the URL of the folder that holds the items, without the item name:
+
+```json title="nitro-ui-kit.config.json"
+{
+  "registry": "https://registry.example.com/r",
+  "folders": {
+    "component": "src/components/ui",
+    "hook": "src/hooks",
+    "theme": "src/theme"
+  }
+}
+```
+
+```npm
+npx nui-kit add elapsed-time
+```
+
+Edit the field by hand, or set it with `nui-kit init --registry`. See [Configuration](/docs/configuration#registry).
+
+```npm
+npx nui-kit init --registry https://registry.example.com/r
+```
+
+`init` adds the item named `theme` from the registry of the config. With a registry that has no `theme` item, `init` writes the config, then stops:
+
+```txt
+Cannot fetch https://registry.example.com/r/theme.json: HTTP 404 (no such item)
+```
+
+The config has one registry. When it points to yours, the names of kit items are looked up in your registry too. Add kit items by URL instead: `npx nui-kit add https://nitro-ui-kit.dev/r/button.json`.

@@ -1,0 +1,61 @@
+---
+title: Introduction
+description: What a registry is, and when to create your own.
+---
+
+A registry is a set of items that `nui-kit add` copies into an app. An item is a component, a hook or a theme: one or more source files, with a name and the items it is built on. The kit components come from the default registry, which this site serves at `https://nitro-ui-kit.dev/r`.
+
+You can create your own registry. It uses the same item format as the kit, and the same CLI reads it.
+
+## The two parts of a registry
+
+- **The source**: your files in `components/`, `hooks/` and `theme/` folders, and a `registry.json` that lists the items. You write them by hand. See [`registry.json`](/docs/registry/registry-json).
+- **The build output**: one `<name>.json` file per item, with the source of each file inside. The build step makes it from `registry.json`, and you serve it over HTTP. This is what the CLI downloads. See [Build and hosting](/docs/registry/build-and-hosting).
+
+```txt
+my-registry/
+  registry.json
+  components/
+    elapsed-time.tsx
+  hooks/
+    use-elapsed-seconds.ts
+  public/
+    r/
+      elapsed-time.json
+      use-elapsed-seconds.json
+```
+
+## How an app uses it
+
+An app that ran `nui-kit init` can add an item of your registry by its URL:
+
+```npm
+npx nui-kit add https://registry.example.com/r/elapsed-time.json
+```
+
+`add` also copies the items it is built on, from the same registry. To add items by name, set the `registry` field of the app's config to the URL of your registry. See [Use the registry in an app](/docs/registry/build-and-hosting#use-the-registry-in-an-app).
+
+## When to create your own
+
+- You use the same components or hooks in several apps, and want to copy them with `nui-kit add` instead of by hand.
+- You share components with other people, as source they can change.
+- You keep your own versions of kit components, with your changes, for every app you start.
+
+A component used in a single app does not need a registry: write it in the app.
+
+<Callout title="Alpha">
+  The registry item format can change in breaking ways between releases of
+  `nui-kit`, like the rest of the kit.
+</Callout>
+
+<Cards>
+  <Card title="Getting started" href="/docs/registry/getting-started">
+    Create a registry with one component and one hook, and add it to an app.
+  </Card>
+  <Card title="registry.json" href="/docs/registry/registry-json">
+    The fields of an item, the path rules and the imports.
+  </Card>
+  <Card title="Build and hosting" href="/docs/registry/build-and-hosting">
+    Build the items and serve them where the CLI can read them.
+  </Card>
+</Cards>

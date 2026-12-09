@@ -1,0 +1,153 @@
+---
+title: Getting started
+description: Create a registry with one component and one hook, build it, and add it to an app.
+---
+
+This page creates a registry with a hook, `use-elapsed-seconds`, and a component built on it, `elapsed-time`. It then builds the registry and adds the component to an app.
+
+## Requirements
+
+- A clone of the [nitro-ui-kit repository](https://github.com/Online13/nitro-ui-kit). The build step is a script of this repository. It is not a command of the `nui-kit` package.
+- [Bun](https://bun.sh), to install the dependencies of the repository and run the script.
+- Node 22.18 or later. The script is TypeScript that Node runs directly.
+
+## Create the files
+
+Create a folder for the registry, with a `components` folder and a `hooks` folder:
+
+```txt
+my-registry/
+  registry.json
+  components/
+    elapsed-time.tsx
+  hooks/
+    use-elapsed-seconds.ts
+```
+
+### The hook
+
+```ts title="hooks/use-elapsed-seconds.ts"
+import { useEffect, useState } from 'react';
+
+/** Seconds since the component mounted, updated every second. */
+export function useElapsedSeconds(): number {
+  const [seconds, setSeconds] = useState(0);
+  useEffect(() => {
+    const interval = setInterval(() => setSeconds((value) => value + 1), 1000);
+    return () => clearInterval(interval);
+  }, []);
+  return seconds;
+}
+```
+
+### The component
+
+```tsx title="components/elapsed-time.tsx"
+import { Text } from 'nitro-ui-renderer';
+import { useElapsedSeconds } from '@kit/hooks/use-elapsed-seconds';
+
+/** The seconds since the component mounted. */
+export function ElapsedTime() {
+  const seconds = useElapsedSeconds();
+  return <Text>{`${seconds} s`}</Text>;
+}
+```
+
+The component imports the hook with the `@kit/` prefix: `@kit/hooks/use-elapsed-seconds`, without the extension. When `add` copies the file into an app, it rewrites this import to a relative path. See [Imports](/docs/registry/registry-json#imports).
+
+### `registry.json`
+
+`registry.json` lists the items. File paths are relative to the folder of `registry.json`.
+
+```json title="registry.json"
+{
+  "name": "my-registry",
+  "homepage": "https://registry.example.com",
+  "items": [
+    {
+      "name": "use-elapsed-seconds",
+      "type": "hook",
+      "title": "useElapsedSeconds",
+      "description": "Seconds since the component mounted.",
+      "files": [{ "path": "hooks/use-elapsed-seconds.ts", "type": "hook" }]
+    },
+    {
+      "name": "elapsed-time",
+      "type": "component",
+      "title": "ElapsedTime",
+      "description": "Text that shows the seconds since it mounted.",
+      "files": [{ "path": "components/elapsed-time.tsx", "type": "component" }],
+      "registryDependencies": ["use-elapsed-seconds"]
+    }
+  ]
+}
+```
+
+`elapsed-time` lists `use-elapsed-seconds` in `registryDependencies`. `add elapsed-time` then copies the hook too, and the build accepts the `@kit/hooks/use-elapsed-seconds` import. Every field is described in [`registry.json`](/docs/registry/registry-json).
+
+## Build the registry
+
+Clone the nitro-ui-kit repository next to `my-registry`:
+
+```npm
+git clone https://github.com/Online13/nitro-ui-kit.git
+```
+
+In the `nitro-ui-kit` folder, install its dependencies:
+
+```npm
+bun install
+```
+
+Then run the build step. `--index` is your `registry.json`, `--out` the folder to write the items to. Relative paths are relative to the `nitro-ui-kit` folder:
+
+```npm
+bun run registry:build --index ../my-registry/registry.json --out ../my-registry/public/r
+```
+
+```txt
+Built 2 items into /path/to/my-registry/public/r
+```
+
+The build writes one file per item: `public/r/use-elapsed-seconds.json` and `public/r/elapsed-time.json`. See [Build and hosting](/docs/registry/build-and-hosting).
+
+## Add the component to an app
+
+Serve `my-registry/public` with any static file server, for example on `http://localhost:3000`. The items are then at `http://localhost:3000/r/<name>.json`.
+
+In a NitroUI app that ran `nui-kit init`, add the component by its URL:
+
+```npm
+npx nui-kit add http://localhost:3000/r/elapsed-time.json
+```
+
+```txt
+┌  nui-kit add
+│
+◇  Resolved 2 items: elapsed-time, use-elapsed-seconds
+│
+◆  Wrote 2 files:
+│    src/components/ui/elapsed-time.tsx
+│    src/hooks/use-elapsed-seconds.ts
+│
+└  Done.
+```
+
+The component goes to the component folder of the config, and the hook to the hook folder. Its import is now relative:
+
+```tsx title="src/components/ui/elapsed-time.tsx"
+import { Text } from 'nitro-ui-renderer';
+import { useElapsedSeconds } from '../../hooks/use-elapsed-seconds';
+```
+
+## Next steps
+
+<Cards>
+  <Card title="registry.json" href="/docs/registry/registry-json">
+    Every field of an item, the path rules, imports and the theme.
+  </Card>
+  <Card title="Build and hosting" href="/docs/registry/build-and-hosting">
+    What the build checks, where to serve the items, and how an app uses them by
+    name.
+  </Card>
+</Cards>

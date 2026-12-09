@@ -1,0 +1,192 @@
+---
+title: registry.json
+description: Where to define components and hooks, the fields of an item, and the path rules.
+---
+
+`registry.json` is the index of the registry. It lists every item, and each item lists its files. You write it by hand, at the root of the registry, next to the folders of the files:
+
+```txt
+my-registry/
+  registry.json
+  components/
+  hooks/
+  theme/
+```
+
+File paths in `registry.json` are relative to the folder of `registry.json`.
+
+## The index
+
+```json title="registry.json"
+{
+  "name": "my-registry",
+  "homepage": "https://registry.example.com",
+  "items": []
+}
+```
+
+| Field      | Required | Value                         |
+| ---------- | -------- | ----------------------------- |
+| `name`     | yes      | The name of the registry.     |
+| `homepage` | no       | The URL of its site.          |
+| `items`    | yes      | The items. See [Item](#item). |
+
+## Item
+
+```json
+{
+  "name": "elapsed-time",
+  "type": "component",
+  "title": "ElapsedTime",
+  "description": "Text that shows the seconds since it mounted.",
+  "files": [{ "path": "components/elapsed-time.tsx", "type": "component" }],
+  "dependencies": [],
+  "registryDependencies": ["use-elapsed-seconds"]
+}
+```
+
+| Field                  | Required | Value                                                                                                 |
+| ---------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
+| `name`                 | yes      | The item id, in kebab-case: `elapsed-time`. Used in `nui-kit add <name>`, and as the built file name. |
+| `type`                 | yes      | `component`, `hook` or `theme`.                                                                       |
+| `title`                | yes      | The display name: `ElapsedTime`. Not empty.                                                           |
+| `description`          | yes      | A one-line summary. Not empty.                                                                        |
+| `files`                | yes      | At least one file: `path` and `type`. See [Files](#files).                                            |
+| `dependencies`         | no       | npm packages the item needs. See [`dependencies`](#dependencies).                                     |
+| `registryDependencies` | no       | Items this item is built on, copied with it. See [`registryDependencies`](#registrydependencies).     |
+
+Two items can't have the same name.
+
+## Files
+
+Each file has a `path` and a `type`. The type picks the folder the file is written to in the app, from the `folders` of its [config](/docs/configuration#folders):
+
+| File `type` | Path starts with | Folder in the app (default)               |
+| ----------- | ---------------- | ----------------------------------------- |
+| `component` | `components/`    | `folders.component` (`src/components/ui`) |
+| `hook`      | `hooks/`         | `folders.hook` (`src/hooks`)              |
+| `theme`     | `theme/`         | `folders.theme` (`src/theme`)             |
+
+Define a component as an item of type `component`, with its files in `components/`. Define a hook as an item of type `hook`, with its files in `hooks/`. The item `type` and the file `type` are separate fields: each file goes to the folder of its own type.
+
+In the app, a file keeps the path that follows its type folder. With the default folders:
+
+| `path`                         | Written to                           |
+| ------------------------------ | ------------------------------------ |
+| `components/elapsed-time.tsx`  | `src/components/ui/elapsed-time.tsx` |
+| `components/card/index.tsx`    | `src/components/ui/card/index.tsx`   |
+| `hooks/use-elapsed-seconds.ts` | `src/hooks/use-elapsed-seconds.ts`   |
+
+### Path rules
+
+A file `path`:
+
+- starts with the folder of its type, followed by the file: `components/elapsed-time.tsx`, not `components/` or `src/elapsed-time.tsx`;
+- uses `/` separators, never `\`;
+- is relative: it doesn't start with `/` or a drive letter such as `C:`;
+- has no `..` segment, no `.` segment and no empty segment (`components//card.tsx`).
+
+With these rules, an item can't write outside the folders of the config. The build and `add` both reject a path that breaks them.
+
+When `add` copies several items, two files that go to the same path in the app stop the command, also when the paths differ only by case (`Card.tsx` and `card.tsx`). Give each file of the registry its own path.
+
+## `dependencies`
+
+The npm packages the item needs. `add` installs the ones the app's `package.json` doesn't list yet. See [npm dependencies](/docs/cli#npm-dependencies).
+
+```json
+"dependencies": ["nitro-ui-navigation@0.4.0"]
+```
+
+An entry is a package name with an optional version after `@`:
+
+| Form          | Example                     |
+| ------------- | --------------------------- |
+| No version    | `nitro-ui-navigation`       |
+| Exact version | `nitro-ui-navigation@0.4.0` |
+| `^` range     | `some-package@^1.2.0`       |
+| `~` range     | `some-package@~1.2`         |
+| `x` range     | `some-package@1.x`          |
+| Tag           | `some-package@latest`       |
+
+Scoped packages work: `@scope/package@1.0.0`. Comparison ranges (`>=1.0.0`), `||`, aliases and URLs are rejected.
+
+## `registryDependencies`
+
+The items this item is built on. `add` copies them with the item, and the items they are built on, in turn.
+
+| Entry  | Example                                     | Points to                                                    |
+| ------ | ------------------------------------------- | ------------------------------------------------------------ |
+| A name | `use-elapsed-seconds`                       | An item of the same registry. It must be in `registry.json`. |
+| A URL  | `https://registry.example.com/r/badge.json` | A built item of any registry, over `http://` or `https://`.  |
+
+A name is looked up in the folder of the item that lists it, not in the registry of the app's config. `add https://registry.example.com/r/elapsed-time.json` fetches `use-elapsed-seconds` from `https://registry.example.com/r/use-elapsed-seconds.json`.
+
+The build checks that every name is an item of `registry.json`, and that the names don't form a cycle. It doesn't check URLs.
+
+Don't list the theme: `nui-kit init` adds it to every app. See [The theme](#the-theme).
+
+## Imports
+
+A file imports another file of the registry with the `@kit/` prefix, followed by the path of that file without its extension:
+
+```ts
+import { useElapsedSeconds } from '@kit/hooks/use-elapsed-seconds';
+import { useTheme } from '@kit/theme/theme';
+```
+
+- `@kit/hooks/use-elapsed-seconds` points to `hooks/use-elapsed-seconds.ts`. The extension can be `.ts`, `.tsx`, `.js`, `.jsx`, `.mts` or `.cts`.
+- `@kit/components/card` also points to `components/card/index.tsx`.
+
+When `add` writes a file, it replaces every `@kit/` import with the relative path from that file to the target, from the folders of the config: `@kit/hooks/use-elapsed-seconds` in `src/components/ui/elapsed-time.tsx` becomes `../../hooks/use-elapsed-seconds`. It rewrites `import ... from`, `import type ... from`, `export ... from`, side-effect `import '...'` and `import('...')`. Other imports, such as `react` and `nitro-ui-renderer`, stay as they are.
+
+The build checks each `@kit/` import. It must point to a file of one of these items:
+
+- the item itself;
+- an item listed by name in its `registryDependencies`, not the items those depend on;
+- an item of type `theme` in `registry.json`.
+
+An import of a file of an item listed by URL fails the build, and so does an import of a dependency of a dependency: list that item in `registryDependencies` too.
+
+For example, `elapsed-time` importing the theme, in a registry without a `theme` item:
+
+```txt
+The registry build failed:
+- Item "elapsed-time": components/elapsed-time.tsx imports "@kit/theme/theme", which is not a file of the item, of its registryDependencies or of the theme.
+```
+
+To type-check the sources as they are, map the prefix in the `tsconfig.json` of the registry, as the kit does:
+
+```json title="tsconfig.json"
+{
+  "compilerOptions": {
+    "paths": {
+      "@kit/*": ["./*"]
+    }
+  }
+}
+```
+
+## The theme
+
+The kit components read the theme of the app through `@kit/theme/theme`. Components of your registry can do the same, with two conditions:
+
+- `registry.json` must have an item of type `theme`, with the files they import. Otherwise the build rejects the import.
+- In the app, the import points to the theme folder of the config. The app has the theme that `nui-kit init` added, or its own changes to it. `add` does not copy your theme item, because components don't list it.
+
+```json
+{
+  "name": "theme",
+  "type": "theme",
+  "title": "Theme",
+  "description": "Design tokens every component reads.",
+  "files": [
+    { "path": "theme/theme.ts", "type": "theme" },
+    { "path": "theme/types.ts", "type": "theme" }
+  ]
+}
+```
+
+Name it `theme` if apps set your registry as the `registry` of their config: `nui-kit init` adds the item named `theme` from that registry. See [Use the registry in an app](/docs/registry/build-and-hosting#use-the-registry-in-an-app).
+
+The kit theme is in [`packages/kit/theme`](https://github.com/Online13/nitro-ui-kit/tree/main/packages/kit/theme). Its tokens are described in [Foundations](/docs/foundations).
