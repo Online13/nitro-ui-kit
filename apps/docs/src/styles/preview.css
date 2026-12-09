@@ -88,6 +88,21 @@
   text-align: left;
 }
 
+/*
+ * `frame="none"`: no phone. The mockup sits alone, centered on the screen background, at full
+ * size (one point is one pixel).
+ */
+.kit-screen[data-frame='none'] {
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  min-height: 220px;
+  padding: var(--kit-spacing-xxl) 0;
+  zoom: 1;
+  border-radius: 0;
+}
+
 /* iPhone 15 top safe area: the content starts below the Dynamic Island. */
 .kit-status {
   position: relative;

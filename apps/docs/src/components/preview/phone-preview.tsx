@@ -8,6 +8,12 @@ export interface PhonePreviewProps {
    * home indicator) or `full` (the whole screen). Default: `top`.
    */
   view?: 'top' | 'bottom' | 'full';
+  /**
+   * `phone` (default) draws the phone frame. `none` draws the mockup alone, centered on the screen
+   * background, at full size: for the top preview of a component page. `view` and `align` do not
+   * apply to it.
+   */
+  frame?: 'phone' | 'none';
   /** Where the content sits in the visible part of the screen. Default: `start`, `end` for `bottom`. */
   align?: 'start' | 'center' | 'end';
   /** The mockup, drawn with the `kit-*` classes of `preview.css`. */
@@ -28,7 +34,12 @@ export function PhonePreview(props: PhonePreviewProps) {
   return <Preview {...props} />;
 }
 
-function Preview({ view = 'top', align, children }: PhonePreviewProps) {
+function Preview({
+  view = 'top',
+  align,
+  frame = 'phone',
+  children,
+}: PhonePreviewProps) {
   const [scheme, setScheme] = useState<Scheme>('light');
 
   return (
@@ -60,21 +71,27 @@ function Preview({ view = 'top', align, children }: PhonePreviewProps) {
           ))}
         </div>
       </div>
-      <div className="kit-stage" data-view={view}>
-        <div className="kit-phone">
-          <div className="kit-screen">
-            {view !== 'bottom' && <StatusBar />}
-            <div
-              className="kit-viewport"
-              data-view={view}
-              data-align={align ?? (view === 'bottom' ? 'end' : 'start')}
-            >
-              {children}
+      {frame === 'none' ? (
+        <div className="kit-screen" data-frame="none">
+          {children}
+        </div>
+      ) : (
+        <div className="kit-stage" data-view={view}>
+          <div className="kit-phone">
+            <div className="kit-screen">
+              {view !== 'bottom' && <StatusBar />}
+              <div
+                className="kit-viewport"
+                data-view={view}
+                data-align={align ?? (view === 'bottom' ? 'end' : 'start')}
+              >
+                {children}
+              </div>
+              {view !== 'top' && <div className="kit-home" aria-hidden />}
             </div>
-            {view !== 'top' && <div className="kit-home" aria-hidden />}
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

@@ -40,7 +40,7 @@ title: <Component>
 description: <One sentence: what the component is for.>
 ---
 
-<PhonePreview align="center">
+<PhonePreview frame="none">
   <div className="kit-body" data-align="center">
     {/* the component alone, with a kit-touch that taps it */}
   </div>
@@ -85,7 +85,7 @@ import { <Component> } from '../components/ui/<name>';
 - [<Component>](/docs/components/<name>)
 ````
 
-- **Preview**: `PhonePreview` (`src/components/preview/phone-preview.tsx`) draws a phone frame with a light / dark toggle. Props: `view` (`top`, `bottom` or `full`, default `top`) and `align` (`start`, `center`, `end`). Its content is HTML with the `kit-*` classes of `src/styles/preview.css`, in points. MDX uses `className`, not `class`. The top preview shows the component alone, centered (`align="center"`), with nothing else on the screen: one or two instances with a few variants, as the kit draws them by default. A touch indicator (`kit-touch`) taps them in a loop to show what they do. Show only what the component does: no effect it does not have, such as a ripple, a glow or a color change on press. Realistic app screens belong to the use cases. The tables and text under the preview describe the variants.
+- **Preview**: `PhonePreview` (`src/components/preview/phone-preview.tsx`) draws a phone frame with a light / dark toggle. Props: `view` (`top`, `bottom` or `full`, default `top`), `align` (`start`, `center`, `end`) and `frame` (`phone` by default; `none` draws the mockup with no phone, centered on the screen background, at full size). Its content is HTML with the `kit-*` classes of `src/styles/preview.css`, in points. MDX uses `className`, not `class`. The top preview has no phone (`frame="none"`): it shows the component alone, centered, with nothing else around it: one or two instances with a few variants, as the kit draws them by default. A touch indicator (`kit-touch`) taps them in a loop to show what they do. Show only what the component does: no effect it does not have, such as a ripple, a glow or a color change on press. Realistic app screens belong to the use cases. The tables and text under the preview describe the variants.
 - **Installation**: the `nui-kit add` command, in an `npm` code block, then every kit item it also copies (its `registryDependencies`, and theirs). The theme is not listed: `nui-kit init` adds it.
 - **Usage**: one or more code examples. The import path depends on the app: write it relative to a screen in `src/`.
 - **Use cases**: what to do with the component, where Usage shows how to call it. Each use case is an `###` heading, one or two sentences, a `PhonePreview` of it in a realistic screen, then the `tsx` code of what the preview shows. Use `view="top"` (367 points of viewport) or `view="bottom"` (426) to keep the page short, and make the content fit without cutting an element in half.
