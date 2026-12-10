@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Linking } from 'nitro-ui-core';
+import { Linking } from 'nitro-links';
 import {
   ScrollView,
   ScrollViewContent,
