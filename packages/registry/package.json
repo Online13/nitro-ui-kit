@@ -1,6 +1,6 @@
 {
   "name": "nui-kit",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Copy NitroUI kit components into your app: nui-kit init, nui-kit add <item>.",
   "keywords": [
     "nitro-ui",
