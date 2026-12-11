@@ -5,10 +5,10 @@ import {
   View,
   type LayoutLength,
 } from 'nitro-ui-renderer';
-import { BookCover } from '../components/BookCover';
-import { FavoriteButton } from '../components/FavoriteButton';
-import { ScreenHeader } from '../components/ScreenHeader';
-import { Button, ButtonText } from '../components/ui/button';
+import { BookCover } from '../components/atoms/BookCover';
+import { FavoriteButton } from '../services/favorites/components/FavoriteButton';
+import { ScreenHeader } from '../components/molecules/ScreenHeader';
+import { Button, ButtonText } from '../lib/ui/button';
 import {
   Card,
   CardContent,
@@ -16,21 +16,23 @@ import {
   CardMedia,
   CardOverlay,
   CardTitle,
-} from '../components/ui/card';
+} from '../lib/ui/card';
 import {
   EmptyState,
   EmptyStateActions,
   EmptyStateDescription,
   EmptyStateMedia,
   EmptyStateTitle,
-} from '../components/ui/empty-state';
-import { Icon } from '../components/ui/icon';
-import { formatCount } from '../data/format';
-import type { BookSnapshot } from '../data/types';
-import { icons } from '../icons';
-import { useRootNavigation, type TabScreenProps } from '../navigation';
-import { useFavorites } from '../storage';
-import { covers, sizes, spacing, useTheme } from '../theme/theme';
+} from '../lib/ui/empty-state';
+import { Icon } from '../lib/ui/icon';
+import { formatCount } from '../utils/format';
+import { icons } from '../assets/icons';
+import { covers, sizes, spacing, useTheme } from '../lib/theme/theme';
+import { useRootNavigation } from '../routes/hooks/useRootNavigation';
+import type { TabScreenProps } from '../routes/types';
+import { useFavorites } from '../services/favorites/hooks/useFavorites';
+import type { Book } from '../types/book';
+import { routes } from '../routes/routes';
 
 /** Columns of the grid. */
 const COLUMNS = 3;
@@ -54,7 +56,9 @@ function countLine(count: number): string {
  * It reads the local store only, so it works offline. `useFavorites()` reads the storage
  * synchronously before the first render, so the grid never shows a partial list.
  */
-export function FavoritesScreen({ navigation }: TabScreenProps<'Favorites'>) {
+export function FavoritesScreen({
+  navigation,
+}: TabScreenProps<typeof routes.FAVORITES>) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const favorites = useFavorites();
@@ -81,7 +85,7 @@ export function FavoritesScreen({ navigation }: TabScreenProps<'Favorites'>) {
           </EmptyStateDescription>
           <EmptyStateActions>
             <Button
-              onPress={() => navigation.jumpTo('Discover')}
+              onPress={() => navigation.jumpTo(routes.DISCOVER)}
               layout={{ paddingHorizontal: spacing.xl }}
             >
               <ButtonText>Discover books</ButtonText>
@@ -127,12 +131,12 @@ export function FavoritesScreen({ navigation }: TabScreenProps<'Favorites'>) {
 }
 
 /** One saved book: the cover with the heart over it, then the title and the author. */
-function FavoriteTile({ book }: { book: BookSnapshot }) {
+function FavoriteTile({ book }: { book: Book }) {
   const rootNavigation = useRootNavigation();
   return (
     <Card
       onPress={() =>
-        rootNavigation.push('BookDetails', {
+        rootNavigation.push(routes.BOOK_DETAILS, {
           workId: book.workId,
           snapshot: book,
         })

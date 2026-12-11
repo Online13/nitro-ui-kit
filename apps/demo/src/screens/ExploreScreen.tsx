@@ -4,18 +4,20 @@ import {
   useSafeAreaInsets,
   View,
 } from 'nitro-ui-renderer';
-import { ScreenHeader } from '../components/ScreenHeader';
-import { genres } from '../data/genres';
-import { useRootNavigation, type TabScreenProps } from '../navigation';
-import { spacing, useTheme } from '../theme/theme';
-import { GenreShelfRow } from './explore/GenreShelfRow';
-import { spinesOf } from './explore/spines';
+import { ScreenHeader } from '../components/molecules/ScreenHeader';
+import { genres } from '../utils/genres';
+import { spacing, useTheme } from '../lib/theme/theme';
+import { GenreShelfRow } from '../features/genres/components/GenreShelfRow';
+import { spinesOf } from '../features/genres/utils/spines';
+import { useRootNavigation } from '../routes/hooks/useRootNavigation';
+import type { TabScreenProps } from '../routes/types';
+import { routes } from '../routes/routes';
 
 /**
  * Explore tab: the eight genres of the local list, each drawn as a shelf. A genre opens Subject
  * with its label and catalog term. The screen makes no request.
  */
-export function ExploreScreen(_props: TabScreenProps<'Explore'>) {
+export function ExploreScreen(_props: TabScreenProps<typeof routes.EXPLORE>) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const navigation = useRootNavigation();
@@ -43,7 +45,7 @@ export function ExploreScreen(_props: TabScreenProps<'Explore'>) {
               label={genre.label}
               spines={spinesOf(genre.subject)}
               onPress={() =>
-                navigation.push('Subject', {
+                navigation.push(routes.SUBJECT, {
                   label: genre.label,
                   subject: genre.subject,
                 })

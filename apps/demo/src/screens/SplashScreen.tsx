@@ -1,10 +1,12 @@
 import { useEffect } from 'react';
 import { useSafeAreaInsets, View } from 'nitro-ui-renderer';
-import { Logo } from '../components/Logo';
-import { Text } from '../components/ui/text';
-import type { RootScreenProps } from '../navigation';
-import { readStartupState } from '../storage';
-import { spacing, useTheme } from '../theme/theme';
+import { Logo } from '../components/molecules/Logo';
+import { Text } from '../lib/ui/text';
+import { spacing, useTheme } from '../lib/theme/theme';
+import type { RootScreenProps } from '../routes/types';
+import { onboardingStorage } from '../features/onboarding/services/onboarding-storage';
+import { favoritesStore } from '../services/favorites/favorites-store';
+import { routes } from '../routes/routes';
 
 /**
  * Splash: the logo and the Open Library attribution while the app reads its local data, the
@@ -12,12 +14,16 @@ import { spacing, useTheme } from '../theme/theme';
  * storage failed) or the tabs (marker present). No minimum display time: storage reads
  * synchronously, so Splash may show for only a moment.
  */
-export function SplashScreen({ navigation }: RootScreenProps<'Splash'>) {
+export function SplashScreen({
+  navigation,
+}: RootScreenProps<typeof routes.SPLASH>) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   useEffect(() => {
-    const { onboardingDone } = readStartupState();
-    navigation.replace(onboardingDone ? 'Tabs' : 'Onboarding');
+    favoritesStore.load();
+    navigation.replace(
+      onboardingStorage.isDone() ? routes.TABS : routes.ONBOARDING,
+    );
   }, [navigation]);
   return (
     <View

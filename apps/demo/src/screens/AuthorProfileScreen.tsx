@@ -7,43 +7,42 @@ import {
   type ListItem,
   type ListRenderers,
 } from 'nitro-ui-renderer';
-import { BookRow } from '../components/BookRow';
-import { BookRowSkeleton } from '../components/BookRowSkeleton';
-import { ListFooter } from '../components/ListFooter';
-import { NetworkError } from '../components/NetworkError';
-import { AppBar, AppBarBackButton } from '../components/ui/app-bar';
-import { Button, ButtonText } from '../components/ui/button';
+import { BookRow } from '../components/organisms/BookRow';
+import { BookRowSkeleton } from '../components/molecules/BookRowSkeleton';
+import { ListFooter } from '../components/organisms/ListFooter';
+import { NetworkError } from '../components/organisms/NetworkError';
+import { AppBar, AppBarBackButton } from '../lib/ui/app-bar';
+import { Button, ButtonText } from '../lib/ui/button';
 import {
   SectionHeader,
   SectionHeaderContent,
   SectionHeaderDescription,
   SectionHeaderTitle,
-} from '../components/ui/section-header';
-import type { OpenLibraryError } from '../data/client';
-import { usePagedBooks, useRequest } from '../data/hooks';
-import { getAuthor, getAuthorWorks } from '../data/openLibrary';
-import { toSnapshot } from '../data/normalize';
-import type { BookSummary } from '../data/types';
-import { icons } from '../icons';
-import type { RootScreenProps } from '../navigation';
-import { covers, spacing, useTheme } from '../theme/theme';
+} from '../lib/ui/section-header';
+import { icons } from '../assets/icons';
+import { covers, spacing, useTheme } from '../lib/theme/theme';
 import {
   AuthorHeader,
   type AuthorHeaderData,
-} from './author-profile/AuthorHeader';
-import { lifeYears } from './author-profile/format';
+} from '../features/authors/components/AuthorHeader';
 import {
   AuthorLoadError,
   AuthorNotFound,
   WorksMessage,
   type WorksMessageData,
-} from './author-profile/states';
+} from '../features/authors/components/AuthorStates';
+import { useAuthorBooks } from '../features/books/hooks/useBookLists';
+import { useAuthorProfile } from '../features/authors/hooks/useAuthorProfile';
+import type { RootScreenProps } from '../routes/types';
+import type { Book } from '../types/book';
+import type { RequestError } from '../types/request';
+import { routes } from '../routes/routes';
 
 /** Rows of the page, in order: the profile, the section header, then the bibliography. */
 type Rows = {
   profile: AuthorHeaderData;
   heading: null;
-  book: BookSummary;
+  book: Book;
   /** First page loading. */
   skeleton: null;
   /** No work, or the first page failed. */
@@ -51,7 +50,7 @@ type Rows = {
   /** Load more, the next page loading, or its error. */
   footer: {
     loadingMore: boolean;
-    loadMoreError: OpenLibraryError | undefined;
+    loadMoreError: RequestError | undefined;
     hasMore: boolean;
   };
 };
@@ -95,25 +94,22 @@ function createRowSource() {
 export function AuthorProfileScreen({
   route,
   navigation,
-}: RootScreenProps<'AuthorProfile'>) {
+}: RootScreenProps<typeof routes.AUTHOR_PROFILE>) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const { authorId, name: knownName } = route.params;
 
-  const author = useRequest(`author:${authorId}`, () => getAuthor(authorId));
-  const works = usePagedBooks(`author-works:${authorId}`, (page) =>
-    getAuthorWorks(authorId, page),
-  );
+  const author = useAuthorProfile(authorId);
+  const works = useAuthorBooks(authorId);
 
   const [source] = useState(createRowSource);
 
   const profile = author.data;
   const profileLoading = author.status !== 'success';
   const name = profile?.name ?? knownName;
-  const years = lifeYears(profile?.birthDate, profile?.deathDate);
+  const years = profile?.years;
   const bio = profile?.bio;
-  // Open Library lists `-1` for a removed photo.
-  const photoId = profile?.photoIds?.find((id) => id > 0);
+  const photoId = profile?.photoId;
 
   useEffect(() => {
     const rows: Row[] = [
@@ -195,9 +191,9 @@ export function AuthorProfileScreen({
           description="first-published"
           metric="none"
           onPress={() =>
-            navigation.push('BookDetails', {
+            navigation.push(routes.BOOK_DETAILS, {
               workId: item.data.workId,
-              snapshot: toSnapshot(item.data),
+              snapshot: item.data,
             })
           }
         />
@@ -237,7 +233,7 @@ export function AuthorProfileScreen({
   };
 
   let content;
-  if (author.status === 'error' && author.error?.kind === 'not-found') {
+  if (author.status === 'error' && author.error?.isNotFound) {
     content = <AuthorNotFound onBack={() => navigation.goBack()} />;
   } else if (author.status === 'error' && author.error?.isUnreachable) {
     content = <NetworkError onRetry={retryAll} />;

@@ -4,14 +4,15 @@ import {
   useSafeAreaInsets,
   View,
 } from 'nitro-ui-renderer';
-import { Logo } from '../components/Logo';
-import { Button, ButtonText } from '../components/ui/button';
-import { Text } from '../components/ui/text';
-import { Title } from '../components/ui/title';
-import type { RootScreenProps } from '../navigation';
-import { setOnboardingDone } from '../storage';
-import { spacing, useTheme } from '../theme/theme';
-import { DecorativeShelf } from './onboarding/DecorativeShelf';
+import { Logo } from '../components/molecules/Logo';
+import { Button, ButtonText } from '../lib/ui/button';
+import { Text } from '../lib/ui/text';
+import { Title } from '../lib/ui/title';
+import { spacing, useTheme } from '../lib/theme/theme';
+import { DecorativeShelf } from '../features/onboarding/components/DecorativeShelf';
+import type { RootScreenProps } from '../routes/types';
+import { onboardingStorage } from '../features/onboarding/services/onboarding-storage';
+import { routes } from '../routes/routes';
 
 /**
  * Onboarding, on first launch only. Presents Shelfmark as a front end to Open Library. "Start
@@ -21,7 +22,7 @@ import { DecorativeShelf } from './onboarding/DecorativeShelf';
  */
 export function OnboardingScreen({
   navigation,
-}: RootScreenProps<'Onboarding'>) {
+}: RootScreenProps<typeof routes.ONBOARDING>) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   return (
@@ -63,8 +64,8 @@ export function OnboardingScreen({
         <Button
           size="big"
           onPress={() => {
-            setOnboardingDone();
-            navigation.replace('Tabs');
+            onboardingStorage.setDone();
+            navigation.replace(routes.TABS);
           }}
         >
           <ButtonText>Start exploring</ButtonText>

@@ -5,48 +5,43 @@ import {
   useSafeAreaInsets,
   View,
 } from 'nitro-ui-renderer';
-import { BookRow } from '../components/BookRow';
-import { BookRowSkeleton } from '../components/BookRowSkeleton';
-import { NetworkError } from '../components/NetworkError';
-import { ScreenHeader } from '../components/ScreenHeader';
-import { Icon } from '../components/ui/icon';
-import { Input } from '../components/ui/input';
-import { useRequest, type RequestState } from '../data/hooks';
-import { toSnapshot } from '../data/normalize';
-import { getRanking, type RankingKind } from '../data/openLibrary';
-import type { BookSummary, Page } from '../data/types';
-import { icons } from '../icons';
-import { useRootNavigation, type TabScreenProps } from '../navigation';
-import { requestSearchFocus } from '../state/search';
-import { spacing, useTheme } from '../theme/theme';
-import { BookCarousel, BookCarouselSkeleton } from './discover/BookCarousel';
-import { RankingHeader } from './discover/RankingHeader';
-import { SectionMessage } from './discover/SectionMessage';
+import { BookRow } from '../components/organisms/BookRow';
+import { BookRowSkeleton } from '../components/molecules/BookRowSkeleton';
+import { NetworkError } from '../components/organisms/NetworkError';
+import { ScreenHeader } from '../components/molecules/ScreenHeader';
+import { Icon } from '../lib/ui/icon';
+import { Input } from '../lib/ui/input';
+import { icons } from '../assets/icons';
+import { spacing, useTheme } from '../lib/theme/theme';
+import {
+  BookCarousel,
+  BookCarouselSkeleton,
+} from '../features/discover/components/BookCarousel';
+import { RankingHeader } from '../features/discover/components/RankingHeader';
+import { SectionMessage } from '../features/discover/components/SectionMessage';
+import { useRootNavigation } from '../routes/hooks/useRootNavigation';
+import type { TabScreenProps } from '../routes/types';
+import { requestSearchFocus } from '../features/search/utils/searchState';
+import type { RequestState } from '../types/request';
+import { useRankingPreview } from '../features/books/hooks/useBookLists';
+import type { Book } from '../types/book';
+import type { RankingKind } from '../types/ranking';
+import { routes } from '../routes/routes';
 
 /** Books shown in the "Most published" carousel. */
 const MOST_PUBLISHED_LIMIT = 6;
 /** Books shown in the "Top rated" rows. */
 const TOP_RATED_LIMIT = 3;
 
-/** First page of a ranking, as its own request: each section loads, fails and retries alone. */
-function useRanking(
-  kind: RankingKind,
-  limit: number,
-): RequestState<Page<BookSummary>> {
-  return useRequest(`ranking:${kind}:1:${limit}`, () =>
-    getRanking(kind, 1, limit),
-  );
-}
-
 interface RankingSectionProps {
   title: string;
   description: string;
   kind: RankingKind;
-  ranking: RequestState<Page<BookSummary>>;
+  ranking: RequestState<Book[]>;
   /** Drawn while the ranking loads. */
   skeleton: ReactNode;
   /** Draws the books, when there is at least one. */
-  renderBooks: (books: BookSummary[]) => ReactNode;
+  renderBooks: (books: Book[]) => ReactNode;
   /** Space between the header and the books. Default: `spacing.lg`. */
   gap?: number;
 }
@@ -65,7 +60,7 @@ function RankingSection({
   gap = spacing.lg,
 }: RankingSectionProps) {
   const navigation = useRootNavigation();
-  const books = ranking.data?.items ?? [];
+  const books = ranking.data ?? [];
   let content: ReactNode;
   if (ranking.status === 'error') {
     content = (
@@ -90,7 +85,7 @@ function RankingSection({
       <RankingHeader
         title={title}
         description={description}
-        onSeeAll={() => navigation.push('List', { kind })}
+        onSeeAll={() => navigation.push(routes.LIST, { kind })}
       />
       {content}
     </View>
@@ -102,22 +97,24 @@ function RankingSection({
  * rated. When both rankings fail because Open Library cannot be reached, the screen shows the
  * Network error state under the overline.
  */
-export function DiscoverScreen({ navigation }: TabScreenProps<'Discover'>) {
+export function DiscoverScreen({
+  navigation,
+}: TabScreenProps<typeof routes.DISCOVER>) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const rootNavigation = useRootNavigation();
-  const mostPublished = useRanking('editions', MOST_PUBLISHED_LIMIT);
-  const topRated = useRanking('rating', TOP_RATED_LIMIT);
+  const mostPublished = useRankingPreview('editions', MOST_PUBLISHED_LIMIT);
+  const topRated = useRankingPreview('rating', TOP_RATED_LIMIT);
 
-  const openBook = (book: BookSummary) =>
-    rootNavigation.push('BookDetails', {
+  const openBook = (book: Book) =>
+    rootNavigation.push(routes.BOOK_DETAILS, {
       workId: book.workId,
-      snapshot: toSnapshot(book),
+      snapshot: book,
     });
 
   const openSearch = () => {
     requestSearchFocus();
-    navigation.jumpTo('Search');
+    navigation.jumpTo(routes.SEARCH);
   };
 
   const unreachable =

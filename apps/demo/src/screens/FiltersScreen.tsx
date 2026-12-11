@@ -6,32 +6,32 @@ import {
   useSafeAreaInsets,
   View,
 } from 'nitro-ui-renderer';
-import { AppBar, AppBarAction, AppBarTitle } from '../components/ui/app-bar';
-import { ChipGroup, type ChipOption } from '../components/ui/chip-group';
-import { IconButton } from '../components/ui/icon-button';
-import { Input } from '../components/ui/input';
-import { SegmentedControl } from '../components/ui/segmented-control';
-import { Text } from '../components/ui/text';
-import { filterSubjects } from '../data/genres';
-import {
-  defaultSearchFilters,
-  languageOptions,
-  sortOptions,
-  type SearchFilters,
-  type SearchLanguage,
-} from '../data/search';
-import { icons } from '../icons';
-import type { RootScreenProps } from '../navigation';
-import { applySearchFilters } from '../state/search';
-import { spacing, useTheme } from '../theme/theme';
-import { FilterSection } from './filters/FilterSection';
-import { FiltersFooter } from './filters/FiltersFooter';
+import { AppBar, AppBarAction, AppBarTitle } from '../lib/ui/app-bar';
+import { ChipGroup, type ChipOption } from '../lib/ui/chip-group';
+import { IconButton } from '../lib/ui/icon-button';
+import { Input } from '../lib/ui/input';
+import { SegmentedControl } from '../lib/ui/segmented-control';
+import { Text } from '../lib/ui/text';
+import { filterSubjects } from '../utils/genres';
+import { icons } from '../assets/icons';
+import { spacing, useTheme } from '../lib/theme/theme';
+import { FilterSection } from '../features/search/components/FilterSection';
+import { FiltersFooter } from '../features/search/components/FiltersFooter';
 import {
   isYearInput,
   parseYear,
   validateYears,
   yearText,
-} from './filters/years';
+} from '../features/search/utils/years';
+import {
+  defaultSearchFilters,
+  languageOptions,
+  sortOptions,
+} from '../features/search/utils/filters';
+import type { RootScreenProps } from '../routes/types';
+import { applySearchFilters } from '../features/search/utils/searchState';
+import type { SearchFilters, SearchLanguage } from '../types/search';
+import { routes } from '../routes/routes';
 
 /** "All" is the `null` language: any language. */
 type LanguageChoice = SearchLanguage | 'all';
@@ -53,7 +53,7 @@ const languageChips: readonly ChipOption<LanguageChoice>[] = [
 export function FiltersScreen({
   route,
   navigation,
-}: RootScreenProps<'Filters'>) {
+}: RootScreenProps<typeof routes.FILTERS>) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const keyboardInset = useKeyboardInset();

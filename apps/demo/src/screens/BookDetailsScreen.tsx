@@ -5,30 +5,31 @@ import {
   useSafeAreaInsets,
   View,
 } from 'nitro-ui-renderer';
-import { BookCover } from '../components/BookCover';
-import { FavoriteButton } from '../components/FavoriteButton';
-import { NetworkError } from '../components/NetworkError';
-import { RatingLine } from '../components/RatingLine';
-import { Shelf } from '../components/Shelf';
-import {
-  AppBar,
-  AppBarAction,
-  AppBarBackButton,
-} from '../components/ui/app-bar';
-import { Button, ButtonIcon, ButtonText } from '../components/ui/button';
-import { Chip } from '../components/ui/chip';
+import { BookCover } from '../components/atoms/BookCover';
+import { FavoriteButton } from '../services/favorites/components/FavoriteButton';
+import { NetworkError } from '../components/organisms/NetworkError';
+import { RatingLine } from '../components/molecules/RatingLine';
+import { Shelf } from '../components/atoms/Shelf';
+import { AppBar, AppBarAction, AppBarBackButton } from '../lib/ui/app-bar';
+import { Button, ButtonIcon, ButtonText } from '../lib/ui/button';
+import { Chip } from '../lib/ui/chip';
 import {
   EmptyState,
   EmptyStateActions,
   EmptyStateDescription,
   EmptyStateTitle,
-} from '../components/ui/empty-state';
-import { Text } from '../components/ui/text';
-import { Title } from '../components/ui/title';
-import { firstPublishedLine } from '../data/format';
-import { icons } from '../icons';
-import type { RootScreenProps } from '../navigation';
-import { covers, sizes, spacing, typography, useTheme } from '../theme/theme';
+} from '../lib/ui/empty-state';
+import { Text } from '../lib/ui/text';
+import { Title } from '../lib/ui/title';
+import { firstPublishedLine } from '../utils/format';
+import { icons } from '../assets/icons';
+import {
+  covers,
+  sizes,
+  spacing,
+  typography,
+  useTheme,
+} from '../lib/theme/theme';
 import {
   EditionCard,
   EditionSkeleton,
@@ -38,8 +39,10 @@ import {
   SectionError,
   SubjectsSkeleton,
   SummarySkeleton,
-} from './book-details/parts';
-import { useBookDetails } from './book-details/useBookDetails';
+} from '../features/books/components/BookDetailsParts';
+import { useBookDetails } from '../features/books/hooks/useBookDetails';
+import type { RootScreenProps } from '../routes/types';
+import { routes } from '../routes/routes';
 
 /** The shelf under the large cover: wider than the cover on each side. */
 const shelfWidth = covers.large.width + 2 * (spacing.xxl + spacing.xl);
@@ -52,14 +55,14 @@ const shelfWidth = covers.large.width + 2 * (spacing.xxl + spacing.xl);
 export function BookDetailsScreen({
   route,
   navigation,
-}: RootScreenProps<'BookDetails'>) {
+}: RootScreenProps<typeof routes.BOOK_DETAILS>) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const { workId, snapshot } = route.params;
   const details = useBookDetails(snapshot);
   const { book, work } = details;
 
-  const notFound = work.status === 'error' && work.error?.kind === 'not-found';
+  const notFound = work.status === 'error' && work.error?.isNotFound === true;
   const workUnreachable =
     work.status === 'error' && work.error?.isUnreachable === true;
 
@@ -140,7 +143,7 @@ export function BookDetailsScreen({
 }
 
 type Details = ReturnType<typeof useBookDetails>;
-type Navigation = RootScreenProps<'BookDetails'>['navigation'];
+type Navigation = RootScreenProps<typeof routes.BOOK_DETAILS>['navigation'];
 
 /** Title, author link, rating and first publication year. */
 function Heading({
@@ -173,7 +176,7 @@ function Heading({
               color="accent"
               size="small"
               onPress={() =>
-                navigation.push('AuthorProfile', {
+                navigation.push(routes.AUTHOR_PROFILE, {
                   authorId,
                   name: author.value,
                 })
@@ -281,7 +284,7 @@ function WorkSections({
                 variant="filled"
                 size="big"
                 onPress={() =>
-                  navigation.push('Subject', {
+                  navigation.push(routes.SUBJECT, {
                     label: subject,
                     subject: subject.toLowerCase(),
                   })

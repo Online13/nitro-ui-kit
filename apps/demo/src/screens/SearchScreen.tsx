@@ -1,37 +1,36 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSafeAreaInsets, View } from 'nitro-ui-renderer';
-import { BookRowSkeleton } from '../components/BookRowSkeleton';
-import { NetworkError } from '../components/NetworkError';
-import { SearchHeader } from '../components/SearchHeader';
-import { Button, ButtonText } from '../components/ui/button';
+import { BookRowSkeleton } from '../components/molecules/BookRowSkeleton';
+import { NetworkError } from '../components/organisms/NetworkError';
+import { SearchHeader } from '../features/search/components/SearchHeader';
+import { Button, ButtonText } from '../lib/ui/button';
 import {
   EmptyState,
   EmptyStateActions,
   EmptyStateDescription,
   EmptyStateMedia,
   EmptyStateTitle,
-} from '../components/ui/empty-state';
-import { Icon } from '../components/ui/icon';
-import type { InputHandle } from '../components/ui/input';
+} from '../lib/ui/empty-state';
+import { Icon } from '../lib/ui/icon';
+import type { InputHandle } from '../lib/ui/input';
+import { icons } from '../assets/icons';
+import { sizes, spacing, useTheme } from '../lib/theme/theme';
+import { AuthorSection } from '../features/search/components/AuthorSection';
+import { NoResults } from '../features/search/components/NoResults';
+import { ResultList } from '../features/search/components/ResultList';
+import { SEARCH_DEBOUNCE_MS } from '../features/search/utils/filters';
+import { useDebouncedValue } from '../hooks/useDebouncedValue';
+import { useBookSearch } from '../features/books/hooks/useBookLists';
+import { useAuthorMatches } from '../features/search/hooks/useAuthorMatches';
+import { useRootNavigation } from '../routes/hooks/useRootNavigation';
+import type { TabScreenProps } from '../routes/types';
+import { applySearchFilters } from '../features/search/utils/searchState';
 import {
-  SEARCH_DEBOUNCE_MS,
-  useDebouncedValue,
-  usePagedBooks,
-  useRequest,
-} from '../data/hooks';
-import { PAGE_SIZE, searchAuthors, searchCatalog } from '../data/openLibrary';
-import { buildSearchQuery } from '../data/search';
-import { useRootNavigation, type TabScreenProps } from '../navigation';
-import {
-  applySearchFilters,
   useSearchFilters,
   useSearchFocusRequest,
-} from '../state/search';
-import { icons } from '../icons';
-import { sizes, spacing, useTheme } from '../theme/theme';
-import { AuthorSection } from './search/AuthorSection';
-import { NoResults } from './search/NoResults';
-import { ResultList } from './search/ResultList';
+} from '../features/search/hooks/useSearchState';
+import { buildSearchQuery } from '../features/search/utils/query';
+import { routes } from '../routes/routes';
 
 /** Skeleton rows while the first page loads: enough to fill the screen. */
 const SKELETON_ROWS = 6;
@@ -77,9 +76,11 @@ function SearchFailed({ onRetry }: { onRetry: () => void }) {
 /**
  * Search tab: the search field and the filters, then the result count, the first matching author
  * and the books. The typed text is debounced; the filters come from Filters and sort through
- * `state/search.ts`. Each new text or filter restarts at page 1.
+ * `features/search/utils/searchState.ts`. Each new text or filter restarts at page 1.
  */
-export function SearchScreen({ navigation }: TabScreenProps<'Search'>) {
+export function SearchScreen({
+  navigation,
+}: TabScreenProps<typeof routes.SEARCH>) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const rootNavigation = useRootNavigation();
@@ -94,19 +95,11 @@ export function SearchScreen({ navigation }: TabScreenProps<'Search'>) {
     if (focusRequest > 0) inputRef.current?.focus();
   }, [focusRequest]);
 
-  // The key is the built query: no text and no filter gives `null`, and no request.
-  const built = buildSearchQuery(text, filters);
-  const booksKey =
-    built === null ? null : JSON.stringify([built.q, built.sort ?? null]);
-  const books = usePagedBooks(booksKey, (page) =>
-    searchCatalog(text, filters, page).then(
-      (result) => result ?? { items: [], page, limit: PAGE_SIZE },
-    ),
-  );
+  // No text and no filter gives `null`, and no request.
+  const books = useBookSearch(buildSearchQuery(text, filters));
+  const booksKey = books.key;
   // The author card has its own request, without the book filters.
-  const authors = useRequest(text === '' ? null : `authors:${text}`, () =>
-    searchAuthors(text),
-  );
+  const authors = useAuthorMatches(text);
   const author = authors.status === 'success' ? authors.data?.[0] : undefined;
 
   const retryAll = () => {
@@ -147,7 +140,7 @@ export function SearchScreen({ navigation }: TabScreenProps<'Search'>) {
           text={text}
           filters={filters}
           onChangeFilters={applySearchFilters}
-          onBrowseGenres={() => navigation.jumpTo('Explore')}
+          onBrowseGenres={() => navigation.jumpTo(routes.EXPLORE)}
         />
       </View>
     );
@@ -174,7 +167,7 @@ export function SearchScreen({ navigation }: TabScreenProps<'Search'>) {
         onChangeQuery={setQuery}
         filters={filters}
         onChangeFilters={applySearchFilters}
-        onPressFilters={() => rootNavigation.push('Filters', { filters })}
+        onPressFilters={() => rootNavigation.push(routes.FILTERS, { filters })}
       />
       <View layout={{ flexDirection: 'column', flex: 1 }}>{body}</View>
     </View>

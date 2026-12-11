@@ -6,26 +6,25 @@ import {
   View,
   type ListRenderers,
 } from 'nitro-ui-renderer';
-import { BookRow } from '../components/BookRow';
-import { BookRowSkeleton } from '../components/BookRowSkeleton';
-import { ListFooter } from '../components/ListFooter';
-import { NetworkError } from '../components/NetworkError';
-import { ScreenHeader } from '../components/ScreenHeader';
-import { AppBar, AppBarBackButton } from '../components/ui/app-bar';
-import { Button, ButtonSpinner, ButtonText } from '../components/ui/button';
+import { BookRow } from '../components/organisms/BookRow';
+import { BookRowSkeleton } from '../components/molecules/BookRowSkeleton';
+import { ListFooter } from '../components/organisms/ListFooter';
+import { NetworkError } from '../components/organisms/NetworkError';
+import { ScreenHeader } from '../components/molecules/ScreenHeader';
+import { AppBar, AppBarBackButton } from '../lib/ui/app-bar';
+import { Button, ButtonSpinner, ButtonText } from '../lib/ui/button';
 import {
   EmptyState,
   EmptyStateActions,
   EmptyStateDescription,
   EmptyStateTitle,
-} from '../components/ui/empty-state';
-import { usePagedBooks } from '../data/hooks';
-import { getSubjectBooks } from '../data/openLibrary';
-import { toSnapshot } from '../data/normalize';
-import type { BookSummary } from '../data/types';
-import { icons } from '../icons';
-import type { RootScreenProps } from '../navigation';
-import { covers, spacing, useTheme } from '../theme/theme';
+} from '../lib/ui/empty-state';
+import { icons } from '../assets/icons';
+import { covers, spacing, useTheme } from '../lib/theme/theme';
+import { useSubjectBooks } from '../features/books/hooks/useBookLists';
+import type { RootScreenProps } from '../routes/types';
+import type { Book } from '../types/book';
+import { routes } from '../routes/routes';
 
 const SUBTITLE = 'Books tagged with this subject in the catalog';
 
@@ -35,7 +34,7 @@ const SKELETON_ROWS = 6;
 /** Rows of the list: the header, one row per book, then the Load more footer. */
 type Rows = {
   header: { title: string };
-  book: BookSummary;
+  book: Book;
   footer: { loadingMore: boolean; loadMoreError: unknown };
 };
 
@@ -57,13 +56,11 @@ function Header({ title }: { title: string }) {
 export function SubjectScreen({
   route,
   navigation,
-}: RootScreenProps<'Subject'>) {
+}: RootScreenProps<typeof routes.SUBJECT>) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const { label, subject } = route.params;
-  const books = usePagedBooks(`subject:${subject}`, (page) =>
-    getSubjectBooks(subject, page),
-  );
+  const books = useSubjectBooks(subject);
   const { loadMore } = books;
 
   const [dataSource] = useState(() =>
@@ -119,9 +116,9 @@ export function SubjectScreen({
         <BookRow
           book={item.data}
           onPress={() =>
-            navigation.push('BookDetails', {
+            navigation.push(routes.BOOK_DETAILS, {
               workId: item.data.workId,
-              snapshot: toSnapshot(item.data),
+              snapshot: item.data,
             })
           }
         />
