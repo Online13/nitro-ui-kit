@@ -82,6 +82,8 @@ The two platforms differ on the pressed state:
 - **iOS**: the pressed state shows after the finger has stayed down 0.15 seconds, so it does not flash at the start of a scroll. A tap shorter than that shows it when the finger lifts, for `motion.press` seconds. When the finger moves, at once or after a pause, the list or scroll view around the `Pressable` scrolls.
 - **Android**: the pressed state shows on touch down, and stays at least `motion.press` seconds.
 
+A `Pressable` inside another one takes the press, for example an `IconButton` in a pressable `Item`: the outer one shows no pressed state and does not call `onPress`. A disabled `Pressable` takes nothing, so the press goes to the outer one.
+
 ## Use cases
 
 ### Tappable card
