@@ -6,11 +6,14 @@ import {
   type ListItem,
   type ListRenderers,
 } from 'nitro-ui-renderer';
-import { BookRow } from '../../../components/organisms/BookRow';
+import {
+  BOOK_ROW_ESTIMATE,
+  BookRow,
+} from '../../../components/organisms/BookRow';
 import { ListFooter } from '../../../components/organisms/ListFooter';
 import { Text } from '../../../lib/ui/text';
 import { formatCount } from '../../../utils/format';
-import { covers, spacing } from '../../../lib/theme/theme';
+import { spacing } from '../../../lib/theme/theme';
 import { AuthorCard, AuthorRetry } from './AuthorSection';
 import { sortLabel } from '../utils/filters';
 import { useRootNavigation } from '../../../routes/hooks/useRootNavigation';
@@ -19,9 +22,6 @@ import type { AuthorMatch } from '../types';
 import type { Book } from '../../../types/book';
 import type { SearchSort } from '../../../types/search';
 import { routes } from '../../../routes/routes';
-
-/** Height of a `BookRow`, most rows of the list: the cover and its padding. */
-const ROW_ESTIMATE = covers.small.height + 2 * spacing.sm;
 
 /** The rows of the result list, by type. */
 type Rows = {
@@ -238,7 +238,7 @@ export function ResultList({
     <List
       dataSource={dataSource}
       renderers={renderers}
-      estimatedItemSize={ROW_ESTIMATE}
+      estimatedItemSize={BOOK_ROW_ESTIMATE}
       contentPadding={{ top: spacing.lg, bottom: spacing.lg }}
     />
   );
