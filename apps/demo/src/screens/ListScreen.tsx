@@ -1,7 +1,7 @@
 import { useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
 import {
-  createListDataSource,
   List,
+  ListDataSource,
   useSafeAreaInsets,
   View,
   type ListItem,
@@ -77,19 +77,20 @@ export function ListScreen({
   const list = useRanking(kind);
   const { items, loadingMore, loadMoreError, hasMore, loadMore } = list;
 
-  const [dataSource] = useState(() =>
-    createListDataSource<Rows>({
-      isContentEqualByType: {
-        header: (before, after) =>
-          before.data.title === after.data.title &&
-          before.data.description === after.data.description,
-        // The hook keeps the loaded books as they are: a new object is a new book.
-        book: (before, after) => before.data === after.data,
-        footer: (before, after) =>
-          before.data.loadingMore === after.data.loadingMore &&
-          before.data.loadMoreError === after.data.loadMoreError,
-      },
-    }),
+  const [dataSource] = useState(
+    () =>
+      new ListDataSource<Rows>({
+        isContentEqualByType: {
+          header: (before, after) =>
+            before.data.title === after.data.title &&
+            before.data.description === after.data.description,
+          // The hook keeps the loaded books as they are: a new object is a new book.
+          book: (before, after) => before.data === after.data,
+          footer: (before, after) =>
+            before.data.loadingMore === after.data.loadingMore &&
+            before.data.loadMoreError === after.data.loadMoreError,
+        },
+      }),
   );
 
   useLayoutEffect(() => {

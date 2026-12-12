@@ -31,7 +31,7 @@
           "type": "component"
         }
       ],
-      "dependencies": ["nitro-ui-core@0.5.0"],
+      "dependencies": ["nitro-ui-core@0.6.1"],
       "registryDependencies": []
     },
     {
@@ -129,7 +129,7 @@
           "type": "component"
         }
       ],
-      "dependencies": ["nitro-ui-core@0.5.0"],
+      "dependencies": ["nitro-ui-core@0.6.1"],
       "registryDependencies": ["pressable", "text", "icon"]
     },
     {
@@ -185,7 +185,7 @@
           "type": "component"
         }
       ],
-      "dependencies": ["nitro-ui-core@0.5.0", "nitro-ui-navigation@0.5.0"],
+      "dependencies": ["nitro-ui-core@0.6.1", "nitro-ui-navigation@0.6.1"],
       "registryDependencies": ["title", "icon-button"]
     },
     {

@@ -2,7 +2,7 @@
 
 The CLI of [nitro-ui-kit](https://github.com/Online13/nitro-ui-kit): it copies component source code into a [NitroUI](https://nitro-ui.com) app, the way shadcn/ui does. The app owns the copied code.
 
-> nitro-ui-kit is in alpha, like NitroUI. Commands, the registry format and the components can change in breaking ways between releases. Version `0.5.x` targets NitroUI `0.5`.
+> nitro-ui-kit is in alpha, like NitroUI. Commands, the registry format and the components can change in breaking ways between releases. Version `0.6.x` targets NitroUI `0.6`.
 
 ## Usage
 
