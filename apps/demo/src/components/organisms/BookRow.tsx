@@ -3,7 +3,7 @@ import {
   editionCountParts,
   firstPublishedLine,
 } from '../../utils/format';
-import { covers, spacing } from '../../lib/theme/theme';
+import { covers, motion, spacing } from '../../lib/theme/theme';
 import { BookCover } from '../atoms/BookCover';
 import { FavoriteButton } from '../../services/favorites/components/FavoriteButton';
 import { MetricLine } from '../molecules/MetricLine';
@@ -48,7 +48,8 @@ export interface BookRowProps {
 
 /**
  * One book in a list: the small typographic cover, the title on up to two lines, the description,
- * the metric line and the heart. The row has the screen margin on both sides.
+ * the metric line and the heart. The row has the screen margin on both sides. Pressed, it dims
+ * and scales as the book cards do.
  */
 export function BookRow({
   book,
@@ -67,6 +68,8 @@ export function BookRow({
   return (
     <Item
       onPress={onPress}
+      pressScale={motion.pressScale}
+      pressOpacity={motion.pressOpacity}
       layout={{
         paddingHorizontal: spacing.screen,
         paddingVertical: spacing.sm,

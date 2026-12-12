@@ -27,7 +27,7 @@ import {
 import { Icon } from '../lib/ui/icon';
 import { formatCount } from '../utils/format';
 import { icons } from '../assets/icons';
-import { covers, sizes, spacing, useTheme } from '../lib/theme/theme';
+import { covers, motion, sizes, spacing, useTheme } from '../lib/theme/theme';
 import { useRootNavigation } from '../routes/hooks/useRootNavigation';
 import type { TabScreenProps } from '../routes/types';
 import { useFavorites } from '../services/favorites/hooks/useFavorites';
@@ -141,6 +141,7 @@ function FavoriteTile({ book }: { book: Book }) {
           snapshot: book,
         })
       }
+      pressOpacity={motion.pressOpacity}
       layout={{ width: CELL_WIDTH, paddingHorizontal: HALF_GAP }}
     >
       <CardMedia style={{ cornerRadius: covers.radius }}>

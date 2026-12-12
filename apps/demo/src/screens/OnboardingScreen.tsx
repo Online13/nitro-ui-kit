@@ -6,14 +6,18 @@ import { Title } from '../lib/ui/title';
 import { spacing, useTheme } from '../lib/theme/theme';
 import { DecorativeShelf } from '../features/onboarding/components/DecorativeShelf';
 import { onboardingStore } from '../services/onboarding/onboarding-store';
+import { routes } from '../routes/route-names';
+import type { RootScreenProps } from '../routes/types';
 
 /**
  * Onboarding, on first launch only. Presents Shelfmark as a front end to Open Library. "Start
- * exploring" marks the onboarding as done: `Routes` then swaps Onboarding for the tabs. The save
- * is synchronous: the button has no pending look. When the save fails, the app goes on and shows
- * Onboarding again on the next launch.
+ * exploring" marks the onboarding as done and replaces this screen with the tabs, with the stack
+ * transition: nothing goes back to Onboarding. The save is synchronous: the button has no pending
+ * look. When the save fails, the app goes on and shows Onboarding again on the next launch.
  */
-export function OnboardingScreen() {
+export function OnboardingScreen({
+  navigation,
+}: RootScreenProps<typeof routes.ONBOARDING>) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   return (
@@ -57,6 +61,7 @@ export function OnboardingScreen() {
           size="big"
           onPress={() => {
             onboardingStore.setDone();
+            navigation.replace(routes.TABS);
           }}
         >
           <ButtonText>Start exploring</ButtonText>
