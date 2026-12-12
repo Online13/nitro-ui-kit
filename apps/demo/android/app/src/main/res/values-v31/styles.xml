@@ -1,0 +1,9 @@
+<resources>
+  <!-- Launch screen of Android 12 and later: the logo mark on the app background, and the caption at the
+       bottom. The same in light and dark: Shelfmark is light only. -->
+  <style name="NitroUIThemeBase" parent="Theme.Material3.DayNight.NoActionBar">
+    <item name="android:windowSplashScreenBackground">@color/splash_background</item>
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>
+    <item name="android:windowSplashScreenBrandingImage">@drawable/splash_branding</item>
+  </style>
+</resources>
