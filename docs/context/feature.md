@@ -10,21 +10,21 @@
 
 ## Components (first set)
 
-| Component    | Built on                                           | Purpose                                                     |
-| ------------ | -------------------------------------------------- | ----------------------------------------------------------- |
-| `Pressable`  | `View` + `LongPressGestureRecognizer` + animations | Base for anything tappable: press feedback, disabled state. |
-| `BaseText`   | `Text`                                             | Typography base: font size, line height, weight, color.     |
-| `Title`      | `BaseText`                                         | Headings.                                                   |
-| `Text`       | `BaseText`                                         | Body text.                                                  |
-| `Icon`       | `Image`                                            | Icon from an image, or an SF Symbol on iOS.                 |
-| `IconButton` | `Pressable` + `Icon`                               | Tappable icon, with an optional round background.           |
-| `Button`     | `Pressable` + `Icon`                               | Action button with variants, colors and sizes.              |
-| `Chip`       | `Pressable` + `Text`                               | Compact tag, filter or selectable option.                   |
-| `ChipGroup`  | `Chip`                                             | Single-choice group of chips.                               |
-| `Item`       | `Pressable` + `Text`                               | Composable list row: media, title, description, actions.    |
-| `Skeleton`   | `View` + animations                                | Loading placeholder.                                        |
-| `AppBar`     | `View` + `Title` + `IconButton`                    | Top bar with title and actions.                             |
-| `Input`      | `TextInput`                                        | Text field with placeholder, error state.                   |
+| Component    | Built on                                        | Purpose                                                     |
+| ------------ | ----------------------------------------------- | ----------------------------------------------------------- |
+| `Pressable`  | `View` + press gesture recognizers + animations | Base for anything tappable: press feedback, disabled state. |
+| `BaseText`   | `Text`                                          | Typography base: font size, line height, weight, color.     |
+| `Title`      | `BaseText`                                      | Headings.                                                   |
+| `Text`       | `BaseText`                                      | Body text.                                                  |
+| `Icon`       | `Image`                                         | Icon from an image, or an SF Symbol on iOS.                 |
+| `IconButton` | `Pressable` + `Icon`                            | Tappable icon, with an optional round background.           |
+| `Button`     | `Pressable` + `Icon`                            | Action button with variants, colors and sizes.              |
+| `Chip`       | `Pressable` + `Text`                            | Compact tag, filter or selectable option.                   |
+| `ChipGroup`  | `Chip`                                          | Single-choice group of chips.                               |
+| `Item`       | `Pressable` + `Text`                            | Composable list row: media, title, description, actions.    |
+| `Skeleton`   | `View` + animations                             | Loading placeholder.                                        |
+| `AppBar`     | `View` + `Title` + `IconButton`                 | Top bar with title and actions.                             |
+| `Input`      | `TextInput`                                     | Text field with placeholder, error state.                   |
 
 Each component ships with a page in `apps/docs` and is used in the demo app.
 
