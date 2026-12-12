@@ -2,10 +2,11 @@ import { Children, Fragment, isValidElement, useState } from 'react';
 import { View, type ViewProps } from 'nitro-ui-renderer';
 import { radius, sizes, spacing, useTheme } from '../theme/theme';
 import type { DistributiveOmit } from '../theme/types';
-import { Pressable } from './pressable';
+import { Pressable, type PressableProps } from './pressable';
 import { Text, type TextProps } from './text';
 
-export interface ItemProps extends ViewProps {
+export interface ItemProps
+  extends ViewProps, Pick<PressableProps, 'pressScale' | 'pressOpacity'> {
   /** No `onPress`: the row is not pressable. */
   onPress?: () => void;
 }
@@ -27,16 +28,28 @@ export type ItemActionsProps = ViewProps;
 
 export type ItemGroupProps = ViewProps;
 
-/** Row built from Item parts. Pressed, its background is `muted`. */
-export function Item({ onPress, layout, style, ...props }: ItemProps) {
+/**
+ * Row built from Item parts. Pressed, its background is `muted`. A `pressScale` or a
+ * `pressOpacity` replaces this look with the one of `Pressable`.
+ */
+export function Item({
+  onPress,
+  pressScale = 1,
+  pressOpacity = 1,
+  layout,
+  style,
+  ...props
+}: ItemProps) {
   const theme = useTheme();
   const [pressed, setPressed] = useState(false);
+  const highlight = pressed && pressScale === 1 && pressOpacity === 1;
   return (
     <Pressable
       {...props}
       onPress={onPress}
       onPressedChange={setPressed}
-      pressScale={1}
+      pressScale={pressScale}
+      pressOpacity={pressOpacity}
       disabled={onPress === undefined}
       layout={{
         flexDirection: 'row',
@@ -48,7 +61,7 @@ export function Item({ onPress, layout, style, ...props }: ItemProps) {
       }}
       style={{
         ...style,
-        background: pressed ? theme.muted : style?.background,
+        background: highlight ? theme.muted : style?.background,
       }}
     />
   );

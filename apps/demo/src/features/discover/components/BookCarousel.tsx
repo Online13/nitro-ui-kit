@@ -14,6 +14,7 @@ import { editionCountParts } from '../../../utils/format';
 import {
   covers,
   radius,
+  motion,
   sizes,
   spacing,
   typography,
@@ -88,6 +89,7 @@ function BookTile({ book, onPress }: BookTileProps) {
   return (
     <Card
       onPress={onPress}
+      pressOpacity={motion.pressOpacity}
       layout={{ width: covers.medium.width, gap: coverGap }}
     >
       <CardMedia>

@@ -19,7 +19,7 @@ export type TabRoutes = {
 };
 
 /**
- * Routes of the root stack. `Routes` shows Onboarding or the tabs from the state of the
+ * Routes of the root stack. `Routes` starts on Onboarding or on the tabs, from the state of the
  * app. The other screens are stacked above the tabs, without the tab bar.
  */
 export type RootRoutes = {

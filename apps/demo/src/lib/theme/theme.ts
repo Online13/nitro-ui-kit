@@ -340,6 +340,8 @@ export const motion = {
   press: 0.15,
   /** Pressable scale while pressed. */
   pressScale: 0.95,
+  /** Opacity of a `Pressable` with `pressOpacity`, while pressed. */
+  pressOpacity: 0.5,
   /** Skeleton pulse, in seconds. */
   pulse: 0.8,
   /** Skeleton dimmed opacity. */
