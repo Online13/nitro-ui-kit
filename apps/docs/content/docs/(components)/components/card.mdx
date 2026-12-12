@@ -1,0 +1,417 @@
+---
+title: Card
+description: A vertical tile for a collection item, with a media area, an optional overlay, then a title and descriptions.
+---
+
+<PhonePreview frame="none">
+  <div className="kit-body" data-align="center">
+    <div className="kit-touch-area kit-card-demo">
+      <div className="kit-card" data-pressable data-demo-press="1">
+        <div className="kit-card-media" data-ratio="2:3" data-radius="sm">
+          <span className="kit-item-image" data-cover="4" />
+          <div className="kit-card-overlay">
+            <span
+              className="kit-icon-button"
+              data-size="small"
+              data-background="surface"
+            >
+              <span className="kit-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+              </span>
+            </span>
+          </div>
+        </div>
+        <div className="kit-card-content">
+          <span className="kit-type-body-strong" data-lines="1">
+            Dune
+          </span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-lines="1"
+          >
+            Frank Herbert
+          </span>
+        </div>
+      </div>
+      <div className="kit-card" data-pressable data-demo-press="2">
+        <div className="kit-card-media" data-ratio="2:3">
+          <span className="kit-item-image" data-cover="2" />
+        </div>
+        <div className="kit-card-content">
+          <span className="kit-type-body-strong" data-lines="1">
+            Emma
+          </span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-lines="1"
+          >
+            Jane Austen
+          </span>
+        </div>
+      </div>
+      <span className="kit-touch" aria-hidden="true" />
+    </div>
+  </div>
+</PhonePreview>
+
+`Card` is built from parts, like `Item`:
+
+- `Card`: a column with a `spacing.sm` gap. It has no background, no border and no padding. Its width comes from the parent, a grid column or a carousel.
+- `CardMedia`: the media frame. It clips its content, with the `continuous` corner curve. It has no size and no corner radius by default: set `layout` (for example `aspectRatio`) and `style.cornerRadius`.
+- `CardOverlay`: an action or a badge in a corner of `CardMedia`, at `spacing.sm` from the two edges. Place it last in `CardMedia`, so it draws over the media.
+- `CardContent`: the column under the media, with a `spacing.xxs` gap. It holds `CardTitle` (`Text` `strong`) and one or more `CardDescription` (`Text` `secondary`).
+
+With `onPress`, the whole card is pressable: while pressed, it scales to `motion.pressScale`, the `Pressable` default. Without `onPress`, the card does not handle presses.
+
+`CardTitle` and `CardDescription` have no line limit by default: pass `numberOfLines`.
+
+## Installation
+
+```npm
+npx nui-kit add card
+```
+
+Also copies: `pressable`, `text`, `base-text`.
+
+## Usage
+
+```tsx
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardMedia,
+  CardOverlay,
+  CardTitle,
+} from '../components/ui/card';
+```
+
+A pressable card with a picture, a title and a description:
+
+```tsx
+<Card onPress={() => openBook(book.id)} layout={{ width: 104 }}>
+  <CardMedia layout={{ aspectRatio: 2 / 3 }}>
+    <Image image={book.cover} resizeMode="cover" layout={{ flex: 1 }} />
+  </CardMedia>
+  <CardContent>
+    <CardTitle numberOfLines={1}>{book.title}</CardTitle>
+    <CardDescription numberOfLines={1}>{book.author}</CardDescription>
+  </CardContent>
+</Card>
+```
+
+`CardOverlay` takes a `position`: `top-start`, `top-end`, `bottom-start` or `bottom-end`, the default. `start` is the left edge and `end` the right edge.
+
+```tsx
+<CardMedia layout={{ aspectRatio: 2 / 3 }}>
+  <Image image={book.cover} resizeMode="cover" layout={{ flex: 1 }} />
+  <CardOverlay position="top-start">
+    <Icon source={icons.star} color={theme.onAccent} />
+  </CardOverlay>
+</CardMedia>
+```
+
+## Use cases
+
+### Grid tile with an action
+
+In a grid, each card takes the width of its column. An `IconButton` in `CardOverlay` acts on the item without opening it, here to remove a favorite.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Favorites</span>
+  </div>
+  <div className="kit-body">
+    <div className="kit-card-grid">
+      <div className="kit-card" data-pressable>
+        <div className="kit-card-media" data-ratio="2:3" data-radius="sm">
+          <span className="kit-item-image" data-cover="4" />
+          <div className="kit-card-overlay">
+            <span
+              className="kit-icon-button"
+              data-size="small"
+              data-background="surface"
+            >
+              <span className="kit-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+              </span>
+            </span>
+          </div>
+        </div>
+        <div className="kit-card-content">
+          <span className="kit-type-body-strong" data-lines="1">
+            Dune
+          </span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-lines="1"
+          >
+            Frank Herbert
+          </span>
+        </div>
+      </div>
+      <div className="kit-card" data-pressable>
+        <div className="kit-card-media" data-ratio="2:3" data-radius="sm">
+          <span className="kit-item-image" data-cover="2" />
+          <div className="kit-card-overlay">
+            <span
+              className="kit-icon-button"
+              data-size="small"
+              data-background="surface"
+            >
+              <span className="kit-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+              </span>
+            </span>
+          </div>
+        </div>
+        <div className="kit-card-content">
+          <span className="kit-type-body-strong" data-lines="1">
+            Emma
+          </span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-lines="1"
+          >
+            Jane Austen
+          </span>
+        </div>
+      </div>
+      <div className="kit-card" data-pressable>
+        <div className="kit-card-media" data-ratio="2:3" data-radius="sm">
+          <span className="kit-item-image" data-cover="3" />
+          <div className="kit-card-overlay">
+            <span
+              className="kit-icon-button"
+              data-size="small"
+              data-background="surface"
+            >
+              <span className="kit-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+              </span>
+            </span>
+          </div>
+        </div>
+        <div className="kit-card-content">
+          <span className="kit-type-body-strong" data-lines="1">
+            Beloved
+          </span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-lines="1"
+          >
+            Toni Morrison
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function FavoriteTile({ book, width, onOpen, onRemove }: FavoriteTileProps) {
+  const theme = useTheme();
+  return (
+    <Card onPress={onOpen} layout={{ width }}>
+      <CardMedia
+        layout={{ aspectRatio: 2 / 3 }}
+        style={{ cornerRadius: radius.sm }}
+      >
+        <Image image={book.cover} resizeMode="cover" layout={{ flex: 1 }} />
+        <CardOverlay>
+          <IconButton
+            icon={icons.heartFill}
+            size="small"
+            background={theme.surface}
+            onPress={onRemove}
+          />
+        </CardOverlay>
+      </CardMedia>
+      <CardContent>
+        <CardTitle numberOfLines={1}>{book.title}</CardTitle>
+        <CardDescription numberOfLines={1}>{book.author}</CardDescription>
+      </CardContent>
+    </Card>
+  );
+}
+```
+
+### Carousel tile with two descriptions
+
+In a carousel, each card has a fixed width. `CardContent` takes as many `CardDescription` as the tile needs, here the author and the number of editions.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Discover</span>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <span className="kit-type-heading">Most published</span>
+    <div className="kit-card-carousel">
+      <div className="kit-card" data-pressable>
+        <div className="kit-card-media" data-ratio="2:3">
+          <span className="kit-item-image" />
+        </div>
+        <div className="kit-card-content">
+          <span className="kit-type-body-strong" data-lines="1">
+            Don Quixote
+          </span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-lines="1"
+          >
+            Miguel de Cervantes
+          </span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-lines="1"
+          >
+            2,104 editions
+          </span>
+        </div>
+      </div>
+      <div className="kit-card" data-pressable>
+        <div className="kit-card-media" data-ratio="2:3">
+          <span className="kit-item-image" data-cover="2" />
+        </div>
+        <div className="kit-card-content">
+          <span className="kit-type-body-strong" data-lines="1">
+            Emma
+          </span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-lines="1"
+          >
+            Jane Austen
+          </span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-lines="1"
+          >
+            1,312 editions
+          </span>
+        </div>
+      </div>
+      <div className="kit-card" data-pressable>
+        <div className="kit-card-media" data-ratio="2:3">
+          <span className="kit-item-image" data-cover="3" />
+        </div>
+        <div className="kit-card-content">
+          <span className="kit-type-body-strong" data-lines="1">
+            Dracula
+          </span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-lines="1"
+          >
+            Bram Stoker
+          </span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-lines="1"
+          >
+            1,087 editions
+          </span>
+        </div>
+      </div>
+      <div className="kit-card" data-pressable>
+        <div className="kit-card-media" data-ratio="2:3">
+          <span className="kit-item-image" data-cover="4" />
+        </div>
+        <div className="kit-card-content">
+          <span className="kit-type-body-strong" data-lines="1">
+            Dune
+          </span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-lines="1"
+          >
+            Frank Herbert
+          </span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-lines="1"
+          >
+            642 editions
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function PublishedTile({ book, onOpen }: PublishedTileProps) {
+  return (
+    <Card onPress={onOpen} layout={{ width: 104 }}>
+      <CardMedia layout={{ aspectRatio: 2 / 3 }}>
+        <Image image={book.cover} resizeMode="cover" layout={{ flex: 1 }} />
+      </CardMedia>
+      <CardContent>
+        <CardTitle numberOfLines={1}>{book.title}</CardTitle>
+        <CardDescription numberOfLines={1}>{book.author}</CardDescription>
+        <CardDescription numberOfLines={1}>
+          {`${book.editionCount} editions`}
+        </CardDescription>
+      </CardContent>
+    </Card>
+  );
+}
+```
+
+## Props
+
+### Card
+
+`CardProps` extends the NitroUI `ViewProps`: other `View` props go to the card.
+
+| Prop      | Type                  | Default | Description                                                    |
+| --------- | --------------------- | ------- | -------------------------------------------------------------- |
+| `onPress` | `() => void`          | None    | Called on a press. Without it, the card is not pressable.      |
+| `layout`  | `ViewProps['layout']` | None    | Merged over the column and its `spacing.sm` gap: its keys win. |
+
+### CardOverlay
+
+`CardOverlayProps` extends the NitroUI `ViewProps`.
+
+| Prop       | Type                                                         | Default        | Description                                                             |
+| ---------- | ------------------------------------------------------------ | -------------- | ----------------------------------------------------------------------- |
+| `position` | `'top-start' \| 'top-end' \| 'bottom-start' \| 'bottom-end'` | `'bottom-end'` | Corner of `CardMedia`, at `spacing.sm` from its two edges.              |
+| `layout`   | `ViewProps['layout']`                                        | None           | Merged over the absolute position and the corner offsets: its keys win. |
+
+### Other parts
+
+| Part              | Props                         | Defaults                                                |
+| ----------------- | ----------------------------- | ------------------------------------------------------- |
+| `CardMedia`       | `ViewProps`                   | `overflow: 'hidden'` and the `continuous` corner curve. |
+| `CardContent`     | `ViewProps`                   | A column with a `spacing.xxs` gap.                      |
+| `CardTitle`       | `TextProps` without `variant` | `Text` `strong`.                                        |
+| `CardDescription` | `TextProps` without `variant` | `Text` `secondary`.                                     |
+
+## Related
+
+- [Pressable](/docs/components/pressable)
+- [Text](/docs/components/text)
+- [IconButton](/docs/components/icon-button)
+- [Item](/docs/components/item)
+- [SectionHeader](/docs/components/section-header)

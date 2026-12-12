@@ -15,6 +15,11 @@
     "item",
     "input",
     "app-bar",
-    "skeleton"
+    "skeleton",
+    "section-header",
+    "card",
+    "empty-state",
+    "avatar",
+    "segmented-control"
   ]
 }

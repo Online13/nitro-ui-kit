@@ -1,0 +1,297 @@
+---
+title: SectionHeader
+description: The header of a content section, with a title, an optional description and an optional trailing action.
+---
+
+<PhonePreview frame="none">
+  <div className="kit-body" data-align="center">
+    <div className="kit-stack kit-section-header-demo" data-gap="xl">
+      <div className="kit-section-header">
+        <div className="kit-section-header-content">
+          <span className="kit-type-heading">Most published</span>
+          <span className="kit-type-caption" data-text-color="secondary">
+            By number of editions
+          </span>
+        </div>
+        <div className="kit-section-header-action">
+          <span className="kit-button" data-variant="link" data-color="accent">
+            <span>See all</span>
+          </span>
+        </div>
+      </div>
+      <div className="kit-section-header">
+        <div className="kit-section-header-content">
+          <span className="kit-type-heading">Summary</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+`SectionHeader` is built from parts, like `Item`:
+
+- `SectionHeader`: a row that holds the content, then the action, with a `spacing.md` gap. It has no padding: the screen sets it.
+- `SectionHeaderContent`: a column that fills the row, with a `spacing.xxs` gap. It holds `SectionHeaderTitle` (`Title` `small`) and `SectionHeaderDescription` (`Text` `caption`).
+- `SectionHeaderAction`: the trailing slot, for a `Button`. It sits at the bottom of the row, so the action lines up with the description, or with the title when there is no description.
+
+A long title or description wraps: it does not push the action out of the row. The header has no pressed, disabled or selected state of its own.
+
+Every part takes the props of the component it wraps. `layout` is merged over the defaults.
+
+## Installation
+
+```npm
+npx nui-kit add section-header
+```
+
+Also copies: `title`, `text`, `base-text`.
+
+## Usage
+
+```tsx
+import {
+  SectionHeader,
+  SectionHeaderAction,
+  SectionHeaderContent,
+  SectionHeaderDescription,
+  SectionHeaderTitle,
+} from '../components/ui/section-header';
+```
+
+A header with a description and an action:
+
+```tsx
+<SectionHeader>
+  <SectionHeaderContent>
+    <SectionHeaderTitle>Most published</SectionHeaderTitle>
+    <SectionHeaderDescription>By number of editions</SectionHeaderDescription>
+  </SectionHeaderContent>
+  <SectionHeaderAction>
+    <Button variant="link" color="accent" onPress={openMostPublished}>
+      <ButtonText>See all</ButtonText>
+    </Button>
+  </SectionHeaderAction>
+</SectionHeader>
+```
+
+A title alone:
+
+```tsx
+<SectionHeader>
+  <SectionHeaderContent>
+    <SectionHeaderTitle>Summary</SectionHeaderTitle>
+  </SectionHeaderContent>
+</SectionHeader>
+```
+
+## Use cases
+
+### Section with a "See all" action
+
+On a home screen, each section shows a few entries of a longer list. The header names the section, and its action opens the full list.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Discover</span>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-section-header">
+      <div className="kit-section-header-content">
+        <span className="kit-type-heading">Most published</span>
+        <span className="kit-type-caption" data-text-color="secondary">
+          By number of editions
+        </span>
+      </div>
+      <div className="kit-section-header-action">
+        <span className="kit-button" data-variant="link" data-color="accent">
+          <span>See all</span>
+        </span>
+      </div>
+    </div>
+    <div className="kit-card-carousel">
+      <div className="kit-card">
+        <div className="kit-card-media" data-ratio="2:3">
+          <span className="kit-item-image" />
+        </div>
+        <div className="kit-card-content">
+          <span className="kit-type-body-strong" data-lines="1">
+            Don Quixote
+          </span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-lines="1"
+          >
+            Miguel de Cervantes
+          </span>
+        </div>
+      </div>
+      <div className="kit-card">
+        <div className="kit-card-media" data-ratio="2:3">
+          <span className="kit-item-image" data-cover="2" />
+        </div>
+        <div className="kit-card-content">
+          <span className="kit-type-body-strong" data-lines="1">
+            Emma
+          </span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-lines="1"
+          >
+            Jane Austen
+          </span>
+        </div>
+      </div>
+      <div className="kit-card">
+        <div className="kit-card-media" data-ratio="2:3">
+          <span className="kit-item-image" data-cover="3" />
+        </div>
+        <div className="kit-card-content">
+          <span className="kit-type-body-strong" data-lines="1">
+            Dracula
+          </span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-lines="1"
+          >
+            Bram Stoker
+          </span>
+        </div>
+      </div>
+      <div className="kit-card">
+        <div className="kit-card-media" data-ratio="2:3">
+          <span className="kit-item-image" data-cover="4" />
+        </div>
+        <div className="kit-card-content">
+          <span className="kit-type-body-strong" data-lines="1">
+            Dune
+          </span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-lines="1"
+          >
+            Frank Herbert
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function MostPublished({ books, onSeeAll }: MostPublishedProps) {
+  return (
+    <View layout={{ gap: spacing.lg, paddingHorizontal: spacing.screen }}>
+      <SectionHeader>
+        <SectionHeaderContent>
+          <SectionHeaderTitle>Most published</SectionHeaderTitle>
+          <SectionHeaderDescription>
+            By number of editions
+          </SectionHeaderDescription>
+        </SectionHeaderContent>
+        <SectionHeaderAction>
+          <Button variant="link" color="accent" onPress={onSeeAll}>
+            <ButtonText>See all</ButtonText>
+          </Button>
+        </SectionHeaderAction>
+      </SectionHeader>
+      <BookCarousel books={books} />
+    </View>
+  );
+}
+```
+
+### Sections of a detail screen
+
+On a detail screen, a header opens each block of content. Leave the description out when the title says enough, and add one to explain what the block covers.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+  </div>
+  <div className="kit-body" data-gap="xl">
+    <div className="kit-stack" data-gap="sm">
+      <div className="kit-section-header">
+        <div className="kit-section-header-content">
+          <span className="kit-type-heading">Summary</span>
+        </div>
+      </div>
+      <span className="kit-type-body">
+        A young heir travels to a desert planet, the only source of the most
+        valuable substance in the universe.
+      </span>
+    </div>
+    <div className="kit-stack" data-gap="sm">
+      <div className="kit-section-header">
+        <div className="kit-section-header-content">
+          <span className="kit-type-heading">One edition</span>
+          <span className="kit-type-caption" data-text-color="secondary">
+            These details describe this edition, not the work as a whole.
+          </span>
+        </div>
+      </div>
+      <span className="kit-type-body">Chilton Books, 1965. 412 pages.</span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function BookSections({ book }: { book: Book }) {
+  return (
+    <View layout={{ gap: spacing.xl, paddingHorizontal: spacing.screen }}>
+      <View layout={{ gap: spacing.sm }}>
+        <SectionHeader>
+          <SectionHeaderContent>
+            <SectionHeaderTitle>Summary</SectionHeaderTitle>
+          </SectionHeaderContent>
+        </SectionHeader>
+        <Text>{book.summary}</Text>
+      </View>
+      <View layout={{ gap: spacing.sm }}>
+        <SectionHeader>
+          <SectionHeaderContent>
+            <SectionHeaderTitle>One edition</SectionHeaderTitle>
+            <SectionHeaderDescription>
+              These details describe this edition, not the work as a whole.
+            </SectionHeaderDescription>
+          </SectionHeaderContent>
+        </SectionHeader>
+        <Text>{book.edition}</Text>
+      </View>
+    </View>
+  );
+}
+```
+
+## Props
+
+`SectionHeader`, `SectionHeaderContent` and `SectionHeaderAction` take the NitroUI `ViewProps`. Their `layout` is merged over the defaults: its keys win.
+
+| Part                   | Default layout                                            |
+| ---------------------- | --------------------------------------------------------- |
+| `SectionHeader`        | A row, `alignItems: 'flex-end'`, with a `spacing.md` gap. |
+| `SectionHeaderContent` | A column, `flex: 1`, with a `spacing.xxs` gap.            |
+| `SectionHeaderAction`  | A row, `alignItems: 'center'`.                            |
+
+The text parts take the props of the component they wrap, without the prop that sets their look.
+
+| Part                       | Props                         | Look                                        |
+| -------------------------- | ----------------------------- | ------------------------------------------- |
+| `SectionHeaderTitle`       | `TitleProps` without `size`   | `Title` `small`: `typography.heading`.      |
+| `SectionHeaderDescription` | `TextProps` without `variant` | `Text` `caption`, in the `secondary` color. |
+
+## Related
+
+- [Title](/docs/components/title)
+- [Text](/docs/components/text)
+- [Button](/docs/components/button)
+- [Card](/docs/components/card)

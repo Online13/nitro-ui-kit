@@ -1,0 +1,238 @@
+---
+title: EmptyState
+description: A centered block that replaces the content of a view when it is empty or failed to load.
+---
+
+<PhonePreview frame="none">
+  <div className="kit-body" data-align="center">
+    <div className="kit-empty-state kit-empty-state-demo">
+      <div className="kit-empty-state-media">
+        <span className="kit-icon" data-size="48" data-color="onMuted">
+          <svg viewBox="0 0 24 24">
+            <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z" />
+          </svg>
+        </span>
+      </div>
+      <span className="kit-type-heading">No books found</span>
+      <span
+        className="kit-type-secondary kit-empty-state-description"
+        data-text-color="secondary"
+      >
+        No book matches your search. Try another title or author.
+      </span>
+      <div className="kit-empty-state-actions">
+        <span className="kit-button">
+          <span>Clear the search</span>
+        </span>
+        <span className="kit-button" data-variant="link" data-color="accent">
+          <span>Browse genres</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+`EmptyState` is built from parts, like `Item`:
+
+- `EmptyState`: a centered column that fills the free space (`flex: 1`), with a horizontal padding of `spacing.xl`.
+- `EmptyStateMedia`: the picture slot, for an `Icon` or an `Image`. It centers its child.
+- `EmptyStateTitle`: a centered `Title` `small`.
+- `EmptyStateDescription`: a centered `Text` `secondary`, under the title. It wraps.
+- `EmptyStateActions`: a centered column of `Button`s, with a `spacing.sm` gap. Each button keeps its own width.
+
+The gaps differ between parts, so each part sets its own spacing: `spacing.xxl` under the media, `spacing.sm` above the description and `spacing.xl` above the actions. A part left out leaves no extra space.
+
+`EmptyState` has no state of its own. The kit ships no picture: the icon or the illustration is an asset of the app.
+
+## Installation
+
+```npm
+npx nui-kit add empty-state
+```
+
+Also copies: `title`, `text`, `base-text`.
+
+## Usage
+
+```tsx
+import {
+  EmptyState,
+  EmptyStateActions,
+  EmptyStateDescription,
+  EmptyStateMedia,
+  EmptyStateTitle,
+} from '../components/ui/empty-state';
+```
+
+```tsx
+<EmptyState>
+  <EmptyStateMedia>
+    <Icon source={icons.book} size={48} color={theme.onMuted} />
+  </EmptyStateMedia>
+  <EmptyStateTitle>No books found</EmptyStateTitle>
+  <EmptyStateDescription>
+    No book matches your search. Try another title or author.
+  </EmptyStateDescription>
+  <EmptyStateActions>
+    <Button onPress={clearSearch}>
+      <ButtonText>Clear the search</ButtonText>
+    </Button>
+    <Button variant="link" color="accent" onPress={openGenres}>
+      <ButtonText>Browse genres</ButtonText>
+    </Button>
+  </EmptyStateActions>
+</EmptyState>
+```
+
+`EmptyStateMedia` takes an illustration the same way:
+
+```tsx
+<EmptyStateMedia>
+  <Image
+    image={emptyShelf}
+    resizeMode="contain"
+    layout={{ width: 82, height: 76 }}
+  />
+</EmptyStateMedia>
+```
+
+## Use cases
+
+### Empty list
+
+When a list has nothing to show, the block takes its place and says what to do next. Under an app bar, it fills the rest of the screen and centers its content.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Favorites</span>
+  </div>
+  <div className="kit-empty-state">
+    <div className="kit-empty-state-media">
+      <span className="kit-icon" data-size="48" data-color="onMuted">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+      </span>
+    </div>
+    <span className="kit-type-heading">No favorites yet</span>
+    <span
+      className="kit-type-secondary kit-empty-state-description"
+      data-text-color="secondary"
+    >
+      Tap the heart on a book to save it here.
+    </span>
+    <div className="kit-empty-state-actions">
+      <span className="kit-button">
+        <span>Discover books</span>
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function NoFavorites({ onDiscover }: { onDiscover: () => void }) {
+  const theme = useTheme();
+  return (
+    <EmptyState>
+      <EmptyStateMedia>
+        <Icon source={icons.heartFill} size={48} color={theme.onMuted} />
+      </EmptyStateMedia>
+      <EmptyStateTitle>No favorites yet</EmptyStateTitle>
+      <EmptyStateDescription>
+        Tap the heart on a book to save it here.
+      </EmptyStateDescription>
+      <EmptyStateActions>
+        <Button onPress={onDiscover}>
+          <ButtonText>Discover books</ButtonText>
+        </Button>
+      </EmptyStateActions>
+    </EmptyState>
+  );
+}
+```
+
+### Loading error with a retry
+
+When the content failed to load, the first action tries again and the second one offers another way. While the retry runs, the `Button` is disabled and shows a `ButtonSpinner`.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Discover</span>
+  </div>
+  <div className="kit-empty-state">
+    <div className="kit-empty-state-media">
+      <span className="kit-icon" data-size="48" data-color="onMuted">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+        </svg>
+      </span>
+    </div>
+    <span className="kit-type-heading">The catalog isn't responding</span>
+    <span
+      className="kit-type-secondary kit-empty-state-description"
+      data-text-color="secondary"
+    >
+      The catalog can't be reached right now. Check your connection, then try
+      again.
+    </span>
+    <div className="kit-empty-state-actions">
+      <span className="kit-button">
+        <span>Try again</span>
+      </span>
+      <span className="kit-button" data-variant="link" data-color="accent">
+        <span>View my favorites</span>
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function NetworkError({ retrying, onRetry, onFavorites }: NetworkErrorProps) {
+  const theme = useTheme();
+  return (
+    <EmptyState>
+      <EmptyStateMedia>
+        <Icon source={icons.error} size={48} color={theme.onMuted} />
+      </EmptyStateMedia>
+      <EmptyStateTitle>The catalog isn't responding</EmptyStateTitle>
+      <EmptyStateDescription>
+        The catalog can't be reached right now. Check your connection, then try
+        again.
+      </EmptyStateDescription>
+      <EmptyStateActions>
+        <Button onPress={onRetry} disabled={retrying}>
+          <ButtonText>Try again</ButtonText>
+          {retrying && <ButtonSpinner />}
+        </Button>
+        <Button variant="link" color="accent" onPress={onFavorites}>
+          <ButtonText>View my favorites</ButtonText>
+        </Button>
+      </EmptyStateActions>
+    </EmptyState>
+  );
+}
+```
+
+## Props
+
+`EmptyState`, `EmptyStateMedia` and `EmptyStateActions` take the NitroUI `ViewProps`. Their `layout` is merged over the defaults: its keys win, for example `flex` on `EmptyState`.
+
+| Part                | Default layout                                                                         |
+| ------------------- | -------------------------------------------------------------------------------------- |
+| `EmptyState`        | A column, `flex: 1`, centered on both axes, `paddingHorizontal: spacing.xl`.           |
+| `EmptyStateMedia`   | Centered on both axes, `marginBottom: spacing.xxl`.                                    |
+| `EmptyStateActions` | A column, `alignItems: 'center'`, with a `spacing.sm` gap and `marginTop: spacing.xl`. |
+
+The text parts take the props of the component they wrap, without the prop that sets their look. Both are centered: pass `textAlign` to change it.
+
+| Part                    | Props                         | Look                                              |
+| ----------------------- | ----------------------------- | ------------------------------------------------- |
+| `EmptyStateTitle`       | `TitleProps` without `size`   | `Title` `small`: `typography.heading`.            |
+| `EmptyStateDescription` | `TextProps` without `variant` | `Text` `secondary`, with `marginTop: spacing.sm`. |
+
+## Related
+
+- [Title](/docs/components/title)
+- [Text](/docs/components/text)
+- [Icon](/docs/components/icon)
+- [Button](/docs/components/button)

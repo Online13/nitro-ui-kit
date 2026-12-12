@@ -1,0 +1,171 @@
+---
+title: Avatar
+description: A round picture of a person, with a text fallback such as initials.
+---
+
+<PhonePreview frame="none">
+  <div className="kit-body" data-align="center">
+    <div className="kit-row" data-gap="xl">
+      <span className="kit-avatar">FH</span>
+      <span className="kit-avatar">
+        <span className="kit-item-image" />
+      </span>
+      <span className="kit-avatar" data-size="large">
+        JA
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+With `source`, the picture fills the circle, cropped to cover it. Without `source`, the avatar shows `fallback` centered on a `muted` circle, on one line. Without both, it shows the empty `muted` circle.
+
+| `size`   | Diameter               | Fallback text                     |
+| -------- | ---------------------- | --------------------------------- |
+| `normal` | `sizes.hitTarget` (44) | `typography.bodyStrong`, semibold |
+| `large`  | `sizes.avatar` (96)    | `typography.title`                |
+
+The NitroUI `Image` has no load events, so the avatar cannot switch to the fallback when a picture fails to load. Pass `source` once the picture is loaded.
+
+The avatar is not pressable.
+
+## Installation
+
+```npm
+npx nui-kit add avatar
+```
+
+Also copies: `base-text`.
+
+## Usage
+
+```tsx
+import { Avatar } from '../components/ui/avatar';
+```
+
+```tsx
+<Avatar fallback="FH" />
+<Avatar size="large" fallback="FH" />
+<Avatar source={photo} fallback="FH" />
+```
+
+`source` takes what the NitroUI `Image` takes: a native image or an `ImageLoader`.
+
+## Use cases
+
+### Initials in a list row
+
+In a list of people, the avatar is the media of each row.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Authors</span>
+  </div>
+  <div className="kit-body">
+    <div className="kit-item-group">
+      <div className="kit-item">
+        <div className="kit-item-media">
+          <span className="kit-avatar">FH</span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Frank Herbert</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            42 works
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media">
+          <span className="kit-avatar">JA</span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Jane Austen</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            18 works
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media">
+          <span className="kit-avatar">TM</span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Toni Morrison</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            27 works
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function AuthorRow({ author, onPress }: AuthorRowProps) {
+  return (
+    <Item onPress={onPress}>
+      <ItemMedia>
+        <Avatar fallback={initials(author.name)} />
+      </ItemMedia>
+      <ItemContent>
+        <ItemTitle numberOfLines={1}>{author.name}</ItemTitle>
+        <ItemDescription>{`${author.workCount} works`}</ItemDescription>
+      </ItemContent>
+    </Item>
+  );
+}
+```
+
+### Large avatar on a profile
+
+At the top of a profile, the `large` size shows the person above their name.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+  </div>
+  <div className="kit-body" data-align="center" data-gap="lg">
+    <span className="kit-avatar" data-size="large">
+      FH
+    </span>
+    <div className="kit-stack" data-align="center" data-gap="xs">
+      <span className="kit-type-title">Frank Herbert</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        1920 to 1986
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function AuthorHeader({ author }: { author: Author }) {
+  return (
+    <View layout={{ alignItems: 'center', gap: spacing.lg }}>
+      <Avatar size="large" fallback={initials(author.name)} />
+      <View layout={{ alignItems: 'center', gap: spacing.xs }}>
+        <Title size="medium">{author.name}</Title>
+        <Text variant="secondary">{author.lifespan}</Text>
+      </View>
+    </View>
+  );
+}
+```
+
+## Props
+
+| Prop       | Type                  | Default    | Description                                                                      |
+| ---------- | --------------------- | ---------- | -------------------------------------------------------------------------------- |
+| `source`   | `ImageProps['image']` | None       | The picture: a native image or an `ImageLoader`. Without it, the fallback shows. |
+| `fallback` | `string`              | None       | Text on the `muted` circle when there is no `source`, for example initials.      |
+| `size`     | `'normal' \| 'large'` | `'normal'` | Diameter and fallback text size.                                                 |
+
+## Related
+
+- [BaseText](/docs/components/base-text)
+- [Item](/docs/components/item)
+- [Sizes](/docs/foundations/sizes)
