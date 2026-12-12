@@ -1,0 +1,20 @@
+<!-- The Shelfmark mark (src/assets/logo.svg, 112 x 112) for the launch screen: 96 dp in the middle of the
+     288 dp icon of an Android 12 splash screen. The system only shows the middle of that icon, a circle of
+     192 dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288">
+  <group
+      android:scaleX="0.857143"
+      android:scaleY="0.857143"
+      android:translateX="96"
+      android:translateY="96">
+    <path android:fillColor="#2D46D9" android:pathData="M28,0H84A28,28 0,0 1,112 28V84A28,28 0,0 1,84 112H28A28,28 0,0 1,0 84V28A28,28 0,0 1,28 0Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M30,28H39A2,2 0,0 1,41 30V78.5H28V30A2,2 0,0 1,30 28Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M46.5,38.5H55A2,2 0,0 1,57 40.5V78.5H44.5V40.5A2,2 0,0 1,46.5 38.5Z" />
+    <path android:fillColor="#F2D64E" android:pathData="M73,35L84.5,37.5L75,78.5L62.5,77.5Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M25.5,78H86.5A3.5,3.5 0,0 1,86.5 85H25.5A3.5,3.5 0,0 1,25.5 78Z" />
+  </group>
+</vector>
