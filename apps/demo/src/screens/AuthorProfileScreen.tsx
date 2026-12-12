@@ -36,7 +36,7 @@ import { useAuthorProfile } from '../features/authors/hooks/useAuthorProfile';
 import type { RootScreenProps } from '../routes/types';
 import type { Book } from '../types/book';
 import type { RequestError } from '../types/request';
-import { routes } from '../routes/routes';
+import { routes } from '../routes/route-names';
 
 /** Rows of the page, in order: the profile, the section header, then the bibliography. */
 type Rows = {

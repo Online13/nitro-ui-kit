@@ -30,7 +30,7 @@ import {
   useSearchFocusRequest,
 } from '../features/search/hooks/useSearchState';
 import { buildSearchQuery } from '../features/search/utils/query';
-import { routes } from '../routes/routes';
+import { routes } from '../routes/route-names';
 
 /** Skeleton rows while the first page loads: enough to fill the screen. */
 const SKELETON_ROWS = 6;

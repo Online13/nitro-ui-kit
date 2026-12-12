@@ -16,7 +16,7 @@ import { OnboardingScreen } from '../screens/OnboardingScreen';
 import { SearchScreen } from '../screens/SearchScreen';
 import { SubjectScreen } from '../screens/SubjectScreen';
 import type { RootRoutes, TabRoutes } from './types';
-import { routes } from './routes';
+import { routes } from './route-names';
 
 const Stack = createStackNavigator<RootRoutes>();
 const Tab = createBottomTabNavigator<TabRoutes>();

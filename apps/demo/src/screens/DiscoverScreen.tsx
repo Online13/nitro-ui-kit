@@ -26,7 +26,7 @@ import type { RequestState } from '../types/request';
 import { useRankingPreview } from '../features/books/hooks/useBookLists';
 import type { Book } from '../types/book';
 import type { RankingKind } from '../types/ranking';
-import { routes } from '../routes/routes';
+import { routes } from '../routes/route-names';
 
 /** Books shown in the "Most published" carousel. */
 const MOST_PUBLISHED_LIMIT = 6;

@@ -32,7 +32,7 @@ import { useRootNavigation } from '../routes/hooks/useRootNavigation';
 import type { TabScreenProps } from '../routes/types';
 import { useFavorites } from '../services/favorites/hooks/useFavorites';
 import type { Book } from '../types/book';
-import { routes } from '../routes/routes';
+import { routes } from '../routes/route-names';
 
 /** Columns of the grid. */
 const COLUMNS = 3;
