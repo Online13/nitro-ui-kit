@@ -11,7 +11,7 @@ import {
 } from '../../lib/ui/empty-state';
 import { Icon } from '../../lib/ui/icon';
 import { useRootNavigation } from '../../routes/hooks/useRootNavigation';
-import { routes } from '../../routes/routes';
+import { routes } from '../../routes/route-names';
 
 export interface NetworkErrorProps {
   /** Sends the failed request again, for example the `retry` of `useRequest` or `usePagedList`. */

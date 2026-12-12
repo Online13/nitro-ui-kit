@@ -11,7 +11,7 @@ import { GenreShelfRow } from '../features/genres/components/GenreShelfRow';
 import { spinesOf } from '../features/genres/utils/spines';
 import { useRootNavigation } from '../routes/hooks/useRootNavigation';
 import type { TabScreenProps } from '../routes/types';
-import { routes } from '../routes/routes';
+import { routes } from '../routes/route-names';
 
 /**
  * Explore tab: the eight genres of the local list, each drawn as a shelf. A genre opens Subject

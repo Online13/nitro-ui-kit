@@ -42,7 +42,7 @@ import {
 } from '../features/books/components/BookDetailsParts';
 import { useBookDetails } from '../features/books/hooks/useBookDetails';
 import type { RootScreenProps } from '../routes/types';
-import { routes } from '../routes/routes';
+import { routes } from '../routes/route-names';
 
 /** The shelf under the large cover: wider than the cover on each side. */
 const shelfWidth = covers.large.width + 2 * (spacing.xxl + spacing.xl);

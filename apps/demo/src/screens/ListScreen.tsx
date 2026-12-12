@@ -27,7 +27,7 @@ import type { RootScreenProps } from '../routes/types';
 import type { Book } from '../types/book';
 import type { RequestError } from '../types/request';
 import type { RankingKind } from '../types/ranking';
-import { routes } from '../routes/routes';
+import { routes } from '../routes/route-names';
 
 /** The title and the description of each ranking. */
 const rankings: Record<RankingKind, { title: string; description: string }> = {

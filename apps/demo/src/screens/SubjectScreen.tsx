@@ -24,7 +24,7 @@ import { spacing, useTheme } from '../lib/theme/theme';
 import { useSubjectBooks } from '../features/books/hooks/useBookLists';
 import type { RootScreenProps } from '../routes/types';
 import type { Book } from '../types/book';
-import { routes } from '../routes/routes';
+import { routes } from '../routes/route-names';
 
 const SUBTITLE = 'Books tagged with this subject in the catalog';
 

@@ -21,7 +21,7 @@ import type { PagedListState } from '../../../types/request';
 import type { AuthorMatch } from '../types';
 import type { Book } from '../../../types/book';
 import type { SearchSort } from '../../../types/search';
-import { routes } from '../../../routes/routes';
+import { routes } from '../../../routes/route-names';
 
 /** The rows of the result list, by type. */
 type Rows = {

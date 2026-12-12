@@ -5,7 +5,7 @@ import type {
 import type { Book } from '../types/book';
 import type { RankingKind } from '../types/ranking';
 import type { SearchFilters } from '../types/search';
-import { routes } from './routes';
+import { routes } from './route-names';
 
 /**
  * Routes of the tabs. Discover, Explore, Search and Favorites take no params: Search reads its

@@ -17,7 +17,7 @@ import { spacing, useTheme } from '../../../lib/theme/theme';
 import { useRootNavigation } from '../../../routes/hooks/useRootNavigation';
 import type { RequestState } from '../../../types/request';
 import type { AuthorMatch } from '../types';
-import { routes } from '../../../routes/routes';
+import { routes } from '../../../routes/route-names';
 
 /** "FH" for "Frank Herbert": the first letters of the first and last words. */
 export function initials(name: string): string {
