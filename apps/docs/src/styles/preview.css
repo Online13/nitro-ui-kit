@@ -425,13 +425,15 @@
 }
 
 /*
- * A book cover, a flat theme color that stands for a picture. `data-cover` picks another color.
- * The size is set by the class it is used with.
+ * A book cover: an `img` of `public/covers`, cropped to fill its box. The size is set by the
+ * class it is used with. On a `span`, the box has the `accent` color, `muted` with
+ * `data-cover="2"`, as the round avatar of the top preview.
  */
 .kit-pressable-cover {
   flex: none;
   border-radius: var(--kit-radius-sm);
   background: var(--kit-color-accent);
+  object-fit: cover;
 }
 
 .kit-pressable-cover[data-cover='2'] {
@@ -1366,7 +1368,7 @@
 /*
  * `Item` and its parts. `data-pressed` on `kit-item` draws the pressed background.
  * `kit-item-media` takes `data-variant` (`icon`, `image`), and none for `default`. An image is
- * drawn as `kit-item-image`, a gradient between two theme colors that stands for a picture.
+ * a `kit-picture`, a book cover of `public/covers`.
  * Separators of `kit-item-group` are a top border on each item after the first.
  */
 .kit-item {
@@ -1398,39 +1400,6 @@
   height: var(--kit-size-hit-target);
   overflow: hidden;
   border-radius: var(--kit-radius-sm);
-}
-
-.kit-item-image {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    135deg,
-    var(--kit-color-accent),
-    var(--kit-color-secondary)
-  );
-}
-
-/* `data-cover`: other pairs of theme colors, so the pictures of a list differ. */
-.kit-item-image[data-cover='2'] {
-  background: linear-gradient(
-    135deg,
-    var(--kit-color-destructive),
-    var(--kit-color-secondary)
-  );
-}
-.kit-item-image[data-cover='3'] {
-  background: linear-gradient(
-    135deg,
-    var(--kit-color-secondary),
-    var(--kit-color-text)
-  );
-}
-.kit-item-image[data-cover='4'] {
-  background: linear-gradient(
-    135deg,
-    var(--kit-color-accent),
-    var(--kit-color-text)
-  );
 }
 
 .kit-item-content {

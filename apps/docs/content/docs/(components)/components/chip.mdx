@@ -72,7 +72,7 @@ The height is the `bodyStrong` line (22), the padding and the `sizes.hairline` b
 With `onRemove`, a close icon shows after the label, in its own press area, and pressing it calls `onRemove`. A chip can have both `onPress` and `onRemove`.
 
 ```tsx
-<Chip label="French" onRemove={() => setLanguage(null)} />
+<Chip label="English" onRemove={() => setLanguage(null)} />
 ```
 
 ## Use cases
@@ -100,34 +100,44 @@ A row of chips that each turn a filter on or off. Each chip keeps its own state,
   </div>
   <div className="kit-item">
     <div className="kit-item-media" data-variant="image">
-      <span className="kit-item-image" />
+      <img className="kit-picture" src="/covers/treasure-island.jpg" alt="" />
     </div>
     <div className="kit-item-content">
-      <span className="kit-type-body-strong">Middlemarch</span>
+      <span className="kit-type-body-strong">Treasure Island</span>
       <span className="kit-type-secondary" data-text-color="secondary">
-        George Eliot
+        Robert Louis Stevenson
       </span>
     </div>
   </div>
   <div className="kit-item">
     <div className="kit-item-media" data-variant="image">
-      <span className="kit-item-image" data-cover="2" />
+      <img
+        className="kit-picture"
+        src="/covers/wind-in-the-willows.jpg"
+        alt=""
+      />
     </div>
     <div className="kit-item-content">
-      <span className="kit-type-body-strong">The Count of Monte Cristo</span>
+      <span className="kit-type-body-strong">The Wind in the Willows</span>
       <span className="kit-type-secondary" data-text-color="secondary">
-        Alexandre Dumas
+        Kenneth Grahame
       </span>
     </div>
   </div>
   <div className="kit-item">
     <div className="kit-item-media" data-variant="image">
-      <span className="kit-item-image" data-cover="3" />
+      <img
+        className="kit-picture"
+        src="/covers/hound-of-the-baskervilles.jpg"
+        alt=""
+      />
     </div>
     <div className="kit-item-content">
-      <span className="kit-type-body-strong">Moby-Dick</span>
+      <span className="kit-type-body-strong">
+        The Hound of the Baskervilles
+      </span>
       <span className="kit-type-secondary" data-text-color="secondary">
-        Herman Melville
+        Arthur Conan Doyle
       </span>
     </div>
   </div>
@@ -258,7 +268,7 @@ The close icon is 16 points (`sizes.icon - spacing.sm`), in the label color. Its
     </div>
     <div className="kit-row" data-wrap>
       <span className="kit-chip" data-removable>
-        <span className="kit-type-body-strong">Science fiction</span>
+        <span className="kit-type-body-strong">Children</span>
         <span className="kit-chip-remove">
           <span className="kit-icon">
             <svg viewBox="0 0 24 24">
@@ -268,7 +278,7 @@ The close icon is 16 points (`sizes.icon - spacing.sm`), in the label color. Its
         </span>
       </span>
       <span className="kit-chip" data-removable>
-        <span className="kit-type-body-strong">French</span>
+        <span className="kit-type-body-strong">English</span>
         <span className="kit-chip-remove">
           <span className="kit-icon">
             <svg viewBox="0 0 24 24">
@@ -281,23 +291,27 @@ The close icon is 16 points (`sizes.icon - spacing.sm`), in the label color. Its
   </div>
   <div className="kit-item">
     <div className="kit-item-media" data-variant="image">
-      <span className="kit-item-image" data-cover="4" />
+      <img
+        className="kit-picture"
+        src="/covers/alice-in-wonderland.jpg"
+        alt=""
+      />
     </div>
     <div className="kit-item-content">
-      <span className="kit-type-body-strong">From the Earth to the Moon</span>
+      <span className="kit-type-body-strong">Alice in Wonderland</span>
       <span className="kit-type-secondary" data-text-color="secondary">
-        Jules Verne
+        Lewis Carroll
       </span>
     </div>
   </div>
   <div className="kit-item">
     <div className="kit-item-media" data-variant="image">
-      <span className="kit-item-image" data-cover="2" />
+      <img className="kit-picture" src="/covers/peter-rabbit.jpg" alt="" />
     </div>
     <div className="kit-item-content">
-      <span className="kit-type-body-strong">The Little Prince</span>
+      <span className="kit-type-body-strong">The Tale of Peter Rabbit</span>
       <span className="kit-type-secondary" data-text-color="secondary">
-        Antoine de Saint-Exupéry
+        Beatrix Potter
       </span>
     </div>
   </div>

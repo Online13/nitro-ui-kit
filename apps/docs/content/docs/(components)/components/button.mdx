@@ -134,12 +134,12 @@ A `fill` button for the action you expect, and a `ghost` button next to it for t
       <div className="kit-item-group">
         <div className="kit-item">
           <div className="kit-item-media" data-variant="image">
-            <span className="kit-item-image" />
+            <img className="kit-picture" src="/covers/tom-sawyer.jpg" alt="" />
           </div>
           <div className="kit-item-content">
-            <span className="kit-type-body-strong">Middlemarch</span>
+            <span className="kit-type-body-strong">Tom Sawyer</span>
             <span className="kit-type-secondary" data-text-color="secondary">
-              George Eliot
+              Mark Twain
             </span>
           </div>
         </div>
@@ -253,9 +253,9 @@ function ReminderCard({
   <div className="kit-body" data-gap="xl">
     <div className="kit-stack" data-gap="lg">
       <div className="kit-stack" data-gap="xs">
-        <span className="kit-type-large-title">Middlemarch</span>
+        <span className="kit-type-large-title">Tom Sawyer</span>
         <span className="kit-type-secondary" data-text-color="secondary">
-          George Eliot, 1871
+          Mark Twain, 1876
         </span>
       </div>
       <div className="kit-row">
@@ -279,7 +279,7 @@ function ReminderCard({
     </div>
     <div className="kit-stack" data-gap="xs">
       <div className="kit-row" data-justify="between">
-        <span className="kit-type-heading">More by George Eliot</span>
+        <span className="kit-type-heading">More by Mark Twain</span>
         <span className="kit-button" data-variant="ghost">
           <span>See all</span>
           <span className="kit-icon">
@@ -292,12 +292,16 @@ function ReminderCard({
       <div className="kit-item-group">
         <div className="kit-item">
           <div className="kit-item-media" data-variant="image">
-            <span className="kit-item-image" />
+            <img
+              className="kit-picture"
+              src="/covers/huckleberry-finn.jpg"
+              alt=""
+            />
           </div>
           <div className="kit-item-content">
-            <span className="kit-type-body-strong">Silas Marner</span>
+            <span className="kit-type-body-strong">Huckleberry Finn</span>
             <span className="kit-type-secondary" data-text-color="secondary">
-              George Eliot, 1861
+              Mark Twain, 1884
             </span>
           </div>
         </div>
@@ -325,7 +329,7 @@ function ReminderCard({
     justifyContent: 'space-between',
   }}
 >
-  <Title>More by George Eliot</Title>
+  <Title>More by Mark Twain</Title>
   <Button variant="ghost" onPress={showAuthor}>
     <ButtonText>See all</ButtonText>
     <ButtonIcon source={icons.chevronForward} />
@@ -349,14 +353,14 @@ function ReminderCard({
   </div>
   <div className="kit-body" data-gap="xl">
     <div className="kit-stack" data-gap="xxs">
-      <span className="kit-type-large-title">Dune</span>
+      <span className="kit-type-large-title">Huckleberry Finn</span>
       <span
         className="kit-button"
         data-variant="link"
         data-color="accent"
         data-self="start"
       >
-        <span>Frank Herbert</span>
+        <span>Mark Twain</span>
         <span className="kit-icon">
           <svg viewBox="0 0 24 24">
             <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
@@ -366,7 +370,7 @@ function ReminderCard({
     </div>
     <div className="kit-stack" data-gap="xs">
       <div className="kit-row" data-justify="between">
-        <span className="kit-type-heading">More by Frank Herbert</span>
+        <span className="kit-type-heading">More by Mark Twain</span>
         <span className="kit-button" data-variant="link" data-color="accent">
           <span>See all</span>
         </span>
@@ -374,12 +378,12 @@ function ReminderCard({
       <div className="kit-item-group">
         <div className="kit-item">
           <div className="kit-item-media" data-variant="image">
-            <span className="kit-item-image" data-cover="4" />
+            <img className="kit-picture" src="/covers/tom-sawyer.jpg" alt="" />
           </div>
           <div className="kit-item-content">
-            <span className="kit-type-body-strong">Dune Messiah</span>
+            <span className="kit-type-body-strong">Tom Sawyer</span>
             <span className="kit-type-secondary" data-text-color="secondary">
-              Frank Herbert, 1969
+              Mark Twain, 1876
             </span>
           </div>
         </div>
@@ -390,14 +394,14 @@ function ReminderCard({
 
 ```tsx
 <View layout={{ gap: spacing.xxs }}>
-  <Title size="large">Dune</Title>
+  <Title size="large">Huckleberry Finn</Title>
   <Button
     variant="link"
     color="accent"
     onPress={showAuthor}
     layout={{ alignSelf: 'flex-start' }}
   >
-    <ButtonText>Frank Herbert</ButtonText>
+    <ButtonText>Mark Twain</ButtonText>
     <ButtonIcon source={icons.chevronForward} />
   </Button>
 </View>
@@ -409,7 +413,7 @@ function ReminderCard({
     justifyContent: 'space-between',
   }}
 >
-  <Title>More by Frank Herbert</Title>
+  <Title>More by Mark Twain</Title>
   <Button variant="link" color="accent" onPress={showAll}>
     <ButtonText>See all</ButtonText>
   </Button>

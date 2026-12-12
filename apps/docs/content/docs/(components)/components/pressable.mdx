@@ -11,11 +11,16 @@ description: The base of anything tappable, with press feedback and a disabled s
         data-gap="md"
         data-demo-press="1"
       >
-        <span className="kit-pressable-cover" data-size="small" />
+        <img
+          className="kit-pressable-cover"
+          data-size="small"
+          src="/covers/treasure-island.jpg"
+          alt=""
+        />
         <div className="kit-stack" data-gap="xxs">
-          <span className="kit-type-body-strong">Middlemarch</span>
+          <span className="kit-type-body-strong">Treasure Island</span>
           <span className="kit-type-secondary" data-text-color="secondary">
-            George Eliot
+            Robert Louis Stevenson
           </span>
         </div>
       </div>
@@ -93,14 +98,19 @@ Wrap a whole card in a `Pressable` to open what it shows. The card and everythin
       data-padding="lg"
       data-gap="lg"
     >
-      <span className="kit-pressable-cover" data-size="small" />
+      <img
+        className="kit-pressable-cover"
+        data-size="small"
+        src="/covers/treasure-island.jpg"
+        alt=""
+      />
       <div className="kit-stack kit-grow" data-gap="xxs">
-        <span className="kit-type-body-strong">Middlemarch</span>
+        <span className="kit-type-body-strong">Treasure Island</span>
         <span className="kit-type-secondary" data-text-color="secondary">
-          George Eliot
+          Robert Louis Stevenson
         </span>
         <span className="kit-type-caption" data-text-color="secondary">
-          Chapter 12 of 86
+          Chapter 12 of 34
         </span>
       </div>
     </div>
@@ -109,16 +119,17 @@ Wrap a whole card in a `Pressable` to open what it shows. The card and everythin
       <div className="kit-item-group">
         <div className="kit-item">
           <div className="kit-item-media" data-variant="image">
-            <span
+            <img
               className="kit-pressable-cover"
               data-size="fill"
-              data-cover="2"
+              src="/covers/anne-of-green-gables.jpg"
+              alt=""
             />
           </div>
           <div className="kit-item-content">
-            <span className="kit-type-body-strong">Persuasion</span>
+            <span className="kit-type-body-strong">Anne of Green Gables</span>
             <span className="kit-type-secondary" data-text-color="secondary">
-              Jane Austen
+              L. M. Montgomery
             </span>
           </div>
         </div>
@@ -148,9 +159,9 @@ function ContinueCard({ onOpen }: { onOpen: () => void }) {
         style={{ cornerRadius: radius.sm }}
       />
       <View layout={{ flex: 1, gap: spacing.xxs }}>
-        <Text variant="strong">Middlemarch</Text>
-        <Text variant="secondary">George Eliot</Text>
-        <Text variant="caption">Chapter 12 of 86</Text>
+        <Text variant="strong">Treasure Island</Text>
+        <Text variant="secondary">Robert Louis Stevenson</Text>
+        <Text variant="caption">Chapter 12 of 34</Text>
       </View>
     </Pressable>
   );

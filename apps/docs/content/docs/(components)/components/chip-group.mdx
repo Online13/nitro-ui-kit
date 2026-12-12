@@ -227,10 +227,10 @@ The value type comes from the options: a value that is not a `Genre` does not co
       <span className="kit-chip" data-pressable>
         <span className="kit-type-body-strong">All</span>
       </span>
-      <span className="kit-chip" data-pressable>
+      <span className="kit-chip" data-selected>
         <span className="kit-type-body-strong">Fiction</span>
       </span>
-      <span className="kit-chip" data-selected>
+      <span className="kit-chip" data-pressable>
         <span className="kit-type-body-strong">Poetry</span>
       </span>
       <span className="kit-chip" data-pressable>
@@ -246,23 +246,27 @@ The value type comes from the options: a value that is not a `Genre` does not co
   </div>
   <div className="kit-item">
     <div className="kit-item-media" data-variant="image">
-      <span className="kit-item-image" data-cover="4" />
+      <img
+        className="kit-picture"
+        src="/covers/alice-in-wonderland.jpg"
+        alt=""
+      />
     </div>
     <div className="kit-item-content">
-      <span className="kit-type-body-strong">Leaves of Grass</span>
+      <span className="kit-type-body-strong">Alice in Wonderland</span>
       <span className="kit-type-secondary" data-text-color="secondary">
-        Walt Whitman
+        Lewis Carroll
       </span>
     </div>
   </div>
   <div className="kit-item">
     <div className="kit-item-media" data-variant="image">
-      <span className="kit-item-image" data-cover="2" />
+      <img className="kit-picture" src="/covers/dracula.jpg" alt="" />
     </div>
     <div className="kit-item-content">
-      <span className="kit-type-body-strong">The Waste Land</span>
+      <span className="kit-type-body-strong">Dracula</span>
       <span className="kit-type-secondary" data-text-color="secondary">
-        T. S. Eliot
+        Bram Stoker
       </span>
     </div>
   </div>
@@ -281,7 +285,7 @@ const genreOptions: readonly ChipOption<Genre>[] = [
 ];
 
 function DiscoverHeader() {
-  const [genre, setGenre] = useState<Genre>('poetry');
+  const [genre, setGenre] = useState<Genre>('fiction');
   return (
     <View
       layout={{
