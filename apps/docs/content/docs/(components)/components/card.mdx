@@ -379,6 +379,180 @@ function PublishedTile({ book, onOpen }: PublishedTileProps) {
 }
 ```
 
+### Extra content under the text
+
+`CardContent` is a column: it takes any view after the title and the descriptions, here a rating row with an `Icon` and a `Text`.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Top rated</span>
+  </div>
+  <div className="kit-body">
+    <div className="kit-card-grid" data-columns="2">
+      <div className="kit-card" data-pressable>
+        <div className="kit-card-media" data-ratio="1:1" data-radius="sm">
+          <span className="kit-item-image" data-cover="4" />
+        </div>
+        <div className="kit-card-content">
+          <span className="kit-type-body-strong" data-lines="1">
+            Dune
+          </span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-lines="1"
+          >
+            Frank Herbert
+          </span>
+          <div className="kit-row" data-gap="xs">
+            <span className="kit-icon" data-size="16" data-color="accent">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+              </svg>
+            </span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              4.6
+            </span>
+          </div>
+        </div>
+      </div>
+      <div className="kit-card" data-pressable>
+        <div className="kit-card-media" data-ratio="1:1" data-radius="sm">
+          <span className="kit-item-image" data-cover="2" />
+        </div>
+        <div className="kit-card-content">
+          <span className="kit-type-body-strong" data-lines="1">
+            Emma
+          </span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-lines="1"
+          >
+            Jane Austen
+          </span>
+          <div className="kit-row" data-gap="xs">
+            <span className="kit-icon" data-size="16" data-color="accent">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+              </svg>
+            </span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              4.3
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function RatedTile({ book, width, onOpen }: RatedTileProps) {
+  const theme = useTheme();
+  return (
+    <Card onPress={onOpen} layout={{ width }}>
+      <CardMedia
+        layout={{ aspectRatio: 1 }}
+        style={{ cornerRadius: radius.sm }}
+      >
+        <Image image={book.cover} resizeMode="cover" layout={{ flex: 1 }} />
+      </CardMedia>
+      <CardContent>
+        <CardTitle numberOfLines={1}>{book.title}</CardTitle>
+        <CardDescription numberOfLines={1}>{book.author}</CardDescription>
+        <View
+          layout={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: spacing.xs,
+          }}
+        >
+          <Icon
+            source={icons.star}
+            size={sizes.icon - spacing.sm}
+            color={theme.accent}
+          />
+          <Text variant="secondary">{book.rating}</Text>
+        </View>
+      </CardContent>
+    </Card>
+  );
+}
+```
+
+### Wide card with a badge and a button
+
+A card is not always a small tile. At the full width of the screen, it presents one item: a wide picture with a badge in `CardOverlay`, a description on several lines, then a `Button` as the last child of the card. Without `onPress`, the card does not handle presses: the button is the only action.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Today</span>
+  </div>
+  <div className="kit-body">
+    <div className="kit-card">
+      <div className="kit-card-media" data-ratio="5:2" data-radius="md">
+        <span className="kit-item-image" data-cover="4" />
+        <div className="kit-card-overlay" data-position="top-start">
+          <span className="kit-card-badge kit-type-caption">
+            Book of the day
+          </span>
+        </div>
+      </div>
+      <div className="kit-card-content">
+        <span className="kit-type-body-strong">Dune</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          A young heir travels to a desert planet, the only source of the most
+          valuable substance in the universe.
+        </span>
+      </div>
+      <span className="kit-button" data-size="small" data-self="start">
+        <span>Read more</span>
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function FeaturedBook({ book, onOpen }: FeaturedBookProps) {
+  const theme = useTheme();
+  return (
+    <Card>
+      <CardMedia
+        layout={{ aspectRatio: 5 / 2 }}
+        style={{ cornerRadius: radius.md }}
+      >
+        <Image image={book.cover} resizeMode="cover" layout={{ flex: 1 }} />
+        <CardOverlay position="top-start">
+          <View
+            layout={{
+              paddingVertical: spacing.xxs,
+              paddingHorizontal: spacing.sm,
+            }}
+            style={{ background: theme.background, cornerRadius: radius.sm }}
+          >
+            <Text variant="caption" color="primary">
+              Book of the day
+            </Text>
+          </View>
+        </CardOverlay>
+      </CardMedia>
+      <CardContent>
+        <CardTitle>{book.title}</CardTitle>
+        <CardDescription>{book.summary}</CardDescription>
+      </CardContent>
+      <Button
+        size="small"
+        onPress={onOpen}
+        layout={{ alignSelf: 'flex-start' }}
+      >
+        <ButtonText>Read more</ButtonText>
+      </Button>
+    </Card>
+  );
+}
+```
+
 ## Props
 
 ### Card

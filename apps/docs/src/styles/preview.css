@@ -2708,6 +2708,12 @@
 .kit-card-media[data-ratio='1:1'] {
   aspect-ratio: 1;
 }
+.kit-card-media[data-ratio='5:2'] {
+  aspect-ratio: 5 / 2;
+}
+.kit-card-media[data-radius='md'] {
+  border-radius: var(--kit-radius-md);
+}
 .kit-card-media[data-radius='sm'] {
   border-radius: var(--kit-radius-sm);
 }
@@ -2733,6 +2739,14 @@
   left: var(--kit-spacing-sm);
 }
 
+/* A badge of the app in a `CardOverlay`: a caption on a `background` pill. */
+.kit-card-badge {
+  padding: var(--kit-spacing-xxs) var(--kit-spacing-sm);
+  border-radius: var(--kit-radius-sm);
+  background: var(--kit-color-background);
+  color: var(--kit-color-text);
+}
+
 .kit-card-content {
   display: flex;
   flex-direction: column;
@@ -2750,6 +2764,11 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--kit-spacing-lg) var(--kit-spacing-md);
+}
+
+/* `data-columns="2"`: two columns. */
+.kit-card-grid[data-columns='2'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 /* A carousel of the app: cards 104 wide in a row that runs past the screen edge. */
