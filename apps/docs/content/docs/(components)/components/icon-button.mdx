@@ -59,7 +59,7 @@ description: A tappable icon in a square of three sizes, with an optional round 
 
 Without `background`, only the icon shows. With `background`, the square becomes a circle (`radius.full` of the square) in that color.
 
-It is built on `Pressable`: while pressed, it scales to `motion.pressScale`. `disabled` sets the opacity to `opacity.disabled` (0.4) and stops press handling.
+It is built on `Pressable`: while pressed, it scales to `motion.pressScale`. `pressScale` and `pressOpacity` change this feedback. `disabled` sets the opacity to `opacity.disabled` (0.4) and stops press handling.
 
 ## Installation
 
@@ -489,15 +489,17 @@ function FavoriteCover({
 
 ## Props
 
-| Prop         | Type                           | Default                                    | Description                                                                               |
-| ------------ | ------------------------------ | ------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| `icon`       | `IconSource`                   | Required                                   | The icon, drawn at the icon size of `size`.                                               |
-| `onPress`    | `() => void`                   | Required                                   | Called when the finger lifts.                                                             |
-| `color`      | `ColorValue`                   | `text` color of the theme (`Icon` default) | Icon color.                                                                               |
-| `background` | `ColorValue`                   | None                                       | Color of a round background. Without it, the button has no background.                    |
-| `size`       | `'small' \| 'normal' \| 'big'` | `'normal'`                                 | Square and icon size: 32 and 16, 44 and 24, 52 and 24. The square is also the press area. |
-| `disabled`   | `boolean`                      | `false`                                    | Opacity `opacity.disabled` (0.4), and no press handling.                                  |
-| `layout`     | `ViewProps['layout']`          | None                                       | Merged into the button layout, for example to place it with `position: 'absolute'`.       |
+| Prop           | Type                           | Default                                    | Description                                                                               |
+| -------------- | ------------------------------ | ------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `icon`         | `IconSource`                   | Required                                   | The icon, drawn at the icon size of `size`.                                               |
+| `onPress`      | `() => void`                   | Required                                   | Called when the finger lifts.                                                             |
+| `color`        | `ColorValue`                   | `text` color of the theme (`Icon` default) | Icon color.                                                                               |
+| `background`   | `ColorValue`                   | None                                       | Color of a round background. Without it, the button has no background.                    |
+| `size`         | `'small' \| 'normal' \| 'big'` | `'normal'`                                 | Square and icon size: 32 and 16, 44 and 24, 52 and 24. The square is also the press area. |
+| `disabled`     | `boolean`                      | `false`                                    | Opacity `opacity.disabled` (0.4), and no press handling.                                  |
+| `pressScale`   | `number`                       | `motion.pressScale` (`0.95`)               | Scale while pressed. `1` turns the scale off.                                             |
+| `pressOpacity` | `number`                       | `1`                                        | Opacity while pressed, as a factor of the button opacity.                                 |
+| `layout`       | `ViewProps['layout']`          | None                                       | Merged into the button layout, for example to place it with `position: 'absolute'`.       |
 
 The type of `size` is exported as `IconButtonSize`. `AppBarBackButton` is built from the props of `IconButton`, so it also takes `size` and `layout`.
 

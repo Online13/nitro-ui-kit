@@ -62,7 +62,7 @@ Also copies: no other kit item.
 import { Pressable } from '../components/ui/pressable';
 ```
 
-`Pressable` is a NitroUI `View` that handles presses. It draws nothing of its own: in the previews, the cards and the text are the content of each example. While pressed, the view scales to `pressScale`, ease-out, in `motion.press` seconds. The default scale is `motion.pressScale` (`0.95`). See [Motion](/docs/foundations/motion).
+`Pressable` is a NitroUI `View` that handles presses. It draws nothing of its own: in the previews, the cards and the text are the content of each example. While pressed, the view scales to `pressScale`, ease-out, in `motion.press` seconds. The default scale is `motion.pressScale` (`0.95`). With `pressOpacity`, the view also dims while pressed. See [Motion](/docs/foundations/motion).
 
 ```tsx
 <Pressable onPress={openPhoto} layout={{ padding: spacing.lg }}>
@@ -70,12 +70,12 @@ import { Pressable } from '../components/ui/pressable';
 </Pressable>
 ```
 
-`onPress` is called when the finger lifts without having moved. A finger that moves more than about 10 points cancels the press: `onPress` is not called, and `onPressedChange` is called with `false`.
+`onPress` is called after the finger lifts without having moved, once the press animation has ended: the view reaches its pressed look, goes back, and then `onPress` runs. A short tap calls it `2 × motion.press` seconds after touch down, so the feedback always shows before the action, for example before a screen opens. A finger that moves more than about 10 points cancels the press: `onPress` is not called, and `onPressedChange` is called with `false`.
 
 The two platforms differ on the pressed state:
 
-- **iOS**: the pressed state shows after the finger has stayed down 0.15 seconds, so it does not flash at the start of a scroll. A tap shorter than that shows it for `motion.press` seconds. When the finger moves, at once or after a pause, the list or scroll view around the `Pressable` scrolls.
-- **Android**: the pressed state shows on touch down.
+- **iOS**: the pressed state shows after the finger has stayed down 0.15 seconds, so it does not flash at the start of a scroll. A tap shorter than that shows it when the finger lifts, for `motion.press` seconds. When the finger moves, at once or after a pause, the list or scroll view around the `Pressable` scrolls.
+- **Android**: the pressed state shows on touch down, and stays at least `motion.press` seconds.
 
 ## Use cases
 
@@ -259,6 +259,22 @@ function ChapterRow({ label, title, page, onOpen }: ChapterRowProps) {
 }
 ```
 
+### Dimming with `pressOpacity`
+
+`pressOpacity` multiplies the opacity of the view while pressed. `motion.pressOpacity` (`0.5`) is the kit value. It combines with the scale, or replaces it with `pressScale={1}`, as for a small icon:
+
+```tsx
+<Pressable
+  onPress={toggleFavorite}
+  pressScale={1}
+  pressOpacity={motion.pressOpacity}
+>
+  <Icon source={icons.heart} />
+</Pressable>
+```
+
+`IconButton`, `Item` and `Card` take the same two props.
+
 ### Disabled state
 
 `disabled` stops press handling: no scale, and no `onPress`. It does not change the look. Draw the disabled state yourself, as `Button` and `IconButton` do: they lower their opacity to `opacity.disabled`.
@@ -364,13 +380,14 @@ function FormatCard({
 
 `Pressable` takes every `View` prop (`layout`, `style`, children), and these:
 
-| Prop                 | Type                         | Default                      | Description                                                                      |
-| -------------------- | ---------------------------- | ---------------------------- | -------------------------------------------------------------------------------- |
-| `onPress`            | `() => void`                 |                              | Called when the finger lifts, if it has not moved.                               |
-| `onPressedChange`    | `(pressed: boolean) => void` |                              | Called with `true` on press-in, and `false` when the press ends or is cancelled. |
-| `disabled`           | `boolean`                    | `false`                      | Stops handling presses. No disabled look.                                        |
-| `pressScale`         | `number`                     | `motion.pressScale` (`0.95`) | Scale of the view while pressed. `1` turns the scale off.                        |
-| `gestureRecognizers` | `GestureRecognizer[]`        |                              | Other recognizers of the view. They are added after the press recognizers.       |
+| Prop                 | Type                         | Default                      | Description                                                                             |
+| -------------------- | ---------------------------- | ---------------------------- | --------------------------------------------------------------------------------------- |
+| `onPress`            | `() => void`                 |                              | Called after the finger lifts, if it has not moved, once the press animation has ended. |
+| `onPressedChange`    | `(pressed: boolean) => void` |                              | Called with `true` on press-in, and `false` when the pressed look is released.          |
+| `disabled`           | `boolean`                    | `false`                      | Stops handling presses. No disabled look.                                               |
+| `pressScale`         | `number`                     | `motion.pressScale` (`0.95`) | Scale of the view while pressed. `1` turns the scale off.                               |
+| `pressOpacity`       | `number`                     | `1`                          | Opacity of the view while pressed, as a factor of its own opacity. `1` turns it off.    |
+| `gestureRecognizers` | `GestureRecognizer[]`        |                              | Other recognizers of the view. They are added after the press recognizers.              |
 
 ## Related
 

@@ -5,7 +5,8 @@ description: Durations and values of the press and pulse animations.
 
 `motion` holds the values of the kit animations. They are the same in light and dark.
 
-- `press` and `pressScale`: the press feedback of `Pressable`. While pressed, the view scales to `pressScale` in `press` seconds, ease-out, and scales back to 1 when the press ends.
+- `press` and `pressScale`: the press feedback of `Pressable`. While pressed, the view scales to `pressScale` in `press` seconds, ease-out, and scales back to 1 when the press ends. `onPress` is called after this animation.
+- `pressOpacity`: the opacity of a pressed view that dims, for the `pressOpacity` prop of `Pressable`.
 - `pulse` and `pulseOpacity`: the loading pulse of `Skeleton`. Every `pulse` seconds, the opacity animates between 1 and `pulseOpacity`, ease-in-out.
 
 <MotionPreview />
@@ -18,6 +19,8 @@ const motion = {
   press: 0.15,
   /** Pressable scale while pressed. */
   pressScale: 0.95,
+  /** Opacity of a `Pressable` with `pressOpacity`, while pressed. */
+  pressOpacity: 0.5,
   /** Skeleton pulse, in seconds. */
   pulse: 0.8,
   /** Skeleton dimmed opacity. */
@@ -51,5 +54,6 @@ view
 | -------------- | ------------------------------------------------------------------------------ |
 | `press`        | `Pressable` press animation, and so `IconButton`, `Button`, `Chip` and `Item`. |
 | `pressScale`   | `Pressable` scale while pressed. `Item` turns it off with `pressScale` 1.      |
+| `pressOpacity` | Nothing by default. Pass it to the `pressOpacity` prop of `Pressable`.         |
 | `pulse`        | `Skeleton` pulse. `ButtonSpinner` dots, one step every `motion.pulse / 3`.     |
 | `pulseOpacity` | `Skeleton` dimmed opacity. `ButtonSpinner` dots that are not lit.              |

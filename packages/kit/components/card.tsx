@@ -1,10 +1,11 @@
 import { View, type ViewProps } from 'nitro-ui-renderer';
 import { spacing } from '@kit/theme/theme';
 import type { DistributiveOmit } from '@kit/theme/types';
-import { Pressable } from '@kit/components/pressable';
+import { Pressable, type PressableProps } from '@kit/components/pressable';
 import { Text, type TextProps } from '@kit/components/text';
 
-export interface CardProps extends ViewProps {
+export interface CardProps
+  extends ViewProps, Pick<PressableProps, 'pressScale' | 'pressOpacity'> {
   /** No `onPress`: the card is not pressable. */
   onPress?: () => void;
 }
@@ -28,7 +29,10 @@ export type CardTitleProps = DistributiveOmit<TextProps, 'variant'>;
 
 export type CardDescriptionProps = DistributiveOmit<TextProps, 'variant'>;
 
-/** Vertical tile built from Card parts. Pressed, it scales with the `Pressable` default. */
+/**
+ * Vertical tile built from Card parts. Pressed, it scales with the `Pressable` default.
+ * `pressScale` and `pressOpacity` go to `Pressable`.
+ */
 export function Card({ onPress, layout, ...props }: CardProps) {
   return (
     <Pressable

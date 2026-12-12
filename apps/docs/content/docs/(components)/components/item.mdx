@@ -88,7 +88,7 @@ You build a row from the Item parts, in the order you want them:
 - `ItemActions`: the trailing row, items centered, with no gap: set `layout.gap` for more than one action.
 - `ItemGroup`: frames items with a `sizes.hairline` border in `border` and `radius.md` corners, and draws a full-width `sizes.hairline` separator between them.
 
-With `onPress`, the row is pressable: while pressed, its background is `muted`. It does not scale. Without `onPress`, the row does not handle presses.
+With `onPress`, the row is pressable: while pressed, its background is `muted`. It does not scale. A `pressScale` or a `pressOpacity` replaces the `muted` background with the scale and the opacity of `Pressable`. Without `onPress`, the row does not handle presses.
 
 Every part takes the props of the component it wraps. `layout` and `style` are merged over the defaults. A `style.background` on `Item` shows when the row is not pressed.
 
@@ -578,9 +578,11 @@ import cover from '../assets/covers/dune.png';
 
 The props of NitroUI `View`, and:
 
-| Prop      | Type         | Default | Description                                                         |
-| --------- | ------------ | ------- | ------------------------------------------------------------------- |
-| `onPress` | `() => void` | None    | Called when the finger lifts. Without it, the row is not pressable. |
+| Prop           | Type         | Default | Description                                                         |
+| -------------- | ------------ | ------- | ------------------------------------------------------------------- |
+| `onPress`      | `() => void` | None    | Called when the finger lifts. Without it, the row is not pressable. |
+| `pressScale`   | `number`     | `1`     | Scale of the row while pressed.                                     |
+| `pressOpacity` | `number`     | `1`     | Opacity of the row while pressed.                                   |
 
 ### ItemMedia
 

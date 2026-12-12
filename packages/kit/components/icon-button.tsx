@@ -2,11 +2,14 @@ import type { ColorValue, ViewProps } from 'nitro-ui-renderer';
 import { opacity, radius, sizes, spacing } from '@kit/theme/theme';
 import type { IconSource } from '@kit/theme/types';
 import { Icon } from '@kit/components/icon';
-import { Pressable } from '@kit/components/pressable';
+import { Pressable, type PressableProps } from '@kit/components/pressable';
 
 export type IconButtonSize = 'small' | 'normal' | 'big';
 
-export interface IconButtonProps {
+export interface IconButtonProps extends Pick<
+  PressableProps,
+  'pressScale' | 'pressOpacity'
+> {
   icon: IconSource;
   onPress: () => void;
   /** Icon color. Default: the `Icon` default, theme `text`. */
@@ -49,6 +52,8 @@ export function IconButton({
   background,
   size = 'normal',
   disabled = false,
+  pressScale,
+  pressOpacity,
   layout,
 }: IconButtonProps) {
   const { square, icon: iconSize } = sizeStyles[size];
@@ -56,6 +61,8 @@ export function IconButton({
     <Pressable
       onPress={onPress}
       disabled={disabled}
+      pressScale={pressScale}
+      pressOpacity={pressOpacity}
       layout={{
         width: square,
         height: square,
