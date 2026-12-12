@@ -1,4 +1,10 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import {
+  createContext,
+  useContext,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 import { Platform } from 'nitro-ui-core';
 import {
   AnimationCurve,
@@ -23,6 +29,17 @@ const IOS_HOLD_CHECK = 0.05;
 
 type Recognizers = NonNullable<ViewProps['gestureRecognizers']>;
 
+/** What a `Pressable` gives to the ones inside it. */
+interface OuterPress {
+  /**
+   * Android: gives up the press of the current touch, for this `Pressable` and the ones around
+   * it. The pressed look is released, and `onPress` is not called.
+   */
+  giveUp: () => void;
+}
+
+const OuterPressContext = createContext<OuterPress | undefined>(undefined);
+
 export interface PressableProps extends ViewProps {
   /**
    * Called after the finger lifts without having moved, once the press animation has ended: the
@@ -44,7 +61,12 @@ export interface PressableProps extends ViewProps {
   pressOpacity?: number;
 }
 
-/** Base for anything tappable: press feedback and disabled state. */
+/**
+ * Base for anything tappable: press feedback and disabled state.
+ *
+ * A `Pressable` inside another one takes the press: the outer one shows no pressed look and does
+ * not call `onPress`. A disabled one takes nothing, so the press goes to the outer one.
+ */
 export function Pressable({
   onPress,
   onPressedChange,
@@ -54,16 +76,31 @@ export function Pressable({
   gestureRecognizers,
   ...props
 }: PressableProps) {
+  const outer = useContext(OuterPressContext);
   // The recognizer callback reads the latest props from this ref.
-  const handlers = useRef({
+  const handlers = useRef<PressHandlers>({
     onPress,
     onPressedChange,
     pressScale,
     pressOpacity,
+    outer,
   });
   useLayoutEffect(() => {
-    handlers.current = { onPress, onPressedChange, pressScale, pressOpacity };
+    handlers.current = {
+      onPress,
+      onPressedChange,
+      pressScale,
+      pressOpacity,
+      outer,
+    };
   });
+
+  // What the `Pressable`s inside get. The object never changes: it calls the recognizers of the
+  // last effect.
+  const giveUp = useRef(() => {});
+  const [self] = useState<OuterPress>(() => ({
+    giveUp: () => giveUp.current(),
+  }));
 
   // The recognizers are created in the same effect that disposes them, so a cleanup that does not
   // unmount (Fast Refresh, StrictMode) is followed by new recognizers, not disposed ones.
@@ -72,6 +109,7 @@ export function Pressable({
   useLayoutEffect(() => {
     const press = createPressRecognizers(handlers);
     setRecognizers(press.recognizers);
+    giveUp.current = press.giveUp;
     return press.dispose;
   }, []);
 
@@ -80,14 +118,16 @@ export function Pressable({
   }, [recognizers, disabled]);
 
   return (
-    <View
-      {...props}
-      gestureRecognizers={
-        gestureRecognizers === undefined
-          ? recognizers
-          : [...recognizers, ...gestureRecognizers]
-      }
-    />
+    <OuterPressContext value={self}>
+      <View
+        {...props}
+        gestureRecognizers={
+          gestureRecognizers === undefined
+            ? recognizers
+            : [...recognizers, ...gestureRecognizers]
+        }
+      />
+    </OuterPressContext>
   );
 }
 
@@ -96,6 +136,8 @@ interface PressHandlers {
   onPressedChange?: (pressed: boolean) => void;
   pressScale: number;
   pressOpacity: number;
+  /** The `Pressable` around this one, when there is one. */
+  outer?: OuterPress;
 }
 
 /**
@@ -190,7 +232,9 @@ function createPressFeedback(handlers: { current: PressHandlers }) {
  *
  * Android: one long press with no minimum duration. It reports `Began` on touch down, then
  * `Ended` or `Cancelled`. A tap recognizer only reports the end, so it cannot show press-in
- * feedback.
+ * feedback. A view with recognizers also observes the touches of its children, and nothing makes
+ * one recognizer win over another: on one touch, the recognizer of a `Pressable` begins, then
+ * the one of a `Pressable` inside it. So the inner one tells the outer one to give up the press.
  *
  * iOS: a recognizer that has begun keeps the touch, and the scroll view around the view can no
  * longer scroll. So no recognizer begins while the finger is down:
@@ -204,6 +248,8 @@ function createPressFeedback(handlers: { current: PressHandlers }) {
  */
 function createPressRecognizers(handlers: { current: PressHandlers }): {
   recognizers: Recognizers;
+  /** Android: see `OuterPress`. Does nothing on iOS. */
+  giveUp: () => void;
   dispose: () => void;
 } {
   const feedback = createPressFeedback(handlers);
@@ -211,15 +257,49 @@ function createPressRecognizers(handlers: { current: PressHandlers }): {
   if (Platform.OS !== 'ios') {
     const press = new LongPressGestureRecognizer();
     press.minimumPressDuration = 0;
+    /** A `Pressable` inside this one took the press of the current touch. */
+    let givenUp = false;
+    /**
+     * The pressed look of a touch that just went down, not shown yet. It waits for the end of the
+     * touch event, when every `Pressable` inside has had the touch: a look that starts and is
+     * released in the same event runs two animations at once, and the view can stay pressed.
+     */
+    let waiting: ReturnType<typeof setTimeout> | undefined;
+    /** Drops the waiting look. Returns whether there was one. */
+    const dropWaiting = () => {
+      if (waiting === undefined) return false;
+      clearTimeout(waiting);
+      waiting = undefined;
+      return true;
+    };
+    const giveUp = () => {
+      givenUp = true;
+      if (!dropWaiting()) feedback.pressOut(false);
+      handlers.current.outer?.giveUp();
+    };
     press.onLongPress = ({ state }, view) => {
-      if (state === GestureRecognizerState.Began) feedback.pressIn(view);
-      else if (state === GestureRecognizerState.Ended) feedback.pressOut(true);
-      else if (state === GestureRecognizerState.Cancelled)
-        feedback.pressOut(false);
+      if (state === GestureRecognizerState.Began) {
+        givenUp = false;
+        handlers.current.outer?.giveUp();
+        dropWaiting();
+        waiting = setTimeout(() => {
+          waiting = undefined;
+          feedback.pressIn(view);
+        }, 0);
+      } else if (givenUp) return;
+      else if (state === GestureRecognizerState.Ended) {
+        // The press ended in the event that began it: the look still shows before `onPress`.
+        if (dropWaiting()) feedback.pressIn(view);
+        feedback.pressOut(true);
+      } else if (state === GestureRecognizerState.Cancelled) {
+        if (!dropWaiting()) feedback.pressOut(false);
+      }
     };
     return {
       recognizers: [press],
+      giveUp,
       dispose: () => {
+        dropWaiting();
         feedback.dispose();
         press.dispose();
       },
@@ -258,6 +338,7 @@ function createPressRecognizers(handlers: { current: PressHandlers }): {
 
   return {
     recognizers: [tap, hold],
+    giveUp: () => {},
     dispose: () => {
       endCheck();
       feedback.dispose();
