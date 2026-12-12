@@ -19,11 +19,10 @@ export type TabRoutes = {
 };
 
 /**
- * Routes of the root stack. Splash, then Onboarding or the tabs, which replace it. The other
- * screens are stacked above the tabs, without the tab bar.
+ * Routes of the root stack. `Routes` shows Onboarding or the tabs from the state of the
+ * app. The other screens are stacked above the tabs, without the tab bar.
  */
 export type RootRoutes = {
-  [routes.SPLASH]: undefined;
   [routes.ONBOARDING]: undefined;
   /** Opens a tab: `navigate(routes.TABS, { screen: routes.FAVORITES })`. */
   [routes.TABS]: { screen: keyof TabRoutes } | undefined;

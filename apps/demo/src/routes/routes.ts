@@ -4,7 +4,6 @@
  */
 export const routes = {
   // Root stack
-  SPLASH: 'Splash',
   ONBOARDING: 'Onboarding',
   TABS: 'Tabs',
   SUBJECT: 'Subject',

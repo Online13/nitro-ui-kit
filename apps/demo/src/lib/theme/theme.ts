@@ -281,10 +281,8 @@ export const sizes = {
   shelf: 8,
   /** Shelfmark: thickness of a thin shelf bar, under a row of spines. */
   shelfThin: 6,
-  /** Shelfmark: logo mark on Splash. */
-  logoLarge: 112,
   /** Shelfmark: logo mark in the Onboarding brand row. */
-  logoSmall: 28,
+  logo: 28,
 };
 
 export type CoverSize = 'small' | 'medium' | 'large';
@@ -346,4 +344,6 @@ export const motion = {
   pulse: 0.8,
   /** Skeleton dimmed opacity. */
   pulseOpacity: 0.5,
+  /** Shelfmark: speed of the drifting cover rows on Onboarding, in points per second. */
+  shelfDrift: 40,
 };

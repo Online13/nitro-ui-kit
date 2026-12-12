@@ -4,6 +4,7 @@ import {
   NavigationContainer,
 } from 'nitro-ui-navigation';
 import { tabIcons } from './tab-icons';
+import { useOnboardingDone } from '../services/onboarding/hooks/useOnboardingDone';
 import { AuthorProfileScreen } from '../screens/AuthorProfileScreen';
 import { BookDetailsScreen } from '../screens/BookDetailsScreen';
 import { DiscoverScreen } from '../screens/DiscoverScreen';
@@ -13,7 +14,6 @@ import { FiltersScreen } from '../screens/FiltersScreen';
 import { ListScreen } from '../screens/ListScreen';
 import { OnboardingScreen } from '../screens/OnboardingScreen';
 import { SearchScreen } from '../screens/SearchScreen';
-import { SplashScreen } from '../screens/SplashScreen';
 import { SubjectScreen } from '../screens/SubjectScreen';
 import type { RootRoutes, TabRoutes } from './types';
 import { routes } from './routes';
@@ -53,31 +53,39 @@ function Tabs() {
 }
 
 /**
- * Root stack: Splash, replaced by Onboarding (first launch) or the tabs; Onboarding, replaced by
- * the tabs; the tabs; and the screens stacked above the tabs, without the tab bar.
+ * Root stack. Its screens depend on the state of the app, so no screen navigates between the
+ * two steps:
+ *
+ * - Onboarding, until it is marked as done (first launch).
+ * - The tabs, and the screens stacked above them, without the tab bar.
+ *
+ * When the state changes, the navigator drops the screens that left and shows the first one of
+ * the new step.
  */
 export function Routes() {
+  const onboarded = useOnboardingDone();
   return (
     <NavigationContainer>
-      <Stack.Navigator
-        initialRouteName={routes.SPLASH}
-        // Each screen draws its own header.
-        screenOptions={{ headerShown: false }}
-      >
-        <Stack.Screen name={routes.SPLASH} component={SplashScreen} />
-        <Stack.Screen name={routes.ONBOARDING} component={OnboardingScreen} />
-        <Stack.Screen name={routes.TABS} component={Tabs} />
-        <Stack.Screen name={routes.SUBJECT} component={SubjectScreen} />
-        <Stack.Screen name={routes.LIST} component={ListScreen} />
-        <Stack.Screen
-          name={routes.BOOK_DETAILS}
-          component={BookDetailsScreen}
-        />
-        <Stack.Screen
-          name={routes.AUTHOR_PROFILE}
-          component={AuthorProfileScreen}
-        />
-        <Stack.Screen name={routes.FILTERS} component={FiltersScreen} />
+      {/* Each screen draws its own header. */}
+      <Stack.Navigator screenOptions={{ headerShown: false }}>
+        {!onboarded ? (
+          <Stack.Screen name={routes.ONBOARDING} component={OnboardingScreen} />
+        ) : (
+          <>
+            <Stack.Screen name={routes.TABS} component={Tabs} />
+            <Stack.Screen name={routes.SUBJECT} component={SubjectScreen} />
+            <Stack.Screen name={routes.LIST} component={ListScreen} />
+            <Stack.Screen
+              name={routes.BOOK_DETAILS}
+              component={BookDetailsScreen}
+            />
+            <Stack.Screen
+              name={routes.AUTHOR_PROFILE}
+              component={AuthorProfileScreen}
+            />
+            <Stack.Screen name={routes.FILTERS} component={FiltersScreen} />
+          </>
+        )}
       </Stack.Navigator>
     </NavigationContainer>
   );
