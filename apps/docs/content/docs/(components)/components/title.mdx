@@ -99,9 +99,9 @@ import { Title } from '../components/ui/title';
           </span>
         </div>
         <div className="kit-item-content">
-          <span className="kit-type-body-strong">Middlemarch</span>
+          <span className="kit-type-body-strong">Treasure Island</span>
           <span className="kit-type-secondary" data-text-color="secondary">
-            George Eliot
+            Robert Louis Stevenson
           </span>
         </div>
       </div>
@@ -140,12 +140,16 @@ import { Title } from '../components/ui/title';
       <div className="kit-item-group">
         <div className="kit-item">
           <div className="kit-item-media" data-variant="image">
-            <span className="kit-item-image" />
+            <img
+              className="kit-picture"
+              src="/covers/treasure-island.jpg"
+              alt=""
+            />
           </div>
           <div className="kit-item-content">
-            <span className="kit-type-body-strong">Middlemarch</span>
+            <span className="kit-type-body-strong">Treasure Island</span>
             <span className="kit-type-secondary" data-text-color="secondary">
-              Chapter 12 of 86
+              Chapter 12 of 34
             </span>
           </div>
         </div>
@@ -211,7 +215,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
     <div className="kit-surface kit-stack" data-padding="lg" data-gap="xs">
       <span className="kit-type-heading">Book club</span>
       <span className="kit-type-secondary" data-text-color="secondary">
-        Tuesday at 7 PM. Read chapters 10 to 18 of Middlemarch before the
+        Tuesday at 7 PM. Read chapters 10 to 18 of Treasure Island before the
         meeting.
       </span>
     </div>
