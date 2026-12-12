@@ -1,7 +1,7 @@
 import { useLayoutEffect, useMemo, useState } from 'react';
 import {
-  createListDataSource,
   List,
+  ListDataSource,
   useSafeAreaInsets,
   View,
   type ListRenderers,
@@ -63,16 +63,17 @@ export function SubjectScreen({
   const books = useSubjectBooks(subject);
   const { loadMore } = books;
 
-  const [dataSource] = useState(() =>
-    createListDataSource<Rows>({
-      isContentEqualByType: {
-        header: (before, after) => before.data.title === after.data.title,
-        book: (before, after) => before.data === after.data,
-        footer: (before, after) =>
-          before.data.loadingMore === after.data.loadingMore &&
-          before.data.loadMoreError === after.data.loadMoreError,
-      },
-    }),
+  const [dataSource] = useState(
+    () =>
+      new ListDataSource<Rows>({
+        isContentEqualByType: {
+          header: (before, after) => before.data.title === after.data.title,
+          book: (before, after) => before.data === after.data,
+          footer: (before, after) =>
+            before.data.loadingMore === after.data.loadingMore &&
+            before.data.loadMoreError === after.data.loadMoreError,
+        },
+      }),
   );
 
   // The rows go to the data source in one `replaceData` per change: a new page, a footer state.
