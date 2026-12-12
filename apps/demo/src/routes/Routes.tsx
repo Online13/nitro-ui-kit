@@ -59,15 +59,19 @@ function Tabs() {
  * - Onboarding, until it is marked as done (first launch).
  * - The tabs, and the screens stacked above them, without the tab bar.
  *
- * When the state changes, the navigator drops the screens that left and shows the first one of
- * the new step.
+ * Each step has its own navigator: the `key` changes with the state, so a new native stack
+ * replaces the old one. On iOS, swapping the screens of a stack that is on screen froze the app
+ * on the old screen (#177).
  */
 export function Routes() {
   const onboarded = useOnboardingDone();
   return (
     <NavigationContainer>
       {/* Each screen draws its own header. */}
-      <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Navigator
+        key={onboarded ? 'app' : 'onboarding'}
+        screenOptions={{ headerShown: false }}
+      >
         {!onboarded ? (
           <Stack.Screen name={routes.ONBOARDING} component={OnboardingScreen} />
         ) : (
