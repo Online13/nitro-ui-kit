@@ -276,6 +276,18 @@
   background: var(--kit-color-border);
 }
 
+/*
+ * A real picture that fills its box, as an `Image` with `resizeMode="cover"`: a book cover of
+ * `public/covers` or a portrait of `public/avatars`. The box (`kit-item-media`, `kit-avatar`)
+ * sets the size and clips the corners.
+ */
+.kit-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* ---------- Typography ---------- */
 
 /* One class per `typography` variant, as `BaseText` `token` sets it. */
@@ -2948,7 +2960,7 @@
 /*
  * `Avatar`: a `muted` circle of `sizes.hitTarget`, with the fallback text centered in
  * `bodyStrong`, semibold. `data-size="large"`: `sizes.avatar`, with the text in `title`. With a
- * source, the picture is a `kit-item-image` that fills the circle.
+ * source, the picture is a `kit-picture` that fills the circle.
  */
 .kit-avatar {
   display: flex;

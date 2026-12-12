@@ -6,12 +6,12 @@ description: A round picture of a person, with a text fallback such as initials.
 <PhonePreview frame="none">
   <div className="kit-body" data-align="center">
     <div className="kit-row" data-gap="xl">
-      <span className="kit-avatar">FH</span>
       <span className="kit-avatar">
-        <span className="kit-item-image" />
+        <img className="kit-picture" src="/avatars/maya.svg" alt="" />
       </span>
+      <span className="kit-avatar">JD</span>
       <span className="kit-avatar" data-size="large">
-        JA
+        <img className="kit-picture" src="/avatars/nora.svg" alt="" />
       </span>
     </div>
   </div>
@@ -52,46 +52,63 @@ import { Avatar } from '../components/ui/avatar';
 
 ## Use cases
 
-### Initials in a list row
+### People in a list
 
-In a list of people, the avatar is the media of each row.
+In a list of people, the avatar is the media of each row. A person with no picture shows their initials, so every row keeps the same shape.
 
 <PhonePreview>
   <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Authors</span>
+    <span className="kit-app-bar-title kit-type-title">Book club</span>
   </div>
   <div className="kit-body">
     <div className="kit-item-group">
       <div className="kit-item">
         <div className="kit-item-media">
-          <span className="kit-avatar">FH</span>
+          <span className="kit-avatar">
+            <img className="kit-picture" src="/avatars/maya.svg" alt="" />
+          </span>
         </div>
         <div className="kit-item-content">
-          <span className="kit-type-body-strong">Frank Herbert</span>
+          <span className="kit-type-body-strong">Maya Lopez</span>
           <span className="kit-type-secondary" data-text-color="secondary">
-            42 works
+            Reading Treasure Island
           </span>
         </div>
       </div>
       <div className="kit-item">
         <div className="kit-item-media">
-          <span className="kit-avatar">JA</span>
+          <span className="kit-avatar">
+            <img className="kit-picture" src="/avatars/tom.svg" alt="" />
+          </span>
         </div>
         <div className="kit-item-content">
-          <span className="kit-type-body-strong">Jane Austen</span>
+          <span className="kit-type-body-strong">Tom Becker</span>
           <span className="kit-type-secondary" data-text-color="secondary">
-            18 works
+            Finished Dracula
           </span>
         </div>
       </div>
       <div className="kit-item">
         <div className="kit-item-media">
-          <span className="kit-avatar">TM</span>
+          <span className="kit-avatar">JD</span>
         </div>
         <div className="kit-item-content">
-          <span className="kit-type-body-strong">Toni Morrison</span>
+          <span className="kit-type-body-strong">Jo Diaz</span>
           <span className="kit-type-secondary" data-text-color="secondary">
-            27 works
+            Reading The Jungle Book
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media">
+          <span className="kit-avatar">
+            <img className="kit-picture" src="/avatars/sam.svg" alt="" />
+          </span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Sam Okafor</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Reading The Secret Garden
           </span>
         </div>
       </div>
@@ -100,15 +117,15 @@ In a list of people, the avatar is the media of each row.
 </PhonePreview>
 
 ```tsx
-function AuthorRow({ author, onPress }: AuthorRowProps) {
+function MemberRow({ member, onPress }: MemberRowProps) {
   return (
     <Item onPress={onPress}>
       <ItemMedia>
-        <Avatar fallback={initials(author.name)} />
+        <Avatar source={member.photo} fallback={initials(member.name)} />
       </ItemMedia>
       <ItemContent>
-        <ItemTitle numberOfLines={1}>{author.name}</ItemTitle>
-        <ItemDescription>{`${author.workCount} works`}</ItemDescription>
+        <ItemTitle numberOfLines={1}>{member.name}</ItemTitle>
+        <ItemDescription numberOfLines={1}>{member.activity}</ItemDescription>
       </ItemContent>
     </Item>
   );
@@ -131,26 +148,36 @@ At the top of a profile, the `large` size shows the person above their name.
   </div>
   <div className="kit-body" data-align="center" data-gap="lg">
     <span className="kit-avatar" data-size="large">
-      FH
+      <img className="kit-picture" src="/avatars/nora.svg" alt="" />
     </span>
     <div className="kit-stack" data-align="center" data-gap="xs">
-      <span className="kit-type-title">Frank Herbert</span>
+      <span className="kit-type-title">Nora Haddad</span>
       <span className="kit-type-secondary" data-text-color="secondary">
-        1920 to 1986
+        128 books read
       </span>
     </div>
+    <span className="kit-button">
+      <span>Follow</span>
+    </span>
   </div>
 </PhonePreview>
 
 ```tsx
-function AuthorHeader({ author }: { author: Author }) {
+function ProfileHeader({ member, onFollow }: ProfileHeaderProps) {
   return (
     <View layout={{ alignItems: 'center', gap: spacing.lg }}>
-      <Avatar size="large" fallback={initials(author.name)} />
+      <Avatar
+        size="large"
+        source={member.photo}
+        fallback={initials(member.name)}
+      />
       <View layout={{ alignItems: 'center', gap: spacing.xs }}>
-        <Title size="medium">{author.name}</Title>
-        <Text variant="secondary">{author.lifespan}</Text>
+        <Title size="medium">{member.name}</Title>
+        <Text variant="secondary">{`${member.bookCount} books read`}</Text>
       </View>
+      <Button onPress={onFollow}>
+        <ButtonText>Follow</ButtonText>
+      </Button>
     </View>
   );
 }
@@ -168,4 +195,5 @@ function AuthorHeader({ author }: { author: Author }) {
 
 - [BaseText](/docs/components/base-text)
 - [Item](/docs/components/item)
+- [Button](/docs/components/button)
 - [Sizes](/docs/foundations/sizes)

@@ -8,12 +8,16 @@ description: A list row built from parts (media, title, description and actions)
     <div className="kit-touch-area kit-item-demo">
       <div className="kit-item">
         <div className="kit-item-media" data-variant="image">
-          <span className="kit-item-image" />
+          <img
+            className="kit-picture"
+            src="/covers/alice-in-wonderland.jpg"
+            alt=""
+          />
         </div>
         <div className="kit-item-content">
-          <span className="kit-type-body-strong">Middlemarch</span>
+          <span className="kit-type-body-strong">Alice in Wonderland</span>
           <span className="kit-type-secondary" data-text-color="secondary">
-            George Eliot
+            Lewis Carroll
           </span>
         </div>
         <div className="kit-item-actions">
@@ -299,45 +303,49 @@ function SettingsRow({
   </div>
   <div className="kit-item" data-pressable>
     <div className="kit-item-media" data-variant="image">
-      <span className="kit-item-image" />
+      <img
+        className="kit-picture"
+        src="/covers/alice-in-wonderland.jpg"
+        alt=""
+      />
     </div>
     <div className="kit-item-content">
-      <span className="kit-type-body-strong">Middlemarch</span>
+      <span className="kit-type-body-strong">Alice in Wonderland</span>
       <span className="kit-type-secondary" data-text-color="secondary">
-        George Eliot, 42% read
+        Lewis Carroll, 42% read
       </span>
     </div>
   </div>
   <div className="kit-item" data-pressable>
     <div className="kit-item-media" data-variant="image">
-      <span className="kit-item-image" data-cover="3" />
+      <img className="kit-picture" src="/covers/treasure-island.jpg" alt="" />
     </div>
     <div className="kit-item-content">
-      <span className="kit-type-body-strong">Moby-Dick</span>
+      <span className="kit-type-body-strong">Treasure Island</span>
       <span className="kit-type-secondary" data-text-color="secondary">
-        Herman Melville, 18% read
+        Robert Louis Stevenson, 18% read
       </span>
     </div>
   </div>
   <div className="kit-item" data-pressable>
     <div className="kit-item-media" data-variant="image">
-      <span className="kit-item-image" data-cover="2" />
+      <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
     </div>
     <div className="kit-item-content">
-      <span className="kit-type-body-strong">Jane Eyre</span>
+      <span className="kit-type-body-strong">The Secret Garden</span>
       <span className="kit-type-secondary" data-text-color="secondary">
-        Charlotte Brontë, 75% read
+        Frances Hodgson Burnett, 75% read
       </span>
     </div>
   </div>
   <div className="kit-item" data-pressable>
     <div className="kit-item-media" data-variant="image">
-      <span className="kit-item-image" data-cover="4" />
+      <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
     </div>
     <div className="kit-item-content">
-      <span className="kit-type-body-strong">Leaves of Grass</span>
+      <span className="kit-type-body-strong">The Jungle Book</span>
       <span className="kit-type-secondary" data-text-color="secondary">
-        Walt Whitman, 9% read
+        Rudyard Kipling, 9% read
       </span>
     </div>
   </div>
@@ -376,10 +384,10 @@ function ReadingRow({ book, onPress }: { book: Book; onPress: () => void }) {
   </div>
   <div className="kit-item">
     <div className="kit-item-media" data-variant="image">
-      <span className="kit-item-image" />
+      <img className="kit-picture" src="/covers/dracula.jpg" alt="" />
     </div>
     <div className="kit-item-content">
-      <span className="kit-type-body-strong">Dune</span>
+      <span className="kit-type-body-strong">Dracula</span>
       <span className="kit-type-secondary" data-text-color="secondary">
         Due in 3 days
       </span>
@@ -392,10 +400,14 @@ function ReadingRow({ book, onPress }: { book: Book; onPress: () => void }) {
   </div>
   <div className="kit-item">
     <div className="kit-item-media" data-variant="image">
-      <span className="kit-item-image" data-cover="2" />
+      <img
+        className="kit-picture"
+        src="/covers/alice-in-wonderland.jpg"
+        alt=""
+      />
     </div>
     <div className="kit-item-content">
-      <span className="kit-type-body-strong">Middlemarch</span>
+      <span className="kit-type-body-strong">Alice in Wonderland</span>
       <span className="kit-type-secondary" data-text-color="secondary">
         Due in 9 days
       </span>
@@ -408,10 +420,10 @@ function ReadingRow({ book, onPress }: { book: Book; onPress: () => void }) {
   </div>
   <div className="kit-item">
     <div className="kit-item-media" data-variant="image">
-      <span className="kit-item-image" data-cover="3" />
+      <img className="kit-picture" src="/covers/treasure-island.jpg" alt="" />
     </div>
     <div className="kit-item-content">
-      <span className="kit-type-body-strong">Moby-Dick</span>
+      <span className="kit-type-body-strong">Treasure Island</span>
       <span className="kit-type-secondary" data-text-color="secondary">
         Due in 12 days
       </span>
@@ -425,14 +437,14 @@ function ReadingRow({ book, onPress }: { book: Book; onPress: () => void }) {
 </PhonePreview>
 
 ```tsx
-import cover from '../assets/covers/dune.png';
+import cover from '../assets/covers/dracula.png';
 
 <Item>
   <ItemMedia variant="image">
     <Image image={cover} layout={{ width: '100%', height: '100%' }} />
   </ItemMedia>
   <ItemContent>
-    <ItemTitle>Dune</ItemTitle>
+    <ItemTitle>Dracula</ItemTitle>
     <ItemDescription>Due in 3 days</ItemDescription>
   </ItemContent>
   <ItemActions>

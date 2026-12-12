@@ -92,7 +92,7 @@ import { <Component> } from '../components/ui/<name>';
 - **Props**: a Markdown table written by hand, with `Prop`, `Type`, `Default` and `Description` columns. Escape `|` in types as `\|`.
 - **Related**: the components it is built on or often used with.
 
-A picture in a preview is a real image, not a flat color or a gradient: use the public domain book covers of `public/covers` (`<img src="/covers/<name>.jpg" alt="" />`), copied from the demo app.
+A picture in a preview is a real image, not a flat color or a gradient: `<img className="kit-picture" src="..." alt="" />` in the box that sizes it. Use the public domain book covers of `public/covers` (copied from the demo app) and the DiceBear portraits of `public/avatars`. Each folder has a `SOURCES.md`. In a `CardMedia`, the image takes the `kit-card-image` class.
 
 ## Preview CSS
 
