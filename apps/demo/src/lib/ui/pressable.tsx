@@ -12,21 +12,22 @@ import {
 import { motion } from '../theme/theme';
 
 /**
- * iOS: seconds a touch must stay down before the press begins. A recognizer that begins on touch
- * down takes the touch from the scroll view around it, so a drag that starts on a Pressable
- * would not scroll. With this delay, a drag scrolls and a held touch presses. The value is the
- * delay UIKit applies to touches inside a scroll view.
+ * iOS: seconds a touch must stay down before the pressed look shows. A touch that starts a scroll
+ * moves before this delay, so the look does not flash at the start of each scroll. The value is
+ * the delay UIKit applies to touches inside a scroll view.
  */
 const IOS_PRESS_DELAY = 0.15;
+
+/** iOS: seconds between two checks that the finger of a held press is still down. */
+const IOS_HOLD_CHECK = 0.05;
 
 type Recognizers = NonNullable<ViewProps['gestureRecognizers']>;
 
 export interface PressableProps extends ViewProps {
   /**
-   * Called when the finger lifts. On iOS a press begins after a short delay: a finger that moves
-   * before it scrolls the list around the view, and `onPress` is not called; a press that has
-   * begun ends wherever the finger lifts. On Android, moving more than 10 points cancels the
-   * press, and `onPress` is not called.
+   * Called when the finger lifts without having moved. A finger that moves more than about 10
+   * points cancels the press: `onPress` is not called, and on iOS the scroll view around the
+   * view scrolls, even after the finger was held.
    */
   onPress?: () => void;
   /** Called with `true` on press-in, and `false` when the press ends or is cancelled. */
@@ -91,61 +92,96 @@ interface PressHandlers {
  * `Ended` or `Cancelled`. A tap recognizer only reports the end, so it cannot show press-in
  * feedback.
  *
- * iOS: the same long press, after `IOS_PRESS_DELAY`, and a tap for the touches that lift before
- * the delay. UIKit lets only one of the two recognize a touch, so `onPress` is called once.
+ * iOS: a recognizer that has begun keeps the touch, and the scroll view around the view can no
+ * longer scroll. So no recognizer begins while the finger is down:
+ *
+ * - A tap calls `onPress` when the finger lifts. It fails when the finger moves, and a scroll
+ *   view then takes the touch.
+ * - A long press shows the pressed look after `IOS_PRESS_DELAY`. It is asked whether it may
+ *   begin, shows the look, and answers no: it never begins.
+ * - Nothing reports that the tap failed. While the look shows, a timer checks that the tap still
+ *   follows a finger, and releases the look when it does not.
  */
 function createPressRecognizers(handlers: { current: PressHandlers }): {
   recognizers: Recognizers;
   dispose: () => void;
 } {
-  const press = new LongPressGestureRecognizer();
-  press.minimumPressDuration = Platform.select({
-    ios: IOS_PRESS_DELAY,
-    android: 0,
-  });
-  press.onLongPress = ({ state }, view) => {
-    const current = handlers.current;
-    if (state === GestureRecognizerState.Began) {
-      animateScale(view, current.pressScale);
-      current.onPressedChange?.(true);
-    } else if (
-      state === GestureRecognizerState.Ended ||
-      state === GestureRecognizerState.Cancelled
-    ) {
-      animateScale(view, 1);
-      current.onPressedChange?.(false);
-      if (state === GestureRecognizerState.Ended) current.onPress?.();
-    }
-  };
   if (Platform.OS !== 'ios') {
+    const press = new LongPressGestureRecognizer();
+    press.minimumPressDuration = 0;
+    press.onLongPress = ({ state }, view) => {
+      const current = handlers.current;
+      if (state === GestureRecognizerState.Began) {
+        animateScale(view, current.pressScale);
+        current.onPressedChange?.(true);
+      } else if (
+        state === GestureRecognizerState.Ended ||
+        state === GestureRecognizerState.Cancelled
+      ) {
+        animateScale(view, 1);
+        current.onPressedChange?.(false);
+        if (state === GestureRecognizerState.Ended) current.onPress?.();
+      }
+    };
     return { recognizers: [press], dispose: () => press.dispose() };
   }
 
-  // A short tap ends before the long press begins: it shows the pressed look for the time of the
-  // press animation, then releases it.
   const tap = new TapGestureRecognizer();
-  let release: ReturnType<typeof setTimeout> | undefined;
-  tap.onTap = (_, view) => {
-    const current = handlers.current;
-    if (release === undefined) {
-      animateScale(view, current.pressScale);
-      current.onPressedChange?.(true);
-    } else {
-      clearTimeout(release);
-    }
-    release = setTimeout(() => {
-      release = undefined;
-      animateScale(view, 1);
-      handlers.current.onPressedChange?.(false);
-    }, motion.press * 1000);
-    current.onPress?.();
+  const hold = new LongPressGestureRecognizer();
+  hold.minimumPressDuration = IOS_PRESS_DELAY;
+
+  /** The view that shows the pressed look. */
+  let pressed: ViewSpec | undefined;
+  /** Stops the timer that releases the look. */
+  let stopTimer: (() => void) | undefined;
+
+  const pressIn = (view: ViewSpec) => {
+    if (pressed !== undefined) return;
+    pressed = view;
+    animateScale(view, handlers.current.pressScale);
+    handlers.current.onPressedChange?.(true);
   };
+  const pressOut = () => {
+    stopTimer?.();
+    stopTimer = undefined;
+    if (pressed === undefined) return;
+    const view = pressed;
+    pressed = undefined;
+    animateScale(view, 1);
+    handlers.current.onPressedChange?.(false);
+  };
+
+  hold.gestureRecognizerShouldBegin = (_, view) => {
+    stopTimer?.();
+    pressIn(view);
+    const check = setInterval(() => {
+      if (tap.numberOfTouches === 0) pressOut();
+    }, IOS_HOLD_CHECK * 1000);
+    stopTimer = () => clearInterval(check);
+    return false;
+  };
+
+  tap.onTap = (_, view) => {
+    const held = stopTimer !== undefined && pressed !== undefined;
+    if (held) {
+      pressOut();
+    } else {
+      // A short tap ends before the look shows: show it for the time of the press animation.
+      stopTimer?.();
+      pressIn(view);
+      const release = setTimeout(pressOut, motion.press * 1000);
+      stopTimer = () => clearTimeout(release);
+    }
+    handlers.current.onPress?.();
+  };
+
   return {
-    recognizers: [press, tap],
+    recognizers: [tap, hold],
     dispose: () => {
-      if (release !== undefined) clearTimeout(release);
-      press.dispose();
+      stopTimer?.();
+      stopTimer = undefined;
       tap.dispose();
+      hold.dispose();
     },
   };
 }

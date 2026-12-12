@@ -70,12 +70,12 @@ import { Pressable } from '../components/ui/pressable';
 </Pressable>
 ```
 
-`onPress` is called when the finger lifts. The two platforms differ when the finger moves:
+`onPress` is called when the finger lifts without having moved. A finger that moves more than about 10 points cancels the press: `onPress` is not called, and `onPressedChange` is called with `false`.
 
-- **iOS**: a press begins after 0.15 seconds. When the finger moves before that, the list or scroll view around the `Pressable` scrolls, and there is no press. A press that has begun ends wherever the finger lifts, so `onPress` is called even after the finger moves outside the view. A tap shorter than the delay calls `onPress` and shows the pressed state for `motion.press` seconds.
-- **Android**: a press begins on touch down. Moving more than 10 points cancels it, and `onPress` is not called.
+The two platforms differ on the pressed state:
 
-When a press ends or is cancelled, `onPressedChange` is called with `false`.
+- **iOS**: the pressed state shows after the finger has stayed down 0.15 seconds, so it does not flash at the start of a scroll. A tap shorter than that shows it for `motion.press` seconds. When the finger moves, at once or after a pause, the list or scroll view around the `Pressable` scrolls.
+- **Android**: the pressed state shows on touch down.
 
 ## Use cases
 
@@ -366,7 +366,7 @@ function FormatCard({
 
 | Prop                 | Type                         | Default                      | Description                                                                      |
 | -------------------- | ---------------------------- | ---------------------------- | -------------------------------------------------------------------------------- |
-| `onPress`            | `() => void`                 |                              | Called when the finger lifts, if the press was not cancelled.                    |
+| `onPress`            | `() => void`                 |                              | Called when the finger lifts, if it has not moved.                               |
 | `onPressedChange`    | `(pressed: boolean) => void` |                              | Called with `true` on press-in, and `false` when the press ends or is cancelled. |
 | `disabled`           | `boolean`                    | `false`                      | Stops handling presses. No disabled look.                                        |
 | `pressScale`         | `number`                     | `motion.pressScale` (`0.95`) | Scale of the view while pressed. `1` turns the scale off.                        |
