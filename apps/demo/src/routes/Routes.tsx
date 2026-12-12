@@ -57,7 +57,7 @@ function Tabs() {
  * Root stack. Every screen is always in it:
  *
  * - Onboarding, the first route until the onboarding is marked as done (first launch). "Start
- *   exploring" replaces it with the tabs, so nothing goes back to it.
+ *   exploring" pushes the tabs, then removes it from the stack, so nothing goes back to it.
  * - The tabs, the first route once the onboarding is done, and the screens stacked above them,
  *   without the tab bar.
  */

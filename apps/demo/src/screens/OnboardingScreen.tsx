@@ -11,7 +11,7 @@ import type { RootScreenProps } from '../routes/types';
 
 /**
  * Onboarding, on first launch only. Presents Shelfmark as a front end to Open Library. "Start
- * exploring" marks the onboarding as done and replaces this screen with the tabs, with the stack
+ * exploring" marks the onboarding as done and opens the tabs in its place, with the stack
  * transition: nothing goes back to Onboarding. The save is synchronous: the button has no pending
  * look. When the save fails, the app goes on and shows Onboarding again on the next launch.
  */
@@ -61,7 +61,7 @@ export function OnboardingScreen({
           size="big"
           onPress={() => {
             onboardingStore.setDone();
-            navigation.replace(routes.TABS);
+            replaceWithTabs(navigation);
           }}
         >
           <ButtonText>Start exploring</ButtonText>
@@ -72,4 +72,36 @@ export function OnboardingScreen({
       </View>
     </View>
   );
+}
+
+/**
+ * Seconds between the push of the tabs and the removal of Onboarding: longer than the push
+ * transition of both platforms. The stack does not report the end of a transition.
+ */
+const REMOVE_ONBOARDING_DELAY = 1;
+
+/**
+ * Replaces Onboarding with the tabs, in two steps: it pushes the tabs, then removes Onboarding
+ * from under them once the transition has ended.
+ *
+ * `navigation.replace` does both in one update. On iOS, the stack then removes its only screen
+ * and adds the new one while it is on screen, and freezes on Onboarding (#177).
+ */
+function replaceWithTabs(
+  navigation: RootScreenProps<typeof routes.ONBOARDING>['navigation'],
+) {
+  navigation.push(routes.TABS);
+  setTimeout(() => {
+    navigation.dispatch((state) => {
+      const kept = state.routes.filter(
+        (route) => route.name !== routes.ONBOARDING,
+      );
+      // Nothing above Onboarding: the user went back during the transition. Keep the stack.
+      const next = kept.length === 0 ? state.routes : kept;
+      return {
+        type: 'RESET',
+        payload: { ...state, routes: next, index: next.length - 1 },
+      };
+    });
+  }, REMOVE_ONBOARDING_DELAY * 1000);
 }
