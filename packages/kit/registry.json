@@ -8,8 +8,14 @@
       "title": "Theme",
       "description": "Design tokens every component reads (colors in light and dark, typography, spacing, radius, sizes, opacity, motion), and the types shared by kit items.",
       "files": [
-        { "path": "theme/theme.ts", "type": "theme" },
-        { "path": "theme/types.ts", "type": "theme" }
+        {
+          "path": "theme/theme.ts",
+          "type": "theme"
+        },
+        {
+          "path": "theme/types.ts",
+          "type": "theme"
+        }
       ],
       "dependencies": [],
       "registryDependencies": []
@@ -19,7 +25,12 @@
       "type": "component",
       "title": "Pressable",
       "description": "Base for anything tappable: press feedback and disabled state.",
-      "files": [{ "path": "components/pressable.tsx", "type": "component" }],
+      "files": [
+        {
+          "path": "components/pressable.tsx",
+          "type": "component"
+        }
+      ],
       "dependencies": [],
       "registryDependencies": []
     },
@@ -28,7 +39,12 @@
       "type": "component",
       "title": "BaseText",
       "description": "Typography base: font size, line height, weight and color from the theme tokens.",
-      "files": [{ "path": "components/base-text.tsx", "type": "component" }],
+      "files": [
+        {
+          "path": "components/base-text.tsx",
+          "type": "component"
+        }
+      ],
       "dependencies": [],
       "registryDependencies": []
     },
@@ -37,7 +53,12 @@
       "type": "component",
       "title": "Icon",
       "description": "Icon from an image, or an SF Symbol on iOS.",
-      "files": [{ "path": "components/icon.tsx", "type": "component" }],
+      "files": [
+        {
+          "path": "components/icon.tsx",
+          "type": "component"
+        }
+      ],
       "dependencies": [],
       "registryDependencies": []
     },
@@ -46,7 +67,12 @@
       "type": "component",
       "title": "Title",
       "description": "Headings in three sizes.",
-      "files": [{ "path": "components/title.tsx", "type": "component" }],
+      "files": [
+        {
+          "path": "components/title.tsx",
+          "type": "component"
+        }
+      ],
       "dependencies": [],
       "registryDependencies": ["base-text"]
     },
@@ -55,7 +81,12 @@
       "type": "component",
       "title": "Text",
       "description": "Body text: body, strong, secondary and caption.",
-      "files": [{ "path": "components/text.tsx", "type": "component" }],
+      "files": [
+        {
+          "path": "components/text.tsx",
+          "type": "component"
+        }
+      ],
       "dependencies": [],
       "registryDependencies": ["base-text"]
     },
@@ -64,7 +95,12 @@
       "type": "component",
       "title": "IconButton",
       "description": "Tappable icon, with an optional round background.",
-      "files": [{ "path": "components/icon-button.tsx", "type": "component" }],
+      "files": [
+        {
+          "path": "components/icon-button.tsx",
+          "type": "component"
+        }
+      ],
       "dependencies": [],
       "registryDependencies": ["pressable", "icon"]
     },
@@ -73,7 +109,12 @@
       "type": "component",
       "title": "Button",
       "description": "Action button with variants, colors and sizes. Composed of ButtonText, ButtonIcon and ButtonSpinner.",
-      "files": [{ "path": "components/button.tsx", "type": "component" }],
+      "files": [
+        {
+          "path": "components/button.tsx",
+          "type": "component"
+        }
+      ],
       "dependencies": [],
       "registryDependencies": ["pressable", "icon"]
     },
@@ -81,17 +122,27 @@
       "name": "chip",
       "type": "component",
       "title": "Chip",
-      "description": "Compact tag, filter or selectable option.",
-      "files": [{ "path": "components/chip.tsx", "type": "component" }],
-      "dependencies": [],
-      "registryDependencies": ["pressable", "text"]
+      "description": "Compact tag, filter or selectable option, with an optional remove action.",
+      "files": [
+        {
+          "path": "components/chip.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": ["nitro-ui-core@0.5.0"],
+      "registryDependencies": ["pressable", "text", "icon"]
     },
     {
       "name": "chip-group",
       "type": "component",
       "title": "ChipGroup",
-      "description": "Single-choice group of chips.",
-      "files": [{ "path": "components/chip-group.tsx", "type": "component" }],
+      "description": "Single-choice group of chips. With `deselectable`, the choice can be cleared.",
+      "files": [
+        {
+          "path": "components/chip-group.tsx",
+          "type": "component"
+        }
+      ],
       "dependencies": [],
       "registryDependencies": ["chip"]
     },
@@ -100,7 +151,12 @@
       "type": "component",
       "title": "Item",
       "description": "Composable list row: media, title, description and actions, grouped in ItemGroup.",
-      "files": [{ "path": "components/item.tsx", "type": "component" }],
+      "files": [
+        {
+          "path": "components/item.tsx",
+          "type": "component"
+        }
+      ],
       "dependencies": [],
       "registryDependencies": ["pressable", "text"]
     },
@@ -109,16 +165,26 @@
       "type": "component",
       "title": "Input",
       "description": "Text field with a placeholder and an error message.",
-      "files": [{ "path": "components/input.tsx", "type": "component" }],
+      "files": [
+        {
+          "path": "components/input.tsx",
+          "type": "component"
+        }
+      ],
       "dependencies": [],
-      "registryDependencies": []
+      "registryDependencies": ["pressable", "text"]
     },
     {
       "name": "app-bar",
       "type": "component",
       "title": "AppBar",
       "description": "Top bar with a back button, a title and actions.",
-      "files": [{ "path": "components/app-bar.tsx", "type": "component" }],
+      "files": [
+        {
+          "path": "components/app-bar.tsx",
+          "type": "component"
+        }
+      ],
       "dependencies": ["nitro-ui-core@0.5.0", "nitro-ui-navigation@0.5.0"],
       "registryDependencies": ["title", "icon-button"]
     },
@@ -127,9 +193,84 @@
       "type": "component",
       "title": "Skeleton",
       "description": "Loading placeholder that pulses.",
-      "files": [{ "path": "components/skeleton.tsx", "type": "component" }],
+      "files": [
+        {
+          "path": "components/skeleton.tsx",
+          "type": "component"
+        }
+      ],
       "dependencies": [],
       "registryDependencies": []
+    },
+    {
+      "name": "section-header",
+      "type": "component",
+      "title": "SectionHeader",
+      "description": "Section title with an optional description and a trailing action. Composed of SectionHeaderContent, SectionHeaderTitle, SectionHeaderDescription and SectionHeaderAction.",
+      "files": [
+        {
+          "path": "components/section-header.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": ["title", "text"]
+    },
+    {
+      "name": "card",
+      "type": "component",
+      "title": "Card",
+      "description": "Vertical tile: media with an optional overlay, then a title and descriptions. Composed of CardMedia, CardOverlay, CardContent, CardTitle and CardDescription.",
+      "files": [
+        {
+          "path": "components/card.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": ["pressable", "text"]
+    },
+    {
+      "name": "empty-state",
+      "type": "component",
+      "title": "EmptyState",
+      "description": "Centered block for an empty or failed view: media, title, description and actions. Composed of EmptyStateMedia, EmptyStateTitle, EmptyStateDescription and EmptyStateActions.",
+      "files": [
+        {
+          "path": "components/empty-state.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": ["title", "text"]
+    },
+    {
+      "name": "avatar",
+      "type": "component",
+      "title": "Avatar",
+      "description": "Round picture of a person, with a text fallback such as initials.",
+      "files": [
+        {
+          "path": "components/avatar.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": ["base-text"]
+    },
+    {
+      "name": "segmented-control",
+      "type": "component",
+      "title": "SegmentedControl",
+      "description": "Single choice among a few options, as equal segments in one track.",
+      "files": [
+        {
+          "path": "components/segmented-control.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": ["pressable", "text"]
     }
   ]
 }

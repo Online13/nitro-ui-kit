@@ -4,6 +4,7 @@ import {
   cssFontWeight,
   motion,
   radius,
+  radiusControl,
   sizes,
   spacing,
   typography,
@@ -118,16 +119,21 @@ export function SpacingScale() {
   );
 }
 
-/** Each radius, on a square of 64, and `radius.full` on a square of `sizes.hitTarget`. */
+/**
+ * Each radius, on a square of 64, `radius.full` on a square of `sizes.hitTarget`, and
+ * `radius.control` on a control as high as `sizes.hitTarget`.
+ */
 export function RadiusScale() {
   const entries = Object.entries(radius);
   const full = sizes.hitTarget;
+  const control = sizes.hitTarget;
   if (asMarkdown())
     return markdownTable(
       ['Key', 'Value'],
       [
         ...entries.map(([key, value]) => [`\`${key}\``, String(value)]),
         ['`full(size)`', '`size / 2`'],
+        ['`control(height)`', String(radiusControl)],
       ],
     );
 
@@ -152,12 +158,20 @@ export function RadiusScale() {
           <Label>full({full})</Label>
           <Value>{full / 2}</Value>
         </div>
+        <div className="flex flex-col items-center gap-2">
+          <div
+            className="w-24 border-2 border-fd-primary bg-fd-muted"
+            style={{ height: control, borderRadius: radiusControl }}
+          />
+          <Label>control({control})</Label>
+          <Value>{radiusControl}</Value>
+        </div>
       </div>
     </Frame>
   );
 }
 
-/** `hitTarget` and `icon` as squares, `hairline` as a line, at their size. */
+/** `hitTarget` and `icon` as squares, `hairline` as a line, `avatar` as a circle, at their size. */
 export function SizesScale() {
   if (asMarkdown())
     return markdownTable(
@@ -196,6 +210,14 @@ export function SizesScale() {
           </div>
           <Label>hairline</Label>
           <Value>{sizes.hairline}</Value>
+        </div>
+        <div className="flex flex-col items-center gap-2">
+          <div
+            className="rounded-full bg-fd-primary"
+            style={{ width: sizes.avatar, height: sizes.avatar }}
+          />
+          <Label>avatar</Label>
+          <Value>{sizes.avatar}</Value>
         </div>
       </div>
     </Frame>

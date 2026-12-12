@@ -1,6 +1,6 @@
 ---
 title: Input
-description: Text field with a placeholder and an error message. No label.
+description: Text field with a placeholder, an error message and an optional leading slot. No label.
 ---
 
 <PhonePreview frame="none">
@@ -42,7 +42,7 @@ description: Text field with a placeholder and an error message. No label.
 npx nui-kit add input
 ```
 
-Also copies: no other kit item.
+Also copies: `pressable`, `text`, `base-text`.
 
 ## Usage
 
@@ -89,6 +89,36 @@ export function PinField() {
 ```
 
 The text and placeholder colors are the platform defaults: NitroUI `TextInput` has no prop for them.
+
+`variant` sets the look of the field. The error look draws a `destructive` border in both.
+
+| `variant` | Fill      | Border without an error       |
+| --------- | --------- | ----------------------------- |
+| `filled`  | `muted`   | `sizes.hairline`, in `muted`  |
+| `outline` | `surface` | `sizes.hairline`, in `border` |
+
+The field row is 48 points high (`sizes.hitTarget + spacing.xs`), with `spacing.md` horizontal padding. Its corners are `radius.control(48)`, with the `continuous` curve: 12 in the kit theme. Return `height / 2` from `radius.control` in your theme to make the field a pill. See [Radius](/docs/foundations/radius). The field has no focused look: NitroUI `TextInput` has no focus event.
+
+`leading` puts content before the text, in the field row, with a `spacing.sm` gap: an `Icon` or a `Text`.
+
+```tsx
+<Input
+  value={query}
+  onChangeText={setQuery}
+  placeholder="Title or author"
+  leading={<Icon source={icons.search} />}
+/>
+```
+
+With `onPress`, the field does not edit: it shows `value`, or the placeholder, and a press calls `onPress`. It draws the same row in a `Pressable`, with a kit `Text` in place of the native field: `body` size, on one line, the value in `primary` and the placeholder in `secondary`. The types allow `onPress` or `onChangeText`, not both.
+
+```tsx
+<Input
+  onPress={openSearch}
+  placeholder="Title or author"
+  leading={<Icon source={icons.search} />}
+/>
+```
 
 ## Use cases
 
@@ -205,9 +235,206 @@ function GoalForm({ onSave }: { onSave: (books: number) => void }) {
 }
 ```
 
-### Remove the focus with `ref`
+### Leading icon
 
-`ref` gives an `InputHandle`. Its `blur()` removes the focus from the field. Here, pressing Search removes the focus, then runs the search.
+`leading` puts an `Icon` before the text, to show what the field is for. Here, a search icon.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+    <span className="kit-app-bar-title kit-type-heading">Search</span>
+  </div>
+  <div className="kit-body">
+    <div className="kit-input">
+      <div className="kit-input-field">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+          </svg>
+        </span>
+        <span className="kit-input-text kit-type-body">herbert</span>
+      </div>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <span className="kit-item-image" data-cover="4" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">Dune</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Frank Herbert
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <span className="kit-item-image" data-cover="2" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">Dune Messiah</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Frank Herbert
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <span className="kit-item-image" data-cover="3" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">Children of Dune</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Frank Herbert
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function SearchField() {
+  const [query, setQuery] = useState('');
+  return (
+    <Input
+      value={query}
+      onChangeText={setQuery}
+      placeholder="Title or author"
+      leading={<Icon source={icons.search} />}
+    />
+  );
+}
+```
+
+### Outline look
+
+`variant="outline"` draws the field on `surface`, with a `border` border, where the `muted` fill would not stand out. Here, two year fields in a filter sheet, each with a `Text` label in `leading`.
+
+<PhonePreview view="bottom">
+  <div className="kit-body" data-safe-area="bottom" data-gap="lg">
+    <span className="kit-type-title">Filters</span>
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-heading">Published</span>
+      <div className="kit-row">
+        <div className="kit-input kit-grow" data-variant="outline">
+          <div className="kit-input-field">
+            <span className="kit-type-secondary" data-text-color="secondary">
+              From
+            </span>
+            <span className="kit-input-text kit-type-body">1950</span>
+          </div>
+        </div>
+        <div className="kit-input kit-grow" data-variant="outline">
+          <div className="kit-input-field">
+            <span className="kit-type-secondary" data-text-color="secondary">
+              To
+            </span>
+            <span className="kit-input-text kit-type-body">1980</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span className="kit-button" data-size="big">
+      <span>Show results</span>
+    </span>
+  </div>
+</PhonePreview>
+
+```tsx
+function YearRange() {
+  const [from, setFrom] = useState('1950');
+  const [to, setTo] = useState('1980');
+  // The kit has no numeric keyboard: keep the digits only.
+  const year = (text: string) => text.replace(/\D/g, '').slice(0, 4);
+  return (
+    <View layout={{ flexDirection: 'row', gap: spacing.sm }}>
+      <View layout={{ flex: 1 }}>
+        <Input
+          variant="outline"
+          value={from}
+          onChangeText={(text) => setFrom(year(text))}
+          leading={<Text variant="secondary">From</Text>}
+        />
+      </View>
+      <View layout={{ flex: 1 }}>
+        <Input
+          variant="outline"
+          value={to}
+          onChangeText={(text) => setTo(year(text))}
+          leading={<Text variant="secondary">To</Text>}
+        />
+      </View>
+    </View>
+  );
+}
+```
+
+### Field that opens a screen
+
+With `onPress`, the field only opens something else, for example the search screen, where the user types. It has the press feedback of `Pressable`, and does not open the keyboard.
+
+<PhonePreview>
+  <div className="kit-body" data-gap="lg">
+    <span className="kit-type-large-title">Discover</span>
+    <div className="kit-input">
+      <div className="kit-input-field" data-pressable>
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+          </svg>
+        </span>
+        <span
+          className="kit-input-text kit-type-body"
+          data-text-color="secondary"
+        >
+          Title or author
+        </span>
+      </div>
+    </div>
+    <div className="kit-stack" data-gap="xs">
+      <span className="kit-type-heading">New this week</span>
+      <div className="kit-item-group">
+        <div className="kit-item">
+          <div className="kit-item-media" data-variant="image">
+            <span className="kit-item-image" data-cover="4" />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">
+              The Left Hand of Darkness
+            </span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Ursula K. Le Guin
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function DiscoverHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
+  return (
+    <View layout={{ gap: spacing.lg }}>
+      <Title size="large">Discover</Title>
+      <Input
+        onPress={onOpenSearch}
+        placeholder="Title or author"
+        leading={<Icon source={icons.search} />}
+      />
+    </View>
+  );
+}
+```
+
+### Focus and blur with `ref`
+
+`ref` gives an `InputHandle`. `focus()` gives the focus to the field and opens the keyboard. `blur()` removes the focus. Here, the search screen gives the focus to the field when it opens, so the user can type at once. Pressing Search removes the focus, then runs the search.
 
 <PhonePreview>
   <div className="kit-app-bar">
@@ -243,7 +470,7 @@ function GoalForm({ onSave }: { onSave: (books: number) => void }) {
 </PhonePreview>
 
 ```tsx
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { View } from 'nitro-ui-renderer';
 import { Button, ButtonText } from '../components/ui/button';
 import { Input, type InputHandle } from '../components/ui/input';
@@ -256,6 +483,9 @@ export function SearchForm({
 }) {
   const field = useRef<InputHandle>(null);
   const [query, setQuery] = useState('');
+  useEffect(() => {
+    field.current?.focus();
+  }, []);
   const search = () => {
     field.current?.blur();
     onSearch(query);
@@ -278,17 +508,24 @@ export function SearchForm({
 
 ## Props
 
-| Prop           | Type                     | Default  | Description                                                                                                          |
-| -------------- | ------------------------ | -------- | -------------------------------------------------------------------------------------------------------------------- |
-| `value`        | `string`                 | Required | The text of the field.                                                                                               |
-| `onChangeText` | `(text: string) => void` | Required | Called with the new text on each change.                                                                             |
-| `placeholder`  | `string`                 | None     | Shown when the field is empty.                                                                                       |
-| `error`        | `string`                 | None     | Shown under the field in `caption` `destructive`, with a `destructive` border on the field. `''` counts as no error. |
-| `ref`          | `Ref<InputHandle>`       | None     | Gives `blur()`, which removes the focus from the field.                                                              |
+`InputProps` is `InputBaseProps & (InputEditableProps | InputPressableProps)`. An editable field, the default, needs `value` and `onChangeText`. A press-only field needs `onPress`, and takes no `onChangeText`.
 
-`InputHandle` is `{ blur: () => void }`.
+| Prop           | Type                     | Default                    | Description                                                                                                          |
+| -------------- | ------------------------ | -------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `value`        | `string`                 | Required without `onPress` | The text of the field. With `onPress`, the text shown in place of the placeholder.                                   |
+| `onChangeText` | `(text: string) => void` | Required without `onPress` | Called with the new text on each change.                                                                             |
+| `onPress`      | `() => void`             | None                       | Set: the field does not edit. It shows `value` or the placeholder, and a press calls `onPress`.                      |
+| `placeholder`  | `string`                 | None                       | Shown when the field is empty.                                                                                       |
+| `error`        | `string`                 | None                       | Shown under the field in `caption` `destructive`, with a `destructive` border on the field. `''` counts as no error. |
+| `leading`      | `ReactNode`              | None                       | Content before the text, in the field row: an `Icon`, a `Text`.                                                      |
+| `variant`      | `'filled' \| 'outline'`  | `'filled'`                 | `filled`: `muted` fill and border. `outline`: `surface` fill, `border` border.                                       |
+| `ref`          | `Ref<InputHandle>`       | None                       | Gives `blur()` and `focus()`.                                                                                        |
+
+`InputHandle` is `{ blur: () => void; focus: () => void }`. `blur()` removes the focus from the field. `focus()` gives the focus to the field and opens the keyboard. Both do nothing on a press-only field.
 
 ## Related
 
 - [Button](/docs/components/button)
 - [ChipGroup](/docs/components/chip-group)
+- [Icon](/docs/components/icon): a `leading` icon.
+- [Pressable](/docs/components/pressable): the press handling of a press-only field.

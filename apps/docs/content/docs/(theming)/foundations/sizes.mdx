@@ -1,6 +1,6 @@
 ---
 title: Sizes
-description: Tappable size, icon size and the border width.
+description: Tappable size, icon size, the border width and the large avatar size.
 ---
 
 `sizes` holds the sizes that are not spacing, in points. The values are the same in light and dark.
@@ -8,6 +8,7 @@ description: Tappable size, icon size and the border width.
 - `hitTarget` is the smallest size a tappable element should have.
 - `icon` is the default size of an `Icon`.
 - `hairline` is the width of borders and separators.
+- `avatar` is the diameter of a `large` `Avatar`.
 
 <SizesScale />
 
@@ -19,6 +20,8 @@ const sizes = {
   icon: 24,
   /** Borders and separators. */
   hairline: 1,
+  /** Diameter of a `large` Avatar. A `normal` Avatar uses `hitTarget`. */
+  avatar: 96,
 };
 ```
 
@@ -33,8 +36,9 @@ const sizes = {
 
 ## Used by
 
-| Key         | Components                                                                                                                |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `hitTarget` | `IconButton` size. `Button` heights. `ItemMedia` `icon` and `image` sizes. `Input` field height. `AppBar` minimum height. |
-| `icon`      | `Icon` default size. `ButtonIcon` sizes, and the width of `ButtonSpinner`.                                                |
-| `hairline`  | `Button` `contained` border. `Chip` border. `ItemGroup` border and separators. `Input` field border.                      |
+| Key         | Components                                                                                                                                                                                                                                                                                    |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `hitTarget` | `IconButton` squares: `normal` is `hitTarget`, `small` and `big` are built from it. `Button` heights, and the minimum height of `variant="link"`. `ItemMedia` `icon` and `image` sizes. `Input` field height. `AppBar` minimum height. `SegmentedControl` height. `Avatar` `normal` diameter. |
+| `icon`      | `Icon` default size. `ButtonIcon` sizes, and the width of `ButtonSpinner`. `IconButton` icon sizes. `Chip` close icon.                                                                                                                                                                        |
+| `hairline`  | `Button` `contained` border. `Chip` border. `ItemGroup` border and separators. `Input` field border.                                                                                                                                                                                          |
+| `avatar`    | `Avatar` `large` diameter.                                                                                                                                                                                                                                                                    |

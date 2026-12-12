@@ -1,0 +1,17 @@
+<!-- The Shelfmark mark (src/assets/logo.svg, 112 x 112), scaled to the 66 dp safe zone of the adaptive icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+  <group
+      android:scaleX="0.72"
+      android:scaleY="0.72"
+      android:translateX="12.42"
+      android:translateY="13.32">
+    <path android:fillColor="#FFFFFF" android:pathData="M30,28H39A2,2 0,0 1,41 30V78.5H28V30A2,2 0,0 1,30 28Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M46.5,38.5H55A2,2 0,0 1,57 40.5V78.5H44.5V40.5A2,2 0,0 1,46.5 38.5Z" />
+    <path android:fillColor="#F2D64E" android:pathData="M73,35L84.5,37.5L75,78.5L62.5,77.5Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M25.5,78H86.5A3.5,3.5 0,0 1,86.5 85H25.5A3.5,3.5 0,0 1,25.5 78Z" />
+  </group>
+</vector>

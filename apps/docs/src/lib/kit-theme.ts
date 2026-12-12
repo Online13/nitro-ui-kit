@@ -67,14 +67,16 @@ export const colorTokens: ColorToken[] = [
     role: 'Screen background.',
     light: 'white',
     dark: 'black',
-    usedBy: '`BaseText` `inverse` color: selected `Chip` label.',
+    usedBy:
+      '`BaseText` `inverse` color: selected `Chip` label. Close icon of a selected `Chip`.',
   },
   {
     name: 'surface',
     role: 'Cards and sheets on the background.',
     light: 'gray[50]',
     dark: 'gray[900]',
-    usedBy: 'No component of the first set. App screens.',
+    usedBy:
+      '`Input` `variant="outline"` fill. `Chip` `variant="filled"` background when not selected. App screens.',
   },
   {
     name: 'text',
@@ -82,14 +84,15 @@ export const colorTokens: ColorToken[] = [
     light: 'black',
     dark: 'white',
     usedBy:
-      '`BaseText` `primary` color: `Title`, `Text`, `ItemTitle`, unselected `Chip` label. `Icon` default color. Selected `Chip` background and border.',
+      '`BaseText` `primary` color: `Title`, `Text`, `ItemTitle`, unselected `Chip` label. `Icon` default color. Selected `Chip` background and border. Close icon of an unselected `Chip`.',
   },
   {
     name: 'border',
     role: 'Borders and separators.',
     light: 'gray[200]',
     dark: 'gray[800]',
-    usedBy: 'Unselected `Chip` border. `ItemGroup` border and separators.',
+    usedBy:
+      'Unselected `Chip` border. `Input` `variant="outline"` border without an error. `ItemGroup` border and separators.',
   },
   {
     name: 'primary',
@@ -97,7 +100,7 @@ export const colorTokens: ColorToken[] = [
     light: 'gray[900]',
     dark: 'white',
     usedBy:
-      '`Button` `color="primary"`: `fill` background, `contained` border and content, `ghost` content.',
+      '`Button` `color="primary"`: `fill` background, `contained` border and content, `ghost` and `link` content.',
   },
   {
     name: 'onPrimary',
@@ -112,7 +115,7 @@ export const colorTokens: ColorToken[] = [
     light: 'gray[700]',
     dark: 'gray[400]',
     usedBy:
-      '`Button` `color="secondary"`: `fill` background, `contained` border and content, `ghost` content.',
+      '`Button` `color="secondary"`: `fill` background, `contained` border and content, `ghost` and `link` content.',
   },
   {
     name: 'onSecondary',
@@ -127,7 +130,7 @@ export const colorTokens: ColorToken[] = [
     light: 'gray[100]',
     dark: 'gray[850]',
     usedBy:
-      '`Skeleton`. `Input` field, and its border without an error. Pressed `Item`. `ItemMedia` `variant="icon"`.',
+      '`Skeleton`. `Input` `variant="filled"` field, and its border without an error. Pressed `Item`. `ItemMedia` `variant="icon"`.',
   },
   {
     name: 'onMuted',
@@ -142,14 +145,15 @@ export const colorTokens: ColorToken[] = [
     role: 'Links and highlights.',
     light: 'blue[500]',
     dark: 'blue[400]',
-    usedBy: '`BaseText` `accent` color.',
+    usedBy:
+      '`BaseText` `accent` color. `Button` `color="accent"`: `fill` background, `contained` border and content, `ghost` and `link` content.',
   },
   {
     name: 'onAccent',
     role: 'Text and icons on `accent`.',
     light: 'white',
     dark: 'white',
-    usedBy: '`BaseText` `onAccent` color.',
+    usedBy: '`BaseText` `onAccent` color. `Button` `fill` `accent` content.',
   },
   {
     name: 'destructive',
@@ -157,7 +161,7 @@ export const colorTokens: ColorToken[] = [
     light: 'red[500]',
     dark: 'red[400]',
     usedBy:
-      '`Button` `color="destructive"`: `fill` background, `contained` border and content, `ghost` content. `Input` error border and message.',
+      '`Button` `color="destructive"`: `fill` background, `contained` border and content, `ghost` and `link` content. `Input` error border and message.',
   },
   {
     name: 'onDestructive',
@@ -215,17 +219,24 @@ export const spacing: Record<string, number> = {
   screen: 16,
 };
 
-/** Without `full`, a function (`size / 2`) that `RadiusScale` draws on its own. */
+/**
+ * Without `full` and `control`, the functions of `radius`, which `RadiusScale` draws on its own:
+ * `full(size)` returns `size / 2`, `control(height)` returns `radiusControl`.
+ */
 export const radius: Record<string, number> = {
   sm: 12,
   md: 16,
   lg: 20,
 };
 
+/** What the kit `radius.control(height)` returns, for every height: the corner of the controls. */
+export const radiusControl = 12;
+
 export const sizes = {
   hitTarget: 44,
   icon: 24,
   hairline: 1,
+  avatar: 96,
 };
 
 export const opacity = {
