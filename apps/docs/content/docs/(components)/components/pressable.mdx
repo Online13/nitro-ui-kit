@@ -70,7 +70,12 @@ import { Pressable } from '../components/ui/pressable';
 </Pressable>
 ```
 
-`onPress` is called when the finger lifts. On iOS, a press that has begun ends wherever the finger lifts, so `onPress` is called even after the finger moves outside the view. On Android, moving more than 10 points cancels the press, and `onPress` is not called. In both cases, `onPressedChange` is called with `false`.
+`onPress` is called when the finger lifts without having moved. A finger that moves more than about 10 points cancels the press: `onPress` is not called, and `onPressedChange` is called with `false`.
+
+The two platforms differ on the pressed state:
+
+- **iOS**: the pressed state shows after the finger has stayed down 0.15 seconds, so it does not flash at the start of a scroll. A tap shorter than that shows it for `motion.press` seconds. When the finger moves, at once or after a pause, the list or scroll view around the `Pressable` scrolls.
+- **Android**: the pressed state shows on touch down.
 
 ## Use cases
 
@@ -361,11 +366,11 @@ function FormatCard({
 
 | Prop                 | Type                         | Default                      | Description                                                                      |
 | -------------------- | ---------------------------- | ---------------------------- | -------------------------------------------------------------------------------- |
-| `onPress`            | `() => void`                 |                              | Called when the finger lifts, if the press was not cancelled.                    |
+| `onPress`            | `() => void`                 |                              | Called when the finger lifts, if it has not moved.                               |
 | `onPressedChange`    | `(pressed: boolean) => void` |                              | Called with `true` on press-in, and `false` when the press ends or is cancelled. |
 | `disabled`           | `boolean`                    | `false`                      | Stops handling presses. No disabled look.                                        |
 | `pressScale`         | `number`                     | `motion.pressScale` (`0.95`) | Scale of the view while pressed. `1` turns the scale off.                        |
-| `gestureRecognizers` | `GestureRecognizer[]`        |                              | Other recognizers of the view. They are added after the press recognizer.        |
+| `gestureRecognizers` | `GestureRecognizer[]`        |                              | Other recognizers of the view. They are added after the press recognizers.       |
 
 ## Related
 
