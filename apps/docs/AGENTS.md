@@ -92,6 +92,8 @@ import { <Component> } from '../components/ui/<name>';
 - **Props**: a Markdown table written by hand, with `Prop`, `Type`, `Default` and `Description` columns. Escape `|` in types as `\|`.
 - **Related**: the components it is built on or often used with.
 
+A picture in a preview is a real image, not a flat color or a gradient: use the public domain book covers of `public/covers` (`<img src="/covers/<name>.jpg" alt="" />`), copied from the demo app.
+
 ## Preview CSS
 
 `src/styles/preview.css` has the frame and the classes every component shares. `PhonePreview` sets the kit theme as CSS variables on the preview root, for the scheme of its toggle (`src/components/preview/variables.ts`):

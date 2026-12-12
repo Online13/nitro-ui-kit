@@ -2675,7 +2675,8 @@
  * width comes from the parent. `data-pressable` is a `Card` with `onPress`: while pressed, it
  * scales to `motion.pressScale` in `motion.press`. `kit-card-media` clips its content and has no
  * corner by default: `data-ratio` stands for `layout={{ aspectRatio }}` and `data-radius="sm"`
- * for `style={{ cornerRadius: radius.sm }}`. The picture in it is a `kit-item-image`.
+ * for `style={{ cornerRadius: radius.sm }}`. The picture in it is a `kit-card-image`, a cover of
+ * `public/covers`.
  * `kit-card-overlay` sits in a corner of the media, `bottom-end` by default, at `spacing.sm`
  * from the two edges. In `kit-card-content`, `data-lines="1"` stands for `numberOfLines={1}`.
  */
@@ -2697,16 +2698,16 @@
   position: relative;
   overflow: hidden;
 }
-/* The picture fills the frame, whatever sets the frame size. */
-.kit-card-media > .kit-item-image {
+/* The picture: an `Image` with `resizeMode="cover"` that fills the frame. */
+.kit-card-image {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .kit-card-media[data-ratio='2:3'] {
   aspect-ratio: 2 / 3;
-}
-.kit-card-media[data-ratio='1:1'] {
-  aspect-ratio: 1;
 }
 .kit-card-media[data-ratio='5:2'] {
   aspect-ratio: 5 / 2;
@@ -2764,11 +2765,6 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--kit-spacing-lg) var(--kit-spacing-md);
-}
-
-/* `data-columns="2"`: two columns. */
-.kit-card-grid[data-columns='2'] {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 /* A carousel of the app: cards 104 wide in a row that runs past the screen edge. */
