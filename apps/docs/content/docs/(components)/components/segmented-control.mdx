@@ -1,0 +1,212 @@
+---
+title: SegmentedControl
+description: A single choice among a few options, shown as equal segments in one track.
+---
+
+<PhonePreview frame="none">
+  <div className="kit-body" data-align="center">
+    <div className="kit-touch-area kit-segmented-control-demo">
+      <div className="kit-segmented-control">
+        <span className="kit-segment" data-selected data-demo-segment="1">
+          <span>Relevance</span>
+        </span>
+        <span className="kit-segment" data-demo-segment="2">
+          <span>Date</span>
+        </span>
+        <span className="kit-segment" data-demo-segment="3">
+          <span>Rating</span>
+        </span>
+      </div>
+      <span className="kit-touch" aria-hidden="true" />
+    </div>
+  </div>
+</PhonePreview>
+
+The track stretches to the width of its parent. The segments share that width equally, whatever the length of their labels. The selected segment draws a pill in the `background` color behind its label, on the `muted` track.
+
+Pressing a segment calls `onChange` with its value. Pressing the selected segment does nothing. The selection changes without animation: the pill does not slide.
+
+A label stays on one line: a label too long for its segment is truncated. The control has no disabled state.
+
+The track is 52 points high (`sizes.hitTarget` plus a `spacing.xs` inset on each side), as a `big` `Button`. Its corners and those of the pill come from `radius.control`.
+
+## Installation
+
+```npm
+npx nui-kit add segmented-control
+```
+
+Also copies: `pressable`, `text`, `base-text`.
+
+## Usage
+
+```tsx
+import { SegmentedControl } from '../components/ui/segmented-control';
+```
+
+The component is controlled: keep the value in a state and update it in `onChange`. Declare the options `as const`, so `value` and `onChange` are typed with the option values.
+
+```tsx
+const sortOptions = [
+  { value: 'relevance', label: 'Relevance' },
+  { value: 'date', label: 'Date' },
+  { value: 'rating', label: 'Rating' },
+] as const;
+
+type Sort = (typeof sortOptions)[number]['value'];
+
+export function SortControl() {
+  const [sort, setSort] = useState<Sort>('relevance');
+  return (
+    <SegmentedControl options={sortOptions} value={sort} onChange={setSort} />
+  );
+}
+```
+
+## Use cases
+
+### Sort order of a list
+
+A sort has a few options and one of them always applies. The control shows them all at once, with the current one marked.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+    <span className="kit-app-bar-title kit-type-title">Filters and sort</span>
+  </div>
+  <div className="kit-body" data-gap="xl">
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-body-strong">Sort by</span>
+      <div className="kit-segmented-control">
+        <span className="kit-segment" data-selected>
+          <span>Relevance</span>
+        </span>
+        <span className="kit-segment">
+          <span>Date</span>
+        </span>
+        <span className="kit-segment">
+          <span>Rating</span>
+        </span>
+      </div>
+    </div>
+    <div className="kit-stack" data-gap="sm">
+      <span className="kit-type-body-strong">Subject</span>
+      <div className="kit-row" data-gap="sm" data-wrap>
+        <span className="kit-chip" data-selected>
+          <span className="kit-type-body-strong">Fiction</span>
+        </span>
+        <span className="kit-chip" data-pressable>
+          <span className="kit-type-body-strong">History</span>
+        </span>
+        <span className="kit-chip" data-pressable>
+          <span className="kit-type-body-strong">Poetry</span>
+        </span>
+        <span className="kit-chip" data-pressable>
+          <span className="kit-type-body-strong">Science</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function SortSection({ sort, onSortChange }: SortSectionProps) {
+  return (
+    <View layout={{ gap: spacing.sm }}>
+      <Text variant="strong">Sort by</Text>
+      <SegmentedControl
+        options={sortOptions}
+        value={sort}
+        onChange={onSortChange}
+      />
+    </View>
+  );
+}
+```
+
+### Switch between two views
+
+With two options, the control switches the content under it, as tabs do inside a screen.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Library</span>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-segmented-control">
+      <span className="kit-segment">
+        <span>Books</span>
+      </span>
+      <span className="kit-segment" data-selected>
+        <span>Authors</span>
+      </span>
+    </div>
+    <div className="kit-item-group">
+      <div className="kit-item">
+        <div className="kit-item-media">
+          <span className="kit-avatar">FH</span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Frank Herbert</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            3 books
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media">
+          <span className="kit-avatar">JA</span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Jane Austen</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            2 books
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+const viewOptions = [
+  { value: 'books', label: 'Books' },
+  { value: 'authors', label: 'Authors' },
+] as const;
+
+type LibraryView = (typeof viewOptions)[number]['value'];
+
+export function Library() {
+  const [view, setView] = useState<LibraryView>('books');
+  return (
+    <View layout={{ gap: spacing.lg, paddingHorizontal: spacing.screen }}>
+      <SegmentedControl options={viewOptions} value={view} onChange={setView} />
+      {view === 'books' ? <BookList /> : <AuthorList />}
+    </View>
+  );
+}
+```
+
+## Props
+
+`T` is the type of the option values, a `string`.
+
+| Prop       | Type                                   | Default | Description                                                            |
+| ---------- | -------------------------------------- | ------- | ---------------------------------------------------------------------- |
+| `options`  | `readonly SegmentedControlOption<T>[]` | None    | The segments, in order. Each option is `{ value: T; label: string }`.  |
+| `value`    | `T`                                    | None    | The value of the selected segment.                                     |
+| `onChange` | `(value: T) => void`                   | None    | Called with the value of the pressed segment, when it is not selected. |
+| `layout`   | `ViewProps['layout']`                  | None    | Merged over the track layout: its keys win.                            |
+
+## Related
+
+- [ChipGroup](/docs/components/chip-group)
+- [Pressable](/docs/components/pressable)
+- [Text](/docs/components/text)
+- [Radius](/docs/foundations/radius)

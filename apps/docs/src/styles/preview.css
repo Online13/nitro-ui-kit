@@ -276,6 +276,18 @@
   background: var(--kit-color-border);
 }
 
+/*
+ * A real picture that fills its box, as an `Image` with `resizeMode="cover"`: a book cover of
+ * `public/covers` or a portrait of `public/avatars`. The box (`kit-item-media`, `kit-avatar`)
+ * sets the size and clips the corners.
+ */
+.kit-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* ---------- Typography ---------- */
 
 /* One class per `typography` variant, as `BaseText` `token` sets it. */
@@ -2634,4 +2646,578 @@
 /* Top preview of the Skeleton page: a row with an avatar and a paragraph, 320 wide. */
 .kit-skeleton-demo {
   width: 320px;
+}
+
+/* ---------- SectionHeader ---------- */
+
+/*
+ * `SectionHeader` and its parts: a row that ends on its last text line, with a gap of
+ * `spacing.md`. No padding: the screen sets it. The title is a `kit-type-heading`, the
+ * description a `kit-type-caption` in the `secondary` color. The action holds a `kit-button`.
+ */
+.kit-section-header {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--kit-spacing-md);
+}
+
+.kit-section-header-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--kit-spacing-xxs);
+  min-width: 0;
+}
+
+.kit-section-header-action {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+/* Top preview of the SectionHeader page: two headers in a column, 320 wide. */
+.kit-section-header-demo {
+  width: 320px;
+}
+
+/* ---------- Card ---------- */
+
+/*
+ * `Card` and its parts: a column with a gap of `spacing.sm`, no background and no padding. Its
+ * width comes from the parent. `data-pressable` is a `Card` with `onPress`: while pressed, it
+ * scales to `motion.pressScale` in `motion.press`. `kit-card-media` clips its content and has no
+ * corner by default: `data-ratio` stands for `layout={{ aspectRatio }}` and `data-radius="sm"`
+ * for `style={{ cornerRadius: radius.sm }}`. The picture in it is a `kit-card-image`, a cover of
+ * `public/covers`.
+ * `kit-card-overlay` sits in a corner of the media, `bottom-end` by default, at `spacing.sm`
+ * from the two edges. In `kit-card-content`, `data-lines="1"` stands for `numberOfLines={1}`.
+ */
+.kit-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kit-spacing-sm);
+  min-width: 0;
+}
+
+.kit-card[data-pressable] {
+  transition: transform calc(var(--kit-motion-press) * 1s) ease-out;
+}
+.kit-card[data-pressable]:active {
+  transform: scale(var(--kit-motion-press-scale));
+}
+
+.kit-card-media {
+  position: relative;
+  overflow: hidden;
+}
+/* The picture: an `Image` with `resizeMode="cover"` that fills the frame. */
+.kit-card-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.kit-card-media[data-ratio='2:3'] {
+  aspect-ratio: 2 / 3;
+}
+.kit-card-media[data-ratio='5:2'] {
+  aspect-ratio: 5 / 2;
+}
+.kit-card-media[data-radius='md'] {
+  border-radius: var(--kit-radius-md);
+}
+.kit-card-media[data-radius='sm'] {
+  border-radius: var(--kit-radius-sm);
+}
+
+.kit-card-overlay {
+  position: absolute;
+  right: var(--kit-spacing-sm);
+  bottom: var(--kit-spacing-sm);
+  display: flex;
+}
+.kit-card-overlay[data-position='top-start'] {
+  top: var(--kit-spacing-sm);
+  right: auto;
+  bottom: auto;
+  left: var(--kit-spacing-sm);
+}
+.kit-card-overlay[data-position='top-end'] {
+  top: var(--kit-spacing-sm);
+  bottom: auto;
+}
+.kit-card-overlay[data-position='bottom-start'] {
+  right: auto;
+  left: var(--kit-spacing-sm);
+}
+
+/* A badge of the app in a `CardOverlay`: a caption on a `background` pill. */
+.kit-card-badge {
+  padding: var(--kit-spacing-xxs) var(--kit-spacing-sm);
+  border-radius: var(--kit-radius-sm);
+  background: var(--kit-color-background);
+  color: var(--kit-color-text);
+}
+
+.kit-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kit-spacing-xxs);
+  min-width: 0;
+}
+.kit-card-content > [data-lines='1'] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A grid of the app: three equal columns, with a gap of `spacing.md`. */
+.kit-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--kit-spacing-lg) var(--kit-spacing-md);
+}
+
+/* A carousel of the app: cards 104 wide in a row that runs past the screen edge. */
+.kit-card-carousel {
+  display: flex;
+  gap: var(--kit-spacing-md);
+  margin-right: calc(var(--kit-spacing-screen) * -1);
+  overflow: hidden;
+}
+.kit-card-carousel > .kit-card {
+  flex: none;
+  width: 104px;
+}
+
+/*
+ * Top preview of the Card page: two cards 104 wide, with a gap of `spacing.lg`. A `kit-touch`
+ * taps the first card, then the second, at the center of their media (156 high). The loop lasts
+ * 4 seconds. In seconds: the indicator fades in (0.2 to 0.48), glides onto the first card (to
+ * 1), presses (1.08), releases (1.32), glides onto the second card (1.48 to 2.2), presses
+ * (2.28), releases (2.52) and fades out (2.68 to 3.12). A press scales the card to
+ * `motion.pressScale` in `motion.press` (0.15, 3.75% of the loop), ease-out, and back.
+ */
+.kit-card-demo {
+  --kit-card-demo-loop: 4s;
+  --kit-card-demo-width: 104px;
+  /* Indicator points, from the box: the centers of the two media. */
+  --kit-card-demo-column-1: calc(var(--kit-card-demo-width) / 2);
+  --kit-card-demo-column-2: calc(
+    var(--kit-card-demo-width) * 1.5 + var(--kit-spacing-lg)
+  );
+  --kit-card-demo-row: calc(var(--kit-card-demo-width) * 0.75);
+  display: grid;
+  grid-template-columns: repeat(2, var(--kit-card-demo-width));
+  gap: var(--kit-spacing-lg);
+}
+
+.kit-card-demo [data-demo-press='1'] {
+  animation: kit-card-demo-press var(--kit-card-demo-loop) infinite;
+}
+/* The second card runs the same press 1.2 seconds later. */
+.kit-card-demo [data-demo-press='2'] {
+  animation: kit-card-demo-press var(--kit-card-demo-loop) -2.8s infinite;
+}
+.kit-card-demo > .kit-touch {
+  animation:
+    kit-card-demo-touch var(--kit-card-demo-loop) infinite,
+    kit-card-demo-touch-press var(--kit-card-demo-loop) infinite;
+}
+
+@keyframes kit-card-demo-press {
+  0%,
+  27% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  30.75%,
+  33% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  36.75%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-card-demo-touch {
+  0%,
+  5% {
+    left: calc(100% + 40px);
+    top: calc(var(--kit-card-demo-row) + 16px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  12% {
+    left: calc(100% + 40px);
+    top: calc(var(--kit-card-demo-row) + 16px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  25%,
+  37% {
+    left: var(--kit-card-demo-column-1);
+    top: var(--kit-card-demo-row);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  55%,
+  67% {
+    left: var(--kit-card-demo-column-2);
+    top: var(--kit-card-demo-row);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  78%,
+  100% {
+    left: calc(var(--kit-card-demo-column-2) + 10px);
+    top: calc(var(--kit-card-demo-row) + 14px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-card-demo-touch-press {
+  0%,
+  27% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  30.75%,
+  33% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  36.75%,
+  57% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  60.75%,
+  63% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  66.75%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-card-demo [data-demo-press] {
+    animation: none;
+  }
+}
+
+/* ---------- EmptyState ---------- */
+
+/*
+ * `EmptyState` and its parts: a centered column that fills the free height, with a horizontal
+ * padding of `spacing.xl`. Each part sets its own spacing: `spacing.xxl` under the media,
+ * `spacing.sm` above the description, `spacing.xl` above the actions. The title is a
+ * `kit-type-heading`, the description a `kit-type-secondary` in the `secondary` color. The
+ * media holds a `kit-icon`, the actions hold `kit-button`s, each of its own width.
+ */
+.kit-empty-state {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--kit-spacing-xl);
+  text-align: center;
+}
+
+.kit-empty-state-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--kit-spacing-xxl);
+}
+
+.kit-empty-state-description {
+  margin-top: var(--kit-spacing-sm);
+}
+
+.kit-empty-state-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--kit-spacing-sm);
+  margin-top: var(--kit-spacing-xl);
+}
+
+/* Top preview of the EmptyState page: the block alone, 320 wide. */
+.kit-empty-state-demo {
+  width: 320px;
+}
+
+/* ---------- Avatar ---------- */
+
+/*
+ * `Avatar`: a `muted` circle of `sizes.hitTarget`, with the fallback text centered in
+ * `bodyStrong`, semibold. `data-size="large"`: `sizes.avatar`, with the text in `title`. With a
+ * source, the picture is a `kit-picture` that fills the circle.
+ */
+.kit-avatar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--kit-size-hit-target);
+  height: var(--kit-size-hit-target);
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--kit-color-muted);
+  color: var(--kit-color-text);
+  font-size: var(--kit-type-body-strong-size);
+  line-height: var(--kit-type-body-strong-line);
+  /* `weight="semibold"`. */
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.kit-avatar[data-size='large'] {
+  width: var(--kit-size-avatar);
+  height: var(--kit-size-avatar);
+  font-size: var(--kit-type-title-size);
+  line-height: var(--kit-type-title-line);
+  font-weight: var(--kit-type-title-weight);
+}
+
+/* ---------- SegmentedControl ---------- */
+
+/*
+ * `SegmentedControl`: a `muted` track with an inset of `spacing.xs`, as wide as its parent.
+ * `kit-segment` is a segment: equal widths, `sizes.hitTarget` high, the label in `bodyStrong` on
+ * one line, in a `span`. `data-selected` draws the `background` pill. Corners are
+ * `radius.control(height)`. An unselected segment is a Pressable: while pressed, it scales to
+ * `motion.pressScale` in `motion.press`.
+ */
+.kit-segmented-control {
+  display: flex;
+  padding: var(--kit-spacing-xs);
+  border-radius: var(--kit-radius-control);
+  background: var(--kit-color-muted);
+}
+
+.kit-segment {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: var(--kit-size-hit-target);
+  padding: 0 var(--kit-spacing-sm);
+  border-radius: var(--kit-radius-control);
+  color: var(--kit-color-text);
+  font-size: var(--kit-type-body-strong-size);
+  line-height: var(--kit-type-body-strong-line);
+  font-weight: var(--kit-type-body-strong-weight);
+  transition: transform calc(var(--kit-motion-press) * 1s) ease-out;
+}
+.kit-segment > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kit-segment[data-selected] {
+  background: var(--kit-color-background);
+}
+
+.kit-segment:not([data-selected]):active {
+  transform: scale(var(--kit-motion-press-scale));
+}
+
+/*
+ * Top preview of the SegmentedControl page: a control of three segments, 320 wide, the first
+ * selected. A `kit-touch` taps the second segment, the third, then the first, and the selection
+ * follows each release. The segment centers are at 1/6, 1/2 and 5/6 of the track without its
+ * inset, for the indicator.
+ *
+ * The loop lasts 6 seconds. In seconds: the indicator fades in (0.24 to 0.54), glides onto the
+ * second segment (to 1.02), presses (1.2), releases (1.5), and does the same on the third
+ * segment (2.7, 3) and on the first (4.2, 4.5), then fades out (4.68 to 5.16). A press scales the
+ * segment to `motion.pressScale` in `motion.press` (0.15, 2.5% of the loop), ease-out, and back.
+ * The selection changes without animation, as in the component.
+ */
+.kit-segmented-control-demo {
+  --kit-segmented-control-demo-loop: 6s;
+  --kit-segmented-control-demo-track: calc(100% - var(--kit-spacing-xs) * 2);
+  /* Indicator points, from the box: the centers of the three segments. */
+  --kit-segmented-control-demo-column-1: calc(
+    var(--kit-spacing-xs) + var(--kit-segmented-control-demo-track) / 6
+  );
+  --kit-segmented-control-demo-column-3: calc(
+    var(--kit-spacing-xs) + var(--kit-segmented-control-demo-track) * 5 / 6
+  );
+  --kit-segmented-control-demo-row: calc(
+    var(--kit-spacing-xs) + var(--kit-size-hit-target) / 2
+  );
+  width: 320px;
+}
+
+/* The second segment is pressed first. The third and the first run the same press later. */
+.kit-segmented-control-demo [data-demo-segment='2'] {
+  animation:
+    kit-segmented-control-demo-press var(--kit-segmented-control-demo-loop)
+      infinite,
+    kit-segmented-control-demo-on var(--kit-segmented-control-demo-loop)
+      step-end infinite;
+}
+.kit-segmented-control-demo [data-demo-segment='3'] {
+  animation:
+    kit-segmented-control-demo-press
+      var(--kit-segmented-control-demo-loop) -4.5s infinite,
+    kit-segmented-control-demo-on var(--kit-segmented-control-demo-loop)
+      step-end -4.5s infinite;
+}
+.kit-segmented-control-demo [data-demo-segment='1'] {
+  animation:
+    kit-segmented-control-demo-press var(--kit-segmented-control-demo-loop) -3s
+      infinite,
+    kit-segmented-control-demo-first var(--kit-segmented-control-demo-loop)
+      step-end infinite;
+}
+.kit-segmented-control-demo > .kit-touch {
+  animation:
+    kit-segmented-control-demo-touch var(--kit-segmented-control-demo-loop)
+      infinite,
+    kit-segmented-control-demo-touch-press
+      var(--kit-segmented-control-demo-loop) infinite;
+}
+
+@keyframes kit-segmented-control-demo-press {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.5%,
+  25% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  27.5%,
+  100% {
+    scale: 1;
+  }
+}
+
+/* Selected from its release to the release of the next segment. */
+@keyframes kit-segmented-control-demo-on {
+  0% {
+    background: transparent;
+  }
+  25% {
+    background: var(--kit-color-background);
+  }
+  50%,
+  100% {
+    background: transparent;
+  }
+}
+
+/* The first segment: selected at the start, clear from the first release to the last one. */
+@keyframes kit-segmented-control-demo-first {
+  0% {
+    background: var(--kit-color-background);
+  }
+  25% {
+    background: transparent;
+  }
+  75%,
+  100% {
+    background: var(--kit-color-background);
+  }
+}
+
+@keyframes kit-segmented-control-demo-touch {
+  0%,
+  4% {
+    left: calc(100% + 40px);
+    top: calc(var(--kit-segmented-control-demo-row) + 16px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  9% {
+    left: calc(100% + 40px);
+    top: calc(var(--kit-segmented-control-demo-row) + 16px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  17%,
+  28% {
+    left: 50%;
+    top: var(--kit-segmented-control-demo-row);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  42%,
+  53% {
+    left: var(--kit-segmented-control-demo-column-3);
+    top: var(--kit-segmented-control-demo-row);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  67%,
+  78% {
+    left: var(--kit-segmented-control-demo-column-1);
+    top: var(--kit-segmented-control-demo-row);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  86%,
+  100% {
+    left: calc(var(--kit-segmented-control-demo-column-1) + 10px);
+    top: calc(var(--kit-segmented-control-demo-row) + 14px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-segmented-control-demo-touch-press {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.5%,
+  25% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  27.5%,
+  45% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  47.5%,
+  50% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  52.5%,
+  70% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  72.5%,
+  75% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  77.5%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-segmented-control-demo [data-demo-segment] {
+    animation: none;
+  }
 }

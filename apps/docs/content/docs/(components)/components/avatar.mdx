@@ -1,0 +1,199 @@
+---
+title: Avatar
+description: A round picture of a person, with a text fallback such as initials.
+---
+
+<PhonePreview frame="none">
+  <div className="kit-body" data-align="center">
+    <div className="kit-row" data-gap="xl">
+      <span className="kit-avatar">
+        <img className="kit-picture" src="/avatars/maya.svg" alt="" />
+      </span>
+      <span className="kit-avatar">JD</span>
+      <span className="kit-avatar" data-size="large">
+        <img className="kit-picture" src="/avatars/nora.svg" alt="" />
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+With `source`, the picture fills the circle, cropped to cover it. Without `source`, the avatar shows `fallback` centered on a `muted` circle, on one line. Without both, it shows the empty `muted` circle.
+
+| `size`   | Diameter               | Fallback text                     |
+| -------- | ---------------------- | --------------------------------- |
+| `normal` | `sizes.hitTarget` (44) | `typography.bodyStrong`, semibold |
+| `large`  | `sizes.avatar` (96)    | `typography.title`                |
+
+The NitroUI `Image` has no load events, so the avatar cannot switch to the fallback when a picture fails to load. Pass `source` once the picture is loaded.
+
+The avatar is not pressable.
+
+## Installation
+
+```npm
+npx nui-kit add avatar
+```
+
+Also copies: `base-text`.
+
+## Usage
+
+```tsx
+import { Avatar } from '../components/ui/avatar';
+```
+
+```tsx
+<Avatar fallback="FH" />
+<Avatar size="large" fallback="FH" />
+<Avatar source={photo} fallback="FH" />
+```
+
+`source` takes what the NitroUI `Image` takes: a native image or an `ImageLoader`.
+
+## Use cases
+
+### People in a list
+
+In a list of people, the avatar is the media of each row. A person with no picture shows their initials, so every row keeps the same shape.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Book club</span>
+  </div>
+  <div className="kit-body">
+    <div className="kit-item-group">
+      <div className="kit-item">
+        <div className="kit-item-media">
+          <span className="kit-avatar">
+            <img className="kit-picture" src="/avatars/maya.svg" alt="" />
+          </span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Maya Lopez</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Reading Treasure Island
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media">
+          <span className="kit-avatar">
+            <img className="kit-picture" src="/avatars/tom.svg" alt="" />
+          </span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Tom Becker</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Finished Dracula
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media">
+          <span className="kit-avatar">JD</span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Jo Diaz</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Reading The Jungle Book
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media">
+          <span className="kit-avatar">
+            <img className="kit-picture" src="/avatars/sam.svg" alt="" />
+          </span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Sam Okafor</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Reading The Secret Garden
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function MemberRow({ member, onPress }: MemberRowProps) {
+  return (
+    <Item onPress={onPress}>
+      <ItemMedia>
+        <Avatar source={member.photo} fallback={initials(member.name)} />
+      </ItemMedia>
+      <ItemContent>
+        <ItemTitle numberOfLines={1}>{member.name}</ItemTitle>
+        <ItemDescription numberOfLines={1}>{member.activity}</ItemDescription>
+      </ItemContent>
+    </Item>
+  );
+}
+```
+
+### Large avatar on a profile
+
+At the top of a profile, the `large` size shows the person above their name.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+  </div>
+  <div className="kit-body" data-align="center" data-gap="lg">
+    <span className="kit-avatar" data-size="large">
+      <img className="kit-picture" src="/avatars/nora.svg" alt="" />
+    </span>
+    <div className="kit-stack" data-align="center" data-gap="xs">
+      <span className="kit-type-title">Nora Haddad</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        128 books read
+      </span>
+    </div>
+    <span className="kit-button">
+      <span>Follow</span>
+    </span>
+  </div>
+</PhonePreview>
+
+```tsx
+function ProfileHeader({ member, onFollow }: ProfileHeaderProps) {
+  return (
+    <View layout={{ alignItems: 'center', gap: spacing.lg }}>
+      <Avatar
+        size="large"
+        source={member.photo}
+        fallback={initials(member.name)}
+      />
+      <View layout={{ alignItems: 'center', gap: spacing.xs }}>
+        <Title size="medium">{member.name}</Title>
+        <Text variant="secondary">{`${member.bookCount} books read`}</Text>
+      </View>
+      <Button onPress={onFollow}>
+        <ButtonText>Follow</ButtonText>
+      </Button>
+    </View>
+  );
+}
+```
+
+## Props
+
+| Prop       | Type                  | Default    | Description                                                                      |
+| ---------- | --------------------- | ---------- | -------------------------------------------------------------------------------- |
+| `source`   | `ImageProps['image']` | None       | The picture: a native image or an `ImageLoader`. Without it, the fallback shows. |
+| `fallback` | `string`              | None       | Text on the `muted` circle when there is no `source`, for example initials.      |
+| `size`     | `'normal' \| 'large'` | `'normal'` | Diameter and fallback text size.                                                 |
+
+## Related
+
+- [BaseText](/docs/components/base-text)
+- [Item](/docs/components/item)
+- [Button](/docs/components/button)
+- [Sizes](/docs/foundations/sizes)

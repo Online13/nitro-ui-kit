@@ -31,7 +31,7 @@ The Registry tab (`content/docs/registry/`) documents the registry format, the b
 Every component page follows the same template. The [Components introduction](<content/docs/(components)/components/index.mdx>) lists every component page, in the sections of the sidebar: add a new page to it.
 
 - File: `content/docs/(components)/components/<name>.mdx`, where `<name>` is the registry item name (`button`, `base-text`). URL: `/docs/components/<name>`.
-- Sidebar: add `<name>` to `pages` in `content/docs/(components)/components/meta.json`, under its section: `---Core---` for the bases other components are built on (`pressable`, `base-text`), `---Components---` for the others. Use the same sections and order in the list of the introduction. A page left out of `pages` does not show in the sidebar.
+- Sidebar: add `<name>` to `pages` in `content/docs/(components)/components/meta.json`, under its section: `---Core---` for the bases other components are built on (`pressable`, `base-text`), then one section per kind of component: `---Typography---`, `---Actions---`, `---Forms---`, `---Display---`, `---Layout---` and `---Feedback---`. Use the same sections and order in the list of the introduction. A page left out of `pages` does not show in the sidebar.
 - Content: from the final body of the component issue. Do not document a prop or a behavior the issue doesn't have.
 
 ````mdx
@@ -91,6 +91,8 @@ import { <Component> } from '../components/ui/<name>';
 - **Use cases**: what to do with the component, where Usage shows how to call it. Each use case is an `###` heading, one or two sentences, a `PhonePreview` of it in a realistic screen, then the `tsx` code of what the preview shows. Use `view="top"` (367 points of viewport) or `view="bottom"` (426) to keep the page short, and make the content fit without cutting an element in half.
 - **Props**: a Markdown table written by hand, with `Prop`, `Type`, `Default` and `Description` columns. Escape `|` in types as `\|`.
 - **Related**: the components it is built on or often used with.
+
+A picture in a preview is a real image, not a flat color or a gradient: `<img className="kit-picture" src="..." alt="" />` in the box that sizes it. Use the public domain book covers of `public/covers` (copied from the demo app) and the DiceBear portraits of `public/avatars`. Each folder has a `SOURCES.md`. In a `CardMedia`, the image takes the `kit-card-image` class.
 
 ## Preview CSS
 
