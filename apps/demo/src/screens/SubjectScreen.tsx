@@ -6,7 +6,7 @@ import {
   View,
   type ListRenderers,
 } from 'nitro-ui-renderer';
-import { BookRow } from '../components/organisms/BookRow';
+import { BOOK_ROW_ESTIMATE, BookRow } from '../components/organisms/BookRow';
 import { BookRowSkeleton } from '../components/molecules/BookRowSkeleton';
 import { ListFooter } from '../components/organisms/ListFooter';
 import { NetworkError } from '../components/organisms/NetworkError';
@@ -20,7 +20,7 @@ import {
   EmptyStateTitle,
 } from '../lib/ui/empty-state';
 import { icons } from '../assets/icons';
-import { covers, spacing, useTheme } from '../lib/theme/theme';
+import { spacing, useTheme } from '../lib/theme/theme';
 import { useSubjectBooks } from '../features/books/hooks/useBookLists';
 import type { RootScreenProps } from '../routes/types';
 import type { Book } from '../types/book';
@@ -160,7 +160,7 @@ export function SubjectScreen({
       <List
         dataSource={dataSource}
         renderers={renderers}
-        estimatedItemSize={covers.small.height + 2 * spacing.sm}
+        estimatedItemSize={BOOK_ROW_ESTIMATE}
         contentPadding={{ bottom: insets.bottom + spacing.xl }}
         layout={{ flex: 1 }}
       />

@@ -7,7 +7,7 @@ import {
   type ListItem,
   type ListRenderers,
 } from 'nitro-ui-renderer';
-import { BookRow } from '../components/organisms/BookRow';
+import { BOOK_ROW_ESTIMATE, BookRow } from '../components/organisms/BookRow';
 import { BookRowSkeleton } from '../components/molecules/BookRowSkeleton';
 import { NetworkError } from '../components/organisms/NetworkError';
 import { ScreenHeader } from '../components/molecules/ScreenHeader';
@@ -20,7 +20,7 @@ import {
   EmptyStateTitle,
 } from '../lib/ui/empty-state';
 import { icons } from '../assets/icons';
-import { covers, spacing, useTheme } from '../lib/theme/theme';
+import { spacing, useTheme } from '../lib/theme/theme';
 import { LoadMoreFooter } from '../features/books/components/LoadMoreFooter';
 import { useRanking } from '../features/books/hooks/useBookLists';
 import type { RootScreenProps } from '../routes/types';
@@ -40,9 +40,6 @@ const rankings: Record<RankingKind, { title: string; description: string }> = {
 
 /** Skeleton rows of the first load: about one screen of books. */
 const SKELETON_ROWS = 6;
-
-/** Height of a `BookRow`: the small cover and the row padding. The iOS size estimate. */
-const ROW_HEIGHT = covers.small.height + 2 * spacing.sm;
 
 /** Rows of the list: the large title, the books, and "Load more" while there are more books. */
 type Rows = {
@@ -178,7 +175,7 @@ export function ListScreen({
       <List
         dataSource={dataSource}
         renderers={renderers}
-        estimatedItemSize={ROW_HEIGHT}
+        estimatedItemSize={BOOK_ROW_ESTIMATE}
         contentPadding={{ bottom: insets.bottom + spacing.lg }}
         layout={{ flex: 1 }}
       />

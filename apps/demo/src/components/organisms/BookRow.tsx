@@ -3,7 +3,7 @@ import {
   editionCountParts,
   firstPublishedLine,
 } from '../../utils/format';
-import { spacing } from '../../lib/theme/theme';
+import { covers, spacing } from '../../lib/theme/theme';
 import { BookCover } from '../atoms/BookCover';
 import { FavoriteButton } from '../../services/favorites/components/FavoriteButton';
 import { MetricLine } from '../molecules/MetricLine';
@@ -17,6 +17,17 @@ import {
   ItemTitle,
 } from '../../lib/ui/item';
 import type { Book } from '../../types/book';
+
+/**
+ * `estimatedItemSize` of a `List` whose rows are mostly `BookRow`: the height of a row (the small
+ * cover and the row padding), plus half a point.
+ *
+ * The half point is on purpose. On iOS, the list does not record the height of a row that is
+ * exactly as tall as the estimate. When other rows have another height (a header, a summary),
+ * it then places the unrecorded rows with the average height of the recorded ones, and the book
+ * rows overlap. A row height is a whole number of points, so it never equals this estimate.
+ */
+export const BOOK_ROW_ESTIMATE = covers.small.height + 2 * spacing.sm + 0.5;
 
 export interface BookRowProps {
   /** A search result or a snapshot. The heart saves this book. */
