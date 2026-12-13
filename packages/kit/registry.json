@@ -271,6 +271,20 @@
       ],
       "dependencies": [],
       "registryDependencies": ["pressable", "text"]
+    },
+    {
+      "name": "checkbox",
+      "type": "component",
+      "title": "Checkbox",
+      "description": "Box to check, for a yes or no choice or several choices in a list.",
+      "files": [
+        {
+          "path": "components/checkbox.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": ["pressable"]
     }
   ]
 }
