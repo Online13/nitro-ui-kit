@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import {
-  createListDataSource,
   List,
+  ListDataSource,
   View,
   type ListItem,
   type ListRenderers,
@@ -145,7 +145,7 @@ const renderers: ListRenderers<Rows> = {
 
 /** Rows keep their binding while their content is the same object or the same values. */
 function createRows() {
-  return createListDataSource<Rows>({
+  return new ListDataSource<Rows>({
     isContentEqualByType: {
       summary: (before, after) =>
         before.data.total === after.data.total &&

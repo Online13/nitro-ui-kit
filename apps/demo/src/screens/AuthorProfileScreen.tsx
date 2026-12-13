@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  createListDataSource,
   List,
+  ListDataSource,
   useSafeAreaInsets,
   View,
   type ListItem,
@@ -73,7 +73,7 @@ function shallowEqual(a: object | null, b: object | null): boolean {
 }
 
 function createRowSource() {
-  return createListDataSource<Rows>({
+  return new ListDataSource<Rows>({
     isContentEqualByType: {
       profile: (before, after) => shallowEqual(before.data, after.data),
       heading: () => true,
