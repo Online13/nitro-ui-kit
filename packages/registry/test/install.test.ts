@@ -273,7 +273,7 @@ describe('windowsSpawnPlan', () => {
   });
 });
 
-describe('nui-kit add (install)', () => {
+describe('nitro-ui-kit add (install)', () => {
   const server = serveRegistries({ '/r': buildFixture('kit') });
   const registry = `${server.url.origin}/r`;
   afterAll(() => server.stop());

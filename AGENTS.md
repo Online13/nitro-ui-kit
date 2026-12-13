@@ -1,6 +1,6 @@
 # nitro-ui-kit
 
-A component kit for NitroUI apps, distributed like shadcn/ui: the `nui-kit` CLI copies component source code into an app. The design (registry format, CLI behavior, feature scope) is in [docs/context/](docs/context/README.md). Read it before working on the registry, the CLI or the components.
+A component kit for NitroUI apps, distributed like shadcn/ui: the `nitro-ui-kit` CLI copies component source code into an app. The design (registry format, CLI behavior, feature scope) is in [docs/context/](docs/context/README.md). Read it before working on the registry, the CLI or the components.
 
 ## Layout
 
@@ -8,7 +8,7 @@ A component kit for NitroUI apps, distributed like shadcn/ui: the `nui-kit` CLI 
 | ------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | `apps/docs`         | Documentation site (Fumadocs + Astro). Also serves the registry JSON. See [apps/docs/AGENTS.md](apps/docs/AGENTS.md). |
 | `apps/demo`         | NitroUI app that shows every component on iOS and Android. See [apps/demo/AGENTS.md](apps/demo/AGENTS.md).            |
-| `packages/registry` | The `nui-kit` CLI, published to npm as `nitro-ui-kit`.                                                                |
+| `packages/registry` | The `nitro-ui-kit` CLI, published to npm.                                                                             |
 | `packages/kit`      | Default registry content: `components/`, `hooks/`, `theme/`, `skills/`.                                               |
 
 ## Commands

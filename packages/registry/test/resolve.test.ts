@@ -286,7 +286,7 @@ describe('resolveItems', () => {
   });
 });
 
-describe('nui-kit add (resolve)', () => {
+describe('nitro-ui-kit add (resolve)', () => {
   const server = serveRegistries({
     '/r': buildFixture('kit'),
     '/other/r': buildFixture('third-party'),
@@ -323,7 +323,7 @@ describe('nui-kit add (resolve)', () => {
   test('stops and tells the user to run init without a config', async () => {
     const result = await runCli(['add', 'button'], { cwd: tempDir() });
     expect(result.status).toBe(1);
-    expect(result.output).toContain('Run nui-kit init first.');
+    expect(result.output).toContain('Run nitro-ui-kit init first.');
   });
 
   test('stops when no item is named', async () => {

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import packageJson from '../package.json' with { type: 'json' };
 import { runCli, tempDir } from './helpers.ts';
 
-describe('nui-kit', () => {
+describe('nitro-ui-kit', () => {
   test('--version prints the package version', async () => {
     const result = await runCli(['--version']);
     expect(result.status).toBe(0);
@@ -14,8 +14,8 @@ describe('nui-kit', () => {
   test('--help lists the commands', async () => {
     const result = await runCli(['--help']);
     expect(result.status).toBe(0);
-    expect(result.stdout).toContain('nui-kit init');
-    expect(result.stdout).toContain('nui-kit add <item...>');
+    expect(result.stdout).toContain('nitro-ui-kit init');
+    expect(result.stdout).toContain('nitro-ui-kit add <item...>');
     expect(result.stdout).toContain(
       [
         '  -y, --yes         Skip prompts: init keeps a valid existing config (or uses',
@@ -37,7 +37,7 @@ describe('nui-kit', () => {
     // Without a terminal, init stops with a message of its own.
     const init = await runCli(['init'], { cwd: tempDir() });
     expect(init.status).toBe(1);
-    expect(init.output).toContain('nui-kit init asks questions');
+    expect(init.output).toContain('nitro-ui-kit init asks questions');
 
     // Without an item, add stops with a message of its own.
     const add = await runCli(['add']);

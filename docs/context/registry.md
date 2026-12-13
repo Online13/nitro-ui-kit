@@ -57,7 +57,7 @@ Built item (`r/button.json`):
 
 | Field                  | Required | Meaning                                                                                                                        |
 | ---------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `name`                 | yes      | Item id, kebab-case. Used in `nui-kit add <name>`.                                                                             |
+| `name`                 | yes      | Item id, kebab-case. Used in `nitro-ui-kit add <name>`.                                                                        |
 | `type`                 | yes      | `component`, `hook` or `theme`.                                                                                                |
 | `title`                | yes      | Display name.                                                                                                                  |
 | `description`          | yes      | One-line summary.                                                                                                              |
@@ -73,7 +73,7 @@ The kit theme holds the tokens every component reads. It is a registry item like
 
 - Its item `type` and file `type` are `theme`, so its files go to their own target folder, `folders.theme` in the config.
 - Its name is `theme`, and its files live in `packages/kit/theme/`. Components import it with the `@kit/theme/<file>` prefix (see [Rewrite imports](#3-rewrite-imports)).
-- `nui-kit init` always adds it. A theme file that already exists with other content asks before it is overwritten; `init --yes` keeps it, and lists it as kept. `nui-kit add theme` replaces it, like any item named on the command line.
+- `nitro-ui-kit init` always adds it. A theme file that already exists with other content asks before it is overwritten; `init --yes` keeps it, and lists it as kept. `nitro-ui-kit add theme` replaces it, like any item named on the command line.
 - Components do not list it in `registryDependencies`, so adding a component never asks to overwrite a theme the app has customized. The build step accepts `@kit/theme/*` imports without that entry.
 
 ## CLI runtime
@@ -83,31 +83,31 @@ The kit theme holds the tokens every component reads. It is a registry item like
 
 ## CLI usage
 
-The CLI binary is `nui-kit`. In a NitroUI app, the user runs:
+The CLI binary is `nitro-ui-kit`. In a NitroUI app, the user runs:
 
 ```bash
 # Set up the kit: writes the config (target folders) and adds the theme
-nui-kit init
+nitro-ui-kit init
 
 # Add a component from the default registry
-nui-kit add button
+nitro-ui-kit add button
 
 # Add several items at once
-nui-kit add button chip input
+nitro-ui-kit add button chip input
 
 # Add an item from a third-party registry
-nui-kit add https://registry.example.com/r/card.json
+nitro-ui-kit add https://registry.example.com/r/card.json
 ```
 
 - `init` writes `nitro-ui-kit.config.json` at the app root, then adds the [theme](#theme) to `folders.theme`. The config is written before the theme is fetched: when the fetch fails, the config stays, and running `init` again is enough.
 - `init` asks questions. Without a terminal (stdin and stdout) and without `--yes`, it stops with an error and writes nothing.
-- `add` also copies the kit items the component is built on. For example, `nui-kit add button` also adds `pressable` and `icon`.
+- `add` also copies the kit items the component is built on. For example, `nitro-ui-kit add button` also adds `pressable` and `icon`.
 - If a file of a named item already exists, `add` asks before overwriting it. An existing file of an item added only as a dependency is kept as it is.
 - `add` installs the item's npm dependencies with the package manager it detects in the app.
 
 ## Config file
 
-`nui-kit init` asks for the target folders and writes `nitro-ui-kit.config.json` at the app root:
+`nitro-ui-kit init` asks for the target folders and writes `nitro-ui-kit.config.json` at the app root:
 
 ```json
 {
@@ -127,12 +127,12 @@ nui-kit add https://registry.example.com/r/card.json
 
 When the config already exists:
 
-- `nui-kit init` asks whether to overwrite it. Yes asks the folders again; No keeps it.
-- `nui-kit init --yes` keeps a valid config as it is, folders and registry included. It writes the default folders only when there is no config or it is invalid.
-- An invalid config: `nui-kit init` prints why it is not valid and asks whether to replace it. Yes asks the folders and writes a new config. No keeps the file and stops the command, with nothing written. `nui-kit init --yes` replaces it with the default folders.
+- `nitro-ui-kit init` asks whether to overwrite it. Yes asks the folders again; No keeps it.
+- `nitro-ui-kit init --yes` keeps a valid config as it is, folders and registry included. It writes the default folders only when there is no config or it is invalid.
+- An invalid config: `nitro-ui-kit init` prints why it is not valid and asks whether to replace it. Yes asks the folders and writes a new config. No keeps the file and stops the command, with nothing written. `nitro-ui-kit init --yes` replaces it with the default folders.
 - A replaced invalid config keeps its `registry` when that field is a valid URL, else the default registry is written. `--registry` wins in both cases.
 
-`nui-kit init --registry <url>` sets the `registry` written to the config, so an app can start on a local or third-party registry without editing the file. The URL is validated like the `registry` field (http or https). An explicit `--registry` replaces the registry of an existing config, whether the config is kept or overwritten; without the flag, the existing registry is kept, else the default.
+`nitro-ui-kit init --registry <url>` sets the `registry` written to the config, so an app can start on a local or third-party registry without editing the file. The URL is validated like the `registry` field (http or https). An explicit `--registry` replaces the registry of an existing config, whether the config is kept or overwritten; without the flag, the existing registry is kept, else the default.
 
 There is no import alias. NitroUI does not document support for TypeScript path aliases, so the CLI writes relative imports, which work in every app.
 
@@ -155,7 +155,7 @@ There is no import alias. NitroUI does not document support for TypeScript path 
   - An existing file that already has the same content is left as it is, without a question ("already up to date").
   - An existing file with other content triggers a prompt: overwrite or skip (default: skip). `--yes` overwrites without asking. Every question is asked before the first write.
   - Without a terminal and without `--yes`, such a file stops the command before any write, with the list of existing files.
-- Files of a dependency item: an existing file is kept as it is, whatever its content, with no question, also with `--yes` and without a terminal. Code copied into the app belongs to the app: after the app runs its formatter, the copied files differ from the registry, and adding `chip` must not offer to overwrite `pressable`. The output lists the kept files and says once how to update one: `nui-kit add <item>`, which makes it a requested item. A file that does not exist is written.
+- Files of a dependency item: an existing file is kept as it is, whatever its content, with no question, also with `--yes` and without a terminal. Code copied into the app belongs to the app: after the app runs its formatter, the copied files differ from the registry, and adding `chip` must not offer to overwrite `pressable`. The output lists the kept files and says once how to update one: `nitro-ui-kit add <item>`, which makes it a requested item. A file that does not exist is written.
 - Checks before any write, for every file that will be written: two files with the same target path, also when they differ only by case, stop the command; so does a target whose folder is a file, or a target that is a folder. A kept file is not written, so it does not fail these checks, except a target path claimed by a kept file and by a file that will be written.
 
 ### 3. Rewrite imports

@@ -8,7 +8,7 @@ The app has no account and no backend of its own. Every book, author and cover c
 
 ## Why this app exists
 
-The kit needs a real app to prove its components. Shelfmark uses the kit the way any app does: the `nui-kit` CLI copies the components into the app, and the screens are built with them. When a screen needed a component the kit did not have, that component was added to the kit.
+The kit needs a real app to prove its components. Shelfmark uses the kit the way any app does: the `nitro-ui-kit` CLI copies the components into the app, and the screens are built with them. When a screen needed a component the kit did not have, that component was added to the kit.
 
 ## What you can do
 

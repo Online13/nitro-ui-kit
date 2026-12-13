@@ -526,7 +526,7 @@ describe('writeFiles: dependency items', () => {
   });
 });
 
-describe('nui-kit add (write)', () => {
+describe('nitro-ui-kit add (write)', () => {
   const server = serveRegistries({
     '/r': buildFixture('kit'),
     '/other/r': buildFixture('third-party'),
@@ -563,7 +563,7 @@ describe('nui-kit add (write)', () => {
         '│    src/components/ui/pressable.tsx (pressable)',
         '│    src/components/ui/text.tsx (text)',
         '│    src/hooks/use-press.ts (use-press)',
-        '│  To update one, add its item by name: nui-kit add <item>',
+        '│  To update one, add its item by name: nitro-ui-kit add <item>',
       ].join('\n'),
     );
     expect(read(app, 'src/hooks/use-press.ts')).toEndWith('// formatted\n');

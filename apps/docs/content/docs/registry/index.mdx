@@ -3,7 +3,7 @@ title: Introduction
 description: What a registry is, and when to create your own.
 ---
 
-A registry is a set of items that `nui-kit add` copies into an app. An item is a component, a hook or a theme: one or more source files, with a name and the items it is built on. The kit components come from the default registry, which this site serves at `https://nitro-ui-kit.dev/r`.
+A registry is a set of items that `nitro-ui-kit add` copies into an app. An item is a component, a hook or a theme: one or more source files, with a name and the items it is built on. The kit components come from the default registry, which this site serves at `https://nitro-ui-kit.dev/r`.
 
 You can create your own registry. It uses the same item format as the kit, and the same CLI reads it.
 
@@ -27,7 +27,7 @@ my-registry/
 
 ## How an app uses it
 
-An app that ran `nui-kit init` can add an item of your registry by its URL:
+An app that ran `nitro-ui-kit init` can add an item of your registry by its URL:
 
 ```npm
 npx nitro-ui-kit add https://registry.example.com/r/elapsed-time.json
@@ -37,7 +37,7 @@ npx nitro-ui-kit add https://registry.example.com/r/elapsed-time.json
 
 ## When to create your own
 
-- You use the same components or hooks in several apps, and want to copy them with `nui-kit add` instead of by hand.
+- You use the same components or hooks in several apps, and want to copy them with `nitro-ui-kit add` instead of by hand.
 - You share components with other people, as source they can change.
 - You keep your own versions of kit components, with your changes, for every app you start.
 
@@ -45,7 +45,7 @@ A component used in a single app does not need a registry: write it in the app.
 
 <Callout title="Alpha">
   The registry item format can change in breaking ways between releases of
-  `nui-kit`, like the rest of the kit.
+  `nitro-ui-kit`, like the rest of the kit.
 </Callout>
 
 <Cards>

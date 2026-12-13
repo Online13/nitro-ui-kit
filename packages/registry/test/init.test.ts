@@ -47,7 +47,7 @@ function writeConfigFile(app: string, config: unknown) {
   writeFileSync(join(app, CONFIG_FILE), JSON.stringify(config));
 }
 
-describe('nui-kit init', () => {
+describe('nitro-ui-kit init', () => {
   test('--yes writes the config with the default folders and adds the theme', async () => {
     const app = tempDir();
     const prompter = scriptedPrompter([]);
@@ -61,7 +61,7 @@ describe('nui-kit init', () => {
     const result = await runCli(['init'], { cwd: app });
     expect(result.status).toBe(1);
     expect(result.output).toContain(
-      'Run nui-kit init --yes to use the defaults.',
+      'Run nitro-ui-kit init --yes to use the defaults.',
     );
     expect(readdirSync(app)).toEqual([]);
   });
@@ -167,7 +167,7 @@ describe('nui-kit init', () => {
     const prompter = scriptedPrompter([false]);
     const context = { cwd: app, args: [], yes: false, prompter, fetch };
     expect(init(context)).rejects.toThrow(
-      `Kept ${CONFIG_FILE}, which is not valid. Correct it, or run nui-kit init again to replace it.`,
+      `Kept ${CONFIG_FILE}, which is not valid. Correct it, or run nitro-ui-kit init again to replace it.`,
     );
     expect(prompter.asked).toEqual([
       `${CONFIG_FILE} is not valid. Replace it?`,
@@ -265,7 +265,7 @@ describe('nui-kit init', () => {
         'Kept as they are (already in the app, init --yes does not overwrite the theme):',
       );
       expect(result.output).toContain('src/theme/theme.ts (theme)');
-      expect(result.output).toContain('nui-kit add <item>');
+      expect(result.output).toContain('nitro-ui-kit add <item>');
     });
 
     test('a registry without a theme stops init after writing the config', async () => {
@@ -283,7 +283,7 @@ describe('nui-kit init', () => {
   });
 });
 
-describe('nui-kit init --registry', () => {
+describe('nitro-ui-kit init --registry', () => {
   const server = serveRegistries({ '/r': KIT, '/other/r': KIT });
   afterAll(() => server.stop());
   const registry = `${server.url.origin}/r`;
@@ -366,7 +366,9 @@ describe('nui-kit init --registry', () => {
       cwd: tempDir(),
     });
     expect(result.status).toBe(1);
-    expect(result.output).toContain('--registry is an option of nui-kit init.');
+    expect(result.output).toContain(
+      '--registry is an option of nitro-ui-kit init.',
+    );
   });
 });
 
@@ -406,7 +408,7 @@ describe('readConfig', () => {
   });
 
   test('tells the user to run init when there is no config', async () => {
-    expect(() => readConfig(tempDir())).toThrow('Run nui-kit init first.');
+    expect(() => readConfig(tempDir())).toThrow('Run nitro-ui-kit init first.');
   });
 
   test('rejects a folder outside the app root', () => {

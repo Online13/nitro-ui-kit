@@ -7,7 +7,7 @@ The CLI doesn't read `registry.json` or your source files. It downloads built it
 
 ## Build
 
-The build step is the `registry:build` script of the [nitro-ui-kit repository](https://github.com/Online13/nitro-ui-kit). It is not part of the `nui-kit` package. Run it in a clone of the repository, after `bun install`. It needs Node 22.18 or later.
+The build step is the `registry:build` script of the [nitro-ui-kit repository](https://github.com/Online13/nitro-ui-kit). It is not part of the `nitro-ui-kit` package. Run it in a clone of the repository, after `bun install`. It needs Node 22.18 or later.
 
 ```bash
 bun run registry:build --index ../my-registry/registry.json --out ../my-registry/public/r
@@ -90,7 +90,7 @@ After a change to the sources, run the build again, then add the item again. `ad
 
 ### By URL
 
-An app that ran `nui-kit init` can add any item by its URL. The `registry` field of its config is not used:
+An app that ran `nitro-ui-kit init` can add any item by its URL. The `registry` field of its config is not used:
 
 ```npm
 npx nitro-ui-kit add https://registry.example.com/r/elapsed-time.json
@@ -117,7 +117,7 @@ To add items by name, set the `registry` field of the app's config to the URL of
 npx nitro-ui-kit add elapsed-time
 ```
 
-Edit the field by hand, or set it with `nui-kit init --registry`. See [Configuration](/docs/configuration#registry).
+Edit the field by hand, or set it with `nitro-ui-kit init --registry`. See [Configuration](/docs/configuration#registry).
 
 ```npm
 npx nitro-ui-kit init --registry https://registry.example.com/r

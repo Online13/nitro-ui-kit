@@ -72,7 +72,9 @@ export function readConfig(cwd: string): Config {
   try {
     text = readFileSync(path, 'utf8');
   } catch {
-    throw new CliError(`No ${CONFIG_FILE} in ${cwd}. Run nui-kit init first.`);
+    throw new CliError(
+      `No ${CONFIG_FILE} in ${cwd}. Run nitro-ui-kit init first.`,
+    );
   }
   let data: unknown;
   try {

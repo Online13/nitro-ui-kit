@@ -12,7 +12,7 @@ import {
 } from './helpers.ts';
 
 const PACKAGE = join(import.meta.dir, '..');
-const DIST = join(PACKAGE, packageJson.bin['nui-kit']);
+const DIST = join(PACKAGE, packageJson.bin['nitro-ui-kit']);
 
 describe('Node build', () => {
   beforeAll(() => {

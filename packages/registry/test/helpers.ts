@@ -77,13 +77,13 @@ export function scriptedPrompter(
   };
 }
 
-export function tempDir(prefix = 'nui-kit-'): string {
+export function tempDir(prefix = 'nitro-ui-kit-'): string {
   return mkdtempSync(join(tmpdir(), prefix));
 }
 
 /** Builds the fixture registry `test/fixtures/<name>` into a temp folder and returns it. */
 export function buildFixture(name: string): string {
-  const out = tempDir(`nui-kit-${name}-`);
+  const out = tempDir(`nitro-ui-kit-${name}-`);
   buildRegistry({ index: join(FIXTURES, name, 'registry.json'), out });
   return out;
 }
@@ -148,7 +148,7 @@ export function createApp(
   folders: Record<string, string> = DEFAULT_FOLDERS,
   dependencies: Record<string, string> = { 'fixture-color': '1.0.0' },
 ): string {
-  const app = tempDir('nui-kit-app-');
+  const app = tempDir('nitro-ui-kit-app-');
   writeFileSync(
     join(app, 'package.json'),
     JSON.stringify({ name: 'app', dependencies }, null, 2),

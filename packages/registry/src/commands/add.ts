@@ -12,9 +12,9 @@ import { resolveItems, type ResolvedItem } from '../resolve.ts';
 import { planFiles, writeFiles, type WriteResult } from '../write.ts';
 
 export async function add(context: CommandContext): Promise<void> {
-  intro('nui-kit add');
+  intro('nitro-ui-kit add');
   if (context.args.length === 0) {
-    throw new CliError('Name at least one item: nui-kit add <item...>');
+    throw new CliError('Name at least one item: nitro-ui-kit add <item...>');
   }
   const config = readConfig(context.cwd);
   await addItems(context.args, config, context);
@@ -78,7 +78,7 @@ function logWriteResult(
     log.info(
       `Kept as they are (already in the app, ${keptReason}):\n${list(
         kept.map(({ target, item }) => `${target} (${item})`),
-      )}\nTo update one, add its item by name: nui-kit add <item>`,
+      )}\nTo update one, add its item by name: nitro-ui-kit add <item>`,
     );
   }
 }

@@ -124,7 +124,7 @@ export async function writeFiles(
         .map(({ target }) => `- ${target}`)
         .join(
           '\n',
-        )}\nThis is not a terminal, so nui-kit cannot ask. Run again with --yes to overwrite them.`,
+        )}\nThis is not a terminal, so nitro-ui-kit cannot ask. Run again with --yes to overwrite them.`,
     );
   }
 

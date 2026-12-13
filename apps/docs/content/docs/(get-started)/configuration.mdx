@@ -3,7 +3,7 @@ title: Configuration
 description: The fields of nitro-ui-kit.config.json.
 ---
 
-`nui-kit init` writes `nitro-ui-kit.config.json` at the app root. `nui-kit add` reads it to find the registry and the folders to write to. You can edit it by hand.
+`nitro-ui-kit init` writes `nitro-ui-kit.config.json` at the app root. `nitro-ui-kit add` reads it to find the registry and the folders to write to. You can edit it by hand.
 
 ```json title="nitro-ui-kit.config.json"
 {
@@ -23,12 +23,12 @@ description: The fields of nitro-ui-kit.config.json.
 
 ## registry
 
-The base URL of the registry that item names are looked up in. `nui-kit add button` fetches `<registry>/button.json`.
+The base URL of the registry that item names are looked up in. `nitro-ui-kit add button` fetches `<registry>/button.json`.
 
 - It must be an `http://` or `https://` URL.
 - Without the field, `add` uses `https://nitro-ui-kit.dev/r`.
-- `nui-kit init --registry <url>` writes it. See [`--registry`](/docs/cli#--registry).
-- An item added by URL ignores it: `nui-kit add https://registry.example.com/r/card.json` fetches that URL.
+- `nitro-ui-kit init --registry <url>` writes it. See [`--registry`](/docs/cli#--registry).
+- An item added by URL ignores it: `nitro-ui-kit add https://registry.example.com/r/card.json` fetches that URL.
 
 To use a registry that runs on your machine, point it at its URL, for example `http://localhost:4321/r`.
 
@@ -66,4 +66,4 @@ Invalid nitro-ui-kit.config.json:
   → at folders.component
 ```
 
-`nui-kit init` replaces an invalid config: it asks first, or replaces it with the default folders when you pass `--yes`. The new config keeps your registry when that field is valid. If you answer No, `init` keeps the file and stops.
+`nitro-ui-kit init` replaces an invalid config: it asks first, or replaces it with the default folders when you pass `--yes`. The new config keeps your registry when that field is valid. If you answer No, `init` keeps the file and stops.

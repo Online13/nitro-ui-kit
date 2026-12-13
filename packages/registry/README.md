@@ -6,7 +6,7 @@ The CLI of [nitro-ui-kit](https://github.com/Online13/nitro-ui-kit): it copies c
 
 ## Usage
 
-The package is `nitro-ui-kit`, and its command is `nui-kit`. Run it in the root of a NitroUI app, with the package runner of your package manager (`npx`, `pnpm dlx`, `yarn dlx` or `bunx`):
+Run it in the root of a NitroUI app, with the package runner of your package manager (`npx`, `pnpm dlx`, `yarn dlx` or `bunx`):
 
 ```bash
 # Write nitro-ui-kit.config.json (target folders) and add the kit theme
@@ -31,12 +31,12 @@ npx nitro-ui-kit add https://registry.example.com/r/card.json
 
 `init` asks questions: without a terminal and without `--yes`, it stops with an error and writes nothing.
 
-Without `--registry`, `init` keeps the registry of an existing config, else uses `https://nitro-ui-kit.dev/r`. When the config is not valid, `init` says why and asks before it replaces it (`--yes` replaces it); the new config keeps the registry of the old one when that field is a valid URL. `init` then adds the theme from that registry. When a theme file already exists with other content, `init` asks before it overwrites it; `init --yes` keeps it. To replace it with the kit theme: `nui-kit add theme`.
+Without `--registry`, `init` keeps the registry of an existing config, else uses `https://nitro-ui-kit.dev/r`. When the config is not valid, `init` says why and asks before it replaces it (`--yes` replaces it); the new config keeps the registry of the old one when that field is a valid URL. `init` then adds the theme from that registry. When a theme file already exists with other content, `init` asks before it overwrites it; `init --yes` keeps it. To replace it with the kit theme: `nitro-ui-kit add theme`.
 
 When a file already exists, `add` treats it by item:
 
 - An item you name (by name or URL): a file with other content asks before being overwritten (default: keep it), is overwritten with `--yes`, and stops the command without a terminal and without `--yes`.
-- An item added only because another item depends on it: an existing file is kept as it is, without a question, also with `--yes`. The copied code belongs to your app, so `add chip` never overwrites the `pressable.tsx` you formatted or changed. The output lists these kept files; to update one, add its item by name: `nui-kit add pressable`.
+- An item added only because another item depends on it: an existing file is kept as it is, without a question, also with `--yes`. The copied code belongs to your app, so `add chip` never overwrites the `pressable.tsx` you formatted or changed. The output lists these kept files; to update one, add its item by name: `nitro-ui-kit add pressable`.
 
 `add` rewrites the `@kit/*` imports of the copied files to relative paths, and installs their npm dependencies with the package manager of the app's lockfile. The design is in [docs/context/registry.md](https://github.com/Online13/nitro-ui-kit/blob/main/docs/context/registry.md).
 

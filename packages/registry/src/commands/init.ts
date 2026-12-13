@@ -44,16 +44,16 @@ export const THEME_ITEM = 'theme';
 export async function init(context: CommandContext): Promise<void> {
   const { cwd, args, yes, registry: registryOption, prompter } = context;
   if (args.length > 0) {
-    throw new CliError('nui-kit init takes no arguments.');
+    throw new CliError('nitro-ui-kit init takes no arguments.');
   }
-  intro('nui-kit init');
+  intro('nitro-ui-kit init');
   const registry =
     registryOption === undefined
       ? undefined
       : parseRegistryOption(registryOption);
   if (!yes && !prompter.interactive) {
     throw new CliError(
-      'nui-kit init asks questions, but this is not a terminal. Run nui-kit init --yes to use the defaults.',
+      'nitro-ui-kit init asks questions, but this is not a terminal. Run nitro-ui-kit init --yes to use the defaults.',
     );
   }
 
@@ -68,7 +68,7 @@ export async function init(context: CommandContext): Promise<void> {
       log.warn(existing.error);
       if (!(await askReplace(prompter))) {
         throw new CliError(
-          `Kept ${CONFIG_FILE}, which is not valid. Correct it, or run nui-kit init again to replace it.`,
+          `Kept ${CONFIG_FILE}, which is not valid. Correct it, or run nitro-ui-kit init again to replace it.`,
         );
       }
     }
