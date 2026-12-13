@@ -3190,3 +3190,252 @@
     animation: none;
   }
 }
+
+/* ---------- Checkbox ---------- */
+
+/*
+ * `Checkbox`: `kit-checkbox` is the press area, a `sizes.hitTarget` square, with the
+ * `kit-checkbox-box` of `sizes.icon` centered in it, `radius.xs` corners. Unchecked: no fill and
+ * a `spacing.xxs` border in `border`, `destructive` with `data-invalid`. `data-checked`: a
+ * `primary` fill with no border, and the check mark in `onPrimary`. The box keeps its size: the
+ * kit sizes it with the border inside, as `box-sizing: border-box`.
+ *
+ * `kit-checkbox-mark` is the check mark: the bottom and right strokes (`spacing.xxs`) of a box
+ * `spacing.md / 2` wide and `spacing.md` high, rotated 45 degrees, with a `spacing.xxs` bottom
+ * margin that moves it up to the center of the box. It shows only on a checked box.
+ */
+.kit-checkbox {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--kit-size-hit-target);
+  height: var(--kit-size-hit-target);
+}
+
+.kit-checkbox-box {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  width: var(--kit-size-icon);
+  height: var(--kit-size-icon);
+  border: var(--kit-spacing-xxs) solid var(--kit-color-border);
+  border-radius: var(--kit-radius-xs);
+}
+
+.kit-checkbox-box[data-invalid] {
+  border-color: var(--kit-color-destructive);
+}
+
+.kit-checkbox-box[data-checked] {
+  border-color: transparent;
+  background: var(--kit-color-primary);
+}
+
+.kit-checkbox-mark {
+  box-sizing: border-box;
+  width: calc(var(--kit-spacing-md) / 2);
+  height: var(--kit-spacing-md);
+  margin-bottom: var(--kit-spacing-xxs);
+  border-right: var(--kit-spacing-xxs) solid var(--kit-color-on-primary);
+  border-bottom: var(--kit-spacing-xxs) solid var(--kit-color-on-primary);
+  opacity: 0;
+  rotate: 45deg;
+}
+
+.kit-checkbox-box[data-checked] > .kit-checkbox-mark {
+  opacity: 1;
+}
+
+/*
+ * `data-pressable`: a Checkbox with `onChange`. Built on Pressable, it scales to
+ * `motion.pressScale` in `motion.press` while pressed. Without `onChange`, it takes no press.
+ */
+.kit-checkbox[data-pressable] {
+  transition: transform calc(var(--kit-motion-press) * 1s) ease-out;
+}
+
+.kit-checkbox[data-pressable]:not([data-disabled]):active {
+  transform: scale(var(--kit-motion-press-scale));
+}
+
+.kit-checkbox[data-disabled] {
+  opacity: var(--kit-opacity-disabled);
+}
+
+/*
+ * Top preview of the Checkbox page: a `kit-touch` taps the Checkbox of `kit-checkbox-demo` twice.
+ * The first tap checks it, the second one clears it. `kit-checkbox-demo` is the box of that
+ * Checkbox, so the indicator points are its center and points under it.
+ *
+ * The loop lasts 6.4 seconds, as the Chip demo. In seconds: the indicator fades in under the
+ * Checkbox (0.32 to 0.64), glides onto it (to 1.22), presses (1.28), releases (1.6), and glides
+ * under it. The box is checked from the release, as `onChange` runs when the finger lifts. The
+ * indicator glides back onto it (3.04 to 3.62), presses (3.68), releases (4), and fades out
+ * (4.32 to 4.8). The box is clear again from the release, with no animation, as in the
+ * component. A press scales the Checkbox to `motion.pressScale` in `motion.press` (0.15,
+ * 2.34375% of the loop), ease-out, and back.
+ */
+.kit-checkbox-demo {
+  --kit-checkbox-demo-loop: 6.4s;
+  /* Under the Checkbox, where the indicator rests between the taps. */
+  --kit-checkbox-demo-under: calc(100% + 24px);
+  display: flex;
+}
+
+.kit-checkbox-demo > .kit-checkbox {
+  animation: kit-checkbox-demo-press var(--kit-checkbox-demo-loop) infinite;
+}
+
+.kit-checkbox-demo .kit-checkbox-box {
+  animation: kit-checkbox-demo-checked var(--kit-checkbox-demo-loop) step-end
+    infinite;
+}
+
+.kit-checkbox-demo .kit-checkbox-mark {
+  animation: kit-checkbox-demo-mark var(--kit-checkbox-demo-loop) step-end
+    infinite;
+}
+
+.kit-checkbox-demo > .kit-touch {
+  animation:
+    kit-checkbox-demo-touch var(--kit-checkbox-demo-loop) infinite,
+    kit-checkbox-demo-touch-press var(--kit-checkbox-demo-loop) infinite;
+}
+
+@keyframes kit-checkbox-demo-press {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.34375%,
+  25% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  27.34375%,
+  57.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  59.84375%,
+  62.5% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  64.84375%,
+  100% {
+    scale: 1;
+  }
+}
+
+/* The look of `.kit-checkbox-box[data-checked]`, from the first release to the second. */
+@keyframes kit-checkbox-demo-checked {
+  0% {
+    border-color: var(--kit-color-border);
+    background-color: transparent;
+  }
+  25% {
+    border-color: transparent;
+    background-color: var(--kit-color-primary);
+  }
+  62.5%,
+  100% {
+    border-color: var(--kit-color-border);
+    background-color: transparent;
+  }
+}
+
+/* The check mark shows from the first release to the second. */
+@keyframes kit-checkbox-demo-mark {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  62.5%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-checkbox-demo-touch {
+  0%,
+  5% {
+    left: 75%;
+    top: calc(var(--kit-checkbox-demo-under) + 8px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    left: 75%;
+    top: calc(var(--kit-checkbox-demo-under) + 8px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  19%,
+  30% {
+    left: 50%;
+    top: 50%;
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  40%,
+  47.5% {
+    left: 65%;
+    top: var(--kit-checkbox-demo-under);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  56.5%,
+  67.5% {
+    left: 50%;
+    top: 50%;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  75%,
+  100% {
+    left: 70%;
+    top: calc(var(--kit-checkbox-demo-under) + 8px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-checkbox-demo-touch-press {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.34375%,
+  25% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  27.34375%,
+  57.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  59.84375%,
+  62.5% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  64.84375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-checkbox-demo > .kit-checkbox,
+  .kit-checkbox-demo .kit-checkbox-box,
+  .kit-checkbox-demo .kit-checkbox-mark {
+    animation: none;
+  }
+}

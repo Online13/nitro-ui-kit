@@ -1,0 +1,269 @@
+---
+title: Checkbox
+description: Box to check, for a yes or no choice or several choices in a list.
+---
+
+<PhonePreview frame="none">
+  <div className="kit-body" data-align="center">
+    <div className="kit-row">
+      <span className="kit-checkbox" data-pressable>
+        <span className="kit-checkbox-box" data-checked>
+          <span className="kit-checkbox-mark" />
+        </span>
+      </span>
+      <span className="kit-touch-area kit-checkbox-demo">
+        <span className="kit-checkbox" data-pressable>
+          <span className="kit-checkbox-box">
+            <span className="kit-checkbox-mark" />
+          </span>
+        </span>
+        <span className="kit-touch" aria-hidden />
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+`Checkbox` is the box alone, without a label: the label comes from the row around it, such as an [Item](/docs/components/item).
+
+The box is 24 points (`sizes.icon`), centered in a 44 point press area (`sizes.hitTarget`). Its corners are `radius.xs` (6), with the `continuous` curve.
+
+- Unchecked: no fill, and a 2 point (`spacing.xxs`) border in `border`.
+- Checked: a `primary` fill with no border, and a check mark in `onPrimary`.
+
+The change has no animation. There is no indeterminate state.
+
+The check mark is drawn with views, so it shows on iOS and Android with no image: the bottom and right strokes, 2 points wide, of a box 6 points wide (`spacing.md / 2`) and 12 high (`spacing.md`), rotated 45 degrees.
+
+## Installation
+
+```npm
+npx nitro-ui-kit add checkbox
+```
+
+Also copies: `pressable`.
+
+It also installs the npm package `nitro-ui-core`, which `pressable` needs, when your app does not list it yet.
+
+## Usage
+
+```tsx
+import { Checkbox } from '../components/ui/checkbox';
+```
+
+The Checkbox is controlled: it draws `checked`. A press calls `onChange` with the other value, and the press scales it as any [Pressable](/docs/components/pressable).
+
+```tsx
+import { useState } from 'react';
+import { Checkbox } from '../components/ui/checkbox';
+
+export function AcceptTerms() {
+  const [accepted, setAccepted] = useState(false);
+  return <Checkbox checked={accepted} onChange={setAccepted} />;
+}
+```
+
+Without `onChange`, the Checkbox takes no press and only shows `checked`. In a pressable row, leave `onChange` out: the press goes to the row, so the whole row toggles the value.
+
+```tsx
+<Item onPress={() => setAccepted(!accepted)}>
+  <ItemMedia>
+    <Checkbox checked={accepted} />
+  </ItemMedia>
+  <ItemContent>
+    <ItemTitle>I accept the terms</ItemTitle>
+  </ItemContent>
+</Item>
+```
+
+`invalid` draws the border of an unchecked box in `destructive`, for a required box left unchecked. A checked box looks the same. `disabled` dims the Checkbox to `opacity.disabled` (0.4), and it takes no press.
+
+## Use cases
+
+### Required agreement
+
+A form that needs the terms accepted. The row toggles the box. After a press on the button with the box unchecked, `invalid` marks it.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+    <span className="kit-app-bar-title kit-type-heading">Create account</span>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-input">
+      <div className="kit-input-field">
+        <span className="kit-input-text kit-type-body">maya@example.com</span>
+      </div>
+    </div>
+    <div className="kit-item-group">
+      <div className="kit-item" data-pressable>
+        <div className="kit-item-media">
+          <span className="kit-checkbox">
+            <span className="kit-checkbox-box" data-invalid>
+              <span className="kit-checkbox-mark" />
+            </span>
+          </span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">I accept the terms</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Required to create an account
+          </span>
+        </div>
+      </div>
+    </div>
+    <span className="kit-button">
+      <span>Create account</span>
+    </span>
+  </div>
+</PhonePreview>
+
+```tsx
+function SignUpForm({ onSubmit }: { onSubmit: (email: string) => void }) {
+  const [email, setEmail] = useState('');
+  const [accepted, setAccepted] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  return (
+    <View layout={{ gap: spacing.lg }}>
+      <Input value={email} onChangeText={setEmail} placeholder="Email" />
+      <ItemGroup>
+        <Item onPress={() => setAccepted(!accepted)}>
+          <ItemMedia>
+            <Checkbox checked={accepted} invalid={submitted && !accepted} />
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle>I accept the terms</ItemTitle>
+            <ItemDescription>Required to create an account</ItemDescription>
+          </ItemContent>
+        </Item>
+      </ItemGroup>
+      <Button
+        onPress={() => {
+          setSubmitted(true);
+          if (accepted) onSubmit(email);
+        }}
+      >
+        <ButtonText>Create account</ButtonText>
+      </Button>
+    </View>
+  );
+}
+```
+
+### Several choices in a list
+
+A list where any number of rows can be chosen. Each row toggles its own box.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+    <span className="kit-app-bar-title kit-type-heading">Offline reading</span>
+  </div>
+  <div className="kit-body">
+    <span className="kit-type-secondary" data-text-color="secondary">
+      Choose the books to keep on this phone.
+    </span>
+    <div className="kit-item-group">
+      <div className="kit-item" data-pressable>
+        <div className="kit-item-media">
+          <span className="kit-checkbox">
+            <span className="kit-checkbox-box" data-checked>
+              <span className="kit-checkbox-mark" />
+            </span>
+          </span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Treasure Island</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Robert Louis Stevenson
+          </span>
+        </div>
+      </div>
+      <div className="kit-item" data-pressable>
+        <div className="kit-item-media">
+          <span className="kit-checkbox">
+            <span className="kit-checkbox-box">
+              <span className="kit-checkbox-mark" />
+            </span>
+          </span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">The Secret Garden</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Frances Hodgson Burnett
+          </span>
+        </div>
+      </div>
+      <div className="kit-item" data-pressable>
+        <div className="kit-item-media">
+          <span className="kit-checkbox">
+            <span className="kit-checkbox-box" data-checked>
+              <span className="kit-checkbox-mark" />
+            </span>
+          </span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Dracula</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Bram Stoker
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+type Book = { id: string; title: string; author: string };
+
+function OfflineBooks({ books }: { books: Book[] }) {
+  const [chosen, setChosen] = useState<string[]>([]);
+  const toggle = (id: string) =>
+    setChosen((current) =>
+      current.includes(id)
+        ? current.filter((value) => value !== id)
+        : [...current, id],
+    );
+  return (
+    <ItemGroup>
+      {books.map((book) => (
+        <Item key={book.id} onPress={() => toggle(book.id)}>
+          <ItemMedia>
+            <Checkbox checked={chosen.includes(book.id)} />
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle>{book.title}</ItemTitle>
+            <ItemDescription>{book.author}</ItemDescription>
+          </ItemContent>
+        </Item>
+      ))}
+    </ItemGroup>
+  );
+}
+```
+
+## Props
+
+| Prop       | Type                         | Default  | Description                                                                                                             |
+| ---------- | ---------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `checked`  | `boolean`                    | Required | Checked: a `primary` fill and the check mark. Unchecked: no fill and a `border` border.                                 |
+| `onChange` | `(checked: boolean) => void` | None     | Called with the other value on a press. Without it, the Checkbox only shows `checked` and takes no press.               |
+| `invalid`  | `boolean`                    | `false`  | Draws the border of an unchecked box in `destructive`, for a required box left unchecked. A checked box looks the same. |
+| `disabled` | `boolean`                    | `false`  | Dimmed to `opacity.disabled`, and takes no press.                                                                       |
+| `layout`   | `ViewProps['layout']`        | None     | Merged into the layout of the control, the 44 point press area.                                                         |
+
+## Related
+
+- [Item](/docs/components/item): the row that holds the label.
+- [Pressable](/docs/components/pressable)
