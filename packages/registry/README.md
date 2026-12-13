@@ -69,8 +69,4 @@ The workflow has no npm token: it uses npm [trusted publishing](https://docs.npm
 
 ### First release
 
-npm sets a trusted publisher on a package that exists, so the first version is published by hand:
-
-1. From `packages/registry`, on an up-to-date `main`: `bun install`, `bun test`, `npm login`, `npm publish`.
-2. On npmjs.com, in the settings of `nitro-ui-kit`, add the trusted publisher: GitHub Actions, user `Online13`, repository `nitro-ui-kit`, workflow `publish.yml`.
-3. Run the Publish workflow by hand (Actions, Publish, Run workflow): it skips the publish and pushes the tag.
+The first version, `0.6.0`, was published by hand with `npm publish`, before the workflow existed on `main`: npm sets a trusted publisher on a package that exists. The workflow then found the version on npm and only pushed the tag.
