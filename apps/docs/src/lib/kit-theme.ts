@@ -224,6 +224,7 @@ export const spacing: Record<string, number> = {
  * `full(size)` returns `size / 2`, `control(height)` returns `radiusControl`.
  */
 export const radius: Record<string, number> = {
+  xs: 6,
   sm: 12,
   md: 16,
   lg: 20,
