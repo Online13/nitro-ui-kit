@@ -6,7 +6,7 @@ nitro-ui-kit is in alpha, like NitroUI. The CLI, the registry item format and th
 
 ## Before you start
 
-Every change starts from a GitHub issue. Open one, or comment on an existing one, before you write code. To ask for a new component, see [Requests for new components](#requests-for-new-components).
+Every change starts from a GitHub issue. Open one, or comment on an existing one, before you write code. A new component is the exception: it starts as a discussion, see [Requests for new components](#requests-for-new-components).
 
 To report a vulnerability, do not open an issue: see [SECURITY.md](SECURITY.md).
 
@@ -134,20 +134,18 @@ The issue body is the specification. When the implementation departs from it, up
 
 ## Requests for new components
 
-A component enters the kit through an issue that is detailed enough to implement without guessing.
+A component is suggested in a discussion, not in an issue.
 
-1. Check that it is not there already: the [components](https://nitro-ui-kit.dev/docs/components) of the kit, and the open issues.
-2. Open an issue with the [component template](.github/ISSUE_TEMPLATE/component.md). GitHub offers it under "New issue". It asks for the role of the component, what it is built on, a usage example, the props, the theme tokens it reads, its behavior and states, its registry entry and the acceptance criteria.
-3. The issue starts with the `draft` label. It is discussed and corrected until it says exactly what to build; the label is then removed, and the work can start.
+1. Check that it is not there already: the [components](https://nitro-ui-kit.dev/docs/components) of the kit, and the [discussions](https://github.com/Online13/nitro-ui-kit/discussions/categories/ideas).
+2. Start a [discussion in the Ideas category](https://github.com/Online13/nitro-ui-kit/discussions/new?category=ideas). Its form asks what the component is for, how you would use it, what it would be built on, and its behavior and states. Fill in what you know: the rest is worked out in the discussion.
+3. When the request is accepted, a maintainer opens the issue of the component from the [component template](.github/ISSUE_TEMPLATE/component.md), with its props, its theme tokens, its registry entry and its acceptance criteria, and links it to the discussion. The work starts from that issue, as for any change.
 
 What the kit accepts:
 
 - **Built on NitroUI primitives.** `View`, `Text`, `TextInput`, `Image`, gestures and animations, and the kit items that exist. When a component needs something NitroUI does not expose, it waits for NitroUI: the kit ships no native code.
-- **Styled by the theme.** Every style value comes from the theme tokens. A component that needs a new token says so in its issue.
+- **Styled by the theme.** Every style value comes from the theme tokens. A component that needs a new token says so in its request.
 - **Small pieces.** A larger component is assembled from parts you can arrange, as `Item` and `Button` are, not configured by many props.
 - **Useful to many apps.** A component that fits one app only belongs in that app, or in [a registry of your own](https://nitro-ui-kit.dev/docs/registry).
-
-If you only have the idea and not the details, open the issue anyway and fill in what you know: the missing sections are worked out in the discussion.
 
 ## Releases
 
