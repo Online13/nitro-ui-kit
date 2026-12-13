@@ -271,6 +271,20 @@
       ],
       "dependencies": [],
       "registryDependencies": ["pressable", "text"]
+    },
+    {
+      "name": "switch",
+      "type": "component",
+      "title": "Switch",
+      "description": "On and off control for one setting.",
+      "files": [
+        {
+          "path": "components/switch.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": ["pressable"]
     }
   ]
 }
