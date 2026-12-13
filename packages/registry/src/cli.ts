@@ -7,13 +7,13 @@ import { CliError } from './errors.ts';
 import { terminalPrompter, type Prompter } from './prompts.ts';
 import type { Fetch } from './resolve.ts';
 
-export const HELP = `nui-kit ${packageJson.version}
+export const HELP = `nitro-ui-kit ${packageJson.version}
 
 Copy NitroUI kit components into your app.
 
 Usage:
-  nui-kit init           Write nitro-ui-kit.config.json and add the kit theme
-  nui-kit add <item...>  Add items by name or URL, with their dependencies
+  nitro-ui-kit init           Write nitro-ui-kit.config.json and add the kit theme
+  nitro-ui-kit add <item...>  Add items by name or URL, with their dependencies
 
 Options:
   -y, --yes         Skip prompts: init keeps a valid existing config (or uses
@@ -82,12 +82,12 @@ export async function run(
     const command = commands[name];
     if (!command) {
       throw new CliError(
-        `Unknown command "${name}". Run nui-kit --help to see the commands.`,
+        `Unknown command "${name}". Run nitro-ui-kit --help to see the commands.`,
       );
     }
 
     if (values.registry !== undefined && name !== 'init') {
-      throw new CliError('--registry is an option of nui-kit init.');
+      throw new CliError('--registry is an option of nitro-ui-kit init.');
     }
 
     await command({

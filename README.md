@@ -1,6 +1,6 @@
 # nitro-ui-kit
 
-A component kit for [NitroUI](https://nitro-ui.com) apps. Like shadcn/ui, the `nui-kit` CLI copies component source code into your app, and your app owns that code from then on. The kit is in alpha, like NitroUI.
+A component kit for [NitroUI](https://nitro-ui.com) apps. Like shadcn/ui, the `nitro-ui-kit` CLI copies component source code into your app, and your app owns that code from then on. The kit is in alpha, like NitroUI.
 
 ## Repository layout
 
@@ -8,7 +8,7 @@ A component kit for [NitroUI](https://nitro-ui.com) apps. Like shadcn/ui, the `n
 | ------------------- | --------------------------------------------------------------------- |
 | `apps/docs`         | Documentation site (Fumadocs + Astro). Also serves the registry JSON. |
 | `apps/demo`         | NitroUI app that shows every component on iOS and Android.            |
-| `packages/registry` | The `nui-kit` CLI, published to npm.                                  |
+| `packages/registry` | The `nitro-ui-kit` CLI, published to npm.                             |
 | `packages/kit`      | Default registry content: components, hooks, theme, skills.           |
 
 ## Commands

@@ -7,7 +7,7 @@ This page creates a registry with a hook, `use-elapsed-seconds`, and a component
 
 ## Requirements
 
-- A clone of the [nitro-ui-kit repository](https://github.com/Online13/nitro-ui-kit). The build step is a script of this repository. It is not a command of the `nui-kit` package.
+- A clone of the [nitro-ui-kit repository](https://github.com/Online13/nitro-ui-kit). The build step is a script of this repository. It is not a command of the `nitro-ui-kit` package.
 - [Bun](https://bun.sh), to install the dependencies of the repository and run the script.
 - Node 22.18 or later. The script is TypeScript that Node runs directly.
 
@@ -115,14 +115,14 @@ The build writes one file per item: `public/r/use-elapsed-seconds.json` and `pub
 
 Serve `my-registry/public` with any static file server, for example on `http://localhost:3000`. The items are then at `http://localhost:3000/r/<name>.json`.
 
-In a NitroUI app that ran `nui-kit init`, add the component by its URL:
+In a NitroUI app that ran `nitro-ui-kit init`, add the component by its URL:
 
 ```npm
-npx nui-kit add http://localhost:3000/r/elapsed-time.json
+npx nitro-ui-kit add http://localhost:3000/r/elapsed-time.json
 ```
 
 ```txt
-┌  nui-kit add
+┌  nitro-ui-kit add
 │
 ◇  Resolved 2 items: elapsed-time, use-elapsed-seconds
 │

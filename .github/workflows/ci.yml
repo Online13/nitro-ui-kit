@@ -19,7 +19,7 @@ jobs:
           # `bun check` (the typecheck of the packages) needs Bun 1.4.
           bun-version: 1.4.x
 
-      # The CLI tests run nui-kit on Node, as users run it.
+      # The CLI tests run nitro-ui-kit on Node, as users run it.
       - uses: actions/setup-node@v7
         with:
           node-version: 24

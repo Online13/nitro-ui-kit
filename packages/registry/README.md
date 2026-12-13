@@ -1,4 +1,4 @@
-# nui-kit
+# nitro-ui-kit
 
 The CLI of [nitro-ui-kit](https://github.com/Online13/nitro-ui-kit): it copies component source code into a [NitroUI](https://nitro-ui.com) app, the way shadcn/ui does. The app owns the copied code.
 
@@ -10,16 +10,16 @@ Run it in the root of a NitroUI app, with the package runner of your package man
 
 ```bash
 # Write nitro-ui-kit.config.json (target folders) and add the kit theme
-npx nui-kit init
+npx nitro-ui-kit init
 
 # Start on another registry, for example the docs site served locally
-npx nui-kit init --registry http://localhost:4321/r
+npx nitro-ui-kit init --registry http://localhost:4321/r
 
 # Add items by name, with the kit items they are built on
-npx nui-kit add button chip
+npx nitro-ui-kit add button chip
 
 # Add an item from another registry
-npx nui-kit add https://registry.example.com/r/card.json
+npx nitro-ui-kit add https://registry.example.com/r/card.json
 ```
 
 | Option             | Meaning                                                                                                                                                                                      |
@@ -31,12 +31,12 @@ npx nui-kit add https://registry.example.com/r/card.json
 
 `init` asks questions: without a terminal and without `--yes`, it stops with an error and writes nothing.
 
-Without `--registry`, `init` keeps the registry of an existing config, else uses `https://nitro-ui-kit.dev/r`. When the config is not valid, `init` says why and asks before it replaces it (`--yes` replaces it); the new config keeps the registry of the old one when that field is a valid URL. `init` then adds the theme from that registry. When a theme file already exists with other content, `init` asks before it overwrites it; `init --yes` keeps it. To replace it with the kit theme: `nui-kit add theme`.
+Without `--registry`, `init` keeps the registry of an existing config, else uses `https://nitro-ui-kit.dev/r`. When the config is not valid, `init` says why and asks before it replaces it (`--yes` replaces it); the new config keeps the registry of the old one when that field is a valid URL. `init` then adds the theme from that registry. When a theme file already exists with other content, `init` asks before it overwrites it; `init --yes` keeps it. To replace it with the kit theme: `nitro-ui-kit add theme`.
 
 When a file already exists, `add` treats it by item:
 
 - An item you name (by name or URL): a file with other content asks before being overwritten (default: keep it), is overwritten with `--yes`, and stops the command without a terminal and without `--yes`.
-- An item added only because another item depends on it: an existing file is kept as it is, without a question, also with `--yes`. The copied code belongs to your app, so `add chip` never overwrites the `pressable.tsx` you formatted or changed. The output lists these kept files; to update one, add its item by name: `nui-kit add pressable`.
+- An item added only because another item depends on it: an existing file is kept as it is, without a question, also with `--yes`. The copied code belongs to your app, so `add chip` never overwrites the `pressable.tsx` you formatted or changed. The output lists these kept files; to update one, add its item by name: `nitro-ui-kit add pressable`.
 
 `add` rewrites the `@kit/*` imports of the copied files to relative paths, and installs their npm dependencies with the package manager of the app's lockfile. The design is in [docs/context/registry.md](https://github.com/Online13/nitro-ui-kit/blob/main/docs/context/registry.md).
 
@@ -56,9 +56,17 @@ bun run build              # bundle the CLI for Node into dist/index.js
 
 ## Release
 
-Releases are published by hand with `npm publish`. The version follows NitroUI: major and minor match the NitroUI version the kit targets, patch releases are the kit's own.
+The package is published to npm as `nitro-ui-kit`, by the [Publish workflow](https://github.com/Online13/nitro-ui-kit/blob/main/.github/workflows/publish.yml). The version follows NitroUI: major and minor match the NitroUI version the kit targets, patch releases are the kit's own.
 
-1. Set `version` in `package.json` and merge it to `main`.
-2. From `packages/registry`, on an up-to-date `main`: `bun install`, `bun test`.
-3. `npm login`, then `npm publish`. The `prepack` script builds `dist/index.js` first, for `npm publish` and `npm pack` alike; the package contains `dist/`, `README.md`, `LICENSE` and `package.json` (`npm pack` then `tar -tzf nui-kit-<version>.tgz` lists them).
-4. Tag the release: `git tag nui-kit@<version> && git push origin nui-kit@<version>`.
+To release, set `version` in `package.json` and merge it to `main`. The workflow then:
+
+1. Stops when that version is already on npm.
+2. Runs `bun install` and `bun test` in `packages/registry`.
+3. Runs `npm publish`. The `prepack` script builds `dist/index.js` first, for `npm publish` and `npm pack` alike; the package contains `dist/`, `README.md`, `LICENSE` and `package.json` (`npm pack` then `tar -tzf nitro-ui-kit-<version>.tgz` lists them).
+4. Pushes the tag `nitro-ui-kit@<version>` when it does not exist.
+
+The workflow has no npm token: it uses npm [trusted publishing](https://docs.npmjs.com/trusted-publishers/). The package `nitro-ui-kit` on npmjs.com names this repository and `publish.yml` as its trusted publisher, with `npm publish` allowed.
+
+### First release
+
+The first version, `0.6.0`, was published by hand with `npm publish`, before the workflow existed on `main`: npm sets a trusted publisher on a package that exists. The workflow then found the version on npm and only pushed the tag.

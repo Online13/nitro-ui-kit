@@ -21,7 +21,7 @@ The Registry tab (`content/docs/registry/`) documents the registry format, the b
 
 # Code blocks
 
-- Terminal commands use the `npm` language, not `bash`: the block then has one tab per package manager (npm, pnpm, yarn, bun), each with a copy button. Write the command for npm (`npx nui-kit add button`).
+- Terminal commands use the `npm` language, not `bash`: the block then has one tab per package manager (npm, pnpm, yarn, bun), each with a copy button. Write the command for npm (`npx nitro-ui-kit add button`).
 - A command that is not a package manager command (`git clone`, a `bun run` script of this repository) uses `bash`: its four tabs would all show the same text.
 - One command per block. Two commands that run one after the other go in two blocks.
 - Code is colored with the default VS Code themes (`light-plus`, `dark-plus`), set in `astro.config.mjs`.
@@ -49,7 +49,7 @@ description: <One sentence: what the component is for.>
 ## Installation
 
 ```npm
-npx nui-kit add <name>
+npx nitro-ui-kit add <name>
 ```
 
 Also copies: `<item>`, `<item>`.
@@ -86,7 +86,7 @@ import { <Component> } from '../components/ui/<name>';
 ````
 
 - **Preview**: `PhonePreview` (`src/components/preview/phone-preview.tsx`) draws a phone frame with a light / dark toggle. Props: `view` (`top`, `bottom` or `full`, default `top`), `align` (`start`, `center`, `end`) and `frame` (`phone` by default; `none` draws the mockup with no phone, centered, at full size, on the screen background (`background` of the chosen scheme), which fills the card under the toolbar; like every preview, it starts in light, whatever the color scheme of the site). Its content is HTML with the `kit-*` classes of `src/styles/preview.css`, in points. MDX uses `className`, not `class`. The top preview has no phone (`frame="none"`): it shows the component alone, centered, with nothing else around it: one or two instances with a few variants, as the kit draws them by default. A touch indicator (`kit-touch`) taps them in a loop to show what they do. Show only what the component does: no effect it does not have, such as a ripple, a glow or a color change on press. Realistic app screens belong to the use cases. The tables and text under the preview describe the variants.
-- **Installation**: the `nui-kit add` command, in an `npm` code block, then every kit item it also copies (its `registryDependencies`, and theirs). The theme is not listed: `nui-kit init` adds it.
+- **Installation**: the `nitro-ui-kit add` command, in an `npm` code block, then every kit item it also copies (its `registryDependencies`, and theirs). The theme is not listed: `nitro-ui-kit init` adds it.
 - **Usage**: one or more code examples. The import path depends on the app: write it relative to a screen in `src/`.
 - **Use cases**: what to do with the component, where Usage shows how to call it. Each use case is an `###` heading, one or two sentences, a `PhonePreview` of it in a realistic screen, then the `tsx` code of what the preview shows. Use `view="top"` (367 points of viewport) or `view="bottom"` (426) to keep the page short, and make the content fit without cutting an element in half.
 - **Props**: a Markdown table written by hand, with `Prop`, `Type`, `Default` and `Description` columns. Escape `|` in types as `\|`.

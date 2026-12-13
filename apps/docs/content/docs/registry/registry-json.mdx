@@ -45,15 +45,15 @@ File paths in `registry.json` are relative to the folder of `registry.json`.
 }
 ```
 
-| Field                  | Required | Value                                                                                                 |
-| ---------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| `name`                 | yes      | The item id, in kebab-case: `elapsed-time`. Used in `nui-kit add <name>`, and as the built file name. |
-| `type`                 | yes      | `component`, `hook` or `theme`.                                                                       |
-| `title`                | yes      | The display name: `ElapsedTime`. Not empty.                                                           |
-| `description`          | yes      | A one-line summary. Not empty.                                                                        |
-| `files`                | yes      | At least one file: `path` and `type`. See [Files](#files).                                            |
-| `dependencies`         | no       | npm packages the item needs. See [`dependencies`](#dependencies).                                     |
-| `registryDependencies` | no       | Items this item is built on, copied with it. See [`registryDependencies`](#registrydependencies).     |
+| Field                  | Required | Value                                                                                                      |
+| ---------------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
+| `name`                 | yes      | The item id, in kebab-case: `elapsed-time`. Used in `nitro-ui-kit add <name>`, and as the built file name. |
+| `type`                 | yes      | `component`, `hook` or `theme`.                                                                            |
+| `title`                | yes      | The display name: `ElapsedTime`. Not empty.                                                                |
+| `description`          | yes      | A one-line summary. Not empty.                                                                             |
+| `files`                | yes      | At least one file: `path` and `type`. See [Files](#files).                                                 |
+| `dependencies`         | no       | npm packages the item needs. See [`dependencies`](#dependencies).                                          |
+| `registryDependencies` | no       | Items this item is built on, copied with it. See [`registryDependencies`](#registrydependencies).          |
 
 Two items can't have the same name.
 
@@ -124,7 +124,7 @@ A name is looked up in the folder of the item that lists it, not in the registry
 
 The build checks that every name is an item of `registry.json`, and that the names don't form a cycle. It doesn't check URLs.
 
-Don't list the theme: `nui-kit init` adds it to every app. See [The theme](#the-theme).
+Don't list the theme: `nitro-ui-kit init` adds it to every app. See [The theme](#the-theme).
 
 ## Imports
 
@@ -172,7 +172,7 @@ To type-check the sources as they are, map the prefix in the `tsconfig.json` of 
 The kit components read the theme of the app through `@kit/theme/theme`. Components of your registry can do the same, with two conditions:
 
 - `registry.json` must have an item of type `theme`, with the files they import. Otherwise the build rejects the import.
-- In the app, the import points to the theme folder of the config. The app has the theme that `nui-kit init` added, or its own changes to it. `add` does not copy your theme item, because components don't list it.
+- In the app, the import points to the theme folder of the config. The app has the theme that `nitro-ui-kit init` added, or its own changes to it. `add` does not copy your theme item, because components don't list it.
 
 ```json
 {
@@ -187,6 +187,6 @@ The kit components read the theme of the app through `@kit/theme/theme`. Compone
 }
 ```
 
-Name it `theme` if apps set your registry as the `registry` of their config: `nui-kit init` adds the item named `theme` from that registry. See [Use the registry in an app](/docs/registry/build-and-hosting#use-the-registry-in-an-app).
+Name it `theme` if apps set your registry as the `registry` of their config: `nitro-ui-kit init` adds the item named `theme` from that registry. See [Use the registry in an app](/docs/registry/build-and-hosting#use-the-registry-in-an-app).
 
 The kit theme is in [`packages/kit/theme`](https://github.com/Online13/nitro-ui-kit/tree/main/packages/kit/theme). Its tokens are described in [Foundations](/docs/foundations).

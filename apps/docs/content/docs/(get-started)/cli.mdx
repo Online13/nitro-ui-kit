@@ -1,16 +1,16 @@
 ---
 title: CLI
-description: The nui-kit commands, init and add, and their options.
+description: The nitro-ui-kit commands, init and add, and their options.
 ---
 
-`nui-kit` has two commands: `init` sets up the kit in an app, and `add` copies items into it. Run them in the root folder of the app, with the package runner of your package manager: `npx`, `pnpm dlx`, `yarn dlx` or `bunx`.
+`nitro-ui-kit` has two commands: `init` sets up the kit in an app, and `add` copies items into it. Run them in the root folder of the app, with the package runner of your package manager: `npx`, `pnpm dlx`, `yarn dlx` or `bunx`.
 
 ```npm
-npx nui-kit init
+npx nitro-ui-kit init
 ```
 
 ```npm
-npx nui-kit add button
+npx nitro-ui-kit add button
 ```
 
 The CLI needs Node 22 or later.
@@ -27,7 +27,7 @@ The CLI needs Node 22 or later.
 ## init
 
 ```npm
-npx nui-kit init
+npx nitro-ui-kit init
 ```
 
 `init` writes `nitro-ui-kit.config.json` at the app root, then adds the kit theme. It takes no arguments.
@@ -44,10 +44,10 @@ npx nui-kit init
 
 A folder must be inside the app root: an absolute path or a path with `..` is refused. The fields are described in [Configuration](/docs/configuration).
 
-`init` asks questions only in a terminal: both its input and its output must be one, so `nui-kit init | tee log` does not count. In a script or CI, run `nui-kit init --yes`. Without `--yes`, `init` stops with this error:
+`init` asks questions only in a terminal: both its input and its output must be one, so `nitro-ui-kit init | tee log` does not count. In a script or CI, run `nitro-ui-kit init --yes`. Without `--yes`, `init` stops with this error:
 
 ```txt
-nui-kit init asks questions, but this is not a terminal. Run nui-kit init --yes to use the defaults.
+nitro-ui-kit init asks questions, but this is not a terminal. Run nitro-ui-kit init --yes to use the defaults.
 ```
 
 ### The theme
@@ -63,10 +63,10 @@ With `--yes`, `init` keeps the theme files you already have, and lists them:
 ```txt
 ●  Kept as they are (already in the app, init --yes does not overwrite the theme):
 │    src/theme/theme.ts (theme)
-│  To update one, add its item by name: nui-kit add <item>
+│  To update one, add its item by name: nitro-ui-kit add <item>
 ```
 
-To replace your theme with the kit theme, run `nui-kit add theme`. It asks before it overwrites each file, unless you pass `--yes`.
+To replace your theme with the kit theme, run `nitro-ui-kit add theme`. It asks before it overwrites each file, unless you pass `--yes`.
 
 ### An existing config
 
@@ -83,7 +83,7 @@ When the config is not valid, `init` prints the reason and asks `nitro-ui-kit.co
 - **No**: `init` keeps the file and stops. It writes nothing:
 
 ```txt
-Kept nitro-ui-kit.config.json, which is not valid. Correct it, or run nui-kit init again to replace it.
+Kept nitro-ui-kit.config.json, which is not valid. Correct it, or run nitro-ui-kit init again to replace it.
 ```
 
 The new config keeps the registry of the invalid one when that field is a valid URL. Otherwise it gets the default registry. `--registry` wins in both cases.
@@ -93,7 +93,7 @@ In both cases, `init` then adds the theme.
 ### `--registry`
 
 ```npm
-npx nui-kit init --registry https://registry.example.com/r
+npx nitro-ui-kit init --registry https://registry.example.com/r
 ```
 
 `--registry` sets the `registry` field of the config. The URL must start with `http://` or `https://`. It replaces the registry of an existing config, whether `init` keeps the folders or asks for them again. `init` then adds the theme from that registry.
@@ -107,7 +107,7 @@ Without `--registry`, `init` keeps the registry of an existing config, or writes
 ### Items by name
 
 ```npm
-npx nui-kit add button
+npx nitro-ui-kit add button
 ```
 
 A name is looked up in the registry of the config: `button` is fetched from `<registry>/button.json`. Names are kebab-case, as on the component pages: `icon-button`, `base-text`.
@@ -115,7 +115,7 @@ A name is looked up in the registry of the config: `button` is fetched from `<re
 ### Several items
 
 ```npm
-npx nui-kit add button chip input
+npx nitro-ui-kit add button chip input
 ```
 
 `add` resolves every item, then writes all their files in one pass.
@@ -123,7 +123,7 @@ npx nui-kit add button chip input
 ### Items by URL
 
 ```npm
-npx nui-kit add https://registry.example.com/r/card.json
+npx nitro-ui-kit add https://registry.example.com/r/card.json
 ```
 
 A URL points to an item of any registry that uses the kit item format. The `registry` field of the config is not used for it. Names and URLs can be mixed in one command.
@@ -133,7 +133,7 @@ A URL points to an item of any registry that uses the kit item format. The `regi
 `add` also copies the kit items an item is built on, and the items those are built on:
 
 ```txt
-┌  nui-kit add
+┌  nitro-ui-kit add
 │
 ◇  Resolved 4 items: chip, pressable, text, base-text
 │
@@ -175,15 +175,15 @@ When a file already exists, `add` decides by item. An item you name, by name or 
 
 For a requested item, `add` asks `<path> already exists. Overwrite it?` for each file, before it writes anything. A file you keep is listed as skipped.
 
-A dependency item is never overwritten: once copied, the code is yours, and a formatter or an edit makes it differ from the registry. `nui-kit add chip` keeps the `pressable.tsx` you changed, and lists it:
+A dependency item is never overwritten: once copied, the code is yours, and a formatter or an edit makes it differ from the registry. `nitro-ui-kit add chip` keeps the `pressable.tsx` you changed, and lists it:
 
 ```txt
 ●  Kept as they are (already in the app, added as dependencies):
 │    src/components/ui/pressable.tsx (pressable)
-│  To update one, add its item by name: nui-kit add <item>
+│  To update one, add its item by name: nitro-ui-kit add <item>
 ```
 
-To update a dependency item, add it by name: `nui-kit add pressable`.
+To update a dependency item, add it by name: `nitro-ui-kit add pressable`.
 
 ### npm dependencies
 

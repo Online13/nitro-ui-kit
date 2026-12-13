@@ -3,19 +3,19 @@ title: Getting started
 description: Set up the kit in a NitroUI app and add your first component.
 ---
 
-This page takes a NitroUI app to its first kit component in two commands: `nui-kit init`, then `nui-kit add button`.
+This page takes a NitroUI app to its first kit component in two commands: `nitro-ui-kit init`, then `nitro-ui-kit add button`.
 
 ## Requirements
 
 - A [NitroUI](https://nitro-ui.com) app. The kit targets NitroUI `0.6`.
-- Node 22 or later. The `nui-kit` CLI runs on Node, with any package manager.
+- Node 22 or later. The `nitro-ui-kit` CLI runs on Node, with any package manager.
 
 Run every command in the root folder of the app, where its `package.json` is.
 
 ## Set up the kit
 
 ```npm
-npx nui-kit init
+npx nitro-ui-kit init
 ```
 
 `init` asks for three folders, relative to the app root. Press Enter to keep the default.
@@ -31,18 +31,18 @@ Then it writes two things:
 - `nitro-ui-kit.config.json` at the app root, with the registry URL and the folders. See [Configuration](/docs/configuration).
 - The kit theme, in the theme folder: `theme.ts` and `types.ts`. Every component reads its colors, typography, spacing and radius from it. See [Foundations](/docs/foundations).
 
-To skip the questions and use the default folders, run `npx nui-kit init --yes`.
+To skip the questions and use the default folders, run `npx nitro-ui-kit init --yes`.
 
 ## Add a component
 
 ```npm
-npx nui-kit add button
+npx nitro-ui-kit add button
 ```
 
 `add` downloads `button` from the registry, with the kit items `Button` is built on, and writes their files in the component folder:
 
 ```txt
-┌  nui-kit add
+┌  nitro-ui-kit add
 │
 ◇  Resolved 3 items: button, pressable, icon
 │
@@ -76,7 +76,7 @@ export function HomeScreen() {
 }
 ```
 
-`button.tsx` is now part of your app. Change it like any other file. When you run `nui-kit add button` again, it asks before it overwrites your version, unless you pass `--yes`.
+`button.tsx` is now part of your app. Change it like any other file. When you run `nitro-ui-kit add button` again, it asks before it overwrites your version, unless you pass `--yes`.
 
 ## Next steps
 
