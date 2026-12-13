@@ -3190,3 +3190,184 @@
     animation: none;
   }
 }
+
+/* ---------- Switch ---------- */
+
+/*
+ * `Switch`: the pressable area, `sizes.hitTarget` high and as wide as the track, with the track
+ * centered in it. `kit-switch-track` is `sizes.hitTarget + spacing.sm` wide (52) and
+ * `sizes.hitTarget - spacing.md` high (32), with an inset of `spacing.xxs`. `kit-switch-thumb`
+ * is a 28 point `onPrimary` circle. The track is `border` when off, and `primary` with
+ * `data-on`, with the thumb moved to the other end. `data-disabled` dims it to
+ * `opacity.disabled`. It does not scale while pressed: its `Pressable` has `pressScale={1}`.
+ */
+.kit-switch {
+  --kit-switch-width: calc(var(--kit-size-hit-target) + var(--kit-spacing-sm));
+  --kit-switch-height: calc(var(--kit-size-hit-target) - var(--kit-spacing-md));
+  --kit-switch-thumb: calc(
+    var(--kit-switch-height) - var(--kit-spacing-xxs) * 2
+  );
+  /*
+   * Distance the thumb moves from off to on: the thumb and its insets are as wide as the track
+   * is high.
+   */
+  --kit-switch-travel: calc(var(--kit-switch-width) - var(--kit-switch-height));
+  display: flex;
+  flex: none;
+  align-items: center;
+  width: var(--kit-switch-width);
+  height: var(--kit-size-hit-target);
+}
+
+.kit-switch-track {
+  display: flex;
+  box-sizing: border-box;
+  width: var(--kit-switch-width);
+  height: var(--kit-switch-height);
+  padding: var(--kit-spacing-xxs);
+  border-radius: calc(var(--kit-switch-height) / 2);
+  background: var(--kit-color-border);
+}
+
+.kit-switch-thumb {
+  width: var(--kit-switch-thumb);
+  height: var(--kit-switch-thumb);
+  border-radius: 50%;
+  background: var(--kit-color-on-primary);
+}
+
+.kit-switch[data-on] .kit-switch-track {
+  background: var(--kit-color-primary);
+}
+
+.kit-switch[data-on] .kit-switch-thumb {
+  translate: var(--kit-switch-travel) 0;
+}
+
+.kit-switch[data-disabled] {
+  opacity: var(--kit-opacity-disabled);
+}
+
+/*
+ * Top preview of the Switch page: one Switch, off. A `kit-touch` taps it, and it turns on, then
+ * taps it again, and it turns off. The indicator points at the center of the box.
+ *
+ * The loop lasts 6 seconds. In seconds: the indicator fades in right of the switch (0.24 to
+ * 0.54), glides onto it (to 1.02), presses (1.2) and releases (1.5). As in the `Pressable` the
+ * Switch is built on, `onChange` runs `motion.press` (0.15, 2.5% of the loop) after the release:
+ * the thumb slides and the track turns `primary` from 1.65 to 1.8, ease-out. The indicator
+ * presses again (2.7), releases (3), and the Switch turns off from 3.15 to 3.3. The indicator
+ * glides aside and fades out (3.18 to 3.78).
+ */
+.kit-switch-demo {
+  --kit-switch-demo-loop: 6s;
+}
+
+.kit-switch-demo .kit-switch-track {
+  animation: kit-switch-demo-track var(--kit-switch-demo-loop) infinite;
+}
+.kit-switch-demo .kit-switch-thumb {
+  animation: kit-switch-demo-thumb var(--kit-switch-demo-loop) infinite;
+}
+.kit-switch-demo > .kit-touch {
+  animation:
+    kit-switch-demo-touch var(--kit-switch-demo-loop) infinite,
+    kit-switch-demo-touch-press var(--kit-switch-demo-loop) infinite;
+}
+
+@keyframes kit-switch-demo-track {
+  0%,
+  27.5% {
+    background: var(--kit-color-border);
+    animation-timing-function: ease-out;
+  }
+  30%,
+  52.5% {
+    background: var(--kit-color-primary);
+    animation-timing-function: ease-out;
+  }
+  55%,
+  100% {
+    background: var(--kit-color-border);
+  }
+}
+
+@keyframes kit-switch-demo-thumb {
+  0%,
+  27.5% {
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  30%,
+  52.5% {
+    translate: var(--kit-switch-travel) 0;
+    animation-timing-function: ease-out;
+  }
+  55%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes kit-switch-demo-touch {
+  0%,
+  4% {
+    left: calc(100% + 40px);
+    top: calc(50% + 16px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  9% {
+    left: calc(100% + 40px);
+    top: calc(50% + 16px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  17%,
+  53% {
+    left: 50%;
+    top: 50%;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  63%,
+  100% {
+    left: calc(50% + 10px);
+    top: calc(50% + 14px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-switch-demo-touch-press {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.5%,
+  25% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  27.5%,
+  45% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  47.5%,
+  50% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  52.5%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-switch-demo .kit-switch-track,
+  .kit-switch-demo .kit-switch-thumb {
+    animation: none;
+  }
+}

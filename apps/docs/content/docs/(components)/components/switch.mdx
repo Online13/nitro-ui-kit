@@ -1,0 +1,221 @@
+---
+title: Switch
+description: An on and off control for one setting, with immediate effect.
+---
+
+<PhonePreview frame="none">
+  <div className="kit-body" data-align="center">
+    <div className="kit-touch-area kit-switch-demo">
+      <span className="kit-switch">
+        <span className="kit-switch-track">
+          <span className="kit-switch-thumb" />
+        </span>
+      </span>
+      <span className="kit-touch" aria-hidden="true" />
+    </div>
+  </div>
+</PhonePreview>
+
+The Switch is the control alone, without a label: the label comes from the row around it, such as an `Item`.
+
+Off, the track is `border`. On, it is `primary` and the thumb moves to the other end. The thumb is `onPrimary` in both states. In dark mode, `primary` is white and `onPrimary` is black: a black thumb on a white track when on, and on a `border` track when off.
+
+The Switch is controlled: it draws `value`, and a press calls `onChange` with the other value. When `value` changes, the thumb slides and the track changes color in `motion.press` seconds. The first render does not animate. The control does not scale while pressed.
+
+The pressable area is `sizes.hitTarget` (44 points) high and as wide as the track, with the track centered in it. The track is 52 points wide (`sizes.hitTarget` plus `spacing.sm`) and 32 points high (`sizes.hitTarget` minus `spacing.md`). The thumb is inset by `spacing.xxs`, so it is 28 points. The corners of both are round.
+
+Without `onChange`, the Switch takes no press: a press goes to the `Pressable` around it, such as an `Item` with `onPress`, so the whole row toggles the value. `disabled` dims the Switch to `opacity.disabled`, and it takes no press either.
+
+## Installation
+
+```npm
+npx nitro-ui-kit add switch
+```
+
+Also copies: `pressable`.
+
+## Usage
+
+```tsx
+import { Switch } from '../components/ui/switch';
+```
+
+Keep the value in a state and update it in `onChange`.
+
+```tsx
+const [enabled, setEnabled] = useState(false);
+
+<Switch value={enabled} onChange={setEnabled} />;
+```
+
+In a row, give `onPress` to the `Item` and leave `onChange` out: the row takes the press, and the Switch only shows the value.
+
+```tsx
+<Item onPress={() => setEnabled(!enabled)}>
+  <ItemContent>
+    <ItemTitle>Notifications</ItemTitle>
+  </ItemContent>
+  <ItemActions>
+    <Switch value={enabled} />
+  </ItemActions>
+</Item>
+```
+
+## Use cases
+
+### Settings list
+
+Each setting is a row of an `ItemGroup`, with its Switch on the right. The whole row is the target of the press, not only the Switch.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Settings</span>
+  </div>
+  <div className="kit-body">
+    <div className="kit-item-group">
+      <div className="kit-item" data-pressable>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">New chapter alerts</span>
+        </div>
+        <div className="kit-item-actions">
+          <span className="kit-switch" data-on>
+            <span className="kit-switch-track">
+              <span className="kit-switch-thumb" />
+            </span>
+          </span>
+        </div>
+      </div>
+      <div className="kit-item" data-pressable>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Download on Wi-Fi only</span>
+        </div>
+        <div className="kit-item-actions">
+          <span className="kit-switch" data-on>
+            <span className="kit-switch-track">
+              <span className="kit-switch-thumb" />
+            </span>
+          </span>
+        </div>
+      </div>
+      <div className="kit-item" data-pressable>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Autoplay next chapter</span>
+        </div>
+        <div className="kit-item-actions">
+          <span className="kit-switch">
+            <span className="kit-switch-track">
+              <span className="kit-switch-thumb" />
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function SettingRow({ title, value, onChange }: SettingRowProps) {
+  return (
+    <Item onPress={() => onChange(!value)}>
+      <ItemContent>
+        <ItemTitle>{title}</ItemTitle>
+      </ItemContent>
+      <ItemActions>
+        <Switch value={value} />
+      </ItemActions>
+    </Item>
+  );
+}
+
+<ItemGroup>
+  <SettingRow title="New chapter alerts" value={alerts} onChange={setAlerts} />
+  <SettingRow
+    title="Download on Wi-Fi only"
+    value={wifiOnly}
+    onChange={setWifiOnly}
+  />
+  <SettingRow
+    title="Autoplay next chapter"
+    value={autoplay}
+    onChange={setAutoplay}
+  />
+</ItemGroup>;
+```
+
+### Setting that depends on another
+
+A setting that has no effect while another one is off stays visible, but disabled. Here the reminder sound needs the daily reminder: while the reminder is off, its Switch is dimmed and its row takes no press.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Reminders</span>
+  </div>
+  <div className="kit-body">
+    <div className="kit-item-group">
+      <div className="kit-item" data-pressable>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Daily reminder</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            A nudge to read every evening
+          </span>
+        </div>
+        <div className="kit-item-actions">
+          <span className="kit-switch">
+            <span className="kit-switch-track">
+              <span className="kit-switch-thumb" />
+            </span>
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Reminder sound</span>
+        </div>
+        <div className="kit-item-actions">
+          <span className="kit-switch" data-on data-disabled>
+            <span className="kit-switch-track">
+              <span className="kit-switch-thumb" />
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<ItemGroup>
+  <Item onPress={() => setReminder(!reminder)}>
+    <ItemContent>
+      <ItemTitle>Daily reminder</ItemTitle>
+      <ItemDescription>A nudge to read every evening</ItemDescription>
+    </ItemContent>
+    <ItemActions>
+      <Switch value={reminder} />
+    </ItemActions>
+  </Item>
+  <Item onPress={reminder ? () => setSound(!sound) : undefined}>
+    <ItemContent>
+      <ItemTitle>Reminder sound</ItemTitle>
+    </ItemContent>
+    <ItemActions>
+      <Switch value={sound} disabled={!reminder} />
+    </ItemActions>
+  </Item>
+</ItemGroup>
+```
+
+## Props
+
+| Prop       | Type                       | Default | Description                                                                                                                      |
+| ---------- | -------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `value`    | `boolean`                  | None    | `true`: on.                                                                                                                      |
+| `onChange` | `(value: boolean) => void` | None    | Called with the other value on a press. Not set: the Switch only shows `value`, and the press goes to the `Pressable` around it. |
+| `disabled` | `boolean`                  | `false` | Dims the Switch to `opacity.disabled`, and it takes no press.                                                                    |
+| `layout`   | `ViewProps['layout']`      | None    | Merged over the layout of the pressable area: its keys win.                                                                      |
+
+## Related
+
+- [Item](/docs/components/item)
+- [Pressable](/docs/components/pressable)
+- [SegmentedControl](/docs/components/segmented-control)
