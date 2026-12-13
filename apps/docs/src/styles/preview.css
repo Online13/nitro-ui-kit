@@ -346,6 +346,9 @@
 .kit-screen [data-text-color='inverse'] {
   color: var(--kit-color-background);
 }
+.kit-screen [data-text-color='destructive'] {
+  color: var(--kit-color-destructive);
+}
 
 /* ---------- Touch indicator ---------- */
 
@@ -3189,4 +3192,41 @@
   .kit-segmented-control-demo [data-demo-segment] {
     animation: none;
   }
+}
+
+/* ---------- Field ---------- */
+
+/*
+ * `Field`: a column with a `spacing.xs` gap, as wide as its parent. Its text parts have a
+ * `spacing.md` horizontal padding. `kit-field-label` is a `kit-type-secondary` in the `primary`
+ * color, on one line. `kit-field-description` is a `kit-type-caption` in the `secondary` color,
+ * and `kit-field-error` a `kit-type-caption` in `destructive`. Both wrap. The control is any
+ * component class, such as `kit-input` (with `data-error` for `invalid`) or
+ * `kit-segmented-control`.
+ */
+.kit-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kit-spacing-xs);
+}
+
+.kit-field-label,
+.kit-field-description,
+.kit-field-error {
+  padding: 0 var(--kit-spacing-md);
+}
+
+.kit-field-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kit-field-error {
+  color: var(--kit-color-destructive);
+}
+
+/* Top preview of the Field page: a field with a description and one with an error, 320 wide. */
+.kit-field-demo {
+  width: 320px;
 }
