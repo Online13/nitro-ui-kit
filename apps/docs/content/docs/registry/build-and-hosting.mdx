@@ -81,7 +81,7 @@ The kit registry works this way: the build writes it to `apps/docs/public/r`, an
 Serve the folder that holds `r` with any static file server, for example on `http://localhost:3000`. Then, in an app, add an item by its URL:
 
 ```npm
-npx nui-kit add http://localhost:3000/r/elapsed-time.json
+npx nitro-ui-kit add http://localhost:3000/r/elapsed-time.json
 ```
 
 After a change to the sources, run the build again, then add the item again. `add` asks before it overwrites a file of the item that changed, unless you pass `--yes`. It keeps the files of the items it depends on: add those by URL too to update them.
@@ -93,7 +93,7 @@ After a change to the sources, run the build again, then add the item again. `ad
 An app that ran `nui-kit init` can add any item by its URL. The `registry` field of its config is not used:
 
 ```npm
-npx nui-kit add https://registry.example.com/r/elapsed-time.json
+npx nitro-ui-kit add https://registry.example.com/r/elapsed-time.json
 ```
 
 The items it is built on come from the same registry.
@@ -114,13 +114,13 @@ To add items by name, set the `registry` field of the app's config to the URL of
 ```
 
 ```npm
-npx nui-kit add elapsed-time
+npx nitro-ui-kit add elapsed-time
 ```
 
 Edit the field by hand, or set it with `nui-kit init --registry`. See [Configuration](/docs/configuration#registry).
 
 ```npm
-npx nui-kit init --registry https://registry.example.com/r
+npx nitro-ui-kit init --registry https://registry.example.com/r
 ```
 
 `init` adds the item named `theme` from the registry of the config. With a registry that has no `theme` item, `init` writes the config, then stops:
@@ -129,4 +129,4 @@ npx nui-kit init --registry https://registry.example.com/r
 Cannot fetch https://registry.example.com/r/theme.json: HTTP 404 (no such item)
 ```
 
-The config has one registry. When it points to yours, the names of kit items are looked up in your registry too. Add kit items by URL instead: `npx nui-kit add https://nitro-ui-kit.dev/r/button.json`.
+The config has one registry. When it points to yours, the names of kit items are looked up in your registry too. Add kit items by URL instead: `npx nitro-ui-kit add https://nitro-ui-kit.dev/r/button.json`.

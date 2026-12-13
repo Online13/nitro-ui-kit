@@ -69,7 +69,7 @@ describe('npm pack', () => {
     });
     expect(pack.status).toBe(0);
     // The build prints to stdout too, so read the tarball itself.
-    const tarball = join(out, `nui-kit-${packageJson.version}.tgz`);
+    const tarball = join(out, `nitro-ui-kit-${packageJson.version}.tgz`);
     const list = spawnSync('tar', ['-tzf', tarball], { encoding: 'utf8' });
     expect(list.stdout.trim().split('\n').sort()).toEqual([
       'package/LICENSE',

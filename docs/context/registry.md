@@ -78,7 +78,7 @@ The kit theme holds the tokens every component reads. It is a registry item like
 
 ## CLI runtime
 
-- The CLI runs on Node, so it works with every package manager: `npx nui-kit`, `pnpm dlx nui-kit`, `yarn dlx nui-kit`, `bunx nui-kit`. The CLI source uses no Bun-only APIs.
+- The CLI runs on Node, so it works with every package manager: `npx nitro-ui-kit`, `pnpm dlx nitro-ui-kit`, `yarn dlx nitro-ui-kit`, `bunx nitro-ui-kit`. The CLI source uses no Bun-only APIs.
 - Prompts and terminal output use [`@clack/prompts`](https://www.npmjs.com/package/@clack/prompts), for an experience like framework CLIs.
 
 ## CLI usage

@@ -15,7 +15,7 @@ Run every command in the root folder of the app, where its `package.json` is.
 ## Set up the kit
 
 ```npm
-npx nui-kit init
+npx nitro-ui-kit init
 ```
 
 `init` asks for three folders, relative to the app root. Press Enter to keep the default.
@@ -31,12 +31,12 @@ Then it writes two things:
 - `nitro-ui-kit.config.json` at the app root, with the registry URL and the folders. See [Configuration](/docs/configuration).
 - The kit theme, in the theme folder: `theme.ts` and `types.ts`. Every component reads its colors, typography, spacing and radius from it. See [Foundations](/docs/foundations).
 
-To skip the questions and use the default folders, run `npx nui-kit init --yes`.
+To skip the questions and use the default folders, run `npx nitro-ui-kit init --yes`.
 
 ## Add a component
 
 ```npm
-npx nui-kit add button
+npx nitro-ui-kit add button
 ```
 
 `add` downloads `button` from the registry, with the kit items `Button` is built on, and writes their files in the component folder:

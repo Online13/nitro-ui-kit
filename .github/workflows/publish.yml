@@ -1,0 +1,80 @@
+name: Publish
+
+# Publishes the CLI (packages/registry) to npm when its version is not there yet, then tags the release.
+on:
+  push:
+    branches: [main]
+    paths:
+      - packages/registry/package.json
+  workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  # npm trusted publishing (OIDC): no npm token in the secrets.
+  id-token: write
+  # Push the release tag.
+  contents: write
+
+jobs:
+  publish:
+    name: Publish to npm and tag
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/registry
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.x
+
+      # Trusted publishing needs npm 11.5.1 or later: Node 24 ships it.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Read the package name and version
+        id: package
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=$name@$version" >> "$GITHUB_OUTPUT"
+
+      - name: Check whether this version is on npm
+        id: npm
+        run: |
+          if [ -n "$(npm view "${{ steps.package.outputs.tag }}" version 2>/dev/null)" ]; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "${{ steps.package.outputs.tag }} is already on npm: nothing to publish."
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.npm.outputs.published == 'false'
+        run: bun install
+
+      - if: steps.npm.outputs.published == 'false'
+        run: bun test
+
+      # `prepack` builds dist/index.js first.
+      - if: steps.npm.outputs.published == 'false'
+        run: npm publish
+
+      # Also runs when the version was already on npm, so a re-run tags a release published by hand.
+      - name: Tag the release
+        run: |
+          tag="${{ steps.package.outputs.tag }}"
+          if [ -n "$(git ls-remote --tags origin "refs/tags/$tag")" ]; then
+            echo "The tag $tag already exists."
+          else
+            git tag "$tag"
+            git push origin "$tag"
+          fi

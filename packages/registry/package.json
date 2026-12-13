@@ -1,7 +1,7 @@
 {
-  "name": "nui-kit",
+  "name": "nitro-ui-kit",
   "version": "0.6.0",
-  "description": "Copy NitroUI kit components into your app: nui-kit init, nui-kit add <item>.",
+  "description": "Copy NitroUI kit components into your app: npx nitro-ui-kit init, npx nitro-ui-kit add <item>.",
   "keywords": [
     "nitro-ui",
     "react-native",

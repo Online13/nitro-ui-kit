@@ -6,11 +6,11 @@ description: The nui-kit commands, init and add, and their options.
 `nui-kit` has two commands: `init` sets up the kit in an app, and `add` copies items into it. Run them in the root folder of the app, with the package runner of your package manager: `npx`, `pnpm dlx`, `yarn dlx` or `bunx`.
 
 ```npm
-npx nui-kit init
+npx nitro-ui-kit init
 ```
 
 ```npm
-npx nui-kit add button
+npx nitro-ui-kit add button
 ```
 
 The CLI needs Node 22 or later.
@@ -27,7 +27,7 @@ The CLI needs Node 22 or later.
 ## init
 
 ```npm
-npx nui-kit init
+npx nitro-ui-kit init
 ```
 
 `init` writes `nitro-ui-kit.config.json` at the app root, then adds the kit theme. It takes no arguments.
@@ -93,7 +93,7 @@ In both cases, `init` then adds the theme.
 ### `--registry`
 
 ```npm
-npx nui-kit init --registry https://registry.example.com/r
+npx nitro-ui-kit init --registry https://registry.example.com/r
 ```
 
 `--registry` sets the `registry` field of the config. The URL must start with `http://` or `https://`. It replaces the registry of an existing config, whether `init` keeps the folders or asks for them again. `init` then adds the theme from that registry.
@@ -107,7 +107,7 @@ Without `--registry`, `init` keeps the registry of an existing config, or writes
 ### Items by name
 
 ```npm
-npx nui-kit add button
+npx nitro-ui-kit add button
 ```
 
 A name is looked up in the registry of the config: `button` is fetched from `<registry>/button.json`. Names are kebab-case, as on the component pages: `icon-button`, `base-text`.
@@ -115,7 +115,7 @@ A name is looked up in the registry of the config: `button` is fetched from `<re
 ### Several items
 
 ```npm
-npx nui-kit add button chip input
+npx nitro-ui-kit add button chip input
 ```
 
 `add` resolves every item, then writes all their files in one pass.
@@ -123,7 +123,7 @@ npx nui-kit add button chip input
 ### Items by URL
 
 ```npm
-npx nui-kit add https://registry.example.com/r/card.json
+npx nitro-ui-kit add https://registry.example.com/r/card.json
 ```
 
 A URL points to an item of any registry that uses the kit item format. The `registry` field of the config is not used for it. Names and URLs can be mixed in one command.

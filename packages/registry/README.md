@@ -1,4 +1,4 @@
-# nui-kit
+# nitro-ui-kit
 
 The CLI of [nitro-ui-kit](https://github.com/Online13/nitro-ui-kit): it copies component source code into a [NitroUI](https://nitro-ui.com) app, the way shadcn/ui does. The app owns the copied code.
 
@@ -6,20 +6,20 @@ The CLI of [nitro-ui-kit](https://github.com/Online13/nitro-ui-kit): it copies c
 
 ## Usage
 
-Run it in the root of a NitroUI app, with the package runner of your package manager (`npx`, `pnpm dlx`, `yarn dlx` or `bunx`):
+The package is `nitro-ui-kit`, and its command is `nui-kit`. Run it in the root of a NitroUI app, with the package runner of your package manager (`npx`, `pnpm dlx`, `yarn dlx` or `bunx`):
 
 ```bash
 # Write nitro-ui-kit.config.json (target folders) and add the kit theme
-npx nui-kit init
+npx nitro-ui-kit init
 
 # Start on another registry, for example the docs site served locally
-npx nui-kit init --registry http://localhost:4321/r
+npx nitro-ui-kit init --registry http://localhost:4321/r
 
 # Add items by name, with the kit items they are built on
-npx nui-kit add button chip
+npx nitro-ui-kit add button chip
 
 # Add an item from another registry
-npx nui-kit add https://registry.example.com/r/card.json
+npx nitro-ui-kit add https://registry.example.com/r/card.json
 ```
 
 | Option             | Meaning                                                                                                                                                                                      |
@@ -56,9 +56,21 @@ bun run build              # bundle the CLI for Node into dist/index.js
 
 ## Release
 
-Releases are published by hand with `npm publish`. The version follows NitroUI: major and minor match the NitroUI version the kit targets, patch releases are the kit's own.
+The package is published to npm as `nitro-ui-kit`, by the [Publish workflow](https://github.com/Online13/nitro-ui-kit/blob/main/.github/workflows/publish.yml). The version follows NitroUI: major and minor match the NitroUI version the kit targets, patch releases are the kit's own.
 
-1. Set `version` in `package.json` and merge it to `main`.
-2. From `packages/registry`, on an up-to-date `main`: `bun install`, `bun test`.
-3. `npm login`, then `npm publish`. The `prepack` script builds `dist/index.js` first, for `npm publish` and `npm pack` alike; the package contains `dist/`, `README.md`, `LICENSE` and `package.json` (`npm pack` then `tar -tzf nui-kit-<version>.tgz` lists them).
-4. Tag the release: `git tag nui-kit@<version> && git push origin nui-kit@<version>`.
+To release, set `version` in `package.json` and merge it to `main`. The workflow then:
+
+1. Stops when that version is already on npm.
+2. Runs `bun install` and `bun test` in `packages/registry`.
+3. Runs `npm publish`. The `prepack` script builds `dist/index.js` first, for `npm publish` and `npm pack` alike; the package contains `dist/`, `README.md`, `LICENSE` and `package.json` (`npm pack` then `tar -tzf nitro-ui-kit-<version>.tgz` lists them).
+4. Pushes the tag `nitro-ui-kit@<version>` when it does not exist.
+
+The workflow has no npm token: it uses npm [trusted publishing](https://docs.npmjs.com/trusted-publishers/). The package `nitro-ui-kit` on npmjs.com names this repository and `publish.yml` as its trusted publisher, with `npm publish` allowed.
+
+### First release
+
+npm sets a trusted publisher on a package that exists, so the first version is published by hand:
+
+1. From `packages/registry`, on an up-to-date `main`: `bun install`, `bun test`, `npm login`, `npm publish`.
+2. On npmjs.com, in the settings of `nitro-ui-kit`, add the trusted publisher: GitHub Actions, user `Online13`, repository `nitro-ui-kit`, workflow `publish.yml`.
+3. Run the Publish workflow by hand (Actions, Publish, Run workflow): it skips the publish and pushes the tag.
