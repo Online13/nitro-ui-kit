@@ -10,7 +10,10 @@ export interface CardProps
   onPress?: () => void;
 }
 
-/** Media frame. Its size comes from `layout` (for example `aspectRatio`) or from its content. */
+/**
+ * Media frame, as wide as the card by default. Its height comes from `layout` (for example
+ * `aspectRatio`) or from its content.
+ */
 export type CardMediaProps = ViewProps;
 
 export type CardOverlayPosition =
@@ -44,12 +47,18 @@ export function Card({ onPress, layout, ...props }: CardProps) {
   );
 }
 
-/** Clips its content. No corner radius by default: the app sets `style.cornerRadius`. */
+/**
+ * Clips its content. No corner radius by default: the app sets `style.cornerRadius`.
+ *
+ * `width: '100%'` is set, not left to the stretch of the card: the layout engine sizes a
+ * stretched child from its content before it stretches it, so with only an `aspectRatio` its
+ * height would be 0.
+ */
 export function CardMedia({ layout, style, ...props }: CardMediaProps) {
   return (
     <View
       {...props}
-      layout={{ overflow: 'hidden', ...layout }}
+      layout={{ width: '100%', overflow: 'hidden', ...layout }}
       style={{ cornerCurve: 'continuous', ...style }}
     />
   );
