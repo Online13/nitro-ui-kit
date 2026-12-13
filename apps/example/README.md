@@ -1,6 +1,6 @@
 # Shelfmark
 
-Shelfmark is the demo app of nitro-ui-kit. It is a book discovery app for iOS and Android, built with [NitroUI](https://nitro-ui.com) and the components of the kit.
+Shelfmark is the example app of nitro-ui-kit. It is a book discovery app for iOS and Android, built with [NitroUI](https://nitro-ui.com) and the components of the kit.
 
 The app has no account and no backend of its own. Every book, author and cover comes from the public [Open Library](https://openlibrary.org) catalog.
 
@@ -53,7 +53,7 @@ From the repository root:
 
 ```bash
 bun install
-bun run demo start
+bun run example start
 ```
 
 To run the app on iOS from Linux or Windows, see [Run Shelfmark on iOS without a Mac](NO-MAC.md).

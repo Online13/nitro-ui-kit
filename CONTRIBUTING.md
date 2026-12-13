@@ -16,7 +16,7 @@ You need:
 
 - [Bun](https://bun.sh) 1.4 or later. It installs the dependencies and runs every script.
 - Node 22 or later, for the CLI and its tests.
-- For the demo app, the NitroUI build tools: see [apps/demo/AGENTS.md](apps/demo/AGENTS.md).
+- For the example app, the NitroUI build tools: see [apps/example/AGENTS.md](apps/example/AGENTS.md).
 
 ```bash
 bun install
@@ -27,7 +27,7 @@ bun install
 | Path                | Role                                                                                                                  |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | `apps/docs`         | Documentation site (Fumadocs + Astro). Also serves the registry JSON. See [apps/docs/AGENTS.md](apps/docs/AGENTS.md). |
-| `apps/demo`         | NitroUI app that shows every component on iOS and Android. See [apps/demo/AGENTS.md](apps/demo/AGENTS.md).            |
+| `apps/example`      | Shelfmark, an example NitroUI app built with the kit. See [apps/example/AGENTS.md](apps/example/AGENTS.md).           |
 | `packages/registry` | The `nitro-ui-kit` CLI, published to npm. See its [CONTRIBUTING.md](packages/registry/CONTRIBUTING.md).               |
 | `packages/kit`      | Default registry content: `components/`, `hooks/`, `theme/`, `skills/`.                                               |
 
@@ -40,7 +40,7 @@ Run them from the repository root.
 ```bash
 bun install
 bun run docs <script>     # run a script of apps/docs, for example `bun run docs dev`
-bun run demo <script>     # run a script of apps/demo, for example `bun run demo start`
+bun run example <script>  # run a script of apps/example, for example `bun run example start`
 bun run registry:build    # build packages/kit/registry.json into apps/docs/public/r
 bun run typecheck         # type-check every workspace
 bun run format            # format with Prettier
@@ -50,7 +50,7 @@ bun test                  # run the tests, see Tests below
 
 ## Tests
 
-The tests are those of the CLI, in `packages/registry/test`. They start the CLI on Node, as users run it, so Node 22 or later must be on the `PATH`. The components and the demo app have no automated tests: they are checked by the type-check and in the demo app.
+The tests are those of the CLI, in `packages/registry/test`. They start the CLI on Node, as users run it, so Node 22 or later must be on the `PATH`. The components and the example app have no automated tests: they are checked by the type-check and in the example app.
 
 ```bash
 bun test                               # every test, from the repository root

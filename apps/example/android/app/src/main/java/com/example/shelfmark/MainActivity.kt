@@ -1,4 +1,4 @@
-package com.example.demo
+package com.example.shelfmark
 
 import com.margelo.nitroui.runtime.NitroActivity
 

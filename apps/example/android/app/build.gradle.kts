@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-  namespace = "com.example.demo"
+  namespace = "com.example.shelfmark"
   compileSdk = 36
   ndkVersion = "29.0.14206865"
   defaultConfig {
-    applicationId = "com.example.demo"
+    applicationId = "com.example.shelfmark"
     minSdk = 26
     targetSdk = 36
     versionCode = 1

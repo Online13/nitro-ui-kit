@@ -56,7 +56,7 @@ The props and examples of each component are under [Components](https://nitro-ui
 | Path                | Role                                                                  |
 | ------------------- | --------------------------------------------------------------------- |
 | `apps/docs`         | Documentation site (Fumadocs + Astro). Also serves the registry JSON. |
-| `apps/demo`         | NitroUI app that shows every component on iOS and Android.            |
+| `apps/example`      | Shelfmark, an example NitroUI app built with the kit.                 |
 | `packages/registry` | The `nitro-ui-kit` CLI, published to npm.                             |
 | `packages/kit`      | Default registry content: components, hooks, theme, skills.           |
 
@@ -65,7 +65,7 @@ The props and examples of each component are under [Components](https://nitro-ui
 ```bash
 bun install            # install dependencies
 bun run docs dev       # start the docs site
-bun run demo start     # start the demo app
+bun run example start  # start the example app
 bun run typecheck      # type-check every workspace
 bun run format:check   # check formatting
 bun test               # run the tests

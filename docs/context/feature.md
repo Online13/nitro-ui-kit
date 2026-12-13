@@ -26,12 +26,12 @@
 | `AppBar`     | `View` + `Title` + `IconButton`                 | Top bar with title and actions.                             |
 | `Input`      | `TextInput`                                     | Text field with placeholder, error state.                   |
 
-Each component ships with a page in `apps/docs` and is used in the demo app.
+Each component ships with a page in `apps/docs` and is used in the example app.
 
-## Demo app
+## Example app
 
-- One example app, a library to browse, built with kit components: a Library screen (search, sort, list) and a Detail screen.
-- The docs present each component; the demo shows the components working together. There is no screen per component.
+- `apps/example`: Shelfmark, a book discovery app built with kit components, on the public Open Library catalog.
+- The docs present each component; the example app shows the components working together. There is no screen per component.
 
 ## Docs site
 
