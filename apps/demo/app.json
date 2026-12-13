@@ -1,3 +1,4 @@
 {
-  "name": "demo"
+  "name": "demo",
+  "modules": ["Modules/*"]
 }
