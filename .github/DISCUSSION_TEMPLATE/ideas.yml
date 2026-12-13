@@ -1,0 +1,36 @@
+title: 'Component: '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to suggest a component for the kit. Fill in what you know: the rest is worked out in the discussion.
+
+        Before you post, check the [components](https://nitro-ui-kit.dev/docs/components) the kit already has, and the other discussions.
+  - type: textarea
+    id: role
+    attributes:
+      label: What is it for
+      description: One or two sentences. What the component does, and where an app would use it.
+    validations:
+      required: true
+  - type: textarea
+    id: usage
+    attributes:
+      label: Usage
+      description: How you would like to write it in an app. A sketch is enough.
+      render: tsx
+  - type: textarea
+    id: built-on
+    attributes:
+      label: Built on
+      description: The NitroUI primitives and the kit items it would use, for example `Pressable` + `Text`. The kit ships no native code.
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Behavior and states
+      description: Layout, press feedback, animations, disabled, error, selected, dark mode. Whatever matters for this component.
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Links or screenshots of the same component in other kits or apps.

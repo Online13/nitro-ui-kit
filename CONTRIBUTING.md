@@ -1,0 +1,152 @@
+# Contributing to nitro-ui-kit
+
+This file says how to work in this repository: the setup, the commands, the conventions and the workflow. It is the reference for people and for coding agents.
+
+nitro-ui-kit is in alpha, like NitroUI. The CLI, the registry item format and the components can change in breaking ways between releases.
+
+## Before you start
+
+Every change starts from a GitHub issue. Open one, or comment on an existing one, before you write code. A new component is the exception: it starts as a discussion, see [Requests for new components](#requests-for-new-components).
+
+To report a vulnerability, do not open an issue: see [SECURITY.md](SECURITY.md).
+
+## Setup
+
+You need:
+
+- [Bun](https://bun.sh) 1.4 or later. It installs the dependencies and runs every script.
+- Node 22 or later, for the CLI and its tests.
+- For the demo app, the NitroUI build tools: see [apps/demo/AGENTS.md](apps/demo/AGENTS.md).
+
+```bash
+bun install
+```
+
+## Layout
+
+| Path                | Role                                                                                                                  |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `apps/docs`         | Documentation site (Fumadocs + Astro). Also serves the registry JSON. See [apps/docs/AGENTS.md](apps/docs/AGENTS.md). |
+| `apps/demo`         | NitroUI app that shows every component on iOS and Android. See [apps/demo/AGENTS.md](apps/demo/AGENTS.md).            |
+| `packages/registry` | The `nitro-ui-kit` CLI, published to npm. See its [CONTRIBUTING.md](packages/registry/CONTRIBUTING.md).               |
+| `packages/kit`      | Default registry content: `components/`, `hooks/`, `theme/`, `skills/`.                                               |
+
+The design (registry format, CLI behavior, feature scope) is in [docs/context/](docs/context/README.md). Read it before you work on the registry, the CLI or the components.
+
+## Commands
+
+Run them from the repository root.
+
+```bash
+bun install
+bun run docs <script>     # run a script of apps/docs, for example `bun run docs dev`
+bun run demo <script>     # run a script of apps/demo, for example `bun run demo start`
+bun run registry:build    # build packages/kit/registry.json into apps/docs/public/r
+bun run typecheck         # type-check every workspace
+bun run format            # format with Prettier
+bun run format:check      # check formatting without writing
+bun test                  # run the tests, see Tests below
+```
+
+## Tests
+
+The tests are those of the CLI, in `packages/registry/test`. They start the CLI on Node, as users run it, so Node 22 or later must be on the `PATH`. The components and the demo app have no automated tests: they are checked by the type-check and in the demo app.
+
+```bash
+bun test                               # every test, from the repository root
+bun test packages/registry/test/init.test.ts   # one file
+bun test -t "default folders"           # the tests whose name matches
+```
+
+`dist.test.ts` runs `npm pack`, which builds the CLI first: it is the slow one.
+
+Before a pull request, run the three checks of the CI:
+
+```bash
+bun run typecheck
+bun run format:check
+bun test
+```
+
+## Conventions
+
+- Use Bun for everything: `bun install`, `bun run`, `bunx`.
+- Root scripts call workspaces with `bun run --cwd <path>`, not `bun --filter`. `--filter` breaks interactive terminal output.
+- Format with Prettier before committing: `bun run format`. The style is semicolons and single quotes.
+- Code, comments, docs, issues and pull requests are in English.
+
+## Commit convention
+
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org): `<type>: <summary>`.
+
+| Type       | Use it for                                                           |
+| ---------- | -------------------------------------------------------------------- |
+| `feat`     | A new component, a new command or option, a new screen of the demo.  |
+| `fix`      | A bug fix.                                                           |
+| `refactor` | A change of the code that changes no behavior.                       |
+| `docs`     | The docs site, a README, `docs/context`, or any other documentation. |
+| `chore`    | Dependencies, the CI, a release, the tooling.                        |
+
+- The summary says what the change does, in one line, without a final period: `fix: cancel a press when the finger moves on iOS`.
+- No scope in parentheses: write `feat: add the Chip component`, not `feat(kit): add the Chip component`.
+- The body is optional. Use it to say why, and what a reader of the diff would not guess.
+- One commit holds one change. A pull request can have several commits.
+
+Examples from the history:
+
+```txt
+feat: Pressable calls onPress after the press animation, and can dim with pressOpacity
+fix: a Pressable inside another one takes the press on Android
+docs: add the SectionHeader, Card, EmptyState, Avatar and SegmentedControl pages
+chore: migrate to NitroUI 0.6.1
+```
+
+## Workflow
+
+1. Create a branch for the issue. With write access, link it to the issue: `gh issue develop <number> --name <branch> --base main`. Without it, fork the repository and create the branch there.
+2. Make the change, with commits that follow the [commit convention](#commit-convention). Before you push, run the three checks of the [Tests](#tests) section: the CI runs them on every pull request.
+3. Open a pull request that summarizes the changes and contains `Closes #<number>`. Its title follows the commit convention.
+
+The issue body is the specification. When the implementation departs from it, update the issue body to match what was built, and add a comment on the issue that says what changed and why.
+
+### Branch names
+
+`<type>/<issue number>-<short-topic>`, for example `feat/12-button-component`.
+
+| Part           | Rule                                                                                                                               |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `type`         | The nature of the work, with the words of the [commit convention](#commit-convention): `feat`, `fix`, `refactor`, `chore`, `docs`. |
+| `issue number` | The issue the branch implements. The issue holds the full context (mockup, criteria, discussion).                                  |
+| `short-topic`  | 2 to 4 words in kebab-case, without articles. A marker, not a full description.                                                    |
+
+- One branch implements one issue, and starts from `main`.
+- Lowercase only, with `-` between the words and one `/` after the type.
+- The type is the one of the main change. A fix that also updates the docs is a `fix`.
+- When the topic is a version, write it with dashes: `chore/197-nitro-ui-0-6-1`.
+
+| Branch                                                                     | Why                                                                   |
+| -------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `feat/193-android-launch-screen`                                           | A new screen, for issue 193.                                          |
+| `fix/195-nested-pressable-android`                                         | A bug fix, for issue 195.                                             |
+| `docs/203-readme-contributing-security`                                    | Documentation only, for issue 203.                                    |
+| `feature/button`                                                           | Wrong: the type is not one of the five, and there is no issue number. |
+| `fix/195-fix-the-bug-where-a-pressable-inside-another-one-takes-the-press` | Wrong: the topic is a description, not a marker.                      |
+
+## Requests for new components
+
+A component is suggested in a discussion, not in an issue.
+
+1. Check that it is not there already: the [components](https://nitro-ui-kit.dev/docs/components) of the kit, and the [discussions](https://github.com/Online13/nitro-ui-kit/discussions/categories/ideas).
+2. Start a [discussion in the Ideas category](https://github.com/Online13/nitro-ui-kit/discussions/new?category=ideas). Its form asks what the component is for, how you would use it, what it would be built on, and its behavior and states. Fill in what you know: the rest is worked out in the discussion.
+3. When the request is accepted, a maintainer opens the issue of the component from the [component template](.github/ISSUE_TEMPLATE/component.md), with its props, its theme tokens, its registry entry and its acceptance criteria, and links it to the discussion. The work starts from that issue, as for any change.
+
+What the kit accepts:
+
+- **Built on NitroUI primitives.** `View`, `Text`, `TextInput`, `Image`, gestures and animations, and the kit items that exist. When a component needs something NitroUI does not expose, it waits for NitroUI: the kit ships no native code.
+- **Styled by the theme.** Every style value comes from the theme tokens. A component that needs a new token says so in its request.
+- **Small pieces.** A larger component is assembled from parts you can arrange, as `Item` and `Button` are, not configured by many props.
+- **Useful to many apps.** A component that fits one app only belongs in that app, or in [a registry of your own](https://nitro-ui-kit.dev/docs/registry).
+
+## Releases
+
+Only the CLI is published. Its release is in [packages/registry/CONTRIBUTING.md](packages/registry/CONTRIBUTING.md#release): set the version, merge to `main`, and the Publish workflow does the rest.
