@@ -1,0 +1,70 @@
+import { createStackNavigator, NavigationContainer } from 'nitro-ui-navigation';
+import { AppBarScreen } from '../screens/AppBarScreen';
+import { AvatarScreen } from '../screens/AvatarScreen';
+import { BaseTextScreen } from '../screens/BaseTextScreen';
+import { ButtonScreen } from '../screens/ButtonScreen';
+import { CardScreen } from '../screens/CardScreen';
+import { ChipGroupScreen } from '../screens/ChipGroupScreen';
+import { ChipScreen } from '../screens/ChipScreen';
+import { EmptyStateScreen } from '../screens/EmptyStateScreen';
+import { HomeScreen } from '../screens/HomeScreen';
+import { IconButtonScreen } from '../screens/IconButtonScreen';
+import { IconScreen } from '../screens/IconScreen';
+import { InputScreen } from '../screens/InputScreen';
+import { ItemScreen } from '../screens/ItemScreen';
+import { PressableScreen } from '../screens/PressableScreen';
+import { SectionHeaderScreen } from '../screens/SectionHeaderScreen';
+import { SegmentedControlScreen } from '../screens/SegmentedControlScreen';
+import { SkeletonScreen } from '../screens/SkeletonScreen';
+import { TextScreen } from '../screens/TextScreen';
+import { TitleScreen } from '../screens/TitleScreen';
+import type { RootRoutes } from './types';
+import { routes } from './route-names';
+
+const Stack = createStackNavigator<RootRoutes>();
+
+/** Root stack: Home, then one screen per component, pushed above it. */
+export function Routes() {
+  return (
+    <NavigationContainer>
+      {/* Each screen draws its own header. */}
+      <Stack.Navigator
+        initialRouteName={routes.HOME}
+        screenOptions={{ headerShown: false }}
+      >
+        <Stack.Screen name={routes.HOME} component={HomeScreen} />
+        {/* Core */}
+        <Stack.Screen name={routes.PRESSABLE} component={PressableScreen} />
+        <Stack.Screen name={routes.BASE_TEXT} component={BaseTextScreen} />
+        {/* Typography */}
+        <Stack.Screen name={routes.TITLE} component={TitleScreen} />
+        <Stack.Screen name={routes.TEXT} component={TextScreen} />
+        {/* Actions */}
+        <Stack.Screen name={routes.BUTTON} component={ButtonScreen} />
+        <Stack.Screen name={routes.ICON_BUTTON} component={IconButtonScreen} />
+        <Stack.Screen name={routes.CHIP} component={ChipScreen} />
+        {/* Forms */}
+        <Stack.Screen name={routes.INPUT} component={InputScreen} />
+        <Stack.Screen name={routes.CHIP_GROUP} component={ChipGroupScreen} />
+        <Stack.Screen
+          name={routes.SEGMENTED_CONTROL}
+          component={SegmentedControlScreen}
+        />
+        {/* Display */}
+        <Stack.Screen name={routes.ICON} component={IconScreen} />
+        <Stack.Screen name={routes.AVATAR} component={AvatarScreen} />
+        <Stack.Screen name={routes.ITEM} component={ItemScreen} />
+        <Stack.Screen name={routes.CARD} component={CardScreen} />
+        {/* Layout */}
+        <Stack.Screen name={routes.APP_BAR} component={AppBarScreen} />
+        <Stack.Screen
+          name={routes.SECTION_HEADER}
+          component={SectionHeaderScreen}
+        />
+        {/* Feedback */}
+        <Stack.Screen name={routes.SKELETON} component={SkeletonScreen} />
+        <Stack.Screen name={routes.EMPTY_STATE} component={EmptyStateScreen} />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}

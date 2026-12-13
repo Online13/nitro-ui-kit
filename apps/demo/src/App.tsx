@@ -1,5 +1,6 @@
-import { View } from 'nitro-ui-renderer';
+import { Routes } from './routes/Routes';
 
+/** The app: its routes. */
 export function App() {
-  return <View layout={{ flex: 1 }} />;
+  return <Routes />;
 }

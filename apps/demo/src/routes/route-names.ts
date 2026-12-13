@@ -1,0 +1,32 @@
+/**
+ * The name of every route. Use these constants everywhere: the navigator, the route types and
+ * the navigation calls. Never write a route name as a string.
+ */
+export const routes = {
+  HOME: 'Home',
+  // Core
+  PRESSABLE: 'Pressable',
+  BASE_TEXT: 'BaseText',
+  // Typography
+  TITLE: 'Title',
+  TEXT: 'Text',
+  // Actions
+  BUTTON: 'Button',
+  ICON_BUTTON: 'IconButton',
+  CHIP: 'Chip',
+  // Forms
+  INPUT: 'Input',
+  CHIP_GROUP: 'ChipGroup',
+  SEGMENTED_CONTROL: 'SegmentedControl',
+  // Display
+  ICON: 'Icon',
+  AVATAR: 'Avatar',
+  ITEM: 'Item',
+  CARD: 'Card',
+  // Layout
+  APP_BAR: 'AppBar',
+  SECTION_HEADER: 'SectionHeader',
+  // Feedback
+  SKELETON: 'Skeleton',
+  EMPTY_STATE: 'EmptyState',
+} as const;
