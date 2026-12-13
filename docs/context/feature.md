@@ -26,7 +26,13 @@
 | `AppBar`     | `View` + `Title` + `IconButton`                 | Top bar with title and actions.                             |
 | `Input`      | `TextInput`                                     | Text field with placeholder, error state.                   |
 
-Each component ships with a page in `apps/docs` and is used in the example app.
+Each component ships with a page in `apps/docs` and a screen in `apps/demo`. A component is finished when that screen was checked on iOS and on Android.
+
+## Demo app
+
+- `apps/demo`: one screen per component of `packages/kit/registry.json`, listed on a home screen in the sections of the docs sidebar.
+- Each screen shows the variants, sizes and states the props allow, each with a caption, and what a press did. No data, no network.
+- The kit is copied with `nitro-ui-kit add`, as in any app. The app follows the system color scheme.
 
 ## Example app
 

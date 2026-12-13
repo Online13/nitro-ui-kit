@@ -16,7 +16,7 @@ You need:
 
 - [Bun](https://bun.sh) 1.4 or later. It installs the dependencies and runs every script.
 - Node 22 or later, for the CLI and its tests.
-- For the example app, the NitroUI build tools: see [apps/example/AGENTS.md](apps/example/AGENTS.md).
+- For the two NitroUI apps, the NitroUI build tools, or a Limrun account: see [apps/demo/README.md](apps/demo/README.md#run-it).
 
 ```bash
 bun install
@@ -24,12 +24,13 @@ bun install
 
 ## Layout
 
-| Path                | Role                                                                                                                  |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `apps/docs`         | Documentation site (Fumadocs + Astro). Also serves the registry JSON. See [apps/docs/AGENTS.md](apps/docs/AGENTS.md). |
-| `apps/example`      | Shelfmark, an example NitroUI app built with the kit. See [apps/example/AGENTS.md](apps/example/AGENTS.md).           |
-| `packages/registry` | The `nitro-ui-kit` CLI, published to npm. See its [CONTRIBUTING.md](packages/registry/CONTRIBUTING.md).               |
-| `packages/kit`      | Default registry content: `components/`, `hooks/`, `theme/`, `skills/`.                                               |
+| Path                | Role                                                                                                                                           |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/docs`         | Documentation site (Fumadocs + Astro). Also serves the registry JSON. See [apps/docs/AGENTS.md](apps/docs/AGENTS.md).                          |
+| `apps/demo`         | NitroUI app with one screen per component, where each component is checked on iOS and Android. See [apps/demo/AGENTS.md](apps/demo/AGENTS.md). |
+| `apps/example`      | Shelfmark, an example NitroUI app built with the kit. See [apps/example/AGENTS.md](apps/example/AGENTS.md).                                    |
+| `packages/registry` | The `nitro-ui-kit` CLI, published to npm. See its [CONTRIBUTING.md](packages/registry/CONTRIBUTING.md).                                        |
+| `packages/kit`      | Default registry content: `components/`, `hooks/`, `theme/`, `skills/`.                                                                        |
 
 The design (registry format, CLI behavior, feature scope) is in [docs/context/](docs/context/README.md). Read it before you work on the registry, the CLI or the components.
 
@@ -40,6 +41,7 @@ Run them from the repository root.
 ```bash
 bun install
 bun run docs <script>     # run a script of apps/docs, for example `bun run docs dev`
+bun run demo <script>     # run a script of apps/demo, for example `bun run demo start`
 bun run example <script>  # run a script of apps/example, for example `bun run example start`
 bun run registry:build    # build packages/kit/registry.json into apps/docs/public/r
 bun run typecheck         # type-check every workspace
@@ -50,7 +52,9 @@ bun test                  # run the tests, see Tests below
 
 ## Tests
 
-The tests are those of the CLI, in `packages/registry/test`. They start the CLI on Node, as users run it, so Node 22 or later must be on the `PATH`. The components and the example app have no automated tests: they are checked by the type-check and in the example app.
+The tests are those of the CLI, in `packages/registry/test`. They start the CLI on Node, as users run it, so Node 22 or later must be on the `PATH`. The components and the two apps have no automated tests: they are checked by the type-check and on devices.
+
+A component is finished when it has its screen in `apps/demo` and that screen was checked on iOS and on Android, in light and in dark. [apps/demo/AGENTS.md](apps/demo/AGENTS.md#add-the-screen-of-a-new-component) says how to add the screen. From Linux or Windows, iOS builds run on Limrun: see [apps/demo/README.md](apps/demo/README.md#on-ios-without-a-mac).
 
 ```bash
 bun test                               # every test, from the repository root
