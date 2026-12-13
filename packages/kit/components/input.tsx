@@ -7,13 +7,12 @@ import {
   type Ref,
 } from 'react';
 import {
-  Text as NativeText,
   TextInput,
   View,
   type TextInputRef,
   type ViewProps,
 } from 'nitro-ui-renderer';
-import { radius, sizes, spacing, typography, useTheme } from '@kit/theme/theme';
+import { radius, sizes, spacing, useTheme } from '@kit/theme/theme';
 import { Pressable } from '@kit/components/pressable';
 import { Text } from '@kit/components/text';
 
@@ -108,7 +107,6 @@ export function Input({
   }, [value, changeCount]);
 
   const hasError = error !== undefined && error !== '';
-  const caption = typography.caption;
   const outline = variant === 'outline';
 
   const rowLayout: ViewProps['layout'] = {
@@ -164,16 +162,13 @@ export function Input({
         </View>
       )}
       {hasError && (
-        // NitroUI Text: the kit Text colors have no `destructive`.
-        <NativeText
-          fontSize={caption.fontSize}
-          lineHeight={caption.lineHeight}
-          fontWeight={caption.fontWeight}
-          color={theme.destructive}
+        <Text
+          variant="caption"
+          color="destructive"
           layout={{ paddingHorizontal: spacing.md }}
         >
           {error}
-        </NativeText>
+        </Text>
       )}
     </View>
   );
