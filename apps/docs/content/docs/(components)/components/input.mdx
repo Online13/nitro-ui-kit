@@ -50,7 +50,7 @@ Also copies: `pressable`, `text`, `base-text`.
 import { Input } from '../components/ui/input';
 ```
 
-The app owns the text: it passes `value` and updates it in `onChangeText`. A non-empty `error` shows the message under the field and gives the field a `destructive` border.
+The app owns the text: it passes `value` and updates it in `onChangeText`. A non-empty `error` shows the message under the field and gives the field a `destructive` border. `invalid` gives the field the `destructive` border alone, with no message: for a field whose message is written elsewhere, as in a [Field](/docs/components/field).
 
 ```tsx
 import { useState } from 'react';
@@ -508,6 +508,7 @@ export function SearchForm({
 | `onPress`      | `() => void`             | None                       | Set: the field does not edit. It shows `value` or the placeholder, and a press calls `onPress`.                      |
 | `placeholder`  | `string`                 | None                       | Shown when the field is empty.                                                                                       |
 | `error`        | `string`                 | None                       | Shown under the field in `caption` `destructive`, with a `destructive` border on the field. `''` counts as no error. |
+| `invalid`      | `boolean`                | `false`                    | Gives the field its `destructive` border, with no message. In a `Field`, write the message in a `FieldError`.        |
 | `leading`      | `ReactNode`              | None                       | Content before the text, in the field row: an `Icon`, a `Text`.                                                      |
 | `variant`      | `'filled' \| 'outline'`  | `'filled'`                 | `filled`: `muted` fill and border. `outline`: `surface` fill, `border` border.                                       |
 | `ref`          | `Ref<InputHandle>`       | None                       | Gives `blur()` and `focus()`.                                                                                        |
@@ -518,5 +519,6 @@ export function SearchForm({
 
 - [Button](/docs/components/button)
 - [ChipGroup](/docs/components/chip-group)
+- [Field](/docs/components/field): a label, a help text and an error message around the field.
 - [Icon](/docs/components/icon): a `leading` icon.
 - [Pressable](/docs/components/pressable): the press handling of a press-only field.
