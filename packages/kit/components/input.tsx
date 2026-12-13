@@ -29,6 +29,11 @@ export interface InputBaseProps {
   placeholder?: string;
   /** Shown under the field, and switches the field to its error look. */
   error?: string;
+  /**
+   * Switches the field to its error look with no message: for a field whose message is written
+   * elsewhere, as in a `FieldError`. Default: false.
+   */
+  invalid?: boolean;
   /** Content before the text, in the field row: an `Icon`, a `Text`. Default: none. */
   leading?: ReactNode;
   /**
@@ -70,6 +75,7 @@ export function Input({
   onPress,
   placeholder,
   error,
+  invalid = false,
   leading,
   variant = 'filled',
 }: InputProps) {
@@ -106,7 +112,8 @@ export function Input({
     eventText.current = value;
   }, [value, changeCount]);
 
-  const hasError = error !== undefined && error !== '';
+  const hasMessage = error !== undefined && error !== '';
+  const hasError = invalid || hasMessage;
   const outline = variant === 'outline';
 
   const rowLayout: ViewProps['layout'] = {
@@ -161,7 +168,7 @@ export function Input({
           />
         </View>
       )}
-      {hasError && (
+      {hasMessage && (
         <Text
           variant="caption"
           color="destructive"
