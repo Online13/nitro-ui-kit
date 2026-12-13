@@ -8,3 +8,7 @@ android/.kotlin/
 android/local.properties
 android/**/build/
 android/**/.cxx/
+
+# Agent skills installed by the Limrun CLI
+ios/.agents/
+ios/.claude/
