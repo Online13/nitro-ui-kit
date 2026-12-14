@@ -13,6 +13,7 @@
     "chip",
     "---Forms---",
     "input",
+    "textarea",
     "chip-group",
     "segmented-control",
     "field",
