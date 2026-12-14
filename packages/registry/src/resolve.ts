@@ -127,6 +127,21 @@ export async function fetchBuiltItem(
   fetchItem: Fetch,
   timeoutMs: number,
 ): Promise<BuiltItem> {
+  const data = await fetchJson(url, fetchItem, timeoutMs, ' (no such item)');
+  return parseBuiltItem(data, url);
+}
+
+/**
+ * Fetches a JSON file of a registry. A network error, a timeout, an HTTP error or
+ * invalid JSON throws a `CliError` that names the URL. `notFound` is added to the
+ * message of an HTTP 404.
+ */
+export async function fetchJson(
+  url: string,
+  fetchItem: Fetch,
+  timeoutMs: number,
+  notFound = '',
+): Promise<unknown> {
   const timedOut = () =>
     new CliError(`Cannot fetch ${url}: no answer after ${timeoutMs / 1000} s.`);
   const signal = AbortSignal.timeout(timeoutMs);
@@ -142,15 +157,13 @@ export async function fetchBuiltItem(
   }
   if (!response.ok) {
     throw new CliError(
-      `Cannot fetch ${url}: HTTP ${response.status}${response.status === 404 ? ' (no such item)' : ''}`,
+      `Cannot fetch ${url}: HTTP ${response.status}${response.status === 404 ? notFound : ''}`,
     );
   }
-  let data: unknown;
   try {
-    data = await response.json();
+    return await response.json();
   } catch {
     if (signal.aborted) throw timedOut();
     throw new CliError(`${url} is not valid JSON.`);
   }
-  return parseBuiltItem(data, url);
 }

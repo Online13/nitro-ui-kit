@@ -100,6 +100,13 @@ nitro-ui-kit add button chip input
 
 # Add an item from a third-party registry
 nitro-ui-kit add https://registry.example.com/r/card.json
+
+# List the registries of the app, their items and which are installed
+nitro-ui-kit info
+nitro-ui-kit info --json
+
+# List the installed items that differ from their registry
+nitro-ui-kit diff
 ```
 
 - `init` writes `nitro-ui-kit.config.json` at the app root, then adds the [theme](#theme) to `folders.theme`. The config is written before the theme is fetched: when the fetch fails, the config stays, and running `init` again is enough.
@@ -107,6 +114,9 @@ nitro-ui-kit add https://registry.example.com/r/card.json
 - `add` also copies the kit items the component is built on. For example, `nitro-ui-kit add button` also adds `pressable` and `icon`.
 - If a file of a named item already exists, `add` asks before overwriting it. An existing file of an item added only as a dependency is kept as it is.
 - `add` installs the item's npm dependencies with the package manager it detects in the app.
+- `info` needs the config, takes no arguments and writes nothing. It lists the registry of `registry`, then those of `registries`, in the order of the config. For each one it fetches the catalog, `index.json`, and lists its items. An item is installed when every file exists at its target path, in the subfolder of its registry for a named registry: the app keeps no list of what it installed. A catalog that cannot be read (network, HTTP error, invalid JSON, not a catalog) is listed as the `error` of its registry, and the command still exits with code 0. It does not compare installed files with the registry.
+- `info --json` prints JSON only on stdout: `version` (of the CLI), `config` (`registries` is `{}` when there are none), and `registries`, each with `name` (`null` for the registry of `registry`), `url`, `title` and `homepage` (from the catalog, `homepage` is `null` when it has none) or `error`, and `items`. Each item has `name` (the name to give to `add`: `button`, `acme/card`), `type`, `title`, `description`, `installed`, `files` (target paths from the app root) and `registryDependencies` (names to give to `add`, like `name`; a URL stays a URL; `[]` when none).
+- `diff` needs the config, takes no arguments and writes nothing. It takes the items `info` finds installed, resolves them with the items they are built on, and compares each of their files with the file of the registry, with the imports rewritten, through the comparison module (see [Comparing files](#comparing-files)). An item differs when one of its files does. For each one it lists the installed items that name it in `registryDependencies`. Nothing is recorded when `add` copies a file, so `diff` cannot tell whether the app, a formatter or the registry changed the file, and says so. A registry that cannot be read is an error of that registry, and the exit code is 0 with or without differences. `diff --json` prints `items` (`name`, `changed`, `files` with `path` and `changed`, `usedBy`) and `errors` (`registry`, `null` for the registry of the config, `url`, `error`).
 
 ## Config file
 
@@ -188,3 +198,22 @@ import { sizes } from '@kit/theme/theme';
 2. Drop packages already listed in the app's `package.json` (`dependencies` or `devDependencies`), so `add` never changes a version the app chose.
 3. Detect the package manager from the nearest lockfile, searching from the app root up to the filesystem root (monorepos keep the lockfile at the root): `bun.lock` or `bun.lockb` uses `bun add`, `pnpm-lock.yaml` uses `pnpm add`, `yarn.lock` uses `yarn add`, `package-lock.json` uses `npm install`. With no lockfile, use `npm install`.
 4. Install the remaining packages in one command.
+
+### Dry run
+
+`add --dry-run` and `add --diff` say what `add` would do, and write nothing: no file, no config, no install, no question. `--yes` changes nothing to them. `init` refuses them.
+
+1. Resolve the items as `add` does.
+2. Name the registries as `add` does, without asking: a registry that has no name gets the name the question would propose (the next free one when it is taken). The output says so, and the config is not written.
+3. Decide what `add` would do with each file, with the same function as the write step, so the two never disagree. The checks that stop `add` before a write (same path, blocked target) stop the dry run. Each file is:
+   - new: the file does not exist, `add` would write it;
+   - up to date: the file has the content of the registry;
+   - changed, of a requested item: `add` would ask before it overwrites it, and `--yes` would overwrite it;
+   - changed, of a dependency item: `add` would keep it.
+4. List the npm packages `add` would install, with the command.
+
+`--diff` also shows, for each changed file of a requested or a dependency item, the lines that differ between the file of the app (`-`) and the file of the registry with its imports rewritten (`+`), with 3 lines of context. A new file is only listed. The lines are coloured only when stdout is a terminal.
+
+### Comparing files
+
+One module, `src/compare.ts`, compares a file of the app with a file of a registry, for the "already up to date" check, `--dry-run` and `--diff`. Two files are the same when their text is the same. The line diff uses the [`diff`](https://www.npmjs.com/package/diff) package of npm, as shadcn does. It is a devDependency, bundled in the CLI by `bun build`, so the published package keeps no `dependencies`.

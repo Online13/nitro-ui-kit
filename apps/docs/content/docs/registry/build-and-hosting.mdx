@@ -43,7 +43,7 @@ The build writes `<name>.json` in the `--out` folder for each item of `registry.
 
 The `@kit/` imports stay as they are in `content`. `add` rewrites them when it writes the file in an app.
 
-The build also writes `index.json`, the catalog of the registry: its `name`, its `homepage`, and its items without the `content` of their files. `add` reads the name from it.
+The build also writes `index.json`, the catalog of the registry: its `name`, its `homepage`, and its items without the `content` of their files. `add` reads the name from it, and [`info`](/docs/cli#info) lists the items.
 
 The build doesn't delete files. An item you remove from `registry.json` keeps its old JSON file in the `--out` folder until you delete it.
 
@@ -71,7 +71,7 @@ Serve the `--out` folder as static files, over `http://` or `https://`. Any host
 
 - each item at `<registry URL>/<name>.json`, for example `https://registry.example.com/r/elapsed-time.json`;
 - all the items of the registry in the same folder: a name in `registryDependencies` is looked up next to the item that lists it, and that folder is the address of the registry;
-- `index.json` in that folder, for the name of the registry. Without it, `add` proposes a name from the host;
+- `index.json` in that folder, for the name of the registry and the list of its items. Without it, `add` proposes a name from the host, and `info` lists the registry with an error;
 - a success status and the JSON of the item. Another status stops `add`, with `HTTP 404 (no such item)` for a missing item;
 - an answer within 30 seconds, body included.
 

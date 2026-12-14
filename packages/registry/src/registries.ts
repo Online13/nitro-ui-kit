@@ -88,12 +88,18 @@ export interface NamedItems {
  * Gives each resolved item the name of its registry. A registry that is not in the
  * config gets a name: the one the registry gives itself is proposed, and the user
  * can change it. With `yes`, or without a terminal, the proposed name is taken,
- * and a name that another registry has stops the command.
+ * and a name that another registry has stops the command. With `dryRun`, nothing
+ * is asked: the name the question would propose is taken.
  */
 export async function nameRegistries(
   resolved: ResolvedItem[],
   config: Config,
-  { yes, prompter, fetch }: { yes: boolean; prompter: Prompter; fetch: Fetch },
+  {
+    yes,
+    prompter,
+    fetch,
+    dryRun = false,
+  }: { yes: boolean; prompter: Prompter; fetch: Fetch; dryRun?: boolean },
 ): Promise<NamedItems> {
   const added: Record<string, string> = {};
   const taken = () => ({ ...config.registries, ...added });
@@ -110,7 +116,7 @@ export async function nameRegistries(
 
     const proposed = proposedName(await catalogName(registry, fetch), registry);
     let name: string;
-    if (yes || !prompter.interactive) {
+    if (!dryRun && (yes || !prompter.interactive)) {
       const other = taken()[proposed];
       if (other !== undefined) {
         throw new CliError(
@@ -123,15 +129,17 @@ export async function nameRegistries(
       for (let count = 2; taken()[free] !== undefined; count++) {
         free = `${proposed}-${count}`;
       }
-      name = await prompter.text({
-        message: `Name for the registry ${registry}`,
-        initialValue: free,
-        validate: (value) =>
-          invalidRegistryName(value) ??
-          (taken()[value] === undefined
-            ? undefined
-            : `"${value}" is the name of ${taken()[value]}`),
-      });
+      name = dryRun
+        ? free
+        : await prompter.text({
+            message: `Name for the registry ${registry}`,
+            initialValue: free,
+            validate: (value) =>
+              invalidRegistryName(value) ??
+              (taken()[value] === undefined
+                ? undefined
+                : `"${value}" is the name of ${taken()[value]}`),
+          });
     }
     added[name] = registry;
     names.set(registry, name);
