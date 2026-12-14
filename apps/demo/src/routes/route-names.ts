@@ -33,5 +33,5 @@ export const routes = {
   // Feedback
   SKELETON: 'Skeleton',
   SPINNER: 'Spinner',
-  EMPTY_STATE: 'EmptyState',
+  STATE_VIEW: 'StateView',
 } as const;

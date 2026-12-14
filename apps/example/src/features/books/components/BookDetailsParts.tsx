@@ -2,10 +2,10 @@ import { View, type LayoutLength } from 'nitro-ui-renderer';
 import { formatCount, languageName } from '../../../utils/format';
 import { Button, ButtonText } from '../../../lib/ui/button';
 import {
-  EmptyState,
-  EmptyStateActions,
-  EmptyStateDescription,
-} from '../../../lib/ui/empty-state';
+  StateView,
+  StateViewActions,
+  StateViewDescription,
+} from '../../../lib/ui/state-view';
 import {
   Item,
   ItemActions,
@@ -202,17 +202,17 @@ export function SectionError({
   onRetry: () => void;
 }) {
   return (
-    <EmptyState
+    <StateView
       layout={{
         flex: 0,
         paddingHorizontal: 0,
         paddingVertical: spacing.lg,
       }}
     >
-      <EmptyStateDescription layout={{ marginTop: 0 }}>
+      <StateViewDescription layout={{ marginTop: 0 }}>
         {message}
-      </EmptyStateDescription>
-      <EmptyStateActions layout={{ marginTop: spacing.md }}>
+      </StateViewDescription>
+      <StateViewActions layout={{ marginTop: spacing.md }}>
         <Button
           variant="contained"
           color="secondary"
@@ -221,7 +221,7 @@ export function SectionError({
         >
           <ButtonText>Try again</ButtonText>
         </Button>
-      </EmptyStateActions>
-    </EmptyState>
+      </StateViewActions>
+    </StateView>
   );
 }

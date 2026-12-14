@@ -14,11 +14,11 @@ import { ScreenHeader } from '../components/molecules/ScreenHeader';
 import { AppBar, AppBarBackButton } from '../lib/ui/app-bar';
 import { Button, ButtonSpinner, ButtonText } from '../lib/ui/button';
 import {
-  EmptyState,
-  EmptyStateActions,
-  EmptyStateDescription,
-  EmptyStateTitle,
-} from '../lib/ui/empty-state';
+  StateView,
+  StateViewActions,
+  StateViewDescription,
+  StateViewTitle,
+} from '../lib/ui/state-view';
 import { icons } from '../assets/icons';
 import { spacing, useTheme } from '../lib/theme/theme';
 import { useSubjectBooks } from '../features/books/hooks/useBookLists';
@@ -171,12 +171,12 @@ export function SubjectScreen({
     if (books.status === 'success') {
       // Subjects are tags: a subject can have no book.
       state = (
-        <EmptyState layout={{ paddingBottom: insets.bottom + spacing.xl }}>
-          <EmptyStateTitle>No books for this subject</EmptyStateTitle>
-          <EmptyStateDescription>
+        <StateView layout={{ paddingBottom: insets.bottom + spacing.xl }}>
+          <StateViewTitle>No books for this subject</StateViewTitle>
+          <StateViewDescription>
             No book in the catalog is tagged with this subject yet.
-          </EmptyStateDescription>
-        </EmptyState>
+          </StateViewDescription>
+        </StateView>
       );
     } else if (books.status === 'error' && books.error?.isUnreachable) {
       state = (
@@ -188,21 +188,21 @@ export function SubjectScreen({
     } else if (books.status === 'error') {
       // Not a network error: a request Open Library rejects, or an answer it can't read.
       state = (
-        <EmptyState layout={{ paddingBottom: insets.bottom + spacing.xl }}>
-          <EmptyStateTitle>These books can't be loaded</EmptyStateTitle>
-          <EmptyStateDescription>
+        <StateView layout={{ paddingBottom: insets.bottom + spacing.xl }}>
+          <StateViewTitle>These books can't be loaded</StateViewTitle>
+          <StateViewDescription>
             Open Library didn't send the books of this subject. Try again in a
             moment.
-          </EmptyStateDescription>
-          <EmptyStateActions>
+          </StateViewDescription>
+          <StateViewActions>
             <Button
               onPress={books.retry}
               layout={{ paddingHorizontal: spacing.xl }}
             >
               <ButtonText>Try again</ButtonText>
             </Button>
-          </EmptyStateActions>
-        </EmptyState>
+          </StateViewActions>
+        </StateView>
       );
     } else {
       state = <BookRowSkeleton count={SKELETON_ROWS} />;
