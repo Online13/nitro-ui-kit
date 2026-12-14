@@ -2,7 +2,10 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { CliError } from './errors.ts';
 import { findKitImports, resolveKitImport } from './imports.ts';
+import { fetchBuiltItem, type Fetch } from './resolve.ts';
 import {
+  CATALOG_FILE,
+  CATALOG_NAME,
   isHttpUrl,
   parseSourceIndex,
   type BuiltItem,
@@ -12,16 +15,60 @@ import {
 export interface BuildOptions {
   /** Path of the source index, `packages/kit/registry.json`. File paths are relative to its folder. */
   index: string;
-  /** Output folder: one `<name>.json` per item. */
+  /** Output folder: one `<name>.json` per item, and the catalog, `index.json`. */
   out: string;
+  /**
+   * The items of other registries that `registryDependencies` name by URL, see
+   * `fetchRemoteDependencies`. With them, a file can import a file of such an
+   * item. Without them, that import fails the build.
+   */
+  remote?: Map<string, BuiltItem>;
+}
+
+/** The catalog of a registry: its name, and its items without their source. */
+export interface Catalog {
+  name: string;
+  homepage?: string;
+  items: (Omit<BuiltItem, 'files'> & {
+    files: Omit<BuiltItem['files'][number], 'content'>[];
+  })[];
+}
+
+/**
+ * Fetches the items that the source index names by URL in `registryDependencies`:
+ * the build needs their file paths to check the imports.
+ */
+export async function fetchRemoteDependencies(
+  index: string,
+  fetchItem: Fetch = fetch,
+  timeoutMs?: number,
+): Promise<Map<string, BuiltItem>> {
+  const registry = parseSourceIndex(readJson(index), index);
+  const urls = new Set(
+    registry.items.flatMap((item) => remoteDependencies(item)),
+  );
+  const remote = new Map<string, BuiltItem>();
+  await Promise.all(
+    [...urls].map(async (url) => {
+      remote.set(
+        url,
+        await fetchBuiltItem(url, fetchItem, timeoutMs ?? 30_000),
+      );
+    }),
+  );
+  return remote;
 }
 
 /**
  * Builds the source index into one built item per entry, with each file's source in
- * `content`, and writes them to `out`. Throws a `CliError` listing every problem
- * before writing anything.
+ * `content`, and writes them to `out`, with the catalog. Throws a `CliError`
+ * listing every problem before writing anything.
  */
-export function buildRegistry({ index, out }: BuildOptions): BuiltItem[] {
+export function buildRegistry({
+  index,
+  out,
+  remote = new Map(),
+}: BuildOptions): BuiltItem[] {
   const registry = parseSourceIndex(readJson(index), index);
   const root = dirname(index);
   const items = new Map<string, SourceItem>();
@@ -30,6 +77,11 @@ export function buildRegistry({ index, out }: BuildOptions): BuiltItem[] {
   for (const item of registry.items) {
     if (items.has(item.name))
       errors.push(`Two items are named "${item.name}".`);
+    if (item.name === CATALOG_NAME) {
+      errors.push(
+        `An item cannot be named "${CATALOG_NAME}": the build writes the catalog of the registry to ${CATALOG_FILE}.`,
+      );
+    }
     items.set(item.name, item);
   }
 
@@ -60,7 +112,7 @@ export function buildRegistry({ index, out }: BuildOptions): BuiltItem[] {
       }
       files.push({ ...file, content });
     }
-    errors.push(...checkImports(item, files, items));
+    errors.push(...checkImports(item, files, items, remote));
     built.push(toBuiltItem(item, files));
   }
 
@@ -77,6 +129,18 @@ export function buildRegistry({ index, out }: BuildOptions): BuiltItem[] {
       `${JSON.stringify(item, null, 2)}\n`,
     );
   }
+  const catalog: Catalog = {
+    name: registry.name,
+    ...(registry.homepage && { homepage: registry.homepage }),
+    items: built.map((item) => ({
+      ...item,
+      files: item.files.map(({ path, type }) => ({ path, type })),
+    })),
+  };
+  writeFileSync(
+    join(out, CATALOG_FILE),
+    `${JSON.stringify(catalog, null, 2)}\n`,
+  );
   return built;
 }
 
@@ -104,7 +168,14 @@ function readSource(path: string): string | undefined {
   }
 }
 
-/** `registryDependencies` given as bare names. URLs point to other registries and are not checked here. */
+/** `registryDependencies` given as URLs: items of other registries. */
+function remoteDependencies(item: SourceItem): string[] {
+  return (item.registryDependencies ?? [])
+    .filter(isHttpUrl)
+    .map((url) => new URL(url).href);
+}
+
+/** `registryDependencies` given as bare names: items of this registry. */
 function localDependencies(item: SourceItem): string[] {
   return (item.registryDependencies ?? []).filter(
     (dependency) => !isHttpUrl(dependency),
@@ -150,20 +221,45 @@ function checkImports(
   item: SourceItem,
   files: BuiltItem['files'],
   items: Map<string, SourceItem>,
+  remote: Map<string, BuiltItem>,
 ): string[] {
-  const reachable = [
+  // Who holds each file an import can point to. The theme is reachable without
+  // being listed.
+  const local = new Map<string, string[]>();
+  for (const other of [
     item,
     ...localDependencies(item).map((name) => items.get(name)),
-  ]
-    .concat([...items.values()].filter((other) => other.type === 'theme'))
-    .flatMap((other) => other?.files.map((file) => file.path) ?? []);
+    ...[...items.values()].filter((other) => other.type === 'theme'),
+  ]) {
+    if (other) {
+      local.set(
+        `"${other.name}"`,
+        other.files.map((file) => file.path),
+      );
+    }
+  }
+  const remotes = remoteDependencies(item).flatMap((url) => {
+    const other = remote.get(url);
+    return other ? [[url, other.files.map((file) => file.path)] as const] : [];
+  });
 
   const errors: string[] = [];
   for (const file of files) {
     for (const specifier of findKitImports(file.content)) {
-      if (!resolveKitImport(specifier, reachable)) {
+      const holders = [...local, ...remotes]
+        .filter(([, paths]) => resolveKitImport(specifier, paths))
+        .map(([holder]) => holder);
+      if (holders.length === 0) {
         errors.push(
           `Item "${item.name}": ${file.path} imports "${specifier}", which is not a file of the item, of its registryDependencies or of the theme.`,
+        );
+      } else if (
+        holders.length > 1 &&
+        remotes.some(([url]) => holders.includes(url))
+      ) {
+        // `add` could not tell which folder the import points to.
+        errors.push(
+          `Item "${item.name}": ${file.path} imports "${specifier}", which is a file of several items: ${holders.join(', ')}. Keep one of them in registryDependencies, or rename the file.`,
         );
       }
     }

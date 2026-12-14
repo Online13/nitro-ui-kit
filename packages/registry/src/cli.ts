@@ -13,7 +13,8 @@ Copy NitroUI kit components into your app.
 
 Usage:
   nitro-ui-kit init           Write nitro-ui-kit.config.json and add the kit theme
-  nitro-ui-kit add <item...>  Add items by name or URL, with their dependencies
+  nitro-ui-kit add <item...>  Add items by name, <registry>/<name> or URL, with
+                              their dependencies
 
 Options:
   -y, --yes         Skip prompts: init keeps a valid existing config (or uses

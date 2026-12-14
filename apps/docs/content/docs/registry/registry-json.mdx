@@ -25,11 +25,11 @@ File paths in `registry.json` are relative to the folder of `registry.json`.
 }
 ```
 
-| Field      | Required | Value                         |
-| ---------- | -------- | ----------------------------- |
-| `name`     | yes      | The name of the registry.     |
-| `homepage` | no       | The URL of its site.          |
-| `items`    | yes      | The items. See [Item](#item). |
+| Field      | Required | Value                                                                                               |
+| ---------- | -------- | --------------------------------------------------------------------------------------------------- |
+| `name`     | yes      | The name of the registry. `add` proposes it, in kebab-case, as the name of your registry in an app. |
+| `homepage` | no       | The URL of its site.                                                                                |
+| `items`    | yes      | The items. See [Item](#item).                                                                       |
 
 ## Item
 
@@ -122,7 +122,9 @@ The items this item is built on. `add` copies them with the item, and the items 
 
 A name is looked up in the folder of the item that lists it, not in the registry of the app's config. `add https://registry.example.com/r/elapsed-time.json` fetches `use-elapsed-seconds` from `https://registry.example.com/r/use-elapsed-seconds.json`.
 
-The build checks that every name is an item of `registry.json`, and that the names don't form a cycle. It doesn't check URLs.
+The build checks that every name is an item of `registry.json`, and that the names don't form a cycle. It downloads the items listed by URL, to check the imports of their files: a URL that gives no item stops the build.
+
+An item cannot be named `index`: the build writes the catalog of the registry to `index.json`.
 
 Don't list the theme: `nitro-ui-kit init` adds it to every app. See [The theme](#the-theme).
 
@@ -143,17 +145,33 @@ When `add` writes a file, it replaces every `@kit/` import with the relative pat
 The build checks each `@kit/` import. It must point to a file of one of these items:
 
 - the item itself;
-- an item listed by name in its `registryDependencies`, not the items those depend on;
+- an item listed in its `registryDependencies`, by name or by URL, not the items those depend on;
 - an item of type `theme` in `registry.json`.
 
-An import of a file of an item listed by URL fails the build, and so does an import of a dependency of a dependency: list that item in `registryDependencies` too.
+An import of a file of a dependency of a dependency fails the build: list that item in `registryDependencies` too.
 
-For example, `elapsed-time` importing the theme, in a registry without a `theme` item:
+### A component of the kit
+
+To build on a kit component, list its URL and import its file with the same prefix:
+
+```json
+"registryDependencies": ["https://nitro-ui-kit.dev/r/pressable.json"]
+```
+
+```ts
+import { Pressable } from '@kit/components/pressable';
+```
+
+In an app, your file is in the subfolder of your registry and `pressable.tsx` in the folder of the kit: `add` writes `../pressable`. The app can have changed its `pressable.tsx`, or have an older one: `add` keeps the file of the app. Write your component for the kit components as they are today, and build on what they export.
+
+An import must have one answer. When two of the items it can point to have that file, such as a `pressable` of your registry and the one of the kit, the build stops:
 
 ```txt
 The registry build failed:
-- Item "elapsed-time": components/elapsed-time.tsx imports "@kit/theme/theme", which is not a file of the item, of its registryDependencies or of the theme.
+- Item "card": components/card.tsx imports "@kit/components/pressable", which is a file of several items: "pressable", https://nitro-ui-kit.dev/r/pressable.json. Keep one of them in registryDependencies, or rename the file.
 ```
+
+To type-check your sources, the kit file and the files it imports must be in your registry folder, at the same paths, such as `components/pressable.tsx`. Keep a copy of them there, and don't list them in `registry.json`.
 
 To type-check the sources as they are, map the prefix in the `tsconfig.json` of the registry, as the kit does:
 

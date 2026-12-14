@@ -57,10 +57,10 @@ Every component has a page with its props and examples, under [Components](https
 
 ## Commands
 
-| Command                      | What it does                                                        |
-| ---------------------------- | ------------------------------------------------------------------- |
-| `nitro-ui-kit init`          | Writes `nitro-ui-kit.config.json` and adds the kit theme.           |
-| `nitro-ui-kit add <item...>` | Adds items by name or by URL, with the kit items they are built on. |
+| Command                      | What it does                                                                            |
+| ---------------------------- | --------------------------------------------------------------------------------------- |
+| `nitro-ui-kit init`          | Writes `nitro-ui-kit.config.json` and adds the kit theme.                               |
+| `nitro-ui-kit add <item...>` | Adds items by name, by `<registry>/<name>` or by URL, with the items they are built on. |
 
 | Option             | Meaning                                                                                                                        |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
@@ -80,6 +80,12 @@ The kit items come from a registry: JSON files served over HTTP. You can build a
 ```bash
 npx nitro-ui-kit add https://registry.example.com/r/card.json
 npx nitro-ui-kit init --registry https://registry.example.com/r
+```
+
+The first time you add an item of another registry, `add` asks for a name for it and writes it in the config. Its files go to a subfolder with that name, next to the kit files, and you then add its items as `<name>/<item>`:
+
+```bash
+npx nitro-ui-kit add acme/card
 ```
 
 See [Registry](https://nitro-ui-kit.dev/docs/registry).

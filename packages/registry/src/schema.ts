@@ -12,7 +12,11 @@ export const TYPE_FOLDERS: Record<FileType, string> = {
   theme: 'theme',
 };
 
-const KEBAB_CASE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export const KEBAB_CASE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** The catalog of a registry, written by the build next to the built items. No item can have its name. */
+export const CATALOG_FILE = 'index.json';
+export const CATALOG_NAME = 'index';
 /**
  * npm package name, with an optional version after `@`: an exact version, a `^`, `~`
  * or `x` range, or a dist-tag (`1.0.2`, `^1.2.0`, `~1.2`, `1.x`, `latest`,

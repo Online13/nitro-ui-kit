@@ -3,7 +3,7 @@ import { isAbsolute, join } from 'node:path';
 import { posix } from 'node:path';
 import { z } from 'zod';
 import { CliError } from './errors.ts';
-import { FILE_TYPES, isHttpUrl, type FileType } from './schema.ts';
+import { FILE_TYPES, isHttpUrl, KEBAB_CASE, type FileType } from './schema.ts';
 
 export const CONFIG_FILE = 'nitro-ui-kit.config.json';
 export const DEFAULT_REGISTRY = 'https://nitro-ui-kit.dev/r';
@@ -53,6 +53,16 @@ export const configSchema = z.object({
       typeof folder
     >,
   ),
+  /**
+   * The other registries the app uses: a name, chosen in the app, for each URL.
+   * The files of their items go to a subfolder of that name. `add` writes it.
+   */
+  registries: z
+    .record(
+      z.string().regex(KEBAB_CASE, 'A registry name must be kebab-case'),
+      registrySchema,
+    )
+    .optional(),
 });
 
 export type Config = z.infer<typeof configSchema>;
