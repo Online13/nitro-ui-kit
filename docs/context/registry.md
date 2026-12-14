@@ -188,3 +188,22 @@ import { sizes } from '@kit/theme/theme';
 2. Drop packages already listed in the app's `package.json` (`dependencies` or `devDependencies`), so `add` never changes a version the app chose.
 3. Detect the package manager from the nearest lockfile, searching from the app root up to the filesystem root (monorepos keep the lockfile at the root): `bun.lock` or `bun.lockb` uses `bun add`, `pnpm-lock.yaml` uses `pnpm add`, `yarn.lock` uses `yarn add`, `package-lock.json` uses `npm install`. With no lockfile, use `npm install`.
 4. Install the remaining packages in one command.
+
+### Dry run
+
+`add --dry-run` and `add --diff` say what `add` would do, and write nothing: no file, no config, no install, no question. `--yes` changes nothing to them. `init` refuses them.
+
+1. Resolve the items as `add` does.
+2. Name the registries as `add` does, without asking: a registry that has no name gets the name the question would propose (the next free one when it is taken). The output says so, and the config is not written.
+3. Decide what `add` would do with each file, with the same function as the write step, so the two never disagree. The checks that stop `add` before a write (same path, blocked target) stop the dry run. Each file is:
+   - new: the file does not exist, `add` would write it;
+   - up to date: the file has the content of the registry;
+   - changed, of a requested item: `add` would ask before it overwrites it, and `--yes` would overwrite it;
+   - changed, of a dependency item: `add` would keep it.
+4. List the npm packages `add` would install, with the command.
+
+`--diff` also shows, for each changed file of a requested or a dependency item, the lines that differ between the file of the app (`-`) and the file of the registry with its imports rewritten (`+`), with 3 lines of context. A new file is only listed. The lines are coloured only when stdout is a terminal.
+
+### Comparing files
+
+One module, `src/compare.ts`, compares a file of the app with a file of a registry, for the "already up to date" check, `--dry-run` and `--diff`. Two files are the same when their text is the same. The line diff uses the [`diff`](https://www.npmjs.com/package/diff) package of npm, as shadcn does. It is a devDependency, bundled in the CLI by `bun build`, so the published package keeps no `dependencies`.

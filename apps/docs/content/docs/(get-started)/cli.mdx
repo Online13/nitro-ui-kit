@@ -21,6 +21,8 @@ The CLI needs Node 22 or later.
 | ------------------ | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `-y, --yes`        | `init`, `add` | Skip the questions. `init` keeps a valid config or writes the defaults, and keeps your theme files. `add` overwrites the files you asked for. |
 | `--registry <url>` | `init`        | The registry URL to write in the config.                                                                                                      |
+| `--dry-run`        | `add`         | Say what `add` would do with each file and npm package. Write nothing.                                                                        |
+| `--diff`           | `add`         | As `--dry-run`, and show the lines that would change in each existing file.                                                                   |
 | `-h, --help`       |               | Show the help.                                                                                                                                |
 | `-v, --version`    |               | Show the version.                                                                                                                             |
 
@@ -222,6 +224,8 @@ A dependency item is never overwritten: once copied, the code is yours, and a fo
 
 To update a dependency item, add it by name: `nitro-ui-kit add pressable`.
 
+To see what would change in a file before you overwrite it, run `add` with [`--diff`](#--dry-run-and---diff) first.
+
 ### npm dependencies
 
 Some items need npm packages. `AppBar` needs `nitro-ui-navigation`, for example. After it writes the files, `add` installs the packages the items list, in one command.
@@ -241,3 +245,88 @@ Some items need npm packages. `AppBar` needs `nitro-ui-navigation`, for example.
 ```
 
 If the install fails, the files stay written. `add` prints the command that failed, and you can run the install yourself.
+
+### `--dry-run` and `--diff`
+
+```npm
+npx nitro-ui-kit add chip app-bar --dry-run
+```
+
+`--dry-run` resolves the items as `add` does, then says what `add` would do. It writes no file, does not change the config, installs nothing and asks no question. `--yes` changes nothing to it.
+
+It lists each file with what `add` would do with it:
+
+| Status                                             | What `add` would do                                 |
+| -------------------------------------------------- | --------------------------------------------------- |
+| New                                                | Write it: the file does not exist.                  |
+| Already up to date                                 | Leave it: it has the content of the registry.       |
+| Changed in the app                                 | Ask before it overwrites it. `--yes` overwrites it. |
+| Changed in the app, of items added as dependencies | Keep it.                                            |
+
+Then it lists the npm packages `add` would install, with the command:
+
+```txt
+┌  nitro-ui-kit add --dry-run
+│
+◇  Resolved 8 items: chip, app-bar, pressable, text, icon, title, icon-button, base-text
+│
+●  New, add would write them:
+│    src/components/ui/app-bar.tsx (app-bar)
+│    src/components/ui/title.tsx (title)
+│    src/components/ui/icon-button.tsx (icon-button)
+│
+●  Already up to date:
+│    src/components/ui/text.tsx (text)
+│    src/components/ui/icon.tsx (icon)
+│    src/components/ui/base-text.tsx (base-text)
+│
+●  Changed in the app, add would ask before it overwrites them (--yes overwrites them):
+│    src/components/ui/chip.tsx (chip)
+│
+●  Changed in the app, of items added as dependencies, add would keep them:
+│    src/components/ui/pressable.tsx (pressable)
+│  To update one, add its item by name: nitro-ui-kit add <item>
+│
+●  add would install nitro-ui-navigation@0.6.1:
+│    bun add nitro-ui-navigation@0.6.1
+│
+└  Nothing was written.
+```
+
+`--diff` does the same, and shows the lines that differ in each changed file, of an item you name or of a dependency item. Lines of your file start with `-`, lines of the registry with `+`, and a few lines around them give the context. The imports of the registry file are already rewritten, as `add` would write them. A new file is only listed.
+
+```npm
+npx nitro-ui-kit add chip app-bar --diff
+```
+
+```txt
+│  --- src/components/ui/chip.tsx (app)
+│  +++ src/components/ui/chip.tsx (registry)
+│  @@ -33,7 +33,7 @@
+│   /** Vertical padding of each size. The chip height is the label line, this padding and the border. */
+│   const paddingVertical: Record<ChipSize, number> = {
+│     normal: spacing.sm, // 40 pt high
+│  -  big: spacing.lg, // 56 pt high
+│  +  big: spacing.md, // 48 pt high
+│   };
+│
+│   /** Close icon size: the `Button` `small` icon. */
+│
+│  --- src/components/ui/pressable.tsx (app)
+│  +++ src/components/ui/pressable.tsx (registry)
+│  @@ -22,7 +22,7 @@
+│    * moves before this delay, so the look does not flash at the start of each scroll. The value is
+│    * the delay UIKit applies to touches inside a scroll view.
+│    */
+│  -const IOS_PRESS_DELAY = 0.1;
+│  +const IOS_PRESS_DELAY = 0.15;
+│
+│   /** iOS: seconds between two checks that the finger of a held press is still down. */
+│   const IOS_HOLD_CHECK = 0.05;
+```
+
+Two files are the same when their text is the same, as for "Already up to date": a file your formatter changed counts as changed. The lines are in colour only in a terminal.
+
+The checks that stop `add` before it writes stop the dry run too: two files with the same path, a path that is a folder, or a path whose folder is a file.
+
+For an item of a registry that has no name in the config, the dry run uses the name `add` would propose, and says so. It does not write it in the config. `init` refuses `--dry-run` and `--diff`.

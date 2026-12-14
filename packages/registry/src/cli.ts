@@ -21,6 +21,9 @@ Options:
                     the defaults) and the theme files the app already has; add
                     overwrites the existing files of the items you name
   --registry <url>  init: registry URL to write in the config
+  --dry-run         add: list what add would do with each file and package,
+                    without writing anything
+  --diff            add: as --dry-run, and show the lines that would change
   -h, --help        Show this help
   -v, --version     Show the version
 `;
@@ -38,6 +41,10 @@ export interface CommandContext {
   yes: boolean;
   /** `--registry <url>`, an option of `init`. */
   registry?: string;
+  /** `--dry-run`, an option of `add`: say what `add` would do, write nothing. */
+  dryRun?: boolean;
+  /** `--diff`, an option of `add`: as `--dry-run`, and show the lines that would change. */
+  diff?: boolean;
   prompter: Prompter;
   /** Fetches registry items. Tests replace it. */
   fetch: Fetch;
@@ -65,6 +72,8 @@ export async function run(
         version: { type: 'boolean', short: 'v' },
         yes: { type: 'boolean', short: 'y' },
         registry: { type: 'string' },
+        'dry-run': { type: 'boolean' },
+        diff: { type: 'boolean' },
       },
       allowPositionals: true,
     });
@@ -90,12 +99,19 @@ export async function run(
     if (values.registry !== undefined && name !== 'init') {
       throw new CliError('--registry is an option of nitro-ui-kit init.');
     }
+    for (const option of ['dry-run', 'diff'] as const) {
+      if (values[option] && name !== 'add') {
+        throw new CliError(`--${option} is an option of nitro-ui-kit add.`);
+      }
+    }
 
     await command({
       cwd,
       args,
       yes: values.yes ?? false,
       registry: values.registry,
+      dryRun: values['dry-run'],
+      diff: values.diff,
       prompter,
       fetch,
     });
