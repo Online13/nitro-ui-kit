@@ -1791,19 +1791,27 @@
   background: var(--kit-color-muted);
 }
 
+/* `numberOfLines={1}` on `ItemTitle` or `ItemDescription`. */
+.kit-item-content > [data-lines='1'] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* `layout={{ gap: spacing.xs }}` on `ItemActions`. */
 .kit-item-actions[data-gap='xs'] {
   gap: var(--kit-spacing-xs);
 }
 
 /*
- * Top preview of the Item page: four standalone items with different parts, in a column as
- * wide as the content of a phone screen, with a `spacing.md` gap. From the top: an image, two
- * lines and a small button (72 points high: the 44 point image and the 14 point padding), an
- * icon, a title and a chevron (68: the 40 point icon square), a title and a value (50: one
- * line), and an item on `surface` with `radius.md` corners, an icon, two lines and an
- * `IconButton` (72). A `kit-touch` presses the second item (`data-demo-press="1"`), then the
- * last one (`data-demo-press="2"`). A pressed item has a `muted` background from press-in to
+ * Top preview of the Item page: four items with different parts, in a column as wide as the
+ * content of a phone screen, with a `spacing.md` gap. From the top: an image, two lines and a
+ * small button (72 points high: the 44 point image and the 14 point padding); an `ItemGroup`
+ * (a `sizes.hairline` border) of two items, an icon, a title and a chevron (68: the 40 point icon
+ * square), then two lines and a value (72); and an item on `surface` with `radius.md` corners, an
+ * icon, two lines and an `IconButton` (72). The texts are on one line (`numberOfLines={1}`), so
+ * the heights hold on a narrow preview. A `kit-touch` presses the second item
+ * (`data-demo-press="1"`), then the last one (`data-demo-press="2"`). A pressed item has a `muted` background from press-in to
  * release, with no transition and no scale, as `Item` sets it from `onPressedChange`. The
  * indicator rests right of the column, and the centers of the pressed items come from the item
  * heights.
@@ -1819,7 +1827,7 @@
   --kit-item-demo-aside: calc(100% + 32px);
   --kit-item-demo-press-1: calc(
     var(--kit-size-hit-target) + var(--kit-item-demo-padding) * 2 +
-      var(--kit-spacing-md) +
+      var(--kit-spacing-md) + var(--kit-size-hairline) +
       (var(--kit-size-hit-target) - var(--kit-spacing-xs)) / 2 +
       var(--kit-item-demo-padding)
   );
@@ -1952,6 +1960,100 @@
 @media (prefers-reduced-motion: reduce) {
   .kit-item-demo [data-demo-press] {
     animation: none;
+  }
+}
+
+/*
+ * Callouts of the top preview. The first item is named on both sides: `Item` on the start edge
+ * of its dashed outline, level with its top; `ItemMedia` on the start edge of the image;
+ * `ItemActions` on the end edge of the button, both at the middle of the row; and `ItemContent`
+ * on the end edge of its outline, level with its top, above the button. The end of the content
+ * depends on the width of the button: it is read with anchor positioning, and the callout is
+ * hidden where it is not supported. The title and the description of the first item sit between
+ * the image and the button, so no straight line reaches them: they are named on the last item of
+ * the group, which has no media, in the middle of its start padding. `ItemGroup` is named on the
+ * start edge of its outline, at the middle of its first item. The outlines of `Item` and
+ * `ItemGroup` are a `spacing.xs` out, as those of the inner containers: at `spacing.sm`, they
+ * would meet in the `spacing.md` gap between the first item and the group.
+ *
+ * The indicator taps the items at 60% of their width and rests right of the column, below the
+ * first item: the start side is clear, and the end callouts are on the first item, above all its
+ * moves.
+ */
+.kit-item-callouts {
+  --kit-item-callouts-padding: calc(
+    var(--kit-spacing-md) + var(--kit-spacing-xxs)
+  );
+  --kit-item-callouts-group: calc(
+    var(--kit-size-hit-target) + var(--kit-item-callouts-padding) * 2 +
+      var(--kit-spacing-md)
+  );
+  /* The top of the content of the last item of the group, under its top separator. */
+  --kit-item-callouts-text: calc(
+    var(--kit-item-callouts-group) + var(--kit-size-hairline) * 2 +
+      var(--kit-size-hit-target) - var(--kit-spacing-xs) +
+      var(--kit-item-callouts-padding) * 3
+  );
+}
+
+.kit-item-callouts [data-callout-part='3'] {
+  anchor-name: --kit-item-callouts-content;
+}
+
+.kit-item-callouts > [data-callout='1'] {
+  --kit-callout-x: calc(var(--kit-spacing-xs) * -1);
+  --kit-callout-y: 0px;
+}
+
+.kit-item-callouts > [data-callout='2'] {
+  --kit-callout-x: var(--kit-spacing-lg);
+  --kit-callout-y: calc(
+    var(--kit-item-callouts-padding) + var(--kit-size-hit-target) / 2
+  );
+}
+
+.kit-item-callouts > [data-callout='3'] {
+  --kit-callout-y: var(--kit-item-callouts-padding);
+  left: calc(anchor(--kit-item-callouts-content right) + var(--kit-spacing-xs));
+}
+
+.kit-item-callouts > [data-callout='4'],
+.kit-item-callouts > [data-callout='5'] {
+  --kit-callout-x: calc(var(--kit-spacing-lg) / 2);
+}
+
+.kit-item-callouts > [data-callout='4'] {
+  --kit-callout-y: calc(
+    var(--kit-item-callouts-text) + var(--kit-type-body-strong-line) / 2
+  );
+}
+
+.kit-item-callouts > [data-callout='5'] {
+  --kit-callout-y: calc(
+    var(--kit-item-callouts-text) + var(--kit-type-body-strong-line) +
+      var(--kit-spacing-xxs) + var(--kit-type-secondary-line) / 2
+  );
+}
+
+.kit-item-callouts > [data-callout='6'] {
+  --kit-callout-x: calc(100% - var(--kit-spacing-lg));
+  --kit-callout-y: calc(
+    var(--kit-item-callouts-padding) + var(--kit-size-hit-target) / 2
+  );
+}
+
+.kit-item-callouts > [data-callout='7'] {
+  --kit-callout-x: calc(var(--kit-spacing-xs) * -1);
+  --kit-callout-y: calc(
+    var(--kit-item-callouts-group) + var(--kit-size-hairline) +
+      var(--kit-item-callouts-padding) +
+      (var(--kit-size-hit-target) - var(--kit-spacing-xs)) / 2
+  );
+}
+
+@supports not (anchor-name: --kit-item-callouts-content) {
+  .kit-item-callouts > [data-callout='3'] {
+    display: none;
   }
 }
 
