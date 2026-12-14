@@ -1027,8 +1027,7 @@
  * `Button`: `data-variant` (`fill` by default, `contained`, `ghost`, `link`), `data-color`
  * (`primary` by default, `secondary`, `destructive`, `accent`), `data-size` (`normal` by default,
  * `small`, `big`) and `data-disabled`. The label is a plain `span`. Icons are `kit-icon`, in the
- * content color and the icon size of the button size. `kit-button-spinner` holds three `span`
- * dots. Corners are `radius.control(height)`, which the kit returns as one value for every height.
+ * content color and the icon size of the button size. `ButtonSpinner` is a `kit-spinner`. Corners are `radius.control(height)`, which the kit returns as one value for every height.
  */
 .kit-button {
   --kit-button-main: var(--kit-color-primary);
@@ -1124,47 +1123,10 @@
   color: inherit;
 }
 
-/* Three dots as wide as the icon, each a quarter of it. They pulse in turn over `motion.pulse`. */
-.kit-button-spinner {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: space-between;
-  width: var(--kit-button-icon);
-  height: var(--kit-button-icon);
-}
-
-.kit-button-spinner > span {
-  width: calc(var(--kit-button-icon) / 4);
-  height: calc(var(--kit-button-icon) / 4);
-  border-radius: 50%;
-  background: currentColor;
-  opacity: var(--kit-motion-pulse-opacity);
-  animation: kit-button-dot calc(var(--kit-motion-pulse) * 1s) ease-in-out
-    infinite;
-}
-.kit-button-spinner > span:nth-child(2) {
-  animation-delay: calc(var(--kit-motion-pulse) * 1s / 3);
-}
-.kit-button-spinner > span:nth-child(3) {
-  animation-delay: calc(var(--kit-motion-pulse) * 2s / 3);
-}
-
-@keyframes kit-button-dot {
-  0%,
-  66.7%,
-  100% {
-    opacity: var(--kit-motion-pulse-opacity);
-  }
-  33.3% {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .kit-button-spinner > span {
-    animation: none;
-  }
+/* `ButtonSpinner` is a `kit-spinner` at the icon size, in the content color. */
+.kit-button .kit-spinner {
+  --kit-spinner-size: var(--kit-button-icon);
+  color: inherit;
 }
 
 /*
@@ -3921,6 +3883,79 @@
   .kit-radio-demo > .kit-radio,
   .kit-radio-demo .kit-radio-circle,
   .kit-radio-demo .kit-radio-dot {
+    animation: none;
+  }
+}
+
+/* ---------- Spinner ---------- */
+
+/*
+ * `Spinner`: three `span` dots, each a quarter of `--kit-spinner-size` (`size`, `sizes.icon` by
+ * default). They are `currentColor`, `text` by default: set the color with `data-text-color`.
+ * One dot is lit, the two others at `motion.pulseOpacity`, and the lit dot moves to the next one
+ * every `motion.pulse / 3`.
+ */
+.kit-spinner {
+  --kit-spinner-size: var(--kit-size-icon);
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--kit-spinner-size);
+  height: var(--kit-spinner-size);
+  color: var(--kit-color-text);
+}
+
+.kit-spinner > span {
+  width: calc(var(--kit-spinner-size) / 4);
+  height: calc(var(--kit-spinner-size) / 4);
+  border-radius: 50%;
+  background: currentColor;
+  opacity: var(--kit-motion-pulse-opacity);
+  animation: kit-spinner-dot calc(var(--kit-motion-pulse) * 1s) ease-in-out
+    infinite;
+}
+.kit-spinner > span:nth-child(2) {
+  animation-delay: calc(var(--kit-motion-pulse) * 1s / 3);
+}
+.kit-spinner > span:nth-child(3) {
+  animation-delay: calc(var(--kit-motion-pulse) * 2s / 3);
+}
+
+@keyframes kit-spinner-dot {
+  0%,
+  66.7%,
+  100% {
+    opacity: var(--kit-motion-pulse-opacity);
+  }
+  33.3% {
+    opacity: 1;
+  }
+}
+
+/* `size`, in points, for the sizes the page shows. */
+.kit-spinner[data-size='16'] {
+  --kit-spinner-size: 16px;
+}
+.kit-spinner[data-size='32'] {
+  --kit-spinner-size: 32px;
+}
+.kit-spinner[data-size='48'] {
+  --kit-spinner-size: 48px;
+}
+
+/* The footer of a list that loads its next page: `paddingVertical: spacing.lg`. */
+.kit-spinner-footer {
+  padding: var(--kit-spacing-lg) 0;
+}
+
+/* A screen that waits for its first data: the Spinner in the middle of the space left. */
+.kit-spinner-screen {
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-spinner > span {
     animation: none;
   }
 }
