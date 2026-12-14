@@ -26,10 +26,11 @@ npx nitro-ui-kit init
 | Folder for hooks      | `src/hooks`         |
 | Folder for the theme  | `src/theme`         |
 
-Then it writes two things:
+Then it writes three things:
 
 - `nitro-ui-kit.config.json` at the app root, with the registry URL and the folders. See [Configuration](/docs/configuration).
 - The kit theme, in the theme folder: `theme.ts` and `types.ts`. Every component reads its colors, typography, spacing and radius from it. See [Foundations](/docs/foundations).
+- A block of instructions for coding agents, in `AGENTS.md` at the app root. `init` asks before it writes it, and keeps the rest of an `AGENTS.md` you already have. See [Instructions for coding agents](/docs/cli#instructions-for-coding-agents).
 
 To skip the questions and use the default folders, run `npx nitro-ui-kit init --yes`.
 

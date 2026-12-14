@@ -12,7 +12,8 @@ export const HELP = `nitro-ui-kit ${packageJson.version}
 Copy NitroUI kit components into your app.
 
 Usage:
-  nitro-ui-kit init           Write nitro-ui-kit.config.json and add the kit theme
+  nitro-ui-kit init           Write nitro-ui-kit.config.json, add the kit theme and
+                              the instructions for coding agents in AGENTS.md
   nitro-ui-kit add <item...>  Add items by name or URL, with their dependencies
 
 Options:
@@ -20,6 +21,7 @@ Options:
                     the defaults) and the theme files the app already has; add
                     overwrites the existing files of the items you name
   --registry <url>  init: registry URL to write in the config
+  --no-agents       init: do not write the instructions for coding agents
   -h, --help        Show this help
   -v, --version     Show the version
 `;
@@ -37,6 +39,8 @@ export interface CommandContext {
   yes: boolean;
   /** `--registry <url>`, an option of `init`. */
   registry?: string;
+  /** `false` with `--no-agents`, an option of `init`: no instructions for coding agents. */
+  agents: boolean;
   prompter: Prompter;
   /** Fetches registry items. Tests replace it. */
   fetch: Fetch;
@@ -64,6 +68,7 @@ export async function run(
         version: { type: 'boolean', short: 'v' },
         yes: { type: 'boolean', short: 'y' },
         registry: { type: 'string' },
+        'no-agents': { type: 'boolean' },
       },
       allowPositionals: true,
     });
@@ -89,12 +94,16 @@ export async function run(
     if (values.registry !== undefined && name !== 'init') {
       throw new CliError('--registry is an option of nitro-ui-kit init.');
     }
+    if (values['no-agents'] && name !== 'init') {
+      throw new CliError('--no-agents is an option of nitro-ui-kit init.');
+    }
 
     await command({
       cwd,
       args,
       yes: values.yes ?? false,
       registry: values.registry,
+      agents: !values['no-agents'],
       prompter,
       fetch,
     });

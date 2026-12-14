@@ -22,6 +22,7 @@ describe('nitro-ui-kit', () => {
         '                    the defaults) and the theme files the app already has; add',
         '                    overwrites the existing files of the items you name',
         '  --registry <url>  init: registry URL to write in the config',
+        '  --no-agents       init: do not write the instructions for coding agents',
       ].join('\n'),
     );
     expect(result.stdout).not.toContain('overwrite existing files');

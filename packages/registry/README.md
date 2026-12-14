@@ -14,7 +14,7 @@ Run both commands in the root folder of a NitroUI app, with `npx`, `pnpm dlx`, `
 npx nitro-ui-kit init
 ```
 
-`init` asks where to write the components, the hooks and the theme, then writes `nitro-ui-kit.config.json` and the kit theme.
+`init` asks where to write the components, the hooks and the theme, then writes `nitro-ui-kit.config.json` and the kit theme. Last, it asks to write a block of instructions for coding agents in `AGENTS.md`: it never replaces an `AGENTS.md` you have.
 
 ```bash
 npx nitro-ui-kit add button
@@ -57,15 +57,16 @@ Every component has a page with its props and examples, under [Components](https
 
 ## Commands
 
-| Command                      | What it does                                                        |
-| ---------------------------- | ------------------------------------------------------------------- |
-| `nitro-ui-kit init`          | Writes `nitro-ui-kit.config.json` and adds the kit theme.           |
-| `nitro-ui-kit add <item...>` | Adds items by name or by URL, with the kit items they are built on. |
+| Command                      | What it does                                                                                                 |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `nitro-ui-kit init`          | Writes `nitro-ui-kit.config.json`, adds the kit theme and the instructions for coding agents in `AGENTS.md`. |
+| `nitro-ui-kit add <item...>` | Adds items by name or by URL, with the kit items they are built on.                                          |
 
 | Option             | Meaning                                                                                                                        |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
 | `-y, --yes`        | Skip the questions: `init` keeps a valid config or uses the default folders, `add` overwrites the files of the items you name. |
 | `--registry <url>` | `init` only: the registry URL written to the config.                                                                           |
+| `--no-agents`      | `init` only: do not write the instructions for coding agents.                                                                  |
 | `-h, --help`       | Show the help.                                                                                                                 |
 | `-v, --version`    | Show the version.                                                                                                              |
 

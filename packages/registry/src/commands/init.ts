@@ -1,4 +1,11 @@
 import { intro, log, outro } from '@clack/prompts';
+import {
+  AGENTS_FILE,
+  CLAUDE_FILE,
+  planAgents,
+  writeAgentsPlan,
+  type AgentsPlan,
+} from '../agents.ts';
 import type { CommandContext } from '../cli.ts';
 import {
   CONFIG_FILE,
@@ -40,6 +47,8 @@ export const THEME_ITEM = 'theme';
  *   user agrees, else the command stops.
  * `--registry` sets the `registry` written; without it, the registry of the
  * existing config is kept when that field is valid, else the default.
+ *
+ * Last, the instructions for coding agents: see `addAgentInstructions`.
  */
 export async function init(context: CommandContext): Promise<void> {
   const { cwd, args, yes, registry: registryOption, prompter } = context;
@@ -105,7 +114,70 @@ export async function init(context: CommandContext): Promise<void> {
     yes ? { keepExisting: 'init --yes does not overwrite the theme' } : {},
   );
 
+  if (context.agents) await addAgentInstructions(context);
+
   outro('Done.');
+}
+
+/**
+ * Writes the kit instructions for coding agents in `AGENTS.md`, and makes a
+ * `CLAUDE.md` that exists import it: see `planAgents`. Asks first, unless
+ * `--yes`. An existing file is never replaced: only the block between the
+ * markers is.
+ */
+async function addAgentInstructions(context: CommandContext): Promise<void> {
+  const { cwd, yes, prompter } = context;
+  const plan = planAgents(cwd, readConfig(cwd).folders);
+  for (const file of plan.unclosed) {
+    log.warn(
+      `${file} has a nitro-ui-kit:start marker without its end marker: left as it is.`,
+    );
+  }
+  if (plan.changes.length === 0) {
+    if (plan.unclosed.length === 0) {
+      log.info(`${AGENTS_FILE} already has the kit instructions.`);
+    }
+    return;
+  }
+  if (!yes) {
+    const agreed = await prompter.confirm({
+      message: agentsQuestion(plan),
+      initialValue: true,
+    });
+    if (!agreed) {
+      log.info('Wrote no instructions for coding agents.');
+      return;
+    }
+  }
+  writeAgentsPlan(cwd, plan);
+  for (const { file, action } of plan.changes) {
+    log.success(AGENTS_DONE[action](file));
+  }
+}
+
+const AGENTS_DONE: Record<
+  AgentsPlan['changes'][number]['action'],
+  (file: string) => string
+> = {
+  create: (file) =>
+    `Wrote ${file}, with the kit instructions for coding agents.`,
+  add: (file) =>
+    file === CLAUDE_FILE
+      ? `Added the import of ${AGENTS_FILE} to ${file}.`
+      : `Added the kit instructions for coding agents to ${file}.`,
+  update: (file) => `Updated the nitro-ui-kit block of ${file}.`,
+};
+
+function agentsQuestion(plan: AgentsPlan): string {
+  const files = plan.changes.map((change) => change.file);
+  const claude = `import ${AGENTS_FILE} from ${CLAUDE_FILE}, so Claude Code reads it`;
+  if (!files.includes(AGENTS_FILE)) {
+    return `${claude[0]!.toUpperCase()}${claude.slice(1)}?`;
+  }
+  const agents = `Write the kit instructions for coding agents in ${AGENTS_FILE}`;
+  return files.includes(CLAUDE_FILE)
+    ? `${agents}, and ${claude}?`
+    : `${agents}?`;
 }
 
 /** A config file that does not pass validation: why, and its `registry` when that field is valid. */
