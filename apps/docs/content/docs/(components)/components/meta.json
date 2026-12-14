@@ -27,6 +27,7 @@
     "---Layout---",
     "app-bar",
     "section-header",
+    "divider",
     "---Feedback---",
     "skeleton",
     "empty-state"
