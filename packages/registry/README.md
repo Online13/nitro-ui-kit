@@ -57,11 +57,12 @@ Every component has a page with its props and examples, under [Components](https
 
 ## Commands
 
-| Command                      | What it does                                                                            |
-| ---------------------------- | --------------------------------------------------------------------------------------- |
-| `nitro-ui-kit init`          | Writes `nitro-ui-kit.config.json` and adds the kit theme.                               |
-| `nitro-ui-kit add <item...>` | Adds items by name, by `<registry>/<name>` or by URL, with the items they are built on. |
-| `nitro-ui-kit info`          | Lists the registries of the app, their items and which are installed.                   |
+| Command                      | What it does                                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------------- |
+| `nitro-ui-kit init`          | Writes `nitro-ui-kit.config.json` and adds the kit theme.                                         |
+| `nitro-ui-kit add <item...>` | Adds items by name, by `<registry>/<name>` or by URL, with the items they are built on.           |
+| `nitro-ui-kit info`          | Lists the registries of the app, their items and which are installed.                             |
+| `nitro-ui-kit diff`          | Lists the installed items that differ from their registry, and the installed items built on them. |
 
 | Option             | Meaning                                                                                                                        |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
@@ -69,7 +70,7 @@ Every component has a page with its props and examples, under [Components](https
 | `--registry <url>` | `init` only: the registry URL written to the config.                                                                           |
 | `--dry-run`        | `add` only: list what `add` would do with each file and npm package, without writing anything.                                 |
 | `--diff`           | `add` only: as `--dry-run`, and show the lines that would change in each existing file.                                        |
-| `--json`           | `info` only: print JSON and nothing else, for scripts and coding agents.                                                       |
+| `--json`           | `info` and `diff` only: print JSON and nothing else, for scripts and coding agents.                                            |
 | `-h, --help`       | Show the help.                                                                                                                 |
 | `-v, --version`    | Show the version.                                                                                                              |
 

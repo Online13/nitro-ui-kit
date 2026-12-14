@@ -18,7 +18,7 @@ describe('nitro-ui-kit', () => {
     expect(result.stdout).toContain('nitro-ui-kit add <item...>');
     expect(result.stdout).toContain('nitro-ui-kit info');
     expect(result.stdout).toContain(
-      '  --json            info: print JSON only, for scripts and agents',
+      '  --json            info, diff: print JSON only, for scripts and agents',
     );
     expect(result.stdout).toContain(
       [

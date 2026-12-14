@@ -11,6 +11,7 @@
 - The build writes the catalog of the registry, `index.json`, and lets a file import a file of an item of another registry.
 - `add --dry-run` and `add --diff`: say what `add` would do with each file and npm package, and show the lines that would change, without writing. See [Dry run](registry.md#dry-run).
 - `info`: list the registries of the app, the items of each one and which are installed, as text or as JSON (`--json`) for coding agents. See [CLI usage](registry.md#cli-usage).
+- `diff`: list the installed items whose files differ from their registry, and the installed items built on each of them, as text or as JSON (`--json`). The app keeps no record of a copy, so a difference has no author. See [CLI usage](registry.md#cli-usage).
 
 ## Components (first set)
 
