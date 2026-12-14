@@ -7,7 +7,6 @@ import { CardScreen } from '../screens/CardScreen';
 import { CheckboxScreen } from '../screens/CheckboxScreen';
 import { ChipGroupScreen } from '../screens/ChipGroupScreen';
 import { ChipScreen } from '../screens/ChipScreen';
-import { EmptyStateScreen } from '../screens/EmptyStateScreen';
 import { FieldScreen } from '../screens/FieldScreen';
 import { HomeScreen } from '../screens/HomeScreen';
 import { IconButtonScreen } from '../screens/IconButtonScreen';
@@ -19,6 +18,7 @@ import { RadioScreen } from '../screens/RadioScreen';
 import { SectionHeaderScreen } from '../screens/SectionHeaderScreen';
 import { SegmentedControlScreen } from '../screens/SegmentedControlScreen';
 import { SkeletonScreen } from '../screens/SkeletonScreen';
+import { StateViewScreen } from '../screens/StateViewScreen';
 import { SwitchScreen } from '../screens/SwitchScreen';
 import { TabsScreen } from '../screens/TabsScreen';
 import { TextScreen } from '../screens/TextScreen';
@@ -73,7 +73,7 @@ export function Routes() {
         <Stack.Screen name={routes.TABS} component={TabsScreen} />
         {/* Feedback */}
         <Stack.Screen name={routes.SKELETON} component={SkeletonScreen} />
-        <Stack.Screen name={routes.EMPTY_STATE} component={EmptyStateScreen} />
+        <Stack.Screen name={routes.STATE_VIEW} component={StateViewScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );
