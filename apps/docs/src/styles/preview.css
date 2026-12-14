@@ -414,6 +414,10 @@
   --kit-callouts-gap: var(--kit-spacing-sm);
   --kit-callouts-dot: 5px;
   --kit-callouts-marker: 16px;
+  /* Above and below a line: room to hover it, as high as a legend line in all. */
+  --kit-callouts-hit: calc(
+    (var(--kit-callouts-marker) - var(--kit-size-hairline)) / 2
+  );
   /* Narrow preview: the gutter of the markers. */
   --kit-callouts-indent: calc(var(--kit-callouts-marker) * 1.5);
   /* Opaque, so the line has the same color on any background of the preview. */
@@ -462,6 +466,39 @@
 
 .kit-callouts-figure [data-callout-container='root'] {
   outline-offset: var(--kit-spacing-sm);
+}
+
+/*
+ * Hovering a callout, its legend or its line (on a narrow preview, its number or its marker),
+ * draws the dashed outline of the element it names, and the callout, in `accent`, which stands
+ * out on the fills of the components too. Only where the pointer can hover: on a touch screen, a
+ * tap does nothing. The figure reads the hovered callout with `:has()`, for the callouts 1 to 10.
+ */
+@media (hover: hover) {
+  .kit-callout:hover {
+    --kit-callouts-line: var(--kit-color-accent);
+  }
+
+  .kit-callout:hover .kit-callout-label,
+  .kit-callout:hover::before,
+  .kit-callout:hover::after {
+    border-color: var(--kit-color-accent);
+    color: var(--kit-color-accent);
+  }
+
+  .kit-callouts-figure:has(> [data-callout='1']:hover) [data-callout-part~='1'],
+  .kit-callouts-figure:has(> [data-callout='2']:hover) [data-callout-part~='2'],
+  .kit-callouts-figure:has(> [data-callout='3']:hover) [data-callout-part~='3'],
+  .kit-callouts-figure:has(> [data-callout='4']:hover) [data-callout-part~='4'],
+  .kit-callouts-figure:has(> [data-callout='5']:hover) [data-callout-part~='5'],
+  .kit-callouts-figure:has(> [data-callout='6']:hover) [data-callout-part~='6'],
+  .kit-callouts-figure:has(> [data-callout='7']:hover) [data-callout-part~='7'],
+  .kit-callouts-figure:has(> [data-callout='8']:hover) [data-callout-part~='8'],
+  .kit-callouts-figure:has(> [data-callout='9']:hover) [data-callout-part~='9'],
+  .kit-callouts-figure:has(> [data-callout='10']:hover)
+    [data-callout-part~='10'] {
+    outline-color: var(--kit-color-accent);
+  }
 }
 
 /* The numbered marker on the point. */
@@ -562,14 +599,16 @@
   .kit-callout::before {
     content: '';
     position: absolute;
-    top: 0;
+    top: calc(var(--kit-callouts-hit) * -1);
     right: 0;
     left: 0;
     width: auto;
-    height: var(--kit-size-hairline);
+    height: calc(var(--kit-size-hairline) + var(--kit-callouts-hit) * 2);
+    padding: var(--kit-callouts-hit) 0;
     border: none;
     border-radius: 0;
     background: var(--kit-callouts-line);
+    background-clip: content-box;
   }
 
   .kit-callout::after {
@@ -587,6 +626,12 @@
 
   .kit-callout[data-side='end']::after {
     left: 0;
+  }
+
+  @media (hover: hover) {
+    .kit-callout:hover::after {
+      background: var(--kit-color-accent);
+    }
   }
 
   .kit-callout-label {
