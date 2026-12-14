@@ -4706,6 +4706,52 @@
   }
 }
 
+/* ---------- Divider ---------- */
+
+/*
+ * `Divider`: a `sizes.hairline` line in the `border` color. Horizontal by default: as wide as its
+ * parent. `data-orientation="vertical"`: as high as its row. `data-inset="item-icon"`: the
+ * `marginLeft` that starts the line after the `icon` media of an `Item` (its `spacing.lg`
+ * padding, the media square and the `spacing.md` gap).
+ */
+.kit-divider {
+  flex: none;
+  align-self: stretch;
+  height: var(--kit-size-hairline);
+  background: var(--kit-color-border);
+}
+
+.kit-divider[data-orientation='vertical'] {
+  width: var(--kit-size-hairline);
+  height: auto;
+}
+
+.kit-divider[data-inset='item-icon'] {
+  margin-left: calc(
+    var(--kit-spacing-lg) + var(--kit-size-hit-target) - var(--kit-spacing-xs) +
+      var(--kit-spacing-md)
+  );
+}
+
+/*
+ * Top preview of the Divider page: two rows of a details list with a horizontal line between
+ * them, then two figures with a vertical line between them. The column is as wide as the
+ * content of a phone screen. The list and the figures have no gap: the lines touch the blocks
+ * they separate, and each list row has a `spacing.md` padding above and below.
+ */
+.kit-divider-demo {
+  width: 320px;
+}
+
+.kit-divider-demo-list,
+.kit-divider-demo-stats {
+  gap: 0;
+}
+
+.kit-divider-demo-row {
+  padding-block: var(--kit-spacing-md);
+}
+
 /* ---------- Tabs ---------- */
 
 /*

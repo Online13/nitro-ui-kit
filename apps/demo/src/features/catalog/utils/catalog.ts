@@ -119,6 +119,11 @@ export const catalog: readonly CatalogSection[] = [
         description: 'Header of a content section',
       },
       {
+        route: routes.DIVIDER,
+        title: 'Divider',
+        description: 'Line between two blocks',
+      },
+      {
         route: routes.TABS,
         title: 'Tabs',
         description: 'Bar of tabs and the selected panel',

@@ -1,0 +1,227 @@
+---
+title: Divider
+description: A thin line between two blocks of content, across a column or across a row.
+---
+
+<PhonePreview frame="none">
+  <div className="kit-body" data-align="center">
+    <div className="kit-stack kit-divider-demo" data-gap="xl">
+      <div className="kit-stack kit-divider-demo-list">
+        <div className="kit-row kit-divider-demo-row" data-justify="between">
+          <span className="kit-type-body">Publisher</span>
+          <span className="kit-type-body" data-text-color="secondary">
+            Chilton Books
+          </span>
+        </div>
+        <div className="kit-divider" />
+        <div className="kit-row kit-divider-demo-row" data-justify="between">
+          <span className="kit-type-body">Pages</span>
+          <span className="kit-type-body" data-text-color="secondary">
+            412
+          </span>
+        </div>
+      </div>
+      <div className="kit-row kit-divider-demo-stats">
+        <div className="kit-stack kit-grow" data-align="center">
+          <span className="kit-type-title">128</span>
+          <span className="kit-type-caption" data-text-color="secondary">
+            Books
+          </span>
+        </div>
+        <div className="kit-divider" data-orientation="vertical" />
+        <div className="kit-stack kit-grow" data-align="center">
+          <span className="kit-type-title">42</span>
+          <span className="kit-type-caption" data-text-color="secondary">
+            Authors
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+The line is `sizes.hairline` (1 point) thick, in the `border` color. It is a NitroUI `View`, with no press and no animation.
+
+A horizontal Divider is a line across a column: it takes the width of its parent. A vertical Divider is a line across a row: it takes the height of the row, which its other children set.
+
+The Divider has no space around it and no inset of its own. Set them with margins in `layout`: `marginVertical` for the space above and below a horizontal line, `marginLeft` for a line that starts after the media of an `Item`.
+
+## Installation
+
+```npm
+npx nitro-ui-kit add divider
+```
+
+Also copies: no other kit item.
+
+## Usage
+
+```tsx
+import { Divider } from '../components/ui/divider';
+```
+
+Between two blocks of a column:
+
+```tsx
+<View>
+  <Text>Above the line</Text>
+  <Divider />
+  <Text>Below the line</Text>
+</View>
+```
+
+Between two blocks of a row, with `orientation="vertical"`:
+
+```tsx
+<View layout={{ flexDirection: 'row' }}>
+  <Text>Before</Text>
+  <Divider orientation="vertical" />
+  <Text>After</Text>
+</View>
+```
+
+With space around the line, and with an inset:
+
+```tsx
+<Divider layout={{ marginVertical: spacing.lg }} />
+<Divider layout={{ marginLeft: spacing.xl }} />
+```
+
+## Use cases
+
+### Settings list
+
+Rows of a settings screen, one under the other, with a line between them. The line starts after the media, so the icons read as one column. The inset is the `Item` padding (`spacing.lg`), the `icon` media (`sizes.hitTarget - spacing.xs`) and the gap after it (`spacing.md`).
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Settings</span>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="icon">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+        </svg>
+      </span>
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">Notifications</span>
+    </div>
+  </div>
+  <div className="kit-divider" data-inset="item-icon" />
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="icon">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+        </svg>
+      </span>
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">Downloads</span>
+    </div>
+  </div>
+  <div className="kit-divider" data-inset="item-icon" />
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="icon">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14.4 6 14 4H5v17h2v-7h5.6l.4 2h7V6z" />
+        </svg>
+      </span>
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">Reading goal</span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+/** Inset of the line: the Item padding, the `icon` media and the gap after it. */
+const afterMedia = spacing.lg + (sizes.hitTarget - spacing.xs) + spacing.md;
+
+function SettingsList({ settings }: { settings: Setting[] }) {
+  return (
+    <View>
+      {settings.map((setting, index) => (
+        <Fragment key={setting.title}>
+          {index > 0 && <Divider layout={{ marginLeft: afterMedia }} />}
+          <Item onPress={setting.open}>
+            <ItemMedia variant="icon">
+              <Icon source={setting.icon} />
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>{setting.title}</ItemTitle>
+            </ItemContent>
+          </Item>
+        </Fragment>
+      ))}
+    </View>
+  );
+}
+```
+
+### Figures in a row
+
+A few figures side by side, at the top of a profile. A vertical line between them marks where one ends and the next starts, and takes the height of the row.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Profile</span>
+  </div>
+  <div className="kit-body">
+    <div className="kit-row kit-divider-demo-stats">
+      <div className="kit-stack kit-grow" data-align="center">
+        <span className="kit-type-title">128</span>
+        <span className="kit-type-caption" data-text-color="secondary">
+          Books
+        </span>
+      </div>
+      <div className="kit-divider" data-orientation="vertical" />
+      <div className="kit-stack kit-grow" data-align="center">
+        <span className="kit-type-title">42</span>
+        <span className="kit-type-caption" data-text-color="secondary">
+          Authors
+        </span>
+      </div>
+      <div className="kit-divider" data-orientation="vertical" />
+      <div className="kit-stack kit-grow" data-align="center">
+        <span className="kit-type-title">7</span>
+        <span className="kit-type-caption" data-text-color="secondary">
+          Lists
+        </span>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function ProfileFigures({ figures }: { figures: Figure[] }) {
+  return (
+    <View layout={{ flexDirection: 'row', paddingHorizontal: spacing.screen }}>
+      {figures.map((figure, index) => (
+        <Fragment key={figure.label}>
+          {index > 0 && <Divider orientation="vertical" />}
+          <View layout={{ flex: 1, alignItems: 'center' }}>
+            <Title>{figure.value}</Title>
+            <Text variant="caption">{figure.label}</Text>
+          </View>
+        </Fragment>
+      ))}
+    </View>
+  );
+}
+```
+
+## Props
+
+| Prop          | Type                         | Default        | Description                                                                                                  |
+| ------------- | ---------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------ |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | `horizontal`: a line across a column, as wide as its parent. `vertical`: a line across a row, as high as it. |
+| `layout`      | `ViewProps['layout']`        | None           | Merged over the layout of the line: its keys win. Margins set the space around the line and an inset.        |
+
+## Related
+
+- [Item](/docs/components/item)
+- [SectionHeader](/docs/components/section-header)
