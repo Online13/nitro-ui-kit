@@ -36,7 +36,7 @@ import { Button, ButtonText } from '../components/ui/button';
 
 - **You own it.** The components are TypeScript files in your app. To get a new variant or a different press feedback, you edit the file.
 - **No runtime package.** There is nothing to depend on or to upgrade. A change in the kit reaches your app only when you run `add` again for that component.
-- **Built on NitroUI.** Every component is React on NitroUI primitives: `View`, `Text`, `TextInput`, `Image`, gestures and animations. The kit has no native code of its own.
+- **Built on NitroUI.** Every component is React on NitroUI primitives: `View`, `Text`, `TextInput`, `Image`, gestures and animations. The files of the kit hold no native code. A component can depend on an npm package that has native code: the package is in the `dependencies` of its registry item, and `nitro-ui-kit add` installs it. `AppBar` depends on `nitro-ui-navigation` this way.
 - **Pieces that fit together.** The larger components are built from the smaller ones, and all of them read their colors, spacing, radius and type from one theme.
 
 [Why nitro-ui-kit](https://nitro-ui-kit.dev/docs/why-nitro-ui-kit) says more, and when the kit is not the right fit.
@@ -48,9 +48,9 @@ import { Button, ButtonText } from '../components/ui/button';
 | Text       | `base-text`, `text`, `title`                                                              |
 | Actions    | `pressable`, `button`, `icon-button`, `chip`, `chip-group`, `segmented-control`           |
 | Content    | `card`, `item`, `avatar`, `icon`, `section-header`, `divider`                             |
-| Navigation | `app-bar`                                                                                 |
+| Navigation | `app-bar`, `tabs`                                                                         |
 | Forms      | `input`, `field`, `switch`, `checkbox`, `radio`                                           |
-| Feedback   | `skeleton`, `empty-state`                                                                 |
+| Feedback   | `skeleton`, `spinner`, `state-view`                                                       |
 | Theme      | `theme`: colors in light and dark, typography, spacing, radius, sizes, opacity and motion |
 
 Every component has a page with its props and examples, under [Components](https://nitro-ui-kit.dev/docs/components). The tokens of the theme are under [Foundations](https://nitro-ui-kit.dev/docs/foundations).

@@ -14,11 +14,11 @@ import { AppBar, AppBarAction, AppBarBackButton } from '../lib/ui/app-bar';
 import { Button, ButtonIcon, ButtonText } from '../lib/ui/button';
 import { Chip } from '../lib/ui/chip';
 import {
-  EmptyState,
-  EmptyStateActions,
-  EmptyStateDescription,
-  EmptyStateTitle,
-} from '../lib/ui/empty-state';
+  StateView,
+  StateViewActions,
+  StateViewDescription,
+  StateViewTitle,
+} from '../lib/ui/state-view';
 import { Text } from '../lib/ui/text';
 import { Title } from '../lib/ui/title';
 import { firstPublishedLine } from '../utils/format';
@@ -80,21 +80,21 @@ export function BookDetailsScreen({
         </AppBarAction>
       </AppBar>
       {notFound ? (
-        <EmptyState layout={{ paddingBottom: insets.bottom }}>
-          <EmptyStateTitle>Book not found</EmptyStateTitle>
-          <EmptyStateDescription>
+        <StateView layout={{ paddingBottom: insets.bottom }}>
+          <StateViewTitle>Book not found</StateViewTitle>
+          <StateViewDescription>
             Open Library has no record of this book any more. It may have been
             merged with another one or removed.
-          </EmptyStateDescription>
-          <EmptyStateActions>
+          </StateViewDescription>
+          <StateViewActions>
             <Button
               onPress={() => navigation.goBack()}
               layout={{ paddingHorizontal: spacing.xl }}
             >
               <ButtonText>Go back</ButtonText>
             </Button>
-          </EmptyStateActions>
-        </EmptyState>
+          </StateViewActions>
+        </StateView>
       ) : (
         <ScrollView layout={{ flex: 1 }} contentInsetAdjustmentBehavior="never">
           <ScrollViewContent

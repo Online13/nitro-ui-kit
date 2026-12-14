@@ -123,6 +123,11 @@ export const catalog: readonly CatalogSection[] = [
         title: 'Divider',
         description: 'Line between two blocks',
       },
+      {
+        route: routes.TABS,
+        title: 'Tabs',
+        description: 'Bar of tabs and the selected panel',
+      },
     ],
   },
   {
@@ -134,9 +139,14 @@ export const catalog: readonly CatalogSection[] = [
         description: 'Loading placeholder',
       },
       {
-        route: routes.EMPTY_STATE,
-        title: 'EmptyState',
-        description: 'Empty or failed view',
+        route: routes.SPINNER,
+        title: 'Spinner',
+        description: 'Loading indicator',
+      },
+      {
+        route: routes.STATE_VIEW,
+        title: 'StateView',
+        description: 'Empty, failed or offline view',
       },
     ],
   },

@@ -3,12 +3,12 @@ import { icons } from '../../assets/icons';
 import { sizes, spacing } from '../../lib/theme/theme';
 import { Button, ButtonText } from '../../lib/ui/button';
 import {
-  EmptyState,
-  EmptyStateActions,
-  EmptyStateDescription,
-  EmptyStateMedia,
-  EmptyStateTitle,
-} from '../../lib/ui/empty-state';
+  StateView,
+  StateViewActions,
+  StateViewDescription,
+  StateViewMedia,
+  StateViewTitle,
+} from '../../lib/ui/state-view';
 import { Icon } from '../../lib/ui/icon';
 import { useRootNavigation } from '../../routes/hooks/useRootNavigation';
 import { routes } from '../../routes/route-names';
@@ -16,7 +16,7 @@ import { routes } from '../../routes/route-names';
 export interface NetworkErrorProps {
   /** Sends the failed request again, for example the `retry` of `useRequest` or `usePagedList`. */
   onRetry: () => void;
-  /** Merged into the `EmptyState` layout. It fills the free space by default. */
+  /** Merged into the `StateView` layout. It fills the free space by default. */
   layout?: ViewProps['layout'];
 }
 
@@ -28,16 +28,16 @@ export interface NetworkErrorProps {
 export function NetworkError({ onRetry, layout }: NetworkErrorProps) {
   const navigation = useRootNavigation();
   return (
-    <EmptyState layout={layout}>
-      <EmptyStateMedia layout={{ marginBottom: spacing.lg }}>
+    <StateView layout={layout}>
+      <StateViewMedia layout={{ marginBottom: spacing.lg }}>
         <Icon source={icons.noNetwork} size={sizes.iconLarge} />
-      </EmptyStateMedia>
-      <EmptyStateTitle>The catalog isn't responding</EmptyStateTitle>
-      <EmptyStateDescription>
+      </StateViewMedia>
+      <StateViewTitle>The catalog isn't responding</StateViewTitle>
+      <StateViewDescription>
         Open Library can't be reached right now. Check your connection, then try
         again.
-      </EmptyStateDescription>
-      <EmptyStateActions>
+      </StateViewDescription>
+      <StateViewActions>
         <Button onPress={onRetry} layout={{ paddingHorizontal: spacing.xl }}>
           <ButtonText>Try again</ButtonText>
         </Button>
@@ -50,7 +50,7 @@ export function NetworkError({ onRetry, layout }: NetworkErrorProps) {
         >
           <ButtonText>View my favorites</ButtonText>
         </Button>
-      </EmptyStateActions>
-    </EmptyState>
+      </StateViewActions>
+    </StateView>
   );
 }
