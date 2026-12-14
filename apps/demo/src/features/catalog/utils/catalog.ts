@@ -86,6 +86,11 @@ export const catalog: readonly CatalogSection[] = [
         title: 'Radio',
         description: 'One option of a single choice',
       },
+      {
+        route: routes.SLIDER,
+        title: 'Slider',
+        description: 'Number in a range, by dragging a thumb',
+      },
     ],
   },
   {

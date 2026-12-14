@@ -22,6 +22,7 @@ export const routes = {
   SWITCH: 'Switch',
   CHECKBOX: 'Checkbox',
   RADIO: 'Radio',
+  SLIDER: 'Slider',
   // Display
   ICON: 'Icon',
   AVATAR: 'Avatar',
