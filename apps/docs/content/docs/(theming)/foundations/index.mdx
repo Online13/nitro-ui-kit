@@ -41,7 +41,7 @@ interface ThemeColors {
   secondary: ColorValue;
   /** Text and icons on `secondary`. */
   onSecondary: ColorValue;
-  /** Quiet fills: Skeleton, Input field, pressed Item. */
+  /** Quiet fills: Skeleton, Avatar, SegmentedControl track, Input and Textarea fields, pressed Item. */
   muted: ColorValue;
   /** Text on `muted`, and secondary text and captions. */
   onMuted: ColorValue;
@@ -49,7 +49,7 @@ interface ThemeColors {
   accent: ColorValue;
   /** Text and icons on `accent`. */
   onAccent: ColorValue;
-  /** Destructive actions, Input error state. */
+  /** Destructive actions, error state of Input, Textarea and Checkbox. */
   destructive: ColorValue;
   /** Text and icons on `destructive`. */
   onDestructive: ColorValue;
@@ -58,7 +58,7 @@ interface ThemeColors {
 type Theme = ThemeColors;
 ```
 
-The other tokens (`typography`, `spacing`, `radius`, `sizes`, `opacity`, `motion`) are constants: they are the same in light and dark, and you import them directly. `opacity` has one key, `disabled` (`0.4`): the opacity of a disabled `Button` or `IconButton`.
+The other tokens (`typography`, `spacing`, `radius`, `sizes`, `opacity`, `motion`) are constants: they are the same in light and dark, and you import them directly. `opacity` has one key, `disabled` (`0.4`): the opacity of a disabled `Button`, `IconButton`, `Checkbox`, `Radio`, `Switch`, `Slider` or `TabsTrigger`.
 
 ## `light` and `dark`
 

@@ -68,7 +68,7 @@ export const colorTokens: ColorToken[] = [
     light: 'white',
     dark: 'black',
     usedBy:
-      '`BaseText` `inverse` color: selected `Chip` label. Close icon of a selected `Chip`.',
+      '`BaseText` `inverse` color: selected `Chip` label. Close icon of a selected `Chip`. Selected `SegmentedControl` segment.',
   },
   {
     name: 'surface',
@@ -76,7 +76,7 @@ export const colorTokens: ColorToken[] = [
     light: 'gray[50]',
     dark: 'gray[900]',
     usedBy:
-      '`Input` `variant="outline"` fill. `Chip` `variant="filled"` background when not selected. App screens.',
+      '`Input` and `Textarea` `variant="outline"` fill. `Chip` `variant="filled"` background when not selected. App screens.',
   },
   {
     name: 'text',
@@ -84,7 +84,7 @@ export const colorTokens: ColorToken[] = [
     light: 'black',
     dark: 'white',
     usedBy:
-      '`BaseText` `primary` color: `Title`, `Text`, `ItemTitle`, unselected `Chip` label. `Icon` default color. Selected `Chip` background and border. Close icon of an unselected `Chip`.',
+      '`BaseText` `primary` color: `Title`, `Text`, `ItemTitle`, `CardTitle`, `FieldLabel`, unselected `Chip` label, `SegmentedControl` label, selected `TabsTrigger` label, `Avatar` fallback, value of an `Input` with `onPress`. `Icon` and `Spinner` default color. Selected `Chip` background and border. Close icon of an unselected `Chip`.',
   },
   {
     name: 'border',
@@ -92,7 +92,7 @@ export const colorTokens: ColorToken[] = [
     light: 'gray[200]',
     dark: 'gray[800]',
     usedBy:
-      'Unselected `Chip` border. `Input` `variant="outline"` border without an error. `ItemGroup` border and separators.',
+      'Unselected `Chip` border. `Input` and `Textarea` `variant="outline"` border without an error. `ItemGroup` border and separators. `Divider`. Unchecked `Checkbox` border without `invalid`. Unselected `Radio` border. `Switch` track when off. `Slider` rail. `TabsList` hairline.',
   },
   {
     name: 'primary',
@@ -100,14 +100,15 @@ export const colorTokens: ColorToken[] = [
     light: 'gray[900]',
     dark: 'white',
     usedBy:
-      '`Button` `color="primary"`: `fill` background, `contained` border and content, `ghost` and `link` content.',
+      '`Button` `color="primary"`: `fill` background, `contained` border and content, `ghost` and `link` content. Checked `Checkbox` box. Selected `Radio` border and dot. `Switch` track when on. `Slider` fill and thumb ring. `TabsList` line under the selected tab.',
   },
   {
     name: 'onPrimary',
     role: 'Text and icons on `primary`.',
     light: 'white',
     dark: 'black',
-    usedBy: '`Button` `fill` `primary` content. `BaseText` `onPrimary` color.',
+    usedBy:
+      '`Button` `fill` `primary` content. `BaseText` `onPrimary` color. `Checkbox` check mark. `Switch` thumb. `Slider` thumb.',
   },
   {
     name: 'secondary',
@@ -130,7 +131,7 @@ export const colorTokens: ColorToken[] = [
     light: 'gray[100]',
     dark: 'gray[850]',
     usedBy:
-      '`Skeleton`. `Input` `variant="filled"` field, and its border without an error. Pressed `Item`. `ItemMedia` `variant="icon"`.',
+      '`Skeleton`. `Avatar` circle. `SegmentedControl` track. `Input` and `Textarea` `variant="filled"` field, and its border without an error. Pressed `Item`. `ItemMedia` `variant="icon"`.',
   },
   {
     name: 'onMuted',
@@ -138,7 +139,7 @@ export const colorTokens: ColorToken[] = [
     light: 'gray[700]',
     dark: 'gray[500]',
     usedBy:
-      '`BaseText` `secondary` color: `Text` `secondary` and `caption`, `ItemDescription`.',
+      '`BaseText` `secondary` color: `Text` `secondary` and `caption`, `ItemDescription`, `CardDescription`, `FieldDescription`, `SectionHeaderDescription`, `StateViewDescription`, unselected `TabsTrigger` label, placeholder of an `Input` with `onPress`.',
   },
   {
     name: 'accent',
@@ -161,7 +162,7 @@ export const colorTokens: ColorToken[] = [
     light: 'red[500]',
     dark: 'red[400]',
     usedBy:
-      '`Button` `color="destructive"`: `fill` background, `contained` border and content, `ghost` and `link` content. `Input` error border and message. `BaseText` `destructive` color: `FieldError`.',
+      '`Button` `color="destructive"`: `fill` background, `contained` border and content, `ghost` and `link` content. `Input` and `Textarea` error border and message. `Checkbox` border with `invalid`. `BaseText` `destructive` color: `FieldError`.',
   },
   {
     name: 'onDestructive',
@@ -241,7 +242,7 @@ export const sizes = {
 };
 
 export const opacity = {
-  /** Disabled controls: Button, IconButton. */
+  /** Disabled controls: Button, IconButton, Checkbox, Radio, Switch, Slider, TabsTrigger. */
   disabled: 0.4,
 };
 
@@ -249,6 +250,7 @@ export const opacity = {
 export const motion = {
   press: 0.15,
   pressScale: 0.95,
+  pressOpacity: 0.5,
   pulse: 0.8,
   pulseOpacity: 0.5,
 };

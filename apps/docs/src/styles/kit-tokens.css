@@ -13,6 +13,16 @@
   transform: scale(var(--kit-press-scale));
 }
 
+/* Press opacity: dim to `pressOpacity` in `press` seconds, ease-out, as a `Pressable` with `pressOpacity` does. */
+.kit-motion-press-opacity {
+  cursor: pointer;
+  transition: opacity var(--kit-press) ease-out;
+}
+
+.kit-motion-press-opacity:active {
+  opacity: var(--kit-press-opacity);
+}
+
 /* Pulse: the opacity goes from 1 to `pulseOpacity` and back, `pulse` seconds each way, as `Skeleton` does. */
 .kit-motion-pulse {
   animation: kit-pulse var(--kit-pulse) ease-in-out infinite alternate;

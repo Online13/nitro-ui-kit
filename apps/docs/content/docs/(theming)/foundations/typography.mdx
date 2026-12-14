@@ -62,14 +62,14 @@ const style = typography.heading;
 
 ## Used by
 
-| Variant      | Components                                                                                                       |
-| ------------ | ---------------------------------------------------------------------------------------------------------------- |
-| `largeTitle` | `Title` `size="large"`.                                                                                          |
-| `title`      | `Title` `size="medium"`.                                                                                         |
-| `heading`    | `Title` `size="small"`, the default, and so `AppBarTitle` by default.                                            |
-| `body`       | `Text` `variant="body"`, the default.                                                                            |
-| `bodyStrong` | `Text` `variant="strong"`: `Chip` label, `ItemTitle`. `ButtonText` size and line height, with weight `semibold`. |
-| `secondary`  | `Text` `variant="secondary"`: `ItemDescription`, `FieldLabel`.                                                   |
-| `caption`    | `Text` `variant="caption"`: `FieldDescription`, `FieldError`, `Input` and `Textarea` error message.              |
+| Variant      | Components                                                                                                                                                                                                  |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `largeTitle` | `Title` `size="large"`.                                                                                                                                                                                     |
+| `title`      | `Title` `size="medium"`. `Avatar` `large` fallback.                                                                                                                                                         |
+| `heading`    | `Title` `size="small"`, the default: `AppBarTitle` by default, `SectionHeaderTitle`, `StateViewTitle`.                                                                                                      |
+| `body`       | `Text` `variant="body"`, the default: value and placeholder of an `Input` with `onPress`.                                                                                                                   |
+| `bodyStrong` | `Text` `variant="strong"`: `Chip` label, `ItemTitle`, `CardTitle`, `SegmentedControl` label, `TabsTrigger` label. `ButtonText` and `Avatar` `normal` fallback size and line height, with weight `semibold`. |
+| `secondary`  | `Text` `variant="secondary"`: `ItemDescription`, `CardDescription`, `StateViewDescription`, `FieldLabel`.                                                                                                   |
+| `caption`    | `Text` `variant="caption"`: `SectionHeaderDescription`, `FieldDescription`, `FieldError`, `Input` and `Textarea` error message.                                                                             |
 
 `Title` and `Text` are built on `BaseText`, which reads the variant.

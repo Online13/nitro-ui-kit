@@ -22,7 +22,7 @@ export interface ThemeColors {
   secondary: ColorValue;
   /** Text and icons on `secondary`. */
   onSecondary: ColorValue;
-  /** Quiet fills: Skeleton, Input field, pressed Item. */
+  /** Quiet fills: Skeleton, Avatar, SegmentedControl track, Input and Textarea fields, pressed Item. */
   muted: ColorValue;
   /** Text on `muted`, and secondary text and captions. */
   onMuted: ColorValue;
@@ -30,7 +30,7 @@ export interface ThemeColors {
   accent: ColorValue;
   /** Text and icons on `accent`. */
   onAccent: ColorValue;
-  /** Destructive actions, Input error state. */
+  /** Destructive actions, error state of Input, Textarea and Checkbox. */
   destructive: ColorValue;
   /** Text and icons on `destructive`. */
   onDestructive: ColorValue;
@@ -159,7 +159,7 @@ export const radius = {
   /** A circle for a square of `size`. */
   full: (size: number) => size / 2,
   /**
-   * Corners of the controls: Button, Chip, Input, SegmentedControl. Gets the height of the control.
+   * Corners of the controls: Button, Chip, Input, Textarea, SegmentedControl. Gets the height of the control.
    * Return `height / 2` to make every control a pill.
    */
   control: (_height: number): number => 12,
@@ -177,7 +177,7 @@ export const sizes = {
 };
 
 export const opacity = {
-  /** Disabled controls: Button, IconButton. */
+  /** Disabled controls: Button, IconButton, Checkbox, Radio, Switch, Slider, TabsTrigger. */
   disabled: 0.4,
 };
 
@@ -188,7 +188,7 @@ export const motion = {
   pressScale: 0.95,
   /** Opacity of a `Pressable` with `pressOpacity`, while pressed. */
   pressOpacity: 0.5,
-  /** Skeleton pulse, in seconds. */
+  /** Skeleton pulse, and one Spinner turn, in seconds. */
   pulse: 0.8,
   /** Skeleton dimmed opacity. */
   pulseOpacity: 0.5,

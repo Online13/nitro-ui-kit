@@ -226,7 +226,8 @@ export function SizesScale() {
 
 /**
  * The press and pulse animations, in CSS with the token values: a square that scales to
- * `pressScale` while pressed, and a square whose opacity goes to `pulseOpacity` and back.
+ * `pressScale` while pressed, a square that dims to `pressOpacity` while pressed, and a square
+ * whose opacity goes to `pulseOpacity` and back.
  */
 export function MotionPreview() {
   if (asMarkdown())
@@ -235,6 +236,7 @@ export function MotionPreview() {
       [
         ['`press`', `${motion.press} s`],
         ['`pressScale`', String(motion.pressScale)],
+        ['`pressOpacity`', String(motion.pressOpacity)],
         ['`pulse`', `${motion.pulse} s`],
         ['`pulseOpacity`', String(motion.pulseOpacity)],
       ],
@@ -242,7 +244,7 @@ export function MotionPreview() {
 
   return (
     <Frame>
-      <div className="grid gap-6 p-4 sm:grid-cols-2">
+      <div className="grid gap-6 p-4 sm:grid-cols-3">
         <div className="flex flex-col items-center gap-3">
           <button
             type="button"
@@ -258,6 +260,23 @@ export function MotionPreview() {
           <Label>press · pressScale</Label>
           <Value>
             {motion.press} s · {motion.pressScale}, press and hold
+          </Value>
+        </div>
+        <div className="flex flex-col items-center gap-3">
+          <button
+            type="button"
+            className="kit-motion-press-opacity size-20 rounded-lg bg-fd-primary"
+            style={
+              {
+                '--kit-press': `${motion.press}s`,
+                '--kit-press-opacity': motion.pressOpacity,
+              } as CSSProperties
+            }
+            aria-label="Press to see the press opacity"
+          />
+          <Label>press · pressOpacity</Label>
+          <Value>
+            {motion.press} s · {motion.pressOpacity}, press and hold
           </Value>
         </div>
         <div className="flex flex-col items-center gap-3">
