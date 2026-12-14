@@ -1306,8 +1306,7 @@
  * `Button`: `data-variant` (`fill` by default, `contained`, `ghost`, `link`), `data-color`
  * (`primary` by default, `secondary`, `destructive`, `accent`), `data-size` (`normal` by default,
  * `small`, `big`) and `data-disabled`. The label is a plain `span`. Icons are `kit-icon`, in the
- * content color and the icon size of the button size. `kit-button-spinner` holds three `span`
- * dots. Corners are `radius.control(height)`, which the kit returns as one value for every height.
+ * content color and the icon size of the button size. `ButtonSpinner` is a `kit-spinner`. Corners are `radius.control(height)`, which the kit returns as one value for every height.
  */
 .kit-button {
   --kit-button-main: var(--kit-color-primary);
@@ -1403,47 +1402,10 @@
   color: inherit;
 }
 
-/* Three dots as wide as the icon, each a quarter of it. They pulse in turn over `motion.pulse`. */
-.kit-button-spinner {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: space-between;
-  width: var(--kit-button-icon);
-  height: var(--kit-button-icon);
-}
-
-.kit-button-spinner > span {
-  width: calc(var(--kit-button-icon) / 4);
-  height: calc(var(--kit-button-icon) / 4);
-  border-radius: 50%;
-  background: currentColor;
-  opacity: var(--kit-motion-pulse-opacity);
-  animation: kit-button-dot calc(var(--kit-motion-pulse) * 1s) ease-in-out
-    infinite;
-}
-.kit-button-spinner > span:nth-child(2) {
-  animation-delay: calc(var(--kit-motion-pulse) * 1s / 3);
-}
-.kit-button-spinner > span:nth-child(3) {
-  animation-delay: calc(var(--kit-motion-pulse) * 2s / 3);
-}
-
-@keyframes kit-button-dot {
-  0%,
-  66.7%,
-  100% {
-    opacity: var(--kit-motion-pulse-opacity);
-  }
-  33.3% {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .kit-button-spinner > span {
-    animation: none;
-  }
+/* `ButtonSpinner` is a `kit-spinner` at the icon size, in the content color. */
+.kit-button .kit-spinner {
+  --kit-spinner-size: var(--kit-button-icon);
+  color: inherit;
 }
 
 /*
@@ -1453,8 +1415,8 @@
  * indicator. `kit-button-demo-swap` stacks the two states of the first button, `data-demo-state`
  * `idle` and `loading`, in one cell, and shows one at a time.
  *
- * The loop lasts 6.4 seconds, 8 `motion.pulse`, so the spinner starts each loop on its first
- * dot. In seconds: the indicator fades in (0.32 to 0.64), glides onto the first button (to
+ * The loop lasts 6.4 seconds, 8 `motion.pulse`, so the spinner ends each loop on a full
+ * turn. In seconds: the indicator fades in (0.32 to 0.64), glides onto the first button (to
  * 1.22), presses (1.28), releases (1.6), and glides aside. The loading state shows from the
  * release to 3.2. The indicator glides onto the second button (3.36 to 3.94), presses (4),
  * releases (4.32) and fades out (4.64 to 5.12). A press scales the button to
@@ -1659,14 +1621,14 @@
  * `ButtonText` is named in the `ghost` button, alone on its row, where its line crosses no other
  * part. The buttons are centered, so the start of a part depends on the width of the text: it is
  * read with anchor positioning, and the callout ends a `spacing.xs` before the icon and the text,
- * and a `spacing.sm` before the spinner, whose dots have no margin around them. The heights
+ * and a `spacing.sm` before the spinner, whose arc has no margin around it. The heights
  * are the middle of the two rows, `sizes.hitTarget` high, with a `spacing.md` gap. Where anchor
  * positioning is not supported, the callouts are hidden.
  */
 .kit-button-callouts [data-demo-state='idle'] > .kit-icon {
   anchor-name: --kit-button-callouts-icon;
 }
-.kit-button-callouts [data-demo-state='loading'] > .kit-button-spinner {
+.kit-button-callouts [data-demo-state='loading'] > .kit-spinner {
   anchor-name: --kit-button-callouts-spinner;
 }
 .kit-button-callouts .kit-button[data-variant='ghost'] {
@@ -4683,6 +4645,63 @@
   .kit-radio-demo > .kit-radio,
   .kit-radio-demo .kit-radio-circle,
   .kit-radio-demo .kit-radio-dot {
+    animation: none;
+  }
+}
+
+/* ---------- Spinner ---------- */
+
+/*
+ * `Spinner`: half a ring of `--kit-spinner-size` (`size`, `sizes.icon` by default), with a stroke
+ * of an eighth of it. It is `currentColor`, `text` by default: set the color with
+ * `data-text-color`. It makes one turn every `motion.pulse`, at a constant speed.
+ */
+.kit-spinner {
+  --kit-spinner-size: var(--kit-size-icon);
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--kit-spinner-size);
+  height: var(--kit-spinner-size);
+  border: calc(var(--kit-spinner-size) / 8) solid currentColor;
+  border-top-color: transparent;
+  border-right-color: transparent;
+  border-radius: 50%;
+  color: var(--kit-color-text);
+  /* The two colored sides are the bottom and the left: 45 degrees puts the arc on the left half. */
+  rotate: 45deg;
+  animation: kit-spinner-turn calc(var(--kit-motion-pulse) * 1s) linear infinite;
+}
+
+@keyframes kit-spinner-turn {
+  to {
+    rotate: 405deg;
+  }
+}
+
+/* `size`, in points, for the sizes the page shows. */
+.kit-spinner[data-size='16'] {
+  --kit-spinner-size: 16px;
+}
+.kit-spinner[data-size='32'] {
+  --kit-spinner-size: 32px;
+}
+.kit-spinner[data-size='48'] {
+  --kit-spinner-size: 48px;
+}
+
+/* The footer of a list that loads its next page: `paddingVertical: spacing.lg`. */
+.kit-spinner-footer {
+  padding: var(--kit-spacing-lg) 0;
+}
+
+/* A screen that waits for its first data: the Spinner in the middle of the space left. */
+.kit-spinner-screen {
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-spinner > span {
     animation: none;
   }
 }

@@ -1,6 +1,15 @@
-# nitro-ui-kit
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.svg" />
+    <img src=".github/assets/logo-light.svg" alt="nitro-ui-kit logo" width="96" height="96" />
+  </picture>
+</p>
 
-[![npm](https://img.shields.io/npm/v/nitro-ui-kit)](https://www.npmjs.com/package/nitro-ui-kit)
+<h1 align="center">nitro-ui-kit</h1>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/nitro-ui-kit"><img src="https://img.shields.io/npm/v/nitro-ui-kit" alt="npm" /></a>
+</p>
 
 Components and a theme for [NitroUI](https://nitro-ui.com) apps. You don't install them as a package: the `nitro-ui-kit` CLI copies their source code into your app, the way shadcn/ui does, and your app owns that code.
 
@@ -46,7 +55,7 @@ import { Button, ButtonText } from '../components/ui/button';
 | Content    | `card`, `item`, `avatar`, `icon`, `section-header`                                        |
 | Navigation | `app-bar`, `tabs`                                                                         |
 | Forms      | `input`, `field`, `switch`, `checkbox`, `radio`                                           |
-| Feedback   | `skeleton`, `state-view`                                                                  |
+| Feedback   | `skeleton`, `spinner`, `state-view`                                                       |
 | Theme      | `theme`: colors in light and dark, typography, spacing, radius, sizes, opacity and motion |
 
 The props and examples of each component are under [Components](https://nitro-ui-kit.dev/docs/components). The tokens of the theme are under [Foundations](https://nitro-ui-kit.dev/docs/foundations). To serve your own items, see [Registry](https://nitro-ui-kit.dev/docs/registry).

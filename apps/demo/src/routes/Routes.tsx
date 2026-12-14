@@ -18,6 +18,7 @@ import { RadioScreen } from '../screens/RadioScreen';
 import { SectionHeaderScreen } from '../screens/SectionHeaderScreen';
 import { SegmentedControlScreen } from '../screens/SegmentedControlScreen';
 import { SkeletonScreen } from '../screens/SkeletonScreen';
+import { SpinnerScreen } from '../screens/SpinnerScreen';
 import { StateViewScreen } from '../screens/StateViewScreen';
 import { SwitchScreen } from '../screens/SwitchScreen';
 import { TabsScreen } from '../screens/TabsScreen';
@@ -73,6 +74,7 @@ export function Routes() {
         <Stack.Screen name={routes.TABS} component={TabsScreen} />
         {/* Feedback */}
         <Stack.Screen name={routes.SKELETON} component={SkeletonScreen} />
+        <Stack.Screen name={routes.SPINNER} component={SpinnerScreen} />
         <Stack.Screen name={routes.STATE_VIEW} component={StateViewScreen} />
       </Stack.Navigator>
     </NavigationContainer>
