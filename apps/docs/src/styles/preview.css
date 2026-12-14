@@ -3001,9 +3001,13 @@
  * (2.28), releases (2.52) and fades out (2.68 to 3.12). A press scales the card to
  * `motion.pressScale` in `motion.press` (0.15, 3.75% of the loop), ease-out, and back.
  */
+.kit-card-demo,
+.kit-card-callouts {
+  --kit-card-demo-width: 104px;
+}
+
 .kit-card-demo {
   --kit-card-demo-loop: 4s;
-  --kit-card-demo-width: 104px;
   /* Indicator points, from the box: the centers of the two media. */
   --kit-card-demo-column-1: calc(var(--kit-card-demo-width) / 2);
   --kit-card-demo-column-2: calc(
@@ -3112,6 +3116,56 @@
   .kit-card-demo [data-demo-press] {
     animation: none;
   }
+}
+
+/*
+ * Callouts of the top preview. The first card is named on its start side: the media at its
+ * middle, the title and the description a `spacing.xs` before their text, as the card has no
+ * padding. The overlay of the second card is named on its end side, on the end edge of its small
+ * `IconButton` (`sizes.hitTarget - spacing.md`), a `spacing.sm` from the corner of the media.
+ * The points are read from the box: the media is 1.5 times the card width (2:3), then a
+ * `spacing.sm` gap, the title line, a `spacing.xxs` gap and the description line.
+ * `CardContent`, a column with no box of its own, has no callout.
+ *
+ * The indicator taps the two media at their middle and rests right of the second card, above the
+ * overlay: it crosses no line and no legend.
+ */
+.kit-card-callouts {
+  --kit-card-callouts-media: calc(var(--kit-card-demo-width) * 1.5);
+  --kit-card-callouts-title: calc(
+    var(--kit-card-callouts-media) + var(--kit-spacing-sm)
+  );
+}
+
+.kit-card-callouts > [data-callout='3'],
+.kit-card-callouts > [data-callout='4'] {
+  --kit-callout-x: calc(var(--kit-spacing-xs) * -1);
+}
+
+.kit-card-callouts > [data-callout='1'] {
+  --kit-callout-x: 0px;
+  --kit-callout-y: calc(var(--kit-card-callouts-media) / 2);
+}
+
+.kit-card-callouts > [data-callout='2'] {
+  --kit-callout-x: calc(100% - var(--kit-spacing-sm));
+  --kit-callout-y: calc(
+    var(--kit-card-callouts-media) - var(--kit-spacing-sm) -
+      (var(--kit-size-hit-target) - var(--kit-spacing-md)) / 2
+  );
+}
+
+.kit-card-callouts > [data-callout='3'] {
+  --kit-callout-y: calc(
+    var(--kit-card-callouts-title) + var(--kit-type-body-strong-line) / 2
+  );
+}
+
+.kit-card-callouts > [data-callout='4'] {
+  --kit-callout-y: calc(
+    var(--kit-card-callouts-title) + var(--kit-type-body-strong-line) +
+      var(--kit-spacing-xxs) + var(--kit-type-secondary-line) / 2
+  );
 }
 
 /* ---------- EmptyState ---------- */

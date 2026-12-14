@@ -4,64 +4,78 @@ description: A vertical tile for a collection item, with a media area, an option
 ---
 
 <PhonePreview frame="none">
-  <div className="kit-body" data-align="center">
-    <div className="kit-touch-area kit-card-demo">
-      <div className="kit-card" data-pressable data-demo-press="1">
-        <div className="kit-card-media" data-ratio="2:3" data-radius="sm">
-          <img
-            className="kit-card-image"
-            src="/covers/treasure-island.jpg"
-            alt=""
-          />
-          <div className="kit-card-overlay">
+  <div className="kit-callouts">
+    <div className="kit-callouts-figure kit-card-callouts" data-markers="sides">
+      <div className="kit-touch-area kit-card-demo">
+        <div className="kit-card" data-pressable data-demo-press="1">
+          <div className="kit-card-media" data-ratio="2:3">
+            <img
+              className="kit-card-image"
+              src="/covers/jungle-book.jpg"
+              alt=""
+            />
+          </div>
+          <div className="kit-card-content">
+            <span className="kit-type-body-strong" data-lines="1">
+              The Jungle Book
+            </span>
             <span
-              className="kit-icon-button"
-              data-size="small"
-              data-background="surface"
+              className="kit-type-secondary"
+              data-text-color="secondary"
+              data-lines="1"
             >
-              <span className="kit-icon">
-                <svg viewBox="0 0 24 24">
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-                </svg>
-              </span>
+              Rudyard Kipling
             </span>
           </div>
         </div>
-        <div className="kit-card-content">
-          <span className="kit-type-body-strong" data-lines="1">
-            Treasure Island
-          </span>
-          <span
-            className="kit-type-secondary"
-            data-text-color="secondary"
-            data-lines="1"
-          >
-            Robert Louis Stevenson
-          </span>
+        <div className="kit-card" data-pressable data-demo-press="2">
+          <div className="kit-card-media" data-ratio="2:3" data-radius="sm">
+            <img
+              className="kit-card-image"
+              src="/covers/treasure-island.jpg"
+              alt=""
+            />
+            <div className="kit-card-overlay">
+              <span
+                className="kit-icon-button"
+                data-size="small"
+                data-background="surface"
+              >
+                <span className="kit-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                  </svg>
+                </span>
+              </span>
+            </div>
+          </div>
+          <div className="kit-card-content">
+            <span className="kit-type-body-strong" data-lines="1">
+              Treasure Island
+            </span>
+            <span
+              className="kit-type-secondary"
+              data-text-color="secondary"
+              data-lines="1"
+            >
+              Robert Louis Stevenson
+            </span>
+          </div>
         </div>
+        <span className="kit-touch" aria-hidden="true" />
       </div>
-      <div className="kit-card" data-pressable data-demo-press="2">
-        <div className="kit-card-media" data-ratio="2:3">
-          <img
-            className="kit-card-image"
-            src="/covers/jungle-book.jpg"
-            alt=""
-          />
-        </div>
-        <div className="kit-card-content">
-          <span className="kit-type-body-strong" data-lines="1">
-            The Jungle Book
-          </span>
-          <span
-            className="kit-type-secondary"
-            data-text-color="secondary"
-            data-lines="1"
-          >
-            Rudyard Kipling
-          </span>
-        </div>
-      </div>
-      <span className="kit-touch" aria-hidden="true" />
+      <span className="kit-callout" data-callout="1" data-side="start">
+        <span className="kit-callout-label">CardMedia</span>
+      </span>
+      <span className="kit-callout" data-callout="2" data-side="end">
+        <span className="kit-callout-label">CardOverlay</span>
+      </span>
+      <span className="kit-callout" data-callout="3" data-side="start">
+        <span className="kit-callout-label">CardTitle</span>
+      </span>
+      <span className="kit-callout" data-callout="4" data-side="start">
+        <span className="kit-callout-label">CardDescription</span>
+      </span>
     </div>
   </div>
 </PhonePreview>
