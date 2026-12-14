@@ -1991,6 +1991,34 @@
   }
 }
 
+/*
+ * Callouts of the top preview. The back button and the action of the first bar are named on the
+ * edges of their `IconButton` square, a `spacing.md` from the ends of the bar, at the middle of
+ * its `sizes.hitTarget`. The title is named on the second bar, where it starts after the padding:
+ * the first bar centers its title, so the start of its text is not known. As in the Field
+ * preview, the point is in the middle of the padding before the text.
+ *
+ * The indicator taps the middle of the back button and of the second action, and moves over the
+ * bars: it crosses no line and no legend, and no dot (the nearest, on the back button, is a
+ * `spacing.xs` and more from its edge).
+ */
+.kit-app-bar-callouts > [data-callout='1'] {
+  --kit-callout-x: var(--kit-spacing-md);
+  --kit-callout-y: calc(var(--kit-size-hit-target) / 2);
+}
+
+.kit-app-bar-callouts > [data-callout='2'] {
+  --kit-callout-x: calc(100% - var(--kit-spacing-md));
+  --kit-callout-y: calc(var(--kit-size-hit-target) / 2);
+}
+
+.kit-app-bar-callouts > [data-callout='3'] {
+  --kit-callout-x: calc(var(--kit-spacing-md) / 2);
+  --kit-callout-y: calc(
+    var(--kit-size-hit-target) * 1.5 + var(--kit-spacing-xl)
+  );
+}
+
 /* ---------- Chip ---------- */
 
 /*
