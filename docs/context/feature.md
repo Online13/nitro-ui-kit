@@ -54,7 +54,7 @@ Each component ships with a page in `apps/docs` and a screen in `apps/demo`. A c
 | Get Started | `(get-started)` | Introduction, Why, Getting started, Roadmap, CLI section (`cli`, `configuration`)          |
 | Components  | `(components)`  | Introduction, one page per component, under `/docs/components`                             |
 | Theming     | `(theming)`     | Foundations, Colors, Typography, Spacing, Radius, Sizes, Motion, under `/docs/foundations` |
-| Agent       | `agent`         | Shown with a "Soon" tag, not clickable                                                     |
+| Agent       | `agent`         | Coding agents: the `AGENTS.md` block, the text version of the docs, the commands that read |
 
 - Install guide (`init`, `add`).
 - Component page template: preview, install command, usage, props, related.

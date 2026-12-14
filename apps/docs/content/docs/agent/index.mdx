@@ -1,6 +1,97 @@
 ---
-title: Agent
-description: Placeholder page.
+title: Coding agents
+description: What the kit gives to a coding agent that works in your app, and how to set it up.
 ---
 
-This page is a placeholder. Its content is not written yet.
+A coding agent, such as Claude Code, Cursor or Codex, can add kit components to your app and build screens with them. The kit gives it three things: instructions in your app, docs it can read as text, and commands that look before they write.
+
+## The kit is in alpha
+
+nitro-ui-kit is in alpha, like NitroUI. The components, the CLI and the registry format change between releases. What a model remembers of the kit, or of NitroUI, can be out of date, or come from React Native, which is not the same thing.
+
+So an agent must read before it writes, and the two things it reads are always up to date:
+
+- **The code in your app.** A kit component is a source file of your app. That file is the reference for its props and its parts, whatever the kit has become since.
+- **The docs of this site**, which describe the current release.
+
+## Instructions in your app
+
+`nitro-ui-kit init` writes a block of instructions in the `AGENTS.md` of your app, the file coding agents read when they start. It asks first, and writes it without a question with `--yes`.
+
+```npm
+npx nitro-ui-kit init
+```
+
+The block has the folders of your config. With the default folders:
+
+```md title="AGENTS.md"
+<!-- nitro-ui-kit:start -->
+
+## nitro-ui-kit
+
+This app uses [nitro-ui-kit](https://nitro-ui-kit.dev), a component kit for NitroUI. The kit is in alpha, like NitroUI: its components, its CLI and its registry format change between releases. Do not write kit or NitroUI code from memory.
+
+- **Read the code first.** The kit components are source files of this app, in `src/components/ui`. Read the file of a component before you use it: it is the reference for its props and its parts. A subfolder holds the components of another registry.
+- **See what is in the app.** Run `npx nitro-ui-kit info --json`: the registries of the app, the components each one offers, and which are installed.
+- **Read the docs for the rest.** The index is https://nitro-ui-kit.dev/llms.txt. Each page has a markdown version, for example https://nitro-ui-kit.dev/docs/components/button.md.
+- **Add a component with the CLI.** Run `npx nitro-ui-kit add <name>`. Do not write a kit component by hand, and do not copy one from another project. `info` lists the components.
+- **Look before you overwrite.** `add` with `--yes` overwrites a component that is already in the app, and the changes this app made to it. Run `npx nitro-ui-kit add <name> --diff` first: it shows the lines that would change, and writes nothing.
+- **Style with the theme tokens.** Colors, spacing, radius, typography and sizes come from `src/theme/theme.ts`. Do not write a color or a size as a literal value.
+- **This is NitroUI, not React Native.** Use the NitroUI primitives and the kit components. A React Native API or package does not work here unless the NitroUI docs say so.
+- **Assemble components from their parts.** A kit component is built from parts you arrange, such as `Button` with `ButtonText`. Look at the parts the file exports before you add a prop.
+
+The folders are in `nitro-ui-kit.config.json`. `nitro-ui-kit init` writes this block and updates it: change the text outside the markers, not inside.
+
+<!-- nitro-ui-kit:end -->
+```
+
+- `init` never replaces an `AGENTS.md` you have. It adds the block at the end, or replaces what is between the two markers.
+- Write your own instructions outside the markers: `init` rewrites what is inside.
+- Run `init` again to update the block, after an update of the CLI or a change of the folders.
+- To refuse the block, answer No or pass `--no-agents`.
+
+Claude Code reads `CLAUDE.md`, not `AGENTS.md`. When your app has a `CLAUDE.md` that does not name `AGENTS.md`, `init` adds a line that imports it, so the instructions stay in one file. See [Instructions for coding agents](/docs/cli#instructions-for-coding-agents) for every case.
+
+## Docs an agent can read
+
+Every page of this site has a text version. An agent reads them in place of the HTML pages.
+
+| Address                                                  | What it has                                                                                          |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `https://nitro-ui-kit.dev/llms.txt`                      | The index: every page, with one line on what it covers. Start here.                                  |
+| `https://nitro-ui-kit.dev/docs/components/button.md`     | One page as Markdown: add `.md` to the address of any docs page.                                     |
+| `https://nitro-ui-kit.dev/llms-full.txt`                 | Every page in one file.                                                                              |
+| `https://nitro-ui-kit.dev/docs/components/llms-full.txt` | Every page of one tab: `docs`, `docs/components`, `docs/foundations`, `docs/registry`, `docs/agent`. |
+
+`llms.txt` starts with the alpha notice. The block in `AGENTS.md` points to it.
+
+## Commands that look before they write
+
+Four commands read your app and the registries, and change no file. An agent runs them to know, in place of guessing.
+
+| Command                                                  | What it answers                                                                                        |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| [`info --json`](/docs/cli#info)                          | What is in this app: its folders, its registries, the components each one offers, which are installed. |
+| [`add <name> --dry-run`](/docs/cli#--dry-run-and---diff) | What would `add` do: the files it would write, keep or ask about, the npm packages it would install.   |
+| [`add <name> --diff`](/docs/cli#--dry-run-and---diff)    | Which lines would change in a component the app already has.                                           |
+| [`diff`](/docs/cli#diff)                                 | Which installed components differ from their registry, and which components are built on them.         |
+
+`info` and `diff` print JSON with `--json`, and nothing else on stdout.
+
+```npm
+npx nitro-ui-kit info --json
+```
+
+## How an agent works with the kit
+
+1. **Read `AGENTS.md`.** It says where the components and the theme are, and the rules of the kit.
+2. **See what is in the app**, with `info --json`. A component that is installed is used from its file. One that is not is added.
+3. **Add a component** with `add <name>`, never by hand. `add` also copies the components it is built on, and keeps those the app already has.
+4. **Read the file** of the component before using it, and its page for the use cases: `https://nitro-ui-kit.dev/docs/components/<name>.md`.
+5. **Before an update**, run `add <name> --diff`. `add` with `--yes` overwrites the file, and the changes your app made to it: the diff shows them first.
+6. **Run the type-check of the app.** The components are source code: a prop that does not exist is a type error.
+
+## Not there yet
+
+- **A skill.** The kit ships no agent skill. It is on the [roadmap](/docs/roadmap).
+- **An MCP server.** The CLI and the text version of the docs cover what one would give.
