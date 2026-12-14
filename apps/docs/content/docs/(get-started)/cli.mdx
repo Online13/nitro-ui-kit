@@ -135,12 +135,13 @@ A URL points to an item of any registry that uses the kit item format. The `regi
 ```txt
 ┌  nitro-ui-kit add
 │
-◇  Resolved 4 items: chip, pressable, text, base-text
+◇  Resolved 5 items: chip, pressable, text, icon, base-text
 │
-◆  Wrote 4 files:
+◆  Wrote 5 files:
 │    src/components/ui/chip.tsx
 │    src/components/ui/pressable.tsx
 │    src/components/ui/text.tsx
+│    src/components/ui/icon.tsx
 │    src/components/ui/base-text.tsx
 │
 └  Done.
@@ -158,6 +159,7 @@ Kit sources import each other with `@kit/` paths, such as `@kit/components/press
 import type { DistributiveOmit, IconSource } from '../../theme/types';
 import { Icon } from './icon';
 import { Pressable } from './pressable';
+import { Spinner } from './spinner';
 ```
 
 The other imports, such as `react` and `nitro-ui-renderer`, stay as they are.

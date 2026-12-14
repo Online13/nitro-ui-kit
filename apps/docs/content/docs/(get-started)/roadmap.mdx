@@ -1,45 +1,56 @@
 ---
 title: Roadmap
-description: What comes first, and what comes later.
+description: What is released, and what comes next.
 ---
 
 nitro-ui-kit is in alpha. The work is tracked in the [GitHub issues](https://github.com/Online13/nitro-ui-kit/issues) of the repository.
 
+## Next
+
+- [ ] Block items, use cases that `nitro-ui-kit add` can copy ([#240](https://github.com/Online13/nitro-ui-kit/issues/240))
+- [ ] GitHub repository as a registry ([#159](https://github.com/Online13/nitro-ui-kit/issues/159))
+- [ ] Light and dark switch in the demo ([#127](https://github.com/Online13/nitro-ui-kit/issues/127))
+- [ ] Slider steps and custom thumb ([#251](https://github.com/Online13/nitro-ui-kit/issues/251))
+- [ ] Agent skills for coding agents, shipped with the kit
+
 ## CLI
 
-The `nitro-ui-kit` CLI, published to npm. Its version follows NitroUI: `0.6.x` targets NitroUI `0.6`.
-
-- Registry item format and schema validation.
-- Build step that turns the kit sources into the JSON items the CLI downloads, served by this site at `/r`.
-- `init`: write `nitro-ui-kit.config.json` in the app (registry URL, target folders) and add the kit theme.
-- `add <name>`: copy an item and the kit items it is built on, rewrite its imports to relative paths, and install its npm dependencies.
-- `add <url>`: copy an item from a third-party registry that uses the same format.
-
-## First set of components
-
-| Component    | Built on                                        |
-| ------------ | ----------------------------------------------- |
-| `Pressable`  | `View` + press gesture recognizers + animations |
-| `BaseText`   | `Text`                                          |
-| `Icon`       | `Image`                                         |
-| `Title`      | `BaseText`                                      |
-| `Text`       | `BaseText`                                      |
-| `IconButton` | `Pressable` + `Icon`                            |
-| `Button`     | `Pressable` + `Icon`                            |
-| `Chip`       | `Pressable` + `Text`                            |
-| `ChipGroup`  | `Chip`                                          |
-| `Item`       | `Pressable` + `Text`                            |
-| `Input`      | `TextInput`                                     |
-| `AppBar`     | `View` + `Title` + `IconButton`                 |
-| `Skeleton`   | `View` + animations                             |
-
-Each component ships with a page in these docs and a screen in the demo app of the repository, where it is checked on iOS and Android.
+- [x] Registry item format and schema validation
+- [x] Registry build
+- [x] `init`
+- [x] `add <name>`
+- [x] `add <url>`
 
 ## Theme
 
-The design tokens every component reads, in light and dark: colors, typography, spacing, radius, sizes, opacity and motion. `nitro-ui-kit init` adds the theme to the app, and the app can change it.
+- [x] [Theme](/docs/foundations): colors, typography, spacing, radius, sizes, opacity and motion, in light and dark
 
-## Later
+## Components
 
-- **Agent skills**: skills for coding agents, shipped with the kit. Scope to be decided.
-- **GitHub registries**: publish a registry from a GitHub repository, without serving JSON.
+- [x] [AppBar](/docs/components/app-bar)
+- [x] [Avatar](/docs/components/avatar)
+- [x] [BaseText](/docs/components/base-text)
+- [x] [Button](/docs/components/button)
+- [x] [Card](/docs/components/card)
+- [x] [Checkbox](/docs/components/checkbox)
+- [x] [Chip](/docs/components/chip)
+- [x] [ChipGroup](/docs/components/chip-group)
+- [x] [Divider](/docs/components/divider)
+- [x] [Field](/docs/components/field)
+- [x] [Icon](/docs/components/icon)
+- [x] [IconButton](/docs/components/icon-button)
+- [x] [Input](/docs/components/input)
+- [x] [Item](/docs/components/item)
+- [x] [Pressable](/docs/components/pressable)
+- [x] [Radio](/docs/components/radio)
+- [x] [SectionHeader](/docs/components/section-header)
+- [x] [SegmentedControl](/docs/components/segmented-control)
+- [x] [Skeleton](/docs/components/skeleton)
+- [x] [Slider](/docs/components/slider)
+- [x] [Spinner](/docs/components/spinner)
+- [x] [StateView](/docs/components/state-view)
+- [x] [Switch](/docs/components/switch)
+- [x] [Tabs](/docs/components/tabs)
+- [x] [Text](/docs/components/text)
+- [x] [Textarea](/docs/components/textarea)
+- [x] [Title](/docs/components/title)
