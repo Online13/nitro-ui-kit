@@ -7,6 +7,7 @@ import { CardScreen } from '../screens/CardScreen';
 import { CheckboxScreen } from '../screens/CheckboxScreen';
 import { ChipGroupScreen } from '../screens/ChipGroupScreen';
 import { ChipScreen } from '../screens/ChipScreen';
+import { DividerScreen } from '../screens/DividerScreen';
 import { EmptyStateScreen } from '../screens/EmptyStateScreen';
 import { FieldScreen } from '../screens/FieldScreen';
 import { HomeScreen } from '../screens/HomeScreen';
@@ -69,6 +70,7 @@ export function Routes() {
           name={routes.SECTION_HEADER}
           component={SectionHeaderScreen}
         />
+        <Stack.Screen name={routes.DIVIDER} component={DividerScreen} />
         {/* Feedback */}
         <Stack.Screen name={routes.SKELETON} component={SkeletonScreen} />
         <Stack.Screen name={routes.EMPTY_STATE} component={EmptyStateScreen} />

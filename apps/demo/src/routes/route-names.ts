@@ -30,6 +30,7 @@ export const routes = {
   // Layout
   APP_BAR: 'AppBar',
   SECTION_HEADER: 'SectionHeader',
+  DIVIDER: 'Divider',
   // Feedback
   SKELETON: 'Skeleton',
   EMPTY_STATE: 'EmptyState',
