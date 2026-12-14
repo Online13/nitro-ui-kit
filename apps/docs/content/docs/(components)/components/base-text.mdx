@@ -53,14 +53,15 @@ import { BaseText } from '../components/ui/base-text';
 
 `color` picks a theme [color](/docs/foundations/colors), so the text follows light and dark:
 
-| `color`     | Theme color  | Use                                                   |
-| ----------- | ------------ | ----------------------------------------------------- |
-| `primary`   | `text`       | Main text. The default.                               |
-| `secondary` | `onMuted`    | Secondary text and captions.                          |
-| `accent`    | `accent`     | Links and highlights.                                 |
-| `onAccent`  | `onAccent`   | Text on an `accent` background.                       |
-| `onPrimary` | `onPrimary`  | Text on a `primary` background.                       |
-| `inverse`   | `background` | Text on a `text` background, as in a selected `Chip`. |
+| `color`       | Theme color   | Use                                                       |
+| ------------- | ------------- | --------------------------------------------------------- |
+| `primary`     | `text`        | Main text. The default.                                   |
+| `secondary`   | `onMuted`     | Secondary text and captions.                              |
+| `accent`      | `accent`      | Links and highlights.                                     |
+| `onAccent`    | `onAccent`    | Text on an `accent` background.                           |
+| `onPrimary`   | `onPrimary`   | Text on a `primary` background.                           |
+| `inverse`     | `background`  | Text on a `text` background, as in a selected `Chip`.     |
+| `destructive` | `destructive` | Error messages, as in `FieldError` and the `Input` error. |
 
 Most screens use [Title](/docs/components/title) and [Text](/docs/components/text), which are built on `BaseText`. Use `BaseText` for a text that needs a variant they don't map.
 
@@ -271,11 +272,11 @@ function Stat({ value, label }: { value: string; label: string }) {
 
 `BaseText` takes every NitroUI `Text` prop (`numberOfLines`, `textAlign`, `ellipsizeMode`, `layout`) except `color`, `fontSize`, `fontWeight`, `lineHeight` and `font`, which come from the tokens. And these:
 
-| Prop     | Type                                                                                         | Default     | Description                                                 |
-| -------- | -------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------- |
-| `token`  | `'largeTitle' \| 'title' \| 'heading' \| 'body' \| 'bodyStrong' \| 'secondary' \| 'caption'` |             | Required. Typography variant: size, line height and weight. |
-| `color`  | `'primary' \| 'secondary' \| 'accent' \| 'onAccent' \| 'onPrimary' \| 'inverse'`             | `'primary'` | Theme color of the text.                                    |
-| `weight` | `'regular' \| 'medium' \| 'semibold' \| 'bold'`                                              |             | Overrides the weight of the variant.                        |
+| Prop     | Type                                                                                              | Default     | Description                                                 |
+| -------- | ------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------- |
+| `token`  | `'largeTitle' \| 'title' \| 'heading' \| 'body' \| 'bodyStrong' \| 'secondary' \| 'caption'`      |             | Required. Typography variant: size, line height and weight. |
+| `color`  | `'primary' \| 'secondary' \| 'accent' \| 'onAccent' \| 'onPrimary' \| 'inverse' \| 'destructive'` | `'primary'` | Theme color of the text.                                    |
+| `weight` | `'regular' \| 'medium' \| 'semibold' \| 'bold'`                                                   |             | Overrides the weight of the variant.                        |
 
 The `token` type is `TypographyVariant` of the theme. The `color` type is exported as `TextColor`.
 

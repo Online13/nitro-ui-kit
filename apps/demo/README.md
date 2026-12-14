@@ -1,51 +1,28 @@
-# Shelfmark
+# Demo
 
-Shelfmark is the demo app of nitro-ui-kit. It is a book discovery app for iOS and Android, built with [NitroUI](https://nitro-ui.com) and the components of the kit.
+The demo app of nitro-ui-kit shows each component of the kit on iOS and Android, one screen per component. It is where every component is checked on a device.
 
-The app has no account and no backend of its own. Every book, author and cover comes from the public [Open Library](https://openlibrary.org) catalog.
+It has no data, no network and no feature of its own: only the components. For the kit used in a real app, see [Shelfmark](../example/README.md), in `apps/example`.
 
-<img src="docs/shelfmark.jpg" alt="Shelfmark on iOS: the onboarding, Discover, Explore, Search, Favorites, a ranking, a book and an author" />
+## What it shows
 
-## Why this app exists
+- **Home** lists the components of [`packages/kit/registry.json`](../../packages/kit/registry.json), in the sections of the docs sidebar: Core, Typography, Actions, Forms, Display, Layout and Feedback.
+- **One screen per component** shows each variant, size and state its props allow (disabled, selected, error, loading), each with a caption that names the props. When a component reacts to a press, the line under it says what the press did.
 
-The kit needs a real app to prove its components. Shelfmark uses the kit the way any app does: the `nitro-ui-kit` CLI copies the components into the app, and the screens are built with them. When a screen needed a component the kit did not have, that component was added to the kit.
+The app follows the color scheme of the system. To see the screens in dark, switch the device to dark mode.
 
-## What you can do
+## How the kit got here
 
-- **Discover** books to read next, with rankings such as the top rated and the most published.
-- **Explore** the catalog by genre: fiction, fantasy, romance, history, science fiction, mystery, poetry and biographies.
-- **Search** by title or author, then filter by subject, edition language and first publication year, and sort the results.
-- **Open a book** to see its cover, rating, summary and subjects.
-- **Open an author** to see their photo and bibliography.
-- **Save favorites**. The device stores them, so they are still there on the next launch.
+The kit is installed the way an app installs it, with the CLI from source and the registry built from this repository:
 
-## Tour of the app
+```bash
+bun run registry:build
+# serve apps/docs/public on http://127.0.0.1:4877, then, in apps/demo:
+node ../../packages/registry/src/index.ts init --yes
+node ../../packages/registry/src/index.ts add --yes <every item>
+```
 
-The first launch shows a short onboarding. After that, the app has four tabs.
-
-| Tab       | Content                                                            |
-| --------- | ------------------------------------------------------------------ |
-| Discover  | Book rankings and a shortcut to the search.                        |
-| Explore   | The genres, shown as shelves. A genre opens the list of its books. |
-| Search    | The search field, the active filters and the results.              |
-| Favorites | The books you saved.                                               |
-
-Other screens open on top of the tabs:
-
-- **Subject**: the books of one genre.
-- **List**: the full list behind a "See all" link.
-- **Book details** and **Author profile**.
-- **Filters and sort**: the search settings, opened from Search.
-
-The app also covers the cases where there is nothing to show: a search with no results, an empty favorites list, and a network error with a way to try again.
-
-## Designs
-
-The app follows 13 mockups. They are on the [`assets/shelfmark-designs`](https://github.com/Online13/nitro-ui-kit/tree/assets/shelfmark-designs/shelfmark/designs) branch.
-
-## Out of scope
-
-Shelfmark does not sell books and does not open them for reading. It has no account, no reviews and no reading tracking.
+`nitro-ui-kit.config.json` sets the folders of `apps/example`: the components in `src/lib/ui`, the theme in `src/lib/theme`. The copies are not linked to `packages/kit`: when a component changes, copy it again with `add --yes <item>`, from the built registry.
 
 ## Run it
 
@@ -56,4 +33,52 @@ bun install
 bun run demo start
 ```
 
-To run the app on iOS from Linux or Windows, see [Run Shelfmark on iOS without a Mac](NO-MAC.md).
+Press `i` or `a` in the dev server to build and open the app on iOS or Android.
+
+Native builds need the NitroUI build tools: Xcode 27 on an Apple Silicon Mac for iOS, and JDK 17, Android SDK 36, NDK 29.0.14206865, CMake 3.22.1 and Python 3 for Android (see the README of `nitro-ui-cli`). Without them, build on Limrun, as below.
+
+### On iOS without a Mac
+
+[Run Shelfmark on iOS without a Mac](../example/NO-MAC.md) explains the Limrun setup: the API key, the simulator and the Xcode sandbox. For this app, steps 3 and 4 are, from the repository root:
+
+```bash
+npx -y lim xcode run \
+  --ignore '^apps/demo/android/' --ignore '^apps/example/android/' --ignore '^apps/docs/' --ignore '^docs/' \
+  -- 'mise use -g bun@1 && bun install'
+```
+
+```bash
+npx -y lim xcode build . \
+  --project apps/demo/ios/NitroUI.xcodeproj --scheme NitroUI --configuration Release \
+  --ignore '^apps/demo/android/' --ignore '^apps/example/android/' --ignore '^apps/docs/' --ignore '^docs/'
+```
+
+### On Android without the Android SDK
+
+Limrun also has Android emulators and Gradle sandboxes. From the repository root, create both, install the dependencies and build a Release APK in the sandbox with the NitroUI CLI, then install it on the emulator:
+
+```bash
+npx -y lim android create --inactivity-timeout 1h
+npx -y lim gradle create --inactivity-timeout 1h
+```
+
+```bash
+npx -y lim gradle run --id <gradle ID> \
+  --ignore '^apps/demo/ios/' --ignore '^apps/example/ios/' --ignore '^apps/docs/' --ignore '^docs/' \
+  -- 'mise use -g bun@1 && bun install && cd apps/demo && bun run android --build-only --release --abi x86_64'
+```
+
+```bash
+npx -y lim gradle pull-file <APK path printed by the build> demo-release.apk --id <gradle ID>
+npx -y lim android install demo-release.apk --no-daemon --id <android ID>
+```
+
+`lim android create` also starts an ADB tunnel to the emulator on your machine: it is not needed for these steps.
+
+### Identifiers
+
+The demo app is `com.example.demo` on iOS (bundle identifier) and Android (application ID), and Shelfmark is `com.example.shelfmark`: the two apps can be installed side by side.
+
+## Add the screen of a new component
+
+See [AGENTS.md](AGENTS.md#add-the-screen-of-a-new-component).

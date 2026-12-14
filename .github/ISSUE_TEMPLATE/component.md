@@ -60,4 +60,6 @@ interface NameProps {
 - [ ] `bun run typecheck` passes in `packages/kit`.
 - [ ] The component has an entry in `packages/kit/registry.json`.
 - [ ] Every style value comes from the theme tokens.
+- [ ] The component has its screen in `apps/demo`, with each variant, size and state.
+- [ ] The screen was checked on iOS and on Android, in light and in dark.
 - [ ]

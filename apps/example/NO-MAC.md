@@ -2,7 +2,7 @@
 
 [Limrun](https://limrun.com) builds the app with a remote Xcode and runs it on a remote iOS simulator, shown in the browser. This is how the iOS side is tested from Linux or Windows. It needs a Limrun account and an API key.
 
-Run every command from the repository root, not from `apps/demo`. The iOS project needs the `node_modules` of the workspace and the `.nitro/` folder that `nitro-ui prepare` generates, so the whole repository is sent to the build machine.
+Run every command from the repository root, not from `apps/example`. The iOS project needs the `node_modules` of the workspace and the `.nitro/` folder that `nitro-ui prepare` generates, so the whole repository is sent to the build machine.
 
 ## First run
 
@@ -25,7 +25,7 @@ Run every command from the repository root, not from `apps/demo`. The iOS projec
 
    ```bash
    npx -y lim xcode run \
-     --ignore '^apps/demo/android/' --ignore '^apps/docs/' --ignore '^docs/' \
+     --ignore '^apps/example/android/' --ignore '^apps/docs/' --ignore '^docs/' \
      -- 'mise use -g bun@1 && bun install'
    ```
 
@@ -33,8 +33,8 @@ Run every command from the repository root, not from `apps/demo`. The iOS projec
 
    ```bash
    npx -y lim xcode build . \
-     --project apps/demo/ios/NitroUI.xcodeproj --scheme NitroUI --configuration Release \
-     --ignore '^apps/demo/android/' --ignore '^apps/docs/' --ignore '^docs/'
+     --project apps/example/ios/NitroUI.xcodeproj --scheme NitroUI --configuration Release \
+     --ignore '^apps/example/android/' --ignore '^apps/docs/' --ignore '^docs/'
    ```
 
    The first build takes about three minutes.
@@ -49,8 +49,8 @@ Run the build command of step 4 again. It sends the changed files, builds and in
 - To start with no saved data, for example to see the onboarding again, remove the app, then build again:
 
   ```bash
-  npx -y lim ios terminate-app com.example.demo --id <simulator ID>
-  npx -y lim ios simctl --id <simulator ID> -- uninstall booted com.example.demo
+  npx -y lim ios terminate-app com.example.shelfmark --id <simulator ID>
+  npx -y lim ios simctl --id <simulator ID> -- uninstall booted com.example.shelfmark
   ```
 
 - When the simulator or the sandbox has stopped, create them again (step 2), then do steps 3 and 4. Limrun keeps a snapshot of the sandbox, so this build is faster than the first one.

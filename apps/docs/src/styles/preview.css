@@ -346,6 +346,9 @@
 .kit-screen [data-text-color='inverse'] {
   color: var(--kit-color-background);
 }
+.kit-screen [data-text-color='destructive'] {
+  color: var(--kit-color-destructive);
+}
 
 /* ---------- Touch indicator ---------- */
 
@@ -3191,6 +3194,43 @@
   }
 }
 
+/* ---------- Field ---------- */
+
+/*
+ * `Field`: a column with a `spacing.xs` gap, as wide as its parent. Its text parts have a
+ * `spacing.md` horizontal padding. `kit-field-label` is a `kit-type-secondary` in the `primary`
+ * color, on one line. `kit-field-description` is a `kit-type-caption` in the `secondary` color,
+ * and `kit-field-error` a `kit-type-caption` in `destructive`. Both wrap. The control is any
+ * component class, such as `kit-input` (with `data-error` for `invalid`) or
+ * `kit-segmented-control`.
+ */
+.kit-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kit-spacing-xs);
+}
+
+.kit-field-label,
+.kit-field-description,
+.kit-field-error {
+  padding: 0 var(--kit-spacing-md);
+}
+
+.kit-field-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kit-field-error {
+  color: var(--kit-color-destructive);
+}
+
+/* Top preview of the Field page: a field with a description and one with an error, 320 wide. */
+.kit-field-demo {
+  width: 320px;
+}
+
 /* ---------- Switch ---------- */
 
 /*
@@ -3368,6 +3408,270 @@
 @media (prefers-reduced-motion: reduce) {
   .kit-switch-demo .kit-switch-track,
   .kit-switch-demo .kit-switch-thumb {
+    animation: none;
+  }
+}
+
+/* ---------- Radio ---------- */
+
+/*
+ * `Radio`: `kit-radio` is the press area, a `sizes.hitTarget` square, with the
+ * `kit-radio-circle` of `sizes.icon` centered in it: a `spacing.xxs` border in `border`, inside
+ * its size, as `box-sizing: border-box`. `data-selected` on `kit-radio`: a `primary` border and
+ * the `kit-radio-dot`, a `primary` dot of `spacing.md` in the center.
+ */
+.kit-radio {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--kit-size-hit-target);
+  height: var(--kit-size-hit-target);
+}
+
+.kit-radio-circle {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  width: var(--kit-size-icon);
+  height: var(--kit-size-icon);
+  border: var(--kit-spacing-xxs) solid var(--kit-color-border);
+  border-radius: 50%;
+}
+
+.kit-radio-dot {
+  width: var(--kit-spacing-md);
+  height: var(--kit-spacing-md);
+  border-radius: 50%;
+  background: var(--kit-color-primary);
+  opacity: 0;
+}
+
+.kit-radio[data-selected] .kit-radio-circle {
+  border-color: var(--kit-color-primary);
+}
+
+.kit-radio[data-selected] .kit-radio-dot {
+  opacity: 1;
+}
+
+/*
+ * `data-pressable`: a Radio with `onPress`. Built on Pressable, it scales to `motion.pressScale`
+ * in `motion.press` while pressed. A selected Radio takes no press, nor one without `onPress`.
+ */
+.kit-radio[data-pressable] {
+  transition: transform calc(var(--kit-motion-press) * 1s) ease-out;
+}
+
+.kit-radio[data-pressable]:not([data-selected], [data-disabled]):active {
+  transform: scale(var(--kit-motion-press-scale));
+}
+
+.kit-radio[data-disabled] {
+  opacity: var(--kit-opacity-disabled);
+}
+
+/*
+ * Top preview of the Radio page: two Radios in a row with a `spacing.sm` gap, the first
+ * selected. A `kit-touch` taps the second one, which takes the selection, then the first one,
+ * which takes it back. The Radio centers are known from the box, for the indicator.
+ *
+ * The loop lasts 6.4 seconds, as the Chip demo. In seconds: the indicator fades in under the
+ * second Radio (0.32 to 0.64), glides onto it (to 1.22), presses (1.28), releases (1.6), and
+ * glides under the row. The second Radio is selected from the release, as `onPress` runs when
+ * the finger lifts, and the first one is clear. The indicator glides onto the first Radio (3.04
+ * to 3.62), presses (3.68), releases (4), and fades out (4.32 to 4.8). The selection changes
+ * with no animation, as in the component. A press scales the Radio to `motion.pressScale` in
+ * `motion.press` (0.15, 2.34375% of the loop), ease-out, and back.
+ */
+.kit-radio-demo {
+  --kit-radio-demo-loop: 6.4s;
+  /* Indicator points, from the box: the centers of the two Radios, and under the row. */
+  --kit-radio-demo-first: calc(var(--kit-size-hit-target) / 2);
+  --kit-radio-demo-second: calc(
+    var(--kit-size-hit-target) * 1.5 + var(--kit-spacing-sm)
+  );
+  --kit-radio-demo-under: calc(100% + 24px);
+  display: flex;
+  gap: var(--kit-spacing-sm);
+}
+
+/* The second Radio is pressed first. The first one runs the same press 2.4 seconds later. */
+.kit-radio-demo > [data-demo-radio='2'] {
+  animation: kit-radio-demo-press var(--kit-radio-demo-loop) infinite;
+}
+.kit-radio-demo > [data-demo-radio='1'] {
+  animation: kit-radio-demo-press var(--kit-radio-demo-loop) -4s infinite;
+}
+
+.kit-radio-demo > [data-demo-radio='2'] .kit-radio-circle {
+  animation: kit-radio-demo-circle-on var(--kit-radio-demo-loop) step-end
+    infinite;
+}
+.kit-radio-demo > [data-demo-radio='2'] .kit-radio-dot {
+  animation: kit-radio-demo-dot-on var(--kit-radio-demo-loop) step-end infinite;
+}
+.kit-radio-demo > [data-demo-radio='1'] .kit-radio-circle {
+  animation: kit-radio-demo-circle-first var(--kit-radio-demo-loop) step-end
+    infinite;
+}
+.kit-radio-demo > [data-demo-radio='1'] .kit-radio-dot {
+  animation: kit-radio-demo-dot-first var(--kit-radio-demo-loop) step-end
+    infinite;
+}
+
+.kit-radio-demo > .kit-touch {
+  animation:
+    kit-radio-demo-touch var(--kit-radio-demo-loop) infinite,
+    kit-radio-demo-touch-press var(--kit-radio-demo-loop) infinite;
+}
+
+@keyframes kit-radio-demo-press {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.34375%,
+  25% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  27.34375%,
+  100% {
+    scale: 1;
+  }
+}
+
+/* The second Radio: selected from the first release to the second. */
+@keyframes kit-radio-demo-circle-on {
+  0% {
+    border-color: var(--kit-color-border);
+  }
+  25% {
+    border-color: var(--kit-color-primary);
+  }
+  62.5%,
+  100% {
+    border-color: var(--kit-color-border);
+  }
+}
+
+@keyframes kit-radio-demo-dot-on {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  62.5%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* The first Radio: selected at the start, clear from the first release to the second. */
+@keyframes kit-radio-demo-circle-first {
+  0% {
+    border-color: var(--kit-color-primary);
+  }
+  25% {
+    border-color: var(--kit-color-border);
+  }
+  62.5%,
+  100% {
+    border-color: var(--kit-color-primary);
+  }
+}
+
+@keyframes kit-radio-demo-dot-first {
+  0% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 0;
+  }
+  62.5%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-radio-demo-touch {
+  0%,
+  5% {
+    left: calc(var(--kit-radio-demo-second) + 12px);
+    top: calc(var(--kit-radio-demo-under) + 8px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    left: calc(var(--kit-radio-demo-second) + 12px);
+    top: calc(var(--kit-radio-demo-under) + 8px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  19%,
+  30% {
+    left: var(--kit-radio-demo-second);
+    top: 50%;
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  40%,
+  47.5% {
+    left: 50%;
+    top: var(--kit-radio-demo-under);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  56.5%,
+  67.5% {
+    left: var(--kit-radio-demo-first);
+    top: 50%;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  75%,
+  100% {
+    left: calc(var(--kit-radio-demo-first) - 8px);
+    top: calc(var(--kit-radio-demo-under) + 8px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-radio-demo-touch-press {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.34375%,
+  25% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  27.34375%,
+  57.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  59.84375%,
+  62.5% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  64.84375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-radio-demo > .kit-radio,
+  .kit-radio-demo .kit-radio-circle,
+  .kit-radio-demo .kit-radio-dot {
     animation: none;
   }
 }

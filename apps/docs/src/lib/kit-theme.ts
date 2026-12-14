@@ -161,7 +161,7 @@ export const colorTokens: ColorToken[] = [
     light: 'red[500]',
     dark: 'red[400]',
     usedBy:
-      '`Button` `color="destructive"`: `fill` background, `contained` border and content, `ghost` and `link` content. `Input` error border and message.',
+      '`Button` `color="destructive"`: `fill` background, `contained` border and content, `ghost` and `link` content. `Input` error border and message. `BaseText` `destructive` color: `FieldError`.',
   },
   {
     name: 'onDestructive',
