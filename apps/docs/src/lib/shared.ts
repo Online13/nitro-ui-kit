@@ -1,6 +1,9 @@
 import { createGetUrl } from 'fumadocs-core/source';
+// The version of the CLI, read at build time: the docs document the kit of this release.
+import { version } from '../../../../packages/registry/package.json';
 
 export const appName = 'nitro-ui-kit';
+export const appVersion = version;
 export const docsRoute = '/docs';
 export const docsImageRoute = '/og/docs';
 
