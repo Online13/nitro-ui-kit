@@ -9,6 +9,7 @@
 - `add <url>`: copy an item from a third-party registry. The first time, the app gives that registry a name, written in `registries` of the config, and its files go to a subfolder of that name. See [Name the registries](registry.md#2-name-the-registries).
 - `add <registry>/<name>`: copy an item of a named registry.
 - The build writes the catalog of the registry, `index.json`, and lets a file import a file of an item of another registry.
+- `add --dry-run` and `add --diff`: say what `add` would do with each file and npm package, and show the lines that would change, without writing. See [Dry run](registry.md#dry-run).
 - `info`: list the registries of the app, the items of each one and which are installed, as text or as JSON (`--json`) for coding agents. See [CLI usage](registry.md#cli-usage).
 
 ## Components (first set)

@@ -358,7 +358,7 @@ npx nitro-ui-kit info
 
 The registry of the `registry` field comes first, then each registry of `registries`, in the order of the config. For each one, `info` reads its catalog, `index.json`, which the [registry build](/docs/registry/build-and-hosting) writes next to the items.
 
-The app keeps no list of what it installed. An item is installed when every file of the item exists at its target path: in the folder of its type, and in the subfolder of its registry for a named registry. `info` does not compare the files with the registry.
+The app keeps no list of what it installed. An item is installed when every file of the item exists at its target path: in the folder of its type, and in the subfolder of its registry for a named registry. `info` does not compare the files with the registry: to see whether a file differs, run [`add <item> --diff`](#--dry-run-and---diff).
 
 A registry whose catalog cannot be read, because of the network, a missing `index.json` or invalid JSON, is listed with the reason, and without items. The command still succeeds.
 
