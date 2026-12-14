@@ -4,30 +4,57 @@ description: A centered block that takes the place of the content of a view when
 ---
 
 <PhonePreview frame="none">
-  <div className="kit-body" data-align="center">
-    <div className="kit-state-view kit-state-view-demo">
-      <div className="kit-state-view-media">
-        <span className="kit-icon" data-size="48" data-color="onMuted">
-          <svg viewBox="0 0 24 24">
-            <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z" />
-          </svg>
-        </span>
-      </div>
-      <span className="kit-type-heading">No books found</span>
-      <span
-        className="kit-type-secondary kit-state-view-description"
-        data-text-color="secondary"
+  <div className="kit-callouts">
+    <div
+      className="kit-callouts-figure kit-state-view-callouts"
+      data-legends="long"
+    >
+      <div
+        className="kit-state-view kit-state-view-demo"
+        data-callout-part="1"
+        data-callout-container="root"
       >
-        No book matches your search. Try another title or author.
-      </span>
-      <div className="kit-state-view-actions">
-        <span className="kit-button">
-          <span>Clear the search</span>
+        <div className="kit-state-view-media" data-callout-part="2">
+          <span className="kit-icon" data-size="48" data-color="onMuted">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z" />
+            </svg>
+          </span>
+        </div>
+        <span className="kit-type-heading" data-callout-part="3">
+          No books found
         </span>
-        <span className="kit-button" data-variant="link" data-color="accent">
-          <span>Browse genres</span>
+        <span
+          className="kit-type-secondary kit-state-view-description"
+          data-text-color="secondary"
+          data-callout-part="4"
+        >
+          <span>No book matches your search. Try another title or author.</span>
         </span>
+        <div className="kit-state-view-actions" data-callout-part="5">
+          <span className="kit-button">
+            <span>Clear the search</span>
+          </span>
+          <span className="kit-button" data-variant="link" data-color="accent">
+            <span>Browse genres</span>
+          </span>
+        </div>
       </div>
+      <span className="kit-callout" data-callout="1" data-side="end">
+        <span className="kit-callout-label">StateView</span>
+      </span>
+      <span className="kit-callout" data-callout="2" data-side="start">
+        <span className="kit-callout-label">StateViewMedia</span>
+      </span>
+      <span className="kit-callout" data-callout="3" data-side="start">
+        <span className="kit-callout-label">StateViewTitle</span>
+      </span>
+      <span className="kit-callout" data-callout="4" data-side="start">
+        <span className="kit-callout-label">StateViewDescription</span>
+      </span>
+      <span className="kit-callout" data-callout="5" data-side="start">
+        <span className="kit-callout-label">StateViewActions</span>
+      </span>
     </div>
   </div>
 </PhonePreview>
