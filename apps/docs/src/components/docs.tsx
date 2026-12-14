@@ -16,7 +16,7 @@ import { Provider, type ProviderProps } from '@/components/provider';
 import { baseOptions } from '@/lib/layout.shared';
 
 // Tabs whose section is not written yet: a "Soon" tag, and the tab is not a link.
-const soonTabs = new Set(['/docs/agent']);
+const soonTabs = new Set<string>();
 
 const tabs: GetLayoutTabsOptions = {
   transform: (tab) =>

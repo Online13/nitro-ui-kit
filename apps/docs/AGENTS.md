@@ -32,6 +32,10 @@ Every SEO tag of a page (title, description, canonical URL, Open Graph, Twitter,
 
 The Registry tab (`content/docs/registry/`) documents the registry format, the build script and how the CLI reads a registry. Its source of truth is the code in `packages/registry` (`schema.ts`, `build.ts`, `build-registry.ts`, `resolve.ts`, `imports.ts`): when that code changes, update these pages. Do not document what the code does not do yet.
 
+# Agent page
+
+The Agent tab (`content/docs/agent/`) quotes the block that `nitro-ui-kit init` writes in `AGENTS.md`. Its source of truth is `agentsBlock` in `packages/registry/src/agents.ts`: when that text changes, update the page.
+
 # Code blocks
 
 - Terminal commands use the `npm` language, not `bash`: the block then has one tab per package manager (npm, pnpm, yarn, bun), each with a copy button. Write the command for npm (`npx nitro-ui-kit add button`).
