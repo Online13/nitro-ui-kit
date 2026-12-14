@@ -4,26 +4,65 @@ description: The header of a content section, with a title, an optional descript
 ---
 
 <PhonePreview frame="none">
-  <div className="kit-body" data-align="center">
-    <div className="kit-stack kit-section-header-demo" data-gap="xl">
-      <div className="kit-section-header">
-        <div className="kit-section-header-content">
-          <span className="kit-type-heading">Most published</span>
-          <span className="kit-type-caption" data-text-color="secondary">
-            By number of editions
-          </span>
+  <div className="kit-callouts">
+    <div
+      className="kit-callouts-figure kit-section-header-callouts"
+      data-markers="sides"
+      data-legends="long"
+    >
+      <div className="kit-stack kit-section-header-demo" data-gap="xl">
+        <div
+          className="kit-section-header"
+          data-callout-part="1"
+          data-callout-container="root"
+        >
+          <div className="kit-section-header-content">
+            <span className="kit-type-heading" data-callout-part="3">
+              Most published
+            </span>
+            <span
+              className="kit-type-caption"
+              data-text-color="secondary"
+              data-callout-part="4"
+            >
+              By number of editions
+            </span>
+          </div>
+          <div className="kit-section-header-action" data-callout-part="5">
+            <span
+              className="kit-button"
+              data-variant="link"
+              data-color="accent"
+            >
+              <span>See all</span>
+            </span>
+          </div>
         </div>
-        <div className="kit-section-header-action">
-          <span className="kit-button" data-variant="link" data-color="accent">
-            <span>See all</span>
-          </span>
+        <div className="kit-section-header">
+          <div
+            className="kit-section-header-content"
+            data-callout-part="2"
+            data-callout-container
+          >
+            <span className="kit-type-heading">Summary</span>
+          </div>
         </div>
       </div>
-      <div className="kit-section-header">
-        <div className="kit-section-header-content">
-          <span className="kit-type-heading">Summary</span>
-        </div>
-      </div>
+      <span className="kit-callout" data-callout="1" data-side="end">
+        <span className="kit-callout-label">SectionHeader</span>
+      </span>
+      <span className="kit-callout" data-callout="2" data-side="start">
+        <span className="kit-callout-label">SectionHeaderContent</span>
+      </span>
+      <span className="kit-callout" data-callout="3" data-side="start">
+        <span className="kit-callout-label">SectionHeaderTitle</span>
+      </span>
+      <span className="kit-callout" data-callout="4" data-side="start">
+        <span className="kit-callout-label">SectionHeaderDescription</span>
+      </span>
+      <span className="kit-callout" data-callout="5" data-side="end">
+        <span className="kit-callout-label">SectionHeaderAction</span>
+      </span>
     </div>
   </div>
 </PhonePreview>
