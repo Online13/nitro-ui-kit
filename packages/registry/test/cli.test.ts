@@ -26,6 +26,7 @@ describe('nitro-ui-kit', () => {
         '                    the defaults) and the theme files the app already has; add',
         '                    overwrites the existing files of the items you name',
         '  --registry <url>  init: registry URL to write in the config',
+        '  --no-agents       init: do not write the instructions for coding agents',
         '  --dry-run         add: list what add would do with each file and package,',
         '                    without writing anything',
         '  --diff            add: as --dry-run, and show the lines that would change',

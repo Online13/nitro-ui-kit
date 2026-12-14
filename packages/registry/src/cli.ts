@@ -14,7 +14,8 @@ export const HELP = `nitro-ui-kit ${packageJson.version}
 Copy NitroUI kit components into your app.
 
 Usage:
-  nitro-ui-kit init           Write nitro-ui-kit.config.json and add the kit theme
+  nitro-ui-kit init           Write nitro-ui-kit.config.json, add the kit theme and
+                              the instructions for coding agents in AGENTS.md
   nitro-ui-kit add <item...>  Add items by name, <registry>/<name> or URL, with
                               their dependencies
   nitro-ui-kit info           List the registries of the app, their items and
@@ -27,6 +28,7 @@ Options:
                     the defaults) and the theme files the app already has; add
                     overwrites the existing files of the items you name
   --registry <url>  init: registry URL to write in the config
+  --no-agents       init: do not write the instructions for coding agents
   --dry-run         add: list what add would do with each file and package,
                     without writing anything
   --diff            add: as --dry-run, and show the lines that would change
@@ -48,6 +50,8 @@ export interface CommandContext {
   yes: boolean;
   /** `--registry <url>`, an option of `init`. */
   registry?: string;
+  /** `false` with `--no-agents`, an option of `init`: no instructions for coding agents. */
+  agents: boolean;
   /** `--dry-run`, an option of `add`: say what `add` would do, write nothing. */
   dryRun?: boolean;
   /** `--diff`, an option of `add`: as `--dry-run`, and show the lines that would change. */
@@ -83,6 +87,7 @@ export async function run(
         version: { type: 'boolean', short: 'v' },
         yes: { type: 'boolean', short: 'y' },
         registry: { type: 'string' },
+        'no-agents': { type: 'boolean' },
         'dry-run': { type: 'boolean' },
         diff: { type: 'boolean' },
         json: { type: 'boolean' },
@@ -111,6 +116,9 @@ export async function run(
     if (values.registry !== undefined && name !== 'init') {
       throw new CliError('--registry is an option of nitro-ui-kit init.');
     }
+    if (values['no-agents'] && name !== 'init') {
+      throw new CliError('--no-agents is an option of nitro-ui-kit init.');
+    }
     for (const option of ['dry-run', 'diff'] as const) {
       if (values[option] && name !== 'add') {
         throw new CliError(`--${option} is an option of nitro-ui-kit add.`);
@@ -127,6 +135,7 @@ export async function run(
       args,
       yes: values.yes ?? false,
       registry: values.registry,
+      agents: !values['no-agents'],
       dryRun: values['dry-run'],
       diff: values.diff,
       json: values.json ?? false,

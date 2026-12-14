@@ -22,7 +22,7 @@ Components and a theme for [NitroUI](https://nitro-ui.com) apps. You don't insta
 In the root folder of a NitroUI app, with Node 22 or later:
 
 ```bash
-npx nitro-ui-kit init        # write nitro-ui-kit.config.json and add the kit theme
+npx nitro-ui-kit init        # write nitro-ui-kit.config.json, add the kit theme and AGENTS.md
 npx nitro-ui-kit add button  # copy button.tsx, and the kit items it is built on
 ```
 

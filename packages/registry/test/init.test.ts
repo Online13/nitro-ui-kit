@@ -7,6 +7,16 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { join } from 'node:path';
+import {
+  AGENTS_FILE,
+  agentsBlock,
+  BLOCK_END,
+  BLOCK_START,
+  CLAUDE_BLOCK,
+  CLAUDE_FILE,
+  planAgents,
+  withBlock,
+} from '../src/agents.ts';
 import { run } from '../src/cli.ts';
 import { init } from '../src/commands/init.ts';
 import {
@@ -47,6 +57,156 @@ function writeConfigFile(app: string, config: unknown) {
   writeFileSync(join(app, CONFIG_FILE), JSON.stringify(config));
 }
 
+/** Answers of an `init` in a new app that keeps the three default folders. */
+const KEEP_FOLDERS = [undefined, undefined, undefined];
+const BLOCK = agentsBlock(DEFAULT_CONFIG.folders);
+const AGENTS_QUESTION =
+  'Write the kit instructions for coding agents in AGENTS.md?';
+
+describe('nitro-ui-kit init, instructions for coding agents', () => {
+  function readApp(app: string, file: string): string {
+    return readFileSync(join(app, file), 'utf8');
+  }
+
+  test('--yes creates AGENTS.md with the block alone, and no CLAUDE.md', async () => {
+    const app = tempDir();
+    const prompter = scriptedPrompter([]);
+    expect(await run(['init', '--yes'], { cwd: app, prompter, fetch })).toBe(0);
+    expect(readApp(app, AGENTS_FILE)).toBe(`${BLOCK}\n`);
+    expect(existsSync(join(app, CLAUDE_FILE))).toBe(false);
+  });
+
+  test('the block names the folders of the config', async () => {
+    const app = tempDir();
+    const prompter = scriptedPrompter(['app/ui', undefined, 'app/theme', true]);
+    expect(await run(['init'], { cwd: app, prompter, fetch })).toBe(0);
+    const text = readApp(app, AGENTS_FILE);
+    expect(text).toContain('source files of this app, in `app/ui`.');
+    expect(text).toContain('come from `app/theme/theme.ts`.');
+    expect(text).not.toContain('src/');
+  });
+
+  test('asks last, and writes nothing when the user declines', async () => {
+    const app = tempDir();
+    writeFileSync(join(app, CLAUDE_FILE), '# Mine\n');
+    const prompter = scriptedPrompter([...KEEP_FOLDERS, false]);
+    expect(await run(['init'], { cwd: app, prompter, fetch })).toBe(0);
+    expect(prompter.asked.at(-1)).toBe(
+      'Write the kit instructions for coding agents in AGENTS.md, and import AGENTS.md from CLAUDE.md, so Claude Code reads it?',
+    );
+    expect(existsSync(join(app, AGENTS_FILE))).toBe(false);
+    expect(readApp(app, CLAUDE_FILE)).toBe('# Mine\n');
+  });
+
+  test('adds the block at the end of an existing AGENTS.md, and keeps the rest', async () => {
+    const app = tempDir();
+    writeFileSync(join(app, AGENTS_FILE), '# My app\n\nUse pnpm.\n\n\n');
+    const prompter = scriptedPrompter([...KEEP_FOLDERS, true]);
+    expect(await run(['init'], { cwd: app, prompter, fetch })).toBe(0);
+    expect(prompter.asked.at(-1)).toBe(AGENTS_QUESTION);
+    expect(readApp(app, AGENTS_FILE)).toBe(
+      `# My app\n\nUse pnpm.\n\n${BLOCK}\n`,
+    );
+  });
+
+  test('a second init replaces the block, and only the block', async () => {
+    const app = tempDir();
+    const old = `${BLOCK_START}\nold text\n${BLOCK_END}`;
+    writeFileSync(join(app, AGENTS_FILE), `# Before\n\n${old}\n\n# After\n`);
+    const prompter = scriptedPrompter([]);
+    expect(await run(['init', '--yes'], { cwd: app, prompter, fetch })).toBe(0);
+    const text = readApp(app, AGENTS_FILE);
+    expect(text).toBe(`# Before\n\n${BLOCK}\n\n# After\n`);
+    expect(text.split(BLOCK_START)).toHaveLength(2);
+  });
+
+  test('does not ask when the block is up to date', async () => {
+    const app = tempDir();
+    writeConfigFile(app, DEFAULT_CONFIG);
+    writeFileSync(join(app, AGENTS_FILE), `# Mine\n\n${BLOCK}\n`);
+    const prompter = scriptedPrompter([false]);
+    expect(await run(['init'], { cwd: app, prompter, fetch })).toBe(0);
+    expect(prompter.asked).toEqual([
+      `${CONFIG_FILE} already exists. Overwrite it?`,
+    ]);
+  });
+
+  test('--no-agents writes neither file', async () => {
+    const app = tempDir();
+    writeFileSync(join(app, CLAUDE_FILE), '# Mine\n');
+    const prompter = scriptedPrompter([]);
+    expect(
+      await run(['init', '--yes', '--no-agents'], {
+        cwd: app,
+        prompter,
+        fetch,
+      }),
+    ).toBe(0);
+    expect(existsSync(join(app, AGENTS_FILE))).toBe(false);
+    expect(readApp(app, CLAUDE_FILE)).toBe('# Mine\n');
+  });
+
+  test('--no-agents is refused by other commands', async () => {
+    const result = await runCli(['add', 'button', '--no-agents'], {
+      cwd: tempDir(),
+    });
+    expect(result.status).toBe(1);
+    expect(result.output).toContain(
+      '--no-agents is an option of nitro-ui-kit init.',
+    );
+  });
+
+  test('a CLAUDE.md that does not name AGENTS.md gets the import, once', async () => {
+    const app = tempDir();
+    writeFileSync(join(app, CLAUDE_FILE), '# Mine\n');
+    const options = { cwd: app, prompter: scriptedPrompter([]), fetch };
+    expect(await run(['init', '--yes'], options)).toBe(0);
+    expect(readApp(app, CLAUDE_FILE)).toBe(`# Mine\n\n${CLAUDE_BLOCK}\n`);
+    expect(CLAUDE_BLOCK).toContain('\n@AGENTS.md\n');
+    expect(await run(['init', '--yes'], options)).toBe(0);
+    expect(readApp(app, CLAUDE_FILE)).toBe(`# Mine\n\n${CLAUDE_BLOCK}\n`);
+  });
+
+  test('a CLAUDE.md that names AGENTS.md is left as it is', async () => {
+    const app = tempDir();
+    writeFileSync(join(app, CLAUDE_FILE), '@AGENTS.md\n');
+    const prompter = scriptedPrompter([]);
+    expect(await run(['init', '--yes'], { cwd: app, prompter, fetch })).toBe(0);
+    expect(readApp(app, CLAUDE_FILE)).toBe('@AGENTS.md\n');
+    expect(readApp(app, AGENTS_FILE)).toBe(`${BLOCK}\n`);
+  });
+
+  test('asks only for CLAUDE.md when AGENTS.md is up to date', async () => {
+    const app = tempDir();
+    writeFileSync(join(app, AGENTS_FILE), `${BLOCK}\n`);
+    writeFileSync(join(app, CLAUDE_FILE), '# Mine\n');
+    const prompter = scriptedPrompter([...KEEP_FOLDERS, true]);
+    expect(await run(['init'], { cwd: app, prompter, fetch })).toBe(0);
+    expect(prompter.asked.at(-1)).toBe(
+      'Import AGENTS.md from CLAUDE.md, so Claude Code reads it?',
+    );
+    expect(readApp(app, CLAUDE_FILE)).toBe(`# Mine\n\n${CLAUDE_BLOCK}\n`);
+  });
+
+  test('a start marker without its end marker: the file is left as it is', async () => {
+    const app = tempDir();
+    const broken = `# Mine\n\n${BLOCK_START}\nhalf a block\n`;
+    writeFileSync(join(app, AGENTS_FILE), broken);
+    expect(planAgents(app, DEFAULT_CONFIG.folders)).toEqual({
+      changes: [],
+      unclosed: [AGENTS_FILE],
+    });
+    const prompter = scriptedPrompter([]);
+    expect(await run(['init', '--yes'], { cwd: app, prompter, fetch })).toBe(0);
+    expect(readApp(app, AGENTS_FILE)).toBe(broken);
+  });
+
+  test('withBlock keeps the line endings of the file', () => {
+    const next = withBlock('# Mine\r\n', `${BLOCK_START}\nx\n${BLOCK_END}`);
+    expect(next).toBe(`# Mine\r\n\r\n${BLOCK_START}\r\nx\r\n${BLOCK_END}\r\n`);
+  });
+});
+
 describe('nitro-ui-kit init', () => {
   test('--yes writes the config with the default folders and adds the theme', async () => {
     const app = tempDir();
@@ -69,7 +229,9 @@ describe('nitro-ui-kit init', () => {
   test('asks for each target folder, and adds the theme to its folder', async () => {
     const app = tempDir();
     const prompter = scriptedPrompter(['./app/ui/', undefined, 'app\\theme']);
-    expect(await run(['init'], { cwd: app, prompter, fetch })).toBe(0);
+    expect(
+      await run(['init', '--no-agents'], { cwd: app, prompter, fetch }),
+    ).toBe(0);
     expect(prompter.asked).toEqual([
       'Folder for components',
       'Folder for hooks',
@@ -90,7 +252,9 @@ describe('nitro-ui-kit init', () => {
       refusals.push(validate?.('../ui'));
       return initialValue;
     };
-    expect(await run(['init'], { cwd: app, prompter, fetch })).toBe(0);
+    expect(
+      await run(['init', '--no-agents'], { cwd: app, prompter, fetch }),
+    ).toBe(0);
     expect(refusals).toEqual(
       Array(3).fill('Use a folder inside the app root, without ".."'),
     );
@@ -105,7 +269,9 @@ describe('nitro-ui-kit init', () => {
     writeConfigFile(app, config);
     const before = readFileSync(join(app, CONFIG_FILE), 'utf8');
     const prompter = scriptedPrompter([false]);
-    expect(await run(['init'], { cwd: app, prompter, fetch })).toBe(0);
+    expect(
+      await run(['init', '--no-agents'], { cwd: app, prompter, fetch }),
+    ).toBe(0);
     expect(prompter.asked).toEqual([
       `${CONFIG_FILE} already exists. Overwrite it?`,
     ]);
@@ -119,7 +285,7 @@ describe('nitro-ui-kit init', () => {
     writeConfigFile(app, { ...DEFAULT_CONFIG, registry });
     const prompter = scriptedPrompter([true, 'ui', 'hooks', 'theme']);
     expect(
-      await run(['init'], {
+      await run(['init', '--no-agents'], {
         cwd: app,
         prompter,
         fetch: folderFetch(KIT, registry),
@@ -165,14 +331,23 @@ describe('nitro-ui-kit init', () => {
     const text = '{"registry":"http://localhost:4000/r"}';
     writeFileSync(join(app, CONFIG_FILE), text);
     const prompter = scriptedPrompter([false]);
-    const context = { cwd: app, args: [], yes: false, prompter, fetch };
+    const context = {
+      cwd: app,
+      args: [],
+      yes: false,
+      agents: true,
+      prompter,
+      fetch,
+    };
     expect(init(context)).rejects.toThrow(
       `Kept ${CONFIG_FILE}, which is not valid. Correct it, or run nitro-ui-kit init again to replace it.`,
     );
     expect(prompter.asked).toEqual([
       `${CONFIG_FILE} is not valid. Replace it?`,
     ]);
-    expect(await run(['init'], { cwd: app, prompter, fetch })).toBe(1);
+    expect(
+      await run(['init', '--no-agents'], { cwd: app, prompter, fetch }),
+    ).toBe(1);
     expect(readFileSync(join(app, CONFIG_FILE), 'utf8')).toBe(text);
     expect(readdirSync(app)).toEqual([CONFIG_FILE]);
   });
@@ -198,7 +373,13 @@ describe('nitro-ui-kit init', () => {
     const app = tempDir();
     writeFileSync(join(app, CONFIG_FILE), JSON.stringify({ registry }));
     const prompter = scriptedPrompter([true, 'ui', 'hooks', 'theme']);
-    expect(await run(['init'], { cwd: app, prompter, fetch: sameKit })).toBe(0);
+    expect(
+      await run(['init', '--no-agents'], {
+        cwd: app,
+        prompter,
+        fetch: sameKit,
+      }),
+    ).toBe(0);
     expect(readJson(join(app, CONFIG_FILE))).toEqual({
       registry,
       folders: { component: 'ui', hook: 'hooks', theme: 'theme' },
@@ -222,7 +403,9 @@ describe('nitro-ui-kit init', () => {
     mkdirSync(join(app, 'src/theme'), { recursive: true });
     writeFileSync(join(app, 'src/theme/theme.ts'), 'mine');
     const prompter = scriptedPrompter([false, false]);
-    expect(await run(['init'], { cwd: app, prompter, fetch })).toBe(0);
+    expect(
+      await run(['init', '--no-agents'], { cwd: app, prompter, fetch }),
+    ).toBe(0);
     expect(prompter.asked[1]).toBe(
       'src/theme/theme.ts already exists. Overwrite it?',
     );
@@ -321,7 +504,10 @@ describe('nitro-ui-kit init --registry', () => {
     writeConfigFile(app, custom);
     const prompter = scriptedPrompter([false]);
     expect(
-      await run(['init', '--registry', registry], { cwd: app, prompter }),
+      await run(['init', '--no-agents', '--registry', registry], {
+        cwd: app,
+        prompter,
+      }),
     ).toBe(0);
     expect(readJson(join(app, CONFIG_FILE))).toEqual({ ...custom, registry });
   });
@@ -331,7 +517,10 @@ describe('nitro-ui-kit init --registry', () => {
     writeConfigFile(app, custom);
     const prompter = scriptedPrompter([true, 'ui', 'hooks', 'theme']);
     expect(
-      await run(['init', '--registry', registry], { cwd: app, prompter }),
+      await run(['init', '--no-agents', '--registry', registry], {
+        cwd: app,
+        prompter,
+      }),
     ).toBe(0);
     expect(readJson(join(app, CONFIG_FILE))).toEqual({
       registry,

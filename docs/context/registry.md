@@ -89,7 +89,7 @@ The kit theme holds the tokens every component reads. It is a registry item like
 The CLI binary is `nitro-ui-kit`. In a NitroUI app, the user runs:
 
 ```bash
-# Set up the kit: writes the config (target folders) and adds the theme
+# Set up the kit: writes the config (target folders), adds the theme and the instructions for coding agents
 nitro-ui-kit init
 
 # Add a component from the default registry
@@ -110,6 +110,7 @@ nitro-ui-kit diff
 ```
 
 - `init` writes `nitro-ui-kit.config.json` at the app root, then adds the [theme](#theme) to `folders.theme`. The config is written before the theme is fetched: when the fetch fails, the config stays, and running `init` again is enough.
+- Last, `init` writes a block of instructions for coding agents in `AGENTS.md` at the app root, between the markers `<!-- nitro-ui-kit:start -->` and `<!-- nitro-ui-kit:end -->`: the alpha notice, the folders of the config, how to add a component, the rules of the kit. It asks first; `--yes` writes it without the question, and `--no-agents` refuses it. An existing `AGENTS.md` is never replaced: the block is added at the end, or what is between the markers is replaced. A `CLAUDE.md` that exists and does not name `AGENTS.md` gets a block with the line `@AGENTS.md`; `init` never creates `CLAUDE.md`.
 - `init` asks questions. Without a terminal (stdin and stdout) and without `--yes`, it stops with an error and writes nothing.
 - `add` also copies the kit items the component is built on. For example, `nitro-ui-kit add button` also adds `pressable` and `icon`.
 - If a file of a named item already exists, `add` asks before overwriting it. An existing file of an item added only as a dependency is kept as it is.

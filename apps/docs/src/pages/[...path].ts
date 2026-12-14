@@ -1,5 +1,5 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
-import { docsLlms } from '@/lib/source';
+import { docsLlms, serveLlms } from '@/lib/source';
 
 export const prerender = true;
 
@@ -11,4 +11,4 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 export const GET: APIRoute = async ({ params }) =>
-  (await docsLlms.serve(`/${params.path}`))!;
+  (await serveLlms(`/${params.path}`))!;

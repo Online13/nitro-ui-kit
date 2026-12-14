@@ -21,6 +21,7 @@ The CLI needs Node 22 or later.
 | ------------------ | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `-y, --yes`        | `init`, `add`  | Skip the questions. `init` keeps a valid config or writes the defaults, and keeps your theme files. `add` overwrites the files you asked for. |
 | `--registry <url>` | `init`         | The registry URL to write in the config.                                                                                                      |
+| `--no-agents`      | `init`         | Do not write the instructions for coding agents.                                                                                              |
 | `--dry-run`        | `add`          | Say what `add` would do with each file and npm package. Write nothing.                                                                        |
 | `--diff`           | `add`          | As `--dry-run`, and show the lines that would change in each existing file.                                                                   |
 | `--json`           | `info`, `diff` | Print JSON only.                                                                                                                              |
@@ -33,7 +34,7 @@ The CLI needs Node 22 or later.
 npx nitro-ui-kit init
 ```
 
-`init` writes `nitro-ui-kit.config.json` at the app root, then adds the kit theme. It takes no arguments.
+`init` writes `nitro-ui-kit.config.json` at the app root, adds the kit theme, then writes the [instructions for coding agents](#instructions-for-coding-agents) in `AGENTS.md`. It takes no arguments.
 
 ### Questions
 
@@ -92,6 +93,53 @@ Kept nitro-ui-kit.config.json, which is not valid. Correct it, or run nitro-ui-k
 The new config keeps the registry of the invalid one when that field is a valid URL. Otherwise it gets the default registry. `--registry` wins in both cases.
 
 In both cases, `init` then adds the theme.
+
+### Instructions for coding agents
+
+Last, `init` writes a block of instructions in `AGENTS.md`, at the app root, for the coding agents that work in the app. The block says that the kit is in alpha, where the components and the theme are in your app, how to add a component, and the rules of the kit. It sits between two markers:
+
+```md title="AGENTS.md"
+<!-- nitro-ui-kit:start -->
+
+## nitro-ui-kit
+
+This app uses [nitro-ui-kit](https://nitro-ui-kit.dev), a component kit for NitroUI. The kit is in alpha, ...
+
+<!-- nitro-ui-kit:end -->
+```
+
+`init` asks `Write the kit instructions for coding agents in AGENTS.md?`. The default is Yes. With `--yes`, it writes the block without the question. To refuse it, answer No or pass `--no-agents`.
+
+`init` never replaces an `AGENTS.md` you have:
+
+| `AGENTS.md`       | What `init` does                                            |
+| ----------------- | ----------------------------------------------------------- |
+| Does not exist    | Creates it, with the block alone.                           |
+| Has no kit block  | Adds the block at the end. The rest of the file stays.      |
+| Has the kit block | Replaces what is between the two markers, and nothing else. |
+
+Run `init` again to update the block, after an update of the CLI or a change of the folders. `init` rewrites what is between the markers, so write your own instructions outside them. When the block is up to date, `init` does not ask.
+
+When a file has the start marker without the end marker, `init` leaves it as it is and says so.
+
+#### CLAUDE.md
+
+Claude Code reads `CLAUDE.md`, not `AGENTS.md`. `init` does not copy the instructions there: it makes `CLAUDE.md` import `AGENTS.md`, so the text stays in one file.
+
+| `CLAUDE.md`               | What `init` does                                 |
+| ------------------------- | ------------------------------------------------ |
+| Does not exist            | Nothing. `init` does not create it.              |
+| Names `AGENTS.md`         | Nothing.                                         |
+| Does not name `AGENTS.md` | Adds the block below at the end. The rest stays. |
+
+```md title="CLAUDE.md"
+<!-- nitro-ui-kit:start -->
+
+@AGENTS.md
+<!-- nitro-ui-kit:end -->
+```
+
+The import loads the whole `AGENTS.md`, not only the kit block. If your app already had an `AGENTS.md` that Claude Code did not read, it reads it from now on. The question of `init` names both files in that case.
 
 ### `--registry`
 
