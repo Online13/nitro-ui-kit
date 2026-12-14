@@ -4,34 +4,86 @@ description: A bar of tabs and the panel of the selected one, to move between vi
 ---
 
 <PhonePreview frame="none">
-  <div className="kit-body" data-align="center">
-    <div className="kit-touch-area kit-tabs-demo">
+  <div className="kit-callouts">
+    <div className="kit-callouts-figure kit-tabs-callouts">
       <div
-        className="kit-tabs-list"
-        style={{ '--kit-tabs-count': 3, '--kit-tabs-index': 0 }}
+        className="kit-stack kit-tabs-demo-root"
+        data-gap="md"
+        data-callout-part="1"
+        data-callout-container="root"
       >
-        <span
-          className="kit-tabs-trigger kit-type-body-strong"
-          data-selected
-          data-demo-tab="1"
-        >
-          <span>About</span>
-        </span>
-        <span
-          className="kit-tabs-trigger kit-type-body-strong"
-          data-demo-tab="2"
-        >
-          <span>Chapters</span>
-        </span>
-        <span
-          className="kit-tabs-trigger kit-type-body-strong"
-          data-demo-tab="3"
-        >
-          <span>Reviews</span>
-        </span>
-        <span className="kit-tabs-line" />
+        <div className="kit-touch-area kit-tabs-demo">
+          <div
+            className="kit-tabs-list"
+            style={{ '--kit-tabs-count': 3, '--kit-tabs-index': 0 }}
+            data-callout-part="2"
+          >
+            <span
+              className="kit-tabs-trigger kit-type-body-strong"
+              data-selected
+              data-demo-tab="1"
+              data-callout-part="3"
+            >
+              <span>About</span>
+            </span>
+            <span
+              className="kit-tabs-trigger kit-type-body-strong"
+              data-demo-tab="2"
+            >
+              <span>Notes</span>
+            </span>
+            <span
+              className="kit-tabs-trigger kit-type-body-strong"
+              data-demo-tab="3"
+            >
+              <span>Reviews</span>
+            </span>
+            <span className="kit-tabs-line" />
+          </div>
+          <span className="kit-touch" aria-hidden="true" />
+        </div>
+        <div className="kit-tabs-demo-panels">
+          <span
+            className="kit-type-body"
+            data-text-color="primary"
+            data-demo-panel="1"
+            data-callout-part="4"
+            data-callout-container
+          >
+            Robert Louis Stevenson, 1883
+          </span>
+          <span
+            className="kit-type-body"
+            data-text-color="primary"
+            data-demo-panel="2"
+            data-callout-part="4"
+            data-callout-container
+          >
+            3 notes, in chapters 2, 5 and 9
+          </span>
+          <span
+            className="kit-type-body"
+            data-text-color="primary"
+            data-demo-panel="3"
+            data-callout-part="4"
+            data-callout-container
+          >
+            4.6 out of 5, from 212 readers
+          </span>
+        </div>
       </div>
-      <span className="kit-touch" aria-hidden="true" />
+      <span className="kit-callout" data-callout="1" data-side="start">
+        <span className="kit-callout-label">Tabs</span>
+      </span>
+      <span className="kit-callout" data-callout="2" data-side="start">
+        <span className="kit-callout-label">TabsList</span>
+      </span>
+      <span className="kit-callout" data-callout="3" data-side="start">
+        <span className="kit-callout-label">TabsTrigger</span>
+      </span>
+      <span className="kit-callout" data-callout="4" data-side="start">
+        <span className="kit-callout-label">TabsContent</span>
+      </span>
     </div>
   </div>
 </PhonePreview>
