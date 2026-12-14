@@ -371,6 +371,20 @@
       "registryDependencies": []
     },
     {
+      "name": "slider",
+      "type": "component",
+      "title": "Slider",
+      "description": "Picks a number in a range by dragging a thumb along a rail.",
+      "files": [
+        {
+          "path": "components/slider.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
       "name": "tabs",
       "type": "component",
       "title": "Tabs",

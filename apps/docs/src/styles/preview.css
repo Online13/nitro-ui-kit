@@ -4752,6 +4752,225 @@
   padding-block: var(--kit-spacing-md);
 }
 
+/* ---------- Slider ---------- */
+
+/*
+ * `Slider`: the area that takes the drag, `sizes.hitTarget` high and as wide as its parent.
+ * `--kit-slider-value` is the place of `value`, from 0 at `min` to 1 at `max`; set it on
+ * `kit-slider`. `kit-slider-rail` is a `spacing.xs` high `border` rail that runs between the
+ * centers of the thumb at `min` and at `max`. `kit-slider-fill` is the `primary` part of the rail,
+ * up to the thumb center. `kit-slider-thumb` is a `sizes.icon` `onPrimary` circle with a
+ * `spacing.xxs` `primary` ring, inside its size. `data-disabled` dims it to `opacity.disabled`.
+ */
+.kit-slider {
+  --kit-slider-value: 0;
+  --kit-slider-thumb: var(--kit-size-icon);
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: var(--kit-size-hit-target);
+}
+
+.kit-slider-rail {
+  position: relative;
+  flex: 1;
+  height: var(--kit-spacing-xs);
+  margin: 0 calc(var(--kit-slider-thumb) / 2);
+  overflow: hidden;
+  border-radius: calc(var(--kit-spacing-xs) / 2);
+  background: var(--kit-color-border);
+}
+
+.kit-slider-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(var(--kit-slider-value) * 100%);
+  background: var(--kit-color-primary);
+}
+
+.kit-slider-thumb {
+  position: absolute;
+  top: calc((var(--kit-size-hit-target) - var(--kit-slider-thumb)) / 2);
+  left: calc(var(--kit-slider-value) * (100% - var(--kit-slider-thumb)));
+  box-sizing: border-box;
+  width: var(--kit-slider-thumb);
+  height: var(--kit-slider-thumb);
+  border: var(--kit-spacing-xxs) solid var(--kit-color-primary);
+  border-radius: 50%;
+  background: var(--kit-color-on-primary);
+}
+
+.kit-slider[data-disabled] {
+  opacity: var(--kit-opacity-disabled);
+}
+
+/*
+ * Top preview of the Slider page: one Slider, 280 wide, at 0.3. A `kit-touch` presses the thumb
+ * and drags it to 0.8, lifts, then presses it again and drags it back to 0.3. The thumb and the
+ * fill follow the finger, with no animation of their own, as in the component during a drag. The
+ * indicator points are known from the box: the thumb center at a value is half a thumb plus the
+ * value times the width less a thumb.
+ *
+ * The loop lasts 6 seconds. In seconds: the indicator fades in under the thumb (0.24 to 0.48),
+ * glides onto it (to 0.96), presses (1.14), drags to 0.8 (1.2 to 2.4), lifts (2.46 to 2.58),
+ * presses again (2.94), drags back to 0.3 (3 to 4.2), lifts (4.26 to 4.38), and glides aside and
+ * fades out (4.5 to 5.1).
+ */
+.kit-slider-demo {
+  --kit-slider-demo-loop: 6s;
+  --kit-slider-demo-thumb: var(--kit-size-icon);
+  width: 280px;
+}
+
+.kit-slider-demo .kit-slider {
+  --kit-slider-value: 0.3;
+}
+
+.kit-slider-demo .kit-slider-fill {
+  animation: kit-slider-demo-fill var(--kit-slider-demo-loop) infinite;
+}
+.kit-slider-demo .kit-slider-thumb {
+  animation: kit-slider-demo-thumb var(--kit-slider-demo-loop) infinite;
+}
+.kit-slider-demo > .kit-touch {
+  animation:
+    kit-slider-demo-touch var(--kit-slider-demo-loop) infinite,
+    kit-slider-demo-touch-press var(--kit-slider-demo-loop) infinite;
+}
+
+@keyframes kit-slider-demo-fill {
+  0%,
+  20% {
+    width: 30%;
+    animation-timing-function: ease-in-out;
+  }
+  40%,
+  50% {
+    width: 80%;
+    animation-timing-function: ease-in-out;
+  }
+  70%,
+  100% {
+    width: 30%;
+  }
+}
+
+@keyframes kit-slider-demo-thumb {
+  0%,
+  20% {
+    left: calc(0.3 * (100% - var(--kit-slider-demo-thumb)));
+    animation-timing-function: ease-in-out;
+  }
+  40%,
+  50% {
+    left: calc(0.8 * (100% - var(--kit-slider-demo-thumb)));
+    animation-timing-function: ease-in-out;
+  }
+  70%,
+  100% {
+    left: calc(0.3 * (100% - var(--kit-slider-demo-thumb)));
+  }
+}
+
+@keyframes kit-slider-demo-touch {
+  0%,
+  4% {
+    left: calc(
+      var(--kit-slider-demo-thumb) / 2 + 0.3 *
+        (100% - var(--kit-slider-demo-thumb)) + 16px
+    );
+    top: calc(50% + 24px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  8% {
+    left: calc(
+      var(--kit-slider-demo-thumb) / 2 + 0.3 *
+        (100% - var(--kit-slider-demo-thumb)) + 16px
+    );
+    top: calc(50% + 24px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  16%,
+  20% {
+    left: calc(
+      var(--kit-slider-demo-thumb) / 2 + 0.3 *
+        (100% - var(--kit-slider-demo-thumb))
+    );
+    top: 50%;
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  40%,
+  50% {
+    left: calc(
+      var(--kit-slider-demo-thumb) / 2 + 0.8 *
+        (100% - var(--kit-slider-demo-thumb))
+    );
+    top: 50%;
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  70%,
+  75% {
+    left: calc(
+      var(--kit-slider-demo-thumb) / 2 + 0.3 *
+        (100% - var(--kit-slider-demo-thumb))
+    );
+    top: 50%;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  85%,
+  100% {
+    left: calc(
+      var(--kit-slider-demo-thumb) / 2 + 0.3 *
+        (100% - var(--kit-slider-demo-thumb)) - 12px
+    );
+    top: calc(50% + 24px);
+    opacity: 0;
+  }
+}
+
+/* Down from 19% to 41% and from 49% to 71%: the finger holds the thumb during each drag. */
+@keyframes kit-slider-demo-touch-press {
+  0%,
+  17% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  19%,
+  41% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  43%,
+  47% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  49%,
+  71% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  73%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-slider-demo .kit-slider-fill,
+  .kit-slider-demo .kit-slider-thumb {
+    animation: none;
+  }
+}
+
 /* ---------- Textarea ---------- */
 
 /*

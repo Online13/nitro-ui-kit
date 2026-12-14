@@ -19,6 +19,7 @@ import { RadioScreen } from '../screens/RadioScreen';
 import { SectionHeaderScreen } from '../screens/SectionHeaderScreen';
 import { SegmentedControlScreen } from '../screens/SegmentedControlScreen';
 import { SkeletonScreen } from '../screens/SkeletonScreen';
+import { SliderScreen } from '../screens/SliderScreen';
 import { SpinnerScreen } from '../screens/SpinnerScreen';
 import { StateViewScreen } from '../screens/StateViewScreen';
 import { SwitchScreen } from '../screens/SwitchScreen';
@@ -63,6 +64,7 @@ export function Routes() {
         <Stack.Screen name={routes.SWITCH} component={SwitchScreen} />
         <Stack.Screen name={routes.CHECKBOX} component={CheckboxScreen} />
         <Stack.Screen name={routes.RADIO} component={RadioScreen} />
+        <Stack.Screen name={routes.SLIDER} component={SliderScreen} />
         {/* Display */}
         <Stack.Screen name={routes.ICON} component={IconScreen} />
         <Stack.Screen name={routes.AVATAR} component={AvatarScreen} />
