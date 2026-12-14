@@ -175,6 +175,20 @@
       "registryDependencies": ["pressable", "text"]
     },
     {
+      "name": "textarea",
+      "type": "component",
+      "title": "Textarea",
+      "description": "Text field of several lines that grows with its text, with a placeholder and an error message.",
+      "files": [
+        {
+          "path": "components/textarea.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": ["nitro-ui-core@0.6.1"],
+      "registryDependencies": ["text"]
+    },
+    {
       "name": "app-bar",
       "type": "component",
       "title": "AppBar",
