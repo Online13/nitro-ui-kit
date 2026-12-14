@@ -387,6 +387,183 @@
   }
 }
 
+/* ---------- Callouts ---------- */
+
+/*
+ * Names the parts of a component in a top preview. They are not part of any component.
+ *
+ * `kit-callouts` takes the width of the preview, and holds one `kit-callouts-figure`: the
+ * component, then one `kit-callout` per part, each with a `kit-callout-label` that holds the name
+ * of the part as written in code. On `kit-callout`: `data-callout`, the number of the callout
+ * (1, 2, ...), and `data-side`, `start` or `end`, the side of its legend. The component page sets,
+ * on each callout, the point it names, from the top left corner of the component:
+ * `--kit-callout-x` and `--kit-callout-y`, from the `--kit-*` variables, as the indicator points
+ * of a `kit-touch`.
+ *
+ * Where the preview is at least 37.5rem (600) wide inside its padding, the legends sit beside the
+ * component, each with a straight hairline from the legend to a dot on its point: room for a component
+ * 320 wide and legends of 16 characters on both sides. On a narrower preview, a numbered marker
+ * sits in a gutter before the component, at the height of each point, and the legends are listed
+ * under the component with their numbers, two per row.
+ */
+.kit-callouts {
+  --kit-callouts-gutter: var(--kit-spacing-xl);
+  --kit-callouts-gap: var(--kit-spacing-sm);
+  --kit-callouts-dot: 5px;
+  --kit-callouts-marker: 16px;
+  /* Opaque, so the line has the same color on any background of the preview. */
+  --kit-callouts-line: color-mix(
+    in srgb,
+    var(--kit-color-on-muted) 50%,
+    var(--kit-color-background)
+  );
+  align-self: stretch;
+  container: kit-callouts / inline-size;
+  padding: var(--kit-spacing-md) var(--kit-spacing-screen);
+}
+
+.kit-callouts-figure {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.kit-callout-label {
+  color: var(--kit-color-on-muted);
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+/* The numbered marker on the point. */
+.kit-callout::after {
+  content: attr(data-callout);
+  position: absolute;
+  top: var(--kit-callout-y);
+  left: calc(var(--kit-callouts-marker) / 2);
+}
+
+/* The marker, and the number before a legend in the list. */
+.kit-callout::after,
+.kit-callout::before {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--kit-callouts-marker);
+  height: var(--kit-callouts-marker);
+  border: var(--kit-size-hairline) solid var(--kit-color-on-muted);
+  border-radius: 50%;
+  background: var(--kit-color-background);
+  color: var(--kit-color-on-muted);
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.kit-callout::after {
+  translate: -50% -50%;
+}
+
+/*
+ * Narrow preview: a grid of four columns, number, name, number, name. The component spans them,
+ * after the gutter of the markers. The callouts lay out their number and their label in it.
+ */
+@container kit-callouts (width < 37.5rem) {
+  .kit-callouts-figure {
+    display: grid;
+    grid-template-columns: repeat(2, auto minmax(0, 1fr));
+    align-items: center;
+    gap: var(--kit-spacing-sm) var(--kit-spacing-xs);
+  }
+
+  .kit-callouts-figure > :not(.kit-callout) {
+    grid-column: 1 / -1;
+    max-width: calc(100% - var(--kit-callouts-marker) * 1.5);
+    margin: 0 0 var(--kit-spacing-sm) calc(var(--kit-callouts-marker) * 1.5);
+  }
+
+  .kit-callout {
+    display: contents;
+  }
+
+  .kit-callout::before {
+    content: attr(data-callout);
+  }
+
+  .kit-callout-label {
+    margin-right: var(--kit-spacing-md);
+  }
+}
+
+/*
+ * Wide preview: the legends beside the component. A callout is a straight line with no height,
+ * from the end of the gutter to its point: `::before` draws the line, `::after` the dot. Its
+ * legend sits at the other end, at the same height.
+ */
+@container kit-callouts (width >= 37.5rem) {
+  .kit-callout {
+    position: absolute;
+    top: var(--kit-callout-y);
+    height: 0;
+  }
+
+  .kit-callout[data-side='start'] {
+    left: calc(var(--kit-callouts-gutter) * -1);
+    width: calc(var(--kit-callouts-gutter) + var(--kit-callout-x));
+  }
+
+  .kit-callout[data-side='end'] {
+    left: var(--kit-callout-x);
+    right: calc(var(--kit-callouts-gutter) * -1);
+  }
+
+  .kit-callout::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    width: auto;
+    height: var(--kit-size-hairline);
+    border: none;
+    border-radius: 0;
+    background: var(--kit-callouts-line);
+  }
+
+  .kit-callout::after {
+    content: '';
+    top: calc(var(--kit-size-hairline) / 2);
+    width: var(--kit-callouts-dot);
+    height: var(--kit-callouts-dot);
+    border: none;
+    background: var(--kit-color-on-muted);
+  }
+
+  .kit-callout[data-side='start']::after {
+    left: 100%;
+  }
+
+  .kit-callout[data-side='end']::after {
+    left: 0;
+  }
+
+  .kit-callout-label {
+    position: absolute;
+    top: calc(var(--kit-size-hairline) / 2);
+    translate: 0 -50%;
+  }
+
+  .kit-callout[data-side='start'] .kit-callout-label {
+    right: calc(100% + var(--kit-callouts-gap));
+  }
+
+  .kit-callout[data-side='end'] .kit-callout-label {
+    left: calc(100% + var(--kit-callouts-gap));
+  }
+}
+
 /* ---------- Components ---------- */
 
 /* Each component page adds the classes of its component below. */
@@ -3226,9 +3403,56 @@
   color: var(--kit-color-destructive);
 }
 
-/* Top preview of the Field page: a field with a description and one with an error, 320 wide. */
+/*
+ * Top preview of the Field page: one field with every part, 320 wide, and a callout on each. The
+ * points are read from the box: the label line, the field (`sizes.hitTarget + spacing.xs` high),
+ * then the description and error lines, with a `spacing.xs` gap between them. The text parts
+ * are named in the middle of their start padding, on their first line; the `Input` on its end
+ * border.
+ */
 .kit-field-demo {
   width: 320px;
+  max-width: 100%;
+}
+
+.kit-field-callouts {
+  --kit-field-callouts-label: var(--kit-type-secondary-line);
+  --kit-field-callouts-input: calc(
+    var(--kit-size-hit-target) + var(--kit-spacing-xs)
+  );
+  --kit-field-callouts-description: calc(
+    var(--kit-field-callouts-label) + var(--kit-field-callouts-input) +
+      var(--kit-spacing-xs) * 2
+  );
+}
+
+.kit-field-callouts > .kit-callout[data-side='start'] {
+  --kit-callout-x: calc(var(--kit-spacing-md) / 2);
+}
+
+.kit-field-callouts > [data-callout='1'] {
+  --kit-callout-y: calc(var(--kit-field-callouts-label) / 2);
+}
+
+.kit-field-callouts > [data-callout='2'] {
+  --kit-callout-x: calc(100% - var(--kit-size-hairline) / 2);
+  --kit-callout-y: calc(
+    var(--kit-field-callouts-label) + var(--kit-spacing-xs) +
+      var(--kit-field-callouts-input) / 2
+  );
+}
+
+.kit-field-callouts > [data-callout='3'] {
+  --kit-callout-y: calc(
+    var(--kit-field-callouts-description) + var(--kit-type-caption-line) / 2
+  );
+}
+
+.kit-field-callouts > [data-callout='4'] {
+  --kit-callout-y: calc(
+    var(--kit-field-callouts-description) + var(--kit-type-caption-line) * 1.5 +
+      var(--kit-spacing-xs)
+  );
 }
 
 /* ---------- Switch ---------- */

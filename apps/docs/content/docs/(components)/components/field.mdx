@@ -4,18 +4,18 @@ description: Label, help text and error message around a form control.
 ---
 
 <PhonePreview frame="none">
-  <div className="kit-body" data-align="center">
-    <div className="kit-stack kit-field-demo" data-gap="xl">
-      <div className="kit-field">
+  <div className="kit-callouts">
+    <div className="kit-callouts-figure kit-field-callouts">
+      <div className="kit-field kit-field-demo">
         <span
           className="kit-field-label kit-type-secondary"
           data-text-color="primary"
         >
           Email
         </span>
-        <div className="kit-input">
+        <div className="kit-input" data-error>
           <div className="kit-input-field">
-            <span className="kit-input-text kit-type-body">ada@mail.com</span>
+            <span className="kit-input-text kit-type-body">ada@</span>
           </div>
         </div>
         <span
@@ -24,28 +24,27 @@ description: Label, help text and error message around a form control.
         >
           We only use it to sign you in.
         </span>
-      </div>
-      <div className="kit-field">
-        <span
-          className="kit-field-label kit-type-secondary"
-          data-text-color="primary"
-        >
-          Username
-        </span>
-        <div className="kit-input" data-error>
-          <div className="kit-input-field">
-            <span className="kit-input-text kit-type-body">ada lovelace</span>
-          </div>
-        </div>
         <span className="kit-field-error kit-type-caption">
-          Use letters, numbers and dashes only.
+          Enter a full email address.
         </span>
       </div>
+      <span className="kit-callout" data-callout="1" data-side="start">
+        <span className="kit-callout-label">FieldLabel</span>
+      </span>
+      <span className="kit-callout" data-callout="2" data-side="end">
+        <span className="kit-callout-label">Input</span>
+      </span>
+      <span className="kit-callout" data-callout="3" data-side="start">
+        <span className="kit-callout-label">FieldDescription</span>
+      </span>
+      <span className="kit-callout" data-callout="4" data-side="start">
+        <span className="kit-callout-label">FieldError</span>
+      </span>
     </div>
   </div>
 </PhonePreview>
 
-`Field` is built from parts, like `Item`:
+`Field` is built from parts, like `Item`. The preview above shows them all in one field, the `Input` with its `invalid` look:
 
 - `Field`: a column with a `spacing.xs` gap. It stretches to the width of its parent, and so does the control in it.
 - `FieldLabel`: `Text` `secondary`, in the `primary` color. It stays on one line, and is truncated when too long.
