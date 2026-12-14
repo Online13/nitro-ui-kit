@@ -129,9 +129,9 @@ export const catalog: readonly CatalogSection[] = [
         description: 'Loading placeholder',
       },
       {
-        route: routes.EMPTY_STATE,
-        title: 'EmptyState',
-        description: 'Empty or failed view',
+        route: routes.STATE_VIEW,
+        title: 'StateView',
+        description: 'Empty, failed or offline view',
       },
     ],
   },

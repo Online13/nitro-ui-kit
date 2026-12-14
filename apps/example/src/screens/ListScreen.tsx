@@ -14,11 +14,11 @@ import { ScreenHeader } from '../components/molecules/ScreenHeader';
 import { AppBar, AppBarBackButton } from '../lib/ui/app-bar';
 import { Button, ButtonText } from '../lib/ui/button';
 import {
-  EmptyState,
-  EmptyStateActions,
-  EmptyStateDescription,
-  EmptyStateTitle,
-} from '../lib/ui/empty-state';
+  StateView,
+  StateViewActions,
+  StateViewDescription,
+  StateViewTitle,
+} from '../lib/ui/state-view';
 import { icons } from '../assets/icons';
 import { spacing, useTheme } from '../lib/theme/theme';
 import { LoadMoreFooter } from '../features/books/components/LoadMoreFooter';
@@ -144,31 +144,31 @@ export function ListScreen({
     content = <NetworkError onRetry={list.retry} />;
   } else if (list.status === 'error') {
     content = (
-      <EmptyState>
-        <EmptyStateTitle>This list couldn't be loaded</EmptyStateTitle>
-        <EmptyStateDescription>
+      <StateView>
+        <StateViewTitle>This list couldn't be loaded</StateViewTitle>
+        <StateViewDescription>
           Open Library sent an answer the app can't use. Try again in a moment.
-        </EmptyStateDescription>
-        <EmptyStateActions>
+        </StateViewDescription>
+        <StateViewActions>
           <Button
             onPress={list.retry}
             layout={{ paddingHorizontal: spacing.xl }}
           >
             <ButtonText>Try again</ButtonText>
           </Button>
-        </EmptyStateActions>
-      </EmptyState>
+        </StateViewActions>
+      </StateView>
     );
   } else if (list.status === 'success' && items.length === 0) {
     content = (
       <>
         <Header {...ranking} />
-        <EmptyState>
-          <EmptyStateTitle>No books in this list</EmptyStateTitle>
-          <EmptyStateDescription>
+        <StateView>
+          <StateViewTitle>No books in this list</StateViewTitle>
+          <StateViewDescription>
             Open Library returned no books for this ranking.
-          </EmptyStateDescription>
-        </EmptyState>
+          </StateViewDescription>
+        </StateView>
       </>
     );
   } else if (list.status === 'success') {

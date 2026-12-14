@@ -1,9 +1,9 @@
 import { Button, ButtonText } from '../../../lib/ui/button';
 import {
-  EmptyState,
-  EmptyStateActions,
-  EmptyStateDescription,
-} from '../../../lib/ui/empty-state';
+  StateView,
+  StateViewActions,
+  StateViewDescription,
+} from '../../../lib/ui/state-view';
 import { spacing } from '../../../lib/theme/theme';
 
 export interface SectionMessageProps {
@@ -18,17 +18,17 @@ export interface SectionMessageProps {
  */
 export function SectionMessage({ message, onRetry }: SectionMessageProps) {
   return (
-    <EmptyState layout={{ flex: 0, paddingVertical: spacing.lg }}>
-      <EmptyStateDescription layout={{ marginTop: 0 }}>
+    <StateView layout={{ flex: 0, paddingVertical: spacing.lg }}>
+      <StateViewDescription layout={{ marginTop: 0 }}>
         {message}
-      </EmptyStateDescription>
+      </StateViewDescription>
       {onRetry !== undefined && (
-        <EmptyStateActions layout={{ marginTop: spacing.md }}>
+        <StateViewActions layout={{ marginTop: spacing.md }}>
           <Button variant="contained" size="small" onPress={onRetry}>
             <ButtonText>Try again</ButtonText>
           </Button>
-        </EmptyStateActions>
+        </StateViewActions>
       )}
-    </EmptyState>
+    </StateView>
   );
 }
