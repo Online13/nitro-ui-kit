@@ -10,6 +10,7 @@ import { spacing, useTheme } from '../lib/theme/theme';
 import { CatalogList } from '../features/catalog/components/CatalogList';
 import { catalog } from '../features/catalog/utils/catalog';
 import { useRootNavigation } from '../routes/hooks/useRootNavigation';
+import type { RootNavigation } from '../routes/types';
 
 /** Home: every component of the kit, in the sections of the docs sidebar. A row opens its screen. */
 export function HomeScreen() {
@@ -35,7 +36,13 @@ export function HomeScreen() {
           </View>
           <CatalogList
             sections={catalog}
-            onOpen={(route) => navigation.push(route)}
+            // `push` checks a union of routes against one argument list per route, and TypeScript
+            // gives up past 25 routes. No route takes params: the list of any route fits.
+            onOpen={(route) =>
+              navigation.push(
+                ...([route] as Parameters<RootNavigation['push']>),
+              )
+            }
           />
         </ScrollViewContent>
       </ScrollView>

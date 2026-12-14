@@ -57,6 +57,11 @@ export const catalog: readonly CatalogSection[] = [
         description: 'Text field with an error state',
       },
       {
+        route: routes.TEXTAREA,
+        title: 'Textarea',
+        description: 'Text field of several lines',
+      },
+      {
         route: routes.CHIP_GROUP,
         title: 'ChipGroup',
         description: 'Single choice among chips',
@@ -123,6 +128,16 @@ export const catalog: readonly CatalogSection[] = [
         title: 'SectionHeader',
         description: 'Header of a content section',
       },
+      {
+        route: routes.DIVIDER,
+        title: 'Divider',
+        description: 'Line between two blocks',
+      },
+      {
+        route: routes.TABS,
+        title: 'Tabs',
+        description: 'Bar of tabs and the selected panel',
+      },
     ],
   },
   {
@@ -134,9 +149,14 @@ export const catalog: readonly CatalogSection[] = [
         description: 'Loading placeholder',
       },
       {
-        route: routes.EMPTY_STATE,
-        title: 'EmptyState',
-        description: 'Empty or failed view',
+        route: routes.SPINNER,
+        title: 'Spinner',
+        description: 'Loading indicator',
+      },
+      {
+        route: routes.STATE_VIEW,
+        title: 'StateView',
+        description: 'Empty, failed or offline view',
       },
     ],
   },

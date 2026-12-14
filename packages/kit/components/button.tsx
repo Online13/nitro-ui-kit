@@ -1,22 +1,11 @@
+import { createContext, use, useMemo, type ReactNode } from 'react';
 import {
-  createContext,
-  use,
-  useEffect,
-  useMemo,
-  useRef,
-  type ReactNode,
-} from 'react';
-import {
-  AnimationCurve,
   Text as NativeText,
-  View,
   type ColorValue,
   type TextProps as NativeTextProps,
   type ViewProps,
-  type ViewRef,
 } from 'nitro-ui-renderer';
 import {
-  motion,
   opacity,
   radius,
   sizes,
@@ -28,6 +17,7 @@ import {
 import type { DistributiveOmit, IconSource } from '@kit/theme/types';
 import { Icon } from '@kit/components/icon';
 import { Pressable } from '@kit/components/pressable';
+import { Spinner } from '@kit/components/spinner';
 
 export type ButtonVariant = 'fill' | 'contained' | 'ghost' | 'link';
 export type ButtonColor = 'primary' | 'secondary' | 'destructive' | 'accent';
@@ -187,57 +177,10 @@ export function ButtonIcon({ source }: ButtonIconProps) {
 }
 
 /**
- * Loading indicator of a Button: three dots that pulse in turn, as wide as a `ButtonIcon`.
+ * Loading indicator of a Button: a `Spinner` as wide as a `ButtonIcon`, in the content color.
  * Showing it does not disable the Button: pass `disabled` to the Button for that.
  */
 export function ButtonSpinner(_props: ButtonSpinnerProps) {
   const { content, size } = useButton('ButtonSpinner');
-  const iconSize = sizeStyles[size].icon;
-  const dot = iconSize / 4;
-  const first = useRef<ViewRef>(null);
-  const second = useRef<ViewRef>(null);
-  const third = useRef<ViewRef>(null);
-
-  useEffect(() => {
-    const dots = [first, second, third];
-    const step = motion.pulse / dots.length;
-    let active = 0;
-    const tick = () => {
-      dots.forEach((dotRef, index) => {
-        const view = dotRef.current;
-        if (view === null) return;
-        const dotOpacity = index === active ? 1 : motion.pulseOpacity;
-        view
-          .animate(step, AnimationCurve.EaseInOut, () => {
-            view.opacity = dotOpacity;
-          })
-          .startAnimation();
-      });
-      active = (active + 1) % dots.length;
-    };
-    tick();
-    const interval = setInterval(tick, step * 1000);
-    return () => clearInterval(interval);
-  }, []);
-
-  return (
-    <View
-      layout={{
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        width: iconSize,
-        height: iconSize,
-      }}
-    >
-      {[first, second, third].map((dotRef, index) => (
-        <View
-          key={index}
-          ref={dotRef}
-          layout={{ width: dot, height: dot }}
-          style={{ background: content, cornerRadius: radius.full(dot) }}
-        />
-      ))}
-    </View>
-  );
+  return <Spinner size={sizeStyles[size].icon} color={content} />;
 }

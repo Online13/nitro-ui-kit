@@ -116,7 +116,7 @@
         }
       ],
       "dependencies": [],
-      "registryDependencies": ["pressable", "icon"]
+      "registryDependencies": ["pressable", "icon", "spinner"]
     },
     {
       "name": "chip",
@@ -175,6 +175,20 @@
       "registryDependencies": ["pressable", "text"]
     },
     {
+      "name": "textarea",
+      "type": "component",
+      "title": "Textarea",
+      "description": "Text field of several lines that grows with its text, with a placeholder and an error message.",
+      "files": [
+        {
+          "path": "components/textarea.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": ["nitro-ui-core@0.6.1"],
+      "registryDependencies": ["text"]
+    },
+    {
       "name": "app-bar",
       "type": "component",
       "title": "AppBar",
@@ -196,6 +210,20 @@
       "files": [
         {
           "path": "components/skeleton.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "spinner",
+      "type": "component",
+      "title": "Spinner",
+      "description": "Loading indicator: half a ring that turns.",
+      "files": [
+        {
+          "path": "components/spinner.tsx",
           "type": "component"
         }
       ],
@@ -231,13 +259,13 @@
       "registryDependencies": ["pressable", "text"]
     },
     {
-      "name": "empty-state",
+      "name": "state-view",
       "type": "component",
-      "title": "EmptyState",
-      "description": "Centered block for an empty or failed view: media, title, description and actions. Composed of EmptyStateMedia, EmptyStateTitle, EmptyStateDescription and EmptyStateActions.",
+      "title": "StateView",
+      "description": "Centered block that takes the place of a view's content when there is nothing to show: media, title, description and actions. Composed of StateViewMedia, StateViewTitle, StateViewDescription and StateViewActions.",
       "files": [
         {
-          "path": "components/empty-state.tsx",
+          "path": "components/state-view.tsx",
           "type": "component"
         }
       ],
@@ -329,6 +357,20 @@
       "registryDependencies": ["pressable"]
     },
     {
+      "name": "divider",
+      "type": "component",
+      "title": "Divider",
+      "description": "Thin line between two blocks of content.",
+      "files": [
+        {
+          "path": "components/divider.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
       "name": "slider",
       "type": "component",
       "title": "Slider",
@@ -341,6 +383,20 @@
       ],
       "dependencies": [],
       "registryDependencies": []
+    },
+    {
+      "name": "tabs",
+      "type": "component",
+      "title": "Tabs",
+      "description": "A bar of tabs and the panel of the selected one, built from parts.",
+      "files": [
+        {
+          "path": "components/tabs.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": ["pressable", "text"]
     }
   ]
 }

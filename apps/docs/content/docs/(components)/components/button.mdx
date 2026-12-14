@@ -4,33 +4,52 @@ description: An action button in four variants, four colors and three sizes, bui
 ---
 
 <PhonePreview frame="none">
-  <div className="kit-body" data-align="center">
-    <div className="kit-touch-area kit-button-demo">
-      <span className="kit-button-demo-swap" data-demo-press="1">
-        <span className="kit-button" data-demo-state="idle">
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
-            </svg>
+  <div className="kit-callouts">
+    <div className="kit-callouts-figure kit-button-callouts">
+      <div className="kit-touch-area kit-button-demo">
+        <span className="kit-button-demo-swap" data-demo-press="1">
+          <span className="kit-button" data-demo-state="idle">
+            <span className="kit-icon" data-callout-part="2">
+              <svg viewBox="0 0 24 24">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+              </svg>
+            </span>
+            <span>Add to library</span>
           </span>
-          <span>Add to library</span>
-        </span>
-        <span className="kit-button" data-demo-state="loading" data-disabled>
-          <span className="kit-button-spinner">
-            <span />
-            <span />
-            <span />
+          <span className="kit-button" data-demo-state="loading" data-disabled>
+            <span className="kit-spinner" data-callout-part="3" />
+            <span>Adding</span>
           </span>
-          <span>Adding</span>
         </span>
+        <span
+          className="kit-button"
+          data-variant="ghost"
+          data-callout-part="1"
+          data-callout-container="root"
+        >
+          <span data-callout-part="4">Share</span>
+        </span>
+        <span
+          className="kit-button"
+          data-variant="contained"
+          data-demo-press="2"
+        >
+          <span>Sample</span>
+        </span>
+        <span className="kit-touch" aria-hidden />
+      </div>
+      <span className="kit-callout" data-callout="1" data-side="start">
+        <span className="kit-callout-label">Button</span>
       </span>
-      <span className="kit-button" data-variant="ghost">
-        <span>Share</span>
+      <span className="kit-callout" data-callout="2" data-side="start">
+        <span className="kit-callout-label">ButtonIcon</span>
       </span>
-      <span className="kit-button" data-variant="contained" data-demo-press="2">
-        <span>Sample</span>
+      <span className="kit-callout" data-callout="3" data-side="start">
+        <span className="kit-callout-label">ButtonSpinner</span>
       </span>
-      <span className="kit-touch" aria-hidden />
+      <span className="kit-callout" data-callout="4" data-side="start">
+        <span className="kit-callout-label">ButtonText</span>
+      </span>
     </div>
   </div>
 </PhonePreview>
@@ -66,7 +85,7 @@ The button is built on `Pressable`: while pressed, it scales to `motion.pressSca
 npx nitro-ui-kit add button
 ```
 
-Also copies: `pressable`, `icon`.
+Also copies: `pressable`, `icon`, `spinner`.
 
 ## Usage
 
@@ -471,7 +490,7 @@ function ReminderCard({
 
 ### Loading state
 
-`ButtonSpinner` shows three dots that pulse in turn, as wide as a `ButtonIcon` of the same size. Showing it does not disable the button: pass `disabled` while the action runs.
+`ButtonSpinner` shows half a ring that turns, as wide as a `ButtonIcon` of the same size. Showing it does not disable the button: pass `disabled` while the action runs.
 
 <PhonePreview>
   <div className="kit-app-bar">
@@ -492,11 +511,7 @@ function ReminderCard({
         </span>
       </div>
       <span className="kit-button" data-disabled>
-        <span className="kit-button-spinner">
-          <span />
-          <span />
-          <span />
-        </span>
+        <span className="kit-spinner" />
         <span>Adding</span>
       </span>
     </div>
@@ -766,7 +781,7 @@ An `Icon` in the content color, at the icon size of the button `size`.
 
 ### ButtonSpinner
 
-Three dots in the content color, as wide as a `ButtonIcon`. It has no props.
+A [Spinner](/docs/components/spinner) in the content color, as wide as a `ButtonIcon`. It has no props.
 
 ## Related
 

@@ -1,17 +1,19 @@
 import { useState } from 'react';
 import { Button, ButtonIcon, ButtonText } from '../lib/ui/button';
 import {
-  EmptyState,
-  EmptyStateActions,
-  EmptyStateDescription,
-  EmptyStateMedia,
-  EmptyStateTitle,
-} from '../lib/ui/empty-state';
+  StateView,
+  StateViewActions,
+  StateViewDescription,
+  StateViewMedia,
+  StateViewTitle,
+} from '../lib/ui/state-view';
 import { Icon } from '../lib/ui/icon';
 import {
   SegmentedControl,
   type SegmentedControlOption,
 } from '../lib/ui/segmented-control';
+import { EmptyState } from '../lib/blocks/empty-state';
+import { ErrorState } from '../lib/blocks/error-state';
 import { DemoScreen } from '../components/organisms/DemoScreen';
 import { Playground } from '../components/organisms/Playground';
 import { Control } from '../components/molecules/Control';
@@ -32,21 +34,22 @@ const actionOptions: readonly SegmentedControlOption<Actions>[] = [
   { value: 'two', label: 'Two' },
 ];
 
-/** The EmptyState screen: its media, title, description and actions, inside a frame. */
-export function EmptyStateScreen() {
+/** The StateView screen: its parts inside a frame, then the EmptyState and ErrorState blocks. */
+export function StateViewScreen() {
   const theme = useTheme();
   const [flags, setFlags] = useState({
-    EmptyStateMedia: true,
-    EmptyStateDescription: true,
+    StateViewMedia: true,
+    StateViewDescription: true,
   });
   const [actions, setActions] = useState<Actions>('two');
   const playground = usePressLog();
+  const emptyLog = usePressLog();
   const [retries, setRetries] = useState(0);
 
   return (
     <DemoScreen
-      title="EmptyState"
-      description="Block that replaces a view's content when it is empty or failed to load. It fills its parent and centers its parts."
+      title="StateView"
+      description="Block that takes the place of a view's content when there is nothing to show: empty, failed to load, offline. It fills its parent and centers its parts."
     >
       <Playground
         flush
@@ -54,10 +57,10 @@ export function EmptyStateScreen() {
         result={actions === 'none' ? undefined : playground.result}
         controls={
           <>
-            <Control label="Parts around EmptyStateTitle">
+            <Control label="Parts around StateViewTitle">
               <FlagChips flags={flags} onChange={setFlags} />
             </Control>
-            <Control label="Buttons in EmptyStateActions: each one keeps its own width">
+            <Control label="Buttons in StateViewActions: each one keeps its own width">
               <SegmentedControl
                 options={actionOptions}
                 value={actions}
@@ -67,20 +70,20 @@ export function EmptyStateScreen() {
           </>
         }
       >
-        <EmptyState>
-          {flags.EmptyStateMedia && (
-            <EmptyStateMedia>
+        <StateView>
+          {flags.StateViewMedia && (
+            <StateViewMedia>
               <Icon source={icons.heart} size={48} color={theme.onMuted} />
-            </EmptyStateMedia>
+            </StateViewMedia>
           )}
-          <EmptyStateTitle>No favorites yet</EmptyStateTitle>
-          {flags.EmptyStateDescription && (
-            <EmptyStateDescription>
+          <StateViewTitle>No favorites yet</StateViewTitle>
+          {flags.StateViewDescription && (
+            <StateViewDescription>
               Save a book to find it here on your next visit.
-            </EmptyStateDescription>
+            </StateViewDescription>
           )}
           {actions !== 'none' && (
-            <EmptyStateActions>
+            <StateViewActions>
               <Button onPress={playground.press('Search books')}>
                 <ButtonIcon source={icons.search} />
                 <ButtonText>Search books</ButtonText>
@@ -90,35 +93,40 @@ export function EmptyStateScreen() {
                   <ButtonText>Learn more</ButtonText>
                 </Button>
               )}
-            </EmptyStateActions>
+            </StateViewActions>
           )}
-        </EmptyState>
+        </StateView>
       </Playground>
 
       <Section
-        title="A failed view"
-        description="The same parts when a view failed to load, with one action to try again."
+        title="Use cases"
+        description="Blocks that take props and compose the StateView parts inside."
       >
-        <Preview
-          flush
-          height={FRAME_HEIGHT}
-          result={`Try again pressed ${retries} ${retries === 1 ? 'time' : 'times'}.`}
-        >
-          <EmptyState>
-            <EmptyStateMedia>
-              <Icon source={icons.noNetwork} size={48} color={theme.onMuted} />
-            </EmptyStateMedia>
-            <EmptyStateTitle>No connection</EmptyStateTitle>
-            <EmptyStateDescription>
-              Check your connection, then try again.
-            </EmptyStateDescription>
-            <EmptyStateActions>
-              <Button onPress={() => setRetries((count) => count + 1)}>
-                <ButtonText>Try again</ButtonText>
-              </Button>
-            </EmptyStateActions>
-          </EmptyState>
-        </Preview>
+        <Control label="<EmptyState title description icon action />">
+          <Preview flush height={FRAME_HEIGHT} result={emptyLog.result}>
+            <EmptyState
+              icon={icons.heart}
+              title="No favorites yet"
+              description="Tap the heart on a book to save it here."
+              action={{
+                label: 'Discover books',
+                onPress: emptyLog.press('Discover books'),
+              }}
+            />
+          </Preview>
+        </Control>
+        <Control label="<ErrorState icon onRetry />: default title and description">
+          <Preview
+            flush
+            height={FRAME_HEIGHT}
+            result={`onRetry called ${retries} ${retries === 1 ? 'time' : 'times'}.`}
+          >
+            <ErrorState
+              icon={icons.noNetwork}
+              onRetry={() => setRetries((count) => count + 1)}
+            />
+          </Preview>
+        </Control>
       </Section>
     </DemoScreen>
   );

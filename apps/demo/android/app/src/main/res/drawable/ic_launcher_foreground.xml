@@ -1,0 +1,22 @@
+<!-- The nitro-ui-kit mark (.github/assets/logo-light.svg, 128 x 128), scaled to the 66 dp safe zone of the adaptive icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+  <group
+      android:scaleX="0.54"
+      android:scaleY="0.54"
+      android:translateX="19.44"
+      android:translateY="19.71">
+    <path android:fillColor="#FFFFFF" android:pathData="M22,88H106A10,10 0,0 1,116,98V106A10,10 0,0 1,106,116H22A10,10 0,0 1,12,106V98A10,10 0,0 1,22,88Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M22,52H42A10,10 0,0 1,52,62V70A10,10 0,0 1,42,80H22A10,10 0,0 1,12,70V62A10,10 0,0 1,22,52Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M70,52H106A10,10 0,0 1,116,62V70A10,10 0,0 1,106,80H70A10,10 0,0 1,60,70V62A10,10 0,0 1,70,52Z" />
+    <group
+        android:pivotX="66"
+        android:pivotY="29"
+        android:rotation="-4">
+      <path android:fillColor="#FF5A0B" android:pathData="M40,15H92A10,10 0,0 1,102,25V33A10,10 0,0 1,92,43H40A10,10 0,0 1,30,33V25A10,10 0,0 1,40,15Z" />
+    </group>
+  </group>
+</vector>
