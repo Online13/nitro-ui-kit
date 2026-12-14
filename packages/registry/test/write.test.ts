@@ -608,18 +608,22 @@ describe('nitro-ui-kit add (write)', () => {
 
   test('keeps a dependency file of an item named by a third-party URL', async () => {
     const app = createApp(registry);
-    const badge = 'src/components/ui/badge.tsx';
+    const badge = 'src/components/ui/fixture-third-party/badge.tsx';
     writeFileSync(join(app, 'package.json'), '{}');
-    mkdirSync(join(app, 'src/components/ui'), { recursive: true });
+    mkdirSync(join(app, 'src/components/ui/fixture-third-party'), {
+      recursive: true,
+    });
     writeFileSync(join(app, badge), 'my badge');
     const result = await runCli(
       ['add', `${server.url.origin}/other/r/card.json`],
       { cwd: app },
     );
     expect(result.status).toBe(0);
-    expect(result.output).toContain(`${badge} (badge)`);
+    expect(result.output).toContain(`${badge} (fixture-third-party/badge)`);
     expect(read(app, badge)).toBe('my badge');
-    expect(existsSync(join(app, 'src/components/ui/card.tsx'))).toBe(true);
+    expect(
+      existsSync(join(app, 'src/components/ui/fixture-third-party/card.tsx')),
+    ).toBe(true);
   });
 
   test('writes the files of an item and its dependencies to their folders', async () => {

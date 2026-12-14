@@ -22,6 +22,7 @@ my-registry/
   public/
     r/
       elapsed-time.json
+      index.json
       use-elapsed-seconds.json
 ```
 
@@ -33,7 +34,7 @@ An app that ran `nitro-ui-kit init` can add an item of your registry by its URL:
 npx nitro-ui-kit add https://registry.example.com/r/elapsed-time.json
 ```
 
-`add` also copies the items it is built on, from the same registry. To add items by name, set the `registry` field of the app's config to the URL of your registry. See [Use the registry in an app](/docs/registry/build-and-hosting#use-the-registry-in-an-app).
+The first time, `add` asks the app for a name for your registry, and proposes the `name` of your `registry.json`. Your files go to a subfolder with that name, and the app then adds your items as `<name>/<item>`. `add` also copies the items an item is built on, from your registry or from the kit. See [Use the registry in an app](/docs/registry/build-and-hosting#use-the-registry-in-an-app).
 
 ## When to create your own
 

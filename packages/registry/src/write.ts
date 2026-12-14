@@ -8,13 +8,14 @@ import {
 import { dirname, join, posix } from 'node:path';
 import type { Config } from './config.ts';
 import { CliError } from './errors.ts';
-import { rewriteKitImports } from './imports.ts';
+import { resolveKitImport, rewriteKitImports } from './imports.ts';
 import type { Prompter } from './prompts.ts';
-import type { ResolvedItem } from './resolve.ts';
+import { fullName } from './registries.ts';
+import { dependencyUrl, type ResolvedItem } from './resolve.ts';
 import { TYPE_FOLDERS, type BuiltFile } from './schema.ts';
 
 export interface PlannedFile {
-  /** Name of the item the file belongs to. */
+  /** Name of the item the file belongs to, with its registry: `button`, `acme/button`. */
   item: string;
   /** Whether the item was named on the command line (see `ResolvedItem`). */
   requested: boolean;
@@ -27,33 +28,58 @@ export interface PlannedFile {
 
 /**
  * Target of a file: `folders[file.type]`, followed by the path after the type
- * folder. `components/button.tsx` goes to `src/components/ui/button.tsx`.
+ * folder. `components/button.tsx` goes to `src/components/ui/button.tsx`. A file
+ * of a registry with a name goes to a subfolder of that name:
+ * `src/components/ui/acme/button.tsx`.
  */
 export function targetPath(
   file: BuiltFile,
   folders: Config['folders'],
+  registry?: string,
 ): string {
   const rest = file.path.slice(TYPE_FOLDERS[file.type].length + 1);
-  return posix.join(folders[file.type], rest);
+  return posix.join(folders[file.type], registry ?? '', rest);
 }
 
-/** The files of every resolved item, with their target and rewritten imports. */
+/**
+ * The files of every resolved item, with their target and rewritten imports.
+ *
+ * An import points to the folder of the registry that holds the imported file:
+ * the item itself, then the items it lists in `registryDependencies`, in that
+ * order. An import that none of them holds, such as the theme, points to the
+ * folders of the default registry.
+ */
 export function planFiles(
   resolved: ResolvedItem[],
   folders: Config['folders'],
 ): PlannedFile[] {
-  return resolved.flatMap(({ item, requested }) =>
-    item.files.map((file) => {
-      const target = targetPath(file, folders);
+  const byUrl = new Map(resolved.map((entry) => [entry.url, entry]));
+  return resolved.flatMap((entry) => {
+    const { item, requested, registry, url } = entry;
+    const reachable = [
+      entry,
+      ...(item.registryDependencies ?? []).flatMap(
+        (dependency) => byUrl.get(dependencyUrl(dependency, url)) ?? [],
+      ),
+    ];
+    const registryOf = (specifier: string) =>
+      reachable.find((other) =>
+        resolveKitImport(
+          specifier,
+          other.item.files.map((file) => file.path),
+        ),
+      )?.registry;
+    return item.files.map((file) => {
+      const target = targetPath(file, folders, registry);
       return {
-        item: item.name,
+        item: fullName(entry),
         requested,
         file,
         target,
-        content: rewriteKitImports(file.content, target, folders),
+        content: rewriteKitImports(file.content, target, folders, registryOf),
       };
-    }),
-  );
+    });
+  });
 }
 
 export interface WriteResult {

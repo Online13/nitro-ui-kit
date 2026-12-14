@@ -109,7 +109,7 @@ bun run registry:build --index ../my-registry/registry.json --out ../my-registry
 Built 2 items into /path/to/my-registry/public/r
 ```
 
-The build writes one file per item: `public/r/use-elapsed-seconds.json` and `public/r/elapsed-time.json`. See [Build and hosting](/docs/registry/build-and-hosting).
+The build writes one file per item, `public/r/use-elapsed-seconds.json` and `public/r/elapsed-time.json`, and the catalog of the registry, `public/r/index.json`. See [Build and hosting](/docs/registry/build-and-hosting).
 
 ## Add the component to an app
 
@@ -126,18 +126,23 @@ npx nitro-ui-kit add http://localhost:3000/r/elapsed-time.json
 │
 ◇  Resolved 2 items: elapsed-time, use-elapsed-seconds
 │
+◆  Name for the registry http://localhost:3000/r
+│  my-registry
+│
+◆  Named the registry http://localhost:3000/r "my-registry" in nitro-ui-kit.config.json. Add its items with nitro-ui-kit add my-registry/<item>.
+│
 ◆  Wrote 2 files:
-│    src/components/ui/elapsed-time.tsx
-│    src/hooks/use-elapsed-seconds.ts
+│    src/components/ui/my-registry/elapsed-time.tsx
+│    src/hooks/my-registry/use-elapsed-seconds.ts
 │
 └  Done.
 ```
 
-The component goes to the component folder of the config, and the hook to the hook folder. Its import is now relative:
+`add` asks for a name for your registry the first time, and proposes the `name` of `registry.json`. The component goes to a subfolder with that name in the component folder of the config, and the hook to the same subfolder in the hook folder. Its import is now relative:
 
-```tsx title="src/components/ui/elapsed-time.tsx"
+```tsx title="src/components/ui/my-registry/elapsed-time.tsx"
 import { Text } from 'nitro-ui-renderer';
-import { useElapsedSeconds } from '../../hooks/use-elapsed-seconds';
+import { useElapsedSeconds } from '../../../hooks/my-registry/use-elapsed-seconds';
 ```
 
 ## Next steps

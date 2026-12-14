@@ -43,6 +43,8 @@ The build writes `<name>.json` in the `--out` folder for each item of `registry.
 
 The `@kit/` imports stay as they are in `content`. `add` rewrites them when it writes the file in an app.
 
+The build also writes `index.json`, the catalog of the registry: its `name`, its `homepage`, and its items without the `content` of their files. `add` reads the name from it.
+
 The build doesn't delete files. An item you remove from `registry.json` keeps its old JSON file in the `--out` folder until you delete it.
 
 ### Checks
@@ -51,11 +53,11 @@ The build checks the registry before it writes anything. On an error, it writes 
 
 First, the index and each item must match the format of [`registry.json`](/docs/registry/registry-json), including the [path rules](/docs/registry/registry-json#path-rules). The build stops at the first item that doesn't. Then it checks the rest, and lists every problem it finds:
 
-- two items have the same name;
+- two items have the same name, or an item is named `index`;
 - a file listed in `files` doesn't exist;
 - a name in `registryDependencies` is not an item of `registry.json`;
 - the names in `registryDependencies` form a cycle;
-- a `@kit/` import doesn't point to a file the item can import. See [Imports](/docs/registry/registry-json#imports).
+- a `@kit/` import doesn't point to a file the item can import, or points to a file that two of its dependencies have. See [Imports](/docs/registry/registry-json#imports).
 
 ```txt
 The registry build failed:
@@ -68,7 +70,8 @@ The registry build failed:
 Serve the `--out` folder as static files, over `http://` or `https://`. Any host that serves static files works. The CLI needs:
 
 - each item at `<registry URL>/<name>.json`, for example `https://registry.example.com/r/elapsed-time.json`;
-- all the items of the registry in the same folder: a name in `registryDependencies` is looked up next to the item that lists it;
+- all the items of the registry in the same folder: a name in `registryDependencies` is looked up next to the item that lists it, and that folder is the address of the registry;
+- `index.json` in that folder, for the name of the registry. Without it, `add` proposes a name from the host;
 - a success status and the JSON of the item. Another status stops `add`, with `HTTP 404 (no such item)` for a missing item;
 - an answer within 30 seconds, body included.
 
@@ -96,11 +99,19 @@ An app that ran `nitro-ui-kit init` can add any item by its URL. The `registry` 
 npx nitro-ui-kit add https://registry.example.com/r/elapsed-time.json
 ```
 
-The items it is built on come from the same registry.
+The first time, `add` asks for a name for the registry, proposes the `name` of your `registry.json`, and writes it in the config of the app. The files go to a subfolder with that name, such as `src/components/ui/my-registry/elapsed-time.tsx`, so they never replace a kit file with the same name. See [Items of another registry](/docs/cli#items-of-another-registry).
 
 ### By name
 
-To add items by name, set the `registry` field of the app's config to the URL of the folder that holds the items, without the item name:
+Once the registry has its name in the app, its items are added as `<name>/<item>`:
+
+```npm
+npx nitro-ui-kit add my-registry/elapsed-time
+```
+
+### As the registry of the config
+
+To make your registry the default one of an app, so its items need no prefix and go to the folders themselves, set the `registry` field of the app's config to the URL of the folder that holds the items, without the item name:
 
 ```json title="nitro-ui-kit.config.json"
 {

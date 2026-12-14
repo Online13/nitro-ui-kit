@@ -11,7 +11,7 @@
 import { relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { buildRegistry } from './build.ts';
+import { buildRegistry, fetchRemoteDependencies } from './build.ts';
 import { CliError } from './errors.ts';
 
 const repoRoot = fileURLToPath(new URL('../../../', import.meta.url));
@@ -27,7 +27,8 @@ const index = resolve(repoRoot, values.index);
 const out = resolve(repoRoot, values.out);
 
 try {
-  const items = buildRegistry({ index, out });
+  const remote = await fetchRemoteDependencies(index);
+  const items = buildRegistry({ index, out, remote });
   const shown = relative(repoRoot, out);
   console.log(
     `Built ${items.length} items into ${shown.startsWith('..') ? out : shown}`,
