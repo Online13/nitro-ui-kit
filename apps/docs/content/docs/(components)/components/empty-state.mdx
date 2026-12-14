@@ -4,30 +4,47 @@ description: A centered block that replaces the content of a view when it is emp
 ---
 
 <PhonePreview frame="none">
-  <div className="kit-body" data-align="center">
-    <div className="kit-empty-state kit-empty-state-demo">
-      <div className="kit-empty-state-media">
-        <span className="kit-icon" data-size="48" data-color="onMuted">
-          <svg viewBox="0 0 24 24">
-            <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z" />
-          </svg>
+  <div className="kit-callouts">
+    <div
+      className="kit-callouts-figure kit-empty-state-callouts"
+      data-legends="long"
+    >
+      <div className="kit-empty-state kit-empty-state-demo">
+        <div className="kit-empty-state-media">
+          <span className="kit-icon" data-size="48" data-color="onMuted">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z" />
+            </svg>
+          </span>
+        </div>
+        <span className="kit-type-heading">No books found</span>
+        <span
+          className="kit-type-secondary kit-empty-state-description"
+          data-text-color="secondary"
+        >
+          <span>No book matches your search. Try another title or author.</span>
         </span>
+        <div className="kit-empty-state-actions">
+          <span className="kit-button">
+            <span>Clear the search</span>
+          </span>
+          <span className="kit-button" data-variant="link" data-color="accent">
+            <span>Browse genres</span>
+          </span>
+        </div>
       </div>
-      <span className="kit-type-heading">No books found</span>
-      <span
-        className="kit-type-secondary kit-empty-state-description"
-        data-text-color="secondary"
-      >
-        No book matches your search. Try another title or author.
+      <span className="kit-callout" data-callout="1" data-side="start">
+        <span className="kit-callout-label">EmptyStateMedia</span>
       </span>
-      <div className="kit-empty-state-actions">
-        <span className="kit-button">
-          <span>Clear the search</span>
-        </span>
-        <span className="kit-button" data-variant="link" data-color="accent">
-          <span>Browse genres</span>
-        </span>
-      </div>
+      <span className="kit-callout" data-callout="2" data-side="start">
+        <span className="kit-callout-label">EmptyStateTitle</span>
+      </span>
+      <span className="kit-callout" data-callout="3" data-side="start">
+        <span className="kit-callout-label">EmptyStateDescription</span>
+      </span>
+      <span className="kit-callout" data-callout="4" data-side="start">
+        <span className="kit-callout-label">EmptyStateActions</span>
+      </span>
     </div>
   </div>
 </PhonePreview>

@@ -3239,6 +3239,76 @@
   width: 320px;
 }
 
+/*
+ * Callouts of the top preview, all on the start side. The block centers its parts, so the start
+ * of a text part, and of the actions, depends on its width: it is read with anchor positioning,
+ * and the callout ends a `spacing.xs` before the text, or on the edge of the first button. The
+ * description is read from its text, in an inline `span`: in the 320 wide block, its first line
+ * is the longest, so the start of the text is the start of the first line. The
+ * heights are read from the box, down to the description: the 48 point icon (twice
+ * `sizes.icon`), the `spacing.xxl` under the media, the title line, the `spacing.sm` above the
+ * description, then its first line. The actions follow a description of any number of lines:
+ * their height is read with anchor positioning too. The icon is named on its start edge, half its
+ * size before the middle. Where anchor positioning is not supported, the callouts are hidden.
+ */
+.kit-empty-state-callouts .kit-empty-state > .kit-type-heading {
+  anchor-name: --kit-empty-state-callouts-title;
+}
+/* The text of the description, an inline box: its start is the start of its longest line. */
+.kit-empty-state-callouts .kit-empty-state-description > span {
+  anchor-name: --kit-empty-state-callouts-description;
+}
+.kit-empty-state-callouts .kit-empty-state-actions {
+  anchor-name: --kit-empty-state-callouts-actions;
+}
+
+.kit-empty-state-callouts {
+  --kit-empty-state-callouts-title: calc(
+    var(--kit-size-icon) * 2 + var(--kit-spacing-xxl)
+  );
+}
+
+.kit-empty-state-callouts > [data-callout='1'] {
+  --kit-callout-x: calc(50% - var(--kit-size-icon));
+  --kit-callout-y: var(--kit-size-icon);
+}
+
+.kit-empty-state-callouts > [data-callout='2'] {
+  --kit-callout-y: calc(
+    var(--kit-empty-state-callouts-title) + var(--kit-type-heading-line) / 2
+  );
+  width: auto;
+  right: calc(
+    anchor(--kit-empty-state-callouts-title left) + var(--kit-spacing-xs)
+  );
+}
+
+.kit-empty-state-callouts > [data-callout='3'] {
+  --kit-callout-y: calc(
+    var(--kit-empty-state-callouts-title) + var(--kit-type-heading-line) +
+      var(--kit-spacing-sm) + var(--kit-type-secondary-line) / 2
+  );
+  width: auto;
+  right: calc(
+    anchor(--kit-empty-state-callouts-description left) + var(--kit-spacing-xs)
+  );
+}
+
+.kit-empty-state-callouts > [data-callout='4'] {
+  --kit-callout-y: calc(
+    anchor(--kit-empty-state-callouts-actions top) +
+      var(--kit-size-hit-target) / 2
+  );
+  width: auto;
+  right: anchor(--kit-empty-state-callouts-actions left);
+}
+
+@supports not (anchor-name: --kit-empty-state-callouts-title) {
+  .kit-empty-state-callouts > .kit-callout {
+    display: none;
+  }
+}
+
 /* ---------- Avatar ---------- */
 
 /*
