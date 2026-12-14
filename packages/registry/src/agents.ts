@@ -18,10 +18,11 @@ export function agentsBlock(folders: Config['folders']): string {
 
 This app uses [nitro-ui-kit](https://nitro-ui-kit.dev), a component kit for NitroUI. The kit is in alpha, like NitroUI: its components, its CLI and its registry format change between releases. Do not write kit or NitroUI code from memory.
 
-- **Read the code first.** The kit components are source files of this app, in \`${folders.component}\`. Read the file of a component before you use it: it is the reference for its props and its parts.
+- **Read the code first.** The kit components are source files of this app, in \`${folders.component}\`. Read the file of a component before you use it: it is the reference for its props and its parts. A subfolder holds the components of another registry.
+- **See what is in the app.** Run \`npx nitro-ui-kit info --json\`: the registries of the app, the components each one offers, and which are installed.
 - **Read the docs for the rest.** The index is https://nitro-ui-kit.dev/llms.txt. Each page has a markdown version, for example https://nitro-ui-kit.dev/docs/components/button.md.
-- **Add a component with the CLI.** Run \`npx nitro-ui-kit add <name>\`. Do not write a kit component by hand, and do not copy one from another project. The list of components is in the docs index.
-- **Do not run \`add\` with \`--yes\` on a component that is already in the app.** It overwrites the file, and the changes this app made to it.
+- **Add a component with the CLI.** Run \`npx nitro-ui-kit add <name>\`. Do not write a kit component by hand, and do not copy one from another project. \`info\` lists the components.
+- **Look before you overwrite.** \`add\` with \`--yes\` overwrites a component that is already in the app, and the changes this app made to it. Run \`npx nitro-ui-kit add <name> --diff\` first: it shows the lines that would change, and writes nothing.
 - **Style with the theme tokens.** Colors, spacing, radius, typography and sizes come from \`${folders.theme}/theme.ts\`. Do not write a color or a size as a literal value.
 - **This is NitroUI, not React Native.** Use the NitroUI primitives and the kit components. A React Native API or package does not work here unless the NitroUI docs say so.
 - **Assemble components from their parts.** A kit component is built from parts you arrange, such as \`Button\` with \`ButtonText\`. Look at the parts the file exports before you add a prop.
