@@ -9,10 +9,10 @@ export const siteDescription =
   'Building blocks for NitroUI apps: components and a theme. The nitro-ui-kit CLI copies their source code into your app, like shadcn/ui.';
 
 /** The generated images (src/lib/og.tsx) all have this size and format. */
-export const ogImage = { width: 1200, height: 630, type: 'image/png' };
+export const ogImage = { width: 1200, height: 630, type: 'image/jpeg' };
 
 /** The image of the pages that have none of their own. */
-export const siteImageRoute = '/og/image.png';
+export const siteImageRoute = '/og/image.jpg';
 
 export interface Breadcrumb {
   name: string;

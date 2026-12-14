@@ -11,7 +11,9 @@ import { appName } from './shared';
  * weight and tight tracking for titles, mono for labels and code. Geist is the font of the
  * renderer, as it is the one of the site.
  *
- * PNG, as some crawlers do not read WebP. The size and the format are `ogImage` in src/lib/seo.ts.
+ * JPEG: a picture is behind every image, and a PNG of it is over the 500 KB that WhatsApp reads.
+ * Not WebP, as some crawlers do not read it. The size and the format are `ogImage` in
+ * src/lib/seo.ts.
  */
 
 const colors = {
@@ -42,7 +44,8 @@ function render(element: ReactNode) {
   return new ImageResponse(element, {
     width: 1200,
     height: 630,
-    format: 'png',
+    format: 'jpeg',
+    quality: 85,
     images,
   });
 }

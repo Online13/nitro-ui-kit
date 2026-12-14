@@ -19,7 +19,14 @@ const webAnalyticsToken = 'a50eeec709ce4ede939df6f369656ece';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- The SVG icon first; the ICO and PNG ones are for what does not read SVG, as Google Search. -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!-- The background color of the site, --color-fd-background in global.css. -->
+    <meta name="theme-color" content="#101010" />
     <Seo {...Astro.props} />
     <Font cssVariable="--ff-body" preload />
     <Font cssVariable="--ff-mono" />

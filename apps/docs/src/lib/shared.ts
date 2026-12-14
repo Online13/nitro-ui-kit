@@ -18,7 +18,7 @@ export const githubUrl = `https://github.com/${gitConfig.user}/${gitConfig.repo}
 const getImageUrl = createGetUrl(docsImageRoute);
 
 export function getPageImageUrl(page: { slugs: string[]; locale?: string }) {
-  const segments = [...page.slugs, 'image.png'];
+  const segments = [...page.slugs, 'image.jpg'];
 
   return { segments, url: getImageUrl(segments, page.locale) };
 }
