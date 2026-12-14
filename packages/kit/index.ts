@@ -24,3 +24,4 @@ export * from './components/field';
 export * from './components/switch';
 export * from './components/checkbox';
 export * from './components/radio';
+export * from './components/slider';
