@@ -105,6 +105,38 @@ h3 {
   cursor: default;
 }
 
+/* Task lists (`- [x]`, the Roadmap): the checkbox takes the place of the bullet. */
+.prose ul.contains-task-list {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+/* The box is drawn with the site colors: the native disabled box is dimmed. */
+.prose .task-list-item > input[type='checkbox'] {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin: 0 0.5rem 0 0;
+  border: 1px solid var(--color-fd-muted-foreground);
+  border-radius: 3px;
+  vertical-align: -0.125em;
+}
+
+.prose .task-list-item > input[type='checkbox']:checked {
+  border-color: var(--color-fd-primary);
+  background: var(--color-fd-primary);
+}
+
+.prose .task-list-item > input[type='checkbox']:checked::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--color-fd-primary-foreground);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
 body {
   -webkit-font-smoothing: antialiased;
 }
