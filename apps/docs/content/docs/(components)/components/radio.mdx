@@ -1,0 +1,307 @@
+---
+title: Radio
+description: One option of a single choice.
+---
+
+<PhonePreview frame="none">
+  <div className="kit-body" data-align="center">
+    <div className="kit-touch-area kit-radio-demo">
+      <span
+        className="kit-radio"
+        data-pressable
+        data-selected
+        data-demo-radio="1"
+      >
+        <span className="kit-radio-circle">
+          <span className="kit-radio-dot" />
+        </span>
+      </span>
+      <span className="kit-radio" data-pressable data-demo-radio="2">
+        <span className="kit-radio-circle">
+          <span className="kit-radio-dot" />
+        </span>
+      </span>
+      <span className="kit-touch" aria-hidden />
+    </div>
+  </div>
+</PhonePreview>
+
+`Radio` is one option of a single choice, for options that are rows with a label and maybe a description. It is the circle alone, without a label: the label comes from the row around it, an [Item](/docs/components/item). For a few short options on one line, use [SegmentedControl](/docs/components/segmented-control) or [ChipGroup](/docs/components/chip-group).
+
+The circle is 24 points (`sizes.icon`), centered in a 44 point press area (`sizes.hitTarget`), with a 2 point (`spacing.xxs`) border.
+
+- Not selected: an empty circle with a `border` border.
+- Selected: a `primary` border, and a `primary` dot of 12 points (`spacing.md`) in the center.
+
+The change has no animation.
+
+## Installation
+
+```npm
+npx nitro-ui-kit add radio
+```
+
+Also copies: `pressable`.
+
+It also installs the npm package `nitro-ui-core`, which `pressable` needs, when your app does not list it yet.
+
+## Usage
+
+```tsx
+import { Radio } from '../components/ui/radio';
+```
+
+The Radio does not know the value of the group: the app keeps the value and compares it for each option. A press on a Radio that is not selected calls `onPress`, and the press scales it as any [Pressable](/docs/components/pressable). A press on the selected one does nothing: a single choice is not cleared by pressing it again.
+
+```tsx
+<Radio selected={plan === 'pro'} onPress={() => setPlan('pro')} />
+```
+
+Without `onPress`, the Radio takes no press and only shows `selected`. In a pressable row, leave `onPress` out: the press goes to the row, so the whole row selects the option. Put the circle at the end of the row, in `ItemActions`.
+
+```tsx
+<Item onPress={() => setPlan('free')}>
+  <ItemContent>
+    <ItemTitle>Free</ItemTitle>
+    <ItemDescription>Up to 3 shelves</ItemDescription>
+  </ItemContent>
+  <ItemActions>
+    <Radio selected={plan === 'free'} />
+  </ItemActions>
+</Item>
+```
+
+`disabled` dims the Radio to `opacity.disabled` (0.4), and it takes no press.
+
+## Use cases
+
+### Choose a plan
+
+A single choice between options that each need a description. Each row selects its option.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+    <span className="kit-app-bar-title kit-type-heading">Plan</span>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-item-group">
+      <div className="kit-item" data-pressable>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Free</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Up to 3 shelves
+          </span>
+        </div>
+        <div className="kit-item-actions">
+          <span className="kit-radio">
+            <span className="kit-radio-circle">
+              <span className="kit-radio-dot" />
+            </span>
+          </span>
+        </div>
+      </div>
+      <div className="kit-item" data-pressable>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Pro</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Unlimited shelves
+          </span>
+        </div>
+        <div className="kit-item-actions">
+          <span className="kit-radio" data-selected>
+            <span className="kit-radio-circle">
+              <span className="kit-radio-dot" />
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <span className="kit-button">
+      <span>Continue</span>
+    </span>
+  </div>
+</PhonePreview>
+
+```tsx
+type Plan = 'free' | 'pro';
+
+function PlanPicker({ onContinue }: { onContinue: (plan: Plan) => void }) {
+  const [plan, setPlan] = useState<Plan>('pro');
+  return (
+    <View layout={{ gap: spacing.lg }}>
+      <ItemGroup>
+        <Item onPress={() => setPlan('free')}>
+          <ItemContent>
+            <ItemTitle>Free</ItemTitle>
+            <ItemDescription>Up to 3 shelves</ItemDescription>
+          </ItemContent>
+          <ItemActions>
+            <Radio selected={plan === 'free'} />
+          </ItemActions>
+        </Item>
+        <Item onPress={() => setPlan('pro')}>
+          <ItemContent>
+            <ItemTitle>Pro</ItemTitle>
+            <ItemDescription>Unlimited shelves</ItemDescription>
+          </ItemContent>
+          <ItemActions>
+            <Radio selected={plan === 'pro'} />
+          </ItemActions>
+        </Item>
+      </ItemGroup>
+      <Button onPress={() => onContinue(plan)}>
+        <ButtonText>Continue</ButtonText>
+      </Button>
+    </View>
+  );
+}
+```
+
+### An option that is not available
+
+An option the user cannot pick stays in the list, dimmed. Its row has no `onPress`, and its Radio is `disabled`.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+    <span className="kit-app-bar-title kit-type-heading">Download quality</span>
+  </div>
+  <div className="kit-body">
+    <span className="kit-type-secondary" data-text-color="secondary">
+      For the books you keep on this phone.
+    </span>
+    <div className="kit-item-group">
+      <div className="kit-item" data-pressable>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Standard</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Smaller files
+          </span>
+        </div>
+        <div className="kit-item-actions">
+          <span className="kit-radio" data-selected>
+            <span className="kit-radio-circle">
+              <span className="kit-radio-dot" />
+            </span>
+          </span>
+        </div>
+      </div>
+      <div className="kit-item" data-pressable>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">High</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Sharper covers and pictures
+          </span>
+        </div>
+        <div className="kit-item-actions">
+          <span className="kit-radio">
+            <span className="kit-radio-circle">
+              <span className="kit-radio-dot" />
+            </span>
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Original</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Pro plan only
+          </span>
+        </div>
+        <div className="kit-item-actions">
+          <span className="kit-radio" data-disabled>
+            <span className="kit-radio-circle">
+              <span className="kit-radio-dot" />
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+type Quality = 'standard' | 'high' | 'original';
+
+const qualities: {
+  value: Quality;
+  label: string;
+  description: string;
+  pro: boolean;
+}[] = [
+  {
+    value: 'standard',
+    label: 'Standard',
+    description: 'Smaller files',
+    pro: false,
+  },
+  {
+    value: 'high',
+    label: 'High',
+    description: 'Sharper covers and pictures',
+    pro: false,
+  },
+  {
+    value: 'original',
+    label: 'Original',
+    description: 'Pro plan only',
+    pro: true,
+  },
+];
+
+function QualityPicker({ isPro }: { isPro: boolean }) {
+  const [quality, setQuality] = useState<Quality>('standard');
+  return (
+    <ItemGroup>
+      {qualities.map((option) => {
+        const available = isPro || !option.pro;
+        return (
+          <Item
+            key={option.value}
+            onPress={available ? () => setQuality(option.value) : undefined}
+          >
+            <ItemContent>
+              <ItemTitle>{option.label}</ItemTitle>
+              <ItemDescription>{option.description}</ItemDescription>
+            </ItemContent>
+            <ItemActions>
+              <Radio
+                selected={quality === option.value}
+                disabled={!available}
+              />
+            </ItemActions>
+          </Item>
+        );
+      })}
+    </ItemGroup>
+  );
+}
+```
+
+## Props
+
+| Prop       | Type                  | Default  | Description                                                                                             |
+| ---------- | --------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
+| `selected` | `boolean`             | Required | Selected: a `primary` border and a `primary` dot. Not selected: an empty circle with a `border` border. |
+| `onPress`  | `() => void`          | None     | Called on a press, when not selected. Without it, the Radio only shows `selected` and takes no press.   |
+| `disabled` | `boolean`             | `false`  | Dimmed to `opacity.disabled`, and takes no press.                                                       |
+| `layout`   | `ViewProps['layout']` | None     | Merged into the layout of the control, the 44 point press area.                                         |
+
+## Related
+
+- [Item](/docs/components/item): the row that holds the label.
+- [SegmentedControl](/docs/components/segmented-control) and [ChipGroup](/docs/components/chip-group): a single choice among a few short options, on one line.
+- [Pressable](/docs/components/pressable)

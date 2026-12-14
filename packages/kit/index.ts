@@ -20,3 +20,4 @@ export * from './components/card';
 export * from './components/empty-state';
 export * from './components/avatar';
 export * from './components/segmented-control';
+export * from './components/radio';
