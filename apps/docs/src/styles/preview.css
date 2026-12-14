@@ -1136,8 +1136,8 @@
  * indicator. `kit-button-demo-swap` stacks the two states of the first button, `data-demo-state`
  * `idle` and `loading`, in one cell, and shows one at a time.
  *
- * The loop lasts 6.4 seconds, 8 `motion.pulse`, so the spinner starts each loop on its first
- * dot. In seconds: the indicator fades in (0.32 to 0.64), glides onto the first button (to
+ * The loop lasts 6.4 seconds, 8 `motion.pulse`, so the spinner ends each loop on a full
+ * turn. In seconds: the indicator fades in (0.32 to 0.64), glides onto the first button (to
  * 1.22), presses (1.28), releases (1.6), and glides aside. The loading state shows from the
  * release to 3.2. The indicator glides onto the second button (3.36 to 3.94), presses (4),
  * releases (4.32) and fades out (4.64 to 5.12). A press scales the button to
@@ -3890,46 +3890,30 @@
 /* ---------- Spinner ---------- */
 
 /*
- * `Spinner`: three `span` dots, each a quarter of `--kit-spinner-size` (`size`, `sizes.icon` by
- * default). They are `currentColor`, `text` by default: set the color with `data-text-color`.
- * One dot is lit, the two others at `motion.pulseOpacity`, and the lit dot moves to the next one
- * every `motion.pulse / 3`.
+ * `Spinner`: half a ring of `--kit-spinner-size` (`size`, `sizes.icon` by default), with a stroke
+ * of an eighth of it. It is `currentColor`, `text` by default: set the color with
+ * `data-text-color`. It makes one turn every `motion.pulse`, at a constant speed.
  */
 .kit-spinner {
   --kit-spinner-size: var(--kit-size-icon);
-  display: inline-flex;
+  display: inline-block;
   flex: none;
-  align-items: center;
-  justify-content: space-between;
+  box-sizing: border-box;
   width: var(--kit-spinner-size);
   height: var(--kit-spinner-size);
-  color: var(--kit-color-text);
-}
-
-.kit-spinner > span {
-  width: calc(var(--kit-spinner-size) / 4);
-  height: calc(var(--kit-spinner-size) / 4);
+  border: calc(var(--kit-spinner-size) / 8) solid currentColor;
+  border-top-color: transparent;
+  border-right-color: transparent;
   border-radius: 50%;
-  background: currentColor;
-  opacity: var(--kit-motion-pulse-opacity);
-  animation: kit-spinner-dot calc(var(--kit-motion-pulse) * 1s) ease-in-out
-    infinite;
-}
-.kit-spinner > span:nth-child(2) {
-  animation-delay: calc(var(--kit-motion-pulse) * 1s / 3);
-}
-.kit-spinner > span:nth-child(3) {
-  animation-delay: calc(var(--kit-motion-pulse) * 2s / 3);
+  color: var(--kit-color-text);
+  /* The two colored sides are the bottom and the left: 45 degrees puts the arc on the left half. */
+  rotate: 45deg;
+  animation: kit-spinner-turn calc(var(--kit-motion-pulse) * 1s) linear infinite;
 }
 
-@keyframes kit-spinner-dot {
-  0%,
-  66.7%,
-  100% {
-    opacity: var(--kit-motion-pulse-opacity);
-  }
-  33.3% {
-    opacity: 1;
+@keyframes kit-spinner-turn {
+  to {
+    rotate: 405deg;
   }
 }
 

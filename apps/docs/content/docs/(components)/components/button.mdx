@@ -16,11 +16,7 @@ description: An action button in four variants, four colors and three sizes, bui
           <span>Add to library</span>
         </span>
         <span className="kit-button" data-demo-state="loading" data-disabled>
-          <span className="kit-spinner">
-            <span />
-            <span />
-            <span />
-          </span>
+          <span className="kit-spinner" />
           <span>Adding</span>
         </span>
       </span>
@@ -471,7 +467,7 @@ function ReminderCard({
 
 ### Loading state
 
-`ButtonSpinner` shows three dots that pulse in turn, as wide as a `ButtonIcon` of the same size. Showing it does not disable the button: pass `disabled` while the action runs.
+`ButtonSpinner` shows half a ring that turns, as wide as a `ButtonIcon` of the same size. Showing it does not disable the button: pass `disabled` while the action runs.
 
 <PhonePreview>
   <div className="kit-app-bar">
@@ -492,11 +488,7 @@ function ReminderCard({
         </span>
       </div>
       <span className="kit-button" data-disabled>
-        <span className="kit-spinner">
-          <span />
-          <span />
-          <span />
-        </span>
+        <span className="kit-spinner" />
         <span>Adding</span>
       </span>
     </div>

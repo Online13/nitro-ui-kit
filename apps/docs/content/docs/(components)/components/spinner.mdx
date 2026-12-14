@@ -1,28 +1,32 @@
 ---
 title: Spinner
-description: A loading indicator, three dots that pulse in turn, for when there is no content to draw a Skeleton for.
+description: A loading indicator, half a ring that turns, for when there is no content to draw a Skeleton for.
 ---
 
 <PhonePreview frame="none">
   <div className="kit-body" data-align="center">
     <div className="kit-row" data-gap="xxl">
-      <span className="kit-spinner">
-        <span />
-        <span />
-        <span />
-      </span>
-      <span className="kit-spinner" data-size="48" data-text-color="secondary">
-        <span />
-        <span />
-        <span />
-      </span>
+      <span className="kit-spinner" />
+      <span
+        className="kit-spinner"
+        data-size="48"
+        data-text-color="secondary"
+      />
     </div>
   </div>
 </PhonePreview>
 
 The Spinner shows that something is loading when there is no content to draw a [Skeleton](/docs/components/skeleton) for: the footer of a list that loads its next page, a screen that waits for its first data.
 
-It draws three round dots in a square of `size`, each dot a quarter of `size` wide. One dot is opaque and the two others are at `motion.pulseOpacity` (0.5). Every `motion.pulse / 3` seconds (about 0.27), the opaque dot moves to the next one, with an ease-in-out fade. The animation stops when the Spinner unmounts.
+It draws half a ring in a square of `size`, with a stroke of an eighth of `size`. The arc turns clockwise at a constant speed, one turn every `motion.pulse` seconds (0.8). The animation stops when the Spinner unmounts.
+
+<Callout title="Until NitroUI has an activity indicator">
+  NitroUI has no native activity indicator yet:
+  [margelo/nitro-ui#689](https://github.com/margelo/nitro-ui/pull/689) adds one
+  and is still open. Until then the Spinner draws its arc with views. When
+  NitroUI ships the native indicator, the Spinner will be rebuilt on it, and its
+  look will become the one of each platform.
+</Callout>
 
 `size` defaults to `sizes.icon` (24), the size of an `Icon`, and `color` to the theme `text` color.
 
@@ -93,11 +97,7 @@ At the end of a list, a Spinner says that the next page is on its way. The rows 
     </div>
   </div>
   <div className="kit-stack kit-spinner-footer" data-align="center">
-    <span className="kit-spinner" data-text-color="secondary">
-      <span />
-      <span />
-      <span />
-    </span>
+    <span className="kit-spinner" data-text-color="secondary" />
   </div>
 </PhonePreview>
 
@@ -129,11 +129,7 @@ When a screen has nothing to show until its data arrives, and its layout is not 
     </span>
   </div>
   <div className="kit-stack kit-grow kit-spinner-screen" data-align="center">
-    <span className="kit-spinner" data-size="32">
-      <span />
-      <span />
-      <span />
-    </span>
+    <span className="kit-spinner" data-size="32" />
   </div>
 </PhonePreview>
 
@@ -154,13 +150,13 @@ function BookScreen({ workId }: { workId: string }) {
 
 ## Props
 
-| Prop    | Type         | Default      | Description                                                     |
-| ------- | ------------ | ------------ | --------------------------------------------------------------- |
-| `size`  | `number`     | `sizes.icon` | Width and height, in points. Each dot is a quarter of it.       |
-| `color` | `ColorValue` | Theme `text` | Color of the dots. Pass a theme color, such as `theme.onMuted`. |
+| Prop    | Type         | Default      | Description                                                    |
+| ------- | ------------ | ------------ | -------------------------------------------------------------- |
+| `size`  | `number`     | `sizes.icon` | Width and height, in points. The stroke is an eighth of it.    |
+| `color` | `ColorValue` | Theme `text` | Color of the arc. Pass a theme color, such as `theme.onMuted`. |
 
 ## Related
 
 - [Skeleton](/docs/components/skeleton): a placeholder of the content, when its layout is known.
 - [Button](/docs/components/button): `ButtonSpinner` is a Spinner in a button.
-- [Motion](/docs/foundations/motion): `pulse` and `pulseOpacity`.
+- [Motion](/docs/foundations/motion): `pulse`, the time of one turn.
