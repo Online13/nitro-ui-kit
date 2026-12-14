@@ -1,0 +1,162 @@
+---
+title: Spinner
+description: A loading indicator, half a ring that turns, for when there is no content to draw a Skeleton for.
+---
+
+<PhonePreview frame="none">
+  <div className="kit-body" data-align="center">
+    <div className="kit-row" data-gap="xxl">
+      <span className="kit-spinner" />
+      <span
+        className="kit-spinner"
+        data-size="48"
+        data-text-color="secondary"
+      />
+    </div>
+  </div>
+</PhonePreview>
+
+The Spinner shows that something is loading when there is no content to draw a [Skeleton](/docs/components/skeleton) for: the footer of a list that loads its next page, a screen that waits for its first data.
+
+It draws half a ring in a square of `size`, with a stroke of an eighth of `size`. The arc turns clockwise at a constant speed, one turn every `motion.pulse` seconds (0.8). The animation stops when the Spinner unmounts.
+
+<Callout title="Until NitroUI has an activity indicator">
+  NitroUI has no native activity indicator yet:
+  [margelo/nitro-ui#689](https://github.com/margelo/nitro-ui/pull/689) adds one
+  and is still open. Until then the Spinner draws its arc with views. When
+  NitroUI ships the native indicator, the Spinner will be rebuilt on it, and its
+  look will become the one of each platform.
+</Callout>
+
+`size` defaults to `sizes.icon` (24), the size of an `Icon`, and `color` to the theme `text` color.
+
+`ButtonSpinner`, the loading part of [Button](/docs/components/button), is a Spinner at the icon size of the button, in its content color.
+
+## Installation
+
+```npm
+npx nitro-ui-kit add spinner
+```
+
+Also copies: no other kit item.
+
+## Usage
+
+```tsx
+import { Spinner } from '../components/ui/spinner';
+```
+
+```tsx
+const theme = useTheme();
+
+<Spinner />
+<Spinner size={32} color={theme.onMuted} />
+```
+
+## Use cases
+
+### Loading the next page
+
+At the end of a list, a Spinner says that the next page is on its way. The rows already loaded stay above it. `onMuted` keeps it quieter than the rows.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Classics</span>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/treasure-island.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">Treasure Island</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Robert Louis Stevenson
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Secret Garden</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Frances Hodgson Burnett
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Jungle Book</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Rudyard Kipling
+      </span>
+    </div>
+  </div>
+  <div className="kit-stack kit-spinner-footer" data-align="center">
+    <span className="kit-spinner" data-text-color="secondary" />
+  </div>
+</PhonePreview>
+
+```tsx
+// The last row of the list: a Spinner while the next page loads, nothing otherwise.
+function ListFooter({ loadingMore }: { loadingMore: boolean }) {
+  const theme = useTheme();
+  if (!loadingMore) return null;
+  return (
+    <View layout={{ alignItems: 'center', paddingVertical: spacing.lg }}>
+      <Spinner color={theme.onMuted} />
+    </View>
+  );
+}
+```
+
+### Waiting for the first data
+
+When a screen has nothing to show until its data arrives, and its layout is not known in advance, a Spinner in the middle of the screen says that it is loading. When the layout is known, prefer a [Skeleton](/docs/components/skeleton) of it.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+  </div>
+  <div className="kit-stack kit-grow kit-spinner-screen" data-align="center">
+    <span className="kit-spinner" data-size="32" />
+  </div>
+</PhonePreview>
+
+```tsx
+function BookScreen({ workId }: { workId: string }) {
+  const book = useBook(workId);
+  if (book === undefined)
+    return (
+      <View
+        layout={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}
+      >
+        <Spinner size={32} />
+      </View>
+    );
+  return <BookDetails book={book} />;
+}
+```
+
+## Props
+
+| Prop    | Type         | Default      | Description                                                    |
+| ------- | ------------ | ------------ | -------------------------------------------------------------- |
+| `size`  | `number`     | `sizes.icon` | Width and height, in points. The stroke is an eighth of it.    |
+| `color` | `ColorValue` | Theme `text` | Color of the arc. Pass a theme color, such as `theme.onMuted`. |
+
+## Related
+
+- [Skeleton](/docs/components/skeleton): a placeholder of the content, when its layout is known.
+- [Button](/docs/components/button): `ButtonSpinner` is a Spinner in a button.
+- [Motion](/docs/foundations/motion): `pulse`, the time of one turn.

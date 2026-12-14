@@ -62,4 +62,5 @@ interface NameProps {
 - [ ] Every style value comes from the theme tokens.
 - [ ] The component has its screen in `apps/demo`, with each variant, size and state.
 - [ ] The screen was checked on iOS and on Android, in light and in dark.
+- [ ] The component has its page in the docs (`apps/docs/AGENTS.md`, "Component pages"). When it is built from parts, the top preview names its parts and containers with callouts.
 - [ ]

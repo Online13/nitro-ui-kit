@@ -5,23 +5,24 @@ import { Text, type TextProps } from './text';
 import { Title, type TitleProps } from './title';
 
 /** Centered column that fills the free space. */
-export type EmptyStateProps = ViewProps;
+export type StateViewProps = ViewProps;
 
 /** Picture slot: an icon or an illustration. */
-export type EmptyStateMediaProps = ViewProps;
+export type StateViewMediaProps = ViewProps;
 
-export type EmptyStateTitleProps = DistributiveOmit<TitleProps, 'size'>;
+export type StateViewTitleProps = DistributiveOmit<TitleProps, 'size'>;
 
-export type EmptyStateDescriptionProps = DistributiveOmit<TextProps, 'variant'>;
+export type StateViewDescriptionProps = DistributiveOmit<TextProps, 'variant'>;
 
 /** Centered column of actions. */
-export type EmptyStateActionsProps = ViewProps;
+export type StateViewActionsProps = ViewProps;
 
 /**
- * Block that replaces a view's content when it is empty or failed to load.
+ * Block that takes the place of a view's content when there is nothing to show: the list is
+ * empty, the load failed, the device is offline, a search found nothing.
  * The gaps differ between parts, so each part sets its own spacing.
  */
-export function EmptyState({ layout, ...props }: EmptyStateProps) {
+export function StateView({ layout, ...props }: StateViewProps) {
   return (
     <View
       {...props}
@@ -38,7 +39,7 @@ export function EmptyState({ layout, ...props }: EmptyStateProps) {
 }
 
 /** Holds an `Icon` or an `Image`, above the title. */
-export function EmptyStateMedia({ layout, ...props }: EmptyStateMediaProps) {
+export function StateViewMedia({ layout, ...props }: StateViewMediaProps) {
   return (
     <View
       {...props}
@@ -53,15 +54,15 @@ export function EmptyStateMedia({ layout, ...props }: EmptyStateMediaProps) {
 }
 
 /** Centered heading. */
-export function EmptyStateTitle(props: EmptyStateTitleProps) {
+export function StateViewTitle(props: StateViewTitleProps) {
   return <Title textAlign="center" {...props} size="small" />;
 }
 
 /** Centered secondary text, below the title. It wraps. */
-export function EmptyStateDescription({
+export function StateViewDescription({
   layout,
   ...props
-}: EmptyStateDescriptionProps) {
+}: StateViewDescriptionProps) {
   return (
     <Text
       textAlign="center"
@@ -73,10 +74,7 @@ export function EmptyStateDescription({
 }
 
 /** Below the description. Each `Button` keeps its own width. */
-export function EmptyStateActions({
-  layout,
-  ...props
-}: EmptyStateActionsProps) {
+export function StateViewActions({ layout, ...props }: StateViewActionsProps) {
   return (
     <View
       {...props}

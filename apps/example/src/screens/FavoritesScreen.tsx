@@ -18,12 +18,12 @@ import {
   CardTitle,
 } from '../lib/ui/card';
 import {
-  EmptyState,
-  EmptyStateActions,
-  EmptyStateDescription,
-  EmptyStateMedia,
-  EmptyStateTitle,
-} from '../lib/ui/empty-state';
+  StateView,
+  StateViewActions,
+  StateViewDescription,
+  StateViewMedia,
+  StateViewTitle,
+} from '../lib/ui/state-view';
 import { Icon } from '../lib/ui/icon';
 import { formatCount } from '../utils/format';
 import { icons } from '../assets/icons';
@@ -74,24 +74,24 @@ export function FavoritesScreen({
         style={{ background: theme.background }}
       >
         <ScreenHeader title="Favorites" />
-        <EmptyState>
-          <EmptyStateMedia layout={{ marginBottom: spacing.lg }}>
+        <StateView>
+          <StateViewMedia layout={{ marginBottom: spacing.lg }}>
             <Icon source={icons.heart} size={sizes.iconLarge} />
-          </EmptyStateMedia>
-          <EmptyStateTitle>No favorites yet</EmptyStateTitle>
-          <EmptyStateDescription>
+          </StateViewMedia>
+          <StateViewTitle>No favorites yet</StateViewTitle>
+          <StateViewDescription>
             Tap the heart on a book to save it here. Your favorites stay on this
             device.
-          </EmptyStateDescription>
-          <EmptyStateActions>
+          </StateViewDescription>
+          <StateViewActions>
             <Button
               onPress={() => navigation.jumpTo(routes.DISCOVER)}
               layout={{ paddingHorizontal: spacing.xl }}
             >
               <ButtonText>Discover books</ButtonText>
             </Button>
-          </EmptyStateActions>
-        </EmptyState>
+          </StateViewActions>
+        </StateView>
       </View>
     );
   }

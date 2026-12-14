@@ -5,12 +5,12 @@ import { NetworkError } from '../components/organisms/NetworkError';
 import { SearchHeader } from '../features/search/components/SearchHeader';
 import { Button, ButtonText } from '../lib/ui/button';
 import {
-  EmptyState,
-  EmptyStateActions,
-  EmptyStateDescription,
-  EmptyStateMedia,
-  EmptyStateTitle,
-} from '../lib/ui/empty-state';
+  StateView,
+  StateViewActions,
+  StateViewDescription,
+  StateViewMedia,
+  StateViewTitle,
+} from '../lib/ui/state-view';
 import { Icon } from '../lib/ui/icon';
 import type { InputHandle } from '../lib/ui/input';
 import { icons } from '../assets/icons';
@@ -39,37 +39,37 @@ const SKELETON_ROWS = 6;
 function SearchPrompt() {
   const theme = useTheme();
   return (
-    <EmptyState>
-      <EmptyStateMedia layout={{ marginBottom: spacing.lg }}>
+    <StateView>
+      <StateViewMedia layout={{ marginBottom: spacing.lg }}>
         <Icon
           source={icons.search}
           size={sizes.iconLarge}
           color={theme.onMuted}
         />
-      </EmptyStateMedia>
-      <EmptyStateTitle>Search the catalog</EmptyStateTitle>
-      <EmptyStateDescription>
+      </StateViewMedia>
+      <StateViewTitle>Search the catalog</StateViewTitle>
+      <StateViewDescription>
         Type a title or an author. The filters button narrows the search by
         genre, language and years.
-      </EmptyStateDescription>
-    </EmptyState>
+      </StateViewDescription>
+    </StateView>
   );
 }
 
 /** The search failed for a reason other than the network, for example a query Open Library rejects. */
 function SearchFailed({ onRetry }: { onRetry: () => void }) {
   return (
-    <EmptyState>
-      <EmptyStateTitle>The search didn't work</EmptyStateTitle>
-      <EmptyStateDescription>
+    <StateView>
+      <StateViewTitle>The search didn't work</StateViewTitle>
+      <StateViewDescription>
         Open Library couldn't run this search. Try other words, or try again.
-      </EmptyStateDescription>
-      <EmptyStateActions>
+      </StateViewDescription>
+      <StateViewActions>
         <Button onPress={onRetry} layout={{ paddingHorizontal: spacing.xl }}>
           <ButtonText>Try again</ButtonText>
         </Button>
-      </EmptyStateActions>
-    </EmptyState>
+      </StateViewActions>
+    </StateView>
   );
 }
 

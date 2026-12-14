@@ -10,7 +10,7 @@ export interface FrameProps {
 
 /**
  * A bordered box as wide as its parent. It frames a component that fills the screen in an app,
- * such as an `AppBar` or an `EmptyState`.
+ * such as an `AppBar` or an `StateView`.
  */
 export function Frame({ children, height }: FrameProps) {
   const theme = useTheme();

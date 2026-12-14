@@ -31,7 +31,10 @@ export const routes = {
   // Layout
   APP_BAR: 'AppBar',
   SECTION_HEADER: 'SectionHeader',
+  DIVIDER: 'Divider',
+  TABS: 'Tabs',
   // Feedback
   SKELETON: 'Skeleton',
-  EMPTY_STATE: 'EmptyState',
+  SPINNER: 'Spinner',
+  STATE_VIEW: 'StateView',
 } as const;

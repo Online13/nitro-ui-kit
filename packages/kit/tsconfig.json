@@ -23,5 +23,5 @@
       "@kit/*": ["./*"]
     }
   },
-  "include": ["components", "hooks", "theme", "index.ts"]
+  "include": ["components", "hooks", "theme", "blocks", "index.ts"]
 }

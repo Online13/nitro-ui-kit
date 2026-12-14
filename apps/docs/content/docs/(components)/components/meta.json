@@ -28,8 +28,11 @@
     "---Layout---",
     "app-bar",
     "section-header",
+    "divider",
+    "tabs",
     "---Feedback---",
     "skeleton",
-    "empty-state"
+    "spinner",
+    "state-view"
   ]
 }
