@@ -2,9 +2,20 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import fumadocs from '@fumadocs/astro';
+import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
+  // The absolute URLs of the SEO tags (src/lib/seo.ts) and of the sitemap are built from it.
+  site: 'https://nitro-ui-kit.dev',
   integrations: [
+    // Writes sitemap-index.xml. The URLs have no trailing slash, as the canonical URLs.
+    sitemap({
+      filter: (page) => !new URL(page).pathname.startsWith('/404'),
+      serialize: (item) => ({
+        ...item,
+        url: item.url.replace(/(?<!^https?:\/\/[^/]+)\/$/, ''),
+      }),
+    }),
     fumadocs({
       components: './src/components/mdx.tsx',
       includeProcessedMarkdown: true,

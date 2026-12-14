@@ -4,13 +4,10 @@ import { Home } from '@/components/home';
 import NitroUILogo from '@/assets/nitroui-logo.svg';
 import { appName, docsRoute, githubUrl } from '@/lib/shared';
 
-const description =
-  'Building blocks for NitroUI apps: components and a theme. The nitro-ui-kit CLI copies their source code into your app, like shadcn/ui.';
-
 const command = 'npx nitro-ui-kit init';
 ---
 
-<Layout title={appName} description={description}>
+<Layout>
   <Home client:load pathname={Astro.url.pathname} params={Astro.params}>
     <section class="home-container home-hero flex flex-1 flex-col items-center justify-center py-16 text-center md:py-20">
       <div class="flex flex-col items-center gap-8">

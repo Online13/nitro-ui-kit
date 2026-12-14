@@ -19,6 +19,15 @@ The site's own colors are the `--color-fd-*` variables of `src/styles/global.css
 
 When an interaction of the site is obvious, such as the light / dark toggle of the previews, show an icon for it, not a word. The site has no icon package: draw the icon as inline SVG with `currentColor` and `aria-hidden`, and give its button an accessible name (`aria-label`) and a `title`.
 
+# SEO
+
+Every SEO tag of a page (title, description, canonical URL, Open Graph, Twitter, `robots`, JSON-LD) is built in `src/lib/seo.ts` and written by `src/components/seo.astro`, which `src/layouts/Layout.astro` renders. Do not write such a tag in a page or in the layout.
+
+- A page passes to `Layout` only what is its own, the `PageSeo` props: `title` (without the site name), `description`, `image`, `type`, `noindex`, `breadcrumbs`. The rest comes from the site values of `seo.ts`: the home page passes nothing.
+- The absolute URLs are built from `site` in `astro.config.mjs`. A canonical URL has no trailing slash, as Cloudflare serves the pages.
+- The images of the link previews are PNG, 1200 x 630, drawn by `src/lib/og.ts`: one per docs page (`/og/docs/<slug>/image.png`), and `/og/image.png` for the pages with no image of their own.
+- `@astrojs/sitemap` writes `sitemap-index.xml` (set in `astro.config.mjs`), and `src/pages/robots.txt.ts` points to it. A page with `noindex` must also be filtered out of the sitemap there.
+
 # Registry pages
 
 The Registry tab (`content/docs/registry/`) documents the registry format, the build script and how the CLI reads a registry. Its source of truth is the code in `packages/registry` (`schema.ts`, `build.ts`, `build-registry.ts`, `resolve.ts`, `imports.ts`): when that code changes, update these pages. Do not document what the code does not do yet.
