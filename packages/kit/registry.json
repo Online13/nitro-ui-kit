@@ -327,6 +327,20 @@
       ],
       "dependencies": [],
       "registryDependencies": ["pressable"]
+    },
+    {
+      "name": "tabs",
+      "type": "component",
+      "title": "Tabs",
+      "description": "A bar of tabs and the panel of the selected one, built from parts.",
+      "files": [
+        {
+          "path": "components/tabs.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": ["pressable", "text"]
     }
   ]
 }
