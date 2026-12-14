@@ -62,7 +62,7 @@ export function Docs({
   ...props
 }: DocsProps) {
   const data = useFumadocsLoader({ tree });
-  const base = baseOptions({ showVersion: true });
+  const base = baseOptions();
 
   return (
     <Provider {...props}>
