@@ -25,7 +25,7 @@ Every SEO tag of a page (title, description, canonical URL, Open Graph, Twitter,
 
 - A page passes to `Layout` only what is its own, the `PageSeo` props: `title` (without the site name), `description`, `image`, `type`, `noindex`, `breadcrumbs`. The rest comes from the site values of `seo.ts`: the home page passes nothing.
 - The absolute URLs are built from `site` in `astro.config.mjs`. A canonical URL has no trailing slash, as Cloudflare serves the pages.
-- The images of the link previews are PNG, 1200 x 630, drawn by `src/lib/og.ts`: one per docs page (`/og/docs/<slug>/image.png`), and `/og/image.png` for the pages with no image of their own.
+- The images of the link previews are PNG, 1200 x 630, drawn by `src/lib/og.tsx`: one per docs page (`/og/docs/<slug>/image.png`), and `/og/image.png` for the pages with no image of their own. They look like the site: its dark picture under a veil, its colors, its mark and its type. When the look of the site changes, update them. The image of the site repeats the title and the primary button of the landing page.
 - `@astrojs/sitemap` writes `sitemap-index.xml` (set in `astro.config.mjs`), and `src/pages/robots.txt.ts` points to it. A page with `noindex` must also be filtered out of the sitemap there.
 
 # Registry pages

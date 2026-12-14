@@ -8,11 +8,7 @@ export const siteTagline = 'Building blocks for NitroUI apps';
 export const siteDescription =
   'Building blocks for NitroUI apps: components and a theme. The nitro-ui-kit CLI copies their source code into your app, like shadcn/ui.';
 
-/** The text of the image of the site, under the tagline: shorter than the description. */
-export const siteImageText =
-  'Components and a theme. A CLI copies their source code into your app.';
-
-/** The generated images (src/lib/og.ts) all have this size and format. */
+/** The generated images (src/lib/og.tsx) all have this size and format. */
 export const ogImage = { width: 1200, height: 630, type: 'image/png' };
 
 /** The image of the pages that have none of their own. */
@@ -92,9 +88,7 @@ export function buildSeo(page: PageSeo, pathname: string) {
     image: {
       ...ogImage,
       url: absoluteUrl(page.image ?? siteImageRoute),
-      alt: page.image
-        ? `${page.title}: ${description}`
-        : `${siteTagline}: ${siteImageText}`,
+      alt: page.image ? `${page.title}: ${description}` : siteTagline,
     },
     jsonLd,
   };
