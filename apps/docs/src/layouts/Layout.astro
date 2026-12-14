@@ -10,6 +10,9 @@ import '@/styles/global.css';
 
 // The SEO tags are written by Seo, from these props: see src/lib/seo.ts.
 type Props = PageSeo;
+
+// The token of nitro-ui-kit.dev in Cloudflare Web Analytics.
+const webAnalyticsToken = 'a50eeec709ce4ede939df6f369656ece';
 ---
 
 <html lang="en" transition:animate="none">
@@ -59,6 +62,20 @@ type Props = PageSeo;
         });
       })();
     </script>
+    {
+      // Cloudflare Web Analytics: counts page views, and stores nothing in the browser (no cookie,
+      // so no consent banner). The script is written here, not injected by Cloudflare: the injected
+      // one misses the changes of page of ClientRouter, this one counts every change of URL.
+      // The token is public. `astro dev` sends nothing.
+      import.meta.env.PROD && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: webAnalyticsToken })}
+        />
+      )
+    }
   </head>
   <body class="flex flex-col min-h-screen">
     <slot />
