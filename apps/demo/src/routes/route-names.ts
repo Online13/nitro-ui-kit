@@ -32,5 +32,6 @@ export const routes = {
   SECTION_HEADER: 'SectionHeader',
   // Feedback
   SKELETON: 'Skeleton',
+  SPINNER: 'Spinner',
   EMPTY_STATE: 'EmptyState',
 } as const;
