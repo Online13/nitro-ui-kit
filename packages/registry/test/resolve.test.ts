@@ -59,9 +59,23 @@ describe('argumentUrl', () => {
 
   test('anything else is rejected', () => {
     expect(() => argumentUrl('Button', REGISTRY)).toThrow(
-      '"Button" is not an item name (kebab-case) or an http(s) URL.',
+      '"Button" is not an item name (kebab-case), a <registry>/<item> name or an http(s) URL.',
     );
     expect(() => argumentUrl('../button', REGISTRY)).toThrow();
+    expect(() => argumentUrl('a/b/c', REGISTRY, { a: REGISTRY })).toThrow();
+  });
+
+  test('<registry>/<item> is looked up in the registry of that name', () => {
+    const registries = { acme: 'https://acme.dev/r/' };
+    expect(argumentUrl('acme/card', REGISTRY, registries)).toBe(
+      'https://acme.dev/r/card.json',
+    );
+    expect(() => argumentUrl('nope/card', REGISTRY, registries)).toThrow(
+      'No registry is named "nope" in the config. Its registries: acme. Add an item of a new registry by its URL: nitro-ui-kit add <url>',
+    );
+    expect(() => argumentUrl('nope/card', REGISTRY)).toThrow(
+      'It names no registry yet.',
+    );
   });
 });
 

@@ -52,28 +52,19 @@ describe('targetPath', () => {
   test('keeps the path that follows the type folder', () => {
     const folders = { component: 'ui', hook: 'src/hooks', theme: 'theme' };
     expect(
-      targetPath(
-        { path: 'components/button.tsx', type: 'component', content: '' },
-        folders,
-      ),
+      targetPath({ path: 'components/button.tsx', type: 'component' }, folders),
     ).toBe('ui/button.tsx');
     expect(
       targetPath(
-        { path: 'components/card/header.tsx', type: 'component', content: '' },
+        { path: 'components/card/header.tsx', type: 'component' },
         folders,
       ),
     ).toBe('ui/card/header.tsx');
     expect(
-      targetPath(
-        { path: 'hooks/use-press.ts', type: 'hook', content: '' },
-        folders,
-      ),
+      targetPath({ path: 'hooks/use-press.ts', type: 'hook' }, folders),
     ).toBe('src/hooks/use-press.ts');
     expect(
-      targetPath(
-        { path: 'theme/colors.ts', type: 'theme', content: '' },
-        folders,
-      ),
+      targetPath({ path: 'theme/colors.ts', type: 'theme' }, folders),
     ).toBe('theme/colors.ts');
   });
 });
@@ -608,18 +599,22 @@ describe('nitro-ui-kit add (write)', () => {
 
   test('keeps a dependency file of an item named by a third-party URL', async () => {
     const app = createApp(registry);
-    const badge = 'src/components/ui/badge.tsx';
+    const badge = 'src/components/ui/fixture-third-party/badge.tsx';
     writeFileSync(join(app, 'package.json'), '{}');
-    mkdirSync(join(app, 'src/components/ui'), { recursive: true });
+    mkdirSync(join(app, 'src/components/ui/fixture-third-party'), {
+      recursive: true,
+    });
     writeFileSync(join(app, badge), 'my badge');
     const result = await runCli(
       ['add', `${server.url.origin}/other/r/card.json`],
       { cwd: app },
     );
     expect(result.status).toBe(0);
-    expect(result.output).toContain(`${badge} (badge)`);
+    expect(result.output).toContain(`${badge} (fixture-third-party/badge)`);
     expect(read(app, badge)).toBe('my badge');
-    expect(existsSync(join(app, 'src/components/ui/card.tsx'))).toBe(true);
+    expect(
+      existsSync(join(app, 'src/components/ui/fixture-third-party/card.tsx')),
+    ).toBe(true);
   });
 
   test('writes the files of an item and its dependencies to their folders', async () => {

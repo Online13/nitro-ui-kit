@@ -10,6 +10,11 @@ export interface ResolvedItem {
    * because a requested item lists it in `registryDependencies`, directly or not.
    */
   requested: boolean;
+  /**
+   * Name of the registry of the item in the app, see `nameRegistries`.
+   * `undefined` for the registry of the config.
+   */
+  registry?: string;
 }
 
 export type Fetch = (
@@ -22,15 +27,45 @@ export const FETCH_TIMEOUT_MS = 30_000;
 
 const ITEM_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-/** URL of an `add` argument: a name is looked up in the configured registry, a URL stays as is. */
-export function argumentUrl(argument: string, registry: string): string {
+/**
+ * URL of an `add` argument: a name is looked up in the configured registry,
+ * `<registry>/<name>` in the registry of that name in `registries`, a URL stays
+ * as is.
+ */
+export function argumentUrl(
+  argument: string,
+  registry: string,
+  registries: Record<string, string> = {},
+): string {
   if (isHttpUrl(argument)) return new URL(argument).href;
-  if (ITEM_NAME.test(argument)) {
-    // Normalized like dependency URLs, so the same item gets the same URL.
-    return new URL(`${registry.replace(/\/+$/, '')}/${argument}.json`).href;
+  // Normalized like dependency URLs, so the same item gets the same URL.
+  const itemUrl = (base: string, name: string) =>
+    new URL(`${base.replace(/\/+$/, '')}/${name}.json`).href;
+  if (ITEM_NAME.test(argument)) return itemUrl(registry, argument);
+
+  const [prefix, name, ...rest] = argument.split('/');
+  if (
+    rest.length === 0 &&
+    ITEM_NAME.test(prefix ?? '') &&
+    ITEM_NAME.test(name ?? '')
+  ) {
+    const base = Object.hasOwn(registries, prefix!)
+      ? registries[prefix!]
+      : undefined;
+    if (base === undefined) {
+      const names = Object.keys(registries);
+      throw new CliError(
+        `No registry is named "${prefix}" in the config. ${
+          names.length > 0
+            ? `Its registries: ${names.join(', ')}.`
+            : 'It names no registry yet.'
+        } Add an item of a new registry by its URL: nitro-ui-kit add <url>`,
+      );
+    }
+    return itemUrl(base, name!);
   }
   throw new CliError(
-    `"${argument}" is not an item name (kebab-case) or an http(s) URL.`,
+    `"${argument}" is not an item name (kebab-case), a <registry>/<item> name or an http(s) URL.`,
   );
 }
 
@@ -56,10 +91,13 @@ export async function resolveItems(
   registry: string,
   fetchItem: Fetch = fetch,
   timeoutMs: number = FETCH_TIMEOUT_MS,
+  registries: Record<string, string> = {},
 ): Promise<ResolvedItem[]> {
   const visited = new Set<string>();
   const resolved: ResolvedItem[] = [];
-  let level = args.map((argument) => argumentUrl(argument, registry));
+  let level = args.map((argument) =>
+    argumentUrl(argument, registry, registries),
+  );
   // The arguments are the first level, so an item that is both named and a
   // dependency of another named item is requested.
   const requested = new Set(level);
@@ -84,11 +122,26 @@ export async function resolveItems(
   return resolved;
 }
 
-async function fetchBuiltItem(
+export async function fetchBuiltItem(
   url: string,
   fetchItem: Fetch,
   timeoutMs: number,
 ): Promise<BuiltItem> {
+  const data = await fetchJson(url, fetchItem, timeoutMs, ' (no such item)');
+  return parseBuiltItem(data, url);
+}
+
+/**
+ * Fetches a JSON file of a registry. A network error, a timeout, an HTTP error or
+ * invalid JSON throws a `CliError` that names the URL. `notFound` is added to the
+ * message of an HTTP 404.
+ */
+export async function fetchJson(
+  url: string,
+  fetchItem: Fetch,
+  timeoutMs: number,
+  notFound = '',
+): Promise<unknown> {
   const timedOut = () =>
     new CliError(`Cannot fetch ${url}: no answer after ${timeoutMs / 1000} s.`);
   const signal = AbortSignal.timeout(timeoutMs);
@@ -104,15 +157,13 @@ async function fetchBuiltItem(
   }
   if (!response.ok) {
     throw new CliError(
-      `Cannot fetch ${url}: HTTP ${response.status}${response.status === 404 ? ' (no such item)' : ''}`,
+      `Cannot fetch ${url}: HTTP ${response.status}${response.status === 404 ? notFound : ''}`,
     );
   }
-  let data: unknown;
   try {
-    data = await response.json();
+    return await response.json();
   } catch {
     if (signal.aborted) throw timedOut();
     throw new CliError(`${url} is not valid JSON.`);
   }
-  return parseBuiltItem(data, url);
 }

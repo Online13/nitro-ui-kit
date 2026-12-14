@@ -7,14 +7,16 @@ import {
 } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import type { Config } from './config.ts';
+import { sameContent } from './compare.ts';
 import { CliError } from './errors.ts';
-import { rewriteKitImports } from './imports.ts';
+import { resolveKitImport, rewriteKitImports } from './imports.ts';
 import type { Prompter } from './prompts.ts';
-import type { ResolvedItem } from './resolve.ts';
+import { fullName } from './registries.ts';
+import { dependencyUrl, type ResolvedItem } from './resolve.ts';
 import { TYPE_FOLDERS, type BuiltFile } from './schema.ts';
 
 export interface PlannedFile {
-  /** Name of the item the file belongs to. */
+  /** Name of the item the file belongs to, with its registry: `button`, `acme/button`. */
   item: string;
   /** Whether the item was named on the command line (see `ResolvedItem`). */
   requested: boolean;
@@ -27,69 +29,90 @@ export interface PlannedFile {
 
 /**
  * Target of a file: `folders[file.type]`, followed by the path after the type
- * folder. `components/button.tsx` goes to `src/components/ui/button.tsx`.
+ * folder. `components/button.tsx` goes to `src/components/ui/button.tsx`. A file
+ * of a registry with a name goes to a subfolder of that name:
+ * `src/components/ui/acme/button.tsx`.
  */
 export function targetPath(
-  file: BuiltFile,
+  file: Pick<BuiltFile, 'path' | 'type'>,
   folders: Config['folders'],
+  registry?: string,
 ): string {
   const rest = file.path.slice(TYPE_FOLDERS[file.type].length + 1);
-  return posix.join(folders[file.type], rest);
+  return posix.join(folders[file.type], registry ?? '', rest);
 }
 
-/** The files of every resolved item, with their target and rewritten imports. */
+/**
+ * The files of every resolved item, with their target and rewritten imports.
+ *
+ * An import points to the folder of the registry that holds the imported file:
+ * the item itself, then the items it lists in `registryDependencies`, in that
+ * order. An import that none of them holds, such as the theme, points to the
+ * folders of the default registry.
+ */
 export function planFiles(
   resolved: ResolvedItem[],
   folders: Config['folders'],
 ): PlannedFile[] {
-  return resolved.flatMap(({ item, requested }) =>
-    item.files.map((file) => {
-      const target = targetPath(file, folders);
+  const byUrl = new Map(resolved.map((entry) => [entry.url, entry]));
+  return resolved.flatMap((entry) => {
+    const { item, requested, registry, url } = entry;
+    const reachable = [
+      entry,
+      ...(item.registryDependencies ?? []).flatMap(
+        (dependency) => byUrl.get(dependencyUrl(dependency, url)) ?? [],
+      ),
+    ];
+    const registryOf = (specifier: string) =>
+      reachable.find((other) =>
+        resolveKitImport(
+          specifier,
+          other.item.files.map((file) => file.path),
+        ),
+      )?.registry;
+    return item.files.map((file) => {
+      const target = targetPath(file, folders, registry);
       return {
-        item: item.name,
+        item: fullName(entry),
         requested,
         file,
         target,
-        content: rewriteKitImports(file.content, target, folders),
+        content: rewriteKitImports(file.content, target, folders, registryOf),
       };
-    }),
-  );
-}
-
-export interface WriteResult {
-  written: string[];
-  /** Existing files of requested items the user chose to keep. */
-  skipped: string[];
-  /** Existing files that already have the content. */
-  unchanged: string[];
-  /** Existing files of dependency items, kept whatever their content, with their item. */
-  kept: { target: string; item: string }[];
+    });
+  });
 }
 
 /**
- * Writes the planned files in `cwd`.
- *
- * - A file of a dependency item that already exists is kept as it is, whatever
- *   its content: no question, also with `yes` or without a terminal. The app owns
- *   the code it copied; adding the item by name updates it.
- * - A file of a requested item that exists with other content is overwritten with
- *   `yes`, or when the user agrees. Without a terminal and without `yes`, it stops
- *   the command.
- *
- * Every check and question comes before the first write. The checks concern the
- * files that will be written; a kept file only fails them when a file that will be
- * written claims the same path.
+ * What `add` does with a planned file, decided before any write:
+ * - `new`: the file does not exist, `add` writes it;
+ * - `up-to-date`: the file has the content of the registry, `add` leaves it;
+ * - `changed`: a file of a requested item with other content, `add` asks before it
+ *   overwrites it, and `--yes` overwrites it;
+ * - `kept`: a file of a dependency item with other content, `add` keeps it.
  */
-export async function writeFiles(
+export type FileStatus = 'new' | 'up-to-date' | 'changed' | 'kept';
+
+export interface FileDecision extends PlannedFile {
+  status: FileStatus;
+  /** Content of the file in the app, when it exists. */
+  current?: string;
+}
+
+/**
+ * Decides what `add` does with each planned file, in `cwd`, without writing.
+ * `writeFiles` and the dry run of `add` both use it.
+ *
+ * A file of a dependency item that already exists is kept as it is, whatever its
+ * content. The checks that stop `add` before any write stop this function too:
+ * two files with the same path, a target whose folder is a file, a target that is
+ * a folder. They concern the files that will be written; a kept file only fails
+ * them when a file that will be written claims the same path.
+ */
+export function decideFiles(
   planned: PlannedFile[],
-  { cwd, yes, prompter }: { cwd: string; yes: boolean; prompter: Prompter },
-): Promise<WriteResult> {
-  const result: WriteResult = {
-    written: [],
-    skipped: [],
-    unchanged: [],
-    kept: [],
-  };
+  cwd: string,
+): FileDecision[] {
   const keeps = (file: PlannedFile) =>
     !file.requested &&
     statSync(join(cwd, file.target), { throwIfNoEntry: false })?.isFile() ===
@@ -106,14 +129,57 @@ export async function writeFiles(
     );
   }
 
+  return planned.map((file) => {
+    const path = join(cwd, file.target);
+    if (!existsSync(path)) return { ...file, status: 'new' };
+    const current = readFileSync(path, 'utf8');
+    const status: FileStatus = sameContent(current, file.content)
+      ? 'up-to-date'
+      : kept.has(file)
+        ? 'kept'
+        : 'changed';
+    return { ...file, status, current };
+  });
+}
+
+export interface WriteResult {
+  written: string[];
+  /** Existing files of requested items the user chose to keep. */
+  skipped: string[];
+  /** Existing files that already have the content. */
+  unchanged: string[];
+  /** Existing files of dependency items, kept whatever their content, with their item. */
+  kept: { target: string; item: string }[];
+}
+
+/**
+ * Writes the planned files in `cwd`, as `decideFiles` decides.
+ *
+ * - A file of a dependency item that already exists is kept as it is, whatever
+ *   its content: no question, also with `yes` or without a terminal. The app owns
+ *   the code it copied; adding the item by name updates it.
+ * - A file of a requested item that exists with other content is overwritten with
+ *   `yes`, or when the user agrees. Without a terminal and without `yes`, it stops
+ *   the command.
+ *
+ * Every check and question comes before the first write.
+ */
+export async function writeFiles(
+  planned: PlannedFile[],
+  { cwd, yes, prompter }: { cwd: string; yes: boolean; prompter: Prompter },
+): Promise<WriteResult> {
+  const result: WriteResult = {
+    written: [],
+    skipped: [],
+    unchanged: [],
+    kept: [],
+  };
   const toWrite: PlannedFile[] = [];
   const conflicting: PlannedFile[] = [];
-  for (const file of planned) {
-    const path = join(cwd, file.target);
-    if (!existsSync(path)) toWrite.push(file);
-    else if (readFileSync(path, 'utf8') === file.content) {
-      result.unchanged.push(file.target);
-    } else if (kept.has(file)) {
+  for (const file of decideFiles(planned, cwd)) {
+    if (file.status === 'new') toWrite.push(file);
+    else if (file.status === 'up-to-date') result.unchanged.push(file.target);
+    else if (file.status === 'kept') {
       result.kept.push({ target: file.target, item: file.item });
     } else conflicting.push(file);
   }

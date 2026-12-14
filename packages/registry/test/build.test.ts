@@ -62,6 +62,7 @@ describe('buildRegistry', () => {
     ]);
     expect(readdirSync(out).sort()).toEqual([
       'button.json',
+      'index.json',
       'pressable.json',
       'text.json',
       'theme.json',

@@ -16,6 +16,10 @@ describe('nitro-ui-kit', () => {
     expect(result.status).toBe(0);
     expect(result.stdout).toContain('nitro-ui-kit init');
     expect(result.stdout).toContain('nitro-ui-kit add <item...>');
+    expect(result.stdout).toContain('nitro-ui-kit info');
+    expect(result.stdout).toContain(
+      '  --json            info, diff: print JSON only, for scripts and agents',
+    );
     expect(result.stdout).toContain(
       [
         '  -y, --yes         Skip prompts: init keeps a valid existing config (or uses',
@@ -23,6 +27,9 @@ describe('nitro-ui-kit', () => {
         '                    overwrites the existing files of the items you name',
         '  --registry <url>  init: registry URL to write in the config',
         '  --no-agents       init: do not write the instructions for coding agents',
+        '  --dry-run         add: list what add would do with each file and package,',
+        '                    without writing anything',
+        '  --diff            add: as --dry-run, and show the lines that would change',
       ].join('\n'),
     );
     expect(result.stdout).not.toContain('overwrite existing files');

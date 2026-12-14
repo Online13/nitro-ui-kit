@@ -45,12 +45,17 @@ export function resolveKitImport(
  * `src/hooks`, becomes `../../hooks/use-press`. Other specifiers, and `@kit/...`
  * specifiers with an unknown type folder, stay as they are.
  *
+ * `registryOf` gives the name of the registry that holds the file of a specifier,
+ * when it is not the default one: its files are in a subfolder of that name, so
+ * `@kit/components/card` becomes a path to `src/components/ui/acme/card`.
+ *
  * `from` and `folders` are relative to the app root, with `/` separators.
  */
 export function rewriteKitImports(
   content: string,
   from: string,
   folders: Record<FileType, string>,
+  registryOf: (specifier: string) => string | undefined = () => undefined,
 ): string {
   return content.replace(
     SPECIFIER,
@@ -61,7 +66,11 @@ export function rewriteKitImports(
       const type = FILE_TYPES.find((type) => TYPE_FOLDERS[type] === typeFolder);
       if (!type || rest.length === 0) return match;
 
-      const target = posix.join(folders[type], ...rest);
+      const target = posix.join(
+        folders[type],
+        registryOf(specifier) ?? '',
+        ...rest,
+      );
       let relative = posix.relative(posix.dirname(from), target);
       // `posix.relative` never starts with `./`. A path that does not climb out
       // with `..` gets `./`, even if it starts with a dot-named folder (`.hooks`).

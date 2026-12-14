@@ -3,7 +3,7 @@ title: Configuration
 description: The fields of nitro-ui-kit.config.json.
 ---
 
-`nitro-ui-kit init` writes `nitro-ui-kit.config.json` at the app root. `nitro-ui-kit add` reads it to find the registry and the folders to write to. You can edit it by hand.
+`nitro-ui-kit init` writes `nitro-ui-kit.config.json` at the app root. `nitro-ui-kit add` reads it to find the registries and the folders to write to. You can edit it by hand.
 
 ```json title="nitro-ui-kit.config.json"
 {
@@ -16,10 +16,11 @@ description: The fields of nitro-ui-kit.config.json.
 }
 ```
 
-| Field      | Required | Default                      |
-| ---------- | -------- | ---------------------------- |
-| `registry` | no       | `https://nitro-ui-kit.dev/r` |
-| `folders`  | yes      |                              |
+| Field        | Required | Default                      |
+| ------------ | -------- | ---------------------------- |
+| `registry`   | no       | `https://nitro-ui-kit.dev/r` |
+| `folders`    | yes      |                              |
+| `registries` | no       | None                         |
 
 ## registry
 
@@ -28,7 +29,7 @@ The base URL of the registry that item names are looked up in. `nitro-ui-kit add
 - It must be an `http://` or `https://` URL.
 - Without the field, `add` uses `https://nitro-ui-kit.dev/r`.
 - `nitro-ui-kit init --registry <url>` writes it. See [`--registry`](/docs/cli#--registry).
-- An item added by URL ignores it: `nitro-ui-kit add https://registry.example.com/r/card.json` fetches that URL.
+- An item added by URL ignores it: `nitro-ui-kit add https://registry.example.com/r/card.json` fetches that URL. When that URL is not in this registry, its registry gets a name in [`registries`](#registries).
 
 To use a registry that runs on your machine, point it at its URL, for example `http://localhost:4321/r`.
 
@@ -53,6 +54,31 @@ Every file of an item has a type, and goes to the folder of that type. `button.t
 `add` also writes the imports between kit files as relative paths between these folders. A component in `src/components/ui` imports the theme from `../../theme/theme`.
 
 If you change a folder, the CLI doesn't move the files already written. Files written after the change go to the new folder, and their imports point to the new folders. Move the existing files yourself, so that the imports of new files find them.
+
+## registries
+
+The other registries the app uses: a name for each URL. `add` writes the field the first time you add an item of a registry by its URL. See [Items of another registry](/docs/cli#items-of-another-registry).
+
+```json title="nitro-ui-kit.config.json"
+{
+  "registry": "https://nitro-ui-kit.dev/r",
+  "folders": {
+    "component": "src/components/ui",
+    "hook": "src/hooks",
+    "theme": "src/theme"
+  },
+  "registries": {
+    "acme": "https://registry.acme.dev/r"
+  }
+}
+```
+
+- The name is yours: it belongs to this app, and another app can give the same registry another name. It is kebab-case.
+- `nitro-ui-kit add acme/card` fetches `https://registry.acme.dev/r/card.json`.
+- The files of that registry go to a subfolder with its name, in the folder of their type: `src/components/ui/acme/card.tsx`. So the `button` of the kit and the `button` of `acme` are two files.
+- The registry of the `registry` field has no name and no subfolder.
+
+If you rename a registry, the CLI doesn't move the files already written. Rename their subfolders yourself.
 
 ## Errors
 
