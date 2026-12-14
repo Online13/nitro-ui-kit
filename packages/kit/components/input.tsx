@@ -7,13 +7,12 @@ import {
   type Ref,
 } from 'react';
 import {
-  Text as NativeText,
   TextInput,
   View,
   type TextInputRef,
   type ViewProps,
 } from 'nitro-ui-renderer';
-import { radius, sizes, spacing, typography, useTheme } from '@kit/theme/theme';
+import { radius, sizes, spacing, useTheme } from '@kit/theme/theme';
 import { Pressable } from '@kit/components/pressable';
 import { Text } from '@kit/components/text';
 
@@ -30,6 +29,11 @@ export interface InputBaseProps {
   placeholder?: string;
   /** Shown under the field, and switches the field to its error look. */
   error?: string;
+  /**
+   * Switches the field to its error look with no message: for a field whose message is written
+   * elsewhere, as in a `FieldError`. Default: false.
+   */
+  invalid?: boolean;
   /** Content before the text, in the field row: an `Icon`, a `Text`. Default: none. */
   leading?: ReactNode;
   /**
@@ -71,6 +75,7 @@ export function Input({
   onPress,
   placeholder,
   error,
+  invalid = false,
   leading,
   variant = 'filled',
 }: InputProps) {
@@ -107,8 +112,8 @@ export function Input({
     eventText.current = value;
   }, [value, changeCount]);
 
-  const hasError = error !== undefined && error !== '';
-  const caption = typography.caption;
+  const hasMessage = error !== undefined && error !== '';
+  const hasError = invalid || hasMessage;
   const outline = variant === 'outline';
 
   const rowLayout: ViewProps['layout'] = {
@@ -163,17 +168,14 @@ export function Input({
           />
         </View>
       )}
-      {hasError && (
-        // NitroUI Text: the kit Text colors have no `destructive`.
-        <NativeText
-          fontSize={caption.fontSize}
-          lineHeight={caption.lineHeight}
-          fontWeight={caption.fontWeight}
-          color={theme.destructive}
+      {hasMessage && (
+        <Text
+          variant="caption"
+          color="destructive"
           layout={{ paddingHorizontal: spacing.md }}
         >
           {error}
-        </NativeText>
+        </Text>
       )}
     </View>
   );

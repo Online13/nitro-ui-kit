@@ -15,6 +15,7 @@
     "input",
     "chip-group",
     "segmented-control",
+    "field",
     "radio",
     "---Display---",
     "icon",

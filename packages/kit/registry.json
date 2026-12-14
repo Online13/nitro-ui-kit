@@ -273,6 +273,20 @@
       "registryDependencies": ["pressable", "text"]
     },
     {
+      "name": "field",
+      "type": "component",
+      "title": "Field",
+      "description": "Label, help text and error message around a form control.",
+      "files": [
+        {
+          "path": "components/field.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": ["text"]
+    },
+    {
       "name": "radio",
       "type": "component",
       "title": "Radio",
