@@ -9,7 +9,7 @@ export function ComponentGrid({ children }: { children: ReactNode }) {
   if (asMarkdown()) return children;
 
   return (
-    <div className="not-prose my-6 [&_ul]:grid [&_ul]:grid-cols-2 [&_ul]:gap-x-8 [&_ul]:gap-y-4 sm:[&_ul]:grid-cols-3 [&_a]:font-medium [&_a]:text-fd-foreground [&_a]:underline-offset-4 [&_a:hover]:underline">
+    <div className="component-grid not-prose mt-3 mb-10 [&_ul]:grid [&_ul]:grid-cols-2 [&_ul]:gap-x-8 [&_ul]:gap-y-4 sm:[&_ul]:grid-cols-3 [&_a]:text-lg [&_a]:font-medium [&_a]:text-fd-foreground [&_a]:underline-offset-4 [&_a:hover]:underline">
       {children}
     </div>
   );
