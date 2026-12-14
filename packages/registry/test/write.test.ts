@@ -52,28 +52,19 @@ describe('targetPath', () => {
   test('keeps the path that follows the type folder', () => {
     const folders = { component: 'ui', hook: 'src/hooks', theme: 'theme' };
     expect(
-      targetPath(
-        { path: 'components/button.tsx', type: 'component', content: '' },
-        folders,
-      ),
+      targetPath({ path: 'components/button.tsx', type: 'component' }, folders),
     ).toBe('ui/button.tsx');
     expect(
       targetPath(
-        { path: 'components/card/header.tsx', type: 'component', content: '' },
+        { path: 'components/card/header.tsx', type: 'component' },
         folders,
       ),
     ).toBe('ui/card/header.tsx');
     expect(
-      targetPath(
-        { path: 'hooks/use-press.ts', type: 'hook', content: '' },
-        folders,
-      ),
+      targetPath({ path: 'hooks/use-press.ts', type: 'hook' }, folders),
     ).toBe('src/hooks/use-press.ts');
     expect(
-      targetPath(
-        { path: 'theme/colors.ts', type: 'theme', content: '' },
-        folders,
-      ),
+      targetPath({ path: 'theme/colors.ts', type: 'theme' }, folders),
     ).toBe('theme/colors.ts');
   });
 });

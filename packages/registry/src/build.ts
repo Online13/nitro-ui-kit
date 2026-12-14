@@ -9,6 +9,7 @@ import {
   isHttpUrl,
   parseSourceIndex,
   type BuiltItem,
+  type Catalog,
   type SourceItem,
 } from './schema.ts';
 
@@ -23,15 +24,6 @@ export interface BuildOptions {
    * item. Without them, that import fails the build.
    */
   remote?: Map<string, BuiltItem>;
-}
-
-/** The catalog of a registry: its name, and its items without their source. */
-export interface Catalog {
-  name: string;
-  homepage?: string;
-  items: (Omit<BuiltItem, 'files'> & {
-    files: Omit<BuiltItem['files'][number], 'content'>[];
-  })[];
 }
 
 /**

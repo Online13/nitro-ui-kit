@@ -7,6 +7,7 @@
 - `init`: write `nitro-ui-kit.config.json` in the app (registry URL, target folders). See [Config file](registry.md#config-file).
 - `add <name>`: copy an item and its item dependencies from the default registry. See [How `add` works](registry.md#how-add-works).
 - `add <url>`: copy an item from a third-party registry.
+- `info`: list the registries of the app, the items of each one and which are installed, as text or as JSON (`--json`) for coding agents. See [CLI usage](registry.md#cli-usage).
 
 ## Components (first set)
 

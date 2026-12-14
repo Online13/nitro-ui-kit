@@ -16,6 +16,10 @@ describe('nitro-ui-kit', () => {
     expect(result.status).toBe(0);
     expect(result.stdout).toContain('nitro-ui-kit init');
     expect(result.stdout).toContain('nitro-ui-kit add <item...>');
+    expect(result.stdout).toContain('nitro-ui-kit info');
+    expect(result.stdout).toContain(
+      '  --json            info: print JSON only, for scripts and agents',
+    );
     expect(result.stdout).toContain(
       [
         '  -y, --yes         Skip prompts: init keeps a valid existing config (or uses',

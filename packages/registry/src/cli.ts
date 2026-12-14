@@ -2,6 +2,7 @@ import { parseArgs } from 'node:util';
 import { cancel } from '@clack/prompts';
 import packageJson from '../package.json' with { type: 'json' };
 import { add } from './commands/add.ts';
+import { info } from './commands/info.ts';
 import { init } from './commands/init.ts';
 import { CliError } from './errors.ts';
 import { terminalPrompter, type Prompter } from './prompts.ts';
@@ -15,6 +16,8 @@ Usage:
   nitro-ui-kit init           Write nitro-ui-kit.config.json and add the kit theme
   nitro-ui-kit add <item...>  Add items by name, <registry>/<name> or URL, with
                               their dependencies
+  nitro-ui-kit info           List the registries of the app, their items and
+                              which are installed
 
 Options:
   -y, --yes         Skip prompts: init keeps a valid existing config (or uses
@@ -24,6 +27,7 @@ Options:
   --dry-run         add: list what add would do with each file and package,
                     without writing anything
   --diff            add: as --dry-run, and show the lines that would change
+  --json            info: print JSON only, for scripts and agents
   -h, --help        Show this help
   -v, --version     Show the version
 `;
@@ -45,6 +49,8 @@ export interface CommandContext {
   dryRun?: boolean;
   /** `--diff`, an option of `add`: as `--dry-run`, and show the lines that would change. */
   diff?: boolean;
+  /** `--json`, an option of `info`. */
+  json?: boolean;
   prompter: Prompter;
   /** Fetches registry items. Tests replace it. */
   fetch: Fetch;
@@ -53,6 +59,7 @@ export interface CommandContext {
 const commands: Record<string, (context: CommandContext) => Promise<void>> = {
   init,
   add,
+  info,
 };
 
 /** Runs the CLI with the given arguments (without `node` and the script path). Returns the exit code. */
@@ -74,6 +81,7 @@ export async function run(
         registry: { type: 'string' },
         'dry-run': { type: 'boolean' },
         diff: { type: 'boolean' },
+        json: { type: 'boolean' },
       },
       allowPositionals: true,
     });
@@ -104,6 +112,9 @@ export async function run(
         throw new CliError(`--${option} is an option of nitro-ui-kit add.`);
       }
     }
+    if (values.json && name !== 'info') {
+      throw new CliError('--json is an option of nitro-ui-kit info.');
+    }
 
     await command({
       cwd,
@@ -112,6 +123,7 @@ export async function run(
       registry: values.registry,
       dryRun: values['dry-run'],
       diff: values.diff,
+      json: values.json ?? false,
       prompter,
       fetch,
     });
