@@ -327,6 +327,20 @@
       ],
       "dependencies": [],
       "registryDependencies": ["pressable"]
+    },
+    {
+      "name": "divider",
+      "type": "component",
+      "title": "Divider",
+      "description": "Thin line between two blocks of content.",
+      "files": [
+        {
+          "path": "components/divider.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": []
     }
   ]
 }
