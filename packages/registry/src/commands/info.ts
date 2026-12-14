@@ -7,7 +7,12 @@ import { readConfig, type Config } from '../config.ts';
 import { CliError } from '../errors.ts';
 import { normalizeRegistry } from '../registries.ts';
 import { FETCH_TIMEOUT_MS, fetchJson, type Fetch } from '../resolve.ts';
-import { CATALOG_FILE, parseCatalog, type FileType } from '../schema.ts';
+import {
+  CATALOG_FILE,
+  isHttpUrl,
+  parseCatalog,
+  type FileType,
+} from '../schema.ts';
 import { targetPath } from '../write.ts';
 
 /** What `info --json` prints. */
@@ -46,6 +51,7 @@ export interface ItemInfo {
   installed: boolean;
   /** Target paths in the app, relative to its root. */
   files: string[];
+  /** Names to give to `add`, like `name`. An item of another registry stays a URL. */
   registryDependencies: string[];
 }
 
@@ -126,6 +132,9 @@ async function readRegistry(
     return { name, url, error: error.message, items: [] };
   }
 
+  // A bare name is an item of the same registry: it gets the name of `add`.
+  const addName = (item: string) =>
+    name === null || isHttpUrl(item) ? item : `${name}/${item}`;
   return {
     name,
     url,
@@ -136,7 +145,7 @@ async function readRegistry(
         targetPath(file, folders, name ?? undefined),
       );
       return {
-        name: name === null ? item.name : `${name}/${item.name}`,
+        name: addName(item.name),
         type: item.type,
         title: item.title,
         description: item.description,
@@ -146,7 +155,7 @@ async function readRegistry(
             true,
         ),
         files,
-        registryDependencies: item.registryDependencies ?? [],
+        registryDependencies: (item.registryDependencies ?? []).map(addName),
       };
     }),
   };

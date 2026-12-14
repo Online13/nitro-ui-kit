@@ -218,7 +218,7 @@ describe('nitro-ui-kit info --json', () => {
                 'src/components/ui/acme/card.tsx',
                 'src/components/ui/acme/card-body.tsx',
               ],
-              registryDependencies: ['label'],
+              registryDependencies: ['acme/label'],
             },
           ],
         },
