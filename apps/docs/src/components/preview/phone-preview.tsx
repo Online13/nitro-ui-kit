@@ -20,12 +20,17 @@ export interface PhonePreviewProps {
   children?: ReactNode;
 }
 
-const schemes: Scheme[] = ['light', 'dark'];
+/** The buttons of the toolbar toggle: an icon each, with the name of the scheme as its label. */
+const schemes: { value: Scheme; label: string; icon: ReactNode }[] = [
+  { value: 'light', label: 'Light', icon: <SunIcon /> },
+  { value: 'dark', label: 'Dark', icon: <MoonIcon /> },
+];
 
 /**
- * A phone frame holding an HTML/CSS mockup of kit components, with a light / dark toggle. The
- * screen is laid out in points (393 wide, like an iPhone 15) and scaled down, so the mockup uses
- * the token values as they are. Colors and sizes come from the kit theme, as `--kit-*` variables.
+ * A phone frame holding an HTML/CSS mockup of kit components, with a light / dark toggle (a sun
+ * and a moon icon). The screen is laid out in points (393 wide, like an iPhone 15) and scaled
+ * down, so the mockup uses the token values as they are. Colors and sizes come from the kit theme,
+ * as `--kit-*` variables.
  */
 export function PhonePreview(props: PhonePreviewProps) {
   // The mockup has no Markdown form: the page text around it describes the component. Checked
@@ -56,17 +61,19 @@ function Preview({
         >
           {schemes.map((option) => (
             <button
-              key={option}
+              key={option.value}
               type="button"
-              aria-pressed={scheme === option}
-              onClick={() => setScheme(option)}
+              aria-label={option.label}
+              title={option.label}
+              aria-pressed={scheme === option.value}
+              onClick={() => setScheme(option.value)}
               className={
-                scheme === option
-                  ? 'rounded-sm bg-fd-foreground px-2.5 py-0.5 text-fd-background'
-                  : 'rounded-sm px-2.5 py-0.5 text-fd-muted-foreground'
+                scheme === option.value
+                  ? 'rounded-sm bg-fd-foreground px-2 py-1 text-fd-background'
+                  : 'rounded-sm px-2 py-1 text-fd-muted-foreground'
               }
             >
-              {option === 'light' ? 'Light' : 'Dark'}
+              {option.icon}
             </button>
           ))}
         </div>
@@ -93,6 +100,43 @@ function Preview({
         </div>
       )}
     </div>
+  );
+}
+
+function SunIcon() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+    </svg>
   );
 }
 
