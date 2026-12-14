@@ -38,7 +38,7 @@ export function SpinnerScreen() {
   return (
     <DemoScreen
       title="Spinner"
-      description="Loading indicator: three dots that pulse in turn."
+      description="Loading indicator: half a ring that turns."
     >
       <Playground
         controls={

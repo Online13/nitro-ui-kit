@@ -7,40 +7,40 @@ import {
 } from 'nitro-ui-renderer';
 import { motion, radius, sizes, useTheme } from '@kit/theme/theme';
 
+/** Steps of one turn. iOS animates a rotation the shorter way, so a step stays under 180 degrees. */
+const steps = 3;
+
 export interface SpinnerProps {
-  /** Width and height: the three dots fill this width, each a quarter of it. Default: `sizes.icon`. */
+  /** Width and height of the ring. Its stroke is an eighth of it. Default: `sizes.icon`. */
   size?: number;
-  /** Color of the dots. Default: theme `text`. */
+  /** Color of the arc. Default: theme `text`. */
   color?: ColorValue;
 }
 
 /**
- * Loading indicator: three dots that pulse in turn. One dot is opaque, the two others at
- * `motion.pulseOpacity`, and the opaque one moves to the next dot every `motion.pulse / 3`.
+ * Loading indicator: half a ring that turns, one turn every `motion.pulse`.
+ *
+ * The arc is drawn with views, a ring clipped to its left half: the kit ships no image. It
+ * stands in for the native activity indicator, which NitroUI does not have yet.
  */
 export function Spinner({ size = sizes.icon, color }: SpinnerProps) {
   const theme = useTheme();
-  const dot = size / 4;
-  const first = useRef<ViewRef>(null);
-  const second = useRef<ViewRef>(null);
-  const third = useRef<ViewRef>(null);
+  const arc = useRef<ViewRef>(null);
 
   useEffect(() => {
-    const dots = [first, second, third];
-    const step = motion.pulse / dots.length;
-    let active = 0;
+    const step = motion.pulse / steps;
+    // The angle only grows, so that no platform turns back to reach it.
+    let angle = 0;
     const tick = () => {
-      dots.forEach((dotRef, index) => {
-        const view = dotRef.current;
-        if (view === null) return;
-        const dotOpacity = index === active ? 1 : motion.pulseOpacity;
-        view
-          .animate(step, AnimationCurve.EaseInOut, () => {
-            view.opacity = dotOpacity;
-          })
-          .startAnimation();
-      });
-      active = (active + 1) % dots.length;
+      const view = arc.current;
+      if (view === null) return;
+      angle += 360 / steps;
+      const next = angle;
+      view
+        .animate(step, AnimationCurve.Linear, () => {
+          view.setRotation(next);
+        })
+        .startAnimation();
     };
     tick();
     const interval = setInterval(tick, step * 1000);
@@ -48,26 +48,23 @@ export function Spinner({ size = sizes.icon, color }: SpinnerProps) {
   }, []);
 
   return (
-    <View
-      layout={{
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        width: size,
-        height: size,
-      }}
-    >
-      {[first, second, third].map((dotRef, index) => (
+    <View ref={arc} layout={{ width: size, height: size }}>
+      <View layout={{ width: size / 2, height: size, overflow: 'hidden' }}>
         <View
-          key={index}
-          ref={dotRef}
-          layout={{ width: dot, height: dot }}
+          layout={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: size,
+            height: size,
+            borderWidth: size / 8,
+          }}
           style={{
-            background: color ?? theme.text,
-            cornerRadius: radius.full(dot),
+            borderColor: color ?? theme.text,
+            cornerRadius: radius.full(size),
           }}
         />
-      ))}
+      </View>
     </View>
   );
 }
