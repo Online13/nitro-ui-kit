@@ -61,17 +61,19 @@ Every component has a page with its props and examples, under [Components](https
 | ---------------------------- | --------------------------------------------------------------------------------------- |
 | `nitro-ui-kit init`          | Writes `nitro-ui-kit.config.json` and adds the kit theme.                               |
 | `nitro-ui-kit add <item...>` | Adds items by name, by `<registry>/<name>` or by URL, with the items they are built on. |
+| `nitro-ui-kit info`          | Lists the registries of the app, their items and which are installed.                   |
 
 | Option             | Meaning                                                                                                                        |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
 | `-y, --yes`        | Skip the questions: `init` keeps a valid config or uses the default folders, `add` overwrites the files of the items you name. |
 | `--registry <url>` | `init` only: the registry URL written to the config.                                                                           |
+| `--json`           | `info` only: print JSON and nothing else, for scripts and coding agents.                                                       |
 | `-h, --help`       | Show the help.                                                                                                                 |
 | `-v, --version`    | Show the version.                                                                                                              |
 
 Without `--yes`, `add` never overwrites a file without asking. A file of an item you name asks first when its content differs. A file of an item added only because another one is built on it is kept as it is, so `add chip` leaves the `pressable.tsx` you changed alone.
 
-The [CLI](https://nitro-ui-kit.dev/docs/cli) page covers every case: an existing config, existing files, imports and npm dependencies.
+The [CLI](https://nitro-ui-kit.dev/docs/cli) page covers every case: an existing config, existing files, imports, npm dependencies, and the JSON of `info`.
 
 ## Your own registry
 

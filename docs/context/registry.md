@@ -100,6 +100,10 @@ nitro-ui-kit add button chip input
 
 # Add an item from a third-party registry
 nitro-ui-kit add https://registry.example.com/r/card.json
+
+# List the registries of the app, their items and which are installed
+nitro-ui-kit info
+nitro-ui-kit info --json
 ```
 
 - `init` writes `nitro-ui-kit.config.json` at the app root, then adds the [theme](#theme) to `folders.theme`. The config is written before the theme is fetched: when the fetch fails, the config stays, and running `init` again is enough.
@@ -107,6 +111,8 @@ nitro-ui-kit add https://registry.example.com/r/card.json
 - `add` also copies the kit items the component is built on. For example, `nitro-ui-kit add button` also adds `pressable` and `icon`.
 - If a file of a named item already exists, `add` asks before overwriting it. An existing file of an item added only as a dependency is kept as it is.
 - `add` installs the item's npm dependencies with the package manager it detects in the app.
+- `info` needs the config, takes no arguments and writes nothing. It lists the registry of `registry`, then those of `registries`, in the order of the config. For each one it fetches the catalog, `index.json`, and lists its items. An item is installed when every file exists at its target path, in the subfolder of its registry for a named registry: the app keeps no list of what it installed. A catalog that cannot be read (network, HTTP error, invalid JSON, not a catalog) is listed as the `error` of its registry, and the command still exits with code 0. It does not compare installed files with the registry.
+- `info --json` prints JSON only on stdout: `version` (of the CLI), `config` (`registries` is `{}` when there are none), and `registries`, each with `name` (`null` for the registry of `registry`), `url`, `title` and `homepage` (from the catalog, `homepage` is `null` when it has none) or `error`, and `items`. Each item has `name` (the name to give to `add`: `button`, `acme/card`), `type`, `title`, `description`, `installed`, `files` (target paths from the app root) and `registryDependencies` (names to give to `add`, like `name`; a URL stays a URL; `[]` when none).
 
 ## Config file
 

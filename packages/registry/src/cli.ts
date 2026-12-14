@@ -2,6 +2,7 @@ import { parseArgs } from 'node:util';
 import { cancel } from '@clack/prompts';
 import packageJson from '../package.json' with { type: 'json' };
 import { add } from './commands/add.ts';
+import { info } from './commands/info.ts';
 import { init } from './commands/init.ts';
 import { CliError } from './errors.ts';
 import { terminalPrompter, type Prompter } from './prompts.ts';
@@ -15,12 +16,15 @@ Usage:
   nitro-ui-kit init           Write nitro-ui-kit.config.json and add the kit theme
   nitro-ui-kit add <item...>  Add items by name, <registry>/<name> or URL, with
                               their dependencies
+  nitro-ui-kit info           List the registries of the app, their items and
+                              which are installed
 
 Options:
   -y, --yes         Skip prompts: init keeps a valid existing config (or uses
                     the defaults) and the theme files the app already has; add
                     overwrites the existing files of the items you name
   --registry <url>  init: registry URL to write in the config
+  --json            info: print JSON only, for scripts and agents
   -h, --help        Show this help
   -v, --version     Show the version
 `;
@@ -38,6 +42,8 @@ export interface CommandContext {
   yes: boolean;
   /** `--registry <url>`, an option of `init`. */
   registry?: string;
+  /** `--json`, an option of `info`. */
+  json?: boolean;
   prompter: Prompter;
   /** Fetches registry items. Tests replace it. */
   fetch: Fetch;
@@ -46,6 +52,7 @@ export interface CommandContext {
 const commands: Record<string, (context: CommandContext) => Promise<void>> = {
   init,
   add,
+  info,
 };
 
 /** Runs the CLI with the given arguments (without `node` and the script path). Returns the exit code. */
@@ -65,6 +72,7 @@ export async function run(
         version: { type: 'boolean', short: 'v' },
         yes: { type: 'boolean', short: 'y' },
         registry: { type: 'string' },
+        json: { type: 'boolean' },
       },
       allowPositionals: true,
     });
@@ -90,12 +98,16 @@ export async function run(
     if (values.registry !== undefined && name !== 'init') {
       throw new CliError('--registry is an option of nitro-ui-kit init.');
     }
+    if (values.json && name !== 'info') {
+      throw new CliError('--json is an option of nitro-ui-kit info.');
+    }
 
     await command({
       cwd,
       args,
       yes: values.yes ?? false,
       registry: values.registry,
+      json: values.json ?? false,
       prompter,
       fetch,
     });

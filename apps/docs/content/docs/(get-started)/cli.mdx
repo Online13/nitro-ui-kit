@@ -1,9 +1,9 @@
 ---
 title: CLI
-description: The nitro-ui-kit commands, init and add, and their options.
+description: The nitro-ui-kit commands, init, add and info, and their options.
 ---
 
-`nitro-ui-kit` has two commands: `init` sets up the kit in an app, and `add` copies items into it. Run them in the root folder of the app, with the package runner of your package manager: `npx`, `pnpm dlx`, `yarn dlx` or `bunx`.
+`nitro-ui-kit` has three commands: `init` sets up the kit in an app, `add` copies items into it, and `info` says what is in it. Run them in the root folder of the app, with the package runner of your package manager: `npx`, `pnpm dlx`, `yarn dlx` or `bunx`.
 
 ```npm
 npx nitro-ui-kit init
@@ -21,6 +21,7 @@ The CLI needs Node 22 or later.
 | ------------------ | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `-y, --yes`        | `init`, `add` | Skip the questions. `init` keeps a valid config or writes the defaults, and keeps your theme files. `add` overwrites the files you asked for. |
 | `--registry <url>` | `init`        | The registry URL to write in the config.                                                                                                      |
+| `--json`           | `info`        | Print JSON only.                                                                                                                              |
 | `-h, --help`       |               | Show the help.                                                                                                                                |
 | `-v, --version`    |               | Show the version.                                                                                                                             |
 
@@ -241,3 +242,96 @@ Some items need npm packages. `AppBar` needs `nitro-ui-navigation`, for example.
 ```
 
 If the install fails, the files stay written. `add` prints the command that failed, and you can run the install yourself.
+
+## info
+
+```npm
+npx nitro-ui-kit info
+```
+
+`info` says what is in the app: the registries of the config, the items each one offers, and which of them are installed. It needs a `nitro-ui-kit.config.json`, like `add`. It takes no arguments, and changes no file.
+
+```txt
+┌  nitro-ui-kit info
+│
+◇  Read 1 of 2 catalogs
+│
+◇  https://nitro-ui-kit.dev/r, the registry of the config
+│  Installed: theme, pressable, icon, button
+│  Not installed: base-text, title, text, icon-button, chip, chip-group,
+│    ...
+│
+▲  acme: https://registry.acme.dev/r
+│  Cannot fetch https://registry.acme.dev/r/index.json: HTTP 404
+│
+└  Add an item with nitro-ui-kit add <item>.
+```
+
+The registry of the `registry` field comes first, then each registry of `registries`, in the order of the config. For each one, `info` reads its catalog, `index.json`, which the [registry build](/docs/registry/build-and-hosting) writes next to the items.
+
+The app keeps no list of what it installed. An item is installed when every file of the item exists at its target path: in the folder of its type, and in the subfolder of its registry for a named registry. `info` does not compare the files with the registry.
+
+A registry whose catalog cannot be read, because of the network, a missing `index.json` or invalid JSON, is listed with the reason, and without items. The command still succeeds.
+
+### `--json`
+
+```npm
+npx nitro-ui-kit info --json
+```
+
+With `--json`, `info` prints JSON and nothing else on stdout. A script or a coding agent can read it before it writes code:
+
+```json
+{
+  "version": "0.6.1",
+  "config": {
+    "registry": "https://nitro-ui-kit.dev/r",
+    "folders": {
+      "component": "src/components/ui",
+      "hook": "src/hooks",
+      "theme": "src/theme"
+    },
+    "registries": { "acme": "https://registry.acme.dev/r" }
+  },
+  "registries": [
+    {
+      "name": null,
+      "url": "https://nitro-ui-kit.dev/r",
+      "title": "nitro-ui-kit",
+      "homepage": "https://nitro-ui-kit.dev",
+      "items": [
+        {
+          "name": "button",
+          "type": "component",
+          "title": "Button",
+          "description": "An action button ...",
+          "installed": true,
+          "files": ["src/components/ui/button.tsx"],
+          "registryDependencies": ["pressable", "icon", "spinner"]
+        }
+      ]
+    },
+    {
+      "name": "acme",
+      "url": "https://registry.acme.dev/r",
+      "error": "Cannot fetch https://registry.acme.dev/r/index.json: HTTP 404",
+      "items": []
+    }
+  ]
+}
+```
+
+| Field                                       | Meaning                                                                                                                 |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `version`                                   | The version of the CLI.                                                                                                 |
+| `config`                                    | The config of the app. `registries` is `{}` when the config has none.                                                   |
+| `registries[].name`                         | The name of the registry in the config. `null` for the registry of the `registry` field.                                |
+| `registries[].title`                        | The name the registry gives itself in its catalog.                                                                      |
+| `registries[].homepage`                     | The homepage of the catalog, or `null` when it has none.                                                                |
+| `registries[].error`                        | Why the catalog could not be read. Only there when it could not.                                                        |
+| `registries[].items[].name`                 | The name to give to `add`: `button`, or `acme/card` for a named registry.                                               |
+| `registries[].items[].files`                | The target paths of the files in the app, relative to its root.                                                         |
+| `registries[].items[].installed`            | Whether every file exists at its target path.                                                                           |
+| `registries[].items[].registryDependencies` | The items it is built on, by the name to give to `add`. An item of another registry is a URL. `[]` when there are none. |
+
+When the command itself fails, for example without a config, it prints the error and exits with code 1, as the other commands do.

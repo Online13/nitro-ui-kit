@@ -33,7 +33,7 @@ export interface PlannedFile {
  * `src/components/ui/acme/button.tsx`.
  */
 export function targetPath(
-  file: BuiltFile,
+  file: Pick<BuiltFile, 'path' | 'type'>,
   folders: Config['folders'],
   registry?: string,
 ): string {
