@@ -23,7 +23,7 @@ body:
     id: built-on
     attributes:
       label: Built on
-      description: The NitroUI primitives and the kit items it would use, for example `Pressable` + `Text`. The kit ships no native code.
+      description: The NitroUI primitives, the kit items and the npm packages it would use, for example `Pressable` + `Text`. The files of the kit hold no native code, but a component can depend on an npm package that has native code.
   - type: textarea
     id: behavior
     attributes:
