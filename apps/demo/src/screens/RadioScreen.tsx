@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   Item,
+  ItemActions,
   ItemContent,
   ItemDescription,
   ItemGroup,
@@ -8,13 +9,15 @@ import {
   ItemTitle,
 } from '../lib/ui/item';
 import { Radio } from '../lib/ui/radio';
+import { Switch } from '../lib/ui/switch';
 import { DemoScreen } from '../components/organisms/DemoScreen';
-import { Example } from '../components/molecules/Example';
-import { Row } from '../components/atoms/Row';
+import { Playground } from '../components/organisms/Playground';
+import { Preview } from '../components/molecules/Preview';
+import { Section } from '../components/molecules/Section';
+import { Specimen } from '../components/molecules/Specimen';
+import { Result } from '../components/atoms/Result';
+import { Specimens } from '../components/atoms/Specimens';
 import { usePressLog } from '../hooks/usePressLog';
-
-/** The ItemGroup fills the width of its example. */
-const fill = { alignItems: 'stretch' } as const;
 
 const sizes = ['Small', 'Medium', 'Large'] as const;
 type Size = (typeof sizes)[number];
@@ -26,66 +29,119 @@ const orders = [
 ] as const;
 type Order = (typeof orders)[number]['value'];
 
-/** The Radio screen: a group of three, without onPress, disabled, in Item rows, and the layout prop. */
+/** The Radio screen: selected and not, without onPress, disabled, a group of three, in Item rows, and the layout prop. */
 export function RadioScreen() {
+  const [selected, setSelected] = useState(false);
+  const [interactive, setInteractive] = useState(true);
+  const [disabled, setDisabled] = useState(false);
   const [size, setSize] = useState<Size>('Medium');
   const [order, setOrder] = useState<Order>('title');
   const [end, setEnd] = useState(false);
+  const playground = usePressLog();
   const group = usePressLog();
-  const disabled = usePressLog();
 
   return (
     <DemoScreen
       title="Radio"
       description="One option of a single choice. The circle alone: the row around it gives the label, and the app compares the values."
     >
-      <Example
-        caption="selected and onPress: three Radios of one choice. Pressing the selected one does nothing."
-        result={`Selected: ${size}. ${group.result}`}
+      <Playground
+        result={`selected: ${selected}. ${playground.result}`}
+        controls={
+          <ItemGroup>
+            <Item>
+              <ItemContent>
+                <ItemTitle>selected</ItemTitle>
+                <ItemDescription>
+                  Set by the app: a press on the Radio only calls onPress
+                </ItemDescription>
+              </ItemContent>
+              <ItemActions>
+                <Switch value={selected} onChange={setSelected} />
+              </ItemActions>
+            </Item>
+            <Item>
+              <ItemContent>
+                <ItemTitle>onPress</ItemTitle>
+                <ItemDescription>
+                  {interactive
+                    ? 'Here it sets selected to true'
+                    : 'Without it, the Radio only shows selected'}
+                </ItemDescription>
+              </ItemContent>
+              <ItemActions>
+                <Switch value={interactive} onChange={setInteractive} />
+              </ItemActions>
+            </Item>
+            <Item>
+              <ItemContent>
+                <ItemTitle>disabled</ItemTitle>
+                <ItemDescription>Dimmed, and takes no press</ItemDescription>
+              </ItemContent>
+              <ItemActions>
+                <Switch value={disabled} onChange={setDisabled} />
+              </ItemActions>
+            </Item>
+          </ItemGroup>
+        }
       >
-        <Row>
-          {sizes.map((option) => (
-            <Radio
-              key={option}
-              selected={size === option}
-              onPress={() => {
-                setSize(option);
-                group.press(option)();
-              }}
-            />
-          ))}
-        </Row>
-      </Example>
+        <Radio
+          selected={selected}
+          onPress={
+            interactive
+              ? () => {
+                  setSelected(true);
+                  playground.press('Radio')();
+                }
+              : undefined
+          }
+          disabled={disabled}
+        />
+      </Playground>
 
-      <Example caption="No onPress: it only shows selected, and takes no press">
-        <Row>
-          <Radio selected={false} />
-          <Radio selected />
-        </Row>
-      </Example>
+      <Section title="States">
+        <Preview>
+          <Specimens>
+            <Specimen label="not selected">
+              <Radio selected={false} />
+            </Specimen>
+            <Specimen label="selected">
+              <Radio selected />
+            </Specimen>
+            <Specimen label="disabled">
+              <Radio selected={false} disabled />
+            </Specimen>
+            <Specimen label="selected, disabled">
+              <Radio selected disabled />
+            </Specimen>
+          </Specimens>
+        </Preview>
+      </Section>
 
-      <Example
-        caption="disabled: dimmed, and takes no press"
-        result={disabled.result}
+      <Section
+        title="One choice"
+        description="Three Radios with onPress. Pressing the selected one changes nothing."
       >
-        <Row>
-          <Radio
-            selected={false}
-            onPress={disabled.press('Disabled Radio')}
-            disabled
-          />
-          <Radio
-            selected
-            onPress={disabled.press('Disabled selected Radio')}
-            disabled
-          />
-        </Row>
-      </Example>
+        <Preview result={`Selected: ${size}. ${group.result}`}>
+          <Specimens>
+            {sizes.map((option) => (
+              <Specimen key={option} label={option}>
+                <Radio
+                  selected={size === option}
+                  onPress={() => {
+                    setSize(option);
+                    group.press(option)();
+                  }}
+                />
+              </Specimen>
+            ))}
+          </Specimens>
+        </Preview>
+      </Section>
 
-      <Example
-        caption="In Items with onPress, Radios without onPress: the whole row takes the press"
-        result={`Selected: ${order}`}
-        layout={fill}
+      <Section
+        title="In a list"
+        description="Items with onPress, Radios without onPress: the whole row takes the press."
       >
         <ItemGroup>
           {orders.map((option) => (
@@ -100,19 +156,21 @@ export function RadioScreen() {
             </Item>
           ))}
         </ItemGroup>
-      </Example>
+        <Result>{`Selected: ${order}`}</Result>
+      </Section>
 
-      <Example
-        caption="layout: merged into the control layout, here alignSelf: 'flex-end'. Once selected, it stays selected."
-        result={`Selected: ${end ? 'yes' : 'no'}`}
-        layout={fill}
+      <Section
+        title="Layout"
+        description="layout is merged into the control layout, here alignSelf: 'flex-end'. Once selected, it stays selected."
       >
-        <Radio
-          selected={end}
-          onPress={() => setEnd(true)}
-          layout={{ alignSelf: 'flex-end' }}
-        />
-      </Example>
+        <Preview result={`Selected: ${end ? 'yes' : 'no'}`}>
+          <Radio
+            selected={end}
+            onPress={() => setEnd(true)}
+            layout={{ alignSelf: 'flex-end' }}
+          />
+        </Preview>
+      </Section>
     </DemoScreen>
   );
 }

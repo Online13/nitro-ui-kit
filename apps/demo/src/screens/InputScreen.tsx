@@ -1,27 +1,34 @@
 import { useRef, useState } from 'react';
 import { Button, ButtonText } from '../lib/ui/button';
 import { Icon } from '../lib/ui/icon';
-import { Input, type InputHandle } from '../lib/ui/input';
+import { Input, type InputHandle, type InputVariant } from '../lib/ui/input';
+import { SegmentedControl } from '../lib/ui/segmented-control';
 import { DemoScreen } from '../components/organisms/DemoScreen';
-import { Example } from '../components/molecules/Example';
+import { Playground } from '../components/organisms/Playground';
+import { Control } from '../components/molecules/Control';
+import { FlagChips } from '../components/molecules/FlagChips';
+import { Preview } from '../components/molecules/Preview';
+import { Section } from '../components/molecules/Section';
 import { Row } from '../components/atoms/Row';
 import { usePressLog } from '../hooks/usePressLog';
 import { icons } from '../assets/icons';
 import { useTheme } from '../lib/theme/theme';
+import { toOptions } from '../utils/options';
 
-/** The Input fills the width of its example. */
-const fill = { alignItems: 'stretch' } as const;
+const variantOptions = toOptions<InputVariant>(['filled', 'outline']);
 
 /** The Input screen: both variants, the error message, invalid, the leading slot, a press-only field and the ref. */
 export function InputScreen() {
   const theme = useTheme();
-  const [filled, setFilled] = useState('');
-  const [outline, setOutline] = useState('');
+  const [variant, setVariant] = useState<InputVariant>('filled');
+  const [flags, setFlags] = useState({
+    leading: false,
+    error: false,
+    invalid: false,
+  });
+  const [value, setValue] = useState('');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('not an email');
-  const [invalid, setInvalid] = useState('');
-  const [invalidOutline, setInvalidOutline] = useState('');
-  const [search, setSearch] = useState('');
   const [focused, setFocused] = useState('');
   const field = useRef<InputHandle>(null);
   const open = usePressLog();
@@ -32,139 +39,113 @@ export function InputScreen() {
   const emailError = email.includes('@')
     ? undefined
     : 'Enter a valid email address.';
+  const search = <Icon source={icons.search} color={theme.onMuted} />;
 
   return (
     <DemoScreen
       title="Input"
       description="Text field with a placeholder, an error message and an optional leading slot. The screen keeps the value."
     >
-      <Example
-        caption={'variant="filled" (the default), with a placeholder'}
-        result={`Value: "${filled}"`}
-        layout={fill}
+      <Playground
+        align="stretch"
+        result={`Value: "${value}"`}
+        controls={
+          <>
+            <Control label="variant">
+              <SegmentedControl
+                options={variantOptions}
+                value={variant}
+                onChange={setVariant}
+              />
+            </Control>
+            <Control label="leading: an Icon before the text. error: a message under the field. invalid: the error look with no message.">
+              <FlagChips flags={flags} onChange={setFlags} />
+            </Control>
+          </>
+        }
       >
         <Input
+          variant={variant}
           placeholder="Type something"
-          value={filled}
-          onChangeText={setFilled}
+          value={value}
+          onChangeText={setValue}
+          leading={flags.leading ? search : undefined}
+          error={flags.error ? 'This is the error message.' : undefined}
+          invalid={flags.invalid}
         />
-      </Example>
+      </Playground>
 
-      <Example
-        caption={'variant="outline"'}
-        result={`Value: "${outline}"`}
-        layout={fill}
+      <Section
+        title="Validation"
+        description="error, set by the screen: the name needs 3 characters, the email an @."
       >
-        <Input
-          variant="outline"
-          placeholder="Type something"
-          value={outline}
-          onChangeText={setOutline}
-        />
-      </Example>
+        <Preview>
+          <Input
+            placeholder="Name"
+            value={name}
+            onChangeText={setName}
+            error={nameError}
+          />
+          <Input
+            variant="outline"
+            placeholder="Email"
+            value={email}
+            onChangeText={setEmail}
+            error={emailError}
+          />
+        </Preview>
+      </Section>
 
-      <Example
-        caption="error: the message shows under the field. The name needs 3 characters, the email an @."
-        layout={fill}
+      <Section
+        title="Press-only"
+        description="onPress: the field does not edit, it takes the press."
       >
-        <Input
-          placeholder="Name"
-          value={name}
-          onChangeText={setName}
-          error={nameError}
-        />
-        <Input
-          variant="outline"
-          placeholder="Email"
-          value={email}
-          onChangeText={setEmail}
-          error={emailError}
-        />
-      </Example>
+        <Preview result={open.result}>
+          <Input
+            placeholder="Search books"
+            onPress={open.press('Empty field')}
+            leading={search}
+          />
+          <Input
+            variant="outline"
+            value="Treasure Island"
+            onPress={open.press('Field with a value')}
+          />
+        </Preview>
+      </Section>
 
-      <Example
-        caption="invalid: the error look with no message, for a message written elsewhere, as in a FieldError"
-        layout={fill}
-      >
-        <Input
-          placeholder="Name"
-          value={invalid}
-          onChangeText={setInvalid}
-          invalid
-        />
-        <Input
-          variant="outline"
-          placeholder="Email"
-          value={invalidOutline}
-          onChangeText={setInvalidOutline}
-          invalid
-        />
-      </Example>
-
-      <Example
-        caption="leading: an Icon before the text"
-        result={`Value: "${search}"`}
-        layout={fill}
-      >
-        <Input
-          placeholder="Search"
-          value={search}
-          onChangeText={setSearch}
-          leading={<Icon source={icons.search} color={theme.onMuted} />}
-        />
-      </Example>
-
-      <Example
-        caption="onPress: a press-only field, it does not edit"
-        result={open.result}
-        layout={fill}
-      >
-        <Input
-          placeholder="Search books"
-          onPress={open.press('Empty field')}
-          leading={<Icon source={icons.search} color={theme.onMuted} />}
-        />
-        <Input
-          variant="outline"
-          value="Treasure Island"
-          onPress={open.press('Field with a value')}
-        />
-      </Example>
-
-      <Example
-        caption="ref: focus() and blur()"
-        result={`${focus.result} Value: "${focused}"`}
-        layout={fill}
-      >
-        <Input
-          ref={field}
-          placeholder="Focused from the buttons"
-          value={focused}
-          onChangeText={setFocused}
-        />
-        <Row>
-          <Button
-            variant="contained"
-            size="small"
-            onPress={() => {
-              field.current?.focus();
-              focus.press('focus()')();
-            }}
-          >
-            <ButtonText>focus()</ButtonText>
-          </Button>
-          <Button
-            variant="contained"
-            size="small"
-            onPress={() => {
-              field.current?.blur();
-              focus.press('blur()')();
-            }}
-          >
-            <ButtonText>blur()</ButtonText>
-          </Button>
-        </Row>
-      </Example>
+      <Section title="Focus" description="ref: focus() and blur().">
+        <Preview result={`${focus.result} Value: "${focused}"`}>
+          <Input
+            ref={field}
+            placeholder="Focused from the buttons"
+            value={focused}
+            onChangeText={setFocused}
+          />
+          <Row>
+            <Button
+              variant="contained"
+              size="small"
+              onPress={() => {
+                field.current?.focus();
+                focus.press('focus()')();
+              }}
+            >
+              <ButtonText>focus()</ButtonText>
+            </Button>
+            <Button
+              variant="contained"
+              size="small"
+              onPress={() => {
+                field.current?.blur();
+                focus.press('blur()')();
+              }}
+            >
+              <ButtonText>blur()</ButtonText>
+            </Button>
+          </Row>
+        </Preview>
+      </Section>
     </DemoScreen>
   );
 }

@@ -1,119 +1,155 @@
 import { useState } from 'react';
 import { Chip, type ChipSize, type ChipVariant } from '../lib/ui/chip';
 import { Button, ButtonText } from '../lib/ui/button';
+import { SegmentedControl } from '../lib/ui/segmented-control';
 import { DemoScreen } from '../components/organisms/DemoScreen';
-import { Example } from '../components/molecules/Example';
+import { Playground } from '../components/organisms/Playground';
+import { Control } from '../components/molecules/Control';
+import { FlagChips } from '../components/molecules/FlagChips';
+import { Preview } from '../components/molecules/Preview';
+import { Section } from '../components/molecules/Section';
 import { Row } from '../components/atoms/Row';
 import { usePressLog } from '../hooks/usePressLog';
 import { icons } from '../assets/icons';
+import { toOptions } from '../utils/options';
 
-const variants: readonly ChipVariant[] = ['outline', 'filled'];
-const sizes: readonly ChipSize[] = ['normal', 'big'];
+const variantOptions = toOptions<ChipVariant>(['outline', 'filled']);
+const sizeOptions = toOptions<ChipSize>(['normal', 'big']);
+const genres = ['Fiction', 'Poetry', 'History', 'Science'];
 const tags = ['Fiction', 'Poetry', 'History'];
 
 /** The Chip screen: both variants and sizes, selected, a chip without onPress, and onRemove. */
 export function ChipScreen() {
-  const [selected, setSelected] = useState<Record<string, boolean>>({});
-  const toggle = (key: string) => () =>
-    setSelected((current) => ({ ...current, [key]: !current[key] }));
-  const [removed, setRemoved] = useState<string[]>([]);
-  const both = usePressLog();
+  const [variant, setVariant] = useState<ChipVariant>('outline');
+  const [size, setSize] = useState<ChipSize>('normal');
+  const [flags, setFlags] = useState({
+    selected: false,
+    onPress: true,
+    onRemove: false,
+  });
+  const playground = usePressLog();
+  const [chosen, setChosen] = useState<readonly string[]>(['Poetry']);
+  const [removed, setRemoved] = useState<readonly string[]>([]);
+
+  const toggle = (genre: string) => () =>
+    setChosen((current) =>
+      current.includes(genre)
+        ? current.filter((other) => other !== genre)
+        : [...current, genre],
+    );
 
   return (
     <DemoScreen
       title="Chip"
       description="Compact tag, filter or selectable option. The chip does not keep its selection: the screen does."
     >
-      <Example
-        caption="variant: outline (the default) and filled, then selected. Press to toggle selected."
-        result={`Selected: ${
-          Object.keys(selected)
-            .filter((key) => selected[key])
-            .join(', ') || 'none'
-        }`}
-      >
-        {variants.map((variant) => (
-          <Row key={variant}>
-            {sizes.map((size) => {
-              const key = `${variant} ${size}`;
-              return (
-                <Chip
-                  key={key}
-                  label={key}
-                  variant={variant}
-                  size={size}
-                  selected={selected[key] === true}
-                  onPress={toggle(key)}
-                />
-              );
-            })}
-          </Row>
-        ))}
-      </Example>
-
-      <Example caption="selected, in both variants">
-        <Row>
-          <Chip label="outline" selected />
-          <Chip label="filled" variant="filled" selected />
-        </Row>
-      </Example>
-
-      <Example caption="No onPress: the chip does not handle presses">
-        <Row>
-          <Chip label="Read only" />
-          <Chip label="Read only" variant="filled" />
-        </Row>
-      </Example>
-
-      <Example
-        caption="onRemove with removeIcon: the close icon removes the chip"
+      <Playground
         result={
-          removed.length === 0
-            ? 'Nothing removed.'
-            : `Removed: ${removed.join(', ')}`
+          flags.onPress || flags.onRemove
+            ? playground.result
+            : 'No onPress: the chip does not handle presses.'
+        }
+        controls={
+          <>
+            <Control label="variant">
+              <SegmentedControl
+                options={variantOptions}
+                value={variant}
+                onChange={setVariant}
+              />
+            </Control>
+            <Control label="size">
+              <SegmentedControl
+                options={sizeOptions}
+                value={size}
+                onChange={setSize}
+              />
+            </Control>
+            <Control label="selected, and the two press areas: onRemove adds the close icon">
+              <FlagChips flags={flags} onChange={setFlags} />
+            </Control>
+          </>
         }
       >
-        <Row>
-          {tags
-            .filter((tag) => !removed.includes(tag))
-            .map((tag) => (
+        <Chip
+          label="Fiction"
+          variant={variant}
+          size={size}
+          selected={flags.selected}
+          onPress={flags.onPress ? playground.press('Label') : undefined}
+          removeIcon={icons.close}
+          onRemove={flags.onRemove ? playground.press('Close icon') : undefined}
+        />
+      </Playground>
+
+      <Section
+        title="States"
+        description="Both variants, then selected. Without onPress, they take no press."
+      >
+        <Preview>
+          <Row>
+            <Chip label="outline" />
+            <Chip label="filled" variant="filled" />
+          </Row>
+          <Row>
+            <Chip label="outline selected" selected />
+            <Chip label="filled selected" variant="filled" selected />
+          </Row>
+        </Preview>
+      </Section>
+
+      <Section
+        title="As filters"
+        description="Each press toggles selected, kept by the screen."
+      >
+        <Preview
+          result={`Selected: ${genres.filter((genre) => chosen.includes(genre)).join(', ') || 'none'}`}
+        >
+          <Row>
+            {genres.map((genre) => (
               <Chip
-                key={tag}
-                label={tag}
-                variant="filled"
-                removeIcon={icons.close}
-                onRemove={() => setRemoved((current) => [...current, tag])}
+                key={genre}
+                label={genre}
+                selected={chosen.includes(genre)}
+                onPress={toggle(genre)}
               />
             ))}
-        </Row>
-        {removed.length > 0 && (
-          <Button variant="link" onPress={() => setRemoved([])}>
-            <ButtonText>Put them back</ButtonText>
-          </Button>
-        )}
-      </Example>
+          </Row>
+        </Preview>
+      </Section>
 
-      <Example
-        caption="onPress and onRemove: two press areas, selected and big"
-        result={both.result}
+      <Section
+        title="Removable"
+        description="onRemove with removeIcon: the close icon removes the chip."
       >
-        <Row>
-          <Chip
-            label="Label"
-            removeIcon={icons.close}
-            onPress={both.press('Label')}
-            onRemove={both.press('Close icon')}
-          />
-          <Chip
-            label="Label"
-            size="big"
-            selected
-            removeIcon={icons.close}
-            onPress={both.press('Selected label')}
-            onRemove={both.press('Selected close icon')}
-          />
-        </Row>
-      </Example>
+        <Preview
+          align="start"
+          result={
+            removed.length === 0
+              ? 'Nothing removed.'
+              : `Removed: ${removed.join(', ')}`
+          }
+        >
+          <Row>
+            {tags
+              .filter((tag) => !removed.includes(tag))
+              .map((tag) => (
+                <Chip
+                  key={tag}
+                  label={tag}
+                  variant="filled"
+                  removeIcon={icons.close}
+                  onRemove={() => setRemoved((current) => [...current, tag])}
+                />
+              ))}
+          </Row>
+          {removed.length > 0 && (
+            <Button variant="link" onPress={() => setRemoved([])}>
+              <ButtonText>Put them back</ButtonText>
+            </Button>
+          )}
+        </Preview>
+      </Section>
     </DemoScreen>
   );
 }
