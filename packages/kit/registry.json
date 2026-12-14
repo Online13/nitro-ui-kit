@@ -116,7 +116,7 @@
         }
       ],
       "dependencies": [],
-      "registryDependencies": ["pressable", "icon"]
+      "registryDependencies": ["pressable", "icon", "spinner"]
     },
     {
       "name": "chip",
@@ -196,6 +196,20 @@
       "files": [
         {
           "path": "components/skeleton.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "spinner",
+      "type": "component",
+      "title": "Spinner",
+      "description": "Loading indicator: half a ring that turns.",
+      "files": [
+        {
+          "path": "components/spinner.tsx",
           "type": "component"
         }
       ],

@@ -129,6 +129,11 @@ export const catalog: readonly CatalogSection[] = [
         description: 'Loading placeholder',
       },
       {
+        route: routes.SPINNER,
+        title: 'Spinner',
+        description: 'Loading indicator',
+      },
+      {
         route: routes.STATE_VIEW,
         title: 'StateView',
         description: 'Empty, failed or offline view',
