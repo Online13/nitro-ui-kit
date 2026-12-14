@@ -447,6 +447,23 @@
 }
 
 /*
+ * The toolbar of a preview has a button that hides the callouts: `PhonePreview` then sets
+ * `data-callouts="off"` on the preview. The legends, their lines, their markers and the outlines
+ * of the containers go, and the component keeps its place. The button shows only in a preview
+ * that has callouts.
+ */
+.kit-preview:not(:has(.kit-callouts)) .kit-callouts-toggle,
+.kit-preview[data-callouts='off'] .kit-callout {
+  display: none;
+}
+
+.kit-preview[data-callouts='off']
+  .kit-callouts-figure
+  [data-callout-container] {
+  outline: none;
+}
+
+/*
  * The element a callout names takes `data-callout-part`, the number of its callout. A container,
  * a part with no box of its own (the root component, `CardContent`), also takes
  * `data-callout-container`: a dashed outline draws its box, and its callout ends on the outline.
