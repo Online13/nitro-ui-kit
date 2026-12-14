@@ -130,6 +130,17 @@ const sourceIndexShape = z.object({
   items: z.array(z.unknown()),
 });
 
+/**
+ * The catalog of a registry, `index.json`: its name, and its items with the paths
+ * of their files, without their source.
+ */
+export const catalogSchema = z.object({
+  name: z.string().min(1),
+  homepage: z.string().optional(),
+  items: z.array(sourceItemSchema),
+});
+
+export type Catalog = z.infer<typeof catalogSchema>;
 export type SourceItem = z.infer<typeof sourceItemSchema>;
 export type BuiltItem = z.infer<typeof builtItemSchema>;
 export type BuiltFile = BuiltItem['files'][number];
@@ -153,6 +164,13 @@ function invalid(what: string, error: z.ZodError): CliError {
 export function parseBuiltItem(data: unknown, source: string): BuiltItem {
   const result = builtItemSchema.safeParse(data);
   if (!result.success) throw invalid(`item ${source}`, result.error);
+  return result.data;
+}
+
+/** Validates the catalog of a registry. `source` (its URL) is named in the error. */
+export function parseCatalog(data: unknown, source: string): Catalog {
+  const result = catalogSchema.safeParse(data);
+  if (!result.success) throw invalid(`catalog ${source}`, result.error);
   return result.data;
 }
 
