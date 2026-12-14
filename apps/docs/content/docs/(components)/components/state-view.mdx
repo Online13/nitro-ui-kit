@@ -1,0 +1,294 @@
+---
+title: StateView
+description: A centered block that takes the place of the content of a view when there is nothing to show, such as an empty list or a failed load.
+---
+
+<PhonePreview frame="none">
+  <div className="kit-body" data-align="center">
+    <div className="kit-state-view kit-state-view-demo">
+      <div className="kit-state-view-media">
+        <span className="kit-icon" data-size="48" data-color="onMuted">
+          <svg viewBox="0 0 24 24">
+            <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z" />
+          </svg>
+        </span>
+      </div>
+      <span className="kit-type-heading">No books found</span>
+      <span
+        className="kit-type-secondary kit-state-view-description"
+        data-text-color="secondary"
+      >
+        No book matches your search. Try another title or author.
+      </span>
+      <div className="kit-state-view-actions">
+        <span className="kit-button">
+          <span>Clear the search</span>
+        </span>
+        <span className="kit-button" data-variant="link" data-color="accent">
+          <span>Browse genres</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+`StateView` takes the place of the content of a view when there is nothing to show: the list is empty, the load failed, the device is offline, a search found nothing. These states all look the same: a picture, a title, a description, actions. `StateView` is the component they are composed from, and it is built from parts, like `Item`:
+
+- `StateView`: a centered column that fills the free space (`flex: 1`), with a horizontal padding of `spacing.xl`.
+- `StateViewMedia`: the picture slot, for an `Icon` or an `Image`. It centers its child.
+- `StateViewTitle`: a centered `Title` `small`.
+- `StateViewDescription`: a centered `Text` `secondary`, under the title. It wraps.
+- `StateViewActions`: a centered column of `Button`s, with a `spacing.sm` gap. Each button keeps its own width.
+
+The gaps differ between parts, so each part sets its own spacing: `spacing.xxl` under the media, `spacing.sm` above the description and `spacing.xl` above the actions. A part left out leaves no extra space.
+
+`StateView` has no state of its own. The kit ships no picture: the icon or the illustration is an asset of the app.
+
+The empty state and the error state are not components of the kit: they are [use cases](#use-cases) of `StateView`, written as blocks that take props, such as `<ErrorState onRetry={retry} />`.
+
+## Installation
+
+```npm
+npx nitro-ui-kit add state-view
+```
+
+Also copies: `title`, `text`, `base-text`.
+
+## Usage
+
+```tsx
+import {
+  StateView,
+  StateViewActions,
+  StateViewDescription,
+  StateViewMedia,
+  StateViewTitle,
+} from '../components/ui/state-view';
+```
+
+```tsx
+<StateView>
+  <StateViewMedia>
+    <Icon source={icons.book} size={48} color={theme.onMuted} />
+  </StateViewMedia>
+  <StateViewTitle>No books found</StateViewTitle>
+  <StateViewDescription>
+    No book matches your search. Try another title or author.
+  </StateViewDescription>
+  <StateViewActions>
+    <Button onPress={clearSearch}>
+      <ButtonText>Clear the search</ButtonText>
+    </Button>
+    <Button variant="link" color="accent" onPress={openGenres}>
+      <ButtonText>Browse genres</ButtonText>
+    </Button>
+  </StateViewActions>
+</StateView>
+```
+
+`StateViewMedia` takes an illustration the same way:
+
+```tsx
+<StateViewMedia>
+  <Image
+    image={emptyShelf}
+    resizeMode="contain"
+    layout={{ width: 82, height: 76 }}
+  />
+</StateViewMedia>
+```
+
+## Use cases
+
+The empty state and the error state are blocks built on `StateView`: each one takes a few props and composes the parts inside. Copy the code into your app and change it to fit, as you change the kit components.
+
+### EmptyState
+
+When a list has nothing to show yet, `EmptyState` takes its place and says what to do next. Under an app bar, it fills the rest of the screen and centers its content. `icon`, `description` and `action` are optional.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Favorites</span>
+  </div>
+  <div className="kit-state-view">
+    <div className="kit-state-view-media">
+      <span className="kit-icon" data-size="48" data-color="onMuted">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+      </span>
+    </div>
+    <span className="kit-type-heading">No favorites yet</span>
+    <span
+      className="kit-type-secondary kit-state-view-description"
+      data-text-color="secondary"
+    >
+      Tap the heart on a book to save it here.
+    </span>
+    <div className="kit-state-view-actions">
+      <span className="kit-button">
+        <span>Discover books</span>
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<EmptyState
+  icon={icons.heart}
+  title="No favorites yet"
+  description="Tap the heart on a book to save it here."
+  action={{ label: 'Discover books', onPress: openDiscover }}
+/>
+```
+
+The block:
+
+```tsx
+export interface EmptyStateProps {
+  /** What is empty, in a few words: "No favorites yet". */
+  title: string;
+  /** What fills the view, or what to do next. Default: none. */
+  description?: string;
+  /** Icon above the title, in `onMuted`. Default: none. */
+  icon?: IconSource;
+  /** A button that leads to the content, such as "Discover books". Default: none. */
+  action?: { label: string; onPress: () => void };
+  /** Merged into the `StateView` layout. */
+  layout?: ViewProps['layout'];
+}
+
+/** A `StateView` for a view with nothing to show yet: an empty list, a search with no result. */
+export function EmptyState({
+  title,
+  description,
+  icon,
+  action,
+  layout,
+}: EmptyStateProps) {
+  const theme = useTheme();
+  return (
+    <StateView layout={layout}>
+      {icon !== undefined && (
+        <StateViewMedia>
+          <Icon source={icon} size={sizes.icon * 2} color={theme.onMuted} />
+        </StateViewMedia>
+      )}
+      <StateViewTitle>{title}</StateViewTitle>
+      {description !== undefined && (
+        <StateViewDescription>{description}</StateViewDescription>
+      )}
+      {action !== undefined && (
+        <StateViewActions>
+          <Button onPress={action.onPress}>
+            <ButtonText>{action.label}</ButtonText>
+          </Button>
+        </StateViewActions>
+      )}
+    </StateView>
+  );
+}
+```
+
+### ErrorState
+
+When the content failed to load, `ErrorState` says so and offers to try again: a press on "Try again" calls `onRetry`. `onRetry` is the only prop it needs. `title` and `description` replace the default text, and `icon` adds a picture.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Discover</span>
+  </div>
+  <div className="kit-state-view">
+    <div className="kit-state-view-media">
+      <span className="kit-icon" data-size="48" data-color="onMuted">
+        <svg viewBox="0 0 24 24">
+          <path d="M23.64 7c-.45-.34-4.93-4-11.64-4-1.5 0-2.89.19-4.15.48L18.18 13.8 23.64 7zm-6.6 8.22L3.27 1.44 2 2.72l2.05 2.06C1.91 5.76.59 6.82.36 7l11.63 14.49.01.01.01-.01 3.9-4.86 3.32 3.32 1.27-1.27-3.46-3.46z" />
+        </svg>
+      </span>
+    </div>
+    <span className="kit-type-heading">Something went wrong</span>
+    <span
+      className="kit-type-secondary kit-state-view-description"
+      data-text-color="secondary"
+    >
+      The content couldn't be loaded. Check your connection, then try again.
+    </span>
+    <div className="kit-state-view-actions">
+      <span className="kit-button">
+        <span>Try again</span>
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<ErrorState icon={icons.noNetwork} onRetry={retry} />
+```
+
+The block:
+
+```tsx
+export interface ErrorStateProps {
+  /** Sends the failed request again. "Try again" calls it. */
+  onRetry: () => void;
+  /** Default: "Something went wrong". */
+  title?: string;
+  /** Default: "The content couldn't be loaded. Check your connection, then try again." */
+  description?: string;
+  /** Icon above the title, in `onMuted`. Default: none. */
+  icon?: IconSource;
+  /** Merged into the `StateView` layout. */
+  layout?: ViewProps['layout'];
+}
+
+/** A `StateView` for a view that failed to load, with a "Try again" button. */
+export function ErrorState({
+  onRetry,
+  title = 'Something went wrong',
+  description = "The content couldn't be loaded. Check your connection, then try again.",
+  icon,
+  layout,
+}: ErrorStateProps) {
+  const theme = useTheme();
+  return (
+    <StateView layout={layout}>
+      {icon !== undefined && (
+        <StateViewMedia>
+          <Icon source={icon} size={sizes.icon * 2} color={theme.onMuted} />
+        </StateViewMedia>
+      )}
+      <StateViewTitle>{title}</StateViewTitle>
+      <StateViewDescription>{description}</StateViewDescription>
+      <StateViewActions>
+        <Button onPress={onRetry}>
+          <ButtonText>Try again</ButtonText>
+        </Button>
+      </StateViewActions>
+    </StateView>
+  );
+}
+```
+
+## Props
+
+`StateView`, `StateViewMedia` and `StateViewActions` take the NitroUI `ViewProps`. Their `layout` is merged over the defaults: its keys win, for example `flex` on `StateView`.
+
+| Part               | Default layout                                                                         |
+| ------------------ | -------------------------------------------------------------------------------------- |
+| `StateView`        | A column, `flex: 1`, centered on both axes, `paddingHorizontal: spacing.xl`.           |
+| `StateViewMedia`   | Centered on both axes, `marginBottom: spacing.xxl`.                                    |
+| `StateViewActions` | A column, `alignItems: 'center'`, with a `spacing.sm` gap and `marginTop: spacing.xl`. |
+
+The text parts take the props of the component they wrap, without the prop that sets their look. Both are centered: pass `textAlign` to change it.
+
+| Part                   | Props                         | Look                                              |
+| ---------------------- | ----------------------------- | ------------------------------------------------- |
+| `StateViewTitle`       | `TitleProps` without `size`   | `Title` `small`: `typography.heading`.            |
+| `StateViewDescription` | `TextProps` without `variant` | `Text` `secondary`, with `marginTop: spacing.sm`. |
+
+## Related
+
+- [Title](/docs/components/title)
+- [Text](/docs/components/text)
+- [Icon](/docs/components/icon)
+- [Button](/docs/components/button)
