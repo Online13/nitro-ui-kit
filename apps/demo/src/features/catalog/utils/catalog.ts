@@ -66,6 +66,26 @@ export const catalog: readonly CatalogSection[] = [
         title: 'SegmentedControl',
         description: 'Single choice among segments',
       },
+      {
+        route: routes.FIELD,
+        title: 'Field',
+        description: 'Label, help text and error around a control',
+      },
+      {
+        route: routes.SWITCH,
+        title: 'Switch',
+        description: 'On and off control',
+      },
+      {
+        route: routes.CHECKBOX,
+        title: 'Checkbox',
+        description: 'Box to check',
+      },
+      {
+        route: routes.RADIO,
+        title: 'Radio',
+        description: 'One option of a single choice',
+      },
     ],
   },
   {
