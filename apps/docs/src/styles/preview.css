@@ -400,11 +400,14 @@
  * `--kit-callout-x` and `--kit-callout-y`, from the `--kit-*` variables, as the indicator points
  * of a `kit-touch`.
  *
- * Where the preview is at least 37.5rem (600) wide inside its padding, the legends sit beside the
+ * Where the preview is at least 44rem (704) wide inside its padding, the legends sit beside the
  * component, each with a straight hairline from the legend to a dot on its point: room for a component
- * 320 wide and legends of 16 characters on both sides. On a narrower preview, a numbered marker
- * sits in a gutter before the component, at the height of each point, and the legends are listed
- * under the component with their numbers, two per row.
+ * 320 wide and legends of 24 characters on both sides, or 393 wide (a phone screen) and 16
+ * characters. On a narrower preview, a numbered marker sits in a gutter before the component, at
+ * the height of each point, and the legends are listed under the component with their numbers, two
+ * per row. On `kit-callouts-figure`, `data-markers="sides"` puts the markers of the `end` callouts
+ * in a second gutter after the component, for a component with parts side by side at one height,
+ * and `data-legends="long"` lists one legend per row, for legends over 16 characters.
  */
 .kit-callouts {
   --kit-callouts-gutter: var(--kit-spacing-xl);
@@ -470,7 +473,7 @@
  * Narrow preview: a grid of four columns, number, name, number, name. The component spans them,
  * after the gutter of the markers. The callouts lay out their number and their label in it.
  */
-@container kit-callouts (width < 37.5rem) {
+@container kit-callouts (width < 44rem) {
   .kit-callouts-figure {
     display: grid;
     grid-template-columns: repeat(2, auto minmax(0, 1fr));
@@ -495,6 +498,19 @@
   .kit-callout-label {
     margin-right: var(--kit-spacing-md);
   }
+
+  .kit-callouts-figure[data-markers='sides'] > :not(.kit-callout) {
+    max-width: calc(100% - var(--kit-callouts-marker) * 3);
+    margin-right: calc(var(--kit-callouts-marker) * 1.5);
+  }
+
+  .kit-callouts-figure[data-markers='sides'] > [data-side='end']::after {
+    left: calc(100% - var(--kit-callouts-marker) / 2);
+  }
+
+  .kit-callouts-figure[data-legends='long'] {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
 }
 
 /*
@@ -502,7 +518,7 @@
  * from the end of the gutter to its point: `::before` draws the line, `::after` the dot. Its
  * legend sits at the other end, at the same height.
  */
-@container kit-callouts (width >= 37.5rem) {
+@container kit-callouts (width >= 44rem) {
   .kit-callout {
     position: absolute;
     top: var(--kit-callout-y);
@@ -2827,6 +2843,43 @@
 /* Top preview of the SectionHeader page: two headers in a column, 320 wide. */
 .kit-section-header-demo {
   width: 320px;
+}
+
+/*
+ * Callouts of the top preview, on the first header. The points are read from the box: the title
+ * line, then the description line under a `spacing.xxs` gap; the action is centered on the
+ * `sizes.hitTarget` of its link button, at the bottom of the row. The parts have no padding, so the
+ * text parts are named a `spacing.xs` before their text, and the action a `spacing.xs` after it.
+ * `SectionHeaderContent`, a column with no box of its own, has no callout.
+ */
+.kit-section-header-callouts {
+  --kit-section-header-callouts-row: max(
+    var(--kit-type-heading-line) + var(--kit-spacing-xxs) +
+      var(--kit-type-caption-line),
+    var(--kit-size-hit-target)
+  );
+}
+
+.kit-section-header-callouts > .kit-callout[data-side='start'] {
+  --kit-callout-x: calc(var(--kit-spacing-xs) * -1);
+}
+
+.kit-section-header-callouts > [data-callout='1'] {
+  --kit-callout-y: calc(var(--kit-type-heading-line) / 2);
+}
+
+.kit-section-header-callouts > [data-callout='2'] {
+  --kit-callout-y: calc(
+    var(--kit-type-heading-line) + var(--kit-spacing-xxs) +
+      var(--kit-type-caption-line) / 2
+  );
+}
+
+.kit-section-header-callouts > [data-callout='3'] {
+  --kit-callout-x: calc(100% + var(--kit-spacing-xs));
+  --kit-callout-y: calc(
+    var(--kit-section-header-callouts-row) - var(--kit-size-hit-target) / 2
+  );
 }
 
 /* ---------- Card ---------- */
