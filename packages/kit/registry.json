@@ -285,6 +285,20 @@
       ],
       "dependencies": [],
       "registryDependencies": ["text"]
+    },
+    {
+      "name": "radio",
+      "type": "component",
+      "title": "Radio",
+      "description": "One option of a single choice.",
+      "files": [
+        {
+          "path": "components/radio.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": ["pressable"]
     }
   ]
 }

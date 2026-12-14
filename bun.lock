@@ -12,10 +12,8 @@
     "apps/demo": {
       "name": "@nitro-ui-kit/demo",
       "dependencies": {
-        "nitro-mmkv": "0.6.1",
         "nitro-ui-cli": "0.6.1",
         "nitro-ui-core": "0.6.1",
-        "nitro-ui-glass": "0.6.1",
         "nitro-ui-navigation": "0.6.1",
         "nitro-ui-renderer": "0.6.1",
         "react": "19.3.0",
@@ -48,6 +46,22 @@
         "tailwindcss": "^4.3.5",
         "typescript": "^7.0.2",
         "wrangler": "^4.171.1",
+      },
+    },
+    "apps/example": {
+      "name": "@nitro-ui-kit/example",
+      "dependencies": {
+        "nitro-mmkv": "0.6.1",
+        "nitro-ui-cli": "0.6.1",
+        "nitro-ui-core": "0.6.1",
+        "nitro-ui-glass": "0.6.1",
+        "nitro-ui-navigation": "0.6.1",
+        "nitro-ui-renderer": "0.6.1",
+        "react": "19.3.0",
+      },
+      "devDependencies": {
+        "@types/react": "19.3.0",
+        "typescript": "7.0.2",
       },
     },
     "packages/kit": {
@@ -330,6 +344,8 @@
     "@nitro-ui-kit/demo": ["@nitro-ui-kit/demo@workspace:apps/demo"],
 
     "@nitro-ui-kit/docs": ["@nitro-ui-kit/docs@workspace:apps/docs"],
+
+    "@nitro-ui-kit/example": ["@nitro-ui-kit/example@workspace:apps/example"],
 
     "@nitro-ui-kit/kit": ["@nitro-ui-kit/kit@workspace:packages/kit"],
 
