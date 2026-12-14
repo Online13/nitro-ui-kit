@@ -5,7 +5,6 @@ import closeSvg from './close.svg';
 import heartFilledSvg from './heart-filled.svg';
 import heartSvg from './heart.svg';
 import searchSvg from './search.svg';
-import slidersSvg from './sliders.svg';
 import starSvg from './star.svg';
 import wifiOffSvg from './wifi-off.svg';
 import type { IconSource } from '../../lib/theme/types';
@@ -30,6 +29,11 @@ export const icons = {
   heartFilled: icon('heart.fill', heartFilledSvg),
   noNetwork: icon('wifi.slash', wifiOffSvg),
   search: icon('magnifyingglass', searchSvg),
-  sliders: icon('slider.horizontal.3', slidersSvg),
   star: icon('star.fill', starSvg),
+};
+
+/** The bundled SVGs, the same image on both platforms. */
+export const svgIcons = {
+  heart: heartSvg,
+  star: starSvg,
 };

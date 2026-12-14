@@ -1,91 +1,69 @@
-import { useState } from 'react';
-import {
-  createBottomTabNavigator,
-  createStackNavigator,
-  NavigationContainer,
-} from 'nitro-ui-navigation';
-import { tabIcons } from './tab-icons';
-import { onboardingStore } from '../services/onboarding/onboarding-store';
-import { AuthorProfileScreen } from '../screens/AuthorProfileScreen';
-import { BookDetailsScreen } from '../screens/BookDetailsScreen';
-import { DiscoverScreen } from '../screens/DiscoverScreen';
-import { ExploreScreen } from '../screens/ExploreScreen';
-import { FavoritesScreen } from '../screens/FavoritesScreen';
-import { FiltersScreen } from '../screens/FiltersScreen';
-import { ListScreen } from '../screens/ListScreen';
-import { OnboardingScreen } from '../screens/OnboardingScreen';
-import { SearchScreen } from '../screens/SearchScreen';
-import { SubjectScreen } from '../screens/SubjectScreen';
-import type { RootRoutes, TabRoutes } from './types';
+import { createStackNavigator, NavigationContainer } from 'nitro-ui-navigation';
+import { AppBarScreen } from '../screens/AppBarScreen';
+import { AvatarScreen } from '../screens/AvatarScreen';
+import { BaseTextScreen } from '../screens/BaseTextScreen';
+import { ButtonScreen } from '../screens/ButtonScreen';
+import { CardScreen } from '../screens/CardScreen';
+import { ChipGroupScreen } from '../screens/ChipGroupScreen';
+import { ChipScreen } from '../screens/ChipScreen';
+import { EmptyStateScreen } from '../screens/EmptyStateScreen';
+import { HomeScreen } from '../screens/HomeScreen';
+import { IconButtonScreen } from '../screens/IconButtonScreen';
+import { IconScreen } from '../screens/IconScreen';
+import { InputScreen } from '../screens/InputScreen';
+import { ItemScreen } from '../screens/ItemScreen';
+import { PressableScreen } from '../screens/PressableScreen';
+import { SectionHeaderScreen } from '../screens/SectionHeaderScreen';
+import { SegmentedControlScreen } from '../screens/SegmentedControlScreen';
+import { SkeletonScreen } from '../screens/SkeletonScreen';
+import { TextScreen } from '../screens/TextScreen';
+import { TitleScreen } from '../screens/TitleScreen';
+import type { RootRoutes } from './types';
 import { routes } from './route-names';
 
 const Stack = createStackNavigator<RootRoutes>();
-const Tab = createBottomTabNavigator<TabRoutes>();
 
-/**
- * The four tabs, with the native tab bar. `TabNavigationOptions` has no `headerShown`: the tab
- * screens host no navigation bar, and each screen draws its own header.
- */
-function Tabs() {
-  return (
-    <Tab.Navigator initialRouteName={routes.DISCOVER}>
-      <Tab.Screen
-        name={routes.DISCOVER}
-        component={DiscoverScreen}
-        options={{ title: 'Discover', tabBarIcon: tabIcons.discover }}
-      />
-      <Tab.Screen
-        name={routes.EXPLORE}
-        component={ExploreScreen}
-        options={{ title: 'Explore', tabBarIcon: tabIcons.explore }}
-      />
-      <Tab.Screen
-        name={routes.SEARCH}
-        component={SearchScreen}
-        options={{ title: 'Search', tabBarIcon: tabIcons.search }}
-      />
-      <Tab.Screen
-        name={routes.FAVORITES}
-        component={FavoritesScreen}
-        options={{ title: 'Favorites', tabBarIcon: tabIcons.favorites }}
-      />
-    </Tab.Navigator>
-  );
-}
-
-/**
- * Root stack. Every screen is always in it:
- *
- * - Onboarding, the first route until the onboarding is marked as done (first launch). "Start
- *   exploring" pushes the tabs, then removes it from the stack, so nothing goes back to it.
- * - The tabs, the first route once the onboarding is done, and the screens stacked above them,
- *   without the tab bar.
- */
+/** Root stack: Home, then one screen per component, pushed above it. */
 export function Routes() {
-  // Read once: the first route does not change while the app runs.
-  const [initialRoute] = useState(() =>
-    onboardingStore.isDone() ? routes.TABS : routes.ONBOARDING,
-  );
   return (
     <NavigationContainer>
       {/* Each screen draws its own header. */}
       <Stack.Navigator
-        initialRouteName={initialRoute}
+        initialRouteName={routes.HOME}
         screenOptions={{ headerShown: false }}
       >
-        <Stack.Screen name={routes.ONBOARDING} component={OnboardingScreen} />
-        <Stack.Screen name={routes.TABS} component={Tabs} />
-        <Stack.Screen name={routes.SUBJECT} component={SubjectScreen} />
-        <Stack.Screen name={routes.LIST} component={ListScreen} />
+        <Stack.Screen name={routes.HOME} component={HomeScreen} />
+        {/* Core */}
+        <Stack.Screen name={routes.PRESSABLE} component={PressableScreen} />
+        <Stack.Screen name={routes.BASE_TEXT} component={BaseTextScreen} />
+        {/* Typography */}
+        <Stack.Screen name={routes.TITLE} component={TitleScreen} />
+        <Stack.Screen name={routes.TEXT} component={TextScreen} />
+        {/* Actions */}
+        <Stack.Screen name={routes.BUTTON} component={ButtonScreen} />
+        <Stack.Screen name={routes.ICON_BUTTON} component={IconButtonScreen} />
+        <Stack.Screen name={routes.CHIP} component={ChipScreen} />
+        {/* Forms */}
+        <Stack.Screen name={routes.INPUT} component={InputScreen} />
+        <Stack.Screen name={routes.CHIP_GROUP} component={ChipGroupScreen} />
         <Stack.Screen
-          name={routes.BOOK_DETAILS}
-          component={BookDetailsScreen}
+          name={routes.SEGMENTED_CONTROL}
+          component={SegmentedControlScreen}
         />
+        {/* Display */}
+        <Stack.Screen name={routes.ICON} component={IconScreen} />
+        <Stack.Screen name={routes.AVATAR} component={AvatarScreen} />
+        <Stack.Screen name={routes.ITEM} component={ItemScreen} />
+        <Stack.Screen name={routes.CARD} component={CardScreen} />
+        {/* Layout */}
+        <Stack.Screen name={routes.APP_BAR} component={AppBarScreen} />
         <Stack.Screen
-          name={routes.AUTHOR_PROFILE}
-          component={AuthorProfileScreen}
+          name={routes.SECTION_HEADER}
+          component={SectionHeaderScreen}
         />
-        <Stack.Screen name={routes.FILTERS} component={FiltersScreen} />
+        {/* Feedback */}
+        <Stack.Screen name={routes.SKELETON} component={SkeletonScreen} />
+        <Stack.Screen name={routes.EMPTY_STATE} component={EmptyStateScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

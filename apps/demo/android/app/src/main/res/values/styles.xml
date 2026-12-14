@@ -1,8 +1,5 @@
 <resources>
-  <!-- Holds the launch screen. Empty before Android 12: values-v31 fills it. -->
-  <style name="NitroUIThemeBase" parent="Theme.Material3.DayNight.NoActionBar" />
-
-  <style name="NitroUITheme" parent="NitroUIThemeBase">
+  <style name="NitroUITheme" parent="Theme.Material3.DayNight.NoActionBar">
     <item name="android:windowLightStatusBar">true</item>
     <item name="android:windowLightNavigationBar">true</item>
   </style>
