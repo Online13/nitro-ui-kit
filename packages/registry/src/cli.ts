@@ -2,6 +2,7 @@ import { parseArgs } from 'node:util';
 import { cancel } from '@clack/prompts';
 import packageJson from '../package.json' with { type: 'json' };
 import { add } from './commands/add.ts';
+import { diff } from './commands/diff.ts';
 import { info } from './commands/info.ts';
 import { init } from './commands/init.ts';
 import { CliError } from './errors.ts';
@@ -18,6 +19,8 @@ Usage:
                               their dependencies
   nitro-ui-kit info           List the registries of the app, their items and
                               which are installed
+  nitro-ui-kit diff           List the installed items that differ from their
+                              registry
 
 Options:
   -y, --yes         Skip prompts: init keeps a valid existing config (or uses
@@ -27,7 +30,7 @@ Options:
   --dry-run         add: list what add would do with each file and package,
                     without writing anything
   --diff            add: as --dry-run, and show the lines that would change
-  --json            info: print JSON only, for scripts and agents
+  --json            info, diff: print JSON only, for scripts and agents
   -h, --help        Show this help
   -v, --version     Show the version
 `;
@@ -49,7 +52,7 @@ export interface CommandContext {
   dryRun?: boolean;
   /** `--diff`, an option of `add`: as `--dry-run`, and show the lines that would change. */
   diff?: boolean;
-  /** `--json`, an option of `info`. */
+  /** `--json`, an option of `info` and `diff`. */
   json?: boolean;
   prompter: Prompter;
   /** Fetches registry items. Tests replace it. */
@@ -60,6 +63,7 @@ const commands: Record<string, (context: CommandContext) => Promise<void>> = {
   init,
   add,
   info,
+  diff,
 };
 
 /** Runs the CLI with the given arguments (without `node` and the script path). Returns the exit code. */
@@ -112,8 +116,10 @@ export async function run(
         throw new CliError(`--${option} is an option of nitro-ui-kit add.`);
       }
     }
-    if (values.json && name !== 'info') {
-      throw new CliError('--json is an option of nitro-ui-kit info.');
+    if (values.json && name !== 'info' && name !== 'diff') {
+      throw new CliError(
+        '--json is an option of nitro-ui-kit info and nitro-ui-kit diff.',
+      );
     }
 
     await command({

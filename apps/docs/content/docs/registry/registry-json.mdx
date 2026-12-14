@@ -164,6 +164,8 @@ import { Pressable } from '@kit/components/pressable';
 
 In an app, your file is in the subfolder of your registry and `pressable.tsx` in the folder of the kit: `add` writes `../pressable`. The app can have changed its `pressable.tsx`, or have an older one: `add` keeps the file of the app. Write your component for the kit components as they are today, and build on what they export.
 
+In the project of your registry, [`nitro-ui-kit diff`](/docs/cli#diff) lists the kit components whose copy differs from the kit, and which of your items are built on each of them.
+
 An import must have one answer. When two of the items it can point to have that file, such as a `pressable` of your registry and the one of the kit, the build stops:
 
 ```txt

@@ -1,9 +1,9 @@
 ---
 title: CLI
-description: The nitro-ui-kit commands, init, add and info, and their options.
+description: The nitro-ui-kit commands, init, add, info and diff, and their options.
 ---
 
-`nitro-ui-kit` has three commands: `init` sets up the kit in an app, `add` copies items into it, and `info` says what is in it. Run them in the root folder of the app, with the package runner of your package manager: `npx`, `pnpm dlx`, `yarn dlx` or `bunx`.
+`nitro-ui-kit` has four commands: `init` sets up the kit in an app, `add` copies items into it, `info` says what is in it, and `diff` lists the items that differ from their registry. Run them in the root folder of the app, with the package runner of your package manager: `npx`, `pnpm dlx`, `yarn dlx` or `bunx`.
 
 ```npm
 npx nitro-ui-kit init
@@ -17,15 +17,15 @@ The CLI needs Node 22 or later.
 
 ## Options
 
-| Option             | Command       | Effect                                                                                                                                        |
-| ------------------ | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `-y, --yes`        | `init`, `add` | Skip the questions. `init` keeps a valid config or writes the defaults, and keeps your theme files. `add` overwrites the files you asked for. |
-| `--registry <url>` | `init`        | The registry URL to write in the config.                                                                                                      |
-| `--dry-run`        | `add`         | Say what `add` would do with each file and npm package. Write nothing.                                                                        |
-| `--diff`           | `add`         | As `--dry-run`, and show the lines that would change in each existing file.                                                                   |
-| `--json`           | `info`        | Print JSON only.                                                                                                                              |
-| `-h, --help`       |               | Show the help.                                                                                                                                |
-| `-v, --version`    |               | Show the version.                                                                                                                             |
+| Option             | Command        | Effect                                                                                                                                        |
+| ------------------ | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `-y, --yes`        | `init`, `add`  | Skip the questions. `init` keeps a valid config or writes the defaults, and keeps your theme files. `add` overwrites the files you asked for. |
+| `--registry <url>` | `init`         | The registry URL to write in the config.                                                                                                      |
+| `--dry-run`        | `add`          | Say what `add` would do with each file and npm package. Write nothing.                                                                        |
+| `--diff`           | `add`          | As `--dry-run`, and show the lines that would change in each existing file.                                                                   |
+| `--json`           | `info`, `diff` | Print JSON only.                                                                                                                              |
+| `-h, --help`       |                | Show the help.                                                                                                                                |
+| `-v, --version`    |                | Show the version.                                                                                                                             |
 
 ## init
 
@@ -358,7 +358,7 @@ npx nitro-ui-kit info
 
 The registry of the `registry` field comes first, then each registry of `registries`, in the order of the config. For each one, `info` reads its catalog, `index.json`, which the [registry build](/docs/registry/build-and-hosting) writes next to the items.
 
-The app keeps no list of what it installed. An item is installed when every file of the item exists at its target path: in the folder of its type, and in the subfolder of its registry for a named registry. `info` does not compare the files with the registry: to see whether a file differs, run [`add <item> --diff`](#--dry-run-and---diff).
+The app keeps no list of what it installed. An item is installed when every file of the item exists at its target path: in the folder of its type, and in the subfolder of its registry for a named registry. `info` does not compare the files with the registry: [`diff`](#diff) lists the installed items that differ.
 
 A registry whose catalog cannot be read, because of the network, a missing `index.json` or invalid JSON, is listed with the reason, and without items. The command still succeeds.
 
@@ -424,3 +424,78 @@ With `--json`, `info` prints JSON and nothing else on stdout. A script or a codi
 | `registries[].items[].registryDependencies` | The items it is built on, by the name to give to `add`. An item of another registry is a URL. `[]` when there are none. |
 
 When the command itself fails, for example without a config, it prints the error and exits with code 1, as the other commands do.
+
+## diff
+
+```npm
+npx nitro-ui-kit diff
+```
+
+`diff` lists the installed items whose files differ from their registry, and the installed items built on each of them. It needs a `nitro-ui-kit.config.json`, like `add`. It takes no arguments, and changes no file.
+
+```txt
+┌  nitro-ui-kit diff
+│
+◇  Compared 6 installed items with their registries
+│
+●  Differ from their registry:
+│    pressable, used by button, acme/card
+│      src/components/ui/pressable.tsx
+│    acme/label, used by acme/card
+│      src/components/ui/acme/label.tsx
+│
+│  A file differs when the app changed it, when a formatter rewrote it, or when the registry changed since it was copied. nitro-ui-kit keeps no record of the copy, so it cannot tell which.
+│
+└  To see the lines of an item: nitro-ui-kit add <item> --diff
+```
+
+It compares the items that [`info`](#info) finds installed, in every registry of the config. Each file is compared with the file of its registry, with the imports written as `add` writes them. An item differs when one of its files does.
+
+`diff` does not say why a file differs. Your app changed it, your formatter rewrote it, or the registry changed since you copied it: `add` keeps no record of the copy, so the three look the same. To see the lines, run [`add <item> --diff`](#--dry-run-and---diff).
+
+"used by" names the installed items that are built on the item, in any registry of the app. When you build a registry on kit components, it says which of your items to check after the kit changed.
+
+A registry that cannot be read is listed with the reason, and its items are not compared. The exit code is 0, with or without differences.
+
+### `--json`
+
+```npm
+npx nitro-ui-kit diff --json
+```
+
+With `--json`, `diff` prints JSON and nothing else on stdout:
+
+```json
+{
+  "items": [
+    {
+      "name": "pressable",
+      "changed": true,
+      "files": [{ "path": "src/components/ui/pressable.tsx", "changed": true }],
+      "usedBy": ["button", "acme/card"]
+    },
+    {
+      "name": "button",
+      "changed": false,
+      "files": [{ "path": "src/components/ui/button.tsx", "changed": false }],
+      "usedBy": []
+    }
+  ],
+  "errors": [
+    {
+      "registry": "other",
+      "url": "https://other.dev/r",
+      "error": "Cannot fetch https://other.dev/r/index.json: HTTP 404"
+    }
+  ]
+}
+```
+
+| Field             | Meaning                                                                                     |
+| ----------------- | ------------------------------------------------------------------------------------------- |
+| `items`           | The installed items, in the order of `info`.                                                |
+| `items[].name`    | The name to give to `add`: `button`, or `acme/card` for a named registry.                   |
+| `items[].changed` | Whether one of its files differs from the file of its registry.                             |
+| `items[].files`   | The target paths of its files in the app, each with `changed`.                              |
+| `items[].usedBy`  | The installed items built on it, by the name to give to `add`.                              |
+| `errors`          | The registries that could not be read. `registry` is `null` for the registry of the config. |

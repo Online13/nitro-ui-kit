@@ -377,7 +377,7 @@ describe('nitro-ui-kit info', () => {
     expect(result.output).toContain('nitro-ui-kit info takes no arguments.');
   });
 
-  test('--json is an option of info only', async () => {
+  test('--json is refused by init and add', async () => {
     for (const args of [
       ['init', '--json'],
       ['add', 'button', '--json'],
@@ -385,7 +385,7 @@ describe('nitro-ui-kit info', () => {
       const result = await runCli(args, { cwd: app(undefined) });
       expect(result.status).toBe(1);
       expect(result.output).toContain(
-        '--json is an option of nitro-ui-kit info.',
+        '--json is an option of nitro-ui-kit info and nitro-ui-kit diff.',
       );
     }
   });
