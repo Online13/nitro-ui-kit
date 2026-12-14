@@ -146,7 +146,7 @@ A component is suggested in a discussion, not in an issue.
 
 What the kit accepts:
 
-- **Built on NitroUI primitives.** `View`, `Text`, `TextInput`, `Image`, gestures and animations, and the kit items that exist. When a component needs something NitroUI does not expose, it waits for NitroUI: the kit ships no native code.
+- **Built on NitroUI primitives.** `View`, `Text`, `TextInput`, `Image`, gestures and animations, and the kit items that exist. The files of the kit hold no native code: a component is TypeScript and React. A component can depend on an npm package that has native code: the package is in the `dependencies` of its registry item, and `nitro-ui-kit add` installs it. `AppBar` depends on `nitro-ui-navigation` this way. When a component needs something NitroUI does not expose, it does not have to wait for NitroUI if a package provides it.
 - **Styled by the theme.** Every style value comes from the theme tokens. A component that needs a new token says so in its request.
 - **Small pieces.** A larger component is assembled from parts you can arrange, as `Item` and `Button` are, not configured by many props.
 - **Useful to many apps.** A component that fits one app only belongs in that app, or in [a registry of your own](https://nitro-ui-kit.dev/docs/registry).

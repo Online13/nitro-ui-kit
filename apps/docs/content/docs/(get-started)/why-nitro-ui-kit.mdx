@@ -17,9 +17,9 @@ The kit can change without breaking you. A breaking change in the kit reaches yo
 
 ## Built for NitroUI
 
-Every component is TypeScript and React built on NitroUI primitives: `View`, `Text`, `TextInput`, `Image`, gesture recognizers and animations. The kit's own code has no native code. A component can depend on a NitroUI package that has some: `AppBar` uses `nitro-ui-navigation`, which `nitro-ui-kit add app-bar` installs with it.
+Every component is TypeScript and React built on NitroUI primitives: `View`, `Text`, `TextInput`, `Image`, gesture recognizers and animations. The files of the kit hold no native code. A component can depend on an npm package that has native code: the package is in the `dependencies` of its registry item, and `nitro-ui-kit add` installs it. `AppBar` depends on `nitro-ui-navigation`, which `nitro-ui-kit add app-bar` installs with it.
 
-When a component needs something NitroUI does not expose, the component waits for NitroUI or is dropped. It does not ship a native workaround.
+When a component needs something NitroUI does not expose, it does not have to wait for NitroUI if a package provides it.
 
 The files use relative imports. The CLI rewrites the kit's internal imports to paths relative to where it writes each file, so the code works in any NitroUI app without a path alias.
 
