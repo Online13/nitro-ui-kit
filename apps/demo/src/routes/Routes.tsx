@@ -20,6 +20,7 @@ import { SectionHeaderScreen } from '../screens/SectionHeaderScreen';
 import { SegmentedControlScreen } from '../screens/SegmentedControlScreen';
 import { SkeletonScreen } from '../screens/SkeletonScreen';
 import { SwitchScreen } from '../screens/SwitchScreen';
+import { TextareaScreen } from '../screens/TextareaScreen';
 import { TextScreen } from '../screens/TextScreen';
 import { TitleScreen } from '../screens/TitleScreen';
 import type { RootRoutes } from './types';
@@ -49,6 +50,7 @@ export function Routes() {
         <Stack.Screen name={routes.CHIP} component={ChipScreen} />
         {/* Forms */}
         <Stack.Screen name={routes.INPUT} component={InputScreen} />
+        <Stack.Screen name={routes.TEXTAREA} component={TextareaScreen} />
         <Stack.Screen name={routes.CHIP_GROUP} component={ChipGroupScreen} />
         <Stack.Screen
           name={routes.SEGMENTED_CONTROL}

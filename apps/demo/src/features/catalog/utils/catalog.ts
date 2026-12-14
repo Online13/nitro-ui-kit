@@ -57,6 +57,11 @@ export const catalog: readonly CatalogSection[] = [
         description: 'Text field with an error state',
       },
       {
+        route: routes.TEXTAREA,
+        title: 'Textarea',
+        description: 'Text field of several lines',
+      },
+      {
         route: routes.CHIP_GROUP,
         title: 'ChipGroup',
         description: 'Single choice among chips',
