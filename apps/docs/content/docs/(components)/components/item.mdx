@@ -4,87 +4,156 @@ description: A list row built from parts (media, title, description and actions)
 ---
 
 <PhonePreview frame="none">
-  <div className="kit-body" data-align="center">
-    <div className="kit-touch-area kit-item-demo">
-      <div className="kit-item">
-        <div className="kit-item-media" data-variant="image">
-          <img
-            className="kit-picture"
-            src="/covers/alice-in-wonderland.jpg"
-            alt=""
-          />
+  <div className="kit-callouts">
+    <div className="kit-callouts-figure kit-item-callouts" data-markers="sides">
+      <div className="kit-touch-area kit-item-demo">
+        <div className="kit-item" data-callout-part="1" data-callout-container>
+          <div
+            className="kit-item-media"
+            data-variant="image"
+            data-callout-part="2"
+          >
+            <img
+              className="kit-picture"
+              src="/covers/alice-in-wonderland.jpg"
+              alt=""
+            />
+          </div>
+          <div
+            className="kit-item-content"
+            data-callout-part="3"
+            data-callout-container
+          >
+            <span className="kit-type-body-strong" data-lines="1">
+              Alice in Wonderland
+            </span>
+            <span
+              className="kit-type-secondary"
+              data-text-color="secondary"
+              data-lines="1"
+            >
+              Lewis Carroll
+            </span>
+          </div>
+          <div className="kit-item-actions" data-callout-part="6">
+            <span className="kit-button" data-size="small">
+              Read
+            </span>
+          </div>
         </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Alice in Wonderland</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Lewis Carroll
-          </span>
+        <div
+          className="kit-item-group"
+          data-callout-part="7"
+          data-callout-container
+        >
+          <div className="kit-item" data-pressable data-demo-press="1">
+            <div className="kit-item-media" data-variant="icon">
+              <span className="kit-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+                </svg>
+              </span>
+            </div>
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong" data-lines="1">
+                Notifications
+              </span>
+            </div>
+            <div className="kit-item-actions">
+              <span className="kit-icon" data-size="20" data-color="onMuted">
+                <svg viewBox="0 0 24 24">
+                  <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                </svg>
+              </span>
+            </div>
+          </div>
+          <div className="kit-item">
+            <div className="kit-item-content">
+              <span
+                className="kit-type-body-strong"
+                data-lines="1"
+                data-callout-part="4"
+              >
+                Reading goal
+              </span>
+              <span
+                className="kit-type-secondary"
+                data-text-color="secondary"
+                data-lines="1"
+                data-callout-part="5"
+              >
+                Books finished this year
+              </span>
+            </div>
+            <div className="kit-item-actions">
+              <span className="kit-type-body" data-text-color="secondary">
+                12 of 20
+              </span>
+            </div>
+          </div>
         </div>
-        <div className="kit-item-actions">
-          <span className="kit-button" data-size="small">
-            Read
-          </span>
-        </div>
-      </div>
-      <div className="kit-item" data-pressable data-demo-press="1">
-        <div className="kit-item-media" data-variant="icon">
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
-            </svg>
-          </span>
-        </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Notifications</span>
-        </div>
-        <div className="kit-item-actions">
-          <span className="kit-icon" data-size="20" data-color="onMuted">
-            <svg viewBox="0 0 24 24">
-              <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
-            </svg>
-          </span>
-        </div>
-      </div>
-      <div className="kit-item">
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Reading goal</span>
-        </div>
-        <div className="kit-item-actions">
-          <span className="kit-type-body" data-text-color="secondary">
-            12 of 20
-          </span>
-        </div>
-      </div>
-      <div className="kit-item kit-surface" data-pressable data-demo-press="2">
-        <div className="kit-item-media">
-          <span className="kit-icon" data-color="accent">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z" />
-            </svg>
-          </span>
-        </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Persuasion</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Audiobook, 4 h left
-          </span>
-        </div>
-        <div className="kit-item-actions">
-          <span className="kit-icon-button" data-background="muted">
-            <span className="kit-icon">
+        <div
+          className="kit-item kit-surface"
+          data-pressable
+          data-demo-press="2"
+        >
+          <div className="kit-item-media">
+            <span className="kit-icon" data-color="accent">
               <svg viewBox="0 0 24 24">
-                <path d="M8 5v14l11-7z" />
+                <path d="M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z" />
               </svg>
             </span>
-          </span>
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong" data-lines="1">
+              Persuasion
+            </span>
+            <span
+              className="kit-type-secondary"
+              data-text-color="secondary"
+              data-lines="1"
+            >
+              Audiobook, 4 h left
+            </span>
+          </div>
+          <div className="kit-item-actions">
+            <span className="kit-icon-button" data-background="muted">
+              <span className="kit-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
+            </span>
+          </div>
         </div>
+        <span className="kit-touch" aria-hidden />
       </div>
-      <span className="kit-touch" aria-hidden />
+      <span className="kit-callout" data-callout="1" data-side="start">
+        <span className="kit-callout-label">Item</span>
+      </span>
+      <span className="kit-callout" data-callout="2" data-side="start">
+        <span className="kit-callout-label">ItemMedia</span>
+      </span>
+      <span className="kit-callout" data-callout="3" data-side="end">
+        <span className="kit-callout-label">ItemContent</span>
+      </span>
+      <span className="kit-callout" data-callout="4" data-side="start">
+        <span className="kit-callout-label">ItemTitle</span>
+      </span>
+      <span className="kit-callout" data-callout="5" data-side="start">
+        <span className="kit-callout-label">ItemDescription</span>
+      </span>
+      <span className="kit-callout" data-callout="6" data-side="end">
+        <span className="kit-callout-label">ItemActions</span>
+      </span>
+      <span className="kit-callout" data-callout="7" data-side="start">
+        <span className="kit-callout-label">ItemGroup</span>
+      </span>
     </div>
   </div>
 </PhonePreview>
 
-You build a row from the Item parts, in the order you want them:
+You build a row from the Item parts, in the order you want them. The preview above shows a row with every part, a group of two rows, and a pressable row on `surface`. Its titles and descriptions take `numberOfLines={1}`, so a row keeps its height on a narrow screen.
 
 - `Item`: the row. It lays out its parts in a row, centered, with a `spacing.md` gap and a padding of `spacing.lg` (horizontal) and `spacing.md + spacing.xxs` (14, vertical).
 - `ItemMedia`: the leading slot. `variant="icon"` is a 40 point square (`sizes.hitTarget - spacing.xs`) on `muted`, for an `Icon`. `variant="image"` is a 44 point square (`sizes.hitTarget`) that clips its content, for an `Image`. Both have `radius.sm` corners, with the `continuous` curve. `default` has no size and no background.

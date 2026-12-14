@@ -28,7 +28,7 @@ const schemes: { value: Scheme; label: string; icon: ReactNode }[] = [
 
 /**
  * A phone frame holding an HTML/CSS mockup of kit components, with a light / dark toggle (a sun
- * and a moon icon). The screen is laid out in points (393 wide, like an iPhone 15) and scaled
+ * and a moon icon) and, when the mockup has callouts, a button that hides and shows them. The screen is laid out in points (393 wide, like an iPhone 15) and scaled
  * down, so the mockup uses the token values as they are. Colors and sizes come from the kit theme,
  * as `--kit-*` variables.
  */
@@ -46,14 +46,33 @@ function Preview({
   children,
 }: PhonePreviewProps) {
   const [scheme, setScheme] = useState<Scheme>('light');
+  const [callouts, setCallouts] = useState(true);
 
   return (
     <div
       className="kit-preview not-prose my-6 overflow-hidden rounded-lg border bg-fd-card"
       data-scheme={scheme}
+      data-callouts={callouts ? undefined : 'off'}
       style={previewVariables(scheme) as CSSProperties}
     >
-      <div className="flex justify-end border-b px-3 py-2">
+      <div className="flex justify-end gap-2 border-b px-3 py-2">
+        {/* Shown by `preview.css` only when the mockup has callouts. */}
+        <div className="kit-callouts-toggle inline-flex rounded-md border p-0.5 text-xs">
+          <button
+            type="button"
+            aria-label="Part names"
+            title="Part names"
+            aria-pressed={callouts}
+            onClick={() => setCallouts((shown) => !shown)}
+            className={
+              callouts
+                ? 'rounded-sm bg-fd-foreground px-2 py-1 text-fd-background'
+                : 'rounded-sm px-2 py-1 text-fd-muted-foreground'
+            }
+          >
+            <CalloutsIcon />
+          </button>
+        </div>
         <div
           className="inline-flex rounded-md border p-0.5 text-xs"
           role="group"
@@ -100,6 +119,28 @@ function Preview({
         </div>
       )}
     </div>
+  );
+}
+
+/** A callout: a dot on a part, a line, and the two lines of a legend. */
+function CalloutsIcon() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <circle cx="4" cy="12" r="2" fill="currentColor" />
+      <path d="M6 12h5" />
+      <path d="M15 9h7" />
+      <path d="M15 15h5" />
+    </svg>
   );
 }
 

@@ -387,6 +387,285 @@
   }
 }
 
+/* ---------- Callouts ---------- */
+
+/*
+ * Names the parts of a component in a top preview. They are not part of any component.
+ *
+ * `kit-callouts` takes the width of the preview, and holds one `kit-callouts-figure`: the
+ * component, then one `kit-callout` per part, each with a `kit-callout-label` that holds the name
+ * of the part as written in code. On `kit-callout`: `data-callout`, the number of the callout
+ * (1, 2, ...), and `data-side`, `start` or `end`, the side of its legend. The component page sets,
+ * on each callout, the point it names, from the top left corner of the component:
+ * `--kit-callout-x` and `--kit-callout-y`, from the `--kit-*` variables, as the indicator points
+ * of a `kit-touch`.
+ *
+ * Where the preview is at least 44rem (704) wide inside its padding, the legends sit beside the
+ * component, each with a straight hairline from the legend to a dot on its point: room for a component
+ * 320 wide and legends of 24 characters on both sides, or 393 wide (a phone screen) and 16
+ * characters. On a narrower preview, a numbered marker sits in a gutter before the component, at
+ * the height of each point, and the legends are listed under the component with their numbers, two
+ * per row. On `kit-callouts-figure`, `data-markers="sides"` puts the markers of the `end` callouts
+ * in a second gutter after the component, for a component with parts side by side at one height,
+ * and `data-legends="long"` lists one legend per row, for legends over 16 characters.
+ */
+.kit-callouts {
+  --kit-callouts-gutter: var(--kit-spacing-xl);
+  --kit-callouts-gap: var(--kit-spacing-sm);
+  --kit-callouts-dot: 5px;
+  --kit-callouts-marker: 16px;
+  /* Above and below a line: room to hover it, as high as a legend line in all. */
+  --kit-callouts-hit: calc(
+    (var(--kit-callouts-marker) - var(--kit-size-hairline)) / 2
+  );
+  /* Narrow preview: the gutter of the markers. */
+  --kit-callouts-indent: calc(var(--kit-callouts-marker) * 1.5);
+  /* Opaque, so the line has the same color on any background of the preview. */
+  --kit-callouts-line: color-mix(
+    in srgb,
+    var(--kit-color-on-muted) 50%,
+    var(--kit-color-background)
+  );
+  align-self: stretch;
+  container: kit-callouts / inline-size;
+  padding: var(--kit-spacing-md) var(--kit-spacing-screen);
+}
+
+.kit-callouts-figure {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.kit-callout-label {
+  color: var(--kit-color-on-muted);
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+/*
+ * The toolbar of a preview has a button that hides the callouts: `PhonePreview` then sets
+ * `data-callouts="off"` on the preview. The legends, their lines, their markers and the outlines
+ * of the containers go, and the component keeps its place. The button shows only in a preview
+ * that has callouts.
+ */
+.kit-preview:not(:has(.kit-callouts)) .kit-callouts-toggle,
+.kit-preview[data-callouts='off'] .kit-callout {
+  display: none;
+}
+
+.kit-preview[data-callouts='off']
+  .kit-callouts-figure
+  [data-callout-container] {
+  outline: none;
+}
+
+/*
+ * The element a callout names takes `data-callout-part`, the number of its callout. A container,
+ * a part with no box of its own (the root component, `CardContent`), also takes
+ * `data-callout-container`: a dashed outline draws its box, and its callout ends on the outline.
+ * `data-callout-container="root"` is the root component: its outline sits further out, so that it
+ * stays apart from the outline of an inner container on the same edge. An outline changes no
+ * layout, and follows the scale of a pressed element.
+ */
+.kit-callouts-figure [data-callout-part] {
+  outline: var(--kit-size-hairline) dashed transparent;
+  outline-offset: var(--kit-spacing-xxs);
+}
+
+.kit-callouts-figure [data-callout-container] {
+  outline-color: var(--kit-callouts-line);
+  outline-offset: var(--kit-spacing-xs);
+}
+
+.kit-callouts-figure [data-callout-container='root'] {
+  outline-offset: var(--kit-spacing-sm);
+}
+
+/*
+ * Hovering a callout, its legend or its line (on a narrow preview, its number or its marker),
+ * draws the dashed outline of the element it names, and the callout, in `accent`, which stands
+ * out on the fills of the components too. Only where the pointer can hover: on a touch screen, a
+ * tap does nothing. The figure reads the hovered callout with `:has()`, for the callouts 1 to 10.
+ */
+@media (hover: hover) {
+  .kit-callout:hover {
+    --kit-callouts-line: var(--kit-color-accent);
+  }
+
+  .kit-callout:hover .kit-callout-label,
+  .kit-callout:hover::before,
+  .kit-callout:hover::after {
+    border-color: var(--kit-color-accent);
+    color: var(--kit-color-accent);
+  }
+
+  .kit-callouts-figure:has(> [data-callout='1']:hover) [data-callout-part~='1'],
+  .kit-callouts-figure:has(> [data-callout='2']:hover) [data-callout-part~='2'],
+  .kit-callouts-figure:has(> [data-callout='3']:hover) [data-callout-part~='3'],
+  .kit-callouts-figure:has(> [data-callout='4']:hover) [data-callout-part~='4'],
+  .kit-callouts-figure:has(> [data-callout='5']:hover) [data-callout-part~='5'],
+  .kit-callouts-figure:has(> [data-callout='6']:hover) [data-callout-part~='6'],
+  .kit-callouts-figure:has(> [data-callout='7']:hover) [data-callout-part~='7'],
+  .kit-callouts-figure:has(> [data-callout='8']:hover) [data-callout-part~='8'],
+  .kit-callouts-figure:has(> [data-callout='9']:hover) [data-callout-part~='9'],
+  .kit-callouts-figure:has(> [data-callout='10']:hover)
+    [data-callout-part~='10'] {
+    outline-color: var(--kit-color-accent);
+  }
+}
+
+/* The numbered marker on the point. */
+.kit-callout::after {
+  content: attr(data-callout);
+  position: absolute;
+  top: var(--kit-callout-y);
+  left: calc(var(--kit-callouts-marker) / 2 - var(--kit-spacing-xs));
+}
+
+/* The marker, and the number before a legend in the list. */
+.kit-callout::after,
+.kit-callout::before {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--kit-callouts-marker);
+  height: var(--kit-callouts-marker);
+  border: var(--kit-size-hairline) solid var(--kit-color-on-muted);
+  border-radius: 50%;
+  background: var(--kit-color-background);
+  color: var(--kit-color-on-muted);
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.kit-callout::after {
+  translate: -50% -50%;
+}
+
+/*
+ * Narrow preview: a grid of four columns, number, name, number, name. The component spans them,
+ * after the gutter of the markers. The callouts lay out their number and their label in it.
+ */
+@container kit-callouts (width < 44rem) {
+  .kit-callouts-figure {
+    display: grid;
+    grid-template-columns: repeat(2, auto minmax(0, 1fr));
+    align-items: center;
+    gap: var(--kit-spacing-sm) var(--kit-spacing-xs);
+  }
+
+  .kit-callouts-figure > :not(.kit-callout) {
+    grid-column: 1 / -1;
+    max-width: calc(100% - var(--kit-callouts-indent));
+    margin: 0 0 var(--kit-spacing-sm) var(--kit-callouts-indent);
+  }
+
+  .kit-callout {
+    display: contents;
+  }
+
+  .kit-callout::before {
+    content: attr(data-callout);
+  }
+
+  .kit-callout-label {
+    margin-right: var(--kit-spacing-md);
+  }
+
+  .kit-callouts-figure[data-markers='sides'] > :not(.kit-callout) {
+    max-width: calc(100% - var(--kit-callouts-indent) * 2);
+    margin-right: var(--kit-callouts-indent);
+  }
+
+  .kit-callouts-figure[data-markers='sides'] > [data-side='end']::after {
+    left: calc(100% - var(--kit-callouts-marker) / 2 + var(--kit-spacing-xs));
+  }
+
+  .kit-callouts-figure[data-legends='long'] {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+}
+
+/*
+ * Wide preview: the legends beside the component. A callout is a straight line with no height,
+ * from the end of the gutter to its point: `::before` draws the line, `::after` the dot. Its
+ * legend sits at the other end, at the same height.
+ */
+@container kit-callouts (width >= 44rem) {
+  .kit-callout {
+    position: absolute;
+    top: var(--kit-callout-y);
+    height: 0;
+  }
+
+  .kit-callout[data-side='start'] {
+    left: calc(var(--kit-callouts-gutter) * -1);
+    width: calc(var(--kit-callouts-gutter) + var(--kit-callout-x));
+  }
+
+  .kit-callout[data-side='end'] {
+    left: var(--kit-callout-x);
+    right: calc(var(--kit-callouts-gutter) * -1);
+  }
+
+  .kit-callout::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--kit-callouts-hit) * -1);
+    right: 0;
+    left: 0;
+    width: auto;
+    height: calc(var(--kit-size-hairline) + var(--kit-callouts-hit) * 2);
+    padding: var(--kit-callouts-hit) 0;
+    border: none;
+    border-radius: 0;
+    background: var(--kit-callouts-line);
+    background-clip: content-box;
+  }
+
+  .kit-callout::after {
+    content: '';
+    top: calc(var(--kit-size-hairline) / 2);
+    width: var(--kit-callouts-dot);
+    height: var(--kit-callouts-dot);
+    border: none;
+    background: var(--kit-color-on-muted);
+  }
+
+  .kit-callout[data-side='start']::after {
+    left: 100%;
+  }
+
+  .kit-callout[data-side='end']::after {
+    left: 0;
+  }
+
+  @media (hover: hover) {
+    .kit-callout:hover::after {
+      background: var(--kit-color-accent);
+    }
+  }
+
+  .kit-callout-label {
+    position: absolute;
+    top: calc(var(--kit-size-hairline) / 2);
+    translate: 0 -50%;
+  }
+
+  .kit-callout[data-side='start'] .kit-callout-label {
+    right: calc(100% + var(--kit-callouts-gap));
+  }
+
+  .kit-callout[data-side='end'] .kit-callout-label {
+    left: calc(100% + var(--kit-callouts-gap));
+  }
+}
+
 /* ---------- Components ---------- */
 
 /* Each component page adds the classes of its component below. */
@@ -1181,8 +1460,12 @@
  * releases (4.32) and fades out (4.64 to 5.12). A press scales the button to
  * `motion.pressScale` in `motion.press` (0.15, 2.34375% of the loop), ease-out, and back.
  */
-.kit-button-demo {
+.kit-button-demo,
+.kit-button-callouts {
   --kit-button-demo-loop: 6.4s;
+}
+
+.kit-button-demo {
   /* Indicator points, from the box: right of it, the row centers and the second button. */
   --kit-button-demo-aside: calc(100% + 40px);
   --kit-button-demo-row-1: calc(var(--kit-size-hit-target) / 2);
@@ -1366,6 +1649,95 @@
   }
 }
 
+/*
+ * Callouts of the top preview, all on the start side: the touch indicator rests right of the
+ * buttons and taps their middle, so it crosses none of them. `Button` is the `ghost` button, whose
+ * box the dashed outline shows, named on the start edge of the outline, half a corner radius
+ * below its top, where the rounded outline is nearly straight, and 16 above `ButtonText`.
+ * `ButtonIcon` and `ButtonSpinner` are
+ * named in the first button, and each shows while its part shows, on the loop of the demo.
+ * `ButtonText` is named in the `ghost` button, alone on its row, where its line crosses no other
+ * part. The buttons are centered, so the start of a part depends on the width of the text: it is
+ * read with anchor positioning, and the callout ends a `spacing.xs` before the icon and the text,
+ * and a `spacing.sm` before the spinner, whose dots have no margin around them. The heights
+ * are the middle of the two rows, `sizes.hitTarget` high, with a `spacing.md` gap. Where anchor
+ * positioning is not supported, the callouts are hidden.
+ */
+.kit-button-callouts [data-demo-state='idle'] > .kit-icon {
+  anchor-name: --kit-button-callouts-icon;
+}
+.kit-button-callouts [data-demo-state='loading'] > .kit-button-spinner {
+  anchor-name: --kit-button-callouts-spinner;
+}
+.kit-button-callouts .kit-button[data-variant='ghost'] {
+  anchor-name: --kit-button-callouts-button;
+}
+.kit-button-callouts .kit-button[data-variant='ghost'] > span {
+  anchor-name: --kit-button-callouts-text;
+}
+
+.kit-button-callouts > .kit-callout {
+  --kit-callout-y: calc(var(--kit-size-hit-target) / 2);
+  width: auto;
+}
+
+.kit-button-callouts > [data-callout='1'] {
+  --kit-callout-y: calc(
+    var(--kit-size-hit-target) + var(--kit-spacing-md) +
+      var(--kit-radius-control) / 2
+  );
+  right: calc(
+    anchor(--kit-button-callouts-button left) + var(--kit-spacing-sm)
+  );
+}
+
+.kit-button-callouts > [data-callout='2'] {
+  right: calc(anchor(--kit-button-callouts-icon left) + var(--kit-spacing-xs));
+  animation: kit-button-demo-idle var(--kit-button-demo-loop) step-end infinite;
+}
+
+.kit-button-callouts > [data-callout='3'] {
+  right: calc(
+    anchor(--kit-button-callouts-spinner left) + var(--kit-spacing-sm)
+  );
+  visibility: hidden;
+  animation: kit-button-demo-loading var(--kit-button-demo-loop) step-end
+    infinite;
+}
+
+.kit-button-callouts > [data-callout='4'] {
+  --kit-callout-y: calc(
+    var(--kit-size-hit-target) * 1.5 + var(--kit-spacing-md)
+  );
+  right: calc(anchor(--kit-button-callouts-text left) + var(--kit-spacing-xs));
+}
+
+/*
+ * In the list of a narrow preview, the legends of the icon and of the spinner share one place,
+ * after `Button`, as their markers do. A wide preview has no grid: these placements do nothing
+ * there.
+ */
+.kit-button-callouts > [data-callout='2']::before,
+.kit-button-callouts > [data-callout='3']::before {
+  grid-area: 2 / 3;
+}
+.kit-button-callouts > [data-callout='2'] > .kit-callout-label,
+.kit-button-callouts > [data-callout='3'] > .kit-callout-label {
+  grid-area: 2 / 4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-button-callouts > .kit-callout {
+    animation: none;
+  }
+}
+
+@supports not (anchor-name: --kit-button-callouts-icon) {
+  .kit-button-callouts > .kit-callout {
+    display: none;
+  }
+}
+
 /* ---------- Item ---------- */
 
 /*
@@ -1436,19 +1808,27 @@
   background: var(--kit-color-muted);
 }
 
+/* `numberOfLines={1}` on `ItemTitle` or `ItemDescription`. */
+.kit-item-content > [data-lines='1'] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* `layout={{ gap: spacing.xs }}` on `ItemActions`. */
 .kit-item-actions[data-gap='xs'] {
   gap: var(--kit-spacing-xs);
 }
 
 /*
- * Top preview of the Item page: four standalone items with different parts, in a column as
- * wide as the content of a phone screen, with a `spacing.md` gap. From the top: an image, two
- * lines and a small button (72 points high: the 44 point image and the 14 point padding), an
- * icon, a title and a chevron (68: the 40 point icon square), a title and a value (50: one
- * line), and an item on `surface` with `radius.md` corners, an icon, two lines and an
- * `IconButton` (72). A `kit-touch` presses the second item (`data-demo-press="1"`), then the
- * last one (`data-demo-press="2"`). A pressed item has a `muted` background from press-in to
+ * Top preview of the Item page: four items with different parts, in a column as wide as the
+ * content of a phone screen, with a `spacing.md` gap. From the top: an image, two lines and a
+ * small button (72 points high: the 44 point image and the 14 point padding); an `ItemGroup`
+ * (a `sizes.hairline` border) of two items, an icon, a title and a chevron (68: the 40 point icon
+ * square), then two lines and a value (72); and an item on `surface` with `radius.md` corners, an
+ * icon, two lines and an `IconButton` (72). The texts are on one line (`numberOfLines={1}`), so
+ * the heights hold on a narrow preview. A `kit-touch` presses the second item
+ * (`data-demo-press="1"`), then the last one (`data-demo-press="2"`). A pressed item has a `muted` background from press-in to
  * release, with no transition and no scale, as `Item` sets it from `onPressedChange`. The
  * indicator rests right of the column, and the centers of the pressed items come from the item
  * heights.
@@ -1464,7 +1844,7 @@
   --kit-item-demo-aside: calc(100% + 32px);
   --kit-item-demo-press-1: calc(
     var(--kit-size-hit-target) + var(--kit-item-demo-padding) * 2 +
-      var(--kit-spacing-md) +
+      var(--kit-spacing-md) + var(--kit-size-hairline) +
       (var(--kit-size-hit-target) - var(--kit-spacing-xs)) / 2 +
       var(--kit-item-demo-padding)
   );
@@ -1597,6 +1977,100 @@
 @media (prefers-reduced-motion: reduce) {
   .kit-item-demo [data-demo-press] {
     animation: none;
+  }
+}
+
+/*
+ * Callouts of the top preview. The first item is named on both sides: `Item` on the start edge
+ * of its dashed outline, level with its top; `ItemMedia` on the start edge of the image;
+ * `ItemActions` on the end edge of the button, both at the middle of the row; and `ItemContent`
+ * on the end edge of its outline, level with its top, above the button. The end of the content
+ * depends on the width of the button: it is read with anchor positioning, and the callout is
+ * hidden where it is not supported. The title and the description of the first item sit between
+ * the image and the button, so no straight line reaches them: they are named on the last item of
+ * the group, which has no media, in the middle of its start padding. `ItemGroup` is named on the
+ * start edge of its outline, at the middle of its first item. The outlines of `Item` and
+ * `ItemGroup` are a `spacing.xs` out, as those of the inner containers: at `spacing.sm`, they
+ * would meet in the `spacing.md` gap between the first item and the group.
+ *
+ * The indicator taps the items at 60% of their width and rests right of the column, below the
+ * first item: the start side is clear, and the end callouts are on the first item, above all its
+ * moves.
+ */
+.kit-item-callouts {
+  --kit-item-callouts-padding: calc(
+    var(--kit-spacing-md) + var(--kit-spacing-xxs)
+  );
+  --kit-item-callouts-group: calc(
+    var(--kit-size-hit-target) + var(--kit-item-callouts-padding) * 2 +
+      var(--kit-spacing-md)
+  );
+  /* The top of the content of the last item of the group, under its top separator. */
+  --kit-item-callouts-text: calc(
+    var(--kit-item-callouts-group) + var(--kit-size-hairline) * 2 +
+      var(--kit-size-hit-target) - var(--kit-spacing-xs) +
+      var(--kit-item-callouts-padding) * 3
+  );
+}
+
+.kit-item-callouts [data-callout-part='3'] {
+  anchor-name: --kit-item-callouts-content;
+}
+
+.kit-item-callouts > [data-callout='1'] {
+  --kit-callout-x: calc(var(--kit-spacing-xs) * -1);
+  --kit-callout-y: 0px;
+}
+
+.kit-item-callouts > [data-callout='2'] {
+  --kit-callout-x: var(--kit-spacing-lg);
+  --kit-callout-y: calc(
+    var(--kit-item-callouts-padding) + var(--kit-size-hit-target) / 2
+  );
+}
+
+.kit-item-callouts > [data-callout='3'] {
+  --kit-callout-y: var(--kit-item-callouts-padding);
+  left: calc(anchor(--kit-item-callouts-content right) + var(--kit-spacing-xs));
+}
+
+.kit-item-callouts > [data-callout='4'],
+.kit-item-callouts > [data-callout='5'] {
+  --kit-callout-x: calc(var(--kit-spacing-lg) / 2);
+}
+
+.kit-item-callouts > [data-callout='4'] {
+  --kit-callout-y: calc(
+    var(--kit-item-callouts-text) + var(--kit-type-body-strong-line) / 2
+  );
+}
+
+.kit-item-callouts > [data-callout='5'] {
+  --kit-callout-y: calc(
+    var(--kit-item-callouts-text) + var(--kit-type-body-strong-line) +
+      var(--kit-spacing-xxs) + var(--kit-type-secondary-line) / 2
+  );
+}
+
+.kit-item-callouts > [data-callout='6'] {
+  --kit-callout-x: calc(100% - var(--kit-spacing-lg));
+  --kit-callout-y: calc(
+    var(--kit-item-callouts-padding) + var(--kit-size-hit-target) / 2
+  );
+}
+
+.kit-item-callouts > [data-callout='7'] {
+  --kit-callout-x: calc(var(--kit-spacing-xs) * -1);
+  --kit-callout-y: calc(
+    var(--kit-item-callouts-group) + var(--kit-size-hairline) +
+      var(--kit-item-callouts-padding) +
+      (var(--kit-size-hit-target) - var(--kit-spacing-xs)) / 2
+  );
+}
+
+@supports not (anchor-name: --kit-item-callouts-content) {
+  .kit-item-callouts > [data-callout='3'] {
+    display: none;
   }
 }
 
@@ -1796,6 +2270,40 @@
   .kit-app-bar-demo [data-demo-press] {
     animation: none;
   }
+}
+
+/*
+ * Callouts of the top preview. The back button and the action of the first bar are named on the
+ * edges of their `IconButton` square, a `spacing.md` from the ends of the bar, at the middle of
+ * its `sizes.hitTarget`. The title is named on the second bar, where it starts after the padding:
+ * the first bar centers its title, so the start of its text is not known. As in the Field
+ * preview, the point is in the middle of the padding before the text. `AppBar` is the first bar,
+ * named on the end edge of its dashed outline, level with its top.
+ *
+ * The indicator taps the middle of the back button and of the second action, and moves over the
+ * bars: it crosses no line and no legend, and no dot (the nearest, on the back button, is a
+ * `spacing.xs` and more from its edge).
+ */
+.kit-app-bar-callouts > [data-callout='1'] {
+  --kit-callout-x: calc(100% + var(--kit-spacing-sm));
+  --kit-callout-y: 0px;
+}
+
+.kit-app-bar-callouts > [data-callout='2'] {
+  --kit-callout-x: var(--kit-spacing-md);
+  --kit-callout-y: calc(var(--kit-size-hit-target) / 2);
+}
+
+.kit-app-bar-callouts > [data-callout='4'] {
+  --kit-callout-x: calc(100% - var(--kit-spacing-md));
+  --kit-callout-y: calc(var(--kit-size-hit-target) / 2);
+}
+
+.kit-app-bar-callouts > [data-callout='3'] {
+  --kit-callout-x: calc(var(--kit-spacing-md) / 2);
+  --kit-callout-y: calc(
+    var(--kit-size-hit-target) * 1.5 + var(--kit-spacing-xl)
+  );
 }
 
 /* ---------- Chip ---------- */
@@ -2652,6 +3160,58 @@
   width: 320px;
 }
 
+/*
+ * Callouts of the top preview, on the first header. The points are read from the box: the title
+ * line, then the description line under a `spacing.xxs` gap; the action is centered on the
+ * `sizes.hitTarget` of its link button, at the bottom of the row. The parts have no padding, so the
+ * text parts are named a `spacing.xs` before their text, and the action a `spacing.xs` after it.
+ * `SectionHeader` is named on the end edge of its dashed outline, level with the top of the row.
+ * `SectionHeaderContent` is named on the second header, which has no action, so its content fills
+ * the row: on the start edge of its outline, at the middle of the title line, under a `spacing.xl`
+ * gap.
+ */
+.kit-section-header-callouts {
+  --kit-section-header-callouts-row: max(
+    var(--kit-type-heading-line) + var(--kit-spacing-xxs) +
+      var(--kit-type-caption-line),
+    var(--kit-size-hit-target)
+  );
+}
+
+.kit-section-header-callouts > [data-callout='1'] {
+  --kit-callout-x: calc(100% + var(--kit-spacing-sm));
+  --kit-callout-y: 0px;
+}
+
+.kit-section-header-callouts > .kit-callout[data-side='start'] {
+  --kit-callout-x: calc(var(--kit-spacing-xs) * -1);
+}
+
+.kit-section-header-callouts > [data-callout='2'] {
+  --kit-callout-y: calc(
+    var(--kit-section-header-callouts-row) + var(--kit-spacing-xl) +
+      var(--kit-type-heading-line) / 2
+  );
+}
+
+.kit-section-header-callouts > [data-callout='3'] {
+  --kit-callout-y: calc(var(--kit-type-heading-line) / 2);
+}
+
+.kit-section-header-callouts > [data-callout='4'] {
+  --kit-callout-y: calc(
+    var(--kit-type-heading-line) + var(--kit-spacing-xxs) +
+      var(--kit-type-caption-line) / 2
+  );
+}
+
+.kit-section-header-callouts > [data-callout='5'] {
+  --kit-callout-x: calc(100% + var(--kit-spacing-xs));
+  --kit-callout-y: calc(
+    var(--kit-section-header-callouts-row) - var(--kit-size-hit-target) / 2
+  );
+}
+
 /* ---------- Card ---------- */
 
 /*
@@ -2771,9 +3331,13 @@
  * (2.28), releases (2.52) and fades out (2.68 to 3.12). A press scales the card to
  * `motion.pressScale` in `motion.press` (0.15, 3.75% of the loop), ease-out, and back.
  */
+.kit-card-demo,
+.kit-card-callouts {
+  --kit-card-demo-width: 104px;
+}
+
 .kit-card-demo {
   --kit-card-demo-loop: 4s;
-  --kit-card-demo-width: 104px;
   /* Indicator points, from the box: the centers of the two media. */
   --kit-card-demo-column-1: calc(var(--kit-card-demo-width) / 2);
   --kit-card-demo-column-2: calc(
@@ -2884,6 +3448,75 @@
   }
 }
 
+/*
+ * Callouts of the top preview. The first card is named on its start side: the media at its
+ * middle, the title and the description a `spacing.xs` before their text, as the card has no
+ * padding. The overlay of the second card is named on its end side, on the end edge of its small
+ * `IconButton` (`sizes.hitTarget - spacing.md`), a `spacing.sm` from the corner of the media.
+ * The points are read from the box: the media is 1.5 times the card width (2:3), then a
+ * `spacing.sm` gap, the title line, a `spacing.xxs` gap and the description line. The two
+ * containers are named on their dashed outline: `Card` on the start edge of the first card, level
+ * with its top, and `CardContent` on the end edge of the second card, at the middle of its two
+ * lines, clear of the overlay.
+ *
+ * The indicator taps the two media at their middle and rests right of the second card, above the
+ * overlay: it crosses no line and no legend.
+ */
+.kit-card-callouts {
+  --kit-card-callouts-media: calc(var(--kit-card-demo-width) * 1.5);
+  --kit-card-callouts-title: calc(
+    var(--kit-card-callouts-media) + var(--kit-spacing-sm)
+  );
+}
+
+.kit-card-callouts > [data-callout='1'] {
+  --kit-callout-x: calc(var(--kit-spacing-sm) * -1);
+  --kit-callout-y: 0px;
+}
+
+.kit-card-callouts > [data-callout='4'] {
+  --kit-callout-x: calc(100% + var(--kit-spacing-xs));
+  --kit-callout-y: calc(
+    var(--kit-card-callouts-title) +
+      (
+        var(--kit-type-body-strong-line) + var(--kit-spacing-xxs) +
+          var(--kit-type-secondary-line)
+      ) /
+      2
+  );
+}
+
+.kit-card-callouts > [data-callout='5'],
+.kit-card-callouts > [data-callout='6'] {
+  --kit-callout-x: calc(var(--kit-spacing-xs) * -1);
+}
+
+.kit-card-callouts > [data-callout='2'] {
+  --kit-callout-x: 0px;
+  --kit-callout-y: calc(var(--kit-card-callouts-media) / 2);
+}
+
+.kit-card-callouts > [data-callout='3'] {
+  --kit-callout-x: calc(100% - var(--kit-spacing-sm));
+  --kit-callout-y: calc(
+    var(--kit-card-callouts-media) - var(--kit-spacing-sm) -
+      (var(--kit-size-hit-target) - var(--kit-spacing-md)) / 2
+  );
+}
+
+.kit-card-callouts > [data-callout='5'] {
+  --kit-callout-y: calc(
+    var(--kit-card-callouts-title) + var(--kit-type-body-strong-line) / 2
+  );
+}
+
+.kit-card-callouts > [data-callout='6'] {
+  --kit-callout-y: calc(
+    var(--kit-card-callouts-title) + var(--kit-type-body-strong-line) +
+      var(--kit-spacing-xxs) + var(--kit-type-secondary-line) / 2
+  );
+}
+
 /* ---------- EmptyState ---------- */
 
 /*
@@ -2925,6 +3558,82 @@
 /* Top preview of the EmptyState page: the block alone, 320 wide. */
 .kit-empty-state-demo {
   width: 320px;
+}
+
+/*
+ * Callouts of the top preview. `EmptyState`, the block, is named on the end edge of its dashed
+ * outline, level with its top. Its parts are named on the start side. The block centers its parts, so the start
+ * of a text part, and of the actions, depends on its width: it is read with anchor positioning,
+ * and the callout ends a `spacing.xs` before the text, or on the edge of the first button. The
+ * description is read from its text, in an inline `span`: in the 320 wide block, its first line
+ * is the longest, so the start of the text is the start of the first line. The
+ * heights are read from the box, down to the description: the 48 point icon (twice
+ * `sizes.icon`), the `spacing.xxl` under the media, the title line, the `spacing.sm` above the
+ * description, then its first line. The actions follow a description of any number of lines:
+ * their height is read with anchor positioning too. The icon is named on its start edge, half its
+ * size before the middle. Where anchor positioning is not supported, the callouts are hidden.
+ */
+.kit-empty-state-callouts .kit-empty-state > .kit-type-heading {
+  anchor-name: --kit-empty-state-callouts-title;
+}
+/* The text of the description, an inline box: its start is the start of its longest line. */
+.kit-empty-state-callouts .kit-empty-state-description > span {
+  anchor-name: --kit-empty-state-callouts-description;
+}
+.kit-empty-state-callouts .kit-empty-state-actions {
+  anchor-name: --kit-empty-state-callouts-actions;
+}
+
+.kit-empty-state-callouts {
+  --kit-empty-state-callouts-title: calc(
+    var(--kit-size-icon) * 2 + var(--kit-spacing-xxl)
+  );
+}
+
+.kit-empty-state-callouts > [data-callout='1'] {
+  --kit-callout-x: calc(100% + var(--kit-spacing-sm));
+  --kit-callout-y: 0px;
+}
+
+.kit-empty-state-callouts > [data-callout='2'] {
+  --kit-callout-x: calc(50% - var(--kit-size-icon));
+  --kit-callout-y: var(--kit-size-icon);
+}
+
+.kit-empty-state-callouts > [data-callout='3'] {
+  --kit-callout-y: calc(
+    var(--kit-empty-state-callouts-title) + var(--kit-type-heading-line) / 2
+  );
+  width: auto;
+  right: calc(
+    anchor(--kit-empty-state-callouts-title left) + var(--kit-spacing-xs)
+  );
+}
+
+.kit-empty-state-callouts > [data-callout='4'] {
+  --kit-callout-y: calc(
+    var(--kit-empty-state-callouts-title) + var(--kit-type-heading-line) +
+      var(--kit-spacing-sm) + var(--kit-type-secondary-line) / 2
+  );
+  width: auto;
+  right: calc(
+    anchor(--kit-empty-state-callouts-description left) + var(--kit-spacing-xs)
+  );
+}
+
+.kit-empty-state-callouts > [data-callout='5'] {
+  --kit-callout-y: calc(
+    anchor(--kit-empty-state-callouts-actions top) +
+      var(--kit-size-hit-target) / 2
+  );
+  width: auto;
+  right: anchor(--kit-empty-state-callouts-actions left);
+}
+
+@supports not (anchor-name: --kit-empty-state-callouts-title) {
+  .kit-empty-state-callouts > .kit-callout:not([data-callout='1']) {
+    display: none;
+  }
 }
 
 /* ---------- Avatar ---------- */
@@ -3226,9 +3935,62 @@
   color: var(--kit-color-destructive);
 }
 
-/* Top preview of the Field page: a field with a description and one with an error, 320 wide. */
+/*
+ * Top preview of the Field page: one field with every part, 320 wide, and a callout on each. The
+ * points are read from the box: the label line, the field (`sizes.hitTarget + spacing.xs` high),
+ * then the description and error lines, with a `spacing.xs` gap between them. The text parts
+ * are named in the middle of their start padding, on their first line; the `Input` on its end
+ * border. `Field`, the column, is named on the end edge of its dashed outline, level with the top
+ * of the field, clear of the `Input` below.
+ */
 .kit-field-demo {
   width: 320px;
+  max-width: 100%;
+}
+
+.kit-field-callouts {
+  --kit-field-callouts-label: var(--kit-type-secondary-line);
+  --kit-field-callouts-input: calc(
+    var(--kit-size-hit-target) + var(--kit-spacing-xs)
+  );
+  --kit-field-callouts-description: calc(
+    var(--kit-field-callouts-label) + var(--kit-field-callouts-input) +
+      var(--kit-spacing-xs) * 2
+  );
+}
+
+.kit-field-callouts > [data-callout='1'] {
+  --kit-callout-x: calc(100% + var(--kit-spacing-sm));
+  --kit-callout-y: 0px;
+}
+
+.kit-field-callouts > .kit-callout[data-side='start'] {
+  --kit-callout-x: calc(var(--kit-spacing-md) / 2);
+}
+
+.kit-field-callouts > [data-callout='2'] {
+  --kit-callout-y: calc(var(--kit-field-callouts-label) / 2);
+}
+
+.kit-field-callouts > [data-callout='3'] {
+  --kit-callout-x: calc(100% - var(--kit-size-hairline) / 2);
+  --kit-callout-y: calc(
+    var(--kit-field-callouts-label) + var(--kit-spacing-xs) +
+      var(--kit-field-callouts-input) / 2
+  );
+}
+
+.kit-field-callouts > [data-callout='4'] {
+  --kit-callout-y: calc(
+    var(--kit-field-callouts-description) + var(--kit-type-caption-line) / 2
+  );
+}
+
+.kit-field-callouts > [data-callout='5'] {
+  --kit-callout-y: calc(
+    var(--kit-field-callouts-description) + var(--kit-type-caption-line) * 1.5 +
+      var(--kit-spacing-xs)
+  );
 }
 
 /* ---------- Switch ---------- */
