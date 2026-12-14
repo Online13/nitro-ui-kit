@@ -3,6 +3,8 @@ bun.lock
 **/.astro/
 apps/demo/ios/
 apps/demo/android/
+apps/example/ios/
+apps/example/android/
 dist/
 node_modules/
 # Built registry items, written by `bun run registry:build`

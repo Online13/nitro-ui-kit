@@ -11,7 +11,13 @@ import {
 import type { DistributiveOmit } from '@kit/theme/types';
 
 export type TextColor =
-  'primary' | 'secondary' | 'accent' | 'onAccent' | 'onPrimary' | 'inverse';
+  | 'primary'
+  | 'secondary'
+  | 'accent'
+  | 'onAccent'
+  | 'onPrimary'
+  | 'inverse'
+  | 'destructive';
 
 export type BaseTextProps = DistributiveOmit<
   NativeTextProps,
@@ -32,6 +38,7 @@ const themeColors: Record<TextColor, keyof ThemeColors> = {
   onAccent: 'onAccent',
   onPrimary: 'onPrimary',
   inverse: 'background',
+  destructive: 'destructive',
 };
 
 /** Typography base: font size, line height, weight and color from the theme tokens. */

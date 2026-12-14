@@ -69,7 +69,7 @@ description: A vertical tile for a collection item, with a media area, an option
 `Card` is built from parts, like `Item`:
 
 - `Card`: a column with a `spacing.sm` gap. It has no background, no border and no padding. Its width comes from the parent, a grid column or a carousel.
-- `CardMedia`: the media frame. It clips its content, with the `continuous` corner curve. It has no size and no corner radius by default: set `layout` (for example `aspectRatio`) and `style.cornerRadius`.
+- `CardMedia`: the media frame. It clips its content, with the `continuous` corner curve. It takes the width of the card (`width: '100%'`), and has no height and no corner radius by default: give the height with `layout` (for example `aspectRatio`) or with its content, and set `style.cornerRadius`.
 - `CardOverlay`: an action or a badge in a corner of `CardMedia`, at `spacing.sm` from the two edges. Place it last in `CardMedia`, so it draws over the media.
 - `CardContent`: the column under the media, with a `spacing.xxs` gap. It holds `CardTitle` (`Text` `strong`) and one or more `CardDescription` (`Text` `secondary`).
 
@@ -646,12 +646,12 @@ function FeaturedBook({ book, onOpen }: FeaturedBookProps) {
 
 ### Other parts
 
-| Part              | Props                         | Defaults                                                |
-| ----------------- | ----------------------------- | ------------------------------------------------------- |
-| `CardMedia`       | `ViewProps`                   | `overflow: 'hidden'` and the `continuous` corner curve. |
-| `CardContent`     | `ViewProps`                   | A column with a `spacing.xxs` gap.                      |
-| `CardTitle`       | `TextProps` without `variant` | `Text` `strong`.                                        |
-| `CardDescription` | `TextProps` without `variant` | `Text` `secondary`.                                     |
+| Part              | Props                         | Defaults                                                                                                             |
+| ----------------- | ----------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `CardMedia`       | `ViewProps`                   | `width: '100%'`, `overflow: 'hidden'` and the `continuous` corner curve. `layout` is merged over them: its keys win. |
+| `CardContent`     | `ViewProps`                   | A column with a `spacing.xxs` gap.                                                                                   |
+| `CardTitle`       | `TextProps` without `variant` | `Text` `strong`.                                                                                                     |
+| `CardDescription` | `TextProps` without `variant` | `Text` `secondary`.                                                                                                  |
 
 ## Related
 

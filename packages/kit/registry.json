@@ -273,6 +273,34 @@
       "registryDependencies": ["pressable", "text"]
     },
     {
+      "name": "field",
+      "type": "component",
+      "title": "Field",
+      "description": "Label, help text and error message around a form control.",
+      "files": [
+        {
+          "path": "components/field.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": ["text"]
+    },
+    {
+      "name": "switch",
+      "type": "component",
+      "title": "Switch",
+      "description": "On and off control for one setting.",
+      "files": [
+        {
+          "path": "components/switch.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": ["pressable"]
+    },
+    {
       "name": "checkbox",
       "type": "component",
       "title": "Checkbox",
@@ -280,6 +308,20 @@
       "files": [
         {
           "path": "components/checkbox.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": ["pressable"]
+    },
+    {
+      "name": "radio",
+      "type": "component",
+      "title": "Radio",
+      "description": "One option of a single choice.",
+      "files": [
+        {
+          "path": "components/radio.tsx",
           "type": "component"
         }
       ],
