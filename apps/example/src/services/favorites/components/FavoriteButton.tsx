@@ -1,9 +1,12 @@
 import type { ViewProps } from 'nitro-ui-renderer';
 import { icons } from '../../../assets/icons';
-import { motion, useTheme } from '../../../lib/theme/theme';
+import { useTheme } from '../../../lib/theme/theme';
 import { IconButton, type IconButtonSize } from '../../../lib/ui/icon-button';
 import { useFavorite } from '../hooks/useFavorites';
 import type { Book } from '../../../types/book';
+
+/** Scale of the heart while pressed. */
+const HEART_PRESS_SCALE = 0.5;
 
 export interface FavoriteButtonProps {
   /** The snapshot saved when the heart is pressed. Only `workId` and `title` are required. */
@@ -18,7 +21,7 @@ export interface FavoriteButtonProps {
 
 /**
  * The heart `IconButton`, bound to the favorites store: filled when the book is a favorite.
- * Pressed, it does not scale: it only dims to `motion.pressOpacity`.
+ * Pressed, it scales to `HEART_PRESS_SCALE`, more than the other buttons.
  */
 export function FavoriteButton({
   book,
@@ -36,8 +39,7 @@ export function FavoriteButton({
       color={theme.text}
       background={overlay ? theme.surface : undefined}
       size={size ?? (overlay ? 'small' : 'normal')}
-      pressScale={1}
-      pressOpacity={motion.pressOpacity}
+      pressScale={HEART_PRESS_SCALE}
       layout={layout}
     />
   );
