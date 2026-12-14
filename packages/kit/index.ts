@@ -25,3 +25,4 @@ export * from './components/switch';
 export * from './components/checkbox';
 export * from './components/radio';
 export * from './components/spinner';
+export * from './components/tabs';

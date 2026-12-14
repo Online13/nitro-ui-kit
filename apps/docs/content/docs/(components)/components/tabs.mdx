@@ -1,0 +1,312 @@
+---
+title: Tabs
+description: A bar of tabs and the panel of the selected one, to move between views of one screen.
+---
+
+<PhonePreview frame="none">
+  <div className="kit-callouts">
+    <div className="kit-callouts-figure kit-tabs-callouts">
+      <div
+        className="kit-stack kit-tabs-demo-root"
+        data-gap="md"
+        data-callout-part="1"
+        data-callout-container="root"
+      >
+        <div className="kit-touch-area kit-tabs-demo">
+          <div
+            className="kit-tabs-list"
+            style={{ '--kit-tabs-count': 3, '--kit-tabs-index': 0 }}
+            data-callout-part="2"
+          >
+            <span
+              className="kit-tabs-trigger kit-type-body-strong"
+              data-selected
+              data-demo-tab="1"
+              data-callout-part="3"
+            >
+              <span>About</span>
+            </span>
+            <span
+              className="kit-tabs-trigger kit-type-body-strong"
+              data-demo-tab="2"
+            >
+              <span>Notes</span>
+            </span>
+            <span
+              className="kit-tabs-trigger kit-type-body-strong"
+              data-demo-tab="3"
+            >
+              <span>Reviews</span>
+            </span>
+            <span className="kit-tabs-line" />
+          </div>
+          <span className="kit-touch" aria-hidden="true" />
+        </div>
+        <div className="kit-tabs-demo-panels">
+          <span
+            className="kit-type-body"
+            data-text-color="primary"
+            data-demo-panel="1"
+            data-callout-part="4"
+            data-callout-container
+          >
+            Robert Louis Stevenson, 1883
+          </span>
+          <span
+            className="kit-type-body"
+            data-text-color="primary"
+            data-demo-panel="2"
+            data-callout-part="4"
+            data-callout-container
+          >
+            3 notes, in chapters 2, 5 and 9
+          </span>
+          <span
+            className="kit-type-body"
+            data-text-color="primary"
+            data-demo-panel="3"
+            data-callout-part="4"
+            data-callout-container
+          >
+            4.6 out of 5, from 212 readers
+          </span>
+        </div>
+      </div>
+      <span className="kit-callout" data-callout="1" data-side="start">
+        <span className="kit-callout-label">Tabs</span>
+      </span>
+      <span className="kit-callout" data-callout="2" data-side="start">
+        <span className="kit-callout-label">TabsList</span>
+      </span>
+      <span className="kit-callout" data-callout="3" data-side="start">
+        <span className="kit-callout-label">TabsTrigger</span>
+      </span>
+      <span className="kit-callout" data-callout="4" data-side="start">
+        <span className="kit-callout-label">TabsContent</span>
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+`Tabs` is built from parts, like `Item`:
+
+- `Tabs`: holds `value`, the selected tab, and `onChange`. It is a `View`, and draws nothing of its own.
+- `TabsList`: the bar. A row of `TabsTrigger`s over a `border` hairline, with a `primary` line under the selected tab.
+- `TabsTrigger`: one tab, with the `value` it selects and its label.
+- `TabsContent`: the panel of one `value`.
+
+The tabs share the width of the bar equally, whatever their labels: a label that does not fit is cut. The bar does not scroll, so keep to a few short labels. Each tab is `sizes.hitTarget` (44 points) high. Its label is `Text` `strong` on one line: `primary` on the selected tab, `secondary` on the others.
+
+`Tabs` is controlled: a press on a tab that is not selected calls `onChange` with its value, and the app sets `value`. The line under the selected tab is `spacing.xxs` (2 points) high and as wide as a tab. When `value` changes, it slides to the new tab in `motion.press` seconds. A pressed tab fades to `motion.pressOpacity`, and does not scale. Pressing the selected tab does nothing. A `disabled` tab is dimmed to `opacity.disabled` and takes no press.
+
+Only the panel of the selected tab is mounted. A panel that is left loses its state, such as a scroll position or a text being typed: keep that state above `Tabs` when it must stay.
+
+`Tabs` is not a [SegmentedControl](/docs/components/segmented-control). A `SegmentedControl` picks a value, as a row of radios, and has no content of its own. `Tabs` moves between panels of content.
+
+## Installation
+
+```npm
+npx nitro-ui-kit add tabs
+```
+
+Also copies: `pressable`, `text`, `base-text`.
+
+## Usage
+
+```tsx
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '../components/ui/tabs';
+```
+
+Put the `TabsTrigger`s right in the `TabsList`: it counts them to size and place the line. Give each `TabsContent` the value of its tab.
+
+```tsx
+const [tab, setTab] = useState<'about' | 'chapters' | 'reviews'>('about');
+
+<Tabs value={tab} onChange={setTab}>
+  <TabsList>
+    <TabsTrigger value="about">About</TabsTrigger>
+    <TabsTrigger value="chapters">Chapters</TabsTrigger>
+    <TabsTrigger value="reviews">Reviews</TabsTrigger>
+  </TabsList>
+  <TabsContent value="about">
+    <BookSummary book={book} />
+  </TabsContent>
+  <TabsContent value="chapters">
+    <ChapterList book={book} />
+  </TabsContent>
+  <TabsContent value="reviews">
+    <ReviewList book={book} />
+  </TabsContent>
+</Tabs>;
+```
+
+`Tabs`, `TabsList` and `TabsContent` take the props of a `View`: space the bar and the panel with `layout={{ gap: spacing.md }}` on `Tabs`, or give the panel its own padding.
+
+## Use cases
+
+### Sections of a detail screen
+
+A book page splits its content in a few sections. The bar sits under the header, and the panel under it shows one section at a time.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Treasure Island</span>
+  </div>
+  <div className="kit-body">
+    <div
+      className="kit-tabs-list"
+      style={{ '--kit-tabs-count': 3, '--kit-tabs-index': 0 }}
+    >
+      <span className="kit-tabs-trigger kit-type-body-strong" data-selected>
+        <span>About</span>
+      </span>
+      <span className="kit-tabs-trigger kit-type-body-strong">
+        <span>Chapters</span>
+      </span>
+      <span className="kit-tabs-trigger kit-type-body-strong">
+        <span>Reviews</span>
+      </span>
+      <span className="kit-tabs-line" />
+    </div>
+    <div className="kit-stack" data-gap="xs">
+      <span className="kit-type-body-strong" data-text-color="primary">
+        Robert Louis Stevenson, 1883
+      </span>
+      <span className="kit-type-body" data-text-color="primary">
+        Jim Hawkins finds the map of a buried treasure, and sails with a crew
+        that hides a band of pirates.
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<Tabs value={tab} onChange={setTab} layout={{ gap: spacing.md }}>
+  <TabsList>
+    <TabsTrigger value="about">About</TabsTrigger>
+    <TabsTrigger value="chapters">Chapters</TabsTrigger>
+    <TabsTrigger value="reviews">Reviews</TabsTrigger>
+  </TabsList>
+  <TabsContent value="about" layout={{ gap: spacing.xs }}>
+    <Text variant="strong">Robert Louis Stevenson, 1883</Text>
+    <Text>
+      Jim Hawkins finds the map of a buried treasure, and sails with a crew that
+      hides a band of pirates.
+    </Text>
+  </TabsContent>
+  <TabsContent value="chapters">
+    <ChapterList book={book} />
+  </TabsContent>
+  <TabsContent value="reviews">
+    <ReviewList book={book} />
+  </TabsContent>
+</Tabs>
+```
+
+### Lists of one collection
+
+The shelves of a library are one collection in a few lists. Each tab shows one list. A list that is empty for now keeps its tab, disabled, so the bar does not change shape.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Library</span>
+  </div>
+  <div className="kit-body">
+    <div
+      className="kit-tabs-list"
+      style={{ '--kit-tabs-count': 3, '--kit-tabs-index': 0 }}
+    >
+      <span className="kit-tabs-trigger kit-type-body-strong" data-selected>
+        <span>Reading</span>
+      </span>
+      <span className="kit-tabs-trigger kit-type-body-strong">
+        <span>To read</span>
+      </span>
+      <span className="kit-tabs-trigger kit-type-body-strong" data-disabled>
+        <span>Finished</span>
+      </span>
+      <span className="kit-tabs-line" />
+    </div>
+    <div className="kit-item-group">
+      <div className="kit-item" data-pressable>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Treasure Island</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Robert Louis Stevenson
+          </span>
+        </div>
+      </div>
+      <div className="kit-item" data-pressable>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">The Secret Garden</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Frances Hodgson Burnett
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<Tabs value={shelf} onChange={setShelf} layout={{ gap: spacing.md }}>
+  <TabsList>
+    <TabsTrigger value="reading">Reading</TabsTrigger>
+    <TabsTrigger value="to-read">To read</TabsTrigger>
+    <TabsTrigger value="finished" disabled={finished.length === 0}>
+      Finished
+    </TabsTrigger>
+  </TabsList>
+  <TabsContent value="reading">
+    <BookList books={reading} />
+  </TabsContent>
+  <TabsContent value="to-read">
+    <BookList books={toRead} />
+  </TabsContent>
+  <TabsContent value="finished">
+    <BookList books={finished} />
+  </TabsContent>
+</Tabs>
+```
+
+## Props
+
+### Tabs
+
+The props of NitroUI `View`, and:
+
+| Prop       | Type                 | Default | Description                                                  |
+| ---------- | -------------------- | ------- | ------------------------------------------------------------ |
+| `value`    | `T extends string`   | None    | The value of the selected tab.                               |
+| `onChange` | `(value: T) => void` | None    | Called with the value of a pressed tab that is not selected. |
+
+### TabsList
+
+The props of NitroUI `View`. It adds none. Its `layout` is merged over the row of the bar, and its children are the `TabsTrigger`s, right in it.
+
+### TabsTrigger
+
+| Prop       | Type      | Default | Description                                                                     |
+| ---------- | --------- | ------- | ------------------------------------------------------------------------------- |
+| `value`    | `string`  | None    | The value this tab selects. The `TabsContent` with the same value is its panel. |
+| `children` | `string`  | None    | The label, on one line.                                                         |
+| `disabled` | `boolean` | `false` | Dims the tab to `opacity.disabled`, and it takes no press.                      |
+
+### TabsContent
+
+The props of NitroUI `View`, and:
+
+| Prop    | Type     | Default | Description                                                                   |
+| ------- | -------- | ------- | ----------------------------------------------------------------------------- |
+| `value` | `string` | None    | The value of the tab this panel belongs to. Mounted only when it is selected. |
+
+## Related
+
+- [SegmentedControl](/docs/components/segmented-control)
+- [Pressable](/docs/components/pressable)
+- [Item](/docs/components/item)

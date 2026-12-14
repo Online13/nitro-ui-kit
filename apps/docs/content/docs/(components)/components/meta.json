@@ -27,6 +27,7 @@
     "---Layout---",
     "app-bar",
     "section-header",
+    "tabs",
     "---Feedback---",
     "skeleton",
     "spinner",

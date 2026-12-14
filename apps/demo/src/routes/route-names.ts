@@ -30,6 +30,7 @@ export const routes = {
   // Layout
   APP_BAR: 'AppBar',
   SECTION_HEADER: 'SectionHeader',
+  TABS: 'Tabs',
   // Feedback
   SKELETON: 'Skeleton',
   SPINNER: 'Spinner',

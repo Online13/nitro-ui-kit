@@ -4705,3 +4705,418 @@
     animation: none;
   }
 }
+
+/* ---------- Tabs ---------- */
+
+/*
+ * `TabsList`: the bar, a row of `kit-tabs-trigger`s that share its width, over a `sizes.hairline`
+ * `border` line. Set `--kit-tabs-count` (the number of tabs) and `--kit-tabs-index` (the selected
+ * one, from 0) on `kit-tabs-list`. `kit-tabs-trigger` is one tab, `sizes.hitTarget` high with a
+ * `spacing.sm` horizontal padding and its label, a `span`, centered on one line: `kit-type-body-strong` in
+ * `secondary`, and in `primary` with `data-selected`. `data-disabled` dims it to
+ * `opacity.disabled`. `kit-tabs-line` is the `spacing.xxs` `primary` line under the selected tab,
+ * as wide as a tab.
+ */
+.kit-tabs-list {
+  --kit-tabs-count: 1;
+  --kit-tabs-index: 0;
+  position: relative;
+  display: flex;
+}
+
+.kit-tabs-list::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: var(--kit-size-hairline);
+  background: var(--kit-color-border);
+}
+
+.kit-tabs-trigger {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: var(--kit-size-hit-target);
+  padding: 0 var(--kit-spacing-sm);
+  color: var(--kit-color-on-muted);
+  white-space: nowrap;
+}
+
+/* The label, cut with an ellipsis when it does not fit. */
+.kit-tabs-trigger > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kit-tabs-trigger[data-selected] {
+  color: var(--kit-color-text);
+}
+
+.kit-tabs-trigger[data-disabled] {
+  opacity: var(--kit-opacity-disabled);
+}
+
+.kit-tabs-line {
+  position: absolute;
+  bottom: 0;
+  left: calc(100% * var(--kit-tabs-index) / var(--kit-tabs-count));
+  z-index: 1;
+  width: calc(100% / var(--kit-tabs-count));
+  height: var(--kit-spacing-xxs);
+  background: var(--kit-color-primary);
+}
+
+/*
+ * Top preview of the Tabs page: a bar of three tabs, 300 wide (less on a narrow preview), the
+ * first selected, and the panel of the selected tab under it, in `kit-tabs-demo-root`. A
+ * `kit-touch` taps the second tab, then the third, then the first. Its box is the bar
+ * (`kit-tabs-demo`): the tab centers are known from it, as the tabs share its width.
+ *
+ * The loop lasts 6 seconds. Each tap, as in the `Pressable` the tab is built on: the indicator
+ * presses, the tab fades to `motion.pressOpacity` in `motion.press` (0.15, 2.5% of the loop),
+ * the indicator releases 0.3 seconds after the press and the tab fades back, and `onChange` runs
+ * `motion.press` after the release: the label colors and the panel change, and the line slides to
+ * the tab in `motion.press`, ease-out. In seconds: the indicator fades in under the second tab
+ * (0.24 to 0.48), glides onto it (to 0.96), presses (0.96), releases (1.26), and the line slides
+ * (1.41 to 1.56). It glides to the third tab (1.8 to 2.28), presses (2.28), releases (2.58), and
+ * the line slides (2.73 to 2.88). It glides to the first tab (3.12 to 3.72), presses (3.72),
+ * releases (4.02), and the line slides back (4.17 to 4.32). It glides aside and fades out (4.5 to
+ * 5.1).
+ */
+.kit-tabs-demo-root {
+  --kit-tabs-demo-loop: 6s;
+  width: 300px;
+  max-width: 100%;
+}
+
+.kit-tabs-demo .kit-tabs-line {
+  animation: kit-tabs-demo-line var(--kit-tabs-demo-loop) infinite;
+}
+.kit-tabs-demo [data-demo-tab='1'] {
+  animation:
+    kit-tabs-demo-label-1 var(--kit-tabs-demo-loop) step-end infinite,
+    kit-tabs-demo-press-1 var(--kit-tabs-demo-loop) infinite;
+}
+.kit-tabs-demo [data-demo-tab='2'] {
+  animation:
+    kit-tabs-demo-label-2 var(--kit-tabs-demo-loop) step-end infinite,
+    kit-tabs-demo-press-2 var(--kit-tabs-demo-loop) infinite;
+}
+.kit-tabs-demo [data-demo-tab='3'] {
+  animation:
+    kit-tabs-demo-label-3 var(--kit-tabs-demo-loop) step-end infinite,
+    kit-tabs-demo-press-3 var(--kit-tabs-demo-loop) infinite;
+}
+.kit-tabs-demo > .kit-touch {
+  animation:
+    kit-tabs-demo-touch var(--kit-tabs-demo-loop) infinite,
+    kit-tabs-demo-touch-press var(--kit-tabs-demo-loop) infinite;
+}
+
+@keyframes kit-tabs-demo-line {
+  0%,
+  23.5% {
+    left: 0;
+    animation-timing-function: ease-out;
+  }
+  26%,
+  45.5% {
+    left: calc(100% / 3);
+    animation-timing-function: ease-out;
+  }
+  48%,
+  69.5% {
+    left: calc(200% / 3);
+    animation-timing-function: ease-out;
+  }
+  72%,
+  100% {
+    left: 0;
+  }
+}
+
+/* Selected from the start to the first change, and from the last change. */
+@keyframes kit-tabs-demo-label-1 {
+  0% {
+    color: var(--kit-color-text);
+  }
+  23.5% {
+    color: var(--kit-color-on-muted);
+  }
+  69.5%,
+  100% {
+    color: var(--kit-color-text);
+  }
+}
+
+@keyframes kit-tabs-demo-label-2 {
+  0% {
+    color: var(--kit-color-on-muted);
+  }
+  23.5% {
+    color: var(--kit-color-text);
+  }
+  45.5%,
+  100% {
+    color: var(--kit-color-on-muted);
+  }
+}
+
+@keyframes kit-tabs-demo-label-3 {
+  0% {
+    color: var(--kit-color-on-muted);
+  }
+  45.5% {
+    color: var(--kit-color-text);
+  }
+  69.5%,
+  100% {
+    color: var(--kit-color-on-muted);
+  }
+}
+
+/* The press of each tab: 16% for the second, 38% for the third, 62% for the first. */
+@keyframes kit-tabs-demo-press-2 {
+  0%,
+  16% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  18.5%,
+  21% {
+    opacity: var(--kit-motion-press-opacity);
+    animation-timing-function: ease-out;
+  }
+  23.5%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-tabs-demo-press-3 {
+  0%,
+  38% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  40.5%,
+  43% {
+    opacity: var(--kit-motion-press-opacity);
+    animation-timing-function: ease-out;
+  }
+  45.5%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-tabs-demo-press-1 {
+  0%,
+  62% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  64.5%,
+  67% {
+    opacity: var(--kit-motion-press-opacity);
+    animation-timing-function: ease-out;
+  }
+  69.5%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-tabs-demo-touch {
+  0%,
+  4% {
+    left: calc(100% / 2 + 16px);
+    top: calc(100% + 24px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  8% {
+    left: calc(100% / 2 + 16px);
+    top: calc(100% + 24px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  16%,
+  30% {
+    left: calc(100% / 2);
+    top: 50%;
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  38%,
+  52% {
+    left: calc(100% * 5 / 6);
+    top: 50%;
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  62%,
+  75% {
+    left: calc(100% / 6);
+    top: 50%;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  85%,
+  100% {
+    left: calc(100% / 6 - 12px);
+    top: calc(100% + 24px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-tabs-demo-touch-press {
+  0%,
+  16% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  18.5%,
+  21% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  23.5%,
+  38% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  40.5%,
+  43% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  45.5%,
+  62% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  64.5%,
+  67% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  69.5%,
+  100% {
+    scale: 1;
+  }
+}
+
+/*
+ * Under the bar, `Tabs` stacks the panel of the selected tab, a `spacing.md` below, as
+ * `layout={{ gap: spacing.md }}` on `Tabs`. The three panels, one line of `body` text each, share
+ * one cell, and only the panel of the selected tab is visible: it changes with the labels, when
+ * `onChange` runs. The bar stays the box of the indicator, so its points do not move.
+ */
+.kit-tabs-demo-panels {
+  display: grid;
+}
+
+.kit-tabs-demo-panels > * {
+  grid-area: 1 / 1;
+}
+
+.kit-tabs-demo-panels > [data-demo-panel='1'] {
+  animation: kit-tabs-demo-panel-1 var(--kit-tabs-demo-loop) step-end infinite;
+}
+.kit-tabs-demo-panels > [data-demo-panel='2'] {
+  visibility: hidden;
+  animation: kit-tabs-demo-panel-2 var(--kit-tabs-demo-loop) step-end infinite;
+}
+.kit-tabs-demo-panels > [data-demo-panel='3'] {
+  visibility: hidden;
+  animation: kit-tabs-demo-panel-3 var(--kit-tabs-demo-loop) step-end infinite;
+}
+
+@keyframes kit-tabs-demo-panel-1 {
+  0% {
+    visibility: visible;
+  }
+  23.5% {
+    visibility: hidden;
+  }
+  69.5%,
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-tabs-demo-panel-2 {
+  0% {
+    visibility: hidden;
+  }
+  23.5% {
+    visibility: visible;
+  }
+  45.5%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-tabs-demo-panel-3 {
+  0% {
+    visibility: hidden;
+  }
+  45.5% {
+    visibility: visible;
+  }
+  69.5%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-tabs-demo .kit-tabs-line,
+  .kit-tabs-demo .kit-tabs-trigger,
+  .kit-tabs-demo-panels > * {
+    animation: none;
+  }
+}
+
+/*
+ * Callouts of the top preview, all on the start side. `Tabs` is named on the start edge of its
+ * dashed outline, level with its top. `TabsTrigger` is named on the start edge of the first tab,
+ * at its middle, and `TabsList` on the start end of the `border` line under the bar, which only
+ * the bar draws. `TabsContent` is named on the start edge of its outline, at the middle of its
+ * line. The points are read from the box: the bar is `sizes.hitTarget` high, then the `spacing.md`
+ * gap and the `body` line of the panel.
+ *
+ * The indicator taps the middle of the tabs, and glides from and to points under the bar, in the
+ * panel. It comes no nearer than 15 points to the start edge, where every line ends: it crosses no
+ * line, no dot and no legend.
+ */
+.kit-tabs-callouts > [data-callout='1'] {
+  --kit-callout-x: calc(var(--kit-spacing-sm) * -1);
+  --kit-callout-y: 0px;
+}
+
+.kit-tabs-callouts > [data-callout='2'] {
+  --kit-callout-x: 0px;
+  --kit-callout-y: calc(
+    var(--kit-size-hit-target) - var(--kit-size-hairline) / 2
+  );
+}
+
+.kit-tabs-callouts > [data-callout='3'] {
+  --kit-callout-x: 0px;
+  --kit-callout-y: calc(var(--kit-size-hit-target) / 2);
+}
+
+.kit-tabs-callouts > [data-callout='4'] {
+  --kit-callout-x: calc(var(--kit-spacing-xs) * -1);
+  --kit-callout-y: calc(
+    var(--kit-size-hit-target) + var(--kit-spacing-md) +
+      var(--kit-type-body-line) / 2
+  );
+}

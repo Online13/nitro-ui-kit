@@ -21,6 +21,7 @@ import { SkeletonScreen } from '../screens/SkeletonScreen';
 import { SpinnerScreen } from '../screens/SpinnerScreen';
 import { StateViewScreen } from '../screens/StateViewScreen';
 import { SwitchScreen } from '../screens/SwitchScreen';
+import { TabsScreen } from '../screens/TabsScreen';
 import { TextScreen } from '../screens/TextScreen';
 import { TitleScreen } from '../screens/TitleScreen';
 import type { RootRoutes } from './types';
@@ -70,6 +71,7 @@ export function Routes() {
           name={routes.SECTION_HEADER}
           component={SectionHeaderScreen}
         />
+        <Stack.Screen name={routes.TABS} component={TabsScreen} />
         {/* Feedback */}
         <Stack.Screen name={routes.SKELETON} component={SkeletonScreen} />
         <Stack.Screen name={routes.SPINNER} component={SpinnerScreen} />
