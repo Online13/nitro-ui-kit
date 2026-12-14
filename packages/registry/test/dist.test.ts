@@ -36,7 +36,7 @@ describe('Node build', () => {
 
   test('bundles its dependencies', () => {
     const source = readFileSync(DIST, 'utf8');
-    expect(source).not.toMatch(/from ['"](zod|@clack\/prompts)['"]/);
+    expect(source).not.toMatch(/from ['"](zod|@clack\/prompts|diff)['"]/);
     expect(packageJson).not.toHaveProperty('dependencies');
   });
 

@@ -67,6 +67,8 @@ Every component has a page with its props and examples, under [Components](https
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
 | `-y, --yes`        | Skip the questions: `init` keeps a valid config or uses the default folders, `add` overwrites the files of the items you name. |
 | `--registry <url>` | `init` only: the registry URL written to the config.                                                                           |
+| `--dry-run`        | `add` only: list what `add` would do with each file and npm package, without writing anything.                                 |
+| `--diff`           | `add` only: as `--dry-run`, and show the lines that would change in each existing file.                                        |
 | `--json`           | `info` only: print JSON and nothing else, for scripts and coding agents.                                                       |
 | `-h, --help`       | Show the help.                                                                                                                 |
 | `-v, --version`    | Show the version.                                                                                                              |
