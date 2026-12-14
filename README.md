@@ -45,7 +45,7 @@ import { Button, ButtonText } from '../components/ui/button';
 | Actions    | `pressable`, `button`, `icon-button`, `chip`, `chip-group`, `segmented-control`           |
 | Content    | `card`, `item`, `avatar`, `icon`, `section-header`                                        |
 | Navigation | `app-bar`                                                                                 |
-| Forms      | `input`, `field`                                                                          |
+| Forms      | `input`, `field`, `switch`, `checkbox`, `radio`                                           |
 | Feedback   | `skeleton`, `empty-state`                                                                 |
 | Theme      | `theme`: colors in light and dark, typography, spacing, radius, sizes, opacity and motion |
 
