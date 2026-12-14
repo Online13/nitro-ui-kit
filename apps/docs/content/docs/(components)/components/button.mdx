@@ -9,7 +9,7 @@ description: An action button in four variants, four colors and three sizes, bui
       <div className="kit-touch-area kit-button-demo">
         <span className="kit-button-demo-swap" data-demo-press="1">
           <span className="kit-button" data-demo-state="idle">
-            <span className="kit-icon">
+            <span className="kit-icon" data-callout-part="2">
               <svg viewBox="0 0 24 24">
                 <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
               </svg>
@@ -17,7 +17,7 @@ description: An action button in four variants, four colors and three sizes, bui
             <span>Add to library</span>
           </span>
           <span className="kit-button" data-demo-state="loading" data-disabled>
-            <span className="kit-button-spinner">
+            <span className="kit-button-spinner" data-callout-part="3">
               <span />
               <span />
               <span />
@@ -25,8 +25,13 @@ description: An action button in four variants, four colors and three sizes, bui
             <span>Adding</span>
           </span>
         </span>
-        <span className="kit-button" data-variant="ghost">
-          <span>Share</span>
+        <span
+          className="kit-button"
+          data-variant="ghost"
+          data-callout-part="1"
+          data-callout-container="root"
+        >
+          <span data-callout-part="4">Share</span>
         </span>
         <span
           className="kit-button"
@@ -38,12 +43,15 @@ description: An action button in four variants, four colors and three sizes, bui
         <span className="kit-touch" aria-hidden />
       </div>
       <span className="kit-callout" data-callout="1" data-side="start">
-        <span className="kit-callout-label">ButtonIcon</span>
+        <span className="kit-callout-label">Button</span>
       </span>
       <span className="kit-callout" data-callout="2" data-side="start">
-        <span className="kit-callout-label">ButtonSpinner</span>
+        <span className="kit-callout-label">ButtonIcon</span>
       </span>
       <span className="kit-callout" data-callout="3" data-side="start">
+        <span className="kit-callout-label">ButtonSpinner</span>
+      </span>
+      <span className="kit-callout" data-callout="4" data-side="start">
         <span className="kit-callout-label">ButtonText</span>
       </span>
     </div>

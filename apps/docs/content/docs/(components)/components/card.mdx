@@ -7,8 +7,18 @@ description: A vertical tile for a collection item, with a media area, an option
   <div className="kit-callouts">
     <div className="kit-callouts-figure kit-card-callouts" data-markers="sides">
       <div className="kit-touch-area kit-card-demo">
-        <div className="kit-card" data-pressable data-demo-press="1">
-          <div className="kit-card-media" data-ratio="2:3">
+        <div
+          className="kit-card"
+          data-pressable
+          data-demo-press="1"
+          data-callout-part="1"
+          data-callout-container="root"
+        >
+          <div
+            className="kit-card-media"
+            data-ratio="2:3"
+            data-callout-part="2"
+          >
             <img
               className="kit-card-image"
               src="/covers/jungle-book.jpg"
@@ -16,13 +26,18 @@ description: A vertical tile for a collection item, with a media area, an option
             />
           </div>
           <div className="kit-card-content">
-            <span className="kit-type-body-strong" data-lines="1">
+            <span
+              className="kit-type-body-strong"
+              data-lines="1"
+              data-callout-part="5"
+            >
               The Jungle Book
             </span>
             <span
               className="kit-type-secondary"
               data-text-color="secondary"
               data-lines="1"
+              data-callout-part="6"
             >
               Rudyard Kipling
             </span>
@@ -35,7 +50,7 @@ description: A vertical tile for a collection item, with a media area, an option
               src="/covers/treasure-island.jpg"
               alt=""
             />
-            <div className="kit-card-overlay">
+            <div className="kit-card-overlay" data-callout-part="3">
               <span
                 className="kit-icon-button"
                 data-size="small"
@@ -49,7 +64,11 @@ description: A vertical tile for a collection item, with a media area, an option
               </span>
             </div>
           </div>
-          <div className="kit-card-content">
+          <div
+            className="kit-card-content"
+            data-callout-part="4"
+            data-callout-container
+          >
             <span className="kit-type-body-strong" data-lines="1">
               Treasure Island
             </span>
@@ -65,15 +84,21 @@ description: A vertical tile for a collection item, with a media area, an option
         <span className="kit-touch" aria-hidden="true" />
       </div>
       <span className="kit-callout" data-callout="1" data-side="start">
+        <span className="kit-callout-label">Card</span>
+      </span>
+      <span className="kit-callout" data-callout="2" data-side="start">
         <span className="kit-callout-label">CardMedia</span>
       </span>
-      <span className="kit-callout" data-callout="2" data-side="end">
+      <span className="kit-callout" data-callout="3" data-side="end">
         <span className="kit-callout-label">CardOverlay</span>
       </span>
-      <span className="kit-callout" data-callout="3" data-side="start">
+      <span className="kit-callout" data-callout="4" data-side="end">
+        <span className="kit-callout-label">CardContent</span>
+      </span>
+      <span className="kit-callout" data-callout="5" data-side="start">
         <span className="kit-callout-label">CardTitle</span>
       </span>
-      <span className="kit-callout" data-callout="4" data-side="start">
+      <span className="kit-callout" data-callout="6" data-side="start">
         <span className="kit-callout-label">CardDescription</span>
       </span>
     </div>

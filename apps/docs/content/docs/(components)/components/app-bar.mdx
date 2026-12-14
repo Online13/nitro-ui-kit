@@ -10,8 +10,16 @@ description: The top bar of a screen, with a back button, a title and actions.
       data-markers="sides"
     >
       <div className="kit-touch-area kit-app-bar-demo">
-        <div className="kit-app-bar">
-          <span className="kit-icon-button" data-demo-press="1">
+        <div
+          className="kit-app-bar"
+          data-callout-part="1"
+          data-callout-container="root"
+        >
+          <span
+            className="kit-icon-button"
+            data-demo-press="1"
+            data-callout-part="2"
+          >
             <span className="kit-icon">
               <svg viewBox="0 0 24 24">
                 <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
@@ -21,7 +29,7 @@ description: The top bar of a screen, with a back button, a title and actions.
           <span className="kit-app-bar-title kit-type-heading" data-centered>
             Middlemarch
           </span>
-          <div className="kit-app-bar-action">
+          <div className="kit-app-bar-action" data-callout-part="4">
             <span className="kit-icon-button">
               <span className="kit-icon">
                 <svg viewBox="0 0 24 24">
@@ -32,7 +40,12 @@ description: The top bar of a screen, with a back button, a title and actions.
           </div>
         </div>
         <div className="kit-app-bar">
-          <span className="kit-app-bar-title kit-type-title">Library</span>
+          <span
+            className="kit-app-bar-title kit-type-title"
+            data-callout-part="3"
+          >
+            Library
+          </span>
           <div className="kit-app-bar-action">
             <span className="kit-icon-button" data-demo-press="2">
               <span className="kit-icon">
@@ -45,14 +58,17 @@ description: The top bar of a screen, with a back button, a title and actions.
         </div>
         <span className="kit-touch" aria-hidden />
       </div>
-      <span className="kit-callout" data-callout="1" data-side="start">
-        <span className="kit-callout-label">AppBarBackButton</span>
+      <span className="kit-callout" data-callout="1" data-side="end">
+        <span className="kit-callout-label">AppBar</span>
       </span>
-      <span className="kit-callout" data-callout="2" data-side="end">
-        <span className="kit-callout-label">AppBarAction</span>
+      <span className="kit-callout" data-callout="2" data-side="start">
+        <span className="kit-callout-label">AppBarBackButton</span>
       </span>
       <span className="kit-callout" data-callout="3" data-side="start">
         <span className="kit-callout-label">AppBarTitle</span>
+      </span>
+      <span className="kit-callout" data-callout="4" data-side="end">
+        <span className="kit-callout-label">AppBarAction</span>
       </span>
     </div>
   </div>
