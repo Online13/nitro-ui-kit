@@ -1,0 +1,245 @@
+---
+title: Slider
+description: Picks a number in a range by dragging a thumb along a rail.
+---
+
+<PhonePreview frame="none">
+  <div className="kit-body" data-align="center">
+    <div className="kit-touch-area kit-slider-demo">
+      <span className="kit-slider">
+        <span className="kit-slider-rail">
+          <span className="kit-slider-fill" />
+        </span>
+        <span className="kit-slider-thumb" />
+      </span>
+      <span className="kit-touch" aria-hidden="true" />
+    </div>
+  </div>
+</PhonePreview>
+
+The Slider is the control alone, without a label: a `Field` or the row around it gives the label, and the app shows the value where it needs it.
+
+The rail is `border`, and its part up to the thumb is `primary`. The thumb is an `onPrimary` circle with a `primary` ring, so it reads on the screen background in both schemes. In dark mode, `primary` is white and `onPrimary` is black: a black thumb with a white ring, on a white filled part.
+
+The Slider is controlled: it draws `value`, and a drag calls `onChange` each time the value changes, then `onChangeEnd` once with the last value when the finger lifts. The drag moves the value by the distance the finger travels along the rail, from where the thumb was: the thumb does not jump to the finger. A press on the rail does nothing. With `step`, the values are `min`, `min + step`, `min + 2 * step` and so on, up to `max`; without it, any value in the range.
+
+When `value` changes outside a drag, for example when the app resets it, the thumb and the filled part slide to it in `motion.press` seconds. During a drag they follow the finger, and the first render does not animate.
+
+The drag begins only when the finger moves more sideways than up or down. A drag that starts up or down is left to the scroll view around the Slider, so the screen scrolls.
+
+The area that takes the drag is `sizes.hitTarget` (44 points) high and as wide as its parent. The rail is `spacing.xs` (4 points) high, with round ends, and runs between the centers of the thumb at `min` and at `max`. The thumb is `sizes.icon` (24 points), with a `spacing.xxs` ring.
+
+Without `onChange`, the Slider only shows the value and takes no drag. `disabled` dims it to `opacity.disabled`, and it takes no drag either.
+
+## Installation
+
+```npm
+npx nitro-ui-kit add slider
+```
+
+## Usage
+
+```tsx
+import { Slider } from '../components/ui/slider';
+```
+
+Keep the value in a state and update it in `onChange`. Without `min` and `max`, the range is 0 to 1.
+
+```tsx
+const [volume, setVolume] = useState(0.5);
+
+<Slider value={volume} onChange={setVolume} />;
+```
+
+Set the range and the step for whole values:
+
+```tsx
+<Slider value={rating} onChange={setRating} min={1} max={5} step={1} />
+```
+
+Use `onChangeEnd` for work that should run once per drag, such as saving the value. `onChange` still updates the state during the drag, so the thumb follows the finger.
+
+```tsx
+<Slider
+  value={textSize}
+  onChange={setTextSize}
+  onChangeEnd={saveTextSize}
+  min={13}
+  max={28}
+  step={1}
+/>
+```
+
+## Use cases
+
+### Reader settings
+
+A `Field` gives each Slider a label, and its description shows the value during the drag. The setting is saved once, when the drag ends.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Display</span>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-field">
+      <span
+        className="kit-field-label kit-type-secondary"
+        data-text-color="primary"
+      >
+        Text size
+      </span>
+      <span className="kit-slider" style={{ '--kit-slider-value': 0.267 }}>
+        <span className="kit-slider-rail">
+          <span className="kit-slider-fill" />
+        </span>
+        <span className="kit-slider-thumb" />
+      </span>
+      <span
+        className="kit-field-description kit-type-caption"
+        data-text-color="secondary"
+      >
+        17 pt
+      </span>
+    </div>
+    <div className="kit-field">
+      <span
+        className="kit-field-label kit-type-secondary"
+        data-text-color="primary"
+      >
+        Brightness
+      </span>
+      <span className="kit-slider" style={{ '--kit-slider-value': 0.6 }}>
+        <span className="kit-slider-rail">
+          <span className="kit-slider-fill" />
+        </span>
+        <span className="kit-slider-thumb" />
+      </span>
+      <span
+        className="kit-field-description kit-type-caption"
+        data-text-color="secondary"
+      >
+        60%
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<Field>
+  <FieldLabel>Text size</FieldLabel>
+  <Slider
+    value={textSize}
+    onChange={setTextSize}
+    onChangeEnd={saveTextSize}
+    min={13}
+    max={28}
+    step={1}
+  />
+  <FieldDescription>{`${textSize} pt`}</FieldDescription>
+</Field>
+<Field>
+  <FieldLabel>Brightness</FieldLabel>
+  <Slider
+    value={brightness}
+    onChange={setBrightness}
+    onChangeEnd={saveBrightness}
+  />
+  <FieldDescription>{`${Math.round(brightness * 100)}%`}</FieldDescription>
+</Field>
+```
+
+### Filter with a limit
+
+A filter takes its limits in steps, so the values stay round: whole pages by fifty, whole stars.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Filters</span>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-field">
+      <span
+        className="kit-field-label kit-type-secondary"
+        data-text-color="primary"
+      >
+        Maximum length
+      </span>
+      <span className="kit-slider" style={{ '--kit-slider-value': 0.333 }}>
+        <span className="kit-slider-rail">
+          <span className="kit-slider-fill" />
+        </span>
+        <span className="kit-slider-thumb" />
+      </span>
+      <span
+        className="kit-field-description kit-type-caption"
+        data-text-color="secondary"
+      >
+        Up to 400 pages
+      </span>
+    </div>
+    <div className="kit-field">
+      <span
+        className="kit-field-label kit-type-secondary"
+        data-text-color="primary"
+      >
+        Minimum rating
+      </span>
+      <span className="kit-slider" style={{ '--kit-slider-value': 0.75 }}>
+        <span className="kit-slider-rail">
+          <span className="kit-slider-fill" />
+        </span>
+        <span className="kit-slider-thumb" />
+      </span>
+      <span
+        className="kit-field-description kit-type-caption"
+        data-text-color="secondary"
+      >
+        4 stars or more
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<Field>
+  <FieldLabel>Maximum length</FieldLabel>
+  <Slider
+    value={maxPages}
+    onChange={setMaxPages}
+    min={100}
+    max={1000}
+    step={50}
+  />
+  <FieldDescription>{`Up to ${maxPages} pages`}</FieldDescription>
+</Field>
+<Field>
+  <FieldLabel>Minimum rating</FieldLabel>
+  <Slider
+    value={minRating}
+    onChange={setMinRating}
+    min={1}
+    max={5}
+    step={1}
+  />
+  <FieldDescription>{`${minRating} stars or more`}</FieldDescription>
+</Field>
+```
+
+## Props
+
+| Prop          | Type                      | Default | Description                                                                                  |
+| ------------- | ------------------------- | ------- | -------------------------------------------------------------------------------------------- |
+| `value`       | `number`                  | None    | The value shown. Drawn between `min` and `max`.                                              |
+| `onChange`    | `(value: number) => void` | None    | Called during a drag, each time the value changes. Not set: the Slider only shows `value`.   |
+| `onChangeEnd` | `(value: number) => void` | None    | Called once when a drag ends, with the last value.                                           |
+| `min`         | `number`                  | `0`     | The value at the left end.                                                                   |
+| `max`         | `number`                  | `1`     | The value at the right end.                                                                  |
+| `step`        | `number`                  | None    | The values are `min`, `min + step`, `min + 2 * step`... up to `max`. Not set: any value.     |
+| `disabled`    | `boolean`                 | `false` | Dims the Slider to `opacity.disabled`, and it takes no drag.                                 |
+| `layout`      | `ViewProps['layout']`     | None    | Merged over the layout of the area that takes the drag: its keys win. `flex: 1` fills a row. |
+
+## Related
+
+- [Field](/docs/components/field)
+- [Switch](/docs/components/switch)
+- [SegmentedControl](/docs/components/segmented-control)
