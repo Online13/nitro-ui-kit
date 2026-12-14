@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { View } from 'nitro-ui-renderer';
+import { Button, ButtonText } from '../lib/ui/button';
 import {
   Field,
   FieldDescription,
@@ -11,7 +13,13 @@ import {
   type SegmentedControlOption,
 } from '../lib/ui/segmented-control';
 import { DemoScreen } from '../components/organisms/DemoScreen';
-import { Example } from '../components/molecules/Example';
+import { Playground } from '../components/organisms/Playground';
+import { Control } from '../components/molecules/Control';
+import { FlagChips } from '../components/molecules/FlagChips';
+import { Preview } from '../components/molecules/Preview';
+import { Section } from '../components/molecules/Section';
+import { spacing } from '../lib/theme/theme';
+import { toOptions } from '../utils/options';
 
 type Format = 'paper' | 'ebook' | 'audio';
 const formats: readonly SegmentedControlOption<Format>[] = [
@@ -20,145 +28,168 @@ const formats: readonly SegmentedControlOption<Format>[] = [
   { value: 'audio', label: 'Audio' },
 ];
 
-/** The Field fills the width of its example. */
-const fill = { alignItems: 'stretch' } as const;
+type Place = 'after' | 'before';
+const places: readonly SegmentedControlOption<Place>[] = [
+  { value: 'after', label: 'After the Input' },
+  { value: 'before', label: 'Before it' },
+];
 
-/** The Field screen: the label, the description and the error around a control, an empty part, and the layout prop. */
+const labelColors = toOptions(['primary', 'secondary'] as const);
+
+/** The Field screen: its parts around an Input, a form of three Fields, long texts, and the layout prop. */
 export function FieldScreen() {
-  const [name, setName] = useState('');
+  const [parts, setParts] = useState({
+    FieldLabel: true,
+    FieldDescription: true,
+    FieldError: true,
+  });
+  const [place, setPlace] = useState<Place>('after');
+  const [labelColor, setLabelColor] = useState<'primary' | 'secondary'>(
+    'primary',
+  );
   const [email, setEmail] = useState('not an email');
+  const [name, setName] = useState('');
   const [format, setFormat] = useState<Format>('paper');
   const [note, setNote] = useState('');
+  const [saved, setSaved] = useState<string>();
   const [title, setTitle] = useState('');
-  const [publisher, setPublisher] = useState('');
-  const [narrow, setNarrow] = useState('');
+  const [year, setYear] = useState('');
 
   const emailError = email.includes('@')
     ? undefined
     : 'Enter a valid email address.';
+  const description = parts.FieldDescription && (
+    <FieldDescription>Used to sign in.</FieldDescription>
+  );
 
   return (
     <DemoScreen
       title="Field"
       description="Label, help text and error message around a form control, built from parts. It passes nothing to the control."
     >
-      <Example
-        caption="FieldLabel, an Input, FieldDescription"
-        result={`Value: "${name}"`}
-        layout={fill}
-      >
-        <Field>
-          <FieldLabel>Name</FieldLabel>
-          <Input
-            placeholder="Jim Hawkins"
-            value={name}
-            onChangeText={setName}
-          />
-          <FieldDescription>Shown on your reviews.</FieldDescription>
-        </Field>
-      </Example>
-
-      <Example
-        caption="FieldError, with invalid on the Input: the email needs an @. Without a message, FieldError draws nothing."
+      <Playground
+        align="stretch"
         result={`Value: "${email}"`}
-        layout={fill}
+        controls={
+          <>
+            <Control label="Parts inside the Field">
+              <FlagChips flags={parts} onChange={setParts} />
+            </Control>
+            <Control label="FieldDescription is written">
+              <SegmentedControl
+                options={places}
+                value={place}
+                onChange={setPlace}
+              />
+            </Control>
+            <Control label="color of FieldLabel">
+              <SegmentedControl
+                options={labelColors}
+                value={labelColor}
+                onChange={setLabelColor}
+              />
+            </Control>
+          </>
+        }
       >
         <Field>
-          <FieldLabel>Email</FieldLabel>
+          {parts.FieldLabel && (
+            <FieldLabel color={labelColor}>Email</FieldLabel>
+          )}
+          {place === 'before' && description}
           <Input
             placeholder="you@example.com"
             value={email}
             onChangeText={setEmail}
             invalid={emailError !== undefined}
           />
-          <FieldError>{emailError}</FieldError>
+          {place === 'after' && description}
+          {/* Without a message, FieldError draws nothing. */}
+          {parts.FieldError && <FieldError>{emailError}</FieldError>}
         </Field>
-      </Example>
+      </Playground>
 
-      <Example
-        caption="Another control: a SegmentedControl"
-        result={`Selected: ${format}`}
-        layout={fill}
+      <Section
+        title="In a form"
+        description="Three Fields, each around another control, spacing.lg apart."
       >
-        <Field>
-          <FieldLabel>Format</FieldLabel>
-          <SegmentedControl
-            options={formats}
-            value={format}
-            onChange={setFormat}
-          />
-          <FieldDescription>The format you read most.</FieldDescription>
-        </Field>
-      </Example>
+        <Preview
+          result={
+            saved === undefined ? 'Nothing saved yet.' : `Saved: ${saved}.`
+          }
+        >
+          <View layout={{ gap: spacing.lg }}>
+            <Field>
+              <FieldLabel>Name</FieldLabel>
+              <Input
+                placeholder="Jim Hawkins"
+                value={name}
+                onChangeText={setName}
+              />
+              <FieldDescription>Shown on your reviews.</FieldDescription>
+            </Field>
+            <Field>
+              <FieldLabel>Format</FieldLabel>
+              <SegmentedControl
+                options={formats}
+                value={format}
+                onChange={setFormat}
+              />
+              <FieldDescription>The format you read most.</FieldDescription>
+            </Field>
+            <Field>
+              <FieldLabel>Note</FieldLabel>
+              <Input
+                variant="outline"
+                placeholder="A thought about the book"
+                value={note}
+                onChangeText={setNote}
+              />
+            </Field>
+            <Button onPress={() => setSaved(`"${name}", ${format}, "${note}"`)}>
+              <ButtonText>Save</ButtonText>
+            </Button>
+          </View>
+        </Preview>
+      </Section>
 
-      <Example
-        caption="The parts in another order: FieldLabel, FieldDescription, then the Input"
-        result={`Value: "${note}"`}
-        layout={fill}
-      >
-        <Field>
-          <FieldLabel>Note</FieldLabel>
-          <FieldDescription>Only you can read it.</FieldDescription>
-          <Input
-            variant="outline"
-            placeholder="A thought about the book"
-            value={note}
-            onChangeText={setNote}
-          />
-        </Field>
-      </Example>
-
-      <Example
-        caption="A long FieldLabel is cut on one line. FieldDescription and FieldError wrap."
-        result={`Value: "${title}"`}
-        layout={fill}
-      >
-        <Field>
-          <FieldLabel>
-            The title of the book as it is printed on the cover of your edition
-          </FieldLabel>
-          <Input
-            placeholder="Treasure Island"
-            value={title}
-            onChangeText={setTitle}
-            invalid
-          />
-          <FieldDescription>
-            Write the title as it is printed on the cover, with its subtitle
-            when it has one.
-          </FieldDescription>
-          <FieldError>
-            This message is long enough to take two lines, and it wraps like the
-            description above it.
-          </FieldError>
-        </Field>
-      </Example>
-
-      <Example
-        caption={'FieldLabel color="secondary": the default is primary'}
-        result={`Value: "${publisher}"`}
-        layout={fill}
-      >
-        <Field>
-          <FieldLabel color="secondary">Publisher</FieldLabel>
-          <Input
-            placeholder="Cassell and Company"
-            value={publisher}
-            onChangeText={setPublisher}
-          />
-        </Field>
-      </Example>
-
-      <Example
-        caption="layout: merged into the column layout, here width: 240"
-        result={`Value: "${narrow}"`}
-      >
-        <Field layout={{ width: 240 }}>
-          <FieldLabel>Year</FieldLabel>
-          <Input placeholder="1883" value={narrow} onChangeText={setNarrow} />
-          <FieldDescription>The year of the first edition.</FieldDescription>
-        </Field>
-      </Example>
+      <Section title="Edge cases">
+        <Control label="Long texts: FieldLabel is cut on one line, FieldDescription and FieldError wrap">
+          <Preview>
+            <Field>
+              <FieldLabel>
+                The title of the book as it is printed on the cover of your
+                edition
+              </FieldLabel>
+              <Input
+                placeholder="Treasure Island"
+                value={title}
+                onChangeText={setTitle}
+                invalid
+              />
+              <FieldDescription>
+                Write the title as it is printed on the cover, with its subtitle
+                when it has one.
+              </FieldDescription>
+              <FieldError>
+                This message is long enough to take two lines, and it wraps like
+                the description above it.
+              </FieldError>
+            </Field>
+          </Preview>
+        </Control>
+        <Control label="layout: merged into the column layout, here width: 240">
+          <Preview align="start">
+            <Field layout={{ width: 240 }}>
+              <FieldLabel>Year</FieldLabel>
+              <Input placeholder="1883" value={year} onChangeText={setYear} />
+              <FieldDescription>
+                The year of the first edition.
+              </FieldDescription>
+            </Field>
+          </Preview>
+        </Control>
+      </Section>
     </DemoScreen>
   );
 }

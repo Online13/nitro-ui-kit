@@ -1,7 +1,15 @@
 import { useState } from 'react';
+import type { ChipSize, ChipVariant } from '../lib/ui/chip';
 import { ChipGroup, type ChipOption } from '../lib/ui/chip-group';
+import { Field, FieldDescription, FieldLabel } from '../lib/ui/field';
+import { SegmentedControl } from '../lib/ui/segmented-control';
 import { DemoScreen } from '../components/organisms/DemoScreen';
-import { Example } from '../components/molecules/Example';
+import { Playground } from '../components/organisms/Playground';
+import { Control } from '../components/molecules/Control';
+import { FlagChips } from '../components/molecules/FlagChips';
+import { Preview } from '../components/molecules/Preview';
+import { Section } from '../components/molecules/Section';
+import { toOptions } from '../utils/options';
 
 type Genre = 'all' | 'fiction' | 'poetry' | 'history' | 'science' | 'travel';
 
@@ -22,62 +30,97 @@ const languages: readonly ChipOption<Language>[] = [
   { value: 'spanish', label: 'Spanish' },
 ];
 
+const variantOptions = toOptions<ChipVariant>(['outline', 'filled']);
+const sizeOptions = toOptions<ChipSize>(['normal', 'big']);
+
 /** The ChipGroup screen: a required choice, deselectable, and the variant and size of the chips. */
 export function ChipGroupScreen() {
-  const [genre, setGenre] = useState<Genre>('all');
-  const [filter, setFilter] = useState<Genre | null>(null);
+  const [genre, setGenre] = useState<Genre | null>('all');
+  const [variant, setVariant] = useState<ChipVariant>('outline');
+  const [size, setSize] = useState<ChipSize>('normal');
+  const [flags, setFlags] = useState({ deselectable: false });
   const [language, setLanguage] = useState<Language>('english');
-  const [big, setBig] = useState<Language | null>('french');
 
   return (
     <DemoScreen
       title="ChipGroup"
       description="Single-choice group of chips, in a wrapping row."
     >
-      <Example
-        caption="A value is always selected: pressing the selected chip does nothing"
-        result={`Selected: ${genre}`}
+      <Playground
+        align="stretch"
+        result={`Selected: ${genre ?? 'none (null)'}`}
+        controls={
+          <>
+            <Control label="variant: every chip of the group">
+              <SegmentedControl
+                options={variantOptions}
+                value={variant}
+                onChange={setVariant}
+              />
+            </Control>
+            <Control label="size">
+              <SegmentedControl
+                options={sizeOptions}
+                value={size}
+                onChange={setSize}
+              />
+            </Control>
+            <Control
+              label={
+                flags.deselectable
+                  ? 'Pressing the selected chip clears the choice'
+                  : 'A value is always selected: pressing the selected chip does nothing'
+              }
+            >
+              <FlagChips
+                flags={flags}
+                onChange={(next) => {
+                  setFlags(next);
+                  // A required choice has a value.
+                  if (!next.deselectable) setGenre((value) => value ?? 'all');
+                }}
+              />
+            </Control>
+          </>
+        }
       >
-        <ChipGroup options={genres} value={genre} onChange={setGenre} />
-      </Example>
+        {flags.deselectable ? (
+          <ChipGroup
+            options={genres}
+            value={genre}
+            onChange={setGenre}
+            variant={variant}
+            size={size}
+            deselectable
+          />
+        ) : (
+          <ChipGroup
+            options={genres}
+            value={genre ?? 'all'}
+            onChange={setGenre}
+            variant={variant}
+            size={size}
+          />
+        )}
+      </Playground>
 
-      <Example
-        caption="deselectable: pressing the selected chip clears the choice"
-        result={`Selected: ${filter ?? 'none (null)'}`}
+      <Section
+        title="In a form"
+        description="In a Field, with a label and a description."
       >
-        <ChipGroup
-          options={genres}
-          value={filter}
-          onChange={setFilter}
-          deselectable
-        />
-      </Example>
-
-      <Example
-        caption={'variant="filled": every chip of the group'}
-        result={`Selected: ${language}`}
-      >
-        <ChipGroup
-          options={languages}
-          value={language}
-          onChange={setLanguage}
-          variant="filled"
-        />
-      </Example>
-
-      <Example
-        caption={'size="big" variant="filled" deselectable'}
-        result={`Selected: ${big ?? 'none (null)'}`}
-      >
-        <ChipGroup
-          options={languages}
-          value={big}
-          onChange={setBig}
-          size="big"
-          variant="filled"
-          deselectable
-        />
-      </Example>
+        <Preview result={`Selected: ${language}`}>
+          <Field>
+            <FieldLabel>Language</FieldLabel>
+            <ChipGroup
+              options={languages}
+              value={language}
+              onChange={setLanguage}
+              variant="filled"
+            />
+            <FieldDescription>The language you read in.</FieldDescription>
+          </Field>
+        </Preview>
+      </Section>
     </DemoScreen>
   );
 }

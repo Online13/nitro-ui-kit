@@ -7,7 +7,7 @@ It has no data, no network and no feature of its own: only the components. For t
 ## What it shows
 
 - **Home** lists the components of [`packages/kit/registry.json`](../../packages/kit/registry.json), in the sections of the docs sidebar: Core, Typography, Actions, Forms, Display, Layout and Feedback.
-- **One screen per component** shows each variant, size and state its props allow (disabled, selected, error, loading), each with a caption that names the props. When a component reacts to a press, the line under it says what the press did.
+- **One screen per component** starts with a playground: the component in a frame, and under it the controls that set its props. Then titled sections show its states side by side, the component in context (a form, a list) and its edge cases. When a component reacts to a press, a line says what the press did.
 
 The app follows the color scheme of the system. To see the screens in dark, switch the device to dark mode.
 

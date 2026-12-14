@@ -9,19 +9,20 @@ import {
 } from '../lib/ui/item';
 import { Switch } from '../lib/ui/switch';
 import { DemoScreen } from '../components/organisms/DemoScreen';
-import { Example } from '../components/molecules/Example';
-import { Row } from '../components/atoms/Row';
-
-/** The ItemGroup fills the width of its example. */
-const fill = { alignItems: 'stretch' } as const;
+import { Playground } from '../components/organisms/Playground';
+import { Preview } from '../components/molecules/Preview';
+import { Section } from '../components/molecules/Section';
+import { Specimen } from '../components/molecules/Specimen';
+import { Result } from '../components/atoms/Result';
+import { Specimens } from '../components/atoms/Specimens';
 
 const onOff = (value: boolean) => (value ? 'on' : 'off');
 
-/** The Switch screen: on and off, without onChange, disabled, in an Item row, and the layout prop. */
+/** The Switch screen: on and off, without onChange, disabled, in Item rows, and the layout prop. */
 export function SwitchScreen() {
-  const [value, setValue] = useState(false);
-  const [second, setSecond] = useState(true);
-  const [disabled, setDisabled] = useState(true);
+  const [value, setValue] = useState(true);
+  const [interactive, setInteractive] = useState(true);
+  const [disabled, setDisabled] = useState(false);
   const [row, setRow] = useState(false);
   const [own, setOwn] = useState(true);
   const [end, setEnd] = useState(false);
@@ -31,80 +32,117 @@ export function SwitchScreen() {
       title="Switch"
       description="On and off control for one setting, without a label. The thumb slides and the track changes color when the value changes."
     >
-      <Example
-        caption="value and onChange: a press calls onChange with the other value"
-        result={`First: ${onOff(value)}. Second: ${onOff(second)}.`}
+      <Playground
+        result={`value: ${onOff(value)}`}
+        controls={
+          <ItemGroup>
+            <Item>
+              <ItemContent>
+                <ItemTitle>onChange</ItemTitle>
+                <ItemDescription>
+                  {interactive
+                    ? 'A press calls it with the other value'
+                    : 'Without it, the Switch only shows value'}
+                </ItemDescription>
+              </ItemContent>
+              <ItemActions>
+                <Switch value={interactive} onChange={setInteractive} />
+              </ItemActions>
+            </Item>
+            <Item>
+              <ItemContent>
+                <ItemTitle>disabled</ItemTitle>
+                <ItemDescription>Dimmed, and takes no press</ItemDescription>
+              </ItemContent>
+              <ItemActions>
+                <Switch value={disabled} onChange={setDisabled} />
+              </ItemActions>
+            </Item>
+          </ItemGroup>
+        }
       >
-        <Row>
-          <Switch value={value} onChange={setValue} />
-          <Switch value={second} onChange={setSecond} />
-        </Row>
-      </Example>
+        <Switch
+          value={value}
+          onChange={interactive ? setValue : undefined}
+          disabled={disabled}
+        />
+      </Playground>
 
-      <Example caption="No onChange: it only shows value, and takes no press">
-        <Row>
-          <Switch value={false} />
-          <Switch value />
-        </Row>
-      </Example>
+      <Section title="States">
+        <Preview>
+          <Specimens>
+            <Specimen label="off">
+              <Switch value={false} />
+            </Specimen>
+            <Specimen label="on">
+              <Switch value />
+            </Specimen>
+            <Specimen label="off, disabled">
+              <Switch value={false} disabled />
+            </Specimen>
+            <Specimen label="on, disabled">
+              <Switch value disabled />
+            </Specimen>
+          </Specimens>
+        </Preview>
+      </Section>
 
-      <Example
-        caption="disabled: dimmed, and takes no press"
-        result={`Second: ${onOff(disabled)}, it must not change.`}
-      >
-        <Row>
-          <Switch value={false} onChange={() => {}} disabled />
-          <Switch value={disabled} onChange={setDisabled} disabled />
-        </Row>
-      </Example>
-
-      <Example
-        caption="In an Item with onPress, a Switch without onChange: the whole row takes the press"
-        result={`Row: ${onOff(row)}`}
-        layout={fill}
+      <Section
+        title="In a list"
+        description="Either the row takes the press, or the Switch does."
       >
         <ItemGroup>
           <Item onPress={() => setRow((current) => !current)}>
             <ItemContent>
               <ItemTitle>Notifications</ItemTitle>
-              <ItemDescription>Press anywhere on the row</ItemDescription>
+              <ItemDescription>
+                Item with onPress: press anywhere
+              </ItemDescription>
             </ItemContent>
             <ItemActions>
               <Switch value={row} />
             </ItemActions>
           </Item>
-        </ItemGroup>
-      </Example>
-
-      <Example
-        caption="In an Item without onPress, a Switch with onChange: only the Switch takes the press"
-        result={`Switch: ${onOff(own)}`}
-        layout={fill}
-      >
-        <ItemGroup>
           <Item>
             <ItemContent>
               <ItemTitle>Reading reminders</ItemTitle>
-              <ItemDescription>Press the Switch</ItemDescription>
+              <ItemDescription>
+                Switch with onChange: press the Switch
+              </ItemDescription>
             </ItemContent>
             <ItemActions>
               <Switch value={own} onChange={setOwn} />
             </ItemActions>
           </Item>
+          <Item>
+            <ItemContent>
+              <ItemTitle>Wi-Fi only</ItemTitle>
+              <ItemDescription>
+                disabled: nothing takes the press
+              </ItemDescription>
+            </ItemContent>
+            <ItemActions>
+              <Switch value onChange={() => {}} disabled />
+            </ItemActions>
+          </Item>
         </ItemGroup>
-      </Example>
+        <Result>
+          {`Notifications: ${onOff(row)}. Reading reminders: ${onOff(own)}.`}
+        </Result>
+      </Section>
 
-      <Example
-        caption="layout: merged into the control layout, here alignSelf: 'flex-end'"
-        result={`Value: ${onOff(end)}`}
-        layout={fill}
+      <Section
+        title="Layout"
+        description="layout is merged into the control layout, here alignSelf: 'flex-end'."
       >
-        <Switch
-          value={end}
-          onChange={setEnd}
-          layout={{ alignSelf: 'flex-end' }}
-        />
-      </Example>
+        <Preview result={`Value: ${onOff(end)}`}>
+          <Switch
+            value={end}
+            onChange={setEnd}
+            layout={{ alignSelf: 'flex-end' }}
+          />
+        </Preview>
+      </Section>
     </DemoScreen>
   );
 }

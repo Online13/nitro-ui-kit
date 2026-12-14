@@ -25,11 +25,47 @@ The code follows the conventions of [Shelfmark](../example), in `apps/example`:
 | `src/routes`            | `route-names.ts` (one constant per route), `types.ts`, `Routes.tsx` (the root stack).           |
 | `src/screens`           | `HomeScreen.tsx`, and one `<Component>Screen.tsx` per component.                                |
 | `src/features/catalog`  | The list of Home: the sections and the components in them.                                      |
-| `src/components`        | Parts of the screens: `atoms/Row`, `atoms/Frame`, `molecules/Example`, `organisms/DemoScreen`.  |
+| `src/components`        | Parts of the screens, see [The parts of a screen](#the-parts-of-a-screen).                      |
 | `src/hooks/usePressLog` | What the last press of an example did, for its result line.                                     |
+| `src/utils`             | `toOptions`: the options of a `ChipGroup` or a `SegmentedControl` from a list of values.        |
 | `src/assets`            | Icons (an SF Symbol on iOS, a bundled SVG on Android) and images, with their `SOURCES.md`.      |
 
 Imports are relative. Every style value comes from the theme tokens (`spacing`, `radius`, `sizes`, `useTheme()`), never a written color.
+
+## The structure of a screen
+
+A component screen is a `DemoScreen` with the component name and one sentence, then:
+
+1. **A `Playground` first**, when the component has props to set: one instance of the component in a frame, and under the frame the `Control`s that set its props. The controls are kit components: a `ChipGroup` or a `SegmentedControl` for a prop with a few values, `FlagChips` for the props and the parts that are on or off. Its `result` says what the last press did, or the value. A component with nothing to set (Title, Text, Icon, Skeleton) has no playground.
+2. **`Section`s**, each with a title of one to three words (`States`, `Sizes`, `In a list`, `In a form`, `Edge cases`, `Layout`) and an optional one-line description. When a section has several cases, each one is a `Control` whose label says what it shows.
+
+In a section:
+
+- **The component is in a `Preview`**, the frame that separates it from the demo. A component that draws its own border, as an `ItemGroup`, needs no `Preview`: put a `Result` under it when a press changes something.
+- **Fixed states share one `Preview`**: a `Specimens` row of `Specimen`s, each with a label of a few words. Do not write one section per state.
+- **Show the component in context** where it helps: a form for Field, a settings list for Switch.
+- **A result line only where a press changes something** (`usePressLog`, or the selected value).
+- **Name the props as they are written**, in the labels and the descriptions: `variant="ghost"`, `onChange`, `layout`.
+
+Every prop, variant, size and state of the component is shown, in the playground or in a section.
+
+## The parts of a screen
+
+In `src/components`:
+
+| Part                   | Role                                                                                              |
+| ---------------------- | ------------------------------------------------------------------------------------------------- |
+| `organisms/DemoScreen` | The frame of a screen: the bar with the component name, the description, and the scroll view.     |
+| `organisms/Playground` | The first block of a screen: the component in a frame, then the controls of its props.            |
+| `molecules/Section`    | A title, an optional description, and the content of the section.                                 |
+| `molecules/Preview`    | The frame around a component, padded, with an optional result line under it. `flush`: no padding. |
+| `molecules/Control`    | A caption and, under it, a control of the playground or one case of a section.                    |
+| `molecules/FlagChips`  | Chips that turn props and parts on and off in a playground.                                       |
+| `molecules/Specimen`   | One fixed state: the component and a short label under it.                                        |
+| `atoms/Specimens`      | A row of `Specimen`s of the same width.                                                           |
+| `atoms/Result`         | The line that says what a press did, for a component that is in no `Preview`.                     |
+| `atoms/Frame`          | The bordered box of `Preview` and `Playground`.                                                   |
+| `atoms/Row`            | A row of components that wraps.                                                                   |
 
 ## Add the screen of a new component
 
@@ -37,7 +73,7 @@ When a component is added to `packages/kit/registry.json`:
 
 1. Copy it into the app with the CLI from source and the built registry, as the README says: `bun run registry:build`, serve `apps/docs/public`, and in `apps/demo` run `node ../../packages/registry/src/index.ts add --yes <item>` with `"registry"` of `nitro-ui-kit.config.json` set to the served URL. Put the public URL back after. Run `bun run format`.
 2. Add a route to `src/routes/route-names.ts`, under the section of the component in the docs sidebar (`apps/docs/content/docs/(components)/components/meta.json`).
-3. Write `src/screens/<Component>Screen.tsx`: a `DemoScreen` with the component name and one sentence, then one `Example` per variant, size and state the props allow, each with a `caption` that names the props as they are written. Read the component source first: show no prop it does not have. When the component reacts to a press, give the `Example` a `result` that says what the press did (`usePressLog`, or the selected value).
+3. Write `src/screens/<Component>Screen.tsx`, as [The structure of a screen](#the-structure-of-a-screen) says. Read the component source first: show no prop it does not have.
 4. Register the screen in `src/routes/Routes.tsx`, and add it to its section in `src/features/catalog/utils/catalog.ts`, in the order of the docs sidebar.
 5. Run `bun run typecheck` and `bun run format:check` from the repository root.
 6. Open the screen on iOS and on Android, in light and in dark, and press everything. The component is finished when this check is done on both platforms.

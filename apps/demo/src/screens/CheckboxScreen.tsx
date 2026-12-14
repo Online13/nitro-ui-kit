@@ -1,19 +1,23 @@
 import { useState } from 'react';
+import { View } from 'nitro-ui-renderer';
 import { Checkbox } from '../lib/ui/checkbox';
 import {
   Item,
+  ItemActions,
   ItemContent,
   ItemDescription,
   ItemGroup,
   ItemMedia,
   ItemTitle,
 } from '../lib/ui/item';
+import { Switch } from '../lib/ui/switch';
 import { DemoScreen } from '../components/organisms/DemoScreen';
-import { Example } from '../components/molecules/Example';
-import { Row } from '../components/atoms/Row';
-
-/** The ItemGroup fills the width of its example. */
-const fill = { alignItems: 'stretch' } as const;
+import { Playground } from '../components/organisms/Playground';
+import { Preview } from '../components/molecules/Preview';
+import { Section } from '../components/molecules/Section';
+import { Specimen } from '../components/molecules/Specimen';
+import { Result } from '../components/atoms/Result';
+import { Specimens } from '../components/atoms/Specimens';
 
 const genres = ['Adventure', 'Mystery', 'Poetry'] as const;
 type Genre = (typeof genres)[number];
@@ -22,11 +26,12 @@ const yesNo = (checked: boolean) => (checked ? 'checked' : 'unchecked');
 
 /** The Checkbox screen: checked and unchecked, without onChange, invalid, disabled, in Item rows, and the layout prop. */
 export function CheckboxScreen() {
-  const [checked, setChecked] = useState(false);
-  const [second, setSecond] = useState(true);
-  const [terms, setTerms] = useState(false);
-  const [disabled, setDisabled] = useState(true);
+  const [checked, setChecked] = useState(true);
+  const [interactive, setInteractive] = useState(true);
+  const [invalid, setInvalid] = useState(false);
+  const [disabled, setDisabled] = useState(false);
   const [chosen, setChosen] = useState<readonly Genre[]>(['Mystery']);
+  const [terms, setTerms] = useState(false);
   const [end, setEnd] = useState(false);
 
   const toggle = (genre: Genre) =>
@@ -41,49 +46,92 @@ export function CheckboxScreen() {
       title="Checkbox"
       description="Box to check, for a yes or no choice or several choices in a list. The box alone: the row around it gives the label."
     >
-      <Example
-        caption="checked and onChange: a press calls onChange with the other value"
-        result={`First: ${yesNo(checked)}. Second: ${yesNo(second)}.`}
+      <Playground
+        result={`checked: ${checked}`}
+        controls={
+          <ItemGroup>
+            <Item>
+              <ItemContent>
+                <ItemTitle>onChange</ItemTitle>
+                <ItemDescription>
+                  {interactive
+                    ? 'A press calls it with the other value'
+                    : 'Without it, the Checkbox only shows checked'}
+                </ItemDescription>
+              </ItemContent>
+              <ItemActions>
+                <Switch value={interactive} onChange={setInteractive} />
+              </ItemActions>
+            </Item>
+            <Item>
+              <ItemContent>
+                <ItemTitle>invalid</ItemTitle>
+                <ItemDescription>
+                  A destructive border while unchecked
+                </ItemDescription>
+              </ItemContent>
+              <ItemActions>
+                <Switch value={invalid} onChange={setInvalid} />
+              </ItemActions>
+            </Item>
+            <Item>
+              <ItemContent>
+                <ItemTitle>disabled</ItemTitle>
+                <ItemDescription>Dimmed, and takes no press</ItemDescription>
+              </ItemContent>
+              <ItemActions>
+                <Switch value={disabled} onChange={setDisabled} />
+              </ItemActions>
+            </Item>
+          </ItemGroup>
+        }
       >
-        <Row>
-          <Checkbox checked={checked} onChange={setChecked} />
-          <Checkbox checked={second} onChange={setSecond} />
-        </Row>
-      </Example>
+        <Checkbox
+          checked={checked}
+          onChange={interactive ? setChecked : undefined}
+          invalid={invalid}
+          disabled={disabled}
+        />
+      </Playground>
 
-      <Example caption="No onChange: it only shows checked, and takes no press">
-        <Row>
-          <Checkbox checked={false} />
-          <Checkbox checked />
-        </Row>
-      </Example>
-
-      <Example
-        caption="invalid: a destructive border while unchecked, here until the box is checked. A checked box has no border."
-        result={`Terms: ${yesNo(terms)}`}
+      <Section
+        title="States"
+        description="A checked box has no border, invalid or not."
       >
-        <Row>
-          <Checkbox checked={terms} onChange={setTerms} invalid={!terms} />
-          <Checkbox checked={false} invalid />
-          <Checkbox checked invalid />
-        </Row>
-      </Example>
+        <Preview>
+          <Specimens>
+            <Specimen label="unchecked">
+              <Checkbox checked={false} />
+            </Specimen>
+            <Specimen label="checked">
+              <Checkbox checked />
+            </Specimen>
+            <Specimen label="invalid">
+              <Checkbox checked={false} invalid />
+            </Specimen>
+            <Specimen label="checked, invalid">
+              <Checkbox checked invalid />
+            </Specimen>
+          </Specimens>
+          <Specimens>
+            <Specimen label="disabled">
+              <Checkbox checked={false} disabled />
+            </Specimen>
+            <Specimen label="checked, disabled">
+              <Checkbox checked disabled />
+            </Specimen>
+            <Specimen label="invalid, disabled">
+              <Checkbox checked={false} invalid disabled />
+            </Specimen>
+            {/* An empty place, so the three boxes are under the first three. */}
+            <View layout={{ flex: 1 }} />
+          </Specimens>
+        </Preview>
+      </Section>
 
-      <Example
-        caption="disabled: dimmed, and takes no press"
-        result={`Second: ${yesNo(disabled)}, it must not change.`}
-      >
-        <Row>
-          <Checkbox checked={false} onChange={() => {}} disabled />
-          <Checkbox checked={disabled} onChange={setDisabled} disabled />
-          <Checkbox checked={false} invalid disabled />
-        </Row>
-      </Example>
-
-      <Example
-        caption="In Items with onPress, Checkboxes without onChange: the whole row takes the press"
-        result={`Chosen: ${chosen.length === 0 ? 'none' : genres.filter((genre) => chosen.includes(genre)).join(', ')}`}
-        layout={fill}
+      <Section
+        title="In a list"
+        description="Items with onPress, Checkboxes without onChange: the whole row takes the press."
       >
         <ItemGroup>
           {genres.map((genre) => (
@@ -93,24 +141,45 @@ export function CheckboxScreen() {
               </ItemMedia>
               <ItemContent>
                 <ItemTitle>{genre}</ItemTitle>
-                <ItemDescription>Press anywhere on the row</ItemDescription>
               </ItemContent>
             </Item>
           ))}
         </ItemGroup>
-      </Example>
+        <Result>
+          {`Chosen: ${chosen.length === 0 ? 'none' : genres.filter((genre) => chosen.includes(genre)).join(', ')}`}
+        </Result>
+      </Section>
 
-      <Example
-        caption="layout: merged into the control layout, here alignSelf: 'flex-end'"
-        result={`Value: ${yesNo(end)}`}
-        layout={fill}
+      <Section
+        title="Required"
+        description="invalid until the box is checked. Here the Checkbox has onChange: only the box takes the press."
       >
-        <Checkbox
-          checked={end}
-          onChange={setEnd}
-          layout={{ alignSelf: 'flex-end' }}
-        />
-      </Example>
+        <ItemGroup>
+          <Item>
+            <ItemMedia>
+              <Checkbox checked={terms} onChange={setTerms} invalid={!terms} />
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>I accept the terms</ItemTitle>
+              <ItemDescription>Press the box</ItemDescription>
+            </ItemContent>
+          </Item>
+        </ItemGroup>
+        <Result>{`Terms: ${yesNo(terms)}`}</Result>
+      </Section>
+
+      <Section
+        title="Layout"
+        description="layout is merged into the control layout, here alignSelf: 'flex-end'."
+      >
+        <Preview result={`Value: ${yesNo(end)}`}>
+          <Checkbox
+            checked={end}
+            onChange={setEnd}
+            layout={{ alignSelf: 'flex-end' }}
+          />
+        </Preview>
+      </Section>
     </DemoScreen>
   );
 }

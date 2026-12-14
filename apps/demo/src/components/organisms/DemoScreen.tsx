@@ -16,13 +16,13 @@ export interface DemoScreenProps {
   title: string;
   /** One sentence under the bar: what the component is for. */
   description: string;
-  /** The `Example`s of the component. */
+  /** A `Playground` when the component has props to set, then the `Section`s. */
   children: ReactNode;
 }
 
 /**
  * The frame of a component screen: a bar with a back button and the component name, then the
- * description and the examples in a scroll view.
+ * description, the playground and the sections in a scroll view.
  */
 export function DemoScreen({ title, description, children }: DemoScreenProps) {
   const theme = useTheme();

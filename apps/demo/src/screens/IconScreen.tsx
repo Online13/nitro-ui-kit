@@ -1,10 +1,15 @@
 import { Platform } from 'nitro-ui-core';
 import { Icon } from '../lib/ui/icon';
 import { DemoScreen } from '../components/organisms/DemoScreen';
-import { Example } from '../components/molecules/Example';
-import { Row } from '../components/atoms/Row';
+import { Preview } from '../components/molecules/Preview';
+import { Section } from '../components/molecules/Section';
+import { Specimen } from '../components/molecules/Specimen';
+import { Specimens } from '../components/atoms/Specimens';
 import { icons, svgIcons } from '../assets/icons';
 import { useTheme } from '../lib/theme/theme';
+
+/** The label of an icon of `icons`: an SF Symbol on iOS, a bundled SVG on Android. */
+const platformSource = Platform.OS === 'ios' ? 'SF Symbol' : 'SVG';
 
 /** The Icon screen: its sizes, its color, and the two kinds of source. */
 export function IconScreen() {
@@ -14,38 +19,72 @@ export function IconScreen() {
       title="Icon"
       description="Icon from an image, or an SF Symbol on iOS. Every visible pixel takes the color."
     >
-      <Example caption="size: 16, 24 (the default, sizes.icon), 32, 48">
-        <Row>
-          <Icon source={icons.star} size={16} />
-          <Icon source={icons.star} />
-          <Icon source={icons.star} size={32} />
-          <Icon source={icons.star} size={48} />
-        </Row>
-      </Example>
+      <Section title="Sizes" description="size, in points. 24 is the default.">
+        <Preview>
+          <Specimens>
+            <Specimen label="16">
+              <Icon source={icons.star} size={16} />
+            </Specimen>
+            <Specimen label="24">
+              <Icon source={icons.star} />
+            </Specimen>
+            <Specimen label="32">
+              <Icon source={icons.star} size={32} />
+            </Specimen>
+            <Specimen label="48">
+              <Icon source={icons.star} size={48} />
+            </Specimen>
+          </Specimens>
+        </Preview>
+      </Section>
 
-      <Example caption="color: theme text (the default), accent, destructive, onMuted">
-        <Row>
-          <Icon source={icons.heartFilled} />
-          <Icon source={icons.heartFilled} color={theme.accent} />
-          <Icon source={icons.heartFilled} color={theme.destructive} />
-          <Icon source={icons.heartFilled} color={theme.onMuted} />
-        </Row>
-      </Example>
+      <Section
+        title="Colors"
+        description="color takes any color of the theme. The text color is the default."
+      >
+        <Preview>
+          <Specimens>
+            <Specimen label="text">
+              <Icon source={icons.heartFilled} />
+            </Specimen>
+            <Specimen label="accent">
+              <Icon source={icons.heartFilled} color={theme.accent} />
+            </Specimen>
+            <Specimen label="destructive">
+              <Icon source={icons.heartFilled} color={theme.destructive} />
+            </Specimen>
+            <Specimen label="onMuted">
+              <Icon source={icons.heartFilled} color={theme.onMuted} />
+            </Specimen>
+          </Specimens>
+        </Preview>
+      </Section>
 
-      <Example
-        caption={
+      <Section
+        title="Source"
+        description={
           Platform.OS === 'ios'
-            ? 'source: an SF Symbol, then a bundled SVG'
-            : 'source: a bundled SVG (SF Symbols exist on iOS only)'
+            ? 'An SF Symbol, then the same icon as a bundled SVG.'
+            : 'A bundled SVG. SF Symbols exist on iOS only.'
         }
       >
-        <Row>
-          <Icon source={icons.heart} size={32} />
-          <Icon source={svgIcons.heart} size={32} />
-          <Icon source={icons.star} size={32} />
-          <Icon source={svgIcons.star} size={32} />
-        </Row>
-      </Example>
+        <Preview>
+          <Specimens>
+            <Specimen label={platformSource}>
+              <Icon source={icons.heart} size={32} />
+            </Specimen>
+            <Specimen label="SVG">
+              <Icon source={svgIcons.heart} size={32} />
+            </Specimen>
+            <Specimen label={platformSource}>
+              <Icon source={icons.star} size={32} />
+            </Specimen>
+            <Specimen label="SVG">
+              <Icon source={svgIcons.star} size={32} />
+            </Specimen>
+          </Specimens>
+        </Preview>
+      </Section>
     </DemoScreen>
   );
 }
