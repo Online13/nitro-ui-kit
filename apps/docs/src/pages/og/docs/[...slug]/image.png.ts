@@ -1,7 +1,6 @@
 import type { APIRoute, GetStaticPaths, InferGetStaticPropsType } from 'astro';
-import { generateOGImage } from 'fumadocs-ui/og/takumi';
+import { renderOgImage } from '@/lib/og';
 import { source } from '@/lib/source';
-import { appName } from '@/lib/shared';
 
 export const prerender = true;
 
@@ -14,11 +13,4 @@ export const getStaticPaths = (() => {
 
 export const GET: APIRoute<InferGetStaticPropsType<typeof getStaticPaths>> = ({
   props: { page },
-}) => {
-  return generateOGImage({
-    title: page.data.title,
-    description: page.data.description,
-    site: appName,
-    format: 'webp',
-  });
-};
+}) => renderOgImage(page.data);

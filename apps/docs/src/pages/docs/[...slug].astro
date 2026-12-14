@@ -1,9 +1,10 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import Layout from '@/layouts/Layout.astro';
+import { findPath } from 'fumadocs-core/page-tree';
 import { Docs } from '@/components/docs';
 import { source } from '@/lib/source';
-import { getPageImageUrl, gitConfig, githubUrl } from '@/lib/shared';
+import { appName, getPageImageUrl, gitConfig, githubUrl } from '@/lib/shared';
 
 export const prerender = true;
 
@@ -19,12 +20,30 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { page } = Astro.props;
 const { body: Content, toc } = await page.data.load();
 const pageTree = await source.serializePageTree(source.getPageTree());
+
+// The site, the section of the sidebar the page is in, then the page. The link of a section is
+// its first page; that page is its section, so it is not listed twice.
+const breadcrumbs = [{ name: appName, path: '/' }];
+const treePath =
+  findPath(
+    source.getPageTree().children,
+    (node) => node.type === 'page' && node.url === page.url,
+  ) ?? [];
+for (const node of treePath) {
+  if (node.type !== 'folder' || typeof node.name !== 'string') continue;
+  const first = node.index ?? node.children.find((it) => it.type === 'page');
+  if (first) breadcrumbs.push({ name: node.name, path: first.url });
+}
+if (breadcrumbs.at(-1)?.path !== page.url)
+  breadcrumbs.push({ name: page.data.title, path: page.url });
 ---
 
 <Layout
   title={page.data.title}
   description={page.data.description}
   image={getPageImageUrl(page).url}
+  type="article"
+  breadcrumbs={breadcrumbs}
 >
   <Docs
     client:load

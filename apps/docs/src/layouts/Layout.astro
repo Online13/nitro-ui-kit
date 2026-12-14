@@ -2,17 +2,14 @@
 import { ClientRouter } from 'astro:transitions';
 import { Font } from 'astro:assets';
 import OverlayTuner from '@/components/overlay-tuner.astro';
+import Seo from '@/components/seo.astro';
+import type { PageSeo } from '@/lib/seo';
 import darkPicture from '@/assets/home-dark.webp?url';
 import lightPicture from '@/assets/home-light.webp?url';
 import '@/styles/global.css';
 
-interface Props {
-  title: string;
-  description?: string;
-  image?: string;
-}
-
-const { title, description, image } = Astro.props;
+// The SEO tags are written by Seo, from these props: see src/lib/seo.ts.
+type Props = PageSeo;
 ---
 
 <html lang="en" transition:animate="none">
@@ -20,9 +17,7 @@ const { title, description, image } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title}</title>
-    {description && <meta name="description" content={description} />}
-    {image && <meta property="og:image" content={image} />}
+    <Seo {...Astro.props} />
     <Font cssVariable="--ff-body" preload />
     <Font cssVariable="--ff-mono" />
     <ClientRouter />
