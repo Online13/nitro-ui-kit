@@ -1,0 +1,261 @@
+---
+title: Textarea
+description: Text field of several lines that grows with its text, with a placeholder and an error message. No label.
+---
+
+<PhonePreview frame="none">
+  <div className="kit-body" data-align="center">
+    <div
+      className="kit-touch-area kit-input kit-textarea kit-textarea-demo"
+      data-min-rows="2"
+    >
+      <div className="kit-input-field">
+        <span className="kit-textarea-demo-placeholder" data-placeholder>
+          What did you think of it?
+        </span>
+        <span className="kit-textarea-demo-line">
+          Finished it on the train home.
+        </span>
+        <span className="kit-textarea-demo-line">
+          The storm chapter is the best
+        </span>
+        <span className="kit-textarea-demo-line">
+          part, and the ending stays with
+        </span>
+        <span className="kit-textarea-demo-line">you for days.</span>
+      </div>
+      <span className="kit-touch" aria-hidden />
+    </div>
+  </div>
+</PhonePreview>
+
+## Installation
+
+```npm
+npx nitro-ui-kit add textarea
+```
+
+Also copies: `text`, `base-text`.
+
+## Usage
+
+```tsx
+import { Textarea } from '../components/ui/textarea';
+```
+
+The app owns the text, as with [Input](/docs/components/input): it passes `value` and updates it in `onChangeText`. The field takes line breaks.
+
+```tsx
+import { useState } from 'react';
+import { Textarea } from '../components/ui/textarea';
+
+export function NoteField() {
+  const [note, setNote] = useState('');
+  return (
+    <Textarea
+      value={note}
+      onChangeText={setNote}
+      placeholder="What did you think of it?"
+    />
+  );
+}
+```
+
+The field starts at `minRows` lines (3 by default) and grows with its text. With `maxRows`, it stops growing at that many lines and the text scrolls inside. Without `maxRows`, it grows with no limit and never scrolls. The same value for both gives a fixed height.
+
+```tsx
+// Starts at 2 lines, grows to 6, then scrolls.
+<Textarea minRows={2} maxRows={6} value={note} onChangeText={setNote} />
+
+// Always 4 lines high.
+<Textarea minRows={4} maxRows={4} value={note} onChangeText={setNote} />
+```
+
+A line is about 20 points high: NitroUI `TextInput` has no font prop, so the field text is the platform default at 17 points, and the height of a number of lines is a constant of the component, one for iOS and one for Android. On Android the text follows the system font size and the constant does not: with a larger system font, a field of 3 lines shows fewer.
+
+The field has `spacing.md` of padding on every side, inside the native field: the text scrolls under it. The text and placeholder colors are the platform defaults.
+
+`variant`, `error` and `invalid` work as in `Input`. A non-empty `error` shows the message under the field and gives the field a `destructive` border. `invalid` gives the field the `destructive` border alone, with no message: for a field whose message is written elsewhere, as in a [Field](/docs/components/field).
+
+| `variant` | Fill      | Border without an error       |
+| --------- | --------- | ----------------------------- |
+| `filled`  | `muted`   | `sizes.hairline`, in `muted`  |
+| `outline` | `surface` | `sizes.hairline`, in `border` |
+
+The corners are those of an `Input`: `radius.control(48)`, with the `continuous` curve, 12 in the kit theme. The field has no focused look: NitroUI `TextInput` has no focus event.
+
+`ref` gives a `TextareaHandle`, with `focus()` and `blur()`, the same handle as the `InputHandle` of `Input`.
+
+```tsx
+const note = useRef<TextareaHandle>(null);
+
+<Textarea ref={note} value={text} onChangeText={setText} />
+<Button onPress={() => note.current?.focus()}>
+  <ButtonText>Add a note</ButtonText>
+</Button>
+```
+
+## Use cases
+
+### Note in a form
+
+In a `Field`, the label and the help text go around the field. A `FieldDescription` can count the characters, and `invalid` with a `FieldError` says when there are too many.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+    <span className="kit-app-bar-title kit-type-heading">Review</span>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-stack" data-gap="xs">
+      <span className="kit-field-label kit-type-secondary">Note</span>
+      <div
+        className="kit-input kit-textarea"
+        data-variant="outline"
+        data-min-rows="4"
+      >
+        <div className="kit-input-field">
+          <p>
+            A slow start, but the storm chapter is worth it. The ending stays
+            with you for days.
+          </p>
+        </div>
+      </div>
+      <span
+        className="kit-field-description kit-type-caption"
+        data-text-color="secondary"
+      >
+        92 / 140. Only you can see it.
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+const LIMIT = 140;
+
+export function NoteField() {
+  const [note, setNote] = useState('');
+  const tooLong = note.length > LIMIT;
+  return (
+    <Field>
+      <FieldLabel>Note</FieldLabel>
+      <Textarea
+        variant="outline"
+        minRows={4}
+        maxRows={8}
+        value={note}
+        onChangeText={setNote}
+        invalid={tooLong}
+      />
+      <FieldDescription>{`${note.length} / ${LIMIT}. Only you can see it.`}</FieldDescription>
+      <FieldError>
+        {tooLong ? `${note.length - LIMIT} characters too many.` : undefined}
+      </FieldError>
+    </Field>
+  );
+}
+```
+
+### Message with an error
+
+The screen checks the text and passes the message to `error`: it shows under the field, and the border turns `destructive`.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+    <span className="kit-app-bar-title kit-type-heading">Report a problem</span>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-input kit-textarea" data-error>
+      <div className="kit-input-field">
+        <p>The cover is wrong.</p>
+      </div>
+      <span className="kit-input-error kit-type-caption">
+        Write at least 30 characters.
+      </span>
+    </div>
+    <span className="kit-button" data-disabled>
+      <span>Send</span>
+    </span>
+  </div>
+</PhonePreview>
+
+```tsx
+export function ReportForm({ onSend }: { onSend: (text: string) => void }) {
+  const [text, setText] = useState('');
+  const tooShort = text.length > 0 && text.length < 30;
+  return (
+    <View layout={{ gap: spacing.lg }}>
+      <Textarea
+        value={text}
+        onChangeText={setText}
+        placeholder="What is wrong?"
+        error={tooShort ? 'Write at least 30 characters.' : undefined}
+      />
+      <Button disabled={text.length < 30} onPress={() => onSend(text)}>
+        <ButtonText>Send</ButtonText>
+      </Button>
+    </View>
+  );
+}
+```
+
+### Fixed height
+
+With `minRows` and `maxRows` set to the same value, the field keeps its height and the text scrolls inside: for a form where nothing else should move.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Message</span>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-input kit-textarea" data-max-rows="3">
+      <div className="kit-input-field">
+        <p>
+          Hello Ada, I have finished Moby-Dick and I can lend it to you next
+          week. The storm chapter alone is worth it. Tell me when you want to
+          meet, and bring the book you told me about.
+        </p>
+      </div>
+    </div>
+    <span className="kit-button">
+      <span>Send</span>
+    </span>
+  </div>
+</PhonePreview>
+
+```tsx
+<Textarea minRows={3} maxRows={3} value={message} onChangeText={setMessage} />
+```
+
+## Props
+
+| Prop           | Type                     | Default    | Description                                                                                                              |
+| -------------- | ------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `value`        | `string`                 | Required   | The text. The field shows it.                                                                                            |
+| `onChangeText` | `(text: string) => void` | Required   | Called with the new text on each edit.                                                                                   |
+| `placeholder`  | `string`                 | None       | Shown while the field is empty.                                                                                          |
+| `error`        | `string`                 | None       | Shown under the field, and switches the field to its error look. An empty string shows nothing.                          |
+| `invalid`      | `boolean`                | `false`    | The error look with no message.                                                                                          |
+| `variant`      | `'filled' \| 'outline'`  | `'filled'` | The look of the field. See the table above.                                                                              |
+| `minRows`      | `number`                 | `3`        | Lines the field shows when it is empty or short.                                                                         |
+| `maxRows`      | `number`                 | None       | Lines after which the field stops growing and its text scrolls. Below `minRows`, it is `minRows`. None: no limit.        |
+| `ref`          | `Ref<TextareaHandle>`    | None       | `focus()` gives the focus to the field and opens the keyboard. `blur()` takes it away. The same handle as `InputHandle`. |
+
+## Related
+
+- [Input](/docs/components/input): a field of one line.
+- [Field](/docs/components/field): a label, help text and an error around the field.

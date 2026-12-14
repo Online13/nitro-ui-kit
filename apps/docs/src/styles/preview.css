@@ -4752,6 +4752,273 @@
   padding-block: var(--kit-spacing-md);
 }
 
+/* ---------- Textarea ---------- */
+
+/*
+ * The field, then the error message under it, with the classes of Input: on `kit-textarea`,
+ * `data-variant="outline"` for the outline look and `data-error` for the error look. The text is
+ * one `p` per paragraph, which wraps. `--kit-textarea-line` is the native line height, about 20
+ * points (the `LINE_HEIGHT_IOS` and `LINE_HEIGHT_ANDROID` constants of the component).
+ *
+ * `data-min-rows` and `data-max-rows` set the height: at least `minRows` lines (3 by default),
+ * and at most `maxRows` lines, past which the text is cut, as the field scrolls. Each is the lines
+ * and `spacing.md` of padding above and below them, in the `sizes.hairline` border.
+ */
+.kit-textarea {
+  --kit-textarea-line: 20px;
+  --kit-textarea-min-rows: 3;
+  --kit-textarea-max-rows: 1000;
+}
+.kit-textarea[data-min-rows='2'] {
+  --kit-textarea-min-rows: 2;
+}
+.kit-textarea[data-min-rows='4'] {
+  --kit-textarea-min-rows: 4;
+}
+.kit-textarea[data-max-rows='3'] {
+  --kit-textarea-max-rows: 3;
+}
+.kit-textarea[data-max-rows='4'] {
+  --kit-textarea-max-rows: 4;
+}
+
+.kit-textarea .kit-input-field {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  height: auto;
+  min-height: calc(
+    var(--kit-textarea-min-rows) * var(--kit-textarea-line) +
+      var(--kit-spacing-md) * 2 + var(--kit-size-hairline) * 2
+  );
+  max-height: calc(
+    var(--kit-textarea-max-rows) * var(--kit-textarea-line) +
+      var(--kit-spacing-md) * 2 + var(--kit-size-hairline) * 2
+  );
+  padding: var(--kit-spacing-md);
+  overflow: hidden;
+  font-size: var(--kit-type-body-size);
+  line-height: var(--kit-textarea-line);
+}
+
+.kit-textarea .kit-input-field > p {
+  margin: 0;
+}
+
+/*
+ * Top preview of the Textarea page: a field of `minRows={2}`. A `kit-touch` taps the field,
+ * then four lines are typed, one every 0.8 seconds, each written from left to right in 0.6. The
+ * field grows from the third line. It has no focus look and no transition: the height follows
+ * the text at once.
+ *
+ * The loop lasts 8 seconds. In seconds: the indicator fades in (0.4 to 0.8), glides onto the
+ * field (to 1.5), touches it (1.5 to 1.8) and leaves (to 2.6). The lines show from 2.8, 3.6, 4.4
+ * and 5.2. At 7.2 the field is back to its empty state, with the placeholder.
+ */
+.kit-textarea-demo {
+  --kit-textarea-demo-loop: 8s;
+  /* Indicator points, from the box: right of it, and on the field of two lines. */
+  --kit-textarea-demo-aside: calc(100% + 40px);
+  --kit-textarea-demo-field: calc(
+    var(--kit-textarea-line) + var(--kit-spacing-md) + var(--kit-size-hairline)
+  );
+  width: 320px;
+}
+
+.kit-textarea-demo-placeholder,
+.kit-textarea-demo-line {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.kit-textarea-demo-placeholder {
+  height: var(--kit-textarea-line);
+  animation: kit-textarea-demo-placeholder var(--kit-textarea-demo-loop)
+    step-end infinite;
+}
+
+.kit-textarea-demo-line {
+  height: 0;
+}
+.kit-textarea-demo-line:nth-of-type(2) {
+  animation: kit-textarea-demo-line-1 var(--kit-textarea-demo-loop) infinite;
+}
+.kit-textarea-demo-line:nth-of-type(3) {
+  animation: kit-textarea-demo-line-2 var(--kit-textarea-demo-loop) infinite;
+}
+.kit-textarea-demo-line:nth-of-type(4) {
+  animation: kit-textarea-demo-line-3 var(--kit-textarea-demo-loop) infinite;
+}
+.kit-textarea-demo-line:nth-of-type(5) {
+  animation: kit-textarea-demo-line-4 var(--kit-textarea-demo-loop) infinite;
+}
+
+.kit-textarea-demo > .kit-touch {
+  animation:
+    kit-textarea-demo-touch var(--kit-textarea-demo-loop) infinite,
+    kit-textarea-demo-touch-press var(--kit-textarea-demo-loop) infinite;
+}
+
+@keyframes kit-textarea-demo-placeholder {
+  0% {
+    height: var(--kit-textarea-line);
+  }
+  35% {
+    height: 0;
+  }
+  90%,
+  100% {
+    height: var(--kit-textarea-line);
+  }
+}
+
+@keyframes kit-textarea-demo-line-1 {
+  0% {
+    height: 0;
+    clip-path: inset(0 100% 0 0);
+    animation-timing-function: step-end;
+  }
+  35% {
+    height: var(--kit-textarea-line);
+    clip-path: inset(0 100% 0 0);
+    animation-timing-function: linear;
+  }
+  42.5% {
+    height: var(--kit-textarea-line);
+    clip-path: inset(0 0 0 0);
+    animation-timing-function: step-end;
+  }
+  90%,
+  100% {
+    height: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes kit-textarea-demo-line-2 {
+  0% {
+    height: 0;
+    clip-path: inset(0 100% 0 0);
+    animation-timing-function: step-end;
+  }
+  45% {
+    height: var(--kit-textarea-line);
+    clip-path: inset(0 100% 0 0);
+    animation-timing-function: linear;
+  }
+  52.5% {
+    height: var(--kit-textarea-line);
+    clip-path: inset(0 0 0 0);
+    animation-timing-function: step-end;
+  }
+  90%,
+  100% {
+    height: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes kit-textarea-demo-line-3 {
+  0% {
+    height: 0;
+    clip-path: inset(0 100% 0 0);
+    animation-timing-function: step-end;
+  }
+  55% {
+    height: var(--kit-textarea-line);
+    clip-path: inset(0 100% 0 0);
+    animation-timing-function: linear;
+  }
+  62.5% {
+    height: var(--kit-textarea-line);
+    clip-path: inset(0 0 0 0);
+    animation-timing-function: step-end;
+  }
+  90%,
+  100% {
+    height: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes kit-textarea-demo-line-4 {
+  0% {
+    height: 0;
+    clip-path: inset(0 100% 0 0);
+    animation-timing-function: step-end;
+  }
+  65% {
+    height: var(--kit-textarea-line);
+    clip-path: inset(0 100% 0 0);
+    animation-timing-function: linear;
+  }
+  72.5% {
+    height: var(--kit-textarea-line);
+    clip-path: inset(0 0 0 0);
+    animation-timing-function: step-end;
+  }
+  90%,
+  100% {
+    height: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes kit-textarea-demo-touch {
+  0%,
+  5% {
+    left: var(--kit-textarea-demo-aside);
+    top: calc(var(--kit-textarea-demo-field) + 16px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    left: var(--kit-textarea-demo-aside);
+    top: calc(var(--kit-textarea-demo-field) + 16px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  18.75%,
+  22.5% {
+    left: 35%;
+    top: var(--kit-textarea-demo-field);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  32.5%,
+  100% {
+    left: calc(35% + 10px);
+    top: calc(var(--kit-textarea-demo-field) + 14px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-textarea-demo-touch-press {
+  0%,
+  18.75% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  20.625%,
+  22.5% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  24.375%,
+  100% {
+    scale: 1;
+  }
+}
+
+/* The idle state: the empty field, with the placeholder. */
+@media (prefers-reduced-motion: reduce) {
+  .kit-textarea-demo-placeholder,
+  .kit-textarea-demo-line {
+    animation: none;
+  }
+}
+
 /* ---------- Tabs ---------- */
 
 /*

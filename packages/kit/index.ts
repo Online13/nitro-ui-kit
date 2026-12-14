@@ -24,6 +24,7 @@ export * from './components/field';
 export * from './components/switch';
 export * from './components/checkbox';
 export * from './components/radio';
-export * from './components/divider';
 export * from './components/spinner';
+export * from './components/divider';
+export * from './components/textarea';
 export * from './components/tabs';

@@ -16,6 +16,7 @@ export const routes = {
   CHIP: 'Chip',
   // Forms
   INPUT: 'Input',
+  TEXTAREA: 'Textarea',
   CHIP_GROUP: 'ChipGroup',
   SEGMENTED_CONTROL: 'SegmentedControl',
   FIELD: 'Field',
