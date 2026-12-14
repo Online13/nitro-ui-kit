@@ -1,10 +1,10 @@
 import { Button, ButtonText } from '../../../lib/ui/button';
 import {
-  EmptyState,
-  EmptyStateActions,
-  EmptyStateDescription,
-  EmptyStateTitle,
-} from '../../../lib/ui/empty-state';
+  StateView,
+  StateViewActions,
+  StateViewDescription,
+  StateViewTitle,
+} from '../../../lib/ui/state-view';
 import { spacing } from '../../../lib/theme/theme';
 
 /** What the bibliography shows instead of its rows. */
@@ -23,33 +23,33 @@ export interface WorksMessageProps {
  */
 export function WorksMessage({ data, onRetry }: WorksMessageProps) {
   return (
-    <EmptyState layout={{ flex: 0, paddingVertical: spacing.xl }}>
+    <StateView layout={{ flex: 0, paddingVertical: spacing.xl }}>
       {data.kind === 'empty' ? (
         <>
-          <EmptyStateTitle>No works yet</EmptyStateTitle>
-          <EmptyStateDescription>
+          <StateViewTitle>No works yet</StateViewTitle>
+          <StateViewDescription>
             The catalog links no work to this author.
-          </EmptyStateDescription>
+          </StateViewDescription>
         </>
       ) : (
         <>
-          <EmptyStateTitle>Couldn't load the works</EmptyStateTitle>
-          <EmptyStateDescription>
+          <StateViewTitle>Couldn't load the works</StateViewTitle>
+          <StateViewDescription>
             {data.unreachable
               ? "Open Library can't be reached right now."
               : 'Something went wrong on Open Library.'}
-          </EmptyStateDescription>
-          <EmptyStateActions>
+          </StateViewDescription>
+          <StateViewActions>
             <Button
               onPress={onRetry}
               layout={{ paddingHorizontal: spacing.xl }}
             >
               <ButtonText>Try again</ButtonText>
             </Button>
-          </EmptyStateActions>
+          </StateViewActions>
         </>
       )}
-    </EmptyState>
+    </StateView>
   );
 }
 
@@ -60,17 +60,17 @@ export interface AuthorNotFoundProps {
 /** The profile answered 404: the author is not in the catalog. Not a network error. */
 export function AuthorNotFound({ onBack }: AuthorNotFoundProps) {
   return (
-    <EmptyState>
-      <EmptyStateTitle>Author not found</EmptyStateTitle>
-      <EmptyStateDescription>
+    <StateView>
+      <StateViewTitle>Author not found</StateViewTitle>
+      <StateViewDescription>
         This author isn't in the Open Library catalog.
-      </EmptyStateDescription>
-      <EmptyStateActions>
+      </StateViewDescription>
+      <StateViewActions>
         <Button onPress={onBack} layout={{ paddingHorizontal: spacing.xl }}>
           <ButtonText>Go back</ButtonText>
         </Button>
-      </EmptyStateActions>
-    </EmptyState>
+      </StateViewActions>
+    </StateView>
   );
 }
 
@@ -84,16 +84,16 @@ export interface AuthorLoadErrorProps {
  */
 export function AuthorLoadError({ onRetry }: AuthorLoadErrorProps) {
   return (
-    <EmptyState>
-      <EmptyStateTitle>Couldn't load this author</EmptyStateTitle>
-      <EmptyStateDescription>
+    <StateView>
+      <StateViewTitle>Couldn't load this author</StateViewTitle>
+      <StateViewDescription>
         Something went wrong on Open Library. Try again in a moment.
-      </EmptyStateDescription>
-      <EmptyStateActions>
+      </StateViewDescription>
+      <StateViewActions>
         <Button onPress={onRetry} layout={{ paddingHorizontal: spacing.xl }}>
           <ButtonText>Try again</ButtonText>
         </Button>
-      </EmptyStateActions>
-    </EmptyState>
+      </StateViewActions>
+    </StateView>
   );
 }

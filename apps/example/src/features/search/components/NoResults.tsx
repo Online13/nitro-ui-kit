@@ -1,11 +1,11 @@
 import { Button, ButtonText } from '../../../lib/ui/button';
 import {
-  EmptyState,
-  EmptyStateActions,
-  EmptyStateDescription,
-  EmptyStateMedia,
-  EmptyStateTitle,
-} from '../../../lib/ui/empty-state';
+  StateView,
+  StateViewActions,
+  StateViewDescription,
+  StateViewMedia,
+  StateViewTitle,
+} from '../../../lib/ui/state-view';
 import { spacing } from '../../../lib/theme/theme';
 import { EmptyShelfIllustration } from './EmptyShelfIllustration';
 import {
@@ -64,13 +64,13 @@ export function NoResults({
     return filter === undefined ? [] : [{ ...action, without: filter.without }];
   });
   return (
-    <EmptyState>
-      <EmptyStateMedia>
+    <StateView>
+      <StateViewMedia>
         <EmptyShelfIllustration />
-      </EmptyStateMedia>
-      <EmptyStateTitle>No books found</EmptyStateTitle>
-      <EmptyStateDescription>{message(text, filters)}</EmptyStateDescription>
-      <EmptyStateActions>
+      </StateViewMedia>
+      <StateViewTitle>No books found</StateViewTitle>
+      <StateViewDescription>{message(text, filters)}</StateViewDescription>
+      <StateViewActions>
         {actions.map((action) => (
           <Button
             key={action.key}
@@ -83,7 +83,7 @@ export function NoResults({
         <Button variant="link" color="accent" onPress={onBrowseGenres}>
           <ButtonText>Browse genres</ButtonText>
         </Button>
-      </EmptyStateActions>
-    </EmptyState>
+      </StateViewActions>
+    </StateView>
   );
 }

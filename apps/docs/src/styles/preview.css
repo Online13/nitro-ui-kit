@@ -3517,16 +3517,16 @@
   );
 }
 
-/* ---------- EmptyState ---------- */
+/* ---------- StateView ---------- */
 
 /*
- * `EmptyState` and its parts: a centered column that fills the free height, with a horizontal
+ * `StateView` and its parts: a centered column that fills the free height, with a horizontal
  * padding of `spacing.xl`. Each part sets its own spacing: `spacing.xxl` under the media,
  * `spacing.sm` above the description, `spacing.xl` above the actions. The title is a
  * `kit-type-heading`, the description a `kit-type-secondary` in the `secondary` color. The
  * media holds a `kit-icon`, the actions hold `kit-button`s, each of its own width.
  */
-.kit-empty-state {
+.kit-state-view {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -3536,18 +3536,18 @@
   text-align: center;
 }
 
-.kit-empty-state-media {
+.kit-state-view-media {
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: var(--kit-spacing-xxl);
 }
 
-.kit-empty-state-description {
+.kit-state-view-description {
   margin-top: var(--kit-spacing-sm);
 }
 
-.kit-empty-state-actions {
+.kit-state-view-actions {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3555,83 +3555,83 @@
   margin-top: var(--kit-spacing-xl);
 }
 
-/* Top preview of the EmptyState page: the block alone, 320 wide. */
-.kit-empty-state-demo {
+/* Top preview of the StateView page: the block alone, 320 wide. */
+.kit-state-view-demo {
   width: 320px;
 }
 
 /*
- * Callouts of the top preview. `EmptyState`, the block, is named on the end edge of its dashed
- * outline, level with its top. Its parts are named on the start side. The block centers its parts, so the start
- * of a text part, and of the actions, depends on its width: it is read with anchor positioning,
- * and the callout ends a `spacing.xs` before the text, or on the edge of the first button. The
- * description is read from its text, in an inline `span`: in the 320 wide block, its first line
- * is the longest, so the start of the text is the start of the first line. The
- * heights are read from the box, down to the description: the 48 point icon (twice
+ * Callouts of the top preview. `StateView`, the root, is named on the end edge of its dashed
+ * outline, level with its top. Its parts are named on the start side. `StateView` centers its
+ * parts, so the start of a text part, and of the actions, depends on its width: it is read with
+ * anchor positioning, and the callout ends a `spacing.xs` before the text, or on the edge of the
+ * first button. The description is read from its text, in an inline `span`: in the 320 wide
+ * preview, its first line is the longest, so the start of the text is the start of the first
+ * line. The heights are read from the box, down to the description: the 48 point icon (twice
  * `sizes.icon`), the `spacing.xxl` under the media, the title line, the `spacing.sm` above the
  * description, then its first line. The actions follow a description of any number of lines:
  * their height is read with anchor positioning too. The icon is named on its start edge, half its
  * size before the middle. Where anchor positioning is not supported, the callouts are hidden.
  */
-.kit-empty-state-callouts .kit-empty-state > .kit-type-heading {
-  anchor-name: --kit-empty-state-callouts-title;
+.kit-state-view-callouts .kit-state-view > .kit-type-heading {
+  anchor-name: --kit-state-view-callouts-title;
 }
 /* The text of the description, an inline box: its start is the start of its longest line. */
-.kit-empty-state-callouts .kit-empty-state-description > span {
-  anchor-name: --kit-empty-state-callouts-description;
+.kit-state-view-callouts .kit-state-view-description > span {
+  anchor-name: --kit-state-view-callouts-description;
 }
-.kit-empty-state-callouts .kit-empty-state-actions {
-  anchor-name: --kit-empty-state-callouts-actions;
+.kit-state-view-callouts .kit-state-view-actions {
+  anchor-name: --kit-state-view-callouts-actions;
 }
 
-.kit-empty-state-callouts {
-  --kit-empty-state-callouts-title: calc(
+.kit-state-view-callouts {
+  --kit-state-view-callouts-title: calc(
     var(--kit-size-icon) * 2 + var(--kit-spacing-xxl)
   );
 }
 
-.kit-empty-state-callouts > [data-callout='1'] {
+.kit-state-view-callouts > [data-callout='1'] {
   --kit-callout-x: calc(100% + var(--kit-spacing-sm));
   --kit-callout-y: 0px;
 }
 
-.kit-empty-state-callouts > [data-callout='2'] {
+.kit-state-view-callouts > [data-callout='2'] {
   --kit-callout-x: calc(50% - var(--kit-size-icon));
   --kit-callout-y: var(--kit-size-icon);
 }
 
-.kit-empty-state-callouts > [data-callout='3'] {
+.kit-state-view-callouts > [data-callout='3'] {
   --kit-callout-y: calc(
-    var(--kit-empty-state-callouts-title) + var(--kit-type-heading-line) / 2
+    var(--kit-state-view-callouts-title) + var(--kit-type-heading-line) / 2
   );
   width: auto;
   right: calc(
-    anchor(--kit-empty-state-callouts-title left) + var(--kit-spacing-xs)
+    anchor(--kit-state-view-callouts-title left) + var(--kit-spacing-xs)
   );
 }
 
-.kit-empty-state-callouts > [data-callout='4'] {
+.kit-state-view-callouts > [data-callout='4'] {
   --kit-callout-y: calc(
-    var(--kit-empty-state-callouts-title) + var(--kit-type-heading-line) +
+    var(--kit-state-view-callouts-title) + var(--kit-type-heading-line) +
       var(--kit-spacing-sm) + var(--kit-type-secondary-line) / 2
   );
   width: auto;
   right: calc(
-    anchor(--kit-empty-state-callouts-description left) + var(--kit-spacing-xs)
+    anchor(--kit-state-view-callouts-description left) + var(--kit-spacing-xs)
   );
 }
 
-.kit-empty-state-callouts > [data-callout='5'] {
+.kit-state-view-callouts > [data-callout='5'] {
   --kit-callout-y: calc(
-    anchor(--kit-empty-state-callouts-actions top) +
-      var(--kit-size-hit-target) / 2
+    anchor(--kit-state-view-callouts-actions top) + var(--kit-size-hit-target) /
+      2
   );
   width: auto;
-  right: anchor(--kit-empty-state-callouts-actions left);
+  right: anchor(--kit-state-view-callouts-actions left);
 }
 
-@supports not (anchor-name: --kit-empty-state-callouts-title) {
-  .kit-empty-state-callouts > .kit-callout:not([data-callout='1']) {
+@supports not (anchor-name: --kit-state-view-callouts-title) {
+  .kit-state-view-callouts > .kit-callout:not([data-callout='1']) {
     display: none;
   }
 }
