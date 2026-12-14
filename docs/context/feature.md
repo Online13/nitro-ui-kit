@@ -4,7 +4,7 @@
 
 - Registry item format and schema validation (see [Registry format](registry.md#registry-format)).
 - Build step that turns `packages/kit/registry.json` into built items in `apps/docs/public/r/`.
-- `init`: write `nitro-ui-kit.config.json` in the app (registry URL, target folders). See [Config file](registry.md#config-file).
+- `init`: write `nitro-ui-kit.config.json` in the app (registry URL, target folders). See [Config file](registry.md#config-file). It ends with a block of instructions for coding agents in `AGENTS.md`. See [CLI usage](registry.md#cli-usage).
 - `add <name>`: copy an item and its item dependencies from the default registry. See [How `add` works](registry.md#how-add-works).
 - `add <url>`: copy an item from a third-party registry.
 
