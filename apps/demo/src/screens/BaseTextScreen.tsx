@@ -52,6 +52,7 @@ export function BaseTextScreen() {
     { color: 'onAccent', background: theme.accent },
     { color: 'onPrimary', background: theme.primary },
     { color: 'inverse', background: theme.text },
+    { color: 'destructive' },
   ];
 
   return (

@@ -4,18 +4,22 @@ import { AvatarScreen } from '../screens/AvatarScreen';
 import { BaseTextScreen } from '../screens/BaseTextScreen';
 import { ButtonScreen } from '../screens/ButtonScreen';
 import { CardScreen } from '../screens/CardScreen';
+import { CheckboxScreen } from '../screens/CheckboxScreen';
 import { ChipGroupScreen } from '../screens/ChipGroupScreen';
 import { ChipScreen } from '../screens/ChipScreen';
 import { EmptyStateScreen } from '../screens/EmptyStateScreen';
+import { FieldScreen } from '../screens/FieldScreen';
 import { HomeScreen } from '../screens/HomeScreen';
 import { IconButtonScreen } from '../screens/IconButtonScreen';
 import { IconScreen } from '../screens/IconScreen';
 import { InputScreen } from '../screens/InputScreen';
 import { ItemScreen } from '../screens/ItemScreen';
 import { PressableScreen } from '../screens/PressableScreen';
+import { RadioScreen } from '../screens/RadioScreen';
 import { SectionHeaderScreen } from '../screens/SectionHeaderScreen';
 import { SegmentedControlScreen } from '../screens/SegmentedControlScreen';
 import { SkeletonScreen } from '../screens/SkeletonScreen';
+import { SwitchScreen } from '../screens/SwitchScreen';
 import { TextScreen } from '../screens/TextScreen';
 import { TitleScreen } from '../screens/TitleScreen';
 import type { RootRoutes } from './types';
@@ -50,6 +54,10 @@ export function Routes() {
           name={routes.SEGMENTED_CONTROL}
           component={SegmentedControlScreen}
         />
+        <Stack.Screen name={routes.FIELD} component={FieldScreen} />
+        <Stack.Screen name={routes.SWITCH} component={SwitchScreen} />
+        <Stack.Screen name={routes.CHECKBOX} component={CheckboxScreen} />
+        <Stack.Screen name={routes.RADIO} component={RadioScreen} />
         {/* Display */}
         <Stack.Screen name={routes.ICON} component={IconScreen} />
         <Stack.Screen name={routes.AVATAR} component={AvatarScreen} />

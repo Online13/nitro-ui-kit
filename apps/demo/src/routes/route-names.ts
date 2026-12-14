@@ -18,6 +18,10 @@ export const routes = {
   INPUT: 'Input',
   CHIP_GROUP: 'ChipGroup',
   SEGMENTED_CONTROL: 'SegmentedControl',
+  FIELD: 'Field',
+  SWITCH: 'Switch',
+  CHECKBOX: 'Checkbox',
+  RADIO: 'Radio',
   // Display
   ICON: 'Icon',
   AVATAR: 'Avatar',

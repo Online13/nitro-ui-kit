@@ -12,13 +12,15 @@ import { useTheme } from '../lib/theme/theme';
 /** The Input fills the width of its example. */
 const fill = { alignItems: 'stretch' } as const;
 
-/** The Input screen: both variants, the error message, the leading slot, a press-only field and the ref. */
+/** The Input screen: both variants, the error message, invalid, the leading slot, a press-only field and the ref. */
 export function InputScreen() {
   const theme = useTheme();
   const [filled, setFilled] = useState('');
   const [outline, setOutline] = useState('');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('not an email');
+  const [invalid, setInvalid] = useState('');
+  const [invalidOutline, setInvalidOutline] = useState('');
   const [search, setSearch] = useState('');
   const [focused, setFocused] = useState('');
   const field = useRef<InputHandle>(null);
@@ -77,6 +79,25 @@ export function InputScreen() {
           value={email}
           onChangeText={setEmail}
           error={emailError}
+        />
+      </Example>
+
+      <Example
+        caption="invalid: the error look with no message, for a message written elsewhere, as in a FieldError"
+        layout={fill}
+      >
+        <Input
+          placeholder="Name"
+          value={invalid}
+          onChangeText={setInvalid}
+          invalid
+        />
+        <Input
+          variant="outline"
+          placeholder="Email"
+          value={invalidOutline}
+          onChangeText={setInvalidOutline}
+          invalid
         />
       </Example>
 
