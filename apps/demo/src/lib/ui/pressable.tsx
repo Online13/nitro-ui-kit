@@ -107,10 +107,10 @@ export function Pressable({
   // A layout effect re-renders before paint, so the view gets the recognizers before it shows.
   const [recognizers, setRecognizers] = useState<Recognizers>([]);
   useLayoutEffect(() => {
-    const press = createPressRecognizers(handlers);
+    const press = PressRecognizerFactory.create(handlers);
     setRecognizers(press.recognizers);
-    giveUp.current = press.giveUp;
-    return press.dispose;
+    giveUp.current = () => press.giveUp();
+    return () => press.dispose();
   }, []);
 
   useLayoutEffect(() => {
@@ -140,6 +140,9 @@ interface PressHandlers {
   outer?: OuterPress;
 }
 
+/** The ref that holds the latest props. The classes read `current` at the time of the press. */
+type HandlersRef = { current: PressHandlers };
+
 /**
  * The pressed look of one `Pressable`, and the call of `onPress` after it.
  *
@@ -147,95 +150,197 @@ interface PressHandlers {
  * (`motion.press` seconds from press-in), goes back (`motion.press` seconds), and `onPress` is
  * called. A cancelled press goes back at once and calls nothing.
  */
-function createPressFeedback(handlers: { current: PressHandlers }) {
+class PressFeedback {
+  /** The next step of a press that ended: the release of the look, then `onPress`. */
+  private pending: { timer: number; run: () => void } | undefined;
   /**
    * The view that shows the pressed look, when the look started, and the opacity of the view
    * before it. `opacity` is undefined when the press does not change the opacity.
    */
-  let pressed: { view: ViewSpec; opacity?: number; at: number } | undefined;
+  private pressed: { view: ViewSpec; opacity?: number; at: number } | undefined;
   /**
    * The opacity that the last release animates back to. While that animation plays, the view
    * reports a lower opacity, so a new press reads this value instead.
    */
-  let released: { opacity: number; at: number } | undefined;
-  /** The next step of a press that ended: the release of the look, then `onPress`. */
-  let pending:
-    { timer: ReturnType<typeof setTimeout>; run: () => void } | undefined;
+  private released: { opacity: number; at: number } | undefined;
 
-  const after = (seconds: number, run: () => void) => {
+  public constructor(private handlers: HandlersRef) {
+    this.pending = undefined;
+    this.pressed = undefined;
+    this.released = undefined;
+  }
+
+  public get isPressed() {
+    return this.pressed !== undefined;
+  }
+
+  private after(seconds: number, run: () => void) {
     const timer = setTimeout(() => {
-      pending = undefined;
+      this.pending = undefined;
       run();
     }, seconds * 1000);
-    pending = { timer, run };
-  };
-  /** Runs the steps left of the last press now, so a new press never drops an `onPress`. */
-  const flush = () => {
-    while (pending !== undefined) {
-      const { timer, run } = pending;
+    this.pending = { timer, run };
+  }
+
+  private flush() {
+    while (this.pending !== undefined) {
+      const { timer, run } = this.pending;
       clearTimeout(timer);
-      pending = undefined;
+      this.pending = undefined;
       run();
     }
-  };
+  }
 
-  return {
-    isPressed: () => pressed !== undefined,
-    pressIn(view: ViewSpec) {
-      flush();
-      if (pressed !== undefined) return;
-      const { pressScale, pressOpacity, onPressedChange } = handlers.current;
-      const now = Date.now();
-      const releasing =
-        released !== undefined && now - released.at < motion.press * 1000;
-      const opacity =
-        pressOpacity === 1
-          ? undefined
-          : releasing
-            ? released?.opacity
-            : view.opacity;
-      pressed = { view, opacity, at: now };
-      animateLook(
-        view,
-        pressScale,
-        opacity === undefined ? undefined : opacity * pressOpacity,
-      );
-      onPressedChange?.(true);
-    },
-    /** `completed`: the finger lifted without having moved, so `onPress` follows. */
-    pressOut(completed: boolean) {
-      if (pressed === undefined) return;
-      const { view, opacity, at } = pressed;
-      pressed = undefined;
-      const release = () => {
-        animateLook(view, 1, opacity);
-        released =
-          opacity === undefined ? undefined : { opacity, at: Date.now() };
-        handlers.current.onPressedChange?.(false);
-        if (completed) after(motion.press, () => handlers.current.onPress?.());
-      };
-      const remaining = motion.press - (Date.now() - at) / 1000;
-      if (completed && remaining > 0) after(remaining, release);
-      else release();
-    },
-    /** Drops the steps left: the view is unmounted. */
-    dispose() {
-      if (pending !== undefined) clearTimeout(pending.timer);
-      pending = undefined;
-      pressed = undefined;
-    },
-  };
+  /** Animates the view to a scale and, when given, to an opacity. */
+  private animateLook(view: ViewSpec, scale: number, opacity?: number) {
+    view
+      .animate(motion.press, AnimationCurve.EaseOut, () => {
+        view.setScale(scale, scale, scale);
+        if (opacity !== undefined) view.opacity = opacity;
+      })
+      .startAnimation();
+  }
+
+  public pressIn(view: ViewSpec) {
+    this.flush();
+    if (this.pressed !== undefined) return;
+    const { pressScale, pressOpacity, onPressedChange } = this.handlers.current;
+    const now = Date.now();
+    const releasing =
+      this.released !== undefined &&
+      now - this.released.at < motion.press * 1000;
+    const opacity =
+      pressOpacity === 1
+        ? undefined
+        : releasing
+          ? this.released?.opacity
+          : view.opacity;
+    this.pressed = { view, opacity, at: now };
+    this.animateLook(
+      view,
+      pressScale,
+      opacity === undefined ? undefined : opacity * pressOpacity,
+    );
+    onPressedChange?.(true);
+  }
+
+  /** `completed`: the finger lifted without having moved, so `onPress` follows. */
+  public pressOut(completed: boolean) {
+    if (this.pressed === undefined) return;
+    const { view, opacity, at } = this.pressed;
+    this.pressed = undefined;
+    const release = () => {
+      this.animateLook(view, 1, opacity);
+      this.released =
+        opacity === undefined ? undefined : { opacity, at: Date.now() };
+      this.handlers.current.onPressedChange?.(false);
+      if (completed)
+        this.after(motion.press, () => this.handlers.current.onPress?.());
+    };
+    const remaining = motion.press - (Date.now() - at) / 1000;
+    if (completed && remaining > 0) this.after(remaining, release);
+    else release();
+  }
+
+  /** Drops the steps left: the view is unmounted. */
+  public dispose() {
+    if (this.pending !== undefined) clearTimeout(this.pending.timer);
+    this.pending = undefined;
+    this.pressed = undefined;
+  }
 }
 
 /**
- * The recognizers of a press, and the function that disposes them.
- *
+ * Detects the presses of one `Pressable` and reports them to its `PressFeedback`. Each platform
+ * has its own class, because the gesture recognizers do not behave the same on both.
+ */
+abstract class PressRecognizer {
+  public feedback: PressFeedback;
+  public abstract dispose(): void;
+  public abstract giveUp(): void;
+  public abstract get recognizers(): Recognizers;
+
+  public constructor(handlers: HandlersRef) {
+    this.feedback = new PressFeedback(handlers);
+  }
+}
+
+/**
  * Android: one long press with no minimum duration. It reports `Began` on touch down, then
  * `Ended` or `Cancelled`. A tap recognizer only reports the end, so it cannot show press-in
- * feedback. A view with recognizers also observes the touches of its children, and nothing makes
- * one recognizer win over another: on one touch, the recognizer of a `Pressable` begins, then
- * the one of a `Pressable` inside it. So the inner one tells the outer one to give up the press.
+ * feedback.
  *
+ * A view with recognizers also observes the touches of its children, and nothing makes one
+ * recognizer win over another: on one touch, the recognizer of a `Pressable` begins, then the one
+ * of a `Pressable` inside it. So the inner one tells the outer one to give up the press.
+ */
+class AndroidPressRecognizer extends PressRecognizer {
+  /** A `Pressable` inside this one took the press of the current touch. */
+  private givenUp: boolean;
+  /**
+   * The pressed look of a touch that just went down, not shown yet. It waits for the end of the
+   * touch event, when every `Pressable` inside has had the touch: a look that starts and is
+   * released in the same event runs two animations at once, and the view can stay pressed.
+   */
+  private waiting: number | undefined;
+  private press: LongPressGestureRecognizer;
+
+  public constructor(private handlers: HandlersRef) {
+    super(handlers);
+    this.givenUp = false;
+    this.waiting = undefined;
+    this.press = new LongPressGestureRecognizer();
+    this.press.minimumPressDuration = 0;
+
+    this.setup();
+  }
+
+  public setup() {
+    this.press.onLongPress = ({ state }, view) => {
+      if (state === GestureRecognizerState.Began) {
+        this.givenUp = false;
+        this.handlers.current.outer?.giveUp();
+        this.dropWaiting();
+        this.waiting = setTimeout(() => {
+          this.waiting = undefined;
+          this.feedback.pressIn(view);
+        }, 0);
+      } else if (this.givenUp) return;
+      else if (state === GestureRecognizerState.Ended) {
+        // The press ended in the event that began it: the look still shows before `onPress`.
+        if (this.dropWaiting()) this.feedback.pressIn(view);
+        this.feedback.pressOut(true);
+      } else if (state === GestureRecognizerState.Cancelled) {
+        if (!this.dropWaiting()) this.feedback.pressOut(false);
+      }
+    };
+  }
+
+  private dropWaiting(): boolean {
+    if (this.waiting === undefined) return false;
+    clearTimeout(this.waiting);
+    this.waiting = undefined;
+    return true;
+  }
+
+  public giveUp() {
+    this.givenUp = true;
+    if (!this.dropWaiting()) this.feedback.pressOut(false);
+    this.handlers.current.outer?.giveUp();
+  }
+
+  public get recognizers() {
+    return [this.press];
+  }
+
+  public dispose() {
+    this.dropWaiting();
+    this.feedback.dispose();
+    this.press.dispose();
+  }
+}
+
+/**
  * iOS: a recognizer that has begun keeps the touch, and the scroll view around the view can no
  * longer scroll. So no recognizer begins while the finger is down:
  *
@@ -246,114 +351,69 @@ function createPressFeedback(handlers: { current: PressHandlers }) {
  * - Nothing reports that the tap failed. While the look shows, a timer checks that the tap still
  *   follows a finger, and releases the look when it does not.
  */
-function createPressRecognizers(handlers: { current: PressHandlers }): {
-  recognizers: Recognizers;
-  /** Android: see `OuterPress`. Does nothing on iOS. */
-  giveUp: () => void;
-  dispose: () => void;
-} {
-  const feedback = createPressFeedback(handlers);
+class IOSPressRecognizer extends PressRecognizer {
+  private tap: TapGestureRecognizer;
+  private hold: LongPressGestureRecognizer;
 
-  if (Platform.OS !== 'ios') {
-    const press = new LongPressGestureRecognizer();
-    press.minimumPressDuration = 0;
-    /** A `Pressable` inside this one took the press of the current touch. */
-    let givenUp = false;
-    /**
-     * The pressed look of a touch that just went down, not shown yet. It waits for the end of the
-     * touch event, when every `Pressable` inside has had the touch: a look that starts and is
-     * released in the same event runs two animations at once, and the view can stay pressed.
-     */
-    let waiting: ReturnType<typeof setTimeout> | undefined;
-    /** Drops the waiting look. Returns whether there was one. */
-    const dropWaiting = () => {
-      if (waiting === undefined) return false;
-      clearTimeout(waiting);
-      waiting = undefined;
-      return true;
+  /** Stops the timer that checks a held press. */
+  stopCheck: (() => void) | undefined;
+
+  public constructor(private handlers: HandlersRef) {
+    super(handlers);
+    this.tap = new TapGestureRecognizer();
+    this.hold = new LongPressGestureRecognizer();
+    this.hold.minimumPressDuration = IOS_PRESS_DELAY;
+    this.stopCheck = undefined;
+
+    this.setup();
+  }
+
+  private setup() {
+    this.hold.gestureRecognizerShouldBegin = (_, view) => {
+      this.endCheck();
+      this.feedback.pressIn(view);
+      const check = setInterval(() => {
+        if (this.tap.numberOfTouches > 0) return;
+        this.endCheck();
+        this.feedback.pressOut(false);
+      }, IOS_HOLD_CHECK * 1000);
+      this.stopCheck = () => clearInterval(check);
+      return false;
     };
-    const giveUp = () => {
-      givenUp = true;
-      if (!dropWaiting()) feedback.pressOut(false);
-      handlers.current.outer?.giveUp();
-    };
-    press.onLongPress = ({ state }, view) => {
-      if (state === GestureRecognizerState.Began) {
-        givenUp = false;
-        handlers.current.outer?.giveUp();
-        dropWaiting();
-        waiting = setTimeout(() => {
-          waiting = undefined;
-          feedback.pressIn(view);
-        }, 0);
-      } else if (givenUp) return;
-      else if (state === GestureRecognizerState.Ended) {
-        // The press ended in the event that began it: the look still shows before `onPress`.
-        if (dropWaiting()) feedback.pressIn(view);
-        feedback.pressOut(true);
-      } else if (state === GestureRecognizerState.Cancelled) {
-        if (!dropWaiting()) feedback.pressOut(false);
-      }
-    };
-    return {
-      recognizers: [press],
-      giveUp,
-      dispose: () => {
-        dropWaiting();
-        feedback.dispose();
-        press.dispose();
-      },
+
+    this.tap.onTap = (_, view) => {
+      this.endCheck();
+      // A short tap ends before the look shows: `pressOut` then keeps it for the press animation.
+      if (!this.feedback.isPressed) this.feedback.pressIn(view);
+      this.feedback.pressOut(true);
     };
   }
 
-  const tap = new TapGestureRecognizer();
-  const hold = new LongPressGestureRecognizer();
-  hold.minimumPressDuration = IOS_PRESS_DELAY;
+  private endCheck() {
+    this.stopCheck?.();
+    this.stopCheck = undefined;
+  }
 
-  /** Stops the timer that checks a held press. */
-  let stopCheck: (() => void) | undefined;
-  const endCheck = () => {
-    stopCheck?.();
-    stopCheck = undefined;
-  };
+  public giveUp() {}
 
-  hold.gestureRecognizerShouldBegin = (_, view) => {
-    endCheck();
-    feedback.pressIn(view);
-    const check = setInterval(() => {
-      if (tap.numberOfTouches > 0) return;
-      endCheck();
-      feedback.pressOut(false);
-    }, IOS_HOLD_CHECK * 1000);
-    stopCheck = () => clearInterval(check);
-    return false;
-  };
+  public get recognizers() {
+    return [this.tap, this.hold];
+  }
 
-  tap.onTap = (_, view) => {
-    endCheck();
-    // A short tap ends before the look shows: `pressOut` then keeps it for the press animation.
-    if (!feedback.isPressed()) feedback.pressIn(view);
-    feedback.pressOut(true);
-  };
-
-  return {
-    recognizers: [tap, hold],
-    giveUp: () => {},
-    dispose: () => {
-      endCheck();
-      feedback.dispose();
-      tap.dispose();
-      hold.dispose();
-    },
-  };
+  public dispose() {
+    this.endCheck();
+    this.feedback.dispose();
+    this.tap.dispose();
+    this.hold.dispose();
+  }
 }
 
-/** Animates the view to a scale and, when given, to an opacity. */
-function animateLook(view: ViewSpec, scale: number, opacity?: number) {
-  view
-    .animate(motion.press, AnimationCurve.EaseOut, () => {
-      view.setScale(scale, scale, scale);
-      if (opacity !== undefined) view.opacity = opacity;
-    })
-    .startAnimation();
+class PressRecognizerFactory {
+  public static create(handlers: HandlersRef): PressRecognizer {
+    if (Platform.OS === 'ios') {
+      return new IOSPressRecognizer(handlers);
+    }
+
+    return new AndroidPressRecognizer(handlers);
+  }
 }
