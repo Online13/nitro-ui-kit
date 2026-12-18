@@ -58,6 +58,7 @@
         "nitro-ui-core": "0.6.1",
         "nitro-ui-glass": "0.6.1",
         "nitro-ui-navigation": "0.6.1",
+        "nitro-ui-pressable": "0.6.0",
         "nitro-ui-renderer": "0.6.1",
         "react": "19.3.0",
       },
@@ -82,7 +83,7 @@
     },
     "packages/pressable": {
       "name": "nitro-ui-pressable",
-      "version": "0.1.0",
+      "version": "0.6.0",
       "dependencies": {
         "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
         "nitro-ui-renderer": "0.6.1",
