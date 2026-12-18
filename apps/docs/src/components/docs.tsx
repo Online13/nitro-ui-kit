@@ -43,6 +43,8 @@ export interface DocsProps extends ProviderProps {
   tree: SerializedPageTree;
   title: string;
   description?: string;
+  /** The npm package the page depends on: its name, in backticks in the description, links to npm. */
+  npm?: string;
   toc: TOCItemType[];
   markdownUrl: string;
   githubUrl: string;
@@ -55,6 +57,7 @@ export function Docs({
   tree,
   title,
   description,
+  npm,
   toc,
   markdownUrl,
   githubUrl,
@@ -77,7 +80,9 @@ export function Docs({
       >
         <DocsPage toc={toc}>
           <DocsTitle>{title}</DocsTitle>
-          <DocsDescription>{description}</DocsDescription>
+          <DocsDescription>
+            {description && <Description text={description} npm={npm} />}
+          </DocsDescription>
           <div className="flex flex-row gap-2 items-center border-b -mt-4 pb-6">
             <MarkdownCopyButton markdownUrl={markdownUrl} />
             <ViewOptionsPopover
@@ -89,5 +94,26 @@ export function Docs({
         </DocsPage>
       </DocsLayout>
     </Provider>
+  );
+}
+
+/** The description, with the name of the npm package as a link to its npm page. */
+function Description({ text, npm }: { text: string; npm?: string }) {
+  if (!npm) return text;
+  return text.split(`\`${npm}\``).flatMap((part, index) =>
+    index === 0
+      ? [part]
+      : [
+          <a
+            key={index}
+            className="docs-npm-link"
+            href={`https://www.npmjs.com/package/${npm}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {npm}
+          </a>,
+          part,
+        ],
   );
 }
