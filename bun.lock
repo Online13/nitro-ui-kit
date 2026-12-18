@@ -15,6 +15,7 @@
         "nitro-ui-cli": "0.6.1",
         "nitro-ui-core": "0.6.1",
         "nitro-ui-navigation": "0.6.1",
+        "nitro-ui-pressable": "workspace:*",
         "nitro-ui-renderer": "0.6.1",
         "react": "19.3.0",
       },
@@ -71,11 +72,26 @@
         "@types/react": "19.3.0",
         "nitro-ui-core": "0.6.1",
         "nitro-ui-navigation": "0.6.1",
+        "nitro-ui-pressable": "workspace:*",
         "nitro-ui-renderer": "0.6.1",
         "react": "19.3.0",
       },
       "peerDependencies": {
         "typescript": "^7",
+      },
+    },
+    "packages/pressable": {
+      "name": "nitro-ui-pressable",
+      "version": "0.1.0",
+      "dependencies": {
+        "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-renderer": "0.6.1",
+        "react": "19.3.0",
+      },
+      "devDependencies": {
+        "@types/react": "19.3.0",
+        "nitro-ui-cli": "0.6.1",
+        "typescript": "7.0.2",
       },
     },
     "packages/registry": {
@@ -1070,6 +1086,8 @@
     "nitro-ui-layout-starlight": ["nitro-ui-layout-starlight@0.6.1", "", { "dependencies": { "nitro-ui-layout": "0.6.1" } }, "sha512-NU6X0pK4EVjqwr3yVEEQciC8dFcIlZt4GD5Yv7oBOSkxzuDv1HJ8p/eQK/8oa5zpPFajDdSqsRixbGsy8+zwQQ=="],
 
     "nitro-ui-navigation": ["nitro-ui-navigation@0.6.1", "", { "dependencies": { "@react-navigation/core": "7.24.0", "@react-navigation/routers": "7.6.5", "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8", "nitro-ui-renderer": "0.6.1", "react": "19.3.0", "sf-symbols-typescript": "2.2.0" } }, "sha512-NuNjPHZn4H5X3pb96dRbbqCKb4jGLI0UqiCL9a2mCXjLIumetBv4faEr5rsHdK/MRWu2Oa+70dvJISb8dIW/JA=="],
+
+    "nitro-ui-pressable": ["nitro-ui-pressable@workspace:packages/pressable"],
 
     "nitro-ui-renderer": ["nitro-ui-renderer@0.6.1", "", { "dependencies": { "@types/react-reconciler": "0.34.1", "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8", "nitro-ui-core": "0.6.1", "nitro-ui-layout": "0.6.1", "nitro-ui-runtime": "0.6.1", "react": "19.3.0", "react-reconciler": "0.34.0" } }, "sha512-ues6RPe7cGpzV914Rn90s089WmI2gF4zdle1beruZHhfIGOpUQFGPApkDRFMSpR9sBsnZ2Z3p6ZH2RIRQNalUg=="],
 
