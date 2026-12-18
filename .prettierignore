@@ -11,3 +11,5 @@ node_modules/
 apps/docs/public/r/
 # Local agent files and worktrees
 .claude/
+# Native bindings, written by Nitrogen
+packages/pressable/nitrogen/

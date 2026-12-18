@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "classes": {
+    "PressDetector": {
+      "android": {
+        "implementation": {
+          "className": "HybridPressDetector"
+        },
+        "language": "kotlin"
+      },
+      "apple": {
+        "implementation": {
+          "className": "HybridPressDetector"
+        },
+        "language": "swift"
+      }
+    }
+  }
+}

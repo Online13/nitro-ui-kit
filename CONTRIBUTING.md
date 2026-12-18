@@ -24,13 +24,14 @@ bun install
 
 ## Layout
 
-| Path                | Role                                                                                                                                           |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apps/docs`         | Documentation site (Fumadocs + Astro). Also serves the registry JSON. See [apps/docs/AGENTS.md](apps/docs/AGENTS.md).                          |
-| `apps/demo`         | NitroUI app with one screen per component, where each component is checked on iOS and Android. See [apps/demo/AGENTS.md](apps/demo/AGENTS.md). |
-| `apps/example`      | Shelfmark, an example NitroUI app built with the kit. See [apps/example/AGENTS.md](apps/example/AGENTS.md).                                    |
-| `packages/registry` | The `nitro-ui-kit` CLI, published to npm. See its [CONTRIBUTING.md](packages/registry/CONTRIBUTING.md).                                        |
-| `packages/kit`      | Default registry content: `components/`, `hooks/`, `theme/`, `skills/`.                                                                        |
+| Path                 | Role                                                                                                                                           |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/docs`          | Documentation site (Fumadocs + Astro). Also serves the registry JSON. See [apps/docs/AGENTS.md](apps/docs/AGENTS.md).                          |
+| `apps/demo`          | NitroUI app with one screen per component, where each component is checked on iOS and Android. See [apps/demo/AGENTS.md](apps/demo/AGENTS.md). |
+| `apps/example`       | Shelfmark, an example NitroUI app built with the kit. See [apps/example/AGENTS.md](apps/example/AGENTS.md).                                    |
+| `packages/registry`  | The `nitro-ui-kit` CLI, published to npm. See its [CONTRIBUTING.md](packages/registry/CONTRIBUTING.md).                                        |
+| `packages/kit`       | Default registry content: `components/`, `hooks/`, `theme/`, `skills/`.                                                                        |
+| `packages/pressable` | `nitro-ui-pressable`, the native press detection the kit `Pressable` is built on. See its [README](packages/pressable/README.md).              |
 
 The design (registry format, CLI behavior, feature scope) is in [docs/context/](docs/context/README.md). Read it before you work on the registry, the CLI or the components.
 

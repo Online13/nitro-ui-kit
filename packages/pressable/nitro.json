@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "environment": "bare",
+  "cxxNamespace": ["pressable"],
+  "apple": {
+    "moduleName": "NitroPressable"
+  },
+  "android": {
+    "namespace": ["pressable"],
+    "cxxLibName": "NitroPressable"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}
