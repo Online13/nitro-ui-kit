@@ -11,12 +11,15 @@ import { CatalogList } from '../features/catalog/components/CatalogList';
 import { catalog } from '../features/catalog/utils/catalog';
 import { useRootNavigation } from '../routes/hooks/useRootNavigation';
 import type { RootNavigation } from '../routes/types';
+import { useBenchEntry } from '../pressable-bench/useBenchEntry';
 
 /** Home: every component of the kit, in the sections of the docs sidebar. A row opens its screen. */
 export function HomeScreen() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const navigation = useRootNavigation();
+  // Hidden: holding the title opens the Pressable bench (apps/demo/scripts/pressable-bench/README.md).
+  const benchEntry = useBenchEntry();
   return (
     <View layout={{ flex: 1 }} style={{ background: theme.background }}>
       <ScrollView layout={{ flex: 1 }} contentInsetAdjustmentBehavior="never">
@@ -28,7 +31,11 @@ export function HomeScreen() {
             paddingBottom: insets.bottom + spacing.xxl,
           }}
         >
-          <View layout={{ gap: spacing.xs }}>
+          <View
+            ref={benchEntry.ref}
+            gestureRecognizers={benchEntry.gestureRecognizers}
+            layout={{ gap: spacing.xs }}
+          >
             <Title size="large">nitro-ui-kit</Title>
             <Text variant="secondary">
               One screen per component, with its variants and states.
