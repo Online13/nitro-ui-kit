@@ -1,11 +1,13 @@
 name: Publish
 
-# Publishes the CLI (packages/registry) to npm when its version is not there yet, then tags the release.
+# Publishes each npm package of the repository when its version is not there yet, then tags the release:
+# the CLI (packages/registry) and nitro-ui-pressable (packages/pressable).
 on:
   push:
     branches: [main]
     paths:
       - packages/registry/package.json
+      - packages/pressable/package.json
   workflow_dispatch:
 
 concurrency:
@@ -20,11 +22,19 @@ permissions:
 
 jobs:
   publish:
-    name: Publish to npm and tag
+    name: Publish ${{ matrix.path }} to npm and tag
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - path: packages/registry
+            check: bun test
+          - path: packages/pressable
+            check: bun run typecheck
     defaults:
       run:
-        working-directory: packages/registry
+        working-directory: ${{ matrix.path }}
     steps:
       - uses: actions/checkout@v7
 
@@ -62,9 +72,10 @@ jobs:
         run: bun install
 
       - if: steps.npm.outputs.published == 'false'
-        run: bun test
+        run: ${{ matrix.check }}
 
-      # `prepack` builds dist/index.js first.
+      # The CLI: `prepack` builds dist/index.js first. nitro-ui-pressable ships its sources and the
+      # bindings in nitrogen/generated, committed: nothing to build.
       - if: steps.npm.outputs.published == 'false'
         run: npm publish
 

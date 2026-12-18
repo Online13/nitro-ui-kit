@@ -154,4 +154,7 @@ What the kit accepts:
 
 ## Releases
 
-Only the CLI is published. Its release is in [packages/registry/CONTRIBUTING.md](packages/registry/CONTRIBUTING.md#release): set the version, merge to `main`, and the Publish workflow does the rest.
+Two packages are published to npm, by the [Publish workflow](.github/workflows/publish.yml): the CLI, `nitro-ui-kit`, and `nitro-ui-pressable`. For both, set `version` in the `package.json` of the package and merge it to `main`: the workflow publishes each package whose version is not on npm yet, with npm trusted publishing, and pushes the tag `<name>@<version>`.
+
+- The CLI: see [packages/registry/CONTRIBUTING.md](packages/registry/CONTRIBUTING.md#release).
+- `nitro-ui-pressable`: the workflow runs `bun run typecheck` in `packages/pressable`, then `npm publish`. The package ships `nitrogen/generated`, which is committed: regenerate it (`bun run demo nitro-ui prepare`) before you set the version when the spec changed. The kit `Pressable` installs a fixed version, the `nitro-ui-pressable@<version>` of its item in `packages/kit/registry.json`: update it in the same pull request.
