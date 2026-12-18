@@ -31,7 +31,7 @@
           "type": "component"
         }
       ],
-      "dependencies": ["nitro-ui-core@0.6.1"],
+      "dependencies": ["nitro-ui-pressable@0.6.0"],
       "registryDependencies": []
     },
     {

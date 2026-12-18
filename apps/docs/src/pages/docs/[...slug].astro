@@ -53,6 +53,7 @@ if (breadcrumbs.at(-1)?.path !== page.url)
     tree={pageTree}
     title={page.data.title}
     description={page.data.description}
+    npm={page.data.npm}
     toc={toc}
     markdownUrl={`${page.url}.md`}
     githubUrl={`${githubUrl}/blob/${gitConfig.branch}/apps/docs/content/docs/${encodeURI(page.path)}`}

@@ -12,3 +12,6 @@ android/**/.cxx/
 # Agent skills installed by the Limrun CLI
 ios/.agents/
 ios/.claude/
+
+# Results of the Pressable bench, written by its runners: not committed
+scripts/pressable-bench/results/
