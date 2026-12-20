@@ -399,6 +399,24 @@
       "registryDependencies": ["pressable", "text"]
     },
     {
+      "name": "use-messages",
+      "type": "hook",
+      "title": "useMessages",
+      "description": "A list of messages that any code can add to, also outside React, and the hook that reads it. Toast is built on it.",
+      "files": [{ "path": "hooks/use-messages.ts", "type": "hook" }],
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "toast",
+      "type": "component",
+      "title": "Toast",
+      "description": "A short message above the app, that leaves by itself. createToast makes toasts drawn by a component of the app.",
+      "files": [{ "path": "components/toast.tsx", "type": "component" }],
+      "dependencies": ["nitro-ui-layer@0.6.1"],
+      "registryDependencies": ["text", "use-messages"]
+    },
+    {
       "name": "dialog",
       "type": "component",
       "title": "Dialog",
