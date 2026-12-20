@@ -6258,6 +6258,395 @@
   }
 }
 
+/* ---------- ContextMenu ---------- */
+
+/*
+ * The preview of the element: a copy of it above the backdrop, on `background`, with `radius.md`
+ * corners. The mockups draw it in place of the element, as it covers it.
+ *
+ * In a screen, the list comes first, then a `kit-layer-backdrop`. Put the element and its
+ * `kit-menu` in a `kit-menu-anchor`, with `data-lifted`: the anchor is above the backdrop. Under a
+ * row as wide as the screen, `data-align="margin"` on the menu leaves `spacing.sm` on its side.
+ */
+.kit-context-menu-preview {
+  overflow: hidden;
+  border-radius: var(--kit-radius-md);
+  background: var(--kit-color-background);
+}
+
+.kit-menu-anchor[data-lifted] {
+  z-index: 2;
+}
+
+.kit-menu-anchor > .kit-menu[data-align='margin'] {
+  left: var(--kit-spacing-sm);
+}
+
+/* The covers and the messages of the use cases. */
+.kit-context-menu-cover {
+  width: calc(var(--kit-size-hit-target) * 2);
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: var(--kit-radius-sm);
+}
+
+/* A larger cover as the preview: in the middle of the cover, `spacing.sm` from the screen edge. */
+.kit-context-menu-cover[data-large] {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--kit-spacing-sm) - var(--kit-spacing-screen));
+  width: calc(var(--kit-size-hit-target) * 2.5);
+  translate: 0 -50%;
+}
+
+.kit-context-menu-cover[data-large] + .kit-menu {
+  top: calc(
+    50% + var(--kit-size-hit-target) * 2.5 * 0.75 + var(--kit-spacing-xs)
+  );
+  left: calc(var(--kit-spacing-sm) - var(--kit-spacing-screen));
+}
+
+.kit-context-menu-message {
+  max-width: calc(var(--kit-size-hit-target) * 6);
+  padding: var(--kit-spacing-sm) var(--kit-spacing-lg);
+  border-radius: var(--kit-radius-md);
+  background: var(--kit-color-muted);
+}
+
+.kit-context-menu-message[data-own] {
+  align-self: flex-end;
+  background: var(--kit-color-accent);
+  color: var(--kit-color-on-accent);
+}
+
+/*
+ * Top preview of the ContextMenu page: a small screen, 320 by 264, with three rows, 72 high, and
+ * the menu of the first one open. `kit-context-menu-demo-open` holds the row and the menu, above
+ * the backdrop: the menu starts at 92 (`spacing.lg`, the row and `spacing.xs`), `spacing.sm` from
+ * the start edge. A `kit-touch` taps the second item, which closes the menu, then holds the row,
+ * which opens it again.
+ *
+ * The loop lasts 8 seconds. In seconds: the indicator fades in over the third row, right of the
+ * menu (0.4 to 0.8), glides onto the item (to 1.6), presses (1.68) and releases (1.92). `onPress`
+ * comes after the press animation (2.07): the menu fades out and scales in `motion.press` (to
+ * 2.22), the backdrop fades out in 0.2 (to 2.27), and the row loses the look of the preview. The
+ * indicator glides onto the row (2.6 to 3.3) and holds it from 3.4: the row is `muted`. After
+ * `delayLongPress` (0.5, so at 3.9), with the indicator still down, the row becomes the preview,
+ * scales from `motion.pressScale` to 1, and the menu and the backdrop fade in (to 4.05 and 4.1). The
+ * indicator releases at 4.4: the menu stays. It fades out there (4.7 to 5.1).
+ */
+.kit-context-menu-demo,
+.kit-context-menu-callouts {
+  --kit-context-menu-demo-loop: 8s;
+  --kit-context-menu-demo-row: 72px;
+  --kit-context-menu-demo-panel: calc(
+    var(--kit-spacing-lg) + var(--kit-context-menu-demo-row) +
+      var(--kit-spacing-xs)
+  );
+  /* The top of the first item. */
+  --kit-context-menu-demo-items: calc(
+    var(--kit-context-menu-demo-panel) + var(--kit-spacing-xs) +
+      var(--kit-size-hairline)
+  );
+}
+
+.kit-context-menu-demo {
+  width: 320px;
+  max-width: 100%;
+  height: 264px;
+  padding-top: calc(var(--kit-spacing-lg) + var(--kit-context-menu-demo-row));
+  border-radius: var(--kit-radius-lg);
+  box-shadow: inset 0 0 0 var(--kit-size-hairline) var(--kit-color-border);
+}
+
+.kit-context-menu-demo .kit-item {
+  height: var(--kit-context-menu-demo-row);
+}
+
+.kit-context-menu-demo-open {
+  position: absolute;
+  top: var(--kit-spacing-lg);
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kit-spacing-xs);
+}
+
+.kit-context-menu-demo-open > .kit-menu {
+  margin-left: var(--kit-spacing-sm);
+  animation: kit-context-menu-demo-panel var(--kit-context-menu-demo-loop)
+    infinite;
+}
+
+.kit-context-menu-demo-open > .kit-context-menu-preview {
+  animation:
+    kit-context-menu-demo-row var(--kit-context-menu-demo-loop) step-end
+      infinite,
+    kit-context-menu-demo-lift var(--kit-context-menu-demo-loop) infinite;
+}
+
+.kit-context-menu-demo > .kit-layer-backdrop {
+  animation: kit-context-menu-demo-backdrop var(--kit-context-menu-demo-loop)
+    infinite;
+}
+
+.kit-context-menu-demo [data-demo-press] {
+  animation: kit-context-menu-demo-item var(--kit-context-menu-demo-loop)
+    step-end infinite;
+}
+
+.kit-context-menu-demo > .kit-touch {
+  animation:
+    kit-context-menu-demo-touch var(--kit-context-menu-demo-loop) infinite,
+    kit-context-menu-demo-touch-press var(--kit-context-menu-demo-loop) infinite;
+}
+
+@keyframes kit-context-menu-demo-panel {
+  0%,
+  25.875% {
+    opacity: 1;
+    transform: scale(1);
+    animation-timing-function: ease-out;
+  }
+  27.75%,
+  48.75% {
+    opacity: 0;
+    transform: scale(var(--kit-motion-press-scale));
+    animation-timing-function: ease-out;
+  }
+  50.625%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes kit-context-menu-demo-backdrop {
+  0%,
+  25.875% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  28.375%,
+  48.75% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  51.25%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* With `step-end`: the preview, the row, the pressed row, and the preview again. */
+@keyframes kit-context-menu-demo-row {
+  0% {
+    border-radius: var(--kit-radius-md);
+    background-color: var(--kit-color-background);
+  }
+  28.375% {
+    border-radius: 0;
+    background-color: transparent;
+  }
+  42.5% {
+    border-radius: 0;
+    background-color: var(--kit-color-muted);
+  }
+  48.75%,
+  100% {
+    border-radius: var(--kit-radius-md);
+    background-color: var(--kit-color-background);
+  }
+}
+
+@keyframes kit-context-menu-demo-lift {
+  0%,
+  48.74% {
+    transform: scale(1);
+    animation-timing-function: step-end;
+  }
+  48.75% {
+    transform: scale(var(--kit-motion-press-scale));
+    animation-timing-function: ease-out;
+  }
+  50.625%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes kit-context-menu-demo-item {
+  0% {
+    background-color: transparent;
+  }
+  21% {
+    background-color: var(--kit-color-muted);
+  }
+  24%,
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes kit-context-menu-demo-touch {
+  0%,
+  5% {
+    left: 274px;
+    top: 208px;
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    left: 274px;
+    top: 208px;
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  20%,
+  32.5% {
+    left: calc(var(--kit-spacing-sm) + var(--kit-size-hit-target) * 2.5);
+    top: calc(
+      var(--kit-context-menu-demo-items) + var(--kit-size-hit-target) * 1.5
+    );
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  41.25%,
+  58.75% {
+    left: 220px;
+    top: calc(var(--kit-spacing-lg) + var(--kit-context-menu-demo-row) / 2);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  63.75%,
+  100% {
+    left: 220px;
+    top: calc(var(--kit-spacing-lg) + var(--kit-context-menu-demo-row) / 2);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-context-menu-demo-touch-press {
+  0%,
+  21% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.875%,
+  24% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  25.875%,
+  42.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  44.375%,
+  55% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  56.875%,
+  100% {
+    scale: 1;
+  }
+}
+
+/*
+ * Callouts of the top preview. On the start side: `ContextMenu` on the start edge of its dashed
+ * outline, `ContextMenuTrigger` on the start edge of the row, then, as in the Menu page,
+ * `ContextMenuContent`, `MenuItemIcon` and `MenuSeparator`. On the end side: `MenuItem` and
+ * `MenuItemText`. The points are read from the box. The callouts of the panel fade with it.
+ *
+ * The indicator starts over the third row, under the line of `MenuItemText`, and comes onto the
+ * second item from below that line, further in than its end. It goes up to the row while the menu
+ * and its callouts are gone, and stays there, above the line of `MenuItem`. So it crosses no line,
+ * no dot and no legend.
+ */
+.kit-context-menu-callouts {
+  --kit-context-menu-callouts-end: calc(
+    var(--kit-spacing-sm) + var(--kit-size-hit-target) * 5
+  );
+}
+
+.kit-context-menu-callouts > [data-callout='1'] {
+  --kit-callout-x: calc(var(--kit-spacing-sm) * -1);
+  --kit-callout-y: var(--kit-spacing-lg);
+}
+
+.kit-context-menu-callouts > [data-callout='2'] {
+  --kit-callout-x: 0px;
+  --kit-callout-y: calc(
+    var(--kit-spacing-lg) + var(--kit-context-menu-demo-row) / 2
+  );
+}
+
+.kit-context-menu-callouts > [data-callout='3'] {
+  --kit-callout-x: var(--kit-spacing-sm);
+  --kit-callout-y: calc(
+    var(--kit-context-menu-demo-items) + var(--kit-spacing-xs)
+  );
+}
+
+.kit-context-menu-callouts > [data-callout='4'] {
+  --kit-callout-x: calc(
+    var(--kit-context-menu-callouts-end) - var(--kit-spacing-md)
+  );
+  --kit-callout-y: calc(
+    var(--kit-context-menu-demo-items) + var(--kit-size-hit-target) / 2
+  );
+}
+
+.kit-context-menu-callouts > [data-callout='5'] {
+  --kit-callout-x: calc(
+    var(--kit-spacing-sm) + var(--kit-spacing-md) + var(--kit-size-hairline)
+  );
+  --kit-callout-y: calc(
+    var(--kit-context-menu-demo-items) + var(--kit-size-hit-target) / 2
+  );
+}
+
+.kit-context-menu-callouts > [data-callout='6'] {
+  --kit-callout-x: calc(
+    var(--kit-context-menu-callouts-end) - var(--kit-spacing-lg) -
+      var(--kit-size-hairline)
+  );
+  --kit-callout-y: calc(
+    var(--kit-context-menu-demo-items) + var(--kit-size-hit-target) * 1.5
+  );
+}
+
+.kit-context-menu-callouts > [data-callout='7'] {
+  --kit-callout-x: calc(
+    var(--kit-spacing-sm) + var(--kit-spacing-xs) + var(--kit-size-hairline)
+  );
+  --kit-callout-y: calc(
+    var(--kit-context-menu-demo-items) + var(--kit-size-hit-target) * 2 +
+      var(--kit-spacing-xs) + var(--kit-size-hairline) / 2
+  );
+}
+
+.kit-context-menu-callouts
+  > .kit-callout:not([data-callout='1'], [data-callout='2']),
+.kit-context-menu-callouts
+  > .kit-callout:not([data-callout='1'], [data-callout='2'])::after {
+  animation: kit-context-menu-demo-backdrop var(--kit-context-menu-demo-loop)
+    infinite;
+}
+
+/* Reduced motion: the menu stays open. */
+@media (prefers-reduced-motion: reduce) {
+  .kit-context-menu-demo > *,
+  .kit-context-menu-demo-open > *,
+  .kit-context-menu-demo [data-demo-press],
+  .kit-context-menu-callouts > .kit-callout,
+  .kit-context-menu-callouts > .kit-callout::after {
+    animation: none !important;
+  }
+}
+
 /* ---------- Layer ---------- */
 
 /*

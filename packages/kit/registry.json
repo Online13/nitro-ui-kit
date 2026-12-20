@@ -413,7 +413,7 @@
       "title": "Toast",
       "description": "A short message above the app, that leaves by itself. createToast makes toasts drawn by a component of the app.",
       "files": [{ "path": "components/toast.tsx", "type": "component" }],
-      "dependencies": ["nitro-ui-layer@0.6.1"],
+      "dependencies": ["nitro-ui-layer@0.6.2"],
       "registryDependencies": ["text", "use-messages"]
     },
     {
@@ -422,7 +422,7 @@
       "title": "Snackbar",
       "description": "A short message at the bottom of the screen, with an action on what just happened. createSnackbar makes snackbars drawn by a component of the app.",
       "files": [{ "path": "components/snackbar.tsx", "type": "component" }],
-      "dependencies": ["nitro-ui-layer@0.6.1"],
+      "dependencies": ["nitro-ui-layer@0.6.2"],
       "registryDependencies": ["button", "text", "use-messages"]
     },
     {
@@ -436,7 +436,7 @@
           "type": "component"
         }
       ],
-      "dependencies": ["nitro-ui-layer@0.6.1"],
+      "dependencies": ["nitro-ui-layer@0.6.2"],
       "registryDependencies": ["title", "text"]
     },
     {
@@ -450,8 +450,22 @@
           "type": "component"
         }
       ],
-      "dependencies": ["nitro-ui-layer@0.6.1"],
+      "dependencies": ["nitro-ui-layer@0.6.2"],
       "registryDependencies": ["pressable", "text", "icon", "divider"]
+    },
+    {
+      "name": "context-menu",
+      "type": "component",
+      "title": "ContextMenu",
+      "description": "A menu that opens with a long press on an element, lifted above the dimmed screen. Composed of ContextMenuTrigger and ContextMenuContent, with the items of Menu.",
+      "files": [
+        {
+          "path": "components/context-menu.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": ["nitro-ui-layer@0.6.2"],
+      "registryDependencies": ["menu"]
     },
     {
       "name": "bottom-sheet",
@@ -464,7 +478,7 @@
           "type": "component"
         }
       ],
-      "dependencies": ["nitro-ui-layer@0.6.1"],
+      "dependencies": ["nitro-ui-layer@0.6.2"],
       "registryDependencies": []
     }
   ]

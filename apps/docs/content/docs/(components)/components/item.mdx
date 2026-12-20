@@ -161,7 +161,7 @@ You build a row from the Item parts, in the order you want them. The preview abo
 - `ItemActions`: the trailing row, items centered, with no gap: set `layout.gap` for more than one action.
 - `ItemGroup`: frames items with a `sizes.hairline` border in `border` and `radius.md` corners, and draws a full-width `sizes.hairline` separator between them.
 
-With `onPress`, the row is pressable: while pressed, its background is `muted`. It does not scale. A `pressScale` or a `pressOpacity` replaces the `muted` background with the scale and the opacity of `Pressable`. Without `onPress`, the row does not handle presses.
+With `onPress` or `onLongPress`, the row is pressable: while pressed, its background is `muted`. It does not scale. A `pressScale` or a `pressOpacity` replaces the `muted` background with the scale and the opacity of `Pressable`. Without the two, the row does not handle presses.
 
 Every part takes the props of the component it wraps. `layout` and `style` are merged over the defaults. A `style.background` on `Item` shows when the row is not pressed.
 
@@ -659,11 +659,13 @@ import cover from '../assets/covers/dracula.png';
 
 The props of NitroUI `View`, and:
 
-| Prop           | Type         | Default | Description                                                         |
-| -------------- | ------------ | ------- | ------------------------------------------------------------------- |
-| `onPress`      | `() => void` | None    | Called when the finger lifts. Without it, the row is not pressable. |
-| `pressScale`   | `number`     | `1`     | Scale of the row while pressed.                                     |
-| `pressOpacity` | `number`     | `1`     | Opacity of the row while pressed.                                   |
+| Prop             | Type         | Default | Description                                                                                       |
+| ---------------- | ------------ | ------- | ------------------------------------------------------------------------------------------------- |
+| `onPress`        | `() => void` | None    | Called when the finger lifts. Without it and without `onLongPress`, the row is not pressable.     |
+| `onLongPress`    | `() => void` | None    | Called while the finger is down, once it was held `delayLongPress`. `onPress` is then not called. |
+| `delayLongPress` | `number`     | `500`   | Milliseconds from press-in to `onLongPress`.                                                      |
+| `pressScale`     | `number`     | `1`     | Scale of the row while pressed.                                                                   |
+| `pressOpacity`   | `number`     | `1`     | Opacity of the row while pressed.                                                                 |
 
 ### ItemMedia
 
@@ -687,3 +689,4 @@ The props of the kit `Text`, without `variant`: `ItemTitle` is `strong`, `ItemDe
 - [Icon](/docs/components/icon): the icon in `ItemMedia` `variant="icon"`.
 - [Button](/docs/components/button): an action in `ItemActions`.
 - [Pressable](/docs/components/pressable): the press handling of `Item`.
+- [ContextMenu](/docs/components/context-menu): a menu that opens with a long press on a row.

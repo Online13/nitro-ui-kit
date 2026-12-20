@@ -20,6 +20,11 @@ internal class LayerView(context: Context, private val controller: HybridViewCon
   var onBack: (() -> Unit)? = null
   var backBehavior = LayerBackBehavior.CLOSE
   var passThrough = false
+    set(value) {
+      if (field == value) return
+      field = value
+      if (!value) LayerStack.cancelTouchesBehind(this)
+    }
 
   /** Puts the view of the controller in this layer. It leaves it when the Activity is created again. */
   fun attachContent() {
