@@ -76,7 +76,7 @@ export const colorTokens: ColorToken[] = [
     light: 'gray[50]',
     dark: 'gray[900]',
     usedBy:
-      '`Input` and `Textarea` `variant="outline"` fill. `Chip` `variant="filled"` background when not selected. App screens.',
+      '`Input` and `Textarea` `variant="outline"` fill. `Chip` `variant="filled"` background when not selected. `Dialog` panel. App screens.',
   },
   {
     name: 'text',
@@ -84,7 +84,7 @@ export const colorTokens: ColorToken[] = [
     light: 'black',
     dark: 'white',
     usedBy:
-      '`BaseText` `primary` color: `Title`, `Text`, `ItemTitle`, `CardTitle`, `FieldLabel`, unselected `Chip` label, `SegmentedControl` label, selected `TabsTrigger` label, `Avatar` fallback, value of an `Input` with `onPress`. `Icon` and `Spinner` default color. Selected `Chip` background and border. Close icon of an unselected `Chip`.',
+      '`BaseText` `primary` color: `Title`, `Text`, `ItemTitle`, `CardTitle`, `DialogTitle`, `FieldLabel`, unselected `Chip` label, `SegmentedControl` label, selected `TabsTrigger` label, `Avatar` fallback, value of an `Input` with `onPress`. `Icon` and `Spinner` default color. Selected `Chip` background and border. Close icon of an unselected `Chip`.',
   },
   {
     name: 'border',
@@ -139,7 +139,7 @@ export const colorTokens: ColorToken[] = [
     light: 'gray[700]',
     dark: 'gray[500]',
     usedBy:
-      '`BaseText` `secondary` color: `Text` `secondary` and `caption`, `ItemDescription`, `CardDescription`, `FieldDescription`, `SectionHeaderDescription`, `StateViewDescription`, unselected `TabsTrigger` label, placeholder of an `Input` with `onPress`.',
+      '`BaseText` `secondary` color: `Text` `secondary` and `caption`, `ItemDescription`, `CardDescription`, `FieldDescription`, `SectionHeaderDescription`, `StateViewDescription`, `DialogDescription`, unselected `TabsTrigger` label, placeholder of an `Input` with `onPress`.',
   },
   {
     name: 'accent',

@@ -3,8 +3,8 @@ import type { CatalogSection } from '../types';
 
 /**
  * Every component of `packages/kit/registry.json`, in the sections and the order of the docs
- * sidebar (`apps/docs/content/docs/(components)/components/meta.json`), then the npm packages of
- * the repository that kit components are built on and that have no component of their own yet.
+ * sidebar (`apps/docs/content/docs/(components)/components/meta.json`). Core also has Layer, from
+ * the npm package `nitro-ui-layer`: the components of Overlays are built on it.
  */
 export const catalog: readonly CatalogSection[] = [
   {
@@ -19,6 +19,11 @@ export const catalog: readonly CatalogSection[] = [
         route: routes.BASE_TEXT,
         title: 'BaseText',
         description: 'Typography tokens and theme colors',
+      },
+      {
+        route: routes.LAYER,
+        title: 'Layer',
+        description: 'nitro-ui-layer: content above the whole app',
       },
     ],
   },
@@ -162,12 +167,12 @@ export const catalog: readonly CatalogSection[] = [
     ],
   },
   {
-    title: 'Packages',
+    title: 'Overlays',
     entries: [
       {
-        route: routes.LAYER,
-        title: 'Layer',
-        description: 'nitro-ui-layer: content above the whole app',
+        route: routes.DIALOG,
+        title: 'Dialog',
+        description: 'Panel above the app that asks for an answer',
       },
     ],
   },

@@ -7,6 +7,7 @@ import { CardScreen } from '../screens/CardScreen';
 import { CheckboxScreen } from '../screens/CheckboxScreen';
 import { ChipGroupScreen } from '../screens/ChipGroupScreen';
 import { ChipScreen } from '../screens/ChipScreen';
+import { DialogScreen } from '../screens/DialogScreen';
 import { DividerScreen } from '../screens/DividerScreen';
 import { FieldScreen } from '../screens/FieldScreen';
 import { HomeScreen } from '../screens/HomeScreen';
@@ -46,6 +47,7 @@ export function Routes() {
         {/* Core */}
         <Stack.Screen name={routes.PRESSABLE} component={PressableScreen} />
         <Stack.Screen name={routes.BASE_TEXT} component={BaseTextScreen} />
+        <Stack.Screen name={routes.LAYER} component={LayerScreen} />
         {/* Typography */}
         <Stack.Screen name={routes.TITLE} component={TitleScreen} />
         <Stack.Screen name={routes.TEXT} component={TextScreen} />
@@ -83,8 +85,8 @@ export function Routes() {
         <Stack.Screen name={routes.SKELETON} component={SkeletonScreen} />
         <Stack.Screen name={routes.SPINNER} component={SpinnerScreen} />
         <Stack.Screen name={routes.STATE_VIEW} component={StateViewScreen} />
-        {/* Packages */}
-        <Stack.Screen name={routes.LAYER} component={LayerScreen} />
+        {/* Overlays */}
+        <Stack.Screen name={routes.DIALOG} component={DialogScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );
