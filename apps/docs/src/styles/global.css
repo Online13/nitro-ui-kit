@@ -85,7 +85,6 @@ h3 {
   padding-bottom: 6rem;
 }
 
-/* "Soon" tag on docs tabs whose section is not written yet (see docs.tsx). */
 /* The name of the npm package a page depends on, in its description: a link to npm. */
 .docs-npm-link {
   color: var(--color-fd-foreground);
@@ -100,17 +99,38 @@ h3 {
   text-decoration-color: var(--color-fd-foreground);
 }
 
-.docs-soon-tag {
+/*
+ * A tag after a name of the docs navigation: "Soon" on a tab whose section is not written yet (see
+ * docs.tsx), "New" on a tab or a sidebar link with `status: new` (see lib/status.tsx).
+ */
+.docs-tag {
   margin-inline-start: 0.375rem;
   border: 1px solid var(--color-fd-border);
   border-radius: 4px;
   padding: 0 0.3rem;
   font-family: var(--font-mono);
   font-size: 0.625rem;
+  line-height: 1rem;
   font-weight: 500;
+  white-space: nowrap;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--color-fd-muted-foreground);
+}
+
+.docs-new-tag {
+  border-color: color-mix(in srgb, var(--color-fd-foreground) 40%, transparent);
+  color: var(--color-fd-foreground);
+}
+
+/* At the end of a sidebar link. */
+#nd-sidebar a > .docs-new-tag {
+  margin-inline-start: auto;
+}
+
+/* Not in the page: the links to the previous and the next page show the same names. */
+#nd-page .docs-new-tag {
+  display: none;
 }
 
 /* A tab with the "Soon" tag is not a link: no pointer, no hover. */

@@ -3,6 +3,7 @@ import {
   useFumadocsLoader,
 } from 'fumadocs-core/source/client';
 import type { TOCItemType } from 'fumadocs-core/toc';
+import { useMemo } from 'react';
 import { DocsLayout } from 'fumadocs-ui/layouts/notebook';
 import {
   DocsDescription,
@@ -14,6 +15,7 @@ import {
 import type { GetLayoutTabsOptions } from 'fumadocs-ui/layouts/shared';
 import { Provider, type ProviderProps } from '@/components/provider';
 import { baseOptions } from '@/lib/layout.shared';
+import { withStatusTags } from '@/lib/status';
 
 // Tabs whose section is not written yet: a "Soon" tag, and the tab is not a link.
 const soonTabs = new Set<string>();
@@ -26,7 +28,7 @@ const tabs: GetLayoutTabsOptions = {
           title: (
             <>
               {tab.title}
-              <span className="docs-soon-tag">Soon</span>
+              <span className="docs-tag">Soon</span>
             </>
           ),
           props: {
@@ -65,13 +67,14 @@ export function Docs({
   ...props
 }: DocsProps) {
   const data = useFumadocsLoader({ tree });
+  const taggedTree = useMemo(() => withStatusTags(data.tree), [data.tree]);
   const base = baseOptions();
 
   return (
     <Provider {...props}>
       <DocsLayout
         {...base}
-        tree={data.tree}
+        tree={taggedTree}
         // Root folders become tabs, on their own row under the header.
         tabMode="navbar"
         tabs={tabs}

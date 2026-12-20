@@ -19,6 +19,15 @@ The site's own colors are the `--color-fd-*` variables of `src/styles/global.css
 
 When an interaction of the site is obvious, such as the light / dark toggle of the previews, show an icon for it, not a word. The site has no icon package: draw the icon as inline SVG with `currentColor` and `aria-hidden`, and give its button an accessible name (`aria-label`) and a `title`.
 
+# New tag
+
+`status: new` puts a "New" tag in the navigation, on the one entry that is new:
+
+- A new page: in its frontmatter. The tag is on its link in the sidebar.
+- A new tab, a folder with `"root": true`: `"status": "new"` in its `meta.json`. The tag is on the tab. Its pages don't take one.
+
+The tag does not go away by itself. When you add one, remove those of the previous additions that are already in a release. It is not for a page that only changed. `src/lib/status.tsx` reads the status and draws the tag, and `new` is the only value `src/content.config.ts` accepts.
+
 # SEO
 
 Every SEO tag of a page (title, description, canonical URL, Open Graph, Twitter, `robots`, JSON-LD) is built in `src/lib/seo.ts` and written by `src/components/seo.astro`, which `src/layouts/Layout.astro` renders. Do not write such a tag in a page or in the layout.
