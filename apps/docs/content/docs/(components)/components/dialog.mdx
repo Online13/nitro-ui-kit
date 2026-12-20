@@ -1,0 +1,629 @@
+---
+title: Dialog
+description: A panel above the whole app that asks for an answer or a short input, such as a confirmation or a form with one field.
+---
+
+<PhonePreview frame="none">
+  <div className="kit-callouts">
+    <div
+      className="kit-callouts-figure kit-dialog-callouts"
+      data-markers="sides"
+      data-legends="long"
+    >
+      <div className="kit-touch-area kit-dialog-demo">
+        <div
+          className="kit-dialog"
+          data-callout-part="1"
+          data-callout-container="root"
+        >
+          <span className="kit-type-heading" data-callout-part="2">
+            Delete this list?
+          </span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-callout-part="3"
+          >
+            The 12 books in it stay in your library. This can't be undone.
+          </span>
+          <div
+            className="kit-dialog-actions"
+            data-callout-part="4"
+            data-callout-container
+          >
+            <span className="kit-button" data-variant="ghost">
+              <span>Cancel</span>
+            </span>
+            <span
+              className="kit-button"
+              data-color="destructive"
+              data-demo-press="1"
+              data-callout-part="5"
+            >
+              <span>Delete</span>
+            </span>
+          </div>
+        </div>
+        <span className="kit-touch" aria-hidden="true" />
+      </div>
+      <span className="kit-callout" data-callout="1" data-side="start">
+        <span className="kit-callout-label">DialogContent</span>
+      </span>
+      <span className="kit-callout" data-callout="2" data-side="start">
+        <span className="kit-callout-label">DialogTitle</span>
+      </span>
+      <span className="kit-callout" data-callout="3" data-side="start">
+        <span className="kit-callout-label">DialogDescription</span>
+      </span>
+      <span className="kit-callout" data-callout="4" data-side="start">
+        <span className="kit-callout-label">DialogActions</span>
+      </span>
+      <span className="kit-callout" data-callout="5" data-side="end">
+        <span className="kit-callout-label">Button</span>
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+`Dialog` shows its content above the whole app, status bar area included, wherever it is written in the React tree. It is closed until `ref.open()`. It is built from parts, like `Item`:
+
+- `Dialog`: opens and closes. It draws nothing.
+- `DialogBackdrop`: covers the app behind the panel, black at 40% by default. A press on it closes the dialog. Write it first.
+- `DialogContent`: the panel, on `surface` with `radius.lg` corners. Its content is a column with a `spacing.md` gap and a `spacing.xl` padding.
+- `DialogTitle`: a `Title` `small`. It wraps.
+- `DialogDescription`: a `Text` `secondary`. It wraps.
+- `DialogActions`: a row of `Button`s at the end side, with a `spacing.sm` gap. Write the main one last. A button that does not fit in the row goes to the next line.
+
+Any other component goes between the parts, such as a `Field` or an `Item`.
+
+The panel is centered in the space that the safe areas and the keyboard leave. It fills the width up to 396 points (`sizes.hitTarget * 9`), so it stays narrow on a tablet. When its content is taller than the space, the whole content scrolls, the actions included.
+
+On open and on close, the backdrop fades in 0.2 seconds, and the panel fades and scales from `motion.pressScale` in `motion.press` seconds.
+
+## Installation
+
+```npm
+npx nitro-ui-kit add dialog
+```
+
+Also copies: `title`, `text`, `base-text`.
+
+It also installs the npm package [`nitro-ui-layer`](https://github.com/Online13/nitro-ui-kit/blob/main/packages/layer/README.md), when your app does not list it yet. The package has native code: build the app again after that.
+
+## Usage
+
+```tsx
+import {
+  Dialog,
+  DialogActions,
+  DialogBackdrop,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  type DialogRef,
+} from '../components/ui/dialog';
+```
+
+Open and close it with a ref:
+
+```tsx
+function DeleteListButton({ onDelete }: { onDelete: () => void }) {
+  const dialog = useRef<DialogRef>(null);
+  return (
+    <>
+      <Button color="destructive" onPress={() => dialog.current?.open()}>
+        <ButtonText>Delete the list</ButtonText>
+      </Button>
+      <Dialog ref={dialog}>
+        <DialogBackdrop />
+        <DialogContent>
+          <DialogTitle>Delete this list?</DialogTitle>
+          <DialogDescription>
+            The 12 books in it stay in your library. This can't be undone.
+          </DialogDescription>
+          <DialogActions>
+            <Button variant="ghost" onPress={() => dialog.current?.close()}>
+              <ButtonText>Cancel</ButtonText>
+            </Button>
+            <Button
+              color="destructive"
+              onPress={() => {
+                onDelete();
+                dialog.current?.close();
+              }}
+            >
+              <ButtonText>Delete</ButtonText>
+            </Button>
+          </DialogActions>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
+```
+
+A press beside the panel closes the dialog, and so does the back action: the back button on Android, the VoiceOver escape gesture on iOS.
+
+A component inside the dialog can close it without the ref, with `useDialog()`:
+
+```tsx
+import { useDialog } from '../components/ui/dialog';
+
+function CancelButton() {
+  const { close } = useDialog();
+  return (
+    <Button variant="ghost" onPress={close}>
+      <ButtonText>Cancel</ButtonText>
+    </Button>
+  );
+}
+```
+
+The content is mounted while the dialog is open. The state of the components inside is lost when it closes: keep what must stay in the component that renders the `Dialog`.
+
+### Change the look
+
+`DialogContent` takes a `style` and a `layout`, merged over its own. The padding and the gaps of `layout` are those of the content:
+
+```tsx
+<Dialog ref={dialog}>
+  <DialogBackdrop color="#000000cc" fadeDuration={0.4} />
+  <DialogContent
+    layout={{ maxWidth: 320, padding: spacing.lg }}
+    style={{ background: theme.background, cornerRadius: radius.sm }}
+  >
+    <DialogTitle>Book returned</DialogTitle>
+  </DialogContent>
+</Dialog>
+```
+
+For a panel with nothing of the default one, write a view of your own in place of `DialogContent`. It has no animation, and it does not avoid the safe areas and the keyboard by itself:
+
+```tsx
+<Dialog ref={dialog}>
+  <DialogBackdrop />
+  <View layout={{ flex: 1, justifyContent: 'flex-end' }}>
+    <MyPanel />
+  </View>
+</Dialog>
+```
+
+Without a `DialogBackdrop`, nothing covers the app, and it stays usable beside the panel.
+
+## Use cases
+
+### Confirm an action
+
+Ask before an action that can't be undone. The title asks the question, the description says what happens, and the main button names the action instead of "OK".
+
+<PhonePreview view="full">
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Summer reading</span>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/treasure-island.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">Treasure Island</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Robert Louis Stevenson
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Jungle Book</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Rudyard Kipling
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Secret Garden</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Frances Hodgson Burnett
+      </span>
+    </div>
+  </div>
+  <div className="kit-fill" />
+  <div className="kit-body" data-safe-area="bottom">
+    <span
+      className="kit-button"
+      data-variant="contained"
+      data-color="destructive"
+    >
+      <span>Remove all the books</span>
+    </span>
+  </div>
+  <div className="kit-dialog-layer">
+    <div className="kit-dialog">
+      <span className="kit-type-heading">Remove all the books?</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        The list will be empty. The books stay in your library.
+      </span>
+      <div className="kit-dialog-actions">
+        <span className="kit-button" data-variant="ghost">
+          <span>Cancel</span>
+        </span>
+        <span className="kit-button" data-color="destructive">
+          <span>Remove</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function RemoveAllButton({ onRemove }: { onRemove: () => void }) {
+  const dialog = useRef<DialogRef>(null);
+  return (
+    <>
+      <Button
+        variant="contained"
+        color="destructive"
+        onPress={() => dialog.current?.open()}
+      >
+        <ButtonText>Remove all the books</ButtonText>
+      </Button>
+      <Dialog ref={dialog}>
+        <DialogBackdrop />
+        <DialogContent>
+          <DialogTitle>Remove all the books?</DialogTitle>
+          <DialogDescription>
+            The list will be empty. The books stay in your library.
+          </DialogDescription>
+          <DialogActions>
+            <Button variant="ghost" onPress={() => dialog.current?.close()}>
+              <ButtonText>Cancel</ButtonText>
+            </Button>
+            <Button
+              color="destructive"
+              onPress={() => {
+                onRemove();
+                dialog.current?.close();
+              }}
+            >
+              <ButtonText>Remove</ButtonText>
+            </Button>
+          </DialogActions>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
+```
+
+### Form with one field
+
+Ask for a short text without leaving the screen. The dialog moves up when the keyboard opens. Put the form in its own component: it starts from the current name each time the dialog opens, and closes the dialog with `useDialog()`.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Summer reading</span>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/treasure-island.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">Treasure Island</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Robert Louis Stevenson
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Jungle Book</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Rudyard Kipling
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Secret Garden</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Frances Hodgson Burnett
+      </span>
+    </div>
+  </div>
+  <div className="kit-dialog-layer" data-keyboard>
+    <div className="kit-dialog">
+      <span className="kit-type-heading">Rename the list</span>
+      <div className="kit-field">
+        <span
+          className="kit-field-label kit-type-secondary"
+          data-text-color="primary"
+        >
+          Name
+        </span>
+        <div className="kit-input">
+          <div className="kit-input-field">
+            <span className="kit-input-text kit-type-body">Summer reading</span>
+          </div>
+        </div>
+      </div>
+      <div className="kit-dialog-actions">
+        <span className="kit-button" data-variant="ghost">
+          <span>Cancel</span>
+        </span>
+        <span className="kit-button">
+          <span>Save</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function RenameForm({
+  name,
+  onRename,
+}: {
+  name: string;
+  onRename: (name: string) => void;
+}) {
+  const { close } = useDialog();
+  const [value, setValue] = useState(name);
+  return (
+    <>
+      <DialogTitle>Rename the list</DialogTitle>
+      <Field>
+        <FieldLabel>Name</FieldLabel>
+        <Input value={value} onChangeText={setValue} />
+      </Field>
+      <DialogActions>
+        <Button variant="ghost" onPress={close}>
+          <ButtonText>Cancel</ButtonText>
+        </Button>
+        <Button
+          disabled={value.trim() === ''}
+          onPress={() => {
+            onRename(value.trim());
+            close();
+          }}
+        >
+          <ButtonText>Save</ButtonText>
+        </Button>
+      </DialogActions>
+    </>
+  );
+}
+```
+
+```tsx
+<Dialog ref={dialog}>
+  <DialogBackdrop />
+  <DialogContent>
+    <RenameForm name={list.name} onRename={renameList} />
+  </DialogContent>
+</Dialog>
+```
+
+### Dialog that needs an answer
+
+With `backBehavior="block"`, a press beside the panel and the back action do nothing: only your buttons close the dialog. Use it when the app can't go on without the choice, and always give a button that closes it.
+
+<PhonePreview view="full">
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Notes</span>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <span className="kit-type-body">
+      Chapter 5: Jim hides in the apple barrel and hears the plan of Silver.
+    </span>
+    <span className="kit-type-body">
+      Chapter 14: the first blow. Jim leaves the boat and runs into the island.
+    </span>
+    <span className="kit-type-body">
+      Chapter 27: "Pieces of eight!" The parrot gives the camp away.
+    </span>
+  </div>
+  <div className="kit-dialog-layer">
+    <div className="kit-dialog">
+      <span className="kit-type-heading">Which copy do you keep?</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        These notes were changed on two devices. The other copy is deleted.
+      </span>
+      <div className="kit-dialog-actions">
+        <span className="kit-button" data-variant="contained">
+          <span>Other device</span>
+        </span>
+        <span className="kit-button">
+          <span>This device</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<Dialog ref={dialog} backBehavior="block">
+  <DialogBackdrop />
+  <DialogContent>
+    <DialogTitle>Which copy do you keep?</DialogTitle>
+    <DialogDescription>
+      These notes were changed on two devices. The other copy is deleted.
+    </DialogDescription>
+    <DialogActions>
+      <Button variant="contained" onPress={() => keep('remote')}>
+        <ButtonText>Other device</ButtonText>
+      </Button>
+      <Button onPress={() => keep('local')}>
+        <ButtonText>This device</ButtonText>
+      </Button>
+    </DialogActions>
+  </DialogContent>
+</Dialog>
+```
+
+`keep` saves the choice, then calls `dialog.current?.close()`.
+
+### Choice in a menu
+
+A [Menu](/docs/components/menu) in a dialog opens above it, for a choice that does not need a list in the panel. The back action closes the menu first, then the dialog.
+
+<PhonePreview view="full">
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Treasure Island</span>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <span className="kit-type-secondary" data-text-color="secondary">
+      Robert Louis Stevenson, 1883
+    </span>
+    <div className="kit-row">
+      <span className="kit-button" data-variant="contained">
+        <span>Move the book</span>
+      </span>
+    </div>
+  </div>
+  <div className="kit-dialog-layer">
+    <div className="kit-dialog">
+      <span className="kit-type-heading">Move this book</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Choose the shelf it goes to.
+      </span>
+      <div className="kit-row">
+        <div className="kit-menu-anchor">
+          <span className="kit-button" data-variant="contained">
+            <span>Shelf: Reading</span>
+          </span>
+          <div className="kit-menu">
+            <div className="kit-menu-item" data-disabled>
+              <span className="kit-menu-item-text">Reading</span>
+            </div>
+            <div className="kit-menu-item">
+              <span className="kit-menu-item-text">Want to read</span>
+            </div>
+            <div className="kit-menu-item">
+              <span className="kit-menu-item-text">Finished</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="kit-dialog-actions">
+        <span className="kit-button" data-variant="ghost">
+          <span>Cancel</span>
+        </span>
+        <span className="kit-button">
+          <span>Move</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+// Rendered in the DialogContent.
+function MoveForm({ book }: { book: Book }) {
+  const { close } = useDialog();
+  const [shelf, setShelf] = useState(book.shelf);
+  return (
+    <>
+      <DialogTitle>Move this book</DialogTitle>
+      <DialogDescription>Choose the shelf it goes to.</DialogDescription>
+      <Menu>
+        <MenuTrigger layout={{ alignSelf: 'flex-start' }}>
+          {(open) => (
+            <Button variant="contained" onPress={open}>
+              <ButtonText>{`Shelf: ${shelf}`}</ButtonText>
+            </Button>
+          )}
+        </MenuTrigger>
+        <MenuContent>
+          {shelves.map((name) => (
+            <MenuItem
+              key={name}
+              disabled={name === shelf}
+              onPress={() => setShelf(name)}
+            >
+              <MenuItemText>{name}</MenuItemText>
+            </MenuItem>
+          ))}
+        </MenuContent>
+      </Menu>
+      <DialogActions>
+        <Button variant="ghost" onPress={close}>
+          <ButtonText>Cancel</ButtonText>
+        </Button>
+        <Button
+          onPress={() => {
+            moveBook(book, shelf);
+            close();
+          }}
+        >
+          <ButtonText>Move</ButtonText>
+        </Button>
+      </DialogActions>
+    </>
+  );
+}
+```
+
+## Props
+
+`Dialog`:
+
+| Prop           | Type                 | Default   | Description                                                                                           |
+| -------------- | -------------------- | --------- | ----------------------------------------------------------------------------------------------------- |
+| `ref`          | `Ref<DialogRef>`     | None      | `open()` and `close()`.                                                                               |
+| `children`     | `ReactNode`          | Required  | A `DialogBackdrop`, then a `DialogContent`. Mounted while the dialog is open.                         |
+| `backBehavior` | `'close' \| 'block'` | `'close'` | `'close'`: the back action and a press beside the panel close the dialog. `'block'`: they do nothing. |
+| `onShow`       | `() => void`         | None      | Called once the dialog is open.                                                                       |
+| `onDismiss`    | `() => void`         | None      | Called once the dialog is closed, after its exit animation.                                           |
+
+`DialogBackdrop` is the [`Backdrop`](https://github.com/Online13/nitro-ui-kit/blob/main/packages/layer/README.md#backdrop) of `nitro-ui-layer`. `children` or `transparent` replace the color: they go without the other props.
+
+| Prop           | Type           | Default      | Description                                     |
+| -------------- | -------------- | ------------ | ----------------------------------------------- |
+| `color`        | `ColorValue`   | Black at 40% | Color of the backdrop, its opacity included.    |
+| `fadeDuration` | `number`       | `0.2`        | Duration of the fade, in seconds. `0`: no fade. |
+| `children`     | `ReactElement` | None         | Draws this element instead of the color.        |
+| `transparent`  | `boolean`      | `false`      | Draws nothing. A press still closes the dialog. |
+
+`DialogContent` takes the NitroUI `ViewProps`. Its `style` and its `layout` are merged over the default: their keys win.
+
+| Key                       | Default                                                                             |
+| ------------------------- | ----------------------------------------------------------------------------------- |
+| `style`                   | `background: theme.surface`, `cornerRadius: radius.lg`, `cornerCurve: 'continuous'` |
+| `layout`, for the panel   | `width: '100%'`, `maxWidth: 396`                                                    |
+| `layout`, for the content | `padding: spacing.xl`, `gap: spacing.md`                                            |
+
+The text parts take the props of the component they wrap, without the prop that sets their look.
+
+| Part                | Props                         | Look                                   |
+| ------------------- | ----------------------------- | -------------------------------------- |
+| `DialogTitle`       | `TitleProps` without `size`   | `Title` `small`: `typography.heading`. |
+| `DialogDescription` | `TextProps` without `variant` | `Text` `secondary`.                    |
+
+`DialogActions` takes the NitroUI `ViewProps`. Its `layout` is merged over the default: its keys win.
+
+| Part            | Default layout                                                                                                    |
+| --------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `DialogActions` | A row that wraps, `justifyContent: 'flex-end'`, with a `spacing.sm` gap and `marginTop: spacing.md` over the gap. |
+
+`useDialog()` returns `{ isOpen, close }` in a component inside the dialog.
+
+## Related
+
+- [Button](/docs/components/button)
+- [Title](/docs/components/title)
+- [Text](/docs/components/text)
+- [Field](/docs/components/field) and [Input](/docs/components/input): the content of a form.
+- [Menu](/docs/components/menu): a choice in a dialog, or the item that opens one.
+- [`nitro-ui-layer`](https://github.com/Online13/nitro-ui-kit/blob/main/packages/layer/README.md): the package that shows the dialog above the app.

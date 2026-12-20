@@ -7,6 +7,7 @@ export const routes = {
   // Core
   PRESSABLE: 'Pressable',
   BASE_TEXT: 'BaseText',
+  LAYER: 'Layer',
   // Typography
   TITLE: 'Title',
   TEXT: 'Text',
@@ -38,6 +39,7 @@ export const routes = {
   SKELETON: 'Skeleton',
   SPINNER: 'Spinner',
   STATE_VIEW: 'StateView',
-  // Packages
-  LAYER: 'Layer',
+  // Overlays
+  MENU: 'Menu',
+  DIALOG: 'Dialog',
 } as const;

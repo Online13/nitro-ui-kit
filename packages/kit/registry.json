@@ -397,6 +397,34 @@
       ],
       "dependencies": [],
       "registryDependencies": ["pressable", "text"]
+    },
+    {
+      "name": "dialog",
+      "type": "component",
+      "title": "Dialog",
+      "description": "Panel above the whole app that asks for an answer or a short input. Composed of DialogBackdrop, DialogContent, DialogTitle, DialogDescription and DialogActions.",
+      "files": [
+        {
+          "path": "components/dialog.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": ["nitro-ui-layer@0.6.0"],
+      "registryDependencies": ["title", "text"]
+    },
+    {
+      "name": "menu",
+      "type": "component",
+      "title": "Menu",
+      "description": "A list of actions that opens next to the element that opens it. Composed of MenuTrigger, MenuContent, MenuItem, MenuItemText, MenuItemIcon and MenuSeparator.",
+      "files": [
+        {
+          "path": "components/menu.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": ["nitro-ui-layer@0.6.0"],
+      "registryDependencies": ["pressable", "text", "icon", "divider"]
     }
   ]
 }

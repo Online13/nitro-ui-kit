@@ -51,6 +51,7 @@ import { Button, ButtonText } from '../components/ui/button';
 | Navigation | `app-bar`, `tabs`                                                                         |
 | Forms      | `input`, `textarea`, `field`, `switch`, `checkbox`, `radio`, `slider`                     |
 | Feedback   | `skeleton`, `spinner`, `state-view`                                                       |
+| Overlays   | `menu`, `dialog`                                                                          |
 | Theme      | `theme`: colors in light and dark, typography, spacing, radius, sizes, opacity and motion |
 
 Every component has a page with its props and examples, under [Components](https://nitro-ui-kit.dev/docs/components). The tokens of the theme are under [Foundations](https://nitro-ui-kit.dev/docs/foundations).

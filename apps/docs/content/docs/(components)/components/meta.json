@@ -35,6 +35,9 @@
     "---Feedback---",
     "skeleton",
     "spinner",
-    "state-view"
+    "state-view",
+    "---Overlays---",
+    "menu",
+    "dialog"
   ]
 }
