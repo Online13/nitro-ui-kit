@@ -1,7 +1,9 @@
 import { useState, type ReactNode } from 'react';
 import { Pressable as NativePressable } from 'nitro-ui-pressable';
+import { Button, ButtonText } from '../lib/ui/button';
 import { ChipGroup, type ChipOption } from '../lib/ui/chip-group';
 import { Pressable, type PressableProps } from '../lib/ui/pressable';
+import { SegmentedControl } from '../lib/ui/segmented-control';
 import { Text } from '../lib/ui/text';
 import { DemoScreen } from '../components/organisms/DemoScreen';
 import { Playground } from '../components/organisms/Playground';
@@ -62,6 +64,20 @@ function Tile({
   );
 }
 
+type Delay = '200' | '500' | '1500';
+const delays: readonly ChipOption<Delay>[] = [
+  { value: '200', label: '200' },
+  { value: '500', label: '500, default' },
+  { value: '1500', label: '1500' },
+];
+
+/** What happens to the Pressable while it is held. */
+type Stop = 'disabled' | 'removed';
+const stops = [
+  { value: 'disabled', label: 'Disabled' },
+  { value: 'removed', label: 'Removed' },
+] as const;
+
 /**
  * The events of the last press of a `nitro-ui-pressable` Pressable, in the order they came.
  * `onPressIn` starts a new line.
@@ -75,11 +91,12 @@ function usePressEvents() {
       onPressOut: (cancelled: boolean) => add(`onPressOut(${cancelled})`),
       onPress: () => add('onPress'),
     },
+    onLongPress: () => add('onLongPress'),
     result: events.length === 0 ? 'No event yet.' : events.join(' → '),
   };
 }
 
-/** The Pressable screen: its press feedback, pressScale and pressOpacity, disabled, onPressedChange, nested Pressables, and the events of nitro-ui-pressable. */
+/** The Pressable screen: its press feedback, pressScale and pressOpacity, disabled, onPressedChange, the long press, nested Pressables, and the events of nitro-ui-pressable. */
 export function PressableScreen() {
   const theme = useTheme();
   const [feedback, setFeedback] = useState<Feedback>('scale');
@@ -87,7 +104,15 @@ export function PressableScreen() {
   const tile = usePressLog();
   const nested = usePressLog();
   const [pressed, setPressed] = useState(false);
+  const [delay, setDelay] = useState<Delay>('500');
+  const long = usePressLog();
+  const [longPressed, setLongPressed] = useState(false);
+  const stopped = usePressLog();
+  const [stop, setStop] = useState<Stop>('disabled');
+  const [isStopped, setStopped] = useState(false);
+  const longNested = usePressLog();
   const native = usePressEvents();
+  const nativeLong = usePressEvents();
   const nativeOuter = usePressEvents();
   const nativeInner = usePressEvents();
   const disabledInner = usePressLog();
@@ -134,6 +159,65 @@ export function PressableScreen() {
         <Preview result={pressed ? 'Pressed: true' : 'Pressed: false'}>
           <Tile label="Hold me" onPressedChange={setPressed} />
         </Preview>
+      </Section>
+
+      <Section
+        title="Long press"
+        description="onLongPress is called while the finger is down, after delayLongPress milliseconds. The touch then does not call onPress."
+      >
+        <Preview result={`${long.result} Pressed: ${longPressed}.`}>
+          <Control label="delayLongPress">
+            <ChipGroup options={delays} value={delay} onChange={setDelay} />
+          </Control>
+          <Tile
+            label="Tap or hold me"
+            delayLongPress={Number(delay)}
+            onPress={long.press('onPress')}
+            onLongPress={long.press('onLongPress')}
+            onPressedChange={setLongPressed}
+          />
+        </Preview>
+        <Control label="Disabled or removed during the hold: no onPress, no onLongPress">
+          <Preview result={stopped.result}>
+            <SegmentedControl options={stops} value={stop} onChange={setStop} />
+            {isStopped && stop === 'removed' ? null : (
+              <Tile
+                label={isStopped ? 'Disabled' : 'Hold me for a second'}
+                disabled={isStopped}
+                delayLongPress={1000}
+                onPress={stopped.press('onPress')}
+                onLongPress={stopped.press('onLongPress')}
+                onPressedChange={(isPressed) => {
+                  if (isPressed) setTimeout(() => setStopped(true), 400);
+                }}
+              />
+            )}
+            <Button variant="ghost" onPress={() => setStopped(false)}>
+              <ButtonText>Start again</ButtonText>
+            </Button>
+          </Preview>
+        </Control>
+        <Control label="Inside a Pressable with onLongPress: the inner one takes the hold">
+          <Preview result={longNested.result}>
+            <Tile
+              label="Outer, with onLongPress"
+              onPress={longNested.press('Outer onPress')}
+              onLongPress={longNested.press('Outer onLongPress')}
+            >
+              <Pressable
+                onPress={longNested.press('Inner onPress')}
+                layout={{ padding: spacing.md }}
+                style={{
+                  background: theme.muted,
+                  cornerRadius: radius.sm,
+                  cornerCurve: 'continuous',
+                }}
+              >
+                <Text>Inner, without onLongPress</Text>
+              </Pressable>
+            </Tile>
+          </Preview>
+        </Control>
       </Section>
 
       <Section
@@ -197,17 +281,34 @@ export function PressableScreen() {
             <Text variant="strong">Tap, hold, drag or scroll from here</Text>
           </NativePressable>
         </Preview>
+        <Control label="With onLongPress: a hold ends with onPressOut(true)">
+          <Preview result={nativeLong.result}>
+            <NativePressable
+              {...nativeLong.props}
+              onLongPress={nativeLong.onLongPress}
+              layout={{ alignSelf: 'stretch', padding: spacing.lg }}
+              style={{
+                background: theme.surface,
+                cornerRadius: radius.md,
+                cornerCurve: 'continuous',
+              }}
+            >
+              <Text variant="strong">Hold, then lift or scroll</Text>
+            </NativePressable>
+          </Preview>
+        </Control>
       </Section>
 
       <Section
         title="Native events, nested"
-        description="The inner one takes the press: the outer one gets no event."
+        description="The inner one takes the press: the outer one gets no event, and no onLongPress."
       >
         <Preview
           result={`Outer: ${nativeOuter.result}\nInner: ${nativeInner.result}`}
         >
           <NativePressable
             {...nativeOuter.props}
+            onLongPress={nativeOuter.onLongPress}
             layout={{
               alignSelf: 'stretch',
               gap: spacing.md,
