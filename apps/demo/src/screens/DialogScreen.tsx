@@ -12,7 +12,17 @@ import {
   type DialogRef,
 } from '../lib/ui/dialog';
 import { Field, FieldLabel } from '../lib/ui/field';
+import { IconButton } from '../lib/ui/icon-button';
 import { Input } from '../lib/ui/input';
+import {
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuItemIcon,
+  MenuItemText,
+  MenuSeparator,
+  MenuTrigger,
+} from '../lib/ui/menu';
 import { SegmentedControl } from '../lib/ui/segmented-control';
 import { Text } from '../lib/ui/text';
 import { DemoScreen } from '../components/organisms/DemoScreen';
@@ -21,6 +31,7 @@ import { Control } from '../components/molecules/Control';
 import { FlagChips } from '../components/molecules/FlagChips';
 import { Preview } from '../components/molecules/Preview';
 import { Section } from '../components/molecules/Section';
+import { icons } from '../assets/icons';
 import treasureIsland from '../assets/images/treasure-island.jpg';
 import { radius, sizes, spacing, useTheme } from '../lib/theme/theme';
 import { toOptions } from '../utils/options';
@@ -75,7 +86,61 @@ function RenameForm({
   );
 }
 
-/** The Dialog screen: backBehavior and the parts, a confirmation, a form, an answer to give, long content and edge cases. */
+const shelves = ['Reading', 'Want to read', 'Finished'] as const;
+type Shelf = (typeof shelves)[number];
+
+/** A dialog with a choice to make in a menu, which opens above it. */
+function MoveForm({
+  shelf,
+  onMove,
+}: {
+  shelf: Shelf;
+  onMove: (shelf: Shelf) => void;
+}) {
+  const { close } = useDialog();
+  const [value, setValue] = useState(shelf);
+  return (
+    <>
+      <DialogTitle>Move Treasure Island</DialogTitle>
+      <DialogDescription>Choose the shelf it goes to.</DialogDescription>
+      <Menu>
+        <MenuTrigger layout={{ alignSelf: 'flex-start' }}>
+          {(open) => (
+            <Button variant="contained" onPress={open}>
+              <ButtonText>{`Shelf: ${value}`}</ButtonText>
+            </Button>
+          )}
+        </MenuTrigger>
+        <MenuContent>
+          {shelves.map((name) => (
+            <MenuItem
+              key={name}
+              disabled={name === value}
+              onPress={() => setValue(name)}
+            >
+              <MenuItemText>{name}</MenuItemText>
+            </MenuItem>
+          ))}
+        </MenuContent>
+      </Menu>
+      <DialogActions>
+        <Button variant="ghost" onPress={close}>
+          <ButtonText>Cancel</ButtonText>
+        </Button>
+        <Button
+          onPress={() => {
+            onMove(value);
+            close();
+          }}
+        >
+          <ButtonText>Move</ButtonText>
+        </Button>
+      </DialogActions>
+    </>
+  );
+}
+
+/** The Dialog screen: backBehavior and the parts, a confirmation, a form, menus, an answer to give, long content and edge cases. */
 export function DialogScreen() {
   const theme = useTheme();
   const [backBehavior, setBackBehavior] = useState<BackBehavior>('close');
@@ -88,10 +153,15 @@ export function DialogScreen() {
   const [deleted, setDeleted] = useState('Nothing answered yet.');
   const [name, setName] = useState('Summer reading');
   const [answer, setAnswer] = useState('Nothing answered yet.');
+  const [shelf, setShelf] = useState<Shelf>('Reading');
+  const [listEvent, setListEvent] = useState('Nothing chosen yet.');
 
   const playground = useRef<DialogRef>(null);
   const confirmation = useRef<DialogRef>(null);
   const form = useRef<DialogRef>(null);
+  const move = useRef<DialogRef>(null);
+  const list = useRef<DialogRef>(null);
+  const deletion = useRef<DialogRef>(null);
   const required = useRef<DialogRef>(null);
   const styled = useRef<DialogRef>(null);
   const picture = useRef<DialogRef>(null);
@@ -231,6 +301,99 @@ export function DialogScreen() {
             </DialogContent>
           </Dialog>
         </Preview>
+      </Section>
+
+      <Section
+        title="With a menu"
+        description="A Menu opens above the dialog it is in. The back action closes the menu first, then the dialog."
+      >
+        <Control label="A choice to make in the dialog">
+          <Preview align="center" result={`On the shelf: ${shelf}`}>
+            <Button variant="contained" onPress={() => move.current?.open()}>
+              <ButtonText>Move the book</ButtonText>
+            </Button>
+            <Dialog ref={move}>
+              <DialogBackdrop />
+              <DialogContent>
+                <MoveForm shelf={shelf} onMove={setShelf} />
+              </DialogContent>
+            </Dialog>
+          </Preview>
+        </Control>
+        <Control label="More actions, and one that opens a second dialog">
+          <Preview align="center" result={listEvent}>
+            <Button variant="contained" onPress={() => list.current?.open()}>
+              <ButtonText>Show the list</ButtonText>
+            </Button>
+            <Dialog ref={list}>
+              <DialogBackdrop />
+              <DialogContent>
+                <View
+                  layout={{
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    gap: spacing.md,
+                  }}
+                >
+                  <DialogTitle layout={{ flex: 1 }}>
+                    Adventure books
+                  </DialogTitle>
+                  <Menu>
+                    <MenuTrigger>
+                      {(open) => (
+                        <IconButton icon={icons.more} onPress={open} />
+                      )}
+                    </MenuTrigger>
+                    <MenuContent>
+                      <MenuItem onPress={() => setListEvent('Shared.')}>
+                        <MenuItemIcon source={icons.share} />
+                        <MenuItemText>Share</MenuItemText>
+                      </MenuItem>
+                      <MenuSeparator />
+                      <MenuItem
+                        destructive
+                        onPress={() => deletion.current?.open()}
+                      >
+                        <MenuItemIcon source={icons.trash} />
+                        <MenuItemText>Delete</MenuItemText>
+                      </MenuItem>
+                    </MenuContent>
+                  </Menu>
+                </View>
+                <DialogDescription>12 books, 3 of them read.</DialogDescription>
+                <DialogActions>
+                  <Button onPress={() => list.current?.close()}>
+                    <ButtonText>Done</ButtonText>
+                  </Button>
+                </DialogActions>
+              </DialogContent>
+            </Dialog>
+            <Dialog ref={deletion}>
+              <DialogBackdrop />
+              <DialogContent>
+                <DialogTitle>Delete these 12 books?</DialogTitle>
+                <DialogActions>
+                  <Button
+                    variant="ghost"
+                    onPress={() => deletion.current?.close()}
+                  >
+                    <ButtonText>Keep them</ButtonText>
+                  </Button>
+                  <Button
+                    color="destructive"
+                    onPress={() => {
+                      setListEvent('Deleted.');
+                      deletion.current?.close();
+                      list.current?.close();
+                    }}
+                  >
+                    <ButtonText>Delete them</ButtonText>
+                  </Button>
+                </DialogActions>
+              </DialogContent>
+            </Dialog>
+          </Preview>
+        </Control>
       </Section>
 
       <Section

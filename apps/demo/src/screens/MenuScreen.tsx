@@ -1,6 +1,6 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { useSafeAreaInsets, View } from 'nitro-ui-renderer';
-import { Backdrop, Layer, type LayerRef } from 'nitro-ui-layer';
+import { Layer, type LayerRef } from 'nitro-ui-layer';
 import { useNavigation } from 'nitro-ui-navigation';
 import {
   AppBar,
@@ -9,7 +9,18 @@ import {
   AppBarTitle,
 } from '../lib/ui/app-bar';
 import { Button, ButtonText } from '../lib/ui/button';
+import {
+  Dialog,
+  DialogActions,
+  DialogBackdrop,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  useDialog,
+  type DialogRef,
+} from '../lib/ui/dialog';
 import { IconButton } from '../lib/ui/icon-button';
+import { Input } from '../lib/ui/input';
 import {
   Item,
   ItemActions,
@@ -28,7 +39,6 @@ import {
   MenuTrigger,
 } from '../lib/ui/menu';
 import { SegmentedControl } from '../lib/ui/segmented-control';
-import { Text } from '../lib/ui/text';
 import { DemoScreen } from '../components/organisms/DemoScreen';
 import { Playground } from '../components/organisms/Playground';
 import { Control } from '../components/molecules/Control';
@@ -38,7 +48,7 @@ import { Section } from '../components/molecules/Section';
 import { Result } from '../components/atoms/Result';
 import { usePressLog, type PressLog } from '../hooks/usePressLog';
 import { icons } from '../assets/icons';
-import { radius, sizes, spacing, useTheme } from '../lib/theme/theme';
+import { sizes, spacing, useTheme } from '../lib/theme/theme';
 import { toOptions } from '../utils/options';
 
 /** How many plain items the playground menu has after the three of the kit example. */
@@ -132,9 +142,40 @@ function PlacementScreen({ onClose }: { onClose: () => void }) {
   );
 }
 
-/** The Menu screen: the parts, a menu that scrolls, the placement, and what an item can open. */
+/** The form of the dialog that the item "Rename" opens. */
+function RenameForm({
+  name,
+  onRename,
+}: {
+  name: string;
+  onRename: (name: string) => void;
+}) {
+  const { close } = useDialog();
+  const [value, setValue] = useState(name);
+  return (
+    <>
+      <DialogTitle>Rename the book</DialogTitle>
+      <Input placeholder="Title" value={value} onChangeText={setValue} />
+      <DialogActions>
+        <Button variant="ghost" onPress={close}>
+          <ButtonText>Cancel</ButtonText>
+        </Button>
+        <Button
+          disabled={value.trim() === ''}
+          onPress={() => {
+            onRename(value.trim());
+            close();
+          }}
+        >
+          <ButtonText>Save</ButtonText>
+        </Button>
+      </DialogActions>
+    </>
+  );
+}
+
+/** The Menu screen: the parts, a menu that scrolls, the placement, and the dialogs an item opens. */
 export function MenuScreen() {
-  const theme = useTheme();
   const navigation = useNavigation();
   const [flags, setFlags] = useState({
     MenuItemIcon: true,
@@ -150,8 +191,10 @@ export function MenuScreen() {
   const edges = usePressLog();
 
   const placement = useRef<LayerRef>(null);
-  const confirm = useRef<LayerRef>(null);
-  const [deleted, setDeleted] = useState(false);
+  const rename = useRef<DialogRef>(null);
+  const confirm = useRef<DialogRef>(null);
+  /** The title of the book, until it is deleted. */
+  const [book, setBook] = useState<string | undefined>('Kidnapped');
 
   return (
     <DemoScreen
@@ -283,56 +326,54 @@ export function MenuScreen() {
       </Section>
 
       <Section
-        title="What an item opens"
-        description="onPress runs once the menu has left the screen."
+        title="Opens a dialog"
+        description="onPress runs once the menu has left the screen: an item can open a Dialog, or leave the screen."
       >
-        <Preview
-          align="center"
-          result={deleted ? 'The book is deleted.' : 'The book is there.'}
-        >
+        <Preview align="center" result={book ?? 'The book is deleted.'}>
           <MoreMenu>
-            <MenuItem destructive onPress={() => confirm.current?.open()}>
-              <MenuItemText>Delete: opens a layer</MenuItemText>
+            <MenuItem onPress={() => rename.current?.open()}>
+              <MenuItemIcon source={icons.edit} />
+              <MenuItemText>Rename: opens a form</MenuItemText>
             </MenuItem>
+            <MenuItem destructive onPress={() => confirm.current?.open()}>
+              <MenuItemIcon source={icons.trash} />
+              <MenuItemText>Delete: asks first</MenuItemText>
+            </MenuItem>
+            <MenuSeparator />
             <MenuItem onPress={() => navigation.goBack()}>
               <MenuItemText>Back: leaves the screen</MenuItemText>
             </MenuItem>
           </MoreMenu>
-          <Layer ref={confirm}>
-            <Backdrop />
-            <View
-              layout={{
-                flex: 1,
-                justifyContent: 'center',
-                padding: spacing.xl,
-              }}
-            >
-              <View
-                layout={{
-                  gap: spacing.md,
-                  padding: spacing.xl,
-                  borderWidth: sizes.hairline,
-                }}
-                style={{
-                  background: theme.background,
-                  borderColor: theme.border,
-                  cornerRadius: radius.lg,
-                  cornerCurve: 'continuous',
-                }}
-              >
-                <Text>A layer opened by the item.</Text>
+          <Dialog ref={rename}>
+            <DialogBackdrop />
+            <DialogContent>
+              <RenameForm name={book ?? ''} onRename={setBook} />
+            </DialogContent>
+          </Dialog>
+          <Dialog ref={confirm}>
+            <DialogBackdrop />
+            <DialogContent>
+              <DialogTitle>Delete this book?</DialogTitle>
+              <DialogDescription>Its notes are deleted too.</DialogDescription>
+              <DialogActions>
+                <Button
+                  variant="ghost"
+                  onPress={() => confirm.current?.close()}
+                >
+                  <ButtonText>Cancel</ButtonText>
+                </Button>
                 <Button
                   color="destructive"
                   onPress={() => {
-                    setDeleted(true);
+                    setBook(undefined);
                     confirm.current?.close();
                   }}
                 >
                   <ButtonText>Delete</ButtonText>
                 </Button>
-              </View>
-            </View>
-          </Layer>
+              </DialogActions>
+            </DialogContent>
+          </Dialog>
         </Preview>
       </Section>
 
