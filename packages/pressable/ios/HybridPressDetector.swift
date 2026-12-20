@@ -8,6 +8,22 @@ final class HybridPressDetector: HybridPressDetectorSpec {
   var onPressIn: (any Callback<(), Void>)?
   var onPressOut: (any Callback<Bool, Void>)?
   var onPress: (any Callback<(), Void>)?
+  var onLongPress: (any Callback<(), Void>)? {
+    didSet {
+      guard onLongPress != nil else {
+        recognizer.onLongPress = nil
+        return
+      }
+      recognizer.onLongPress = { [weak self] in
+        self?.report { try $0.onLongPress?.callSync() }
+      }
+    }
+  }
+
+  var delayLongPress: Double {
+    get { recognizer.longPressDelay * 1000 }
+    set { recognizer.longPressDelay = newValue / 1000 }
+  }
 
   var disabled: Bool {
     get { !recognizer.isEnabled }

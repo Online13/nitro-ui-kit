@@ -15,6 +15,17 @@ class HybridPressDetector : HybridPressDetectorSpec() {
   override var onPressIn: Callback<() -> Unit>? = null
   override var onPressOut: Callback<(cancelled: Boolean) -> Unit>? = null
   override var onPress: Callback<() -> Unit>? = null
+  override var onLongPress: Callback<() -> Unit>? = null
+    set(value) {
+      field = value
+      listener.onLongPress = if (value == null) null else ({ report { onLongPress?.callSync() } })
+    }
+
+  override var delayLongPress: Double
+    get() = listener.longPressDelay.toDouble()
+    set(value) {
+      listener.longPressDelay = value.toLong()
+    }
 
   override var disabled: Boolean
     get() = listener.isDisabled

@@ -1,10 +1,11 @@
 internal import UIKit
 internal import UIKit.UIGestureRecognizerSubclass
 
-/// Detects a press on the view it is attached to, or on a view inside it, and reports it: in, then out.
+/// Detects a press on the view it is attached to, or on a view inside it, and reports it: in, then out. A press that is
+/// held is a long press, when `onLongPress` is set: it then ends as a cancelled press.
 ///
 /// While the finger is down the recognizer stays possible, so it takes the touch from no one: the scroll view around
-/// the view still scrolls, even after the finger was held. It recognizes when the finger lifts.
+/// the view still scrolls, even after the finger was held or after a long press. It recognizes when the finger lifts.
 final class PressGestureRecognizer: UIGestureRecognizer {
   /// Points the finger can move before the press is cancelled.
   private static let allowableMovement: CGFloat = 10
@@ -17,6 +18,10 @@ final class PressGestureRecognizer: UIGestureRecognizer {
   /// Gets `true` when the press was cancelled.
   var onPressOut: ((Bool) -> Void)?
   var onPress: (() -> Void)?
+  /// Without it, a press that is held stays a press.
+  var onLongPress: (() -> Void)?
+  /// Seconds from `onPressIn` to `onLongPress`. Read when the press starts.
+  var longPressDelay: TimeInterval = 0.5
 
   /// The touch of the current press.
   private weak var pressTouch: UITouch?
@@ -26,6 +31,10 @@ final class PressGestureRecognizer: UIGestureRecognizer {
   private var isPressed = false
   /// The press that starts after `scrollDelay`.
   private var pendingPressIn: DispatchWorkItem?
+  /// The long press that comes after `longPressDelay`.
+  private var pendingLongPress: DispatchWorkItem?
+  /// `onLongPress` was called for the current press, so it does not end as a press.
+  private var isLongPressed = false
 
   init() {
     super.init(target: nil, action: nil)
@@ -80,10 +89,15 @@ final class PressGestureRecognizer: UIGestureRecognizer {
       pendingPressIn = nil
       pressIn()
     }
-    pressTouch = nil
-    isPressed = false
-    onPressOut?(false)
-    onPress?()
+    if isLongPressed {
+      cancelPress(later: false)
+    } else {
+      stopLongPress()
+      pressTouch = nil
+      isPressed = false
+      onPressOut?(false)
+      onPress?()
+    }
     state = .ended
   }
 
@@ -107,6 +121,7 @@ final class PressGestureRecognizer: UIGestureRecognizer {
   func cancelPress(later: Bool) {
     pendingPressIn?.cancel()
     pendingPressIn = nil
+    stopLongPress()
     pressTouch = nil
     guard isPressed else { return }
     isPressed = false
@@ -121,7 +136,29 @@ final class PressGestureRecognizer: UIGestureRecognizer {
 
   private func pressIn() {
     isPressed = true
+    isLongPressed = false
+    // Before `onPressIn`: JavaScript can disable or remove the view there, which stops the long press.
+    if onLongPress != nil {
+      let pending = DispatchWorkItem { [weak self] in
+        self?.longPress()
+      }
+      pendingLongPress = pending
+      DispatchQueue.main.asyncAfter(deadline: .now() + longPressDelay, execute: pending)
+    }
     onPressIn?()
+  }
+
+  private func longPress() {
+    pendingLongPress = nil
+    // The handler was removed during the press: it stays a press.
+    guard isPressed, let onLongPress else { return }
+    isLongPressed = true
+    onLongPress()
+  }
+
+  private func stopLongPress() {
+    pendingLongPress?.cancel()
+    pendingLongPress = nil
   }
 
   /// Whether a view inside takes the touch: one between the touched view and the view of this recognizer is a

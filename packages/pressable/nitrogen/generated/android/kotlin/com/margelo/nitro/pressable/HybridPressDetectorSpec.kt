@@ -39,6 +39,12 @@ abstract class HybridPressDetectorSpec: HybridObject() {
   @get:Keep
   @set:DoNotStrip
   @set:Keep
+  abstract var delayLongPress: Double
+
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
   abstract var onPressIn: Callback<() -> Unit>?
 
   @get:DoNotStrip
@@ -52,6 +58,12 @@ abstract class HybridPressDetectorSpec: HybridObject() {
   @set:DoNotStrip
   @set:Keep
   abstract var onPress: Callback<() -> Unit>?
+
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
+  abstract var onLongPress: Callback<() -> Unit>?
 
   // Methods
   @DoNotStrip

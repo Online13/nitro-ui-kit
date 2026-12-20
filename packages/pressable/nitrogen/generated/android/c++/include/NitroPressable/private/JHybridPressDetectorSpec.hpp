@@ -73,12 +73,16 @@ namespace margelo::nitro::pressable {
     // Properties
     jboolean getDisabled();
     void setDisabled(jboolean disabled);
+    jdouble getDelayLongPress();
+    void setDelayLongPress(jdouble delayLongPress);
     jni::local_ref<JOptional<JCallback<margelo::nitro::pressable::JCallback_void::JavaPart>>> getOnPressIn();
     void setOnPressIn(const jni::local_ref<JOptional<JCallback<margelo::nitro::pressable::JCallback_void::JavaPart>>>& onPressIn);
     jni::local_ref<JOptional<JCallback<margelo::nitro::pressable::JCallback_void_bool::JavaPart>>> getOnPressOut();
     void setOnPressOut(const jni::local_ref<JOptional<JCallback<margelo::nitro::pressable::JCallback_void_bool::JavaPart>>>& onPressOut);
     jni::local_ref<JOptional<JCallback<margelo::nitro::pressable::JCallback_void::JavaPart>>> getOnPress();
     void setOnPress(const jni::local_ref<JOptional<JCallback<margelo::nitro::pressable::JCallback_void::JavaPart>>>& onPress);
+    jni::local_ref<JOptional<JCallback<margelo::nitro::pressable::JCallback_void::JavaPart>>> getOnLongPress();
+    void setOnLongPress(const jni::local_ref<JOptional<JCallback<margelo::nitro::pressable::JCallback_void::JavaPart>>>& onLongPress);
 
   public:
     // Methods

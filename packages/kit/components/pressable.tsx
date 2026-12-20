@@ -13,9 +13,17 @@ export interface PressableProps extends ViewProps {
    * Called after the finger lifts without having moved, once the press animation has ended: the
    * view reaches its pressed look, goes back, and then `onPress` runs. A finger that moves more
    * than about 10 points cancels the press: `onPress` is not called, and the scroll view around
-   * the view scrolls, even after the finger was held.
+   * the view scrolls, even after the finger was held. Not called after `onLongPress`.
    */
   onPress?: () => void;
+  /**
+   * Called while the finger is still down, once it was held `delayLongPress` without moving. It
+   * does not wait for the press animation. The pressed look stays until the finger lifts. Without
+   * it, a press that is held still calls `onPress`.
+   */
+  onLongPress?: () => void;
+  /** Milliseconds from press-in to `onLongPress`. Default: 500. */
+  delayLongPress?: number;
   /** Called with `true` on press-in, and `false` when the pressed look is released. */
   onPressedChange?: (pressed: boolean) => void;
   /** Stops handling presses. No disabled look: the component built on Pressable applies it. Default: false. */
@@ -37,10 +45,13 @@ export interface PressableProps extends ViewProps {
  * package.
  *
  * A `Pressable` inside another one takes the press: the outer one shows no pressed look and does
- * not call `onPress`. A disabled one takes nothing, so the press goes to the outer one.
+ * not call `onPress` or `onLongPress`. A disabled one takes nothing, so the press goes to the
+ * outer one.
  */
 export function Pressable({
   onPress,
+  onLongPress,
+  delayLongPress,
   onPressedChange,
   disabled = false,
   pressScale = motion.pressScale,
@@ -80,6 +91,8 @@ export function Pressable({
       disabled={disabled}
       onPressIn={press.onPressIn}
       onPressOut={press.onPressOut}
+      onLongPress={onLongPress}
+      delayLongPress={delayLongPress}
     />
   );
 }
