@@ -1,0 +1,82 @@
+---
+title: GitHub repository
+description: Use a public GitHub repository as a registry, with no build step and nothing to host.
+status: new
+---
+
+A public GitHub repository can be a registry. The CLI reads `registry.json` and your source files from the repository: you don't build the items, and you don't host them.
+
+## The repository
+
+Put `registry.json` at the root of the repository, next to the folders of the files:
+
+```txt
+registry.json
+components/
+  elapsed-time.tsx
+hooks/
+  use-elapsed-seconds.ts
+```
+
+`registry.json` has the same format as for a hosted registry. See [`registry.json`](/docs/registry/registry-json). The repository needs nothing else.
+
+Commit and push. The registry is ready.
+
+## Add an item
+
+In an app that ran `nitro-ui-kit init`, give the owner, the repository and the item. For the item `elapsed-time` of the repository `acme/ui`:
+
+```npm
+npx nitro-ui-kit add acme/ui/elapsed-time
+```
+
+The first time, `add` asks for a name for the registry, as for any [other registry](/docs/cli#items-of-another-registry), and proposes the `name` of `registry.json`. It writes the repository in the config:
+
+```json title="nitro-ui-kit.config.json"
+"registries": {
+  "acme": "acme/ui"
+}
+```
+
+After that, add the items by that name:
+
+```npm
+npx nitro-ui-kit add acme/elapsed-time
+```
+
+[`info`](/docs/cli#info) and [`diff`](/docs/cli#diff) read the repository too.
+
+## As the registry of the config
+
+```npm
+npx nitro-ui-kit init --registry acme/ui
+```
+
+The items of the repository then need no prefix, and their files go to the folders themselves. `init` adds the item named `theme` from that registry, so the repository needs one. See [The theme](/docs/registry/registry-json#the-theme).
+
+## What the CLI reads
+
+The CLI reads the default branch of the repository, at its last commit. It asks GitHub for that commit with `git ls-remote`, so [Git](https://git-scm.com) must be installed. Every file then comes from that commit: an item you pushed is available at once.
+
+You can't choose another branch, a tag or a commit yet.
+
+## Checks
+
+No build checks the registry, so the CLI does it when it reads the repository. `registry.json` must be valid, and two items can't have the same name. `add` also checks the items it copies: each file must exist, and each `@kit/` import must point to a file the item can import, with the [rules of the build](/docs/registry/registry-json#imports). When something is wrong, `add` writes no file:
+
+```txt
+The registry acme/ui has errors:
+- Item "elapsed-time": components/elapsed-time.tsx imports "@kit/hooks/use-elapsed-seconds", which is not a file of the item, of its registryDependencies or of the theme.
+```
+
+## Dependencies
+
+A name in `registryDependencies` is an item of the same repository. An item of another registry is a URL, such as `https://nitro-ui-kit.dev/r/pressable.json` for a kit component. An item of another GitHub repository can't be listed yet.
+
+## Private repositories
+
+Private repositories are not supported. GitHub gives the same answer for a private repository and for one that doesn't exist, so the CLI has one error for both:
+
+```txt
+Cannot read the GitHub repository acme/ui: it does not exist, it is private, or it has no registry.json at its root.
+```

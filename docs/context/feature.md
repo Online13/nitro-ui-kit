@@ -7,6 +7,7 @@
 - `init`: write `nitro-ui-kit.config.json` in the app (registry URL, target folders). See [Config file](registry.md#config-file). It ends with a block of instructions for coding agents in `AGENTS.md`. See [CLI usage](registry.md#cli-usage).
 - `add <name>`: copy an item and its item dependencies from the default registry. See [How `add` works](registry.md#how-add-works).
 - `add <url>`: copy an item from a third-party registry. The first time, the app gives that registry a name, written in `registries` of the config, and its files go to a subfolder of that name. See [Name the registries](registry.md#2-name-the-registries).
+- `add <owner>/<repo>/<name>`: copy an item from a public GitHub repository, with no build step. See [GitHub repositories](registry.md#github-repositories).
 - `add <registry>/<name>`: copy an item of a named registry.
 - The build writes the catalog of the registry, `index.json`, and lets a file import a file of an item of another registry.
 - `add --dry-run` and `add --diff`: say what `add` would do with each file and npm package, and show the lines that would change, without writing. See [Dry run](registry.md#dry-run).
@@ -63,4 +64,4 @@ Each component ships with a page in `apps/docs` and a screen in `apps/demo`. A c
 ## Later (not in scope yet)
 
 - **Skills (`packages/kit/skills/`):** agent skills shipped with the kit. Scope to be decided.
-- **GitHub registries:** create a registry from a GitHub repository. See [Registries](registry.md#registries).
+- **GitHub registries:** a branch, a tag or a commit, and private repositories. See [GitHub repositories](registry.md#github-repositories).
