@@ -474,6 +474,107 @@ With `backBehavior="block"`, a press beside the panel and the back action do not
 
 `keep` saves the choice, then calls `dialog.current?.close()`.
 
+### Choice in a menu
+
+A [Menu](/docs/components/menu) in a dialog opens above it, for a choice that does not need a list in the panel. The back action closes the menu first, then the dialog.
+
+<PhonePreview view="full">
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Treasure Island</span>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <span className="kit-type-secondary" data-text-color="secondary">
+      Robert Louis Stevenson, 1883
+    </span>
+    <div className="kit-row">
+      <span className="kit-button" data-variant="contained">
+        <span>Move the book</span>
+      </span>
+    </div>
+  </div>
+  <div className="kit-dialog-layer">
+    <div className="kit-dialog">
+      <span className="kit-type-heading">Move this book</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Choose the shelf it goes to.
+      </span>
+      <div className="kit-row">
+        <div className="kit-menu-anchor">
+          <span className="kit-button" data-variant="contained">
+            <span>Shelf: Reading</span>
+          </span>
+          <div className="kit-menu">
+            <div className="kit-menu-item" data-disabled>
+              <span className="kit-menu-item-text">Reading</span>
+            </div>
+            <div className="kit-menu-item">
+              <span className="kit-menu-item-text">Want to read</span>
+            </div>
+            <div className="kit-menu-item">
+              <span className="kit-menu-item-text">Finished</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="kit-dialog-actions">
+        <span className="kit-button" data-variant="ghost">
+          <span>Cancel</span>
+        </span>
+        <span className="kit-button">
+          <span>Move</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+// Rendered in the DialogContent.
+function MoveForm({ book }: { book: Book }) {
+  const { close } = useDialog();
+  const [shelf, setShelf] = useState(book.shelf);
+  return (
+    <>
+      <DialogTitle>Move this book</DialogTitle>
+      <DialogDescription>Choose the shelf it goes to.</DialogDescription>
+      <Menu>
+        <MenuTrigger layout={{ alignSelf: 'flex-start' }}>
+          {(open) => (
+            <Button variant="contained" onPress={open}>
+              <ButtonText>{`Shelf: ${shelf}`}</ButtonText>
+            </Button>
+          )}
+        </MenuTrigger>
+        <MenuContent>
+          {shelves.map((name) => (
+            <MenuItem
+              key={name}
+              disabled={name === shelf}
+              onPress={() => setShelf(name)}
+            >
+              <MenuItemText>{name}</MenuItemText>
+            </MenuItem>
+          ))}
+        </MenuContent>
+      </Menu>
+      <DialogActions>
+        <Button variant="ghost" onPress={close}>
+          <ButtonText>Cancel</ButtonText>
+        </Button>
+        <Button
+          onPress={() => {
+            moveBook(book, shelf);
+            close();
+          }}
+        >
+          <ButtonText>Move</ButtonText>
+        </Button>
+      </DialogActions>
+    </>
+  );
+}
+```
+
 ## Props
 
 `Dialog`:
@@ -524,4 +625,5 @@ The text parts take the props of the component they wrap, without the prop that 
 - [Title](/docs/components/title)
 - [Text](/docs/components/text)
 - [Field](/docs/components/field) and [Input](/docs/components/input): the content of a form.
+- [Menu](/docs/components/menu): a choice in a dialog, or the item that opens one.
 - [`nitro-ui-layer`](https://github.com/Online13/nitro-ui-kit/blob/main/packages/layer/README.md): the package that shows the dialog above the app.

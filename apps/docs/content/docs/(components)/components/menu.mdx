@@ -441,6 +441,135 @@ A button that needs one more choice opens a menu instead of a screen. A choice t
 </Menu>
 ```
 
+### Item that opens a dialog
+
+`onPress` is called once the menu has left the screen, so an item can open a [Dialog](/docs/components/dialog): a confirmation before an action that can't be undone, or a short form.
+
+<PhonePreview view="full">
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Notes</span>
+  </div>
+  <div className="kit-body">
+    <div className="kit-menu-list">
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">The apple barrel</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Chapter 11
+          </span>
+        </div>
+        <div className="kit-item-actions">
+          <span className="kit-icon-button">
+            <span className="kit-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
+              </svg>
+            </span>
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">The man of the island</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Chapter 15
+          </span>
+        </div>
+        <div className="kit-item-actions">
+          <span className="kit-icon-button">
+            <span className="kit-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
+              </svg>
+            </span>
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">The black spot again</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Chapter 29
+          </span>
+        </div>
+        <div className="kit-item-actions">
+          <span className="kit-icon-button">
+            <span className="kit-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
+              </svg>
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div className="kit-dialog-layer">
+    <div className="kit-dialog">
+      <span className="kit-type-heading">Delete this note?</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        It is deleted on all your devices.
+      </span>
+      <div className="kit-dialog-actions">
+        <span className="kit-button" data-variant="ghost">
+          <span>Cancel</span>
+        </span>
+        <span className="kit-button" data-color="destructive">
+          <span>Delete</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function NoteMenu({ note }: { note: Note }) {
+  const confirm = useRef<DialogRef>(null);
+  return (
+    <>
+      <Menu>
+        <MenuTrigger>
+          {(open) => <IconButton icon={icons.more} onPress={open} />}
+        </MenuTrigger>
+        <MenuContent>
+          <MenuItem onPress={() => editNote(note)}>
+            <MenuItemText>Edit</MenuItemText>
+          </MenuItem>
+          <MenuItem destructive onPress={() => confirm.current?.open()}>
+            <MenuItemText>Delete</MenuItemText>
+          </MenuItem>
+        </MenuContent>
+      </Menu>
+      <Dialog ref={confirm}>
+        <DialogBackdrop />
+        <DialogContent>
+          <DialogTitle>Delete this note?</DialogTitle>
+          <DialogDescription>
+            It is deleted on all your devices.
+          </DialogDescription>
+          <DialogActions>
+            <Button variant="ghost" onPress={() => confirm.current?.close()}>
+              <ButtonText>Cancel</ButtonText>
+            </Button>
+            <Button
+              color="destructive"
+              onPress={() => {
+                deleteNote(note);
+                confirm.current?.close();
+              }}
+            >
+              <ButtonText>Delete</ButtonText>
+            </Button>
+          </DialogActions>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
+```
+
+Write the `Dialog` beside the `Menu`, not in `MenuContent`: the content of the menu is unmounted when it closes.
+
 ## Props
 
 ### Menu
@@ -490,4 +619,5 @@ It has no props.
 - [IconButton](/docs/components/icon-button): the "more" button that opens a menu.
 - [AppBar](/docs/components/app-bar): a menu in `AppBarAction`.
 - [Item](/docs/components/item): a menu in `ItemActions`.
+- [Dialog](/docs/components/dialog): what an item can open, or a panel with a menu in it.
 - [Divider](/docs/components/divider): the line of `MenuSeparator`.
