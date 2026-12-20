@@ -159,6 +159,11 @@ export const catalog: readonly CatalogSection[] = [
         title: 'StateView',
         description: 'Empty, failed or offline view',
       },
+      {
+        route: routes.DIALOG,
+        title: 'Dialog',
+        description: 'Panel above the app that asks for an answer',
+      },
     ],
   },
   {

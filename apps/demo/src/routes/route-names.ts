@@ -38,6 +38,7 @@ export const routes = {
   SKELETON: 'Skeleton',
   SPINNER: 'Spinner',
   STATE_VIEW: 'StateView',
+  DIALOG: 'Dialog',
   // Packages
   LAYER: 'Layer',
 } as const;

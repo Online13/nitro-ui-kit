@@ -159,4 +159,4 @@ Three packages are published to npm, by the [Publish workflow](.github/workflows
 
 - The CLI: see [packages/registry/CONTRIBUTING.md](packages/registry/CONTRIBUTING.md#release).
 - `nitro-ui-pressable`: the workflow runs `bun run typecheck` in `packages/pressable`, then `npm publish`. The package ships `nitrogen/generated`, which is committed: regenerate it (`bun run demo nitro-ui prepare`) before you set the version when the spec changed. The kit `Pressable` installs a fixed version, the `nitro-ui-pressable@<version>` of its item in `packages/kit/registry.json`: update it in the same pull request.
-- `nitro-ui-layer`: as `nitro-ui-pressable`, from `packages/layer`. No kit item installs it yet.
+- `nitro-ui-layer`: as `nitro-ui-pressable`, from `packages/layer`. The kit `Dialog` installs a fixed version, the `nitro-ui-layer@<version>` of its item in `packages/kit/registry.json`.
