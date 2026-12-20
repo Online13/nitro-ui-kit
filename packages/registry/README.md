@@ -46,7 +46,7 @@ import { Button, ButtonText } from '../components/ui/button';
 | Kind       | Items                                                                                     |
 | ---------- | ----------------------------------------------------------------------------------------- |
 | Text       | `base-text`, `text`, `title`                                                              |
-| Actions    | `pressable`, `button`, `icon-button`, `chip`, `chip-group`, `segmented-control`           |
+| Actions    | `pressable`, `button`, `icon-button`, `chip`, `chip-group`, `segmented-control`, `menu`   |
 | Content    | `card`, `item`, `avatar`, `icon`, `section-header`, `divider`                             |
 | Navigation | `app-bar`, `tabs`                                                                         |
 | Forms      | `input`, `textarea`, `field`, `switch`, `checkbox`, `radio`, `slider`                     |

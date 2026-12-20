@@ -52,6 +52,11 @@ export const catalog: readonly CatalogSection[] = [
         title: 'Chip',
         description: 'Tag, filter or selectable option',
       },
+      {
+        route: routes.MENU,
+        title: 'Menu',
+        description: 'Actions next to the button that opens them',
+      },
     ],
   },
   {

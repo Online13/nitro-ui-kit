@@ -16,6 +16,7 @@ import { IconScreen } from '../screens/IconScreen';
 import { InputScreen } from '../screens/InputScreen';
 import { ItemScreen } from '../screens/ItemScreen';
 import { LayerScreen } from '../screens/LayerScreen';
+import { MenuScreen } from '../screens/MenuScreen';
 import { PressableScreen } from '../screens/PressableScreen';
 import { RadioScreen } from '../screens/RadioScreen';
 import { SectionHeaderScreen } from '../screens/SectionHeaderScreen';
@@ -55,6 +56,7 @@ export function Routes() {
         <Stack.Screen name={routes.BUTTON} component={ButtonScreen} />
         <Stack.Screen name={routes.ICON_BUTTON} component={IconButtonScreen} />
         <Stack.Screen name={routes.CHIP} component={ChipScreen} />
+        <Stack.Screen name={routes.MENU} component={MenuScreen} />
         {/* Forms */}
         <Stack.Screen name={routes.INPUT} component={InputScreen} />
         <Stack.Screen name={routes.TEXTAREA} component={TextareaScreen} />
