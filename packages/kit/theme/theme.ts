@@ -188,6 +188,8 @@ export const motion = {
   pressScale: 0.95,
   /** Opacity of a `Pressable` with `pressOpacity`, while pressed. */
   pressOpacity: 0.5,
+  /** BottomSheet: opening, closing, and going to a snap point, in seconds. */
+  sheet: 0.25,
   /** Skeleton pulse, and one Spinner turn, in seconds. */
   pulse: 0.8,
   /** Skeleton dimmed opacity. */
