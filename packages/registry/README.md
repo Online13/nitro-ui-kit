@@ -46,12 +46,12 @@ import { Button, ButtonText } from '../components/ui/button';
 | Kind       | Items                                                                                     |
 | ---------- | ----------------------------------------------------------------------------------------- |
 | Text       | `base-text`, `text`, `title`                                                              |
-| Actions    | `pressable`, `button`, `icon-button`, `chip`, `chip-group`, `segmented-control`, `menu`   |
+| Actions    | `pressable`, `button`, `icon-button`, `chip`, `chip-group`, `segmented-control`           |
 | Content    | `card`, `item`, `avatar`, `icon`, `section-header`, `divider`                             |
 | Navigation | `app-bar`, `tabs`                                                                         |
 | Forms      | `input`, `textarea`, `field`, `switch`, `checkbox`, `radio`, `slider`                     |
 | Feedback   | `skeleton`, `spinner`, `state-view`                                                       |
-| Overlays   | `dialog`                                                                                  |
+| Overlays   | `menu`, `dialog`                                                                          |
 | Theme      | `theme`: colors in light and dark, typography, spacing, radius, sizes, opacity and motion |
 
 Every component has a page with its props and examples, under [Components](https://nitro-ui-kit.dev/docs/components). The tokens of the theme are under [Foundations](https://nitro-ui-kit.dev/docs/foundations).

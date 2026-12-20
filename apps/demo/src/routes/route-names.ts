@@ -15,7 +15,6 @@ export const routes = {
   BUTTON: 'Button',
   ICON_BUTTON: 'IconButton',
   CHIP: 'Chip',
-  MENU: 'Menu',
   // Forms
   INPUT: 'Input',
   TEXTAREA: 'Textarea',
@@ -41,5 +40,6 @@ export const routes = {
   SPINNER: 'Spinner',
   STATE_VIEW: 'StateView',
   // Overlays
+  MENU: 'Menu',
   DIALOG: 'Dialog',
 } as const;

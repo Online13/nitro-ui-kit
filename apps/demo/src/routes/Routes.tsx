@@ -56,7 +56,6 @@ export function Routes() {
         <Stack.Screen name={routes.BUTTON} component={ButtonScreen} />
         <Stack.Screen name={routes.ICON_BUTTON} component={IconButtonScreen} />
         <Stack.Screen name={routes.CHIP} component={ChipScreen} />
-        <Stack.Screen name={routes.MENU} component={MenuScreen} />
         {/* Forms */}
         <Stack.Screen name={routes.INPUT} component={InputScreen} />
         <Stack.Screen name={routes.TEXTAREA} component={TextareaScreen} />
@@ -88,6 +87,7 @@ export function Routes() {
         <Stack.Screen name={routes.SPINNER} component={SpinnerScreen} />
         <Stack.Screen name={routes.STATE_VIEW} component={StateViewScreen} />
         {/* Overlays */}
+        <Stack.Screen name={routes.MENU} component={MenuScreen} />
         <Stack.Screen name={routes.DIALOG} component={DialogScreen} />
       </Stack.Navigator>
     </NavigationContainer>
