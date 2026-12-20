@@ -437,7 +437,7 @@
           "type": "component"
         }
       ],
-      "dependencies": ["nitro-ui-layer@0.6.1"],
+      "dependencies": ["nitro-ui-layer@0.6.2"],
       "registryDependencies": ["menu"]
     }
   ]
