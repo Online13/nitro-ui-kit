@@ -1,6 +1,7 @@
 ---
 title: Dialog
 description: A panel above the whole app that asks for an answer or a short input, such as a confirmation or a form with one field.
+status: new
 ---
 
 <PhonePreview frame="none">
@@ -88,7 +89,7 @@ npx nitro-ui-kit add dialog
 
 Also copies: `title`, `text`, `base-text`.
 
-It also installs the npm package [`nitro-ui-layer`](https://github.com/Online13/nitro-ui-kit/blob/main/packages/layer/README.md), when your app does not list it yet. The package has native code: build the app again after that.
+It also installs the npm package [`nitro-ui-layer`](/docs/components/layer), when your app does not list it yet. The package has native code: build the app again after that.
 
 ## Usage
 
@@ -587,7 +588,7 @@ function MoveForm({ book }: { book: Book }) {
 | `onShow`       | `() => void`         | None      | Called once the dialog is open.                                                                       |
 | `onDismiss`    | `() => void`         | None      | Called once the dialog is closed, after its exit animation.                                           |
 
-`DialogBackdrop` is the [`Backdrop`](https://github.com/Online13/nitro-ui-kit/blob/main/packages/layer/README.md#backdrop) of `nitro-ui-layer`. `children` or `transparent` replace the color: they go without the other props.
+`DialogBackdrop` is the [`Backdrop`](/docs/components/layer#backdrop) of `nitro-ui-layer`. `children` or `transparent` replace the color: they go without the other props.
 
 | Prop           | Type           | Default      | Description                                     |
 | -------------- | -------------- | ------------ | ----------------------------------------------- |
@@ -626,4 +627,4 @@ The text parts take the props of the component they wrap, without the prop that 
 - [Text](/docs/components/text)
 - [Field](/docs/components/field) and [Input](/docs/components/input): the content of a form.
 - [Menu](/docs/components/menu): a choice in a dialog, or the item that opens one.
-- [`nitro-ui-layer`](https://github.com/Online13/nitro-ui-kit/blob/main/packages/layer/README.md): the package that shows the dialog above the app.
+- [Layer](/docs/components/layer): what shows the dialog above the app.
