@@ -23,6 +23,8 @@ import { SectionHeaderScreen } from '../screens/SectionHeaderScreen';
 import { SegmentedControlScreen } from '../screens/SegmentedControlScreen';
 import { SkeletonScreen } from '../screens/SkeletonScreen';
 import { SliderScreen } from '../screens/SliderScreen';
+import { SnackbarScreen } from '../screens/SnackbarScreen';
+import { SnackbarTabsScreen } from '../screens/SnackbarTabsScreen';
 import { SpinnerScreen } from '../screens/SpinnerScreen';
 import { StateViewScreen } from '../screens/StateViewScreen';
 import { SwitchScreen } from '../screens/SwitchScreen';
@@ -88,6 +90,11 @@ export function Routes() {
         <Stack.Screen name={routes.SPINNER} component={SpinnerScreen} />
         <Stack.Screen name={routes.STATE_VIEW} component={StateViewScreen} />
         <Stack.Screen name={routes.TOAST} component={ToastScreen} />
+        <Stack.Screen name={routes.SNACKBAR} component={SnackbarScreen} />
+        <Stack.Screen
+          name={routes.SNACKBAR_TABS}
+          component={SnackbarTabsScreen}
+        />
         {/* Overlays */}
         <Stack.Screen name={routes.MENU} component={MenuScreen} />
         <Stack.Screen name={routes.DIALOG} component={DialogScreen} />

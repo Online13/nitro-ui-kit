@@ -169,6 +169,11 @@ export const catalog: readonly CatalogSection[] = [
         title: 'Toast',
         description: 'Short message that leaves by itself',
       },
+      {
+        route: routes.SNACKBAR,
+        title: 'Snackbar',
+        description: 'Message with an action, at the bottom',
+      },
     ],
   },
   {

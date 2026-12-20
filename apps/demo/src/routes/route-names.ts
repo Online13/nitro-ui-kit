@@ -40,7 +40,15 @@ export const routes = {
   SPINNER: 'Spinner',
   STATE_VIEW: 'StateView',
   TOAST: 'Toast',
+  SNACKBAR: 'Snackbar',
+  SNACKBAR_TABS: 'SnackbarTabs',
   // Overlays
   MENU: 'Menu',
   DIALOG: 'Dialog',
+} as const;
+
+/** The tabs of `routes.SNACKBAR_TABS`. */
+export const snackbarTabs = {
+  BOOKS: 'Books',
+  LISTS: 'Lists',
 } as const;
