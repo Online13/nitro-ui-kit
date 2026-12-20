@@ -5930,7 +5930,10 @@
  * (1.7) and releases (2 to 2.15). The layer opens: the backdrop fades in 0.2, the sheet slides in
  * 0.3. The phone turns (3.6 to 4.8), the planes come apart (4.2 to 5.2), and the labels show from
  * the back to the front (5 to 6.2). It all holds until 17.6, then goes back the same way, and the
- * layer closes (19 to 19.3). With reduced motion, only the isometric view shows.
+ * layer closes (19 to 19.3). `LayerPlanes` (`src/components/preview/layer-planes.tsx`) has the
+ * markup, and the two buttons that go to a step of the loop: when a time changes here, change it
+ * there. With reduced motion, the animations don't play: they stand on the isometric view, and the
+ * buttons move them at once.
  */
 .kit-layer-3d {
   --kit-layer-3d-loop: 20s;
@@ -5954,6 +5957,60 @@
   align-self: stretch;
   container: kit-layer-3d / inline-size;
   padding: 0 var(--kit-spacing-screen);
+}
+
+/* The buttons of the two steps, over the phone. */
+.kit-layer-3d-steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--kit-spacing-sm);
+  padding: 0 var(--kit-spacing-sm) var(--kit-spacing-md);
+}
+
+.kit-layer-3d-step {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kit-spacing-sm);
+  min-height: 36px;
+  padding: 0 var(--kit-spacing-md) 0 var(--kit-spacing-sm);
+  border: var(--kit-size-hairline) solid var(--kit-color-border);
+  border-radius: 999px;
+  color: var(--kit-color-on-muted);
+  font-size: var(--kit-type-caption-size);
+  line-height: var(--kit-type-caption-line);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.kit-layer-3d-step:hover {
+  color: var(--kit-color-text);
+}
+
+.kit-layer-3d-step:focus-visible {
+  outline-color: var(--kit-color-accent);
+}
+
+.kit-layer-3d-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--kit-color-muted);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.kit-layer-3d-step[aria-pressed='true'] {
+  border-color: var(--kit-color-text);
+  color: var(--kit-color-text);
+}
+
+.kit-layer-3d-step[aria-pressed='true'] > .kit-layer-3d-step-number {
+  background: var(--kit-color-primary);
+  color: var(--kit-color-on-primary);
 }
 
 .kit-layer-3d-stage {
@@ -6578,7 +6635,8 @@
   .kit-layer-3d :is(div, span),
   .kit-layer-3d :is(div, span)::before,
   .kit-layer-3d :is(div, span)::after {
-    /* Over the rules above, which are more specific. */
-    animation: none !important;
+    /* Over the rules above, which are more specific. Half of the loop: the planes are apart. */
+    animation-delay: -10s !important;
+    animation-play-state: paused !important;
   }
 }
