@@ -1,0 +1,323 @@
+---
+title: Toast
+description: A short message above the app that leaves by itself, such as "Link copied". Any code can show one, and the app draws it as it wants.
+status: new
+---
+
+<PhonePreview frame="none">
+  <div className="kit-body" data-align="center">
+    <div className="kit-touch-area kit-toast-demo">
+      <span className="kit-toast">Link copied</span>
+      <span className="kit-button" data-demo-press="1">
+        <span>Copy the link</span>
+      </span>
+      <span className="kit-touch" aria-hidden="true" />
+    </div>
+  </div>
+</PhonePreview>
+
+A toast says that something happened. It asks for nothing, and the app stays usable while it is shown. `toast.show()` shows one from any code, also outside a component.
+
+What a toast looks like is yours: `createToast()` takes one component, which gets the data given to `show()`. The kit does the rest:
+
+- The toasts are at the top of the screen, under the safe area, the newest one first. There are three at most: a fourth one closes the oldest.
+- A toast leaves after its `duration`, 3 seconds by default, or with a swipe up. The time starts again after a swipe that did not close it.
+- It slides and fades in and out in `motion.press` seconds, and the others move to their new place.
+
+`toast`, the default one, shows a message in `secondary` text on `primary`, with `radius.md` corners.
+
+## Installation
+
+```npm
+npx nitro-ui-kit add toast
+```
+
+Also copies: `text`, `base-text`, `use-messages`. The last one is a hook: it goes to the hooks folder of your config.
+
+It also installs the npm package [`nitro-ui-layer`](/docs/components/layer), when your app does not list it yet. The package has native code: build the app again after that.
+
+## Usage
+
+Write the `Host` once, at the root of the app. It draws the toasts, above every screen:
+
+```tsx
+import { toast } from './components/ui/toast';
+
+export function App() {
+  return (
+    <>
+      <Routes />
+      <toast.Host />
+    </>
+  );
+}
+```
+
+Then show a toast from anywhere:
+
+```tsx
+import { toast } from '../components/ui/toast';
+
+toast.show({ message: 'Link copied' });
+toast.show({ message: 'Book saved' }, { duration: 5000, swipeToClose: false });
+```
+
+`show()` returns an `id`, to close the toast before its time. With `duration: Infinity`, it stays until then:
+
+```tsx
+const id = toast.show({ message: 'Sending the book' }, { duration: Infinity });
+await sendBook();
+toast.close(id);
+```
+
+### Toasts of your own
+
+`createToast()` takes a component that draws every toast, and the type of the data. Call it outside a component. For several types of toasts, add a `type` key to the data, and choose from it:
+
+```tsx
+import { createToast, type ToastComponentProps } from './components/ui/toast';
+
+type AppToastData =
+  | { type: 'favorite'; title: string }
+  | { type: 'upload'; fileName: string; onCancel: () => void };
+
+function AppToast({ data, close }: ToastComponentProps<AppToastData>) {
+  switch (data.type) {
+    case 'favorite':
+      return <FavoriteToast title={data.title} />;
+    case 'upload':
+      return (
+        <UploadToast
+          fileName={data.fileName}
+          onCancel={() => {
+            data.onCancel();
+            close();
+          }}
+        />
+      );
+  }
+}
+
+export const appToast = createToast<AppToastData>({
+  component: AppToast,
+  duration: 4000,
+});
+```
+
+`FavoriteToast` and `UploadToast` are components of your app: views with any look. TypeScript checks the data of each `show()`:
+
+```tsx
+appToast.show({ type: 'favorite', title: 'Treasure Island' });
+appToast.show(
+  { type: 'upload', fileName: 'book.pdf', onCancel: cancelUpload },
+  { duration: Infinity, swipeToClose: false },
+);
+```
+
+Each `createToast()` has its own `Host` and its own list. Two of them show their toasts at the same place: use one for the whole app.
+
+## Use cases
+
+### Confirm what was done
+
+The result of the action is not on the screen, so a toast says it. The message is a few words, in the past.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Summer reading</span>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/treasure-island.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">Treasure Island</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Robert Louis Stevenson
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Jungle Book</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Rudyard Kipling
+      </span>
+    </div>
+  </div>
+  <div className="kit-body">
+    <span className="kit-button" data-variant="contained">
+      <span>Copy the link</span>
+    </span>
+  </div>
+  <div className="kit-toast-layer">
+    <span className="kit-toast">Link copied</span>
+  </div>
+</PhonePreview>
+
+```tsx
+<Button
+  variant="contained"
+  onPress={() => {
+    copyLink(list);
+    toast.show({ message: 'Link copied' });
+  }}
+>
+  <ButtonText>Copy the link</ButtonText>
+</Button>
+```
+
+### Say that a task is finished
+
+`show()` needs no hook, so the function that does the work can say that it is finished, on any screen the user is then.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Explore</span>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Secret Garden</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Frances Hodgson Burnett
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Jungle Book</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Rudyard Kipling
+      </span>
+    </div>
+  </div>
+  <div className="kit-toast-layer">
+    <span className="kit-toast">Treasure Island is ready to read offline</span>
+  </div>
+</PhonePreview>
+
+```tsx
+// Not a component.
+export async function downloadBook(book: Book) {
+  await saveFile(book);
+  toast.show({ message: `${book.title} is ready to read offline` });
+}
+```
+
+### A message with a picture
+
+A toast of your own can show anything. Here, the `message` type of an app shows who writes.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Favorites</span>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/treasure-island.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">Treasure Island</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Robert Louis Stevenson
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Secret Garden</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Frances Hodgson Burnett
+      </span>
+    </div>
+  </div>
+  <div className="kit-toast-layer">
+    <div className="kit-toast-message">
+      <span className="kit-avatar">A</span>
+      <div className="kit-item-content">
+        <span className="kit-type-body-strong">Ada</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          The last chapter is the best one.
+        </span>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function MessageToast({ from, text }: { from: string; text: string }) {
+  const theme = useTheme();
+  return (
+    <View
+      layout={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: spacing.md,
+        padding: spacing.md,
+        borderWidth: sizes.hairline,
+      }}
+      style={{
+        background: theme.surface,
+        borderColor: theme.border,
+        cornerRadius: radius.lg,
+      }}
+    >
+      <Avatar fallback={from.slice(0, 1)} />
+      <View layout={{ flexShrink: 1 }}>
+        <Text variant="strong">{from}</Text>
+        <Text variant="secondary">{text}</Text>
+      </View>
+    </View>
+  );
+}
+```
+
+## Good to know
+
+- **Dialogs and menus.** A toast is above those that were open when it came. One that opens while a toast is shown is above this toast.
+- **Modal screens on Android.** A `modal` screen of `nitro-ui-navigation` has its own window, which covers the toasts.
+- **Swipe on a button.** On Android, a swipe that starts on a button inside a toast does not move the toast: the button takes the touch.
+- **Screen readers.** A toast is not announced: NitroUI has no API for it yet ([margelo/nitro-ui#1021](https://github.com/margelo/nitro-ui/issues/1021)). Do not put in a toast something the user must know.
+
+## Props
+
+`createToast<T>()` takes:
+
+| Option         | Type                                    | Default  | Description                                                 |
+| -------------- | --------------------------------------- | -------- | ----------------------------------------------------------- |
+| `component`    | `ComponentType<ToastComponentProps<T>>` | Required | Draws each toast, from its data.                            |
+| `duration`     | `number`                                | `3000`   | Milliseconds on the screen. `Infinity`: until it is closed. |
+| `swipeToClose` | `boolean`                               | `true`   | Whether a swipe towards the top of the screen closes it.    |
+
+It returns a toast. `toast` is one, with `{ message: string }` as data.
+
+| Member                 | Description                                                                                            |
+| ---------------------- | ------------------------------------------------------------------------------------------------------ |
+| `show(data, options?)` | Shows a toast and returns its `id`. `options`: `duration` and `swipeToClose`, over those of the toast. |
+| `close(id)`            | Closes a toast before the end of its duration.                                                         |
+| `Host`                 | The component that draws the toasts. It takes no prop.                                                 |
+
+The component gets:
+
+| Prop    | Type         | Description                 |
+| ------- | ------------ | --------------------------- |
+| `data`  | `T`          | What was given to `show()`. |
+| `close` | `() => void` | Closes this toast.          |
+
+## Related
+
+- [Dialog](/docs/components/dialog): for a message that needs an answer.
+- [StateView](/docs/components/state-view): for an error that takes the place of the content.
+- [Layer](/docs/components/layer): what shows the toasts above the app.

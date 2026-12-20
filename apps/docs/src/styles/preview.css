@@ -7261,3 +7261,165 @@
     animation-play-state: paused !important;
   }
 }
+
+/* ---------- Toast ---------- */
+
+/*
+ * The default toast: a `kit-type-secondary` text in `onPrimary`, on `primary`, with `radius.md`
+ * corners. `kit-toast-layer` is the column of the toasts over a phone screen, under the top safe
+ * area (59) and a `spacing.sm`. `kit-toast-message` is the toast of an app, in a use case.
+ */
+.kit-toast {
+  max-width: 100%;
+  padding: var(--kit-spacing-md) var(--kit-spacing-lg);
+  border-radius: var(--kit-radius-md);
+  background: var(--kit-color-primary);
+  color: var(--kit-color-on-primary);
+  font-size: var(--kit-type-secondary-size);
+  line-height: var(--kit-type-secondary-line);
+  font-weight: var(--kit-type-secondary-weight);
+}
+
+.kit-toast-layer {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--kit-spacing-sm);
+  padding: calc(59px + var(--kit-spacing-sm)) var(--kit-spacing-screen) 0;
+}
+
+.kit-toast-message {
+  display: flex;
+  align-items: center;
+  gap: var(--kit-spacing-md);
+  max-width: 100%;
+  padding: var(--kit-spacing-md);
+  border: var(--kit-size-hairline) solid var(--kit-color-border);
+  border-radius: var(--kit-radius-lg);
+  background: var(--kit-color-surface);
+}
+
+/*
+ * Top preview of the Toast page: a button, and the toast it shows above it. A `kit-touch` taps the
+ * button (`data-demo-press="1"`).
+ *
+ * The loop lasts 6 seconds. In seconds: the indicator fades in beside the button (0.3 to 0.6),
+ * glides onto it (to 1.2), presses (1.26), releases (1.5) and fades out (1.65 to 1.95). The toast
+ * comes when the press animation ends (1.65 to 1.8), as `onPress` runs after it, stays for its
+ * 3 seconds, and leaves (4.65 to 4.8). It slides by `spacing.xl` and fades in `motion.press` (0.15,
+ * 2.5% of the loop), ease-out. With reduced motion, the toast stays.
+ */
+.kit-toast-demo {
+  --kit-toast-demo-loop: 6s;
+  --kit-toast-demo-row: calc(100% - var(--kit-size-hit-target) / 2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--kit-spacing-xxl);
+  width: 320px;
+  max-width: 100%;
+}
+
+.kit-toast-demo > .kit-toast {
+  animation: kit-toast-demo-show var(--kit-toast-demo-loop) infinite;
+}
+.kit-toast-demo > [data-demo-press='1'] {
+  animation: kit-toast-demo-press var(--kit-toast-demo-loop) infinite;
+}
+.kit-toast-demo > .kit-touch {
+  animation:
+    kit-toast-demo-touch var(--kit-toast-demo-loop) infinite,
+    kit-toast-demo-touch-press var(--kit-toast-demo-loop) infinite;
+}
+
+@keyframes kit-toast-demo-show {
+  0%,
+  27.5% {
+    opacity: 0;
+    translate: 0 calc(var(--kit-spacing-xl) * -1);
+    animation-timing-function: ease-out;
+  }
+  30%,
+  77.5% {
+    opacity: 1;
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  80%,
+  100% {
+    opacity: 0;
+    translate: 0 calc(var(--kit-spacing-xl) * -1);
+  }
+}
+
+@keyframes kit-toast-demo-press {
+  0%,
+  21% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  23.5%,
+  25% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  27.5%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-toast-demo-touch {
+  0%,
+  5% {
+    left: calc(100% - var(--kit-spacing-xl));
+    top: var(--kit-toast-demo-row);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    left: calc(100% - var(--kit-spacing-xl));
+    top: var(--kit-toast-demo-row);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  20%,
+  27.5% {
+    left: 50%;
+    top: var(--kit-toast-demo-row);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  32.5%,
+  100% {
+    left: 50%;
+    top: var(--kit-toast-demo-row);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-toast-demo-touch-press {
+  0%,
+  21% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  23.5%,
+  25% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  27.5%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-toast-demo > .kit-toast,
+  .kit-toast-demo > [data-demo-press] {
+    animation: none;
+  }
+}
