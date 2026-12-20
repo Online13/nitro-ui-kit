@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "environment": "bare",
+  "cxxNamespace": ["layer"],
+  "apple": {
+    "moduleName": "NitroLayer"
+  },
+  "android": {
+    "namespace": ["layer"],
+    "cxxLibName": "NitroLayer"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

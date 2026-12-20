@@ -1,13 +1,14 @@
 name: Publish
 
 # Publishes each npm package of the repository when its version is not there yet, then tags the release:
-# the CLI (packages/registry) and nitro-ui-pressable (packages/pressable).
+# the CLI (packages/registry), nitro-ui-pressable (packages/pressable) and nitro-ui-layer (packages/layer).
 on:
   push:
     branches: [main]
     paths:
       - packages/registry/package.json
       - packages/pressable/package.json
+      - packages/layer/package.json
   workflow_dispatch:
 
 concurrency:
@@ -31,6 +32,8 @@ jobs:
           - path: packages/registry
             check: bun test
           - path: packages/pressable
+            check: bun run typecheck
+          - path: packages/layer
             check: bun run typecheck
     defaults:
       run:
@@ -74,8 +77,8 @@ jobs:
       - if: steps.npm.outputs.published == 'false'
         run: ${{ matrix.check }}
 
-      # The CLI: `prepack` builds dist/index.js first. nitro-ui-pressable ships its sources and the
-      # bindings in nitrogen/generated, committed: nothing to build.
+      # The CLI: `prepack` builds dist/index.js first. nitro-ui-pressable and nitro-ui-layer
+      # ship their sources and the bindings in nitrogen/generated, committed: nothing to build.
       - if: steps.npm.outputs.published == 'false'
         run: npm publish
 
