@@ -15,8 +15,11 @@ final class LayerView: UIView {
       accessibilityViewIsModal = !passThrough
       guard let layerWindow else { return }
       layerWindow.updateAccessibility()
-      // The layer gets its backdrop once it is on screen: VoiceOver leaves what is behind now.
-      if !passThrough { UIAccessibility.post(notification: .screenChanged, argument: self) }
+      // The layer gets its backdrop once it is on screen: the touches and VoiceOver leave what is behind now.
+      if !passThrough {
+        layerWindow.cancelTouches(behind: self)
+        UIAccessibility.post(notification: .screenChanged, argument: self)
+      }
     }
   }
 
