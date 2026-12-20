@@ -99,6 +99,7 @@ For the components inside a layer, the children of the backdrop included:
 - **Opening again during the exit.** `isOpen` becomes `true` again, with no new `onShow`: each `onShow` is followed by one `onDismiss`.
 - **Back action.** The back button on Android, and the VoiceOver escape gesture on iOS. `backBehavior` is about this action. It also changes the backdrop: a press on it does nothing with `'block'`, and it is not shown with `'ignore'`. A layer that is closing no longer takes it.
 - **Touches.** A press on an empty area of the content goes to the backdrop, or to what is behind the layer when there is none. The empty areas are those where nothing is drawn and nothing handles the touch: a view that only places others is one.
+- **Touches in progress.** When a layer gets a `Backdrop`, the touches in progress behind it are cancelled, in the app and in the layers under it: a scroll stops, and a press ends as a cancelled one. The finger does nothing more until it lifts, so lifting it does not press the backdrop. A layer without a `Backdrop` cancels nothing.
 - **Screen readers.** VoiceOver and TalkBack do not reach what is behind a layer that has a backdrop.
 - **Insets.** Inside a layer, `useSafeAreaInsets()` and `useKeyboardInset()` give the insets of the layer. Nothing moves by itself when the keyboard opens.
 - **Removal.** When `<Layer>` is unmounted while it is open, its children leave the screen at once, with no exit and no `onDismiss`.
