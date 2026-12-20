@@ -32,6 +32,7 @@ bun install
 | `packages/registry`  | The `nitro-ui-kit` CLI, published to npm. See its [CONTRIBUTING.md](packages/registry/CONTRIBUTING.md).                                        |
 | `packages/kit`       | Default registry content: `components/`, `hooks/`, `theme/`, `skills/`.                                                                        |
 | `packages/pressable` | `nitro-ui-pressable`, the native press detection the kit `Pressable` is built on. See its [README](packages/pressable/README.md).              |
+| `packages/layer`     | `nitro-ui-layer`, native layers above the app, for the components that open above the content. See its [README](packages/layer/README.md).     |
 
 The design (registry format, CLI behavior, feature scope) is in [docs/context/](docs/context/README.md). Read it before you work on the registry, the CLI or the components.
 
@@ -154,7 +155,8 @@ What the kit accepts:
 
 ## Releases
 
-Two packages are published to npm, by the [Publish workflow](.github/workflows/publish.yml): the CLI, `nitro-ui-kit`, and `nitro-ui-pressable`. For both, set `version` in the `package.json` of the package and merge it to `main`: the workflow publishes each package whose version is not on npm yet, with npm trusted publishing, and pushes the tag `<name>@<version>`.
+Three packages are published to npm, by the [Publish workflow](.github/workflows/publish.yml): the CLI, `nitro-ui-kit`, `nitro-ui-pressable` and `nitro-ui-layer`. For each, set `version` in the `package.json` of the package and merge it to `main`: the workflow publishes each package whose version is not on npm yet, with npm trusted publishing, and pushes the tag `<name>@<version>`.
 
 - The CLI: see [packages/registry/CONTRIBUTING.md](packages/registry/CONTRIBUTING.md#release).
 - `nitro-ui-pressable`: the workflow runs `bun run typecheck` in `packages/pressable`, then `npm publish`. The package ships `nitrogen/generated`, which is committed: regenerate it (`bun run demo nitro-ui prepare`) before you set the version when the spec changed. The kit `Pressable` installs a fixed version, the `nitro-ui-pressable@<version>` of its item in `packages/kit/registry.json`: update it in the same pull request.
+- `nitro-ui-layer`: as `nitro-ui-pressable`, from `packages/layer`. No kit item installs it yet.
