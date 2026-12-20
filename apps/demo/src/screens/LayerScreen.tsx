@@ -17,6 +17,7 @@ import {
 import { Button, ButtonText } from '../lib/ui/button';
 import { ChipGroup } from '../lib/ui/chip-group';
 import { Input } from '../lib/ui/input';
+import { Pressable } from '../lib/ui/pressable';
 import { SegmentedControl } from '../lib/ui/segmented-control';
 import { Text } from '../lib/ui/text';
 import { Title } from '../lib/ui/title';
@@ -61,6 +62,11 @@ const backdropTexts: Record<BackdropKind, string> = {
 /** What it says when the chosen backdrop is not shown. */
 const ignoredBackdropText =
   '"ignore": the Backdrop is not shown, and a warning says so in development. The screen behind works.';
+
+const listBackdrops = ['Backdrop', 'No Backdrop'] as const;
+type ListBackdrop = (typeof listBackdrops)[number];
+const listBackdropOptions = toOptions(listBackdrops);
+const rows = ['Row 1', 'Row 2', 'Row 3', 'Row 4', 'Row 5'] as const;
 
 /** Distance the bottom panel slides, in points: more than its height. */
 const slide = 400;
@@ -247,7 +253,7 @@ function StackedLayer({ level }: { level: number }) {
   );
 }
 
-/** The Layer screen: backBehavior, the backdrops, a message with none, stacked layers, an exit animation and the keyboard. */
+/** The Layer screen: backBehavior, the backdrops, a message with none, a long press in a list, stacked layers, an exit animation and the keyboard. */
 export function LayerScreen() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
@@ -260,9 +266,13 @@ export function LayerScreen() {
   const [exitEvent, setExitEvent] = useState('Not opened yet.');
   const [name, setName] = useState('');
   const behind = usePressLog();
+  const [listBackdrop, setListBackdrop] = useState<ListBackdrop>('Backdrop');
+  const [heldRow, setHeldRow] = useState('');
+  const list = usePressLog();
 
   const playground = useRef<LayerRef>(null);
   const toast = useRef<LayerRef>(null);
+  const held = useRef<LayerRef>(null);
   const stacked = useRef<LayerRef>(null);
   const sliding = useRef<LayerRef>(null);
   const counter = useRef<LayerRef>(null);
@@ -389,6 +399,45 @@ export function LayerScreen() {
                 <CloseButton label="Hide" />
               </View>
             </View>
+          </Layer>
+        </Preview>
+      </Section>
+
+      <Section
+        title="In a list"
+        description="Hold a row, then move without lifting. The Backdrop ends the touch: the screen does not scroll. Without one, it scrolls."
+      >
+        <SegmentedControl
+          options={listBackdropOptions}
+          value={listBackdrop}
+          onChange={setListBackdrop}
+        />
+        <Preview result={list.result}>
+          {rows.map((row) => (
+            <Pressable
+              key={row}
+              onPress={list.press(row)}
+              onLongPress={() => {
+                setHeldRow(row);
+                held.current?.open();
+              }}
+              layout={{ padding: spacing.lg }}
+              style={{
+                background: theme.muted,
+                cornerRadius: radius.md,
+                cornerCurve: 'continuous',
+              }}
+            >
+              <Text>{row}</Text>
+            </Pressable>
+          ))}
+          <Layer ref={held}>
+            {listBackdrop === 'Backdrop' && <Backdrop />}
+            <Centered>
+              <Panel title={`${heldRow} was held`}>
+                <CloseButton />
+              </Panel>
+            </Centered>
           </Layer>
         </Preview>
       </Section>
