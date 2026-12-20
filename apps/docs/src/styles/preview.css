@@ -5909,3 +5909,523 @@
     animation: none;
   }
 }
+
+/*
+ * "How it works" of the Layer page: a phone opens a bottom sheet, then turns to an isometric view
+ * where its planes come apart, each with a title and a description. From the back: the app, the
+ * `Layer` (an empty native view, drawn as a tinted pane), the `Backdrop` and the content.
+ *
+ * The phone is 320 by 640 points, drawn at `--kit-layer-3d-zoom`. `kit-layer-3d-camera` is a
+ * point: the center of the phone. `kit-layer-3d-scene` turns around it, and each plane moves along
+ * the z axis by `--kit-layer-3d-level` times `--kit-layer-3d-gap`. There is no perspective, so the
+ * right corner of every plane has the same x, and their y are evenly apart: the labels read both
+ * from the two angles.
+ *
+ * Wide preview: the labels are beside the phone, each with a line to the corner of its plane, and
+ * show with the isometric view. Narrow preview: they are a list under the phone, always shown, and
+ * a numbered marker sits on each corner.
+ *
+ * The loop lasts 20 seconds. In seconds: the indicator comes onto the button (0.4 to 1.6), presses
+ * (1.7) and releases (2 to 2.15). The layer opens: the backdrop fades in 0.2, the sheet slides in
+ * 0.3. The phone turns (3.6 to 4.8), the planes come apart (4.2 to 5.2), and the labels show from
+ * the back to the front (5 to 6.2). It all holds until 17.6, then goes back the same way, and the
+ * layer closes (19 to 19.3). With reduced motion, only the isometric view shows.
+ */
+.kit-layer-3d {
+  --kit-layer-3d-loop: 20s;
+  --kit-layer-3d-zoom: 0.42;
+  --kit-layer-3d-height: 350px;
+  --kit-layer-3d-shift: 0px;
+  --kit-layer-3d-width: 320px;
+  --kit-layer-3d-length: 640px;
+  --kit-layer-3d-gap: 140px;
+  --kit-layer-3d-tilt: 55deg;
+  --kit-layer-3d-turn: 45deg;
+  --kit-layer-3d-marker: 16px;
+  --kit-layer-3d-line: color-mix(
+    in srgb,
+    var(--kit-color-on-muted) 50%,
+    var(--kit-color-background)
+  );
+  position: relative;
+  align-self: stretch;
+  container: kit-layer-3d / inline-size;
+  padding: 0 var(--kit-spacing-screen);
+}
+
+.kit-layer-3d-stage {
+  position: relative;
+  height: var(--kit-layer-3d-height);
+}
+
+.kit-layer-3d-camera {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+
+.kit-layer-3d-scene {
+  position: absolute;
+  top: calc(var(--kit-layer-3d-length) / -2);
+  left: calc(var(--kit-layer-3d-width) / -2);
+  width: var(--kit-layer-3d-width);
+  height: var(--kit-layer-3d-length);
+  zoom: var(--kit-layer-3d-zoom);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--kit-layer-3d-tilt))
+    rotateZ(calc(var(--kit-layer-3d-turn) * -1));
+  animation: kit-layer-3d-turn var(--kit-layer-3d-loop) infinite;
+}
+
+.kit-layer-3d-plane {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 44px;
+  /* Its own compositing layer, also with reduced motion: the browser then sorts the planes. */
+  will-change: transform;
+  transform: translateZ(
+    calc(var(--kit-layer-3d-level) * var(--kit-layer-3d-gap))
+  );
+  animation: kit-layer-3d-part var(--kit-layer-3d-loop) infinite;
+}
+
+/* The levels are around 0, so the phone turns around the middle of the stack. */
+.kit-layer-3d-plane[data-plane='app'],
+.kit-layer-3d-label[data-label='4'] {
+  --kit-layer-3d-level: -1.5;
+}
+.kit-layer-3d-plane[data-plane='layer'],
+.kit-layer-3d-label[data-label='3'] {
+  --kit-layer-3d-level: -0.5;
+}
+.kit-layer-3d-plane[data-plane='backdrop'],
+.kit-layer-3d-label[data-label='2'] {
+  --kit-layer-3d-level: 0.5;
+}
+.kit-layer-3d-plane[data-plane='content'],
+.kit-layer-3d-label[data-label='1'] {
+  --kit-layer-3d-level: 1.5;
+}
+
+/* The phone: the screen of the app, in a frame. */
+.kit-layer-3d-plane[data-plane='app'] {
+  gap: var(--kit-spacing-xl);
+  padding: 0 var(--kit-spacing-xl) calc(34px + var(--kit-spacing-sm));
+  background: var(--kit-color-background);
+  box-shadow:
+    0 0 0 9px var(--kit-palette-gray-900),
+    0 0 0 11px var(--kit-palette-gray-800);
+}
+
+.kit-layer-3d-status {
+  position: relative;
+  flex: none;
+  height: 54px;
+  padding: 18px var(--kit-spacing-sm) 0;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.kit-layer-3d-island {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 92px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--kit-palette-black);
+  translate: -50% 0;
+}
+
+.kit-layer-3d-cover {
+  align-self: center;
+  width: 176px;
+  height: 250px;
+  border-radius: var(--kit-radius-sm);
+  object-fit: cover;
+}
+
+/* The `Layer` itself draws nothing: the tint and the edges only show in the isometric view. */
+.kit-layer-3d-plane:not([data-plane='app'])::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px dashed var(--kit-layer-3d-line);
+  border-radius: inherit;
+  animation: kit-layer-3d-edge var(--kit-layer-3d-loop) infinite;
+}
+
+.kit-layer-3d-plane[data-plane='layer']::after {
+  border-color: var(--kit-color-accent);
+  background: color-mix(in srgb, var(--kit-color-accent) 14%, transparent);
+}
+
+/* In dark, the backdrop is black on black: a light tint tells its plane from the background. */
+.kit-layer-3d-plane[data-plane='backdrop']::after {
+  background: color-mix(in srgb, var(--kit-color-on-muted) 22%, transparent);
+}
+
+.kit-layer-3d-plane[data-plane='backdrop']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--kit-palette-black) 40%, transparent);
+  animation: kit-layer-3d-fade var(--kit-layer-3d-loop) infinite;
+}
+
+/* Clips the sheet to the screen while it slides. The plane itself has no clip: it cuts its edges. */
+.kit-layer-3d-clip {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.kit-layer-3d-clip > .kit-layer-sheet {
+  animation: kit-layer-3d-slide var(--kit-layer-3d-loop) infinite;
+}
+
+.kit-layer-3d [data-demo-press='1'] {
+  animation: kit-layer-3d-press var(--kit-layer-3d-loop) infinite;
+}
+
+/* Twice as large as elsewhere, as the phone is drawn small. */
+.kit-layer-3d .kit-touch {
+  width: 52px;
+  height: 52px;
+  animation:
+    kit-layer-3d-touch var(--kit-layer-3d-loop) infinite,
+    kit-layer-3d-touch-press var(--kit-layer-3d-loop) infinite;
+}
+
+.kit-layer-3d-label {
+  /* The right corner of a plane, from the center of the phone. */
+  --kit-layer-3d-corner-x: calc(
+    (var(--kit-layer-3d-length) + var(--kit-layer-3d-width)) / 2 *
+      cos(var(--kit-layer-3d-turn)) * var(--kit-layer-3d-zoom)
+  );
+  --kit-layer-3d-corner-y: calc(
+    (
+        (var(--kit-layer-3d-length) - var(--kit-layer-3d-width)) / 2 *
+          sin(var(--kit-layer-3d-turn)) * cos(var(--kit-layer-3d-tilt)) -
+          var(--kit-layer-3d-level) * var(--kit-layer-3d-gap) *
+          sin(var(--kit-layer-3d-tilt))
+      ) *
+      var(--kit-layer-3d-zoom)
+  );
+  display: grid;
+  grid-template-columns: var(--kit-layer-3d-marker) minmax(0, 1fr);
+  column-gap: var(--kit-spacing-sm);
+  align-items: center;
+  margin-top: var(--kit-spacing-md);
+}
+
+.kit-layer-3d-label > * {
+  grid-column: 2;
+}
+
+.kit-layer-3d-title {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+/* The number before a label, and the marker on the corner of its plane. */
+.kit-layer-3d-label::before,
+.kit-layer-3d-label::after {
+  content: attr(data-label);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--kit-layer-3d-marker);
+  height: var(--kit-layer-3d-marker);
+  border: var(--kit-size-hairline) solid var(--kit-color-on-muted);
+  border-radius: 50%;
+  background: var(--kit-color-background);
+  color: var(--kit-color-on-muted);
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.kit-layer-3d-label::after {
+  position: absolute;
+  top: calc(var(--kit-layer-3d-height) / 2 + var(--kit-layer-3d-corner-y));
+  left: calc(50% + var(--kit-layer-3d-corner-x));
+  translate: -50% -50%;
+  animation: kit-layer-3d-label var(--kit-layer-3d-loop) infinite;
+}
+
+/* From the back to the front. */
+.kit-layer-3d-label,
+.kit-layer-3d-label::after {
+  animation-delay: calc((1.5 + var(--kit-layer-3d-level)) * 0.2s);
+}
+
+/*
+ * The variables that depend on the width are set on the children: a container query does not
+ * apply to the container itself.
+ */
+@container kit-layer-3d (width >= 42rem) {
+  .kit-layer-3d-stage,
+  .kit-layer-3d-label {
+    --kit-layer-3d-zoom: 0.62;
+    --kit-layer-3d-shift: -138px;
+    --kit-layer-3d-height: 480px;
+  }
+
+  .kit-layer-3d-camera {
+    translate: var(--kit-layer-3d-shift) 0;
+    animation: kit-layer-3d-shift var(--kit-layer-3d-loop) infinite;
+  }
+
+  /* The title is level with the line: half of it is above. */
+  .kit-layer-3d-label {
+    position: absolute;
+    top: calc(
+      var(--kit-layer-3d-height) / 2 + var(--kit-layer-3d-corner-y) - 9px
+    );
+    left: calc(
+      50% + var(--kit-layer-3d-shift) + var(--kit-layer-3d-corner-x) +
+        var(--kit-spacing-xxl) + var(--kit-spacing-sm)
+    );
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 226px;
+    margin: 0;
+    animation: kit-layer-3d-label var(--kit-layer-3d-loop) infinite;
+    animation-delay: calc((1.5 + var(--kit-layer-3d-level)) * 0.2s);
+  }
+
+  .kit-layer-3d-label::before,
+  .kit-layer-3d-label::after {
+    content: '';
+    position: absolute;
+    top: 9px;
+    border: none;
+    animation: none;
+  }
+
+  .kit-layer-3d-label::before {
+    right: calc(100% + var(--kit-spacing-sm));
+    width: var(--kit-spacing-xxl);
+    height: var(--kit-size-hairline);
+    border-radius: 0;
+    background: var(--kit-layer-3d-line);
+  }
+
+  .kit-layer-3d-label::after {
+    left: calc((var(--kit-spacing-xxl) + var(--kit-spacing-sm)) * -1);
+    width: 5px;
+    height: 5px;
+    background: var(--kit-color-on-muted);
+  }
+}
+
+@keyframes kit-layer-3d-turn {
+  0%,
+  18% {
+    transform: rotateX(0deg) rotateZ(0deg);
+    animation-timing-function: ease-in-out;
+  }
+  24%,
+  89.5% {
+    transform: rotateX(var(--kit-layer-3d-tilt))
+      rotateZ(calc(var(--kit-layer-3d-turn) * -1));
+    animation-timing-function: ease-in-out;
+  }
+  94.5%,
+  100% {
+    transform: rotateX(0deg) rotateZ(0deg);
+  }
+}
+
+@keyframes kit-layer-3d-shift {
+  0%,
+  18% {
+    translate: 0 0;
+    animation-timing-function: ease-in-out;
+  }
+  24%,
+  89.5% {
+    translate: var(--kit-layer-3d-shift) 0;
+    animation-timing-function: ease-in-out;
+  }
+  94.5%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+/* Flat, the planes are a point apart, so that the browser draws them in order. */
+@keyframes kit-layer-3d-part {
+  0%,
+  21% {
+    transform: translateZ(calc(var(--kit-layer-3d-level) * 1px));
+    animation-timing-function: ease-in-out;
+  }
+  26%,
+  89% {
+    transform: translateZ(
+      calc(var(--kit-layer-3d-level) * var(--kit-layer-3d-gap))
+    );
+    animation-timing-function: ease-in-out;
+  }
+  93%,
+  100% {
+    transform: translateZ(calc(var(--kit-layer-3d-level) * 1px));
+  }
+}
+
+@keyframes kit-layer-3d-edge {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  24%,
+  89% {
+    opacity: 1;
+  }
+  93%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-layer-3d-label {
+  0%,
+  25% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  28%,
+  86% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  88%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-layer-3d-fade {
+  0%,
+  10.75% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  11.75%,
+  95% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-layer-3d-slide {
+  0%,
+  10.75% {
+    transform: translateY(100%);
+    animation-timing-function: ease-out;
+  }
+  12.25%,
+  95% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  96.5%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes kit-layer-3d-press {
+  0%,
+  8.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  9.25%,
+  10% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  10.75%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-layer-3d-touch {
+  0%,
+  2% {
+    left: 78%;
+    top: calc(100% - 130px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  4% {
+    left: 78%;
+    top: calc(100% - 130px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  8%,
+  10.75% {
+    left: 50%;
+    top: calc(
+      100% - 34px - var(--kit-spacing-sm) - var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  12%,
+  100% {
+    left: 50%;
+    top: calc(
+      100% - 34px - var(--kit-spacing-sm) - var(--kit-size-hit-target) / 2
+    );
+    opacity: 0;
+  }
+}
+
+@keyframes kit-layer-3d-touch-press {
+  0%,
+  8.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  9.25%,
+  10% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  10.75%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-layer-3d :is(div, span),
+  .kit-layer-3d :is(div, span)::before,
+  .kit-layer-3d :is(div, span)::after {
+    /* Over the rules above, which are more specific. */
+    animation: none !important;
+  }
+}

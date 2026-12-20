@@ -72,6 +72,88 @@ npm install nitro-ui-layer
 
 The package has native code: build the app again after that.
 
+## How it works
+
+<PhonePreview frame="none">
+  <div className="kit-layer-3d">
+    <div className="kit-layer-3d-stage">
+      <div className="kit-layer-3d-camera">
+        <div className="kit-layer-3d-scene">
+          <div className="kit-layer-3d-plane" data-plane="app">
+            <div className="kit-layer-3d-status" aria-hidden="true">
+              <span>9:41</span>
+              <span className="kit-layer-3d-island" />
+            </div>
+            <img
+              className="kit-layer-3d-cover"
+              src="/covers/treasure-island.jpg"
+              alt=""
+            />
+            <div className="kit-stack" data-gap="xxs" data-align="center">
+              <span className="kit-type-title">Treasure Island</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                Robert Louis Stevenson
+              </span>
+            </div>
+            <div className="kit-fill" />
+            <span className="kit-button" data-demo-press="1">
+              <span>About this book</span>
+            </span>
+            <span className="kit-touch" aria-hidden="true" />
+          </div>
+          <div className="kit-layer-3d-plane" data-plane="layer" />
+          <div className="kit-layer-3d-plane" data-plane="backdrop" />
+          <div className="kit-layer-3d-plane" data-plane="content">
+            <div className="kit-layer-3d-clip">
+              <div className="kit-layer-sheet">
+                <span className="kit-type-heading">About this book</span>
+                <span className="kit-type-body">
+                  Jim Hawkins finds a map in the chest of an old sailor, and
+                  goes to sea.
+                </span>
+                <span className="kit-button">
+                  <span>Start reading</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div className="kit-layer-3d-label" data-label="1">
+      <span className="kit-layer-3d-title">{'<BottomPanel>'}</span>
+      <span className="kit-type-caption" data-text-color="secondary">
+        Your content: NitroUI views, with the React context of your screen.
+      </span>
+    </div>
+    <div className="kit-layer-3d-label" data-label="2">
+      <span className="kit-layer-3d-title">{'<Backdrop />'}</span>
+      <span className="kit-type-caption" data-text-color="secondary">
+        Covers the app and blocks its touches. A press closes the layer.
+      </span>
+    </div>
+    <div className="kit-layer-3d-label" data-label="3">
+      <span className="kit-layer-3d-title">{'<Layer>'}</span>
+      <span className="kit-type-caption" data-text-color="secondary">
+        A native view above the whole app. It holds the two others.
+      </span>
+    </div>
+    <div className="kit-layer-3d-label" data-label="4">
+      <span className="kit-layer-3d-title">Your app</span>
+      <span className="kit-type-caption" data-text-color="secondary">
+        The screen where the layer is written. It stays as it is.
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+A layer is native: its children are mounted in a native view above the app, not in the views of the screen. So nothing of the screen can clip it or cover it, even when `Layer` is written deep in a list.
+
+- **iOS**: the layers are in a window above the window of the app, under the keyboard.
+- **Android**: the layers are in a view above the content of the activity.
+
+Only the views move. In React, the children stay where `Layer` is written, with the context of that place. All the open layers share one native host, created with the first layer and removed with the last.
+
 ## Usage
 
 ```tsx
@@ -115,8 +197,6 @@ function AboutButton() {
 ```
 
 The outer `View` only places the panel: a press on its empty areas goes to the backdrop, and closes the layer. The back action closes it too: the back button on Android, the VoiceOver escape gesture on iOS.
-
-The children keep the React context of the place where `Layer` is written: they read the same theme and the same state as the code around it.
 
 ### With or without a Backdrop
 
