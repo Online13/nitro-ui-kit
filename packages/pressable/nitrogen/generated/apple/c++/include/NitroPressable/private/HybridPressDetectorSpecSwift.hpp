@@ -58,12 +58,16 @@ namespace margelo::nitro::pressable {
     // Properties
     bool getDisabled();
     void setDisabled(bool disabled);
+    double getDelayLongPress();
+    void setDelayLongPress(double delayLongPress);
     swift::Optional<Callback<void()>> getOnPressIn();
     void setOnPressIn(const swift::Optional<Callback<void()>>& onPressIn);
     swift::Optional<Callback<void(bool)>> getOnPressOut();
     void setOnPressOut(const swift::Optional<Callback<void(bool)>>& onPressOut);
     swift::Optional<Callback<void()>> getOnPress();
     void setOnPress(const swift::Optional<Callback<void()>>& onPress);
+    swift::Optional<Callback<void()>> getOnLongPress();
+    void setOnLongPress(const swift::Optional<Callback<void()>>& onLongPress);
     // Methods
     void attach(const ::NitroUIRenderer::HybridViewSpec_cxx& view);
     void detach();

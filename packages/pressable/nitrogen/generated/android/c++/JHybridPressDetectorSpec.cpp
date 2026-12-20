@@ -31,9 +31,11 @@ namespace margelo::nitro::pressable {
   const std::shared_ptr<const HybridClass>& JHybridPressDetectorSpec::Class::get() {
     static const auto hybridClass = HybridClass::create<Class>([](HybridClass& clazz) {
       clazz.registerHybridProperty("disabled", &JHybridPressDetectorSpec::getDisabled, &JHybridPressDetectorSpec::setDisabled);
+      clazz.registerHybridProperty("delayLongPress", &JHybridPressDetectorSpec::getDelayLongPress, &JHybridPressDetectorSpec::setDelayLongPress);
       clazz.registerHybridProperty("onPressIn", &JHybridPressDetectorSpec::getOnPressIn, &JHybridPressDetectorSpec::setOnPressIn);
       clazz.registerHybridProperty("onPressOut", &JHybridPressDetectorSpec::getOnPressOut, &JHybridPressDetectorSpec::setOnPressOut);
       clazz.registerHybridProperty("onPress", &JHybridPressDetectorSpec::getOnPress, &JHybridPressDetectorSpec::setOnPress);
+      clazz.registerHybridProperty("onLongPress", &JHybridPressDetectorSpec::getOnLongPress, &JHybridPressDetectorSpec::setOnLongPress);
       clazz.registerHybridMethod("attach", &JHybridPressDetectorSpec::attach);
       clazz.registerHybridMethod("detach", &JHybridPressDetectorSpec::detach);
       clazz.registerHybridConstructor(&JHybridPressDetectorSpec::constructor);
@@ -84,6 +86,15 @@ namespace margelo::nitro::pressable {
     static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jboolean /* disabled */)>("setDisabled");
     __method(_javaPart, CxxPart::getClass(), disabled);
   }
+  jdouble JHybridPressDetectorSpec::getDelayLongPress() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jdouble()>("getDelayLongPress");
+    auto __result = __method(_javaPart, CxxPart::getClass());
+    return __result;
+  }
+  void JHybridPressDetectorSpec::setDelayLongPress(jdouble delayLongPress) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jdouble /* delayLongPress */)>("setDelayLongPress");
+    __method(_javaPart, CxxPart::getClass(), delayLongPress);
+  }
   jni::local_ref<JOptional<JCallback<margelo::nitro::pressable::JCallback_void::JavaPart>>> JHybridPressDetectorSpec::getOnPressIn() {
     static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::pressable::JCallback_void::JavaPart>>>()>("getOnPressIn");
     auto __result = __method(_javaPart, CxxPart::getClass());
@@ -110,6 +121,15 @@ namespace margelo::nitro::pressable {
   void JHybridPressDetectorSpec::setOnPress(const jni::local_ref<JOptional<JCallback<margelo::nitro::pressable::JCallback_void::JavaPart>>>& onPress) {
     static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::pressable::JCallback_void::JavaPart>>> /* onPress */)>("setOnPress");
     __method(_javaPart, CxxPart::getClass(), onPress);
+  }
+  jni::local_ref<JOptional<JCallback<margelo::nitro::pressable::JCallback_void::JavaPart>>> JHybridPressDetectorSpec::getOnLongPress() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::pressable::JCallback_void::JavaPart>>>()>("getOnLongPress");
+    auto __result = __method(_javaPart, CxxPart::getClass());
+    return __result;
+  }
+  void JHybridPressDetectorSpec::setOnLongPress(const jni::local_ref<JOptional<JCallback<margelo::nitro::pressable::JCallback_void::JavaPart>>>& onLongPress) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::pressable::JCallback_void::JavaPart>>> /* onLongPress */)>("setOnLongPress");
+    __method(_javaPart, CxxPart::getClass(), onLongPress);
   }
 
   // Methods

@@ -15,9 +15,11 @@ public protocol HybridPressDetectorSpec_protocol: HybridPressDetectorSpec_base, 
 
   // Properties
   var disabled: Bool { get set }
+  var delayLongPress: Double { get set }
   var onPressIn: (any Callback<(), Void>)? { get set }
   var onPressOut: (any Callback<(/* cancelled */ Bool), Void>)? { get set }
   var onPress: (any Callback<(), Void>)? { get set }
+  var onLongPress: (any Callback<(), Void>)? { get set }
 
   // Methods
   func attach(view: (any HybridViewSpec)) throws -> Void

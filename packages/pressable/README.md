@@ -39,21 +39,24 @@ export function SaveButton({ onSave }: { onSave: () => void }) {
 
 `Pressable` renders a `View` of `nitro-ui-renderer` and takes every `View` prop, with `ref`, and these:
 
-| Prop         | Type                           | Default | Description                                                                                    |
-| ------------ | ------------------------------ | ------- | ---------------------------------------------------------------------------------------------- |
-| `onPressIn`  | `() => void`                   |         | Called when a press starts.                                                                    |
-| `onPressOut` | `(cancelled: boolean) => void` |         | Called when the press ends. `cancelled` is `false` when `onPress` follows.                     |
-| `onPress`    | `() => void`                   |         | Called after `onPressOut`, when the finger lifted without having moved.                        |
-| `disabled`   | `boolean`                      | `false` | Stops detecting presses. The press goes to the `Pressable` around this one, when there is one. |
+| Prop             | Type                           | Default | Description                                                                                             |
+| ---------------- | ------------------------------ | ------- | ------------------------------------------------------------------------------------------------------- |
+| `onPressIn`      | `() => void`                   |         | Called when a press starts.                                                                             |
+| `onPressOut`     | `(cancelled: boolean) => void` |         | Called when the press ends. `cancelled` is `false` when `onPress` follows.                              |
+| `onPress`        | `() => void`                   |         | Called after `onPressOut`, when the finger lifted without having moved. Not called after `onLongPress`. |
+| `onLongPress`    | `() => void`                   |         | Called while the finger is still down, once it was held `delayLongPress`.                               |
+| `delayLongPress` | `number`                       | `500`   | Milliseconds from `onPressIn` to `onLongPress`.                                                         |
+| `disabled`       | `boolean`                      | `false` | Stops detecting presses. The press goes to the `Pressable` around this one, when there is one.          |
 
 ## Behavior
 
 - **Events.** Each `onPressIn` is followed by one `onPressOut`. A press that ends as a press calls `onPressOut(false)`, then `onPress`. A press that ends another way calls `onPressOut(true)` only.
-- **A finger that moves cancels the press.** After more than 10 points, `onPressOut(true)` is called and `onPress` is not.
+- **Long press.** With `onLongPress`, a touch calls either `onPress` or `onLongPress`, never both. A finger that is held calls `onPressIn`, then `onLongPress` after `delayLongPress`, then `onPressOut(true)` when it lifts. `onLongPress` is called at most once per touch. Without `onLongPress`, a press that is held calls `onPress` when the finger lifts. `delayLongPress` is read when the press starts.
+- **A finger that moves cancels the press.** After more than 10 points, `onPressOut(true)` is called, and neither `onPress` nor `onLongPress` is. After a long press, the list or the scroll view around the view can still scroll.
 - **Scrolling.** Inside a list or a scroll view, `onPressIn` waits a moment (0.15 seconds on iOS, about 0.1 second on Android), so a touch that starts a scroll presses nothing. A tap shorter than that calls `onPressIn`, `onPressOut(false)` and `onPress` in a row when the finger lifts. A held press can still become a scroll: the press is cancelled.
-- **Nested pressables.** A `Pressable` inside another one takes the press: the outer one gets no event. A disabled one takes nothing, so the outer one is pressed.
+- **Nested pressables.** A `Pressable` inside another one takes the press: the outer one gets no event, and no `onLongPress` even when the inner one has none. A disabled one takes nothing, so the outer one is pressed.
 - **Other views inside.** A view inside that handles the touch itself, such as a text input, keeps it: the `Pressable` is not pressed.
-- **Removal.** When the view is disabled or removed during a press, `onPressOut(true)` is called and `onPress` is not.
+- **Removal.** When the view is disabled or removed during a press, `onPressOut(true)` is called, and `onPress` and `onLongPress` are not.
 
 ## How it works
 

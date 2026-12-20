@@ -26,6 +26,14 @@ namespace margelo::nitro::pressable {
     return _swiftPart.setDisabled(disabled);
   }
 
+  double HybridPressDetectorSpecSwift::getDelayLongPress() {
+    return _swiftPart.getDelayLongPress();
+  }
+
+  void HybridPressDetectorSpecSwift::setDelayLongPress(double delayLongPress) {
+    return _swiftPart.setDelayLongPress(delayLongPress);
+  }
+
   swift::Optional<Callback<void()>> HybridPressDetectorSpecSwift::getOnPressIn() {
     return _swiftPart.getOnPressIn();
   }
@@ -48,6 +56,14 @@ namespace margelo::nitro::pressable {
 
   void HybridPressDetectorSpecSwift::setOnPress(const swift::Optional<Callback<void()>>& onPress) {
     return _swiftPart.setOnPress(onPress);
+  }
+
+  swift::Optional<Callback<void()>> HybridPressDetectorSpecSwift::getOnLongPress() {
+    return _swiftPart.getOnLongPress();
+  }
+
+  void HybridPressDetectorSpecSwift::setOnLongPress(const swift::Optional<Callback<void()>>& onLongPress) {
+    return _swiftPart.setOnLongPress(onLongPress);
   }
 
   // Methods
@@ -79,9 +95,11 @@ namespace margelo::nitro::pressable {
   const std::shared_ptr<const HybridClass>& HybridPressDetectorSpecSwift::Class::get() {
     static const auto hybridClass = HybridClass::create<Class>([](HybridClass& clazz) {
       clazz.registerHybridProperty("disabled", &HybridPressDetectorSpecSwift::getDisabled, &HybridPressDetectorSpecSwift::setDisabled);
+      clazz.registerHybridProperty("delayLongPress", &HybridPressDetectorSpecSwift::getDelayLongPress, &HybridPressDetectorSpecSwift::setDelayLongPress);
       clazz.registerHybridProperty("onPressIn", &HybridPressDetectorSpecSwift::getOnPressIn, &HybridPressDetectorSpecSwift::setOnPressIn);
       clazz.registerHybridProperty("onPressOut", &HybridPressDetectorSpecSwift::getOnPressOut, &HybridPressDetectorSpecSwift::setOnPressOut);
       clazz.registerHybridProperty("onPress", &HybridPressDetectorSpecSwift::getOnPress, &HybridPressDetectorSpecSwift::setOnPress);
+      clazz.registerHybridProperty("onLongPress", &HybridPressDetectorSpecSwift::getOnLongPress, &HybridPressDetectorSpecSwift::setOnLongPress);
       clazz.registerHybridMethod("attach", &HybridPressDetectorSpecSwift::attach);
       clazz.registerHybridMethod("detach", &HybridPressDetectorSpecSwift::detach);
       clazz.registerHybridConstructor(&HybridPressDetectorSpecSwift::constructor);

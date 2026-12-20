@@ -137,6 +137,15 @@ public final class HybridPressDetectorSpec_cxx {
     __implementation.disabled = disabled
   }
 
+  public final func getDelayLongPress() -> Double {
+    let value = __implementation.delayLongPress
+    return value
+  }
+
+  public final func setDelayLongPress(delayLongPress: Double) -> Void {
+    __implementation.delayLongPress = delayLongPress
+  }
+
   public final func getOnPressIn() -> (margelo.nitro.pressable.swift_bridge.Callback_void)? {
     let value = __implementation.onPressIn
     return value.map { $0.toCpp() }
@@ -162,6 +171,15 @@ public final class HybridPressDetectorSpec_cxx {
 
   public final func setOnPress(onPress: (margelo.nitro.pressable.swift_bridge.Callback_void)?) -> Void {
     __implementation.onPress = onPress.map { $0 }
+  }
+
+  public final func getOnLongPress() -> (margelo.nitro.pressable.swift_bridge.Callback_void)? {
+    let value = __implementation.onLongPress
+    return value.map { $0.toCpp() }
+  }
+
+  public final func setOnLongPress(onLongPress: (margelo.nitro.pressable.swift_bridge.Callback_void)?) -> Void {
+    __implementation.onLongPress = onLongPress.map { $0 }
   }
 
   // Methods

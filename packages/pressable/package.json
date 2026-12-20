@@ -1,6 +1,6 @@
 {
   "name": "nitro-ui-pressable",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "A native Pressable component for NitroUI apps",
   "license": "MIT",
   "type": "module",

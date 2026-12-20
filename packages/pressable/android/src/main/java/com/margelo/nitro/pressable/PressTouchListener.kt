@@ -9,7 +9,8 @@ import android.view.ViewGroup
 import kotlin.math.hypot
 
 /**
- * Detects a press on the view it is attached to, or on a view inside it, and reports it: in, then out.
+ * Detects a press on the view it is attached to, or on a view inside it, and reports it: in, then out. A press that is
+ * held is a long press, when [onLongPress] is set: it then ends as a cancelled press.
  *
  * It is the touch listener of the view, so Android does the rest:
  * - A touch goes to the deepest view first, and a view that handles the touch down gets the rest of the touch. A
@@ -23,6 +24,12 @@ internal class PressTouchListener : View.OnTouchListener, View.OnAttachStateChan
   /** Gets `true` when the press was cancelled. */
   var onPressOut: ((Boolean) -> Unit)? = null
   var onPress: (() -> Unit)? = null
+
+  /** Without it, a press that is held stays a press. */
+  var onLongPress: (() -> Unit)? = null
+
+  /** Milliseconds from `onPressIn` to `onLongPress`. Read when the press starts. */
+  var longPressDelay = 500L
 
   var isDisabled = false
     set(value) {
@@ -41,6 +48,9 @@ internal class PressTouchListener : View.OnTouchListener, View.OnAttachStateChan
   /** `onPressIn` waits, inside a view that scrolls, until the touch is known not to start a scroll. */
   private var isWaiting = false
 
+  /** `onLongPress` was called for the current press, so it does not end as a press. */
+  private var isLongPressed = false
+
   // Where the touch went down, on the screen: the press look can scale the view, which moves its own coordinates.
   private var startX = 0f
   private var startY = 0f
@@ -49,6 +59,15 @@ internal class PressTouchListener : View.OnTouchListener, View.OnAttachStateChan
   private val pressInLater = Runnable {
     isWaiting = false
     pressIn()
+  }
+
+  private val longPressLater = Runnable {
+    // The handler can be removed during the press: it then stays a press.
+    val longPress = onLongPress
+    if (isPressed && longPress != null) {
+      isLongPressed = true
+      longPress()
+    }
   }
 
   override fun onTouch(view: View, event: MotionEvent): Boolean {
@@ -83,10 +102,15 @@ internal class PressTouchListener : View.OnTouchListener, View.OnAttachStateChan
             isWaiting = false
             pressIn()
           }
-          isTracking = false
-          isPressed = false
-          onPressOut?.invoke(false)
-          onPress?.invoke()
+          if (isLongPressed) {
+            cancelPress(later = false)
+          } else {
+            mainHandler.removeCallbacks(longPressLater)
+            isTracking = false
+            isPressed = false
+            onPressOut?.invoke(false)
+            onPress?.invoke()
+          }
         }
       }
       MotionEvent.ACTION_POINTER_UP -> {
@@ -100,6 +124,9 @@ internal class PressTouchListener : View.OnTouchListener, View.OnAttachStateChan
 
   private fun pressIn() {
     isPressed = true
+    isLongPressed = false
+    // Before `onPressIn`: JavaScript can disable or remove the view there, which stops the long press.
+    if (onLongPress != null) mainHandler.postDelayed(longPressLater, longPressDelay)
     onPressIn?.invoke()
   }
 
@@ -111,6 +138,7 @@ internal class PressTouchListener : View.OnTouchListener, View.OnAttachStateChan
    */
   fun cancelPress(later: Boolean) {
     isTracking = false
+    mainHandler.removeCallbacks(longPressLater)
     if (isWaiting) {
       mainHandler.removeCallbacks(pressInLater)
       isWaiting = false
