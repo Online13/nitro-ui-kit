@@ -5916,7 +5916,8 @@
  * the back: the app, the `Layer`, the `Backdrop` and the content. The `Layer` is the native part:
  * it is drawn in `accent`, as a glass box around the two planes it holds. The rest is JS, in gray.
  *
- * The phone is 320 by 640 points, drawn at `--kit-layer-3d-zoom`. `kit-layer-3d-camera` is a
+ * The phone is an iPhone 15, 393 by 852 points as `kit-screen`, drawn at `--kit-layer-3d-zoom`
+ * when flat. It gets smaller as it turns, by `--kit-layer-3d-iso`, to leave room for the labels. `kit-layer-3d-camera` is a
  * point: the center of the phone. `kit-layer-3d-scene` turns around it. In it, each plane of
  * `kit-layer-3d-stack` is on the z axis, at `--kit-layer-3d-level` times `--kit-layer-3d-gap`, and
  * the stack goes from flat to its full height with a scale on z. There is no perspective, so the
@@ -5937,14 +5938,16 @@
  */
 .kit-layer-3d {
   --kit-layer-3d-loop: 20s;
-  --kit-layer-3d-zoom: 0.42;
-  --kit-layer-3d-height: 320px;
+  --kit-layer-3d-zoom: 0.5;
+  /* The scale of the isometric view, from the flat one. */
+  --kit-layer-3d-iso: 0.66;
+  --kit-layer-3d-height: 460px;
   --kit-layer-3d-shift: 0px;
   /* The glass box is higher than the last plane: the stack goes down by half of that. */
   --kit-layer-3d-lower: 6px;
-  --kit-layer-3d-width: 320px;
-  --kit-layer-3d-length: 640px;
-  --kit-layer-3d-gap: 90px;
+  --kit-layer-3d-width: 393px;
+  --kit-layer-3d-length: 852px;
+  --kit-layer-3d-gap: 110px;
   --kit-layer-3d-tilt: 65deg;
   --kit-layer-3d-turn: 45deg;
   --kit-layer-3d-marker: 16px;
@@ -6037,7 +6040,12 @@
   zoom: var(--kit-layer-3d-zoom);
   transform-style: preserve-3d;
   transform: rotateX(var(--kit-layer-3d-tilt))
-    rotateZ(calc(var(--kit-layer-3d-turn) * -1));
+    rotateZ(calc(var(--kit-layer-3d-turn) * -1))
+    scale3d(
+      var(--kit-layer-3d-iso),
+      var(--kit-layer-3d-iso),
+      var(--kit-layer-3d-iso)
+    );
   animation: kit-layer-3d-turn var(--kit-layer-3d-loop) infinite;
 }
 
@@ -6160,8 +6168,8 @@
 .kit-layer-3d-status {
   position: relative;
   flex: none;
-  height: 54px;
-  padding: 18px var(--kit-spacing-sm) 0;
+  height: 59px;
+  padding: 20px var(--kit-spacing-md) 0;
   font-size: 16px;
   line-height: 20px;
   font-weight: 600;
@@ -6169,10 +6177,10 @@
 
 .kit-layer-3d-island {
   position: absolute;
-  top: 12px;
+  top: 11px;
   left: 50%;
-  width: 92px;
-  height: 28px;
+  width: 124px;
+  height: 36px;
   border-radius: 999px;
   background: var(--kit-palette-black);
   translate: -50% 0;
@@ -6180,8 +6188,8 @@
 
 .kit-layer-3d-cover {
   align-self: center;
-  width: 176px;
-  height: 250px;
+  width: 256px;
+  height: 364px;
   border-radius: var(--kit-radius-sm);
   object-fit: cover;
 }
@@ -6247,7 +6255,8 @@
   /* The right corner of a plane, from the center of the phone. */
   --kit-layer-3d-corner-x: calc(
     (var(--kit-layer-3d-length) + var(--kit-layer-3d-width)) / 2 *
-      cos(var(--kit-layer-3d-turn)) * var(--kit-layer-3d-zoom)
+      cos(var(--kit-layer-3d-turn)) * var(--kit-layer-3d-zoom) *
+      var(--kit-layer-3d-iso)
   );
   --kit-layer-3d-corner-y: calc(
     (
@@ -6256,7 +6265,8 @@
           var(--kit-layer-3d-level) * var(--kit-layer-3d-gap) *
           sin(var(--kit-layer-3d-tilt))
       ) *
-      var(--kit-layer-3d-zoom) + var(--kit-layer-3d-lower)
+      var(--kit-layer-3d-zoom) * var(--kit-layer-3d-iso) +
+      var(--kit-layer-3d-lower)
   );
   display: grid;
   grid-template-columns: var(--kit-layer-3d-marker) minmax(0, 1fr);
@@ -6344,12 +6354,13 @@
  * The variables that depend on the width are set on the children: a container query does not
  * apply to the container itself.
  */
-@container kit-layer-3d (width >= 44rem) {
+@container kit-layer-3d (width >= 47rem) {
   .kit-layer-3d-stage,
   .kit-layer-3d-label {
-    --kit-layer-3d-zoom: 0.62;
-    --kit-layer-3d-shift: -138px;
-    --kit-layer-3d-height: 450px;
+    --kit-layer-3d-zoom: 0.7;
+    --kit-layer-3d-iso: 0.77;
+    --kit-layer-3d-shift: -133px;
+    --kit-layer-3d-height: 630px;
     --kit-layer-3d-lower: 9px;
   }
 
@@ -6358,8 +6369,8 @@
    * goes from the corner, `--kit-layer-3d-reach` away, to the middle of the title.
    */
   .kit-layer-3d-label {
-    --kit-layer-3d-reach: 56px;
-    --kit-layer-3d-title-y: calc(var(--kit-layer-3d-level) * -84px + 12px);
+    --kit-layer-3d-reach: 52px;
+    --kit-layer-3d-title-y: calc(var(--kit-layer-3d-level) * -92px + 6px);
     --kit-layer-3d-rise: calc(
       var(--kit-layer-3d-title-y) - var(--kit-layer-3d-corner-y)
     );
@@ -6374,7 +6385,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    width: 210px;
+    width: 206px;
     margin: 0;
     animation: kit-layer-3d-label var(--kit-layer-3d-loop) infinite;
     animation-delay: calc((1.5 + var(--kit-layer-3d-level)) * 0.2s);
@@ -6413,18 +6424,23 @@
 @keyframes kit-layer-3d-turn {
   0%,
   18% {
-    transform: rotateX(0deg) rotateZ(0deg);
+    transform: rotateX(0deg) rotateZ(0deg) scale3d(1, 1, 1);
     animation-timing-function: ease-in-out;
   }
   24%,
   89.5% {
     transform: rotateX(var(--kit-layer-3d-tilt))
-      rotateZ(calc(var(--kit-layer-3d-turn) * -1));
+      rotateZ(calc(var(--kit-layer-3d-turn) * -1))
+      scale3d(
+        var(--kit-layer-3d-iso),
+        var(--kit-layer-3d-iso),
+        var(--kit-layer-3d-iso)
+      );
     animation-timing-function: ease-in-out;
   }
   94.5%,
   100% {
-    transform: rotateX(0deg) rotateZ(0deg);
+    transform: rotateX(0deg) rotateZ(0deg) scale3d(1, 1, 1);
   }
 }
 
@@ -6466,7 +6482,7 @@
 @keyframes kit-layer-3d-corners {
   0%,
   18% {
-    border-radius: 44px;
+    border-radius: 48px;
     animation-timing-function: ease-in-out;
   }
   23%,
@@ -6476,7 +6492,7 @@
   }
   94.5%,
   100% {
-    border-radius: 44px;
+    border-radius: 48px;
   }
 }
 
@@ -6484,7 +6500,7 @@
 @keyframes kit-layer-3d-frame {
   0%,
   18% {
-    box-shadow: 0 0 0 10px var(--kit-palette-gray-900);
+    box-shadow: 0 0 0 12px var(--kit-palette-gray-900);
     animation-timing-function: ease-in-out;
   }
   23%,
@@ -6494,7 +6510,7 @@
   }
   94.5%,
   100% {
-    box-shadow: 0 0 0 10px var(--kit-palette-gray-900);
+    box-shadow: 0 0 0 12px var(--kit-palette-gray-900);
   }
 }
 
