@@ -41,5 +41,6 @@ export const routes = {
   STATE_VIEW: 'StateView',
   // Overlays
   MENU: 'Menu',
+  CONTEXT_MENU: 'ContextMenu',
   DIALOG: 'Dialog',
 } as const;

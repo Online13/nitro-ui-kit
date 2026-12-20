@@ -175,6 +175,11 @@ export const catalog: readonly CatalogSection[] = [
         description: 'Actions next to the button that opens them',
       },
       {
+        route: routes.CONTEXT_MENU,
+        title: 'ContextMenu',
+        description: 'Actions on an element, with a long press',
+      },
+      {
         route: routes.DIALOG,
         title: 'Dialog',
         description: 'Panel above the app that asks for an answer',

@@ -7,6 +7,7 @@ import { CardScreen } from '../screens/CardScreen';
 import { CheckboxScreen } from '../screens/CheckboxScreen';
 import { ChipGroupScreen } from '../screens/ChipGroupScreen';
 import { ChipScreen } from '../screens/ChipScreen';
+import { ContextMenuScreen } from '../screens/ContextMenuScreen';
 import { DialogScreen } from '../screens/DialogScreen';
 import { DividerScreen } from '../screens/DividerScreen';
 import { FieldScreen } from '../screens/FieldScreen';
@@ -88,6 +89,10 @@ export function Routes() {
         <Stack.Screen name={routes.STATE_VIEW} component={StateViewScreen} />
         {/* Overlays */}
         <Stack.Screen name={routes.MENU} component={MenuScreen} />
+        <Stack.Screen
+          name={routes.CONTEXT_MENU}
+          component={ContextMenuScreen}
+        />
         <Stack.Screen name={routes.DIALOG} component={DialogScreen} />
       </Stack.Navigator>
     </NavigationContainer>
