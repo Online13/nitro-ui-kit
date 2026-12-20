@@ -5920,11 +5920,10 @@
  * point: the center of the phone. `kit-layer-3d-scene` turns around it. In it, each plane of
  * `kit-layer-3d-stack` is on the z axis, at `--kit-layer-3d-level` times `--kit-layer-3d-gap`, and
  * the stack goes from flat to its full height with a scale on z. There is no perspective, so the
- * right corner of every plane has the same x, and their y are evenly apart: the labels read both
- * from the two angles.
+ * place of the right corner of each plane comes from the two angles: the labels read it.
  *
- * Wide preview: the labels are beside the phone, each with a line to the corner of its plane, and
- * show with the isometric view. Narrow preview: they are a list under the phone, always shown, and
+ * Wide preview: the labels are a column beside the phone, each with a line to the corner of its
+ * plane, and show with the isometric view. Narrow preview: they are a list under the phone, always shown, and
  * a numbered marker sits on each corner.
  *
  * The loop lasts 20 seconds. In seconds: the indicator comes onto the button (0.4 to 1.6), presses
@@ -5936,13 +5935,13 @@
 .kit-layer-3d {
   --kit-layer-3d-loop: 20s;
   --kit-layer-3d-zoom: 0.42;
-  --kit-layer-3d-height: 350px;
+  --kit-layer-3d-height: 320px;
   --kit-layer-3d-shift: 0px;
   /* The glass box is higher than the last plane: the stack goes down by half of that. */
-  --kit-layer-3d-lower: 14px;
+  --kit-layer-3d-lower: 6px;
   --kit-layer-3d-width: 320px;
   --kit-layer-3d-length: 640px;
-  --kit-layer-3d-gap: 150px;
+  --kit-layer-3d-gap: 90px;
   --kit-layer-3d-tilt: 65deg;
   --kit-layer-3d-turn: 45deg;
   --kit-layer-3d-marker: 16px;
@@ -6288,29 +6287,37 @@
  * The variables that depend on the width are set on the children: a container query does not
  * apply to the container itself.
  */
-@container kit-layer-3d (width >= 42rem) {
+@container kit-layer-3d (width >= 44rem) {
   .kit-layer-3d-stage,
   .kit-layer-3d-label {
     --kit-layer-3d-zoom: 0.62;
     --kit-layer-3d-shift: -138px;
-    --kit-layer-3d-height: 500px;
-    --kit-layer-3d-lower: 18px;
+    --kit-layer-3d-height: 450px;
+    --kit-layer-3d-lower: 9px;
   }
 
-  /* The title is level with the line: half of it is above. */
+  /*
+   * A column, evenly spaced: the titles are further apart than the corners of the planes. Each line
+   * goes from the corner, `--kit-layer-3d-reach` away, to the middle of the title.
+   */
   .kit-layer-3d-label {
+    --kit-layer-3d-reach: 56px;
+    --kit-layer-3d-title-y: calc(var(--kit-layer-3d-level) * -84px + 12px);
+    --kit-layer-3d-rise: calc(
+      var(--kit-layer-3d-title-y) - var(--kit-layer-3d-corner-y)
+    );
     position: absolute;
     top: calc(
-      var(--kit-layer-3d-height) / 2 + var(--kit-layer-3d-corner-y) - 9px
+      var(--kit-layer-3d-height) / 2 + var(--kit-layer-3d-title-y) - 9px
     );
     left: calc(
       50% + var(--kit-layer-3d-shift) + var(--kit-layer-3d-corner-x) +
-        var(--kit-spacing-xxl) + var(--kit-spacing-sm)
+        var(--kit-layer-3d-reach) + var(--kit-spacing-sm)
     );
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    width: 226px;
+    width: 210px;
     margin: 0;
     animation: kit-layer-3d-label var(--kit-layer-3d-loop) infinite;
     animation-delay: calc((1.5 + var(--kit-layer-3d-level)) * 0.2s);
@@ -6320,21 +6327,22 @@
   .kit-layer-3d-label::after {
     content: '';
     position: absolute;
-    top: 9px;
+    top: calc(9px - var(--kit-layer-3d-rise));
+    left: calc((var(--kit-layer-3d-reach) + var(--kit-spacing-sm)) * -1);
     border: none;
     animation: none;
   }
 
   .kit-layer-3d-label::before {
-    right: calc(100% + var(--kit-spacing-sm));
-    width: var(--kit-spacing-xxl);
+    width: hypot(var(--kit-layer-3d-reach), var(--kit-layer-3d-rise));
     height: var(--kit-size-hairline);
+    rotate: atan2(var(--kit-layer-3d-rise), var(--kit-layer-3d-reach));
+    transform-origin: 0 50%;
     border-radius: 0;
     background: var(--kit-layer-3d-line);
   }
 
   .kit-layer-3d-label::after {
-    left: calc((var(--kit-spacing-xxl) + var(--kit-spacing-sm)) * -1);
     width: 5px;
     height: 5px;
     background: var(--kit-color-on-muted);
