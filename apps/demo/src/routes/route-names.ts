@@ -42,4 +42,5 @@ export const routes = {
   // Overlays
   MENU: 'Menu',
   DIALOG: 'Dialog',
+  BOTTOM_SHEET: 'BottomSheet',
 } as const;

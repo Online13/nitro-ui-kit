@@ -2,6 +2,7 @@ import { createStackNavigator, NavigationContainer } from 'nitro-ui-navigation';
 import { AppBarScreen } from '../screens/AppBarScreen';
 import { AvatarScreen } from '../screens/AvatarScreen';
 import { BaseTextScreen } from '../screens/BaseTextScreen';
+import { BottomSheetScreen } from '../screens/BottomSheetScreen';
 import { ButtonScreen } from '../screens/ButtonScreen';
 import { CardScreen } from '../screens/CardScreen';
 import { CheckboxScreen } from '../screens/CheckboxScreen';
@@ -89,6 +90,10 @@ export function Routes() {
         {/* Overlays */}
         <Stack.Screen name={routes.MENU} component={MenuScreen} />
         <Stack.Screen name={routes.DIALOG} component={DialogScreen} />
+        <Stack.Screen
+          name={routes.BOTTOM_SHEET}
+          component={BottomSheetScreen}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );
