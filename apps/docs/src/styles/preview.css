@@ -5652,3 +5652,262 @@
       var(--kit-type-body-line) / 2
   );
 }
+
+/* ---------- Dialog ---------- */
+
+/*
+ * `Dialog` and its parts. `kit-dialog` is the panel, `DialogContent`: a column on `surface`, with a `spacing.md`
+ * gap and a `spacing.xl` padding, up to `sizes.hitTarget * 9` wide. The title is a
+ * `kit-type-heading`, the description a `kit-type-secondary` in the `secondary` color.
+ * `kit-dialog-actions` is a row of `kit-button`s at the end side that wraps, with a `spacing.md`
+ * margin over the gap.
+ */
+.kit-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kit-spacing-md);
+  width: 100%;
+  max-width: calc(var(--kit-size-hit-target) * 9);
+  padding: var(--kit-spacing-xl);
+  border-radius: var(--kit-radius-lg);
+  background: var(--kit-color-surface);
+}
+
+.kit-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--kit-spacing-sm);
+  margin-top: var(--kit-spacing-md);
+}
+
+/*
+ * The layer over a phone screen, status bar included: the backdrop of `nitro-ui-layer`, black at
+ * 40%, and the panel centered between the safe areas (59 and 34), with a `spacing.lg` margin above
+ * and below and a `spacing.xl` one on the sides. `data-keyboard`: above an iPhone 15 keyboard, 336
+ * high with the bottom safe area, which a `top` view does not reach.
+ */
+.kit-dialog-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(59px + var(--kit-spacing-lg)) var(--kit-spacing-xl)
+    calc(34px + var(--kit-spacing-lg));
+  background: color-mix(in srgb, var(--kit-palette-black) 40%, transparent);
+}
+
+.kit-dialog-layer[data-keyboard] {
+  padding-bottom: calc(336px + var(--kit-spacing-lg));
+}
+
+/*
+ * Top preview of the Dialog page: one dialog, 320 wide. A `kit-touch` taps the main button
+ * (`data-demo-press="1"`), which closes the dialog. It opens again 1.4 seconds later.
+ *
+ * The loop lasts 8 seconds. In seconds: the indicator fades in over the empty end of the title
+ * line (0.4 to 0.8), glides onto the button (to 1.6), presses (1.68), releases (1.92) and fades
+ * out (2.08 to 2.4). The dialog closes when the press animation ends (2.07 to 2.22), as `onPress`
+ * runs after it, and opens again (3.6 to 3.75). Closing fades the panel and scales it to
+ * `motion.pressScale` in `motion.press` (0.15, 1.875% of the loop), ease-out, and opening does the
+ * reverse.
+ */
+.kit-dialog-demo,
+.kit-dialog-callouts {
+  --kit-dialog-demo-loop: 8s;
+}
+
+.kit-dialog-demo {
+  /* Indicator points, from the box: the end of the title line, and the last button, 85 wide. */
+  --kit-dialog-demo-aside: calc(100% - var(--kit-spacing-xl) - 12px);
+  --kit-dialog-demo-column: calc(100% - var(--kit-spacing-xl) - 42px);
+  --kit-dialog-demo-row: calc(
+    100% - var(--kit-spacing-xl) - var(--kit-size-hit-target) / 2
+  );
+  width: 320px;
+  max-width: 100%;
+}
+
+.kit-dialog-demo > .kit-dialog {
+  animation:
+    kit-dialog-demo-fade var(--kit-dialog-demo-loop) infinite,
+    kit-dialog-demo-scale var(--kit-dialog-demo-loop) infinite;
+}
+.kit-dialog-demo [data-demo-press='1'] {
+  animation: kit-dialog-demo-press var(--kit-dialog-demo-loop) infinite;
+}
+.kit-dialog-demo > .kit-touch {
+  animation:
+    kit-dialog-demo-touch var(--kit-dialog-demo-loop) infinite,
+    kit-dialog-demo-touch-press var(--kit-dialog-demo-loop) infinite;
+}
+
+@keyframes kit-dialog-demo-fade {
+  0%,
+  25.875% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  27.75%,
+  45% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  46.875%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-dialog-demo-scale {
+  0%,
+  25.875% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  27.75%,
+  45% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  46.875%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-dialog-demo-press {
+  0%,
+  21% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.875%,
+  24% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  25.875%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-dialog-demo-touch {
+  0%,
+  5% {
+    left: var(--kit-dialog-demo-aside);
+    top: calc(var(--kit-spacing-xl) + var(--kit-type-heading-line) / 2);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    left: var(--kit-dialog-demo-aside);
+    top: calc(var(--kit-spacing-xl) + var(--kit-type-heading-line) / 2);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  20%,
+  26% {
+    left: var(--kit-dialog-demo-column);
+    top: var(--kit-dialog-demo-row);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  30%,
+  100% {
+    left: var(--kit-dialog-demo-column);
+    top: var(--kit-dialog-demo-row);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-dialog-demo-touch-press {
+  0%,
+  21% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.875%,
+  24% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  25.875%,
+  100% {
+    scale: 1;
+  }
+}
+
+/*
+ * Callouts of the top preview. `Dialog` is named on the start edge of its dashed outline, level
+ * with its top. The title and the description are named on the start side, in the middle of the
+ * padding of the panel, on their first line, and `DialogActions` on the start edge of its outline.
+ * The `Button` is named on the end edge of the last one. The last two are level with the middle of
+ * the row of buttons. The description takes one or two lines, so the place of the row is read with
+ * anchor positioning; where it is not supported, the two callouts are hidden.
+ *
+ * The callouts fade with the dialog, as they name nothing while it is closed. On a narrow preview
+ * only the markers do: the list of legends stays. The indicator stays inside the panel, 15 points
+ * at least from the end edge of the button: it crosses no line, no dot and no legend.
+ */
+.kit-dialog-callouts .kit-dialog-actions {
+  anchor-name: --kit-dialog-callouts-actions;
+}
+
+.kit-dialog-callouts > .kit-callout,
+.kit-dialog-callouts > .kit-callout::after {
+  animation: kit-dialog-demo-fade var(--kit-dialog-demo-loop) infinite;
+}
+
+.kit-dialog-callouts > [data-callout='1'] {
+  --kit-callout-x: calc(var(--kit-spacing-sm) * -1);
+  --kit-callout-y: 0px;
+}
+
+.kit-dialog-callouts > [data-callout='2'] {
+  --kit-callout-x: calc(var(--kit-spacing-xl) / 2);
+  --kit-callout-y: calc(
+    var(--kit-spacing-xl) + var(--kit-type-heading-line) / 2
+  );
+}
+
+.kit-dialog-callouts > [data-callout='3'] {
+  --kit-callout-x: calc(var(--kit-spacing-xl) / 2);
+  --kit-callout-y: calc(
+    var(--kit-spacing-xl) + var(--kit-type-heading-line) +
+      var(--kit-spacing-md) + var(--kit-type-secondary-line) / 2
+  );
+}
+
+.kit-dialog-callouts > [data-callout='4'],
+.kit-dialog-callouts > [data-callout='5'] {
+  --kit-callout-y: calc(
+    anchor(--kit-dialog-callouts-actions top) + var(--kit-size-hit-target) / 2
+  );
+}
+
+.kit-dialog-callouts > [data-callout='4'] {
+  --kit-callout-x: calc(var(--kit-spacing-xl) - var(--kit-spacing-xs));
+}
+
+.kit-dialog-callouts > [data-callout='5'] {
+  --kit-callout-x: calc(100% - var(--kit-spacing-xl));
+}
+
+@supports not (anchor-name: --kit-dialog-callouts-actions) {
+  .kit-dialog-callouts > [data-callout='4'],
+  .kit-dialog-callouts > [data-callout='5'] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-dialog-demo > .kit-dialog,
+  .kit-dialog-demo [data-demo-press],
+  .kit-dialog-callouts > .kit-callout,
+  .kit-dialog-callouts > .kit-callout::after {
+    animation: none;
+  }
+}
