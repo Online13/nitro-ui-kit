@@ -6,6 +6,7 @@ import { diff } from './commands/diff.ts';
 import { info } from './commands/info.ts';
 import { init } from './commands/init.ts';
 import { CliError } from './errors.ts';
+import { withGitHub, type HeadCommit } from './github.ts';
 import { terminalPrompter, type Prompter } from './prompts.ts';
 import type { Fetch } from './resolve.ts';
 
@@ -16,8 +17,9 @@ Copy NitroUI kit components into your app.
 Usage:
   nitro-ui-kit init           Write nitro-ui-kit.config.json, add the kit theme and
                               the instructions for coding agents in AGENTS.md
-  nitro-ui-kit add <item...>  Add items by name, <registry>/<name> or URL, with
-                              their dependencies
+  nitro-ui-kit add <item...>  Add items by name, <registry>/<name>, URL or
+                              <owner>/<repo>/<name> (a public GitHub
+                              repository), with their dependencies
   nitro-ui-kit info           List the registries of the app, their items and
                               which are installed
   nitro-ui-kit diff           List the installed items that differ from their
@@ -27,7 +29,8 @@ Options:
   -y, --yes         Skip prompts: init keeps a valid existing config (or uses
                     the defaults) and the theme files the app already has; add
                     overwrites the existing files of the items you name
-  --registry <url>  init: registry URL to write in the config
+  --registry <url>  init: registry to write in the config, a URL or a GitHub
+                    repository (<owner>/<repo>)
   --no-agents       init: do not write the instructions for coding agents
   --dry-run         add: list what add would do with each file and package,
                     without writing anything
@@ -48,7 +51,7 @@ export interface CommandContext {
    * files of dependency items are kept, with or without it.
    */
   yes: boolean;
-  /** `--registry <url>`, an option of `init`. */
+  /** `--registry <url or owner/repo>`, an option of `init`. */
   registry?: string;
   /** `false` with `--no-agents`, an option of `init`: no instructions for coding agents. */
   agents: boolean;
@@ -59,7 +62,7 @@ export interface CommandContext {
   /** `--json`, an option of `info` and `diff`. */
   json?: boolean;
   prompter: Prompter;
-  /** Fetches registry items. Tests replace it. */
+  /** Fetches registry items, also those of a GitHub repository (see `withGitHub`). */
   fetch: Fetch;
 }
 
@@ -77,7 +80,14 @@ export async function run(
     cwd = process.cwd(),
     prompter = terminalPrompter,
     fetch = globalThis.fetch,
-  }: { cwd?: string; prompter?: Prompter; fetch?: Fetch } = {},
+    headCommit,
+  }: {
+    cwd?: string;
+    prompter?: Prompter;
+    /** Tests replace it, and `headCommit`. */
+    fetch?: Fetch;
+    headCommit?: HeadCommit;
+  } = {},
 ): Promise<number> {
   try {
     const { values, positionals } = parseArgs({
@@ -140,7 +150,7 @@ export async function run(
       diff: values.diff,
       json: values.json ?? false,
       prompter,
-      fetch,
+      fetch: withGitHub(fetch, headCommit),
     });
     return 0;
   } catch (error) {

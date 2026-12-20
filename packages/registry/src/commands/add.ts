@@ -7,6 +7,7 @@ import {
   type Config,
 } from '../config.ts';
 import { CliError } from '../errors.ts';
+import { checkGitHubImports } from '../github.ts';
 import {
   detectPackageManager,
   installCommand,
@@ -67,6 +68,7 @@ export async function addItems(
       undefined,
       config.registries,
     );
+    await checkGitHubImports(fetched, fetch);
   } catch (error) {
     progress.error('Could not resolve the items');
     throw error;

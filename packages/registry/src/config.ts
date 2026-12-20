@@ -2,8 +2,9 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { isAbsolute, join } from 'node:path';
 import { posix } from 'node:path';
 import { z } from 'zod';
+import { isRegistryAddress } from './address.ts';
 import { CliError } from './errors.ts';
-import { FILE_TYPES, isHttpUrl, KEBAB_CASE, type FileType } from './schema.ts';
+import { FILE_TYPES, KEBAB_CASE, type FileType } from './schema.ts';
 
 export const CONFIG_FILE = 'nitro-ui-kit.config.json';
 export const DEFAULT_REGISTRY = 'https://nitro-ui-kit.dev/r';
@@ -43,7 +44,12 @@ const folder = z.string().check((ctx) => {
 });
 
 /** The `registry` field, also used for `init --registry`. */
-const registrySchema = z.string().refine(isHttpUrl, 'Must be an http(s) URL');
+const registrySchema = z
+  .string()
+  .refine(
+    isRegistryAddress,
+    'Must be an http(s) URL or a GitHub repository (owner/repo)',
+  );
 
 export const configSchema = z.object({
   registry: registrySchema.default(DEFAULT_REGISTRY),
@@ -54,7 +60,8 @@ export const configSchema = z.object({
     >,
   ),
   /**
-   * The other registries the app uses: a name, chosen in the app, for each URL.
+   * The other registries the app uses: a name, chosen in the app, for each URL or
+   * GitHub repository.
    * The files of their items go to a subfolder of that name. `add` writes it.
    */
   registries: z
@@ -123,7 +130,7 @@ export function writeConfig(cwd: string, config: Config): void {
   writeFileSync(configPath(cwd), `${JSON.stringify(config, null, 2)}\n`);
 }
 
-/** Validates a registry URL given on the command line, like the config's `registry` field. */
+/** Validates a registry given on the command line, like the config's `registry` field. */
 export function parseRegistryOption(value: string): string {
   const result = registrySchema.safeParse(value);
   if (!result.success) {

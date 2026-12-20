@@ -5,7 +5,7 @@ import packageJson from '../../package.json' with { type: 'json' };
 import type { CommandContext } from '../cli.ts';
 import { readConfig, type Config } from '../config.ts';
 import { CliError } from '../errors.ts';
-import { normalizeRegistry } from '../registries.ts';
+import { normalizeRegistry, shownRegistry } from '../address.ts';
 import { FETCH_TIMEOUT_MS, fetchJson, type Fetch } from '../resolve.ts';
 import {
   CATALOG_FILE,
@@ -31,6 +31,7 @@ export interface Info {
 export type RegistryInfo = {
   /** Name in `registries` of the config, `null` for the registry of the config. */
   name: string | null;
+  /** Its URL, or `owner/repo` for a GitHub repository. */
   url: string;
 } & (
   | {
@@ -119,8 +120,9 @@ async function readRegistry(
   fetch: Fetch,
   timeoutMs: number,
 ): Promise<RegistryInfo> {
-  const url = normalizeRegistry(registryUrl);
-  const catalogUrl = `${url}/${CATALOG_FILE}`;
+  const registry = normalizeRegistry(registryUrl);
+  const url = shownRegistry(registry);
+  const catalogUrl = `${registry}/${CATALOG_FILE}`;
   let catalog;
   try {
     catalog = parseCatalog(
