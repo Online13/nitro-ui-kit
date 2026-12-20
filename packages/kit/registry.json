@@ -425,6 +425,20 @@
       ],
       "dependencies": ["nitro-ui-layer@0.6.1"],
       "registryDependencies": ["pressable", "text", "icon", "divider"]
+    },
+    {
+      "name": "context-menu",
+      "type": "component",
+      "title": "ContextMenu",
+      "description": "A menu that opens with a long press on an element, lifted above the dimmed screen. Composed of ContextMenuTrigger and ContextMenuContent, with the items of Menu.",
+      "files": [
+        {
+          "path": "components/context-menu.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": ["nitro-ui-layer@0.6.1"],
+      "registryDependencies": ["menu"]
     }
   ]
 }

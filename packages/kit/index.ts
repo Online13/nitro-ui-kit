@@ -31,3 +31,4 @@ export * from './components/textarea';
 export * from './components/tabs';
 export * from './components/dialog';
 export * from './components/menu';
+export * from './components/context-menu';

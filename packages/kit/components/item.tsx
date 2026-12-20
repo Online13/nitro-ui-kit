@@ -6,8 +6,13 @@ import { Pressable, type PressableProps } from '@kit/components/pressable';
 import { Text, type TextProps } from '@kit/components/text';
 
 export interface ItemProps
-  extends ViewProps, Pick<PressableProps, 'pressScale' | 'pressOpacity'> {
-  /** No `onPress`: the row is not pressable. */
+  extends
+    ViewProps,
+    Pick<
+      PressableProps,
+      'onLongPress' | 'delayLongPress' | 'pressScale' | 'pressOpacity'
+    > {
+  /** No `onPress` and no `onLongPress`: the row is not pressable. */
   onPress?: () => void;
 }
 
@@ -34,6 +39,7 @@ export type ItemGroupProps = ViewProps;
  */
 export function Item({
   onPress,
+  onLongPress,
   pressScale = 1,
   pressOpacity = 1,
   layout,
@@ -47,10 +53,11 @@ export function Item({
     <Pressable
       {...props}
       onPress={onPress}
+      onLongPress={onLongPress}
       onPressedChange={setPressed}
       pressScale={pressScale}
       pressOpacity={pressOpacity}
-      disabled={onPress === undefined}
+      disabled={onPress === undefined && onLongPress === undefined}
       layout={{
         flexDirection: 'row',
         alignItems: 'center',
