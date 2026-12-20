@@ -30,6 +30,7 @@ import { TabsScreen } from '../screens/TabsScreen';
 import { TextareaScreen } from '../screens/TextareaScreen';
 import { TextScreen } from '../screens/TextScreen';
 import { TitleScreen } from '../screens/TitleScreen';
+import { ToastScreen } from '../screens/ToastScreen';
 import type { RootRoutes } from './types';
 import { routes } from './route-names';
 
@@ -86,6 +87,7 @@ export function Routes() {
         <Stack.Screen name={routes.SKELETON} component={SkeletonScreen} />
         <Stack.Screen name={routes.SPINNER} component={SpinnerScreen} />
         <Stack.Screen name={routes.STATE_VIEW} component={StateViewScreen} />
+        <Stack.Screen name={routes.TOAST} component={ToastScreen} />
         {/* Overlays */}
         <Stack.Screen name={routes.MENU} component={MenuScreen} />
         <Stack.Screen name={routes.DIALOG} component={DialogScreen} />

@@ -39,6 +39,7 @@ export const routes = {
   SKELETON: 'Skeleton',
   SPINNER: 'Spinner',
   STATE_VIEW: 'StateView',
+  TOAST: 'Toast',
   // Overlays
   MENU: 'Menu',
   DIALOG: 'Dialog',
