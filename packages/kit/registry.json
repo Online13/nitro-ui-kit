@@ -452,6 +452,20 @@
       ],
       "dependencies": ["nitro-ui-layer@0.6.1"],
       "registryDependencies": ["pressable", "text", "icon", "divider"]
+    },
+    {
+      "name": "bottom-sheet",
+      "type": "component",
+      "title": "BottomSheet",
+      "description": "Panel that slides up from the bottom of the screen, above the whole app, and that a drag resizes or closes. Composed of BottomSheetBackdrop, BottomSheetFloating, BottomSheetContent and BottomSheetHandle.",
+      "files": [
+        {
+          "path": "components/bottom-sheet.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": ["nitro-ui-layer@0.6.1"],
+      "registryDependencies": []
     }
   ]
 }

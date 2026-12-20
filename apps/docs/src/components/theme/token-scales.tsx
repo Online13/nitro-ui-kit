@@ -237,6 +237,7 @@ export function MotionPreview() {
         ['`press`', `${motion.press} s`],
         ['`pressScale`', String(motion.pressScale)],
         ['`pressOpacity`', String(motion.pressOpacity)],
+        ['`sheet`', `${motion.sheet} s`],
         ['`pulse`', `${motion.pulse} s`],
         ['`pulseOpacity`', String(motion.pulseOpacity)],
       ],
@@ -244,7 +245,7 @@ export function MotionPreview() {
 
   return (
     <Frame>
-      <div className="grid gap-6 p-4 sm:grid-cols-3">
+      <div className="grid gap-6 p-4 sm:grid-cols-2">
         <div className="flex flex-col items-center gap-3">
           <button
             type="button"
@@ -278,6 +279,18 @@ export function MotionPreview() {
           <Value>
             {motion.press} s · {motion.pressOpacity}, press and hold
           </Value>
+        </div>
+        <div className="flex flex-col items-center gap-3">
+          <button
+            type="button"
+            className="kit-motion-sheet size-20 overflow-hidden rounded-lg border bg-fd-muted"
+            style={{ '--kit-sheet': `${motion.sheet}s` } as CSSProperties}
+            aria-label="Press to see the sheet animation"
+          >
+            <span className="block size-full rounded-t-lg bg-fd-primary" />
+          </button>
+          <Label>sheet</Label>
+          <Value>{motion.sheet} s, press and hold</Value>
         </div>
         <div className="flex flex-col items-center gap-3">
           <div

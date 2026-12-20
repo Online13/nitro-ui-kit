@@ -189,6 +189,11 @@ export const catalog: readonly CatalogSection[] = [
         title: 'Dialog',
         description: 'Panel above the app that asks for an answer',
       },
+      {
+        route: routes.BOTTOM_SHEET,
+        title: 'BottomSheet',
+        description: 'Panel that slides up from the bottom',
+      },
     ],
   },
 ];

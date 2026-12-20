@@ -34,3 +34,4 @@ export * from './components/toast';
 export * from './components/snackbar';
 export * from './components/dialog';
 export * from './components/menu';
+export * from './components/bottom-sheet';

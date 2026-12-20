@@ -45,6 +45,7 @@ export const routes = {
   // Overlays
   MENU: 'Menu',
   DIALOG: 'Dialog',
+  BOTTOM_SHEET: 'BottomSheet',
 } as const;
 
 /** The tabs of `routes.SNACKBAR_TABS`. */

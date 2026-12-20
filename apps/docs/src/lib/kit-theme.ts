@@ -246,11 +246,12 @@ export const opacity = {
   disabled: 0.4,
 };
 
-/** `press` and `pulse` are durations in seconds. */
+/** `press`, `sheet` and `pulse` are durations in seconds. */
 export const motion = {
   press: 0.15,
   pressScale: 0.95,
   pressOpacity: 0.5,
+  sheet: 0.25,
   pulse: 0.8,
   pulseOpacity: 0.5,
 };
