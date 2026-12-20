@@ -85,7 +85,9 @@ When the pressed state shows depends on what is around the `Pressable`:
 - **Inside a list or a scroll view**: the pressed state shows after the finger has stayed down a moment (0.15 seconds on iOS, about 0.1 second on Android), so it does not flash at the start of a scroll. A tap shorter than that shows it when the finger lifts, for `motion.press` seconds. When the finger moves, at once or after a pause, the list or scroll view scrolls.
 - **Elsewhere**: the pressed state shows on touch down, and stays at least `motion.press` seconds.
 
-A `Pressable` inside another one takes the press, for example an `IconButton` in a pressable `Item`: the outer one shows no pressed state and does not call `onPress`. A disabled `Pressable` takes nothing, so the press goes to the outer one.
+With `onLongPress`, a finger held for `delayLongPress` milliseconds calls it while it is still down. See [Long press](#long-press).
+
+A `Pressable` inside another one takes the press, for example an `IconButton` in a pressable `Item`: the outer one shows no pressed state and calls neither `onPress` nor `onLongPress`. A disabled `Pressable` takes nothing, so the press goes to the outer one.
 
 ## Use cases
 
@@ -172,6 +174,24 @@ function ContinueCard({ onOpen }: { onOpen: () => void }) {
   );
 }
 ```
+
+### Long press
+
+`onLongPress` gives a second action to the same view: a press opens the book, and a hold selects it. The two names, and `delayLongPress`, are those of React Native.
+
+```tsx
+<Pressable onPress={openBook} onLongPress={selectBook}>
+  <Text>Treasure Island</Text>
+</Pressable>
+```
+
+One touch calls `onPress` or `onLongPress`, never both:
+
+- `onLongPress` is called as soon as the delay ends, while the finger is down. It does not wait for the press animation. The pressed look stays until the finger lifts, and `onPress` is not called.
+- A finger that moves, or a scroll, before the end of the delay cancels both.
+- Without `onLongPress`, a press that is held calls `onPress` when the finger lifts.
+
+Nothing on the screen shows that a view has a long press, so give the same action another way to be reached, for example in a [Menu](/docs/components/menu).
 
 ### Custom feedback with `pressScale`
 
@@ -293,7 +313,7 @@ function ChapterRow({ label, title, page, onOpen }: ChapterRowProps) {
 
 ### Disabled state
 
-`disabled` stops press handling: no scale, and no `onPress`. It does not change the look. Draw the disabled state yourself, as `Button` and `IconButton` do: they lower their opacity to `opacity.disabled`.
+`disabled` stops press handling: no scale, no `onPress` and no `onLongPress`. It does not change the look. Draw the disabled state yourself, as `Button` and `IconButton` do: they lower their opacity to `opacity.disabled`.
 
 <PhonePreview>
   <div className="kit-app-bar">
@@ -396,13 +416,15 @@ function FormatCard({
 
 `Pressable` takes every `View` prop (`layout`, `style`, children), and these:
 
-| Prop              | Type                         | Default                      | Description                                                                             |
-| ----------------- | ---------------------------- | ---------------------------- | --------------------------------------------------------------------------------------- |
-| `onPress`         | `() => void`                 |                              | Called after the finger lifts, if it has not moved, once the press animation has ended. |
-| `onPressedChange` | `(pressed: boolean) => void` |                              | Called with `true` on press-in, and `false` when the pressed look is released.          |
-| `disabled`        | `boolean`                    | `false`                      | Stops handling presses. No disabled look.                                               |
-| `pressScale`      | `number`                     | `motion.pressScale` (`0.95`) | Scale of the view while pressed. `1` turns the scale off.                               |
-| `pressOpacity`    | `number`                     | `1`                          | Opacity of the view while pressed, as a factor of its own opacity. `1` turns it off.    |
+| Prop              | Type                         | Default                      | Description                                                                                                       |
+| ----------------- | ---------------------------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `onPress`         | `() => void`                 |                              | Called after the finger lifts, if it has not moved, once the press animation has ended.                           |
+| `onLongPress`     | `() => void`                 |                              | Called while the finger is still down, once it was held `delayLongPress`. The touch then does not call `onPress`. |
+| `delayLongPress`  | `number`                     | `500`                        | Milliseconds from press-in to `onLongPress`.                                                                      |
+| `onPressedChange` | `(pressed: boolean) => void` |                              | Called with `true` on press-in, and `false` when the pressed look is released.                                    |
+| `disabled`        | `boolean`                    | `false`                      | Stops handling presses. No disabled look.                                                                         |
+| `pressScale`      | `number`                     | `motion.pressScale` (`0.95`) | Scale of the view while pressed. `1` turns the scale off.                                                         |
+| `pressOpacity`    | `number`                     | `1`                          | Opacity of the view while pressed, as a factor of its own opacity. `1` turns it off.                              |
 
 ## Related
 
