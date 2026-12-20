@@ -402,7 +402,7 @@
       "name": "use-messages",
       "type": "hook",
       "title": "useMessages",
-      "description": "A list of messages that any code can add to, also outside React, and the hook that reads it. Toast is built on it.",
+      "description": "A list of messages that any code can add to, also outside React, and the hook that reads it. Toast and Snackbar are built on it.",
       "files": [{ "path": "hooks/use-messages.ts", "type": "hook" }],
       "dependencies": [],
       "registryDependencies": []
@@ -415,6 +415,15 @@
       "files": [{ "path": "components/toast.tsx", "type": "component" }],
       "dependencies": ["nitro-ui-layer@0.6.1"],
       "registryDependencies": ["text", "use-messages"]
+    },
+    {
+      "name": "snackbar",
+      "type": "component",
+      "title": "Snackbar",
+      "description": "A short message at the bottom of the screen, with an action on what just happened. createSnackbar makes snackbars drawn by a component of the app.",
+      "files": [{ "path": "components/snackbar.tsx", "type": "component" }],
+      "dependencies": ["nitro-ui-layer@0.6.1"],
+      "registryDependencies": ["button", "text", "use-messages"]
     },
     {
       "name": "dialog",
