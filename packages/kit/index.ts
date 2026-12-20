@@ -30,3 +30,4 @@ export * from './components/slider';
 export * from './components/textarea';
 export * from './components/tabs';
 export * from './components/dialog';
+export * from './components/menu';

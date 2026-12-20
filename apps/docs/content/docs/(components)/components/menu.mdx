@@ -1,0 +1,623 @@
+---
+title: Menu
+description: A list of actions that opens next to the element that opens it, above the whole app.
+---
+
+<PhonePreview frame="none">
+  <div className="kit-callouts">
+    <div className="kit-callouts-figure kit-menu-callouts" data-markers="sides">
+      <div
+        className="kit-touch-area kit-menu-demo"
+        data-callout-part="1"
+        data-callout-container="root"
+      >
+        <span className="kit-icon-button" data-callout-part="2">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
+            </svg>
+          </span>
+        </span>
+        <div className="kit-menu" data-callout-part="3">
+          <div className="kit-menu-item" data-callout-part="4">
+            <span className="kit-icon" data-size="20" data-callout-part="5">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
+              </svg>
+            </span>
+            <span className="kit-menu-item-text">Edit</span>
+          </div>
+          <div className="kit-menu-item" data-demo-press>
+            <span className="kit-icon" data-size="20">
+              <svg viewBox="0 0 24 24">
+                <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
+              </svg>
+            </span>
+            <span className="kit-menu-item-text" data-callout-part="6">
+              Share
+            </span>
+          </div>
+          <span className="kit-menu-separator" data-callout-part="7" />
+          <div className="kit-menu-item" data-destructive>
+            <span className="kit-icon" data-size="20">
+              <svg viewBox="0 0 24 24">
+                <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
+              </svg>
+            </span>
+            <span className="kit-menu-item-text">Delete</span>
+          </div>
+        </div>
+        <span className="kit-touch" aria-hidden />
+      </div>
+      <span className="kit-callout" data-callout="1" data-side="start">
+        <span className="kit-callout-label">Menu</span>
+      </span>
+      <span className="kit-callout" data-callout="2" data-side="start">
+        <span className="kit-callout-label">MenuTrigger</span>
+      </span>
+      <span className="kit-callout" data-callout="3" data-side="start">
+        <span className="kit-callout-label">MenuContent</span>
+      </span>
+      <span className="kit-callout" data-callout="4" data-side="end">
+        <span className="kit-callout-label">MenuItem</span>
+      </span>
+      <span className="kit-callout" data-callout="5" data-side="start">
+        <span className="kit-callout-label">MenuItemIcon</span>
+      </span>
+      <span className="kit-callout" data-callout="6" data-side="end">
+        <span className="kit-callout-label">MenuItemText</span>
+      </span>
+      <span className="kit-callout" data-callout="7" data-side="start">
+        <span className="kit-callout-label">MenuSeparator</span>
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+`Menu` is built from parts:
+
+- `Menu`: holds the trigger and the content together. It draws nothing.
+- `MenuTrigger`: renders the element that opens the menu, and gives it an `open` function. The menu is placed next to it.
+- `MenuContent`: the panel, on `surface` with a `border` hairline and `radius.sm` corners. It is `sizes.hitTarget × 5` (220 points) wide.
+- `MenuItem`: one action, at least `sizes.hitTarget` (44 points) high. Pressed, its background is `muted`. `destructive` draws its text and its icon in the `destructive` color. `disabled` dims it to `opacity.disabled`, and it takes no press.
+- `MenuItemText` and `MenuItemIcon`: the label, in `Text` `body`, and a 20 point icon (`sizes.icon - spacing.xs`), in any order.
+- `MenuSeparator`: a line between two groups of items.
+
+**Where it opens.** Under its trigger, `spacing.xs` away, or above it when it does not fit under and there is more room above. It is aligned with the start of the trigger, or with its end when it would leave the screen. It stays in the safe area and above the keyboard, at least `spacing.sm` from the edges, and scrolls when it is taller than the room.
+
+**How it closes.** A press beside the menu closes it and does nothing else: a button behind the menu takes the next press. The back action closes it too, the back button on Android and the VoiceOver escape gesture on iOS, and so does a change of the size of the window, such as a rotation. It fades in and out in `motion.press` seconds.
+
+**What an item does.** A press on an item closes the menu, then calls its `onPress` once the menu has left the screen. So `onPress` can open another layer, or leave the screen, with no menu still closing above it. When the menu is unmounted before that, `onPress` is not called.
+
+The children of `MenuContent` are mounted only while the menu is open: keep their state above it.
+
+On Android, a modal screen of `nitro-ui-navigation` has a window of its own, above the menus: a menu opened from such a screen is under it.
+
+## Installation
+
+```npm
+npx nitro-ui-kit add menu
+```
+
+Also copies: `pressable`, `text`, `base-text`, `icon`, `divider`.
+
+It also installs the npm packages [`nitro-ui-layer`](https://github.com/Online13/nitro-ui-kit/blob/main/packages/layer/README.md), which shows the menu above the app, and `nitro-ui-pressable`, which `pressable` needs, when your app does not list them yet. Both have native code: build the app again after that.
+
+## Usage
+
+```tsx
+import {
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuItemIcon,
+  MenuItemText,
+  MenuSeparator,
+  MenuTrigger,
+} from '../components/ui/menu';
+```
+
+`MenuTrigger` takes a function that renders the trigger. Give `open` to the `onPress` of any element.
+
+```tsx
+<Menu>
+  <MenuTrigger>
+    {(open) => <IconButton icon={icons.more} onPress={open} />}
+  </MenuTrigger>
+  <MenuContent>
+    <MenuItem onPress={edit}>
+      <MenuItemIcon source={icons.edit} />
+      <MenuItemText>Edit</MenuItemText>
+    </MenuItem>
+    <MenuItem onPress={share}>
+      <MenuItemIcon source={icons.share} />
+      <MenuItemText>Share</MenuItemText>
+    </MenuItem>
+    <MenuSeparator />
+    <MenuItem destructive onPress={remove}>
+      <MenuItemIcon source={icons.trash} />
+      <MenuItemText>Delete</MenuItemText>
+    </MenuItem>
+  </MenuContent>
+</Menu>
+```
+
+`icons` holds one `IconSource` per icon, picked per platform. See [Icon](/docs/components/icon#usage).
+
+`MenuTrigger` is a `View` around the trigger, and the menu is placed next to that view. When the trigger is placed by its own `layout`, such as `alignSelf: 'flex-end'` or `flex: 1`, put that `layout` on `MenuTrigger`.
+
+## Use cases
+
+### More actions of a screen
+
+The bar keeps the one or two main actions. The others go in a menu behind a "more" button, at the end of the bar.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+    <div className="kit-app-bar-action">
+      <span className="kit-icon-button">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15-5-2.18L7 18V5h10v13z" />
+          </svg>
+        </span>
+      </span>
+      <div className="kit-menu-anchor">
+        <span className="kit-icon-button">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
+            </svg>
+          </span>
+        </span>
+        <div className="kit-menu" data-align="end">
+          <div className="kit-menu-item">
+            <span className="kit-icon" data-size="20">
+              <svg viewBox="0 0 24 24">
+                <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
+              </svg>
+            </span>
+            <span className="kit-menu-item-text">Share</span>
+          </div>
+          <div className="kit-menu-item">
+            <span className="kit-icon" data-size="20">
+              <svg viewBox="0 0 24 24">
+                <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+              </svg>
+            </span>
+            <span className="kit-menu-item-text">Download</span>
+          </div>
+          <span className="kit-menu-separator" />
+          <div className="kit-menu-item" data-destructive>
+            <span className="kit-icon" data-size="20">
+              <svg viewBox="0 0 24 24">
+                <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
+              </svg>
+            </span>
+            <span className="kit-menu-item-text">Remove</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div className="kit-body" data-gap="xl">
+    <div className="kit-stack" data-gap="xs">
+      <span className="kit-type-large-title">Jane Eyre</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Charlotte Brontë, 1847
+      </span>
+    </div>
+    <div className="kit-row">
+      <span className="kit-button">
+        <span>Read</span>
+      </span>
+      <span className="kit-button" data-variant="contained">
+        <span>Sample</span>
+      </span>
+    </div>
+    <div className="kit-stack" data-gap="xs">
+      <span className="kit-type-heading">About</span>
+      <span>
+        An orphan becomes the governess of Thornfield Hall, and falls in love
+        with its master, Mr. Rochester, who hides a secret in the house.
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<AppBar insetTop={insets.top}>
+  <AppBarBackButton icon={icons.back} />
+  <AppBarAction>
+    <IconButton icon={icons.bookmark} onPress={save} />
+    <Menu>
+      <MenuTrigger>
+        {(open) => <IconButton icon={icons.more} onPress={open} />}
+      </MenuTrigger>
+      <MenuContent>
+        <MenuItem onPress={share}>
+          <MenuItemIcon source={icons.share} />
+          <MenuItemText>Share</MenuItemText>
+        </MenuItem>
+        <MenuItem onPress={download}>
+          <MenuItemIcon source={icons.download} />
+          <MenuItemText>Download</MenuItemText>
+        </MenuItem>
+        <MenuSeparator />
+        <MenuItem destructive onPress={remove}>
+          <MenuItemIcon source={icons.trash} />
+          <MenuItemText>Remove</MenuItemText>
+        </MenuItem>
+      </MenuContent>
+    </Menu>
+  </AppBarAction>
+</AppBar>
+```
+
+### Actions of a list row
+
+Each row has its own menu in `ItemActions`. On the last rows there is no room under the button, so the menu opens above it.
+
+<PhonePreview view="bottom">
+  <div className="kit-fill" />
+  <div className="kit-body" data-safe-area="bottom">
+    <span className="kit-type-heading">Notes</span>
+    <div className="kit-menu-list">
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">The apple barrel</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Chapter 11
+          </span>
+        </div>
+        <div className="kit-item-actions">
+          <span className="kit-icon-button">
+            <span className="kit-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
+              </svg>
+            </span>
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">The man of the island</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Chapter 15
+          </span>
+        </div>
+        <div className="kit-item-actions">
+          <span className="kit-icon-button">
+            <span className="kit-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
+              </svg>
+            </span>
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">The black spot again</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Chapter 29
+          </span>
+        </div>
+        <div className="kit-item-actions">
+          <div className="kit-menu-anchor">
+            <span className="kit-icon-button">
+              <span className="kit-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
+                </svg>
+              </span>
+            </span>
+            <div className="kit-menu" data-align="end" data-above>
+              <div className="kit-menu-item">
+                <span className="kit-menu-item-text">Edit</span>
+              </div>
+              <div className="kit-menu-item">
+                <span className="kit-menu-item-text">Copy</span>
+              </div>
+              <span className="kit-menu-separator" />
+              <div className="kit-menu-item" data-destructive>
+                <span className="kit-menu-item-text">Delete</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function NoteRow({ note }: { note: Note }) {
+  return (
+    <Item>
+      <ItemContent>
+        <ItemTitle>{note.title}</ItemTitle>
+        <ItemDescription>{`Chapter ${note.chapter}`}</ItemDescription>
+      </ItemContent>
+      <ItemActions>
+        <Menu>
+          <MenuTrigger>
+            {(open) => <IconButton icon={icons.more} onPress={open} />}
+          </MenuTrigger>
+          <MenuContent>
+            <MenuItem onPress={() => editNote(note)}>
+              <MenuItemText>Edit</MenuItemText>
+            </MenuItem>
+            <MenuItem onPress={() => copyNote(note)}>
+              <MenuItemText>Copy</MenuItemText>
+            </MenuItem>
+            <MenuSeparator />
+            <MenuItem destructive onPress={() => deleteNote(note)}>
+              <MenuItemText>Delete</MenuItemText>
+            </MenuItem>
+          </MenuContent>
+        </Menu>
+      </ItemActions>
+    </Item>
+  );
+}
+```
+
+### Choices behind a button
+
+A button that needs one more choice opens a menu instead of a screen. A choice that is not available now stays in the list, `disabled`, so the list keeps its shape.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Treasure Island</span>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <span className="kit-type-secondary" data-text-color="secondary">
+      Robert Louis Stevenson, 1883
+    </span>
+    <div className="kit-row">
+      <div className="kit-menu-anchor">
+        <span className="kit-button">
+          <span>Add to a shelf</span>
+        </span>
+        <div className="kit-menu">
+          <div className="kit-menu-item">
+            <span className="kit-menu-item-text">Reading</span>
+          </div>
+          <div className="kit-menu-item">
+            <span className="kit-menu-item-text">Want to read</span>
+          </div>
+          <div className="kit-menu-item" data-disabled>
+            <span className="kit-menu-item-text">Finished</span>
+          </div>
+          <span className="kit-menu-separator" />
+          <div className="kit-menu-item">
+            <span className="kit-icon" data-size="20">
+              <svg viewBox="0 0 24 24">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+              </svg>
+            </span>
+            <span className="kit-menu-item-text">New shelf</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<Menu>
+  <MenuTrigger layout={{ alignSelf: 'flex-start' }}>
+    {(open) => (
+      <Button onPress={open}>
+        <ButtonText>Add to a shelf</ButtonText>
+      </Button>
+    )}
+  </MenuTrigger>
+  <MenuContent>
+    {shelves.map((shelf) => (
+      <MenuItem
+        key={shelf.id}
+        disabled={shelf.books.includes(book.id)}
+        onPress={() => addToShelf(shelf, book)}
+      >
+        <MenuItemText>{shelf.name}</MenuItemText>
+      </MenuItem>
+    ))}
+    <MenuSeparator />
+    <MenuItem onPress={createShelf}>
+      <MenuItemIcon source={icons.add} />
+      <MenuItemText>New shelf</MenuItemText>
+    </MenuItem>
+  </MenuContent>
+</Menu>
+```
+
+### Item that opens a dialog
+
+`onPress` is called once the menu has left the screen, so an item can open a [Dialog](/docs/components/dialog): a confirmation before an action that can't be undone, or a short form.
+
+<PhonePreview view="full">
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Notes</span>
+  </div>
+  <div className="kit-body">
+    <div className="kit-menu-list">
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">The apple barrel</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Chapter 11
+          </span>
+        </div>
+        <div className="kit-item-actions">
+          <span className="kit-icon-button">
+            <span className="kit-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
+              </svg>
+            </span>
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">The man of the island</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Chapter 15
+          </span>
+        </div>
+        <div className="kit-item-actions">
+          <span className="kit-icon-button">
+            <span className="kit-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
+              </svg>
+            </span>
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">The black spot again</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Chapter 29
+          </span>
+        </div>
+        <div className="kit-item-actions">
+          <span className="kit-icon-button">
+            <span className="kit-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
+              </svg>
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div className="kit-dialog-layer">
+    <div className="kit-dialog">
+      <span className="kit-type-heading">Delete this note?</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        It is deleted on all your devices.
+      </span>
+      <div className="kit-dialog-actions">
+        <span className="kit-button" data-variant="ghost">
+          <span>Cancel</span>
+        </span>
+        <span className="kit-button" data-color="destructive">
+          <span>Delete</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function NoteMenu({ note }: { note: Note }) {
+  const confirm = useRef<DialogRef>(null);
+  return (
+    <>
+      <Menu>
+        <MenuTrigger>
+          {(open) => <IconButton icon={icons.more} onPress={open} />}
+        </MenuTrigger>
+        <MenuContent>
+          <MenuItem onPress={() => editNote(note)}>
+            <MenuItemText>Edit</MenuItemText>
+          </MenuItem>
+          <MenuItem destructive onPress={() => confirm.current?.open()}>
+            <MenuItemText>Delete</MenuItemText>
+          </MenuItem>
+        </MenuContent>
+      </Menu>
+      <Dialog ref={confirm}>
+        <DialogBackdrop />
+        <DialogContent>
+          <DialogTitle>Delete this note?</DialogTitle>
+          <DialogDescription>
+            It is deleted on all your devices.
+          </DialogDescription>
+          <DialogActions>
+            <Button variant="ghost" onPress={() => confirm.current?.close()}>
+              <ButtonText>Cancel</ButtonText>
+            </Button>
+            <Button
+              color="destructive"
+              onPress={() => {
+                deleteNote(note);
+                confirm.current?.close();
+              }}
+            >
+              <ButtonText>Delete</ButtonText>
+            </Button>
+          </DialogActions>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
+```
+
+Write the `Dialog` beside the `Menu`, not in `MenuContent`: the content of the menu is unmounted when it closes.
+
+## Props
+
+### Menu
+
+| Prop       | Type        | Default | Description                              |
+| ---------- | ----------- | ------- | ---------------------------------------- |
+| `children` | `ReactNode` | None    | One `MenuTrigger` and one `MenuContent`. |
+
+### MenuTrigger
+
+The props of NitroUI `View`, and:
+
+| Prop       | Type                              | Default | Description                                                          |
+| ---------- | --------------------------------- | ------- | -------------------------------------------------------------------- |
+| `children` | `(open: () => void) => ReactNode` | None    | Renders the element that opens the menu. Call `open` from its press. |
+
+### MenuContent
+
+The props of NitroUI `View`, for the panel. It adds none. `layout` and `style` are merged over the defaults: `layout.width` changes the width. The menu sets the position and the largest size itself.
+
+### MenuItem
+
+| Prop          | Type                  | Default | Description                                                 |
+| ------------- | --------------------- | ------- | ----------------------------------------------------------- |
+| `children`    | `ReactNode`           | None    | `MenuItemText` and `MenuItemIcon`, in any order.            |
+| `onPress`     | `() => void`          | None    | Called once the menu has left the screen.                   |
+| `destructive` | `boolean`             | `false` | Text and icon in the `destructive` color.                   |
+| `disabled`    | `boolean`             | `false` | Dims the item to `opacity.disabled`, and it takes no press. |
+| `layout`      | `ViewProps['layout']` | None    | Merged into the row layout.                                 |
+
+### MenuItemText
+
+The props of the kit `Text`, without `variant` and `color`, which come from the item. A long label wraps: pass `numberOfLines={1}` to cut it.
+
+### MenuItemIcon
+
+| Prop     | Type         | Default | Description                         |
+| -------- | ------------ | ------- | ----------------------------------- |
+| `source` | `IconSource` | None    | The icon, in the color of the text. |
+
+### MenuSeparator
+
+It has no props.
+
+## Related
+
+- [IconButton](/docs/components/icon-button): the "more" button that opens a menu.
+- [AppBar](/docs/components/app-bar): a menu in `AppBarAction`.
+- [Item](/docs/components/item): a menu in `ItemActions`.
+- [Dialog](/docs/components/dialog): what an item can open, or a panel with a menu in it.
+- [Divider](/docs/components/divider): the line of `MenuSeparator`.

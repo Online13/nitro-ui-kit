@@ -170,6 +170,11 @@ export const catalog: readonly CatalogSection[] = [
     title: 'Overlays',
     entries: [
       {
+        route: routes.MENU,
+        title: 'Menu',
+        description: 'Actions next to the button that opens them',
+      },
+      {
         route: routes.DIALOG,
         title: 'Dialog',
         description: 'Panel above the app that asks for an answer',

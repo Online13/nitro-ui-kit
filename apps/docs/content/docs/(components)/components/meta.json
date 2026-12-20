@@ -36,6 +36,7 @@
     "spinner",
     "state-view",
     "---Overlays---",
+    "menu",
     "dialog"
   ]
 }

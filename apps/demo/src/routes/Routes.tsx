@@ -16,6 +16,7 @@ import { IconScreen } from '../screens/IconScreen';
 import { InputScreen } from '../screens/InputScreen';
 import { ItemScreen } from '../screens/ItemScreen';
 import { LayerScreen } from '../screens/LayerScreen';
+import { MenuScreen } from '../screens/MenuScreen';
 import { PressableScreen } from '../screens/PressableScreen';
 import { RadioScreen } from '../screens/RadioScreen';
 import { SectionHeaderScreen } from '../screens/SectionHeaderScreen';
@@ -86,6 +87,7 @@ export function Routes() {
         <Stack.Screen name={routes.SPINNER} component={SpinnerScreen} />
         <Stack.Screen name={routes.STATE_VIEW} component={StateViewScreen} />
         {/* Overlays */}
+        <Stack.Screen name={routes.MENU} component={MenuScreen} />
         <Stack.Screen name={routes.DIALOG} component={DialogScreen} />
       </Stack.Navigator>
     </NavigationContainer>

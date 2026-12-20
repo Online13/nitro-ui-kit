@@ -40,5 +40,6 @@ export const routes = {
   SPINNER: 'Spinner',
   STATE_VIEW: 'StateView',
   // Overlays
+  MENU: 'Menu',
   DIALOG: 'Dialog',
 } as const;
