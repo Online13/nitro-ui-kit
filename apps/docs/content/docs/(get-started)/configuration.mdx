@@ -26,7 +26,7 @@ description: The fields of nitro-ui-kit.config.json.
 
 The base URL of the registry that item names are looked up in. `nitro-ui-kit add button` fetches `<registry>/button.json`.
 
-- It must be an `http://` or `https://` URL.
+- It must be an `http://` or `https://` URL, or a public [GitHub repository](/docs/registry/github), `owner/repo`.
 - Without the field, `add` uses `https://nitro-ui-kit.dev/r`.
 - `nitro-ui-kit init --registry <url>` writes it. See [`--registry`](/docs/cli#--registry).
 - An item added by URL ignores it: `nitro-ui-kit add https://registry.example.com/r/card.json` fetches that URL. When that URL is not in this registry, its registry gets a name in [`registries`](#registries).
@@ -57,7 +57,7 @@ If you change a folder, the CLI doesn't move the files already written. Files wr
 
 ## registries
 
-The other registries the app uses: a name for each URL. `add` writes the field the first time you add an item of a registry by its URL. See [Items of another registry](/docs/cli#items-of-another-registry).
+The other registries the app uses: a name for each URL or [GitHub repository](/docs/registry/github). `add` writes the field the first time you add an item of a registry by its URL or its repository. See [Items of another registry](/docs/cli#items-of-another-registry).
 
 ```json title="nitro-ui-kit.config.json"
 {
@@ -68,13 +68,14 @@ The other registries the app uses: a name for each URL. `add` writes the field t
     "theme": "src/theme"
   },
   "registries": {
-    "acme": "https://registry.acme.dev/r"
+    "acme": "https://registry.acme.dev/r",
+    "studio": "studio/nitro-components"
   }
 }
 ```
 
 - The name is yours: it belongs to this app, and another app can give the same registry another name. It is kebab-case.
-- `nitro-ui-kit add acme/card` fetches `https://registry.acme.dev/r/card.json`.
+- `nitro-ui-kit add acme/card` fetches `https://registry.acme.dev/r/card.json`. `nitro-ui-kit add studio/card` reads the item `card` of the repository `studio/nitro-components`.
 - The files of that registry go to a subfolder with its name, in the folder of their type: `src/components/ui/acme/card.tsx`. So the `button` of the kit and the `button` of `acme` are two files.
 - The registry of the `registry` field has no name and no subfolder.
 
@@ -86,7 +87,7 @@ If you rename a registry, the CLI doesn't move the files already written. Rename
 
 ```txt
 Invalid nitro-ui-kit.config.json:
-✖ Must be an http(s) URL
+✖ Must be an http(s) URL or a GitHub repository (owner/repo)
   → at registry
 ✖ Use a folder inside the app root, without ".."
   → at folders.component

@@ -66,16 +66,8 @@ export function buildRegistry({
   const items = new Map<string, SourceItem>();
   const errors: string[] = [];
 
-  for (const item of registry.items) {
-    if (items.has(item.name))
-      errors.push(`Two items are named "${item.name}".`);
-    if (item.name === CATALOG_NAME) {
-      errors.push(
-        `An item cannot be named "${CATALOG_NAME}": the build writes the catalog of the registry to ${CATALOG_FILE}.`,
-      );
-    }
-    items.set(item.name, item);
-  }
+  errors.push(...checkNames(registry.items));
+  for (const item of registry.items) items.set(item.name, item);
 
   // Bare-name dependencies point to items of this registry.
   for (const item of items.values()) {
@@ -174,6 +166,22 @@ function localDependencies(item: SourceItem): string[] {
   );
 }
 
+/** Each item of a registry has its own name, and none has the name of the catalog. */
+export function checkNames(items: SourceItem[]): string[] {
+  const errors: string[] = [];
+  const names = new Set<string>();
+  for (const { name } of items) {
+    if (names.has(name)) errors.push(`Two items are named "${name}".`);
+    if (name === CATALOG_NAME) {
+      errors.push(
+        `An item cannot be named "${CATALOG_NAME}": ${CATALOG_FILE} is the catalog of the registry.`,
+      );
+    }
+    names.add(name);
+  }
+  return errors;
+}
+
 /** A cycle of bare-name `registryDependencies`, as a list of names that starts and ends with the same item. */
 export function findCycle(
   items: Map<string, SourceItem>,
@@ -209,7 +217,7 @@ export function findCycle(
  * `registryDependencies`, or of a theme item: `init` always adds the theme, so
  * components do not list it.
  */
-function checkImports(
+export function checkImports(
   item: SourceItem,
   files: BuiltItem['files'],
   items: Map<string, SourceItem>,
@@ -260,7 +268,10 @@ function checkImports(
 }
 
 /** Same fields as the source item, in the order of the registry format. */
-function toBuiltItem(item: SourceItem, files: BuiltItem['files']): BuiltItem {
+export function toBuiltItem(
+  item: SourceItem,
+  files: BuiltItem['files'],
+): BuiltItem {
   return {
     name: item.name,
     type: item.type,

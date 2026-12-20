@@ -5,7 +5,19 @@
 - The CLI reads the default kit registry, served as static JSON by the docs site (`apps/docs`) at `https://nitro-ui-kit.dev/r/<name>.json`.
 - The CLI can also read a third-party registry from a URL, as long as it uses the same item format. An app gives each of them a name, in `registries` of its config, as shadcn does. The files of a named registry go to a subfolder of that name, so items of different registries never write the same file. The registry of the `registry` field is the default one: no name, no subfolder.
 - The app keeps no list of the items it installed: the folder of a file says which registry it came from.
-- Later (not in scope yet): a registry hosted in a GitHub repository, so anyone can publish a registry without serving JSON. Address format and build flow to be designed.
+- A public GitHub repository can be a registry, so anyone can publish one without serving JSON.
+
+### GitHub repositories
+
+The address of a GitHub registry is `owner/repo`, in `registry`, in `registries` and in `init --registry`. The address of one of its items is `owner/repo/<name>`, in `add`.
+
+- `registry.json`, the [source index](#registry-format), is at the root of the repository, with the files it lists. There are no built items: the CLI makes them from the sources. The source index serves as the catalog.
+- The CLI reads the default branch. `git ls-remote` gives the SHA of its last commit, and every file is read at that commit on `raw.githubusercontent.com`. Reading the branch itself could give an old file: GitHub caches it for 5 minutes. Without Git, the command stops and says to install it. shadcn does the same.
+- No credentials are used. A private repository, a missing one and one without `registry.json` at its root give the same error.
+- No build has checked the registry. Reading it checks the schema and the names of the items. `add` then checks the items it copies, with the code of the build: each file exists, each `@kit/*` import resolves. An error stops it before any write.
+- A bare name in `registryDependencies` is an item of the same repository. An entry cannot be `owner/repo/<name>`.
+- Inside the CLI, the registry is the URL `github://owner/repo`, in lowercase, and its item `card` is `github://owner/repo/card.json`. The fetch given to the commands (`src/github.ts`) answers these URLs as a server of built items would, so the commands treat both kinds of registry alike. These URLs are never shown or written.
+- Later (not in scope yet): choosing a branch, a tag or a commit; private repositories.
 
 ## Registry format
 
@@ -101,6 +113,9 @@ nitro-ui-kit add button chip input
 # Add an item from a third-party registry
 nitro-ui-kit add https://registry.example.com/r/card.json
 
+# Add an item from a public GitHub repository
+nitro-ui-kit add acme/ui/card
+
 # List the registries of the app, their items and which are installed
 nitro-ui-kit info
 nitro-ui-kit info --json
@@ -136,9 +151,9 @@ nitro-ui-kit diff
 
 | Field | Required | Meaning |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `registry` | no | Base URL of the default registry. `add <name>` fetches `<registry>/<name>.json`. Defaults to `https://nitro-ui-kit.dev/r`. Point it at a local docs server to test registry changes. |
+| `registry` | no | Base URL of the default registry, or a [GitHub repository](#github-repositories), `owner/repo`. `add <name>` fetches `<registry>/<name>.json`. Defaults to `https://nitro-ui-kit.dev/r`. Point it at a local docs server to test registry changes. |
 | `folders` | yes | Target folder for each file type, relative to the app root and inside it (no `..`). One key per file type (`component`, `hook`, `theme`), all three required. `init` proposes `src/components/ui`, `src/hooks`, `src/theme`. |
-| `registries` | no | The other registries of the app: a kebab-case name for each URL. `add` writes it. An existing config without it works as before. |
+| `registries` | no | The other registries of the app: a kebab-case name for each URL or GitHub repository. `add` writes it. An existing config without it works as before. |
 
 When the config already exists:
 
@@ -147,7 +162,7 @@ When the config already exists:
 - An invalid config: `nitro-ui-kit init` prints why it is not valid and asks whether to replace it. Yes asks the folders and writes a new config. No keeps the file and stops the command, with nothing written. `nitro-ui-kit init --yes` replaces it with the default folders.
 - A replaced invalid config keeps its `registry` when that field is a valid URL, else the default registry is written. `--registry` wins in both cases.
 
-`nitro-ui-kit init --registry <url>` sets the `registry` written to the config, so an app can start on a local or third-party registry without editing the file. The URL is validated like the `registry` field (http or https). An explicit `--registry` replaces the registry of an existing config, whether the config is kept or overwritten; without the flag, the existing registry is kept, else the default.
+`nitro-ui-kit init --registry <url>` sets the `registry` written to the config, so an app can start on a local or third-party registry without editing the file. The value is validated like the `registry` field (an http or https URL, or `owner/repo`). An explicit `--registry` replaces the registry of an existing config, whether the config is kept or overwritten; without the flag, the existing registry is kept, else the default.
 
 There is no import alias. NitroUI does not document support for TypeScript path aliases, so the CLI writes relative imports, which work in every app.
 
@@ -157,7 +172,7 @@ There is no import alias. NitroUI does not document support for TypeScript path 
 
 ### 1. Resolve items
 
-1. Turn each argument into a URL: a name becomes `<registry>/<name>.json`, `<registry name>/<name>` becomes `<URL of that registry in registries>/<name>.json`, a URL stays as is.
+1. Turn each argument into a URL: a name becomes `<registry>/<name>.json`, `<registry name>/<name>` becomes `<URL of that registry in registries>/<name>.json`, `<owner>/<repo>/<name>` becomes an item of that [GitHub repository](#github-repositories), a URL stays as is.
 2. Fetch the item and validate it against the item schema. An invalid item stops the command with its URL and the schema error. So does a fetch with no answer after 30 seconds.
 3. Resolve each `registryDependencies` entry the same way, with one difference: a bare name points to the registry of the item that declares it (the folder of that item's URL), not to the configured registry. A third-party item can then depend on items of its own registry.
 4. Repeat for every dependency. A set of visited URLs removes duplicates and stops on cycles. The build step rejects cycles in the kit's own registry.

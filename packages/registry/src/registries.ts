@@ -1,18 +1,9 @@
+import { normalizeRegistry, registryOf, shownRegistry } from './address.ts';
 import { CONFIG_FILE, type Config } from './config.ts';
 import { CliError } from './errors.ts';
 import type { Prompter } from './prompts.ts';
 import { FETCH_TIMEOUT_MS, type Fetch, type ResolvedItem } from './resolve.ts';
 import { CATALOG_FILE, KEBAB_CASE } from './schema.ts';
-
-/** A registry URL without its trailing slashes, so the same registry always compares equal. */
-export function normalizeRegistry(url: string): string {
-  return new URL(url).href.replace(/\/+$/, '');
-}
-
-/** The registry of a built item: the folder of its URL. `https://a.dev/r/card.json` gives `https://a.dev/r`. */
-export function registryOf(itemUrl: string): string {
-  return normalizeRegistry(new URL('.', itemUrl).href);
-}
 
 /**
  * The name of a registry in the app: `undefined` for the registry of the config
@@ -114,13 +105,14 @@ export async function nameRegistries(
       continue;
     }
 
+    const shown = shownRegistry(registry);
     const proposed = proposedName(await catalogName(registry, fetch), registry);
     let name: string;
     if (!dryRun && (yes || !prompter.interactive)) {
       const other = taken()[proposed];
       if (other !== undefined) {
         throw new CliError(
-          `The registry ${registry} needs a name, and "${proposed}" is the name of ${other}. Add it to "registries" in ${CONFIG_FILE} under another name, then run the command again.`,
+          `The registry ${shown} needs a name, and "${proposed}" is the name of ${other}. Add it to "registries" in ${CONFIG_FILE} under another name, then run the command again.`,
         );
       }
       name = proposed;
@@ -132,7 +124,7 @@ export async function nameRegistries(
       name = dryRun
         ? free
         : await prompter.text({
-            message: `Name for the registry ${registry}`,
+            message: `Name for the registry ${shown}`,
             initialValue: free,
             validate: (value) =>
               invalidRegistryName(value) ??
@@ -141,7 +133,7 @@ export async function nameRegistries(
                 : `"${value}" is the name of ${taken()[value]}`),
           });
     }
-    added[name] = registry;
+    added[name] = shown;
     names.set(registry, name);
   }
 

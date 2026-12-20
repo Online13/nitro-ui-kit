@@ -5,6 +5,8 @@ description: Create a registry with one component and one hook, build it, and ad
 
 This page creates a registry with a hook, `use-elapsed-seconds`, and a component built on it, `elapsed-time`. It then builds the registry and adds the component to an app.
 
+To share a registry from a public GitHub repository, create the files, then go to [GitHub repository](/docs/registry/github): it needs no build.
+
 ## Requirements
 
 - A clone of the [nitro-ui-kit repository](https://github.com/Online13/nitro-ui-kit). The build step is a script of this repository. It is not a command of the `nitro-ui-kit` package.
@@ -154,5 +156,8 @@ import { useElapsedSeconds } from '../../../hooks/my-registry/use-elapsed-second
   <Card title="Build and hosting" href="/docs/registry/build-and-hosting">
     What the build checks, where to serve the items, and how an app uses them by
     name.
+  </Card>
+  <Card title="GitHub repository" href="/docs/registry/github">
+    Use a public repository as a registry, with no build step.
   </Card>
 </Cards>

@@ -58,17 +58,17 @@ Every component has a page with its props and examples, under [Components](https
 
 ## Commands
 
-| Command                      | What it does                                                                                                 |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `nitro-ui-kit init`          | Writes `nitro-ui-kit.config.json`, adds the kit theme and the instructions for coding agents in `AGENTS.md`. |
-| `nitro-ui-kit add <item...>` | Adds items by name, by `<registry>/<name>` or by URL, with the items they are built on.                      |
-| `nitro-ui-kit info`          | Lists the registries of the app, their items and which are installed.                                        |
-| `nitro-ui-kit diff`          | Lists the installed items that differ from their registry, and the installed items built on them.            |
+| Command                      | What it does                                                                                                                                     |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `nitro-ui-kit init`          | Writes `nitro-ui-kit.config.json`, adds the kit theme and the instructions for coding agents in `AGENTS.md`.                                     |
+| `nitro-ui-kit add <item...>` | Adds items by name, by `<registry>/<name>`, by URL or by `<owner>/<repo>/<name>` (a public GitHub repository), with the items they are built on. |
+| `nitro-ui-kit info`          | Lists the registries of the app, their items and which are installed.                                                                            |
+| `nitro-ui-kit diff`          | Lists the installed items that differ from their registry, and the installed items built on them.                                                |
 
 | Option             | Meaning                                                                                                                        |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
 | `-y, --yes`        | Skip the questions: `init` keeps a valid config or uses the default folders, `add` overwrites the files of the items you name. |
-| `--registry <url>` | `init` only: the registry URL written to the config.                                                                           |
+| `--registry <url>` | `init` only: the registry written to the config, a URL or `<owner>/<repo>`.                                                    |
 | `--no-agents`      | `init` only: do not write the instructions for coding agents.                                                                  |
 | `--dry-run`        | `add` only: list what `add` would do with each file and npm package, without writing anything.                                 |
 | `--diff`           | `add` only: as `--dry-run`, and show the lines that would change in each existing file.                                        |
@@ -87,6 +87,12 @@ The kit items come from a registry: JSON files served over HTTP. You can build a
 ```bash
 npx nitro-ui-kit add https://registry.example.com/r/card.json
 npx nitro-ui-kit init --registry https://registry.example.com/r
+```
+
+A public GitHub repository with a `registry.json` at its root is a registry too, with nothing to build or host:
+
+```bash
+npx nitro-ui-kit add acme/ui/card
 ```
 
 The first time you add an item of another registry, `add` asks for a name for it and writes it in the config. Its files go to a subfolder with that name, next to the kit files, and you then add its items as `<name>/<item>`:

@@ -2,13 +2,13 @@ import { describe, expect, test } from 'bun:test';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { buildRegistry, fetchRemoteDependencies } from '../src/build.ts';
+import { registryOf } from '../src/address.ts';
 import { run } from '../src/cli.ts';
 import { CONFIG_FILE } from '../src/config.ts';
 import {
   catalogName,
   invalidRegistryName,
   proposedName,
-  registryOf,
 } from '../src/registries.ts';
 import {
   buildFixture,

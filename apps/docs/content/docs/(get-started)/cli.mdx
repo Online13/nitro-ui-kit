@@ -20,7 +20,7 @@ The CLI needs Node 22 or later.
 | Option             | Command        | Effect                                                                                                                                        |
 | ------------------ | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `-y, --yes`        | `init`, `add`  | Skip the questions. `init` keeps a valid config or writes the defaults, and keeps your theme files. `add` overwrites the files you asked for. |
-| `--registry <url>` | `init`         | The registry URL to write in the config.                                                                                                      |
+| `--registry <url>` | `init`         | The registry to write in the config: a URL, or `owner/repo`.                                                                                  |
 | `--no-agents`      | `init`         | Do not write the instructions for coding agents.                                                                                              |
 | `--dry-run`        | `add`          | Say what `add` would do with each file and npm package. Write nothing.                                                                        |
 | `--diff`           | `add`          | As `--dry-run`, and show the lines that would change in each existing file.                                                                   |
@@ -147,7 +147,7 @@ The import loads the whole `AGENTS.md`, not only the kit block. If your app alre
 npx nitro-ui-kit init --registry https://registry.example.com/r
 ```
 
-`--registry` sets the `registry` field of the config. The URL must start with `http://` or `https://`. It replaces the registry of an existing config, whether `init` keeps the folders or asks for them again. `init` then adds the theme from that registry.
+`--registry` sets the `registry` field of the config. It is a URL that starts with `http://` or `https://`, or a public GitHub repository, `owner/repo`. It replaces the registry of an existing config, whether `init` keeps the folders or asks for them again. `init` then adds the theme from that registry.
 
 Without `--registry`, `init` keeps the registry of an existing config, or writes the default, `https://nitro-ui-kit.dev/r`.
 
@@ -178,6 +178,14 @@ npx nitro-ui-kit add https://registry.example.com/r/card.json
 ```
 
 A URL points to an item of any registry that uses the kit item format. The `registry` field of the config is not used for it. Names and URLs can be mixed in one command.
+
+### Items of a GitHub repository
+
+```npm
+npx nitro-ui-kit add acme/ui/card
+```
+
+`acme/ui/card` is the item `card` of the public GitHub repository `acme/ui`, which has a `registry.json` at its root. `add` reads the default branch, at its last commit. It needs [Git](https://git-scm.com). See [GitHub repository](/docs/registry/github).
 
 ### Items of another registry
 
@@ -404,7 +412,7 @@ npx nitro-ui-kit info
 └  Add an item with nitro-ui-kit add <item>.
 ```
 
-The registry of the `registry` field comes first, then each registry of `registries`, in the order of the config. For each one, `info` reads its catalog, `index.json`, which the [registry build](/docs/registry/build-and-hosting) writes next to the items.
+The registry of the `registry` field comes first, then each registry of `registries`, in the order of the config. For each one, `info` reads its catalog, `index.json`, which the [registry build](/docs/registry/build-and-hosting) writes next to the items. For a GitHub repository, it reads `registry.json`.
 
 The app keeps no list of what it installed. An item is installed when every file of the item exists at its target path: in the folder of its type, and in the subfolder of its registry for a named registry. `info` does not compare the files with the registry: [`diff`](#diff) lists the installed items that differ.
 
