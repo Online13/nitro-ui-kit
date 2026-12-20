@@ -1,12 +1,13 @@
 ---
 title: Motion
-description: Durations and values of the press and pulse animations.
+description: Durations and values of the press, sheet and pulse animations.
 ---
 
 `motion` holds the values of the kit animations. They are the same in light and dark.
 
 - `press` and `pressScale`: the press feedback of `Pressable`. While pressed, the view scales to `pressScale` in `press` seconds, ease-out, and scales back to 1 when the press ends. `onPress` is called after this animation.
 - `pressOpacity`: the opacity of a pressed view that dims, for the `pressOpacity` prop of `Pressable`.
+- `sheet`: the duration of a `BottomSheet` that opens, closes or goes to a snap point, ease-out. During a drag, the sheet follows the finger.
 - `pulse` and `pulseOpacity`: the loading pulse of `Skeleton`. Every `pulse` seconds, the opacity animates between 1 and `pulseOpacity`, ease-in-out.
 - `pulse` also sets the speed of `Spinner`: it makes one turn every `pulse` seconds. `Spinner` does not read `pulseOpacity`.
 
@@ -22,6 +23,8 @@ const motion = {
   pressScale: 0.95,
   /** Opacity of a `Pressable` with `pressOpacity`, while pressed. */
   pressOpacity: 0.5,
+  /** BottomSheet: opening, closing, and going to a snap point, in seconds. */
+  sheet: 0.25,
   /** Skeleton pulse, and one Spinner turn, in seconds. */
   pulse: 0.8,
   /** Skeleton dimmed opacity. */
@@ -56,5 +59,6 @@ view
 | `press`        | `Pressable` press animation, and so `IconButton`, `Button`, `Chip`, `Item`, `Card`, `SegmentedControl` segments, `Input` with `onPress`, `Checkbox`, `Radio` and `TabsTrigger`. `Switch` thumb slide and track color change. `Slider` slide of the thumb and the fill when `value` changes outside a drag. `TabsList` line slide to the selected tab. `Dialog` fade of the backdrop, and fade and scale of the panel. |
 | `pressScale`   | `Pressable` scale while pressed. `Item`, `Switch` and `TabsTrigger` turn it off with `pressScale` 1. `Dialog` scale of the panel when it starts to open and when it is closed.                                                                                                                                                                                                                                        |
 | `pressOpacity` | `TabsTrigger` opacity while pressed. Otherwise nothing by default: pass it to the `pressOpacity` prop of `Pressable`.                                                                                                                                                                                                                                                                                                 |
+| `sheet`        | `BottomSheet` slide of the panel and of `BottomSheetFloating`, and fade of the backdrop.                                                                                                                                                                                                                                                                                                                              |
 | `pulse`        | `Skeleton` pulse. One turn of `Spinner`, and so of `ButtonSpinner`.                                                                                                                                                                                                                                                                                                                                                   |
 | `pulseOpacity` | `Skeleton` dimmed opacity.                                                                                                                                                                                                                                                                                                                                                                                            |

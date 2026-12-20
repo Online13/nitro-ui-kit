@@ -38,6 +38,7 @@
     "state-view",
     "---Overlays---",
     "menu",
-    "dialog"
+    "dialog",
+    "bottom-sheet"
   ]
 }

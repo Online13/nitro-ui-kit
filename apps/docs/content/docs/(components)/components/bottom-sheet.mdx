@@ -1,0 +1,703 @@
+---
+title: BottomSheet
+description: A panel that slides up from the bottom of the screen, above the whole app, for a choice, filters or a short form.
+status: new
+---
+
+<PhonePreview frame="none">
+  <div className="kit-callouts">
+    <div
+      className="kit-callouts-figure kit-bottom-sheet-callouts"
+      data-markers="sides"
+      data-legends="long"
+    >
+      <div className="kit-touch-area kit-bottom-sheet-demo">
+        <div className="kit-bottom-sheet-dim" data-callout-part="1" />
+        <div className="kit-bottom-sheet-group">
+          <div
+            className="kit-bottom-sheet-floating"
+            data-callout-part="2"
+            data-callout-container
+          >
+            <span
+              className="kit-icon-button"
+              data-background="surface"
+              data-callout-part="3"
+            >
+              <span className="kit-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+                </svg>
+              </span>
+            </span>
+          </div>
+          <div className="kit-bottom-sheet" data-callout-part="5">
+            <div
+              className="kit-bottom-sheet-handle"
+              data-callout-part="4"
+              data-callout-container
+            />
+            <div className="kit-item">
+              <div className="kit-item-content">
+                <span className="kit-type-body-strong">Reading</span>
+              </div>
+            </div>
+            <div className="kit-item">
+              <div className="kit-item-content">
+                <span className="kit-type-body-strong">Want to read</span>
+              </div>
+            </div>
+            <div className="kit-item">
+              <div className="kit-item-content">
+                <span className="kit-type-body-strong">Finished</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span className="kit-touch" aria-hidden="true" />
+      </div>
+      <span className="kit-callout" data-callout="1" data-side="start">
+        <span className="kit-callout-label">BottomSheetBackdrop</span>
+      </span>
+      <span className="kit-callout" data-callout="2" data-side="start">
+        <span className="kit-callout-label">BottomSheetFloating</span>
+      </span>
+      <span className="kit-callout" data-callout="3" data-side="end">
+        <span className="kit-callout-label">IconButton</span>
+      </span>
+      <span className="kit-callout" data-callout="4" data-side="end">
+        <span className="kit-callout-label">BottomSheetHandle</span>
+      </span>
+      <span className="kit-callout" data-callout="5" data-side="start">
+        <span className="kit-callout-label">BottomSheetContent</span>
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+`BottomSheet` shows its content above the whole app, status bar area included, wherever it is written in the React tree. It is closed until `ref.open()`. A drag down on its handle, a press on the backdrop and the back action close it. It is built from parts, like `Dialog`:
+
+- `BottomSheet`: opens and closes. It draws nothing.
+- `BottomSheetBackdrop`: covers the app behind the sheet, black at 40% by default, and dims less as the sheet goes down. A press on it closes the sheet. Write it first. Without it, the app stays usable behind the sheet.
+- `BottomSheetContent`: the panel, on `surface` with `radius.lg` corners. Its children are in a column, with no padding and no gap: an `Item` goes from edge to edge. It leaves room for the bottom safe area, and never goes above the top one.
+- `BottomSheetHandle`: the bar, in an area 24 points high (`spacing.xl`) that takes the drag. Its children, a title for example, are in this area too.
+- `BottomSheetFloating`: just above the panel, and moves with it. Its children are at the end side.
+
+Any other child of `BottomSheet` is placed on the backdrop and does not move.
+
+The sheet opens, closes and goes to another height in `motion.sheet` seconds. During a drag, it follows the finger. When the finger lifts, the sheet goes to the nearest place, with the speed of the finger counted: a short and fast swipe down closes it, a short and slow drag does not.
+
+In this version, a drag starts from `BottomSheetHandle` only. The content scrolls without moving the sheet.
+
+## When to use it
+
+`nitro-ui-navigation` has a sheet too: a screen with `presentation: 'modal'` and `sheetAllowedDetents` is the native sheet of the platform.
+
+| Use                                       | For                                                                                                         |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `BottomSheet`                             | A part of a screen: a choice, filters, a short form. Views outside the panel, or an app that stays usable.  |
+| A `modal` screen of `nitro-ui-navigation` | A screen with a route: it has its own place in the navigation, and the back action leaves it as any screen. |
+| [Dialog](/docs/components/dialog)         | A question that needs an answer before going on.                                                            |
+| [Menu](/docs/components/menu)             | A few actions next to the button that opens them.                                                           |
+
+A modal screen has a window of its own, above the layers: a `BottomSheet` opened from it is under it.
+
+## Installation
+
+```npm
+npx nitro-ui-kit add bottom-sheet
+```
+
+It also installs the npm package [`nitro-ui-layer`](/docs/components/layer), when your app does not list it yet. The package has native code: build the app again after that.
+
+The sheet reads `motion.sheet`, a token added to the theme with it. If your `theme.ts` does not have it, add it to `motion`:
+
+```ts title="src/theme/theme.ts"
+/** BottomSheet: opening, closing, and going to a snap point, in seconds. */
+sheet: 0.25,
+```
+
+## Usage
+
+```tsx
+import {
+  BottomSheet,
+  BottomSheetBackdrop,
+  BottomSheetContent,
+  BottomSheetFloating,
+  BottomSheetHandle,
+  type BottomSheetRef,
+} from '../components/ui/bottom-sheet';
+```
+
+Open and close it with a ref:
+
+```tsx
+export function FiltersButton() {
+  const sheet = useRef<BottomSheetRef>(null);
+  return (
+    <>
+      <Button onPress={() => sheet.current?.open()}>
+        <ButtonText>Filters</ButtonText>
+      </Button>
+      <BottomSheet ref={sheet}>
+        <BottomSheetBackdrop />
+        <BottomSheetContent>
+          <BottomSheetHandle />
+          <Filters />
+        </BottomSheetContent>
+      </BottomSheet>
+    </>
+  );
+}
+```
+
+A component inside the sheet can close it without the ref, with `useBottomSheet()`:
+
+```tsx
+import { useBottomSheet } from '../components/ui/bottom-sheet';
+
+function ApplyButton() {
+  const { close } = useBottomSheet();
+  return (
+    <Button onPress={close}>
+      <ButtonText>Apply</ButtonText>
+    </Button>
+  );
+}
+```
+
+The content is mounted while the sheet is open. The state of the components inside is lost when it closes: keep what must stay in the component that renders the `BottomSheet`.
+
+### Heights
+
+`snapPoints` gives the heights the sheet rests at, from lowest to highest: points, a percentage of the screen, or `'content'` for the height of the children, the default. The sheet opens at `index`, the first one by default.
+
+```tsx
+const [index, setIndex] = useState(0);
+
+<BottomSheetContent
+  snapPoints={['content', '60%', '90%']}
+  index={index}
+  onIndexChange={setIndex}
+>
+  <BottomSheetHandle />
+  <Shelves />
+</BottomSheetContent>;
+```
+
+`onIndexChange` is called when the sheet settles on another snap point. The sheet goes to `index` when it changes: set it in `onIndexChange`, so the next change you make is seen. Without `index`, the sheet keeps its own place.
+
+Content that changes its height while the sheet is open changes the height of the panel at once, with no animation.
+
+### Long content
+
+Put it in a `ScrollView`. Its end can be reached at each snap point:
+
+```tsx
+<BottomSheetContent>
+  <BottomSheetHandle />
+  <ScrollView
+    layout={{ flex: 0, flexShrink: 1 }}
+    contentInsetAdjustmentBehavior="never"
+  >
+    <ScrollViewContent layout={{ padding: spacing.screen }}>
+      <Terms />
+    </ScrollViewContent>
+  </ScrollView>
+</BottomSheetContent>
+```
+
+The `layout` makes it as tall as its content, and shorter when the sheet has less room. With its default `flex: 1`, a `ScrollView` has no height in a sheet that takes the height of its content.
+
+### Keyboard
+
+`keyboardBehavior` says what the sheet does when the keyboard opens:
+
+- `'interactive'`: the sheet rises with the keyboard, and stops under the top safe area.
+- `'extend'`: it also goes to its highest snap point.
+- `'none'`: it does not move, and the keyboard covers it.
+
+When the keyboard closes, the sheet goes back to its place.
+
+### Change the look
+
+`BottomSheetContent` takes a `style` and a `layout`, merged over its own. The padding and the gaps of `layout` are those of the content. The sheet sets the height.
+
+```tsx
+<BottomSheet ref={sheet}>
+  <BottomSheetBackdrop color="#000000cc" />
+  <BottomSheetContent
+    layout={{ paddingHorizontal: spacing.screen, gap: spacing.md }}
+    style={{ background: theme.background, cornerRadius: radius.sm }}
+  >
+    <BottomSheetHandle />
+    <Filters />
+  </BottomSheetContent>
+</BottomSheet>
+```
+
+## Use cases
+
+### Actions on an item
+
+The sheet takes the height it needs and no more. Each row does its action and closes the sheet.
+
+<PhonePreview view="bottom">
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/treasure-island.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">Treasure Island</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Robert Louis Stevenson
+      </span>
+    </div>
+  </div>
+  <div className="kit-fill" />
+  <div className="kit-bottom-sheet-layer">
+    <div className="kit-bottom-sheet" data-safe-area="bottom">
+      <div className="kit-bottom-sheet-handle" />
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Share</span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Move to a shelf</span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Remove</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<BottomSheet ref={sheet}>
+  <BottomSheetBackdrop />
+  <BottomSheetContent>
+    <BottomSheetHandle />
+    {actions.map(({ label, run }) => (
+      <Item
+        key={label}
+        onPress={() => {
+          run(book);
+          sheet.current?.close();
+        }}
+      >
+        <ItemContent>
+          <ItemTitle>{label}</ItemTitle>
+        </ItemContent>
+      </Item>
+    ))}
+  </BottomSheetContent>
+</BottomSheet>
+```
+
+### Views outside the panel
+
+A title placed on the backdrop stays at the top of the screen. The close button in `BottomSheetFloating` stays just above the panel, also during a drag.
+
+<PhonePreview view="full">
+  <div className="kit-app-bar" />
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Jungle Book</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Rudyard Kipling
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Secret Garden</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Frances Hodgson Burnett
+      </span>
+    </div>
+  </div>
+  <div className="kit-bottom-sheet-layer">
+    <span className="kit-bottom-sheet-title kit-type-heading">
+      Choose a shelf
+    </span>
+    <div className="kit-bottom-sheet-floating">
+      <span className="kit-icon-button" data-background="surface">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+          </svg>
+        </span>
+      </span>
+    </div>
+    <div className="kit-bottom-sheet" data-safe-area="bottom">
+      <div className="kit-bottom-sheet-handle" />
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Reading</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            3 books
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Want to read</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            12 books
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Finished</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            27 books
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<BottomSheet ref={sheet}>
+  <BottomSheetBackdrop />
+  <View
+    layout={{
+      position: 'absolute',
+      top: insets.top + spacing.md,
+      left: spacing.screen,
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.sm,
+    }}
+    style={{ background: theme.surface, cornerRadius: radius.sm }}
+  >
+    <Title>Choose a shelf</Title>
+  </View>
+  <BottomSheetFloating>
+    <IconButton
+      icon={icons.close}
+      background={theme.surface}
+      onPress={() => sheet.current?.close()}
+    />
+  </BottomSheetFloating>
+  <BottomSheetContent>
+    <BottomSheetHandle />
+    <Shelves />
+  </BottomSheetContent>
+</BottomSheet>
+```
+
+### List over a screen that stays usable
+
+Without a `BottomSheetBackdrop`, the screen behind scrolls and its buttons work. With `backBehavior="block"`, the sheet can't be dragged away: it goes back to its lowest height. Give it a button that closes it when it is not always there.
+
+<PhonePreview view="full">
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Books to pick up</span>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/treasure-island.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">Treasure Island</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Robert Louis Stevenson
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Jungle Book</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Rudyard Kipling
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Secret Garden</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Frances Hodgson Burnett
+      </span>
+    </div>
+  </div>
+  <div className="kit-bottom-sheet-layer" data-no-backdrop>
+    <div
+      className="kit-bottom-sheet"
+      data-safe-area="bottom"
+      data-height="45%"
+      data-border
+    >
+      <div className="kit-bottom-sheet-handle">
+        <span className="kit-type-heading">Libraries near you</span>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Central library</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            350 m, open until 18:00
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Harbor library</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            1.2 km, open until 19:00
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Garden library</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            2 km, closed today
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<BottomSheet ref={sheet} backBehavior="block">
+  <BottomSheetContent
+    snapPoints={[120, '45%', '90%']}
+    index={index}
+    onIndexChange={setIndex}
+    layout={{ borderWidth: sizes.hairline }}
+    style={{ borderColor: theme.border }}
+  >
+    <BottomSheetHandle>
+      <Title
+        layout={{
+          paddingHorizontal: spacing.screen,
+          paddingBottom: spacing.sm,
+        }}
+      >
+        Libraries near you
+      </Title>
+    </BottomSheetHandle>
+    <ScrollView
+      layout={{ flex: 0, flexShrink: 1 }}
+      contentInsetAdjustmentBehavior="never"
+    >
+      <ScrollViewContent>
+        {libraries.map((library) => (
+          <LibraryItem key={library.id} library={library} />
+        ))}
+      </ScrollViewContent>
+    </ScrollView>
+  </BottomSheetContent>
+</BottomSheet>
+```
+
+### Short form
+
+The sheet rises with the keyboard, so the field and the button stay in view. Put the form in its own component: it starts from the current name each time the sheet opens, and closes the sheet with `useBottomSheet()`.
+
+<PhonePreview view="bottom">
+  <div className="kit-bottom-sheet-layer" data-keyboard>
+    <div className="kit-bottom-sheet">
+      <div className="kit-bottom-sheet-handle" />
+      <div className="kit-row kit-bottom-sheet-form">
+        <div className="kit-input kit-grow">
+          <div className="kit-input-field">
+            <span className="kit-input-text kit-type-body">Summer reading</span>
+          </div>
+        </div>
+        <span className="kit-button">
+          <span>Save</span>
+        </span>
+      </div>
+    </div>
+    <div className="kit-bottom-sheet-keyboard" aria-hidden="true">
+      <div>
+        {[...'qwertyuiop'].map((key) => (
+          <span key={key}>{key}</span>
+        ))}
+      </div>
+      <div>
+        {[...'asdfghjkl'].map((key) => (
+          <span key={key}>{key}</span>
+        ))}
+      </div>
+      <div>
+        {[...'zxcvbnm'].map((key) => (
+          <span key={key}>{key}</span>
+        ))}
+      </div>
+      <div>
+        <span data-space>space</span>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function RenameForm({
+  name,
+  onRename,
+}: {
+  name: string;
+  onRename: (name: string) => void;
+}) {
+  const { close } = useBottomSheet();
+  const [value, setValue] = useState(name);
+  return (
+    <View
+      layout={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: spacing.sm,
+        paddingHorizontal: spacing.screen,
+        paddingBottom: spacing.md,
+      }}
+    >
+      <View layout={{ flex: 1 }}>
+        <Input value={value} onChangeText={setValue} />
+      </View>
+      <Button
+        disabled={value.trim() === ''}
+        onPress={() => {
+          onRename(value.trim());
+          close();
+        }}
+      >
+        <ButtonText>Save</ButtonText>
+      </Button>
+    </View>
+  );
+}
+```
+
+```tsx
+<BottomSheet ref={sheet}>
+  <BottomSheetBackdrop />
+  <BottomSheetContent>
+    <BottomSheetHandle />
+    <RenameForm name={list.name} onRename={renameList} />
+  </BottomSheetContent>
+</BottomSheet>
+```
+
+### Short confirmation
+
+With `detached`, the panel floats above the bottom edge, with a `spacing.sm` margin and its four corners rounded.
+
+<PhonePreview view="bottom">
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/wizard-of-oz.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Wizard of Oz</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        L. Frank Baum
+      </span>
+    </div>
+  </div>
+  <div className="kit-fill" />
+  <div className="kit-bottom-sheet-layer">
+    <div className="kit-bottom-sheet" data-detached>
+      <div className="kit-bottom-sheet-handle" />
+      <div className="kit-body">
+        <span className="kit-type-heading">Book returned</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Treasure Island is back on its shelf.
+        </span>
+        <span className="kit-button">
+          <span>OK</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<BottomSheet ref={sheet}>
+  <BottomSheetBackdrop />
+  <BottomSheetContent detached>
+    <BottomSheetHandle />
+    <View
+      layout={{
+        gap: spacing.md,
+        paddingHorizontal: spacing.screen,
+        paddingVertical: spacing.md,
+      }}
+    >
+      <Title>Book returned</Title>
+      <Text variant="secondary">Treasure Island is back on its shelf.</Text>
+      <Button onPress={() => sheet.current?.close()}>
+        <ButtonText>OK</ButtonText>
+      </Button>
+    </View>
+  </BottomSheetContent>
+</BottomSheet>
+```
+
+## Props
+
+`BottomSheet`:
+
+| Prop           | Type                  | Default   | Description                                                                                                        |
+| -------------- | --------------------- | --------- | ------------------------------------------------------------------------------------------------------------------ |
+| `ref`          | `Ref<BottomSheetRef>` | None      | `open()` and `close()`.                                                                                            |
+| `children`     | `ReactNode`           | Required  | A `BottomSheetBackdrop`, then a `BottomSheetContent`, and any view beside them. Mounted while the sheet is open.   |
+| `backBehavior` | `'close' \| 'block'`  | `'close'` | `'close'`: a drag down, a press on the backdrop and the back action close the sheet. `'block'`: none of them does. |
+| `onShow`       | `() => void`          | None      | Called once the sheet is open.                                                                                     |
+| `onDismiss`    | `() => void`          | None      | Called once the sheet is closed, after its exit animation.                                                         |
+
+`BottomSheetBackdrop` is built on the [`Backdrop`](/docs/components/layer#backdrop) of `nitro-ui-layer`, and has its props, without `fadeDuration`: its opacity follows the sheet. `children` or `transparent` replace the color.
+
+| Prop          | Type           | Default      | Description                                    |
+| ------------- | -------------- | ------------ | ---------------------------------------------- |
+| `color`       | `ColorValue`   | Black at 40% | Color of the backdrop, its opacity included.   |
+| `children`    | `ReactElement` | None         | Draws this element instead of the color.       |
+| `transparent` | `boolean`      | `false`      | Draws nothing. A press still closes the sheet. |
+
+`BottomSheetContent` takes the NitroUI `ViewProps`, and:
+
+| Prop               | Type                                  | Default         | Description                                                                                             |
+| ------------------ | ------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------- |
+| `snapPoints`       | `readonly (number \| string)[]`       | `['content']`   | Heights the sheet rests at, from lowest to highest: points, a percentage of the screen, or `'content'`. |
+| `index`            | `number`                              | `0`             | The snap point the sheet is at.                                                                         |
+| `onIndexChange`    | `(index: number) => void`             | None            | Called when the sheet settles on another snap point.                                                    |
+| `detached`         | `boolean`                             | `false`         | Floats above the bottom edge, with its four corners rounded.                                            |
+| `keyboardBehavior` | `'interactive' \| 'extend' \| 'none'` | `'interactive'` | The sheet rises with the keyboard, also goes to its highest snap point, or does not move.               |
+
+Its `style` is merged over `background: theme.surface`, `cornerRadius: radius.lg` and `cornerCurve: 'continuous'`.
+
+`BottomSheetHandle` takes the NitroUI `ViewProps`.
+
+`BottomSheetFloating` takes the NitroUI `ViewProps`. Its `layout` is merged over `alignItems: 'flex-end'`, `paddingHorizontal: spacing.screen` and `paddingBottom: spacing.md`. It is drawn with the panel: its children get the React context of the `BottomSheet`, not the one of a provider written inside it.
+
+`useBottomSheet()` returns `{ isOpen, close }` in a component inside the sheet.
+
+## Related
+
+- [Dialog](/docs/components/dialog): a question in the middle of the screen.
+- [Menu](/docs/components/menu): a few actions next to the button that opens them.
+- [Item](/docs/components/item): the rows of a sheet.
+- [Field](/docs/components/field) and [Input](/docs/components/input): the content of a form.
+- [Layer](/docs/components/layer): what shows the sheet above the app.

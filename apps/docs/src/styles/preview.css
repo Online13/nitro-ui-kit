@@ -7261,3 +7261,389 @@
     animation-play-state: paused !important;
   }
 }
+
+/* ---------- BottomSheet ---------- */
+
+/*
+ * `BottomSheet` and its parts. `kit-bottom-sheet` is the panel, `BottomSheetContent`: a column on
+ * `surface` with no padding, and its top corners rounded. `data-safe-area="bottom"` leaves the
+ * iPhone 15 bottom safe area (34). `data-height="45%"` is a snap point, and `data-border` the
+ * hairline of a sheet with no backdrop. `data-detached` floats above the bottom safe area, with a
+ * `spacing.sm` margin and four rounded corners. `kit-bottom-sheet-handle` draws the bar in an area
+ * `spacing.xl` high, with its children under it. `kit-bottom-sheet-floating` is the row above the
+ * panel, with its children at the end.
+ */
+.kit-bottom-sheet {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  border-radius: var(--kit-radius-lg) var(--kit-radius-lg) 0 0;
+  background: var(--kit-color-surface);
+}
+
+.kit-bottom-sheet[data-safe-area='bottom'] {
+  padding-bottom: 34px;
+}
+
+.kit-bottom-sheet[data-height='45%'] {
+  height: 45%;
+  overflow: hidden;
+}
+
+.kit-bottom-sheet[data-border] {
+  border: var(--kit-size-hairline) solid var(--kit-color-border);
+  border-bottom: none;
+}
+
+.kit-bottom-sheet[data-detached] {
+  margin: 0 var(--kit-spacing-sm) calc(34px + var(--kit-spacing-sm));
+  border-radius: var(--kit-radius-lg);
+}
+
+.kit-bottom-sheet-handle::before {
+  content: '';
+  display: block;
+  width: calc(var(--kit-size-hit-target) - var(--kit-spacing-sm));
+  height: var(--kit-spacing-xs);
+  margin: calc((var(--kit-spacing-xl) - var(--kit-spacing-xs)) / 2) auto;
+  border-radius: var(--kit-spacing-xs);
+  background: var(--kit-color-border);
+}
+
+.kit-bottom-sheet-handle > span {
+  display: block;
+  padding: 0 var(--kit-spacing-screen) var(--kit-spacing-sm);
+}
+
+.kit-bottom-sheet-floating {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 0 var(--kit-spacing-screen) var(--kit-spacing-md);
+}
+
+/*
+ * The layer over a phone screen, status bar included: the backdrop, black at 40%, and the sheet at
+ * the bottom. `data-no-backdrop`: the screen behind is not dimmed. `kit-bottom-sheet-title` is a
+ * view placed on the backdrop, under the top safe area (59).
+ */
+.kit-bottom-sheet-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: color-mix(in srgb, var(--kit-palette-black) 40%, transparent);
+}
+
+.kit-bottom-sheet-layer[data-no-backdrop] {
+  background: none;
+}
+
+.kit-bottom-sheet-title {
+  position: absolute;
+  top: calc(59px + var(--kit-spacing-md));
+  left: var(--kit-spacing-screen);
+  padding: var(--kit-spacing-sm) var(--kit-spacing-md);
+  border-radius: var(--kit-radius-sm);
+  background: var(--kit-color-surface);
+}
+
+.kit-bottom-sheet-form {
+  padding: 0 var(--kit-spacing-screen) var(--kit-spacing-md);
+}
+
+/* A keyboard under the sheet, as high as the one of an iPhone 15 (336). It is not of the kit. */
+.kit-bottom-sheet-keyboard {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--kit-spacing-md);
+  height: 336px;
+  padding: var(--kit-spacing-md) var(--kit-spacing-xs);
+  background: var(--kit-color-border);
+}
+
+.kit-bottom-sheet-keyboard > div {
+  display: flex;
+  justify-content: center;
+  gap: var(--kit-spacing-xs);
+}
+
+.kit-bottom-sheet-keyboard span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: var(--kit-size-hit-target);
+  border-radius: var(--kit-radius-xs);
+  background: var(--kit-color-background);
+}
+
+.kit-bottom-sheet-keyboard span[data-space] {
+  width: 50%;
+  font-size: var(--kit-type-secondary-size);
+}
+
+/*
+ * Top preview of the BottomSheet page: a sheet in a box 320 wide and 320 high that stands for the
+ * screen. A `kit-touch` drags the handle down, which closes the sheet. It opens again after that.
+ *
+ * The loop lasts 8 seconds. In seconds: the indicator fades in on the handle (0.8 to 1.2), presses
+ * (1.28 to 1.4), and drags the sheet half of its way down (1.6 to 2.4). It releases, and the sheet
+ * goes on until it is closed, in `motion.sheet` (0.25, 3.125% of the loop), ease-out. It opens
+ * again (4 to 4.25). The backdrop dims as the sheet is open: half of it, half of the dimming.
+ */
+.kit-bottom-sheet-demo,
+.kit-bottom-sheet-callouts {
+  --kit-bottom-sheet-demo-loop: 8s;
+  --kit-bottom-sheet-demo-height: 320px;
+  /* The handle, three rows of one line, and the space under them. */
+  --kit-bottom-sheet-demo-panel: calc(
+    var(--kit-spacing-xl) +
+      (
+        var(--kit-type-body-strong-line) +
+          (var(--kit-spacing-md) + var(--kit-spacing-xxs)) * 2
+      ) *
+      3 + var(--kit-spacing-lg)
+  );
+  --kit-bottom-sheet-demo-floating: calc(
+    var(--kit-size-hit-target) + var(--kit-spacing-md)
+  );
+  --kit-bottom-sheet-demo-handle: calc(
+    var(--kit-bottom-sheet-demo-height) - var(--kit-bottom-sheet-demo-panel) +
+      var(--kit-spacing-xl) / 2
+  );
+}
+
+.kit-bottom-sheet-demo {
+  width: 320px;
+  max-width: 100%;
+  height: var(--kit-bottom-sheet-demo-height);
+  overflow: hidden;
+  border-radius: var(--kit-radius-lg);
+}
+
+.kit-bottom-sheet-dim {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--kit-palette-black) 40%, transparent);
+  animation: kit-bottom-sheet-demo-dim var(--kit-bottom-sheet-demo-loop)
+    infinite;
+}
+
+/* The screen behind, so the box shows when the sheet is closed. */
+.kit-bottom-sheet-demo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--kit-color-muted);
+}
+
+.kit-bottom-sheet-group {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  animation: kit-bottom-sheet-demo-move var(--kit-bottom-sheet-demo-loop)
+    infinite;
+}
+
+.kit-bottom-sheet-group > .kit-bottom-sheet {
+  height: var(--kit-bottom-sheet-demo-panel);
+}
+
+.kit-bottom-sheet-demo > .kit-touch {
+  animation:
+    kit-bottom-sheet-demo-touch var(--kit-bottom-sheet-demo-loop) infinite,
+    kit-bottom-sheet-demo-touch-press var(--kit-bottom-sheet-demo-loop) infinite;
+}
+
+@keyframes kit-bottom-sheet-demo-move {
+  0%,
+  20% {
+    translate: 0 0;
+    animation-timing-function: ease-in-out;
+  }
+  30% {
+    translate: 0 50%;
+    animation-timing-function: ease-out;
+  }
+  33.125%,
+  50% {
+    translate: 0 100%;
+    animation-timing-function: ease-out;
+  }
+  53.125%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes kit-bottom-sheet-demo-dim {
+  0%,
+  20% {
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  30% {
+    opacity: 0.5;
+    animation-timing-function: ease-out;
+  }
+  33.125%,
+  50% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  53.125%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-bottom-sheet-demo-touch {
+  0%,
+  10% {
+    left: 50%;
+    top: var(--kit-bottom-sheet-demo-handle);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  15%,
+  20% {
+    left: 50%;
+    top: var(--kit-bottom-sheet-demo-handle);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  30% {
+    left: 50%;
+    /* Half of the height of the panel and the row above it, as the sheet. */
+    top: calc(
+      var(--kit-bottom-sheet-demo-handle) +
+        (
+          var(--kit-bottom-sheet-demo-panel) +
+            var(--kit-bottom-sheet-demo-floating)
+        ) /
+        2
+    );
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  34%,
+  100% {
+    left: 50%;
+    top: calc(
+      var(--kit-bottom-sheet-demo-handle) +
+        (
+          var(--kit-bottom-sheet-demo-panel) +
+            var(--kit-bottom-sheet-demo-floating)
+        ) /
+        2
+    );
+    opacity: 0;
+  }
+}
+
+@keyframes kit-bottom-sheet-demo-touch-press {
+  0%,
+  16% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  17.5%,
+  30% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  31.5%,
+  100% {
+    scale: 1;
+  }
+}
+
+/*
+ * Callouts of the top preview. `BottomSheetBackdrop` is named in the middle of the dimmed area,
+ * near its start edge, `BottomSheetFloating` on the start edge of its outline, and
+ * `BottomSheetContent` in the padding of its second row. `IconButton` is named on its end edge, and
+ * `BottomSheetHandle` on the end edge of its outline. The box clips what is outside it, so the
+ * outlines are inside the parts.
+ *
+ * The callouts go before the sheet moves, and come back once it is open. On a narrow preview only
+ * the markers do: the list of legends stays. The indicator moves down the middle of the box, 140
+ * points from the points of the callouts: it crosses no line, no dot and no legend.
+ */
+.kit-bottom-sheet-callouts [data-callout-part],
+.kit-bottom-sheet-callouts [data-callout-container] {
+  outline-offset: calc(var(--kit-spacing-xxs) * -1);
+}
+
+.kit-bottom-sheet-callouts > .kit-callout,
+.kit-bottom-sheet-callouts > .kit-callout::after {
+  animation: kit-bottom-sheet-demo-callouts var(--kit-bottom-sheet-demo-loop)
+    infinite;
+}
+
+@keyframes kit-bottom-sheet-demo-callouts {
+  0%,
+  16% {
+    opacity: 1;
+  }
+  20%,
+  53.125% {
+    opacity: 0;
+  }
+  57%,
+  100% {
+    opacity: 1;
+  }
+}
+
+.kit-bottom-sheet-callouts > [data-callout='1'] {
+  --kit-callout-x: var(--kit-spacing-md);
+  --kit-callout-y: calc(
+    (
+        var(--kit-bottom-sheet-demo-height) -
+          var(--kit-bottom-sheet-demo-panel) -
+          var(--kit-bottom-sheet-demo-floating)
+      ) /
+      2
+  );
+}
+
+.kit-bottom-sheet-callouts > [data-callout='2'],
+.kit-bottom-sheet-callouts > [data-callout='3'] {
+  --kit-callout-y: calc(
+    var(--kit-bottom-sheet-demo-height) - var(--kit-bottom-sheet-demo-panel) -
+      var(--kit-bottom-sheet-demo-floating) + var(--kit-size-hit-target) / 2
+  );
+}
+
+.kit-bottom-sheet-callouts > [data-callout='2'] {
+  --kit-callout-x: var(--kit-spacing-xxs);
+}
+
+.kit-bottom-sheet-callouts > [data-callout='3'] {
+  --kit-callout-x: calc(100% - var(--kit-spacing-screen));
+}
+
+.kit-bottom-sheet-callouts > [data-callout='4'] {
+  --kit-callout-x: calc(100% - var(--kit-spacing-xxs));
+  --kit-callout-y: var(--kit-bottom-sheet-demo-handle);
+}
+
+.kit-bottom-sheet-callouts > [data-callout='5'] {
+  --kit-callout-x: calc(var(--kit-spacing-lg) / 2);
+  --kit-callout-y: calc(
+    var(--kit-bottom-sheet-demo-height) - var(--kit-bottom-sheet-demo-panel) / 2
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-bottom-sheet-dim,
+  .kit-bottom-sheet-group,
+  .kit-bottom-sheet-callouts > .kit-callout,
+  .kit-bottom-sheet-callouts > .kit-callout::after {
+    animation: none;
+  }
+}
