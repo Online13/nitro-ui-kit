@@ -47,6 +47,7 @@ export function Routes() {
         {/* Core */}
         <Stack.Screen name={routes.PRESSABLE} component={PressableScreen} />
         <Stack.Screen name={routes.BASE_TEXT} component={BaseTextScreen} />
+        <Stack.Screen name={routes.LAYER} component={LayerScreen} />
         {/* Typography */}
         <Stack.Screen name={routes.TITLE} component={TitleScreen} />
         <Stack.Screen name={routes.TEXT} component={TextScreen} />
@@ -84,9 +85,8 @@ export function Routes() {
         <Stack.Screen name={routes.SKELETON} component={SkeletonScreen} />
         <Stack.Screen name={routes.SPINNER} component={SpinnerScreen} />
         <Stack.Screen name={routes.STATE_VIEW} component={StateViewScreen} />
+        {/* Overlays */}
         <Stack.Screen name={routes.DIALOG} component={DialogScreen} />
-        {/* Packages */}
-        <Stack.Screen name={routes.LAYER} component={LayerScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );
