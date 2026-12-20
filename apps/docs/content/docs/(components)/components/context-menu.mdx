@@ -1,0 +1,512 @@
+---
+title: ContextMenu
+description: A menu that opens with a long press on an element, which is lifted above the dimmed screen.
+status: new
+---
+
+<PhonePreview frame="none">
+  <div className="kit-callouts">
+    <div
+      className="kit-callouts-figure kit-context-menu-callouts"
+      data-markers="sides"
+      data-legends="long"
+    >
+      <div className="kit-touch-area kit-context-menu-demo">
+        <div className="kit-item">
+          <div className="kit-item-media" data-variant="image">
+            <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong" data-lines="1">
+              The Jungle Book
+            </span>
+            <span
+              className="kit-type-secondary"
+              data-text-color="secondary"
+              data-lines="1"
+            >
+              Rudyard Kipling
+            </span>
+          </div>
+        </div>
+        <div className="kit-item">
+          <div className="kit-item-media" data-variant="image">
+            <img className="kit-picture" src="/covers/tom-sawyer.jpg" alt="" />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong" data-lines="1">
+              Tom Sawyer
+            </span>
+            <span
+              className="kit-type-secondary"
+              data-text-color="secondary"
+              data-lines="1"
+            >
+              Mark Twain
+            </span>
+          </div>
+        </div>
+        <span className="kit-layer-backdrop" />
+        <div
+          className="kit-context-menu-demo-open"
+          data-callout-part="1"
+          data-callout-container="root"
+        >
+          <div
+            className="kit-item kit-context-menu-preview"
+            data-callout-part="2"
+          >
+            <div className="kit-item-media" data-variant="image">
+              <img
+                className="kit-picture"
+                src="/covers/secret-garden.jpg"
+                alt=""
+              />
+            </div>
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong" data-lines="1">
+                The Secret Garden
+              </span>
+              <span
+                className="kit-type-secondary"
+                data-text-color="secondary"
+                data-lines="1"
+              >
+                Frances Hodgson Burnett
+              </span>
+            </div>
+          </div>
+          <div className="kit-menu" data-callout-part="3">
+            <div className="kit-menu-item" data-callout-part="4">
+              <span className="kit-icon" data-size="20" data-callout-part="5">
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
+                </svg>
+              </span>
+              <span className="kit-menu-item-text">Edit</span>
+            </div>
+            <div className="kit-menu-item" data-demo-press>
+              <span className="kit-icon" data-size="20">
+                <svg viewBox="0 0 24 24">
+                  <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
+                </svg>
+              </span>
+              <span className="kit-menu-item-text" data-callout-part="6">
+                Share
+              </span>
+            </div>
+            <span className="kit-menu-separator" data-callout-part="7" />
+            <div className="kit-menu-item" data-destructive>
+              <span className="kit-icon" data-size="20">
+                <svg viewBox="0 0 24 24">
+                  <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
+                </svg>
+              </span>
+              <span className="kit-menu-item-text">Remove</span>
+            </div>
+          </div>
+        </div>
+        <span className="kit-touch" aria-hidden />
+      </div>
+      <span className="kit-callout" data-callout="1" data-side="start">
+        <span className="kit-callout-label">ContextMenu</span>
+      </span>
+      <span className="kit-callout" data-callout="2" data-side="start">
+        <span className="kit-callout-label">ContextMenuTrigger</span>
+      </span>
+      <span className="kit-callout" data-callout="3" data-side="start">
+        <span className="kit-callout-label">ContextMenuContent</span>
+      </span>
+      <span className="kit-callout" data-callout="4" data-side="end">
+        <span className="kit-callout-label">MenuItem</span>
+      </span>
+      <span className="kit-callout" data-callout="5" data-side="start">
+        <span className="kit-callout-label">MenuItemIcon</span>
+      </span>
+      <span className="kit-callout" data-callout="6" data-side="end">
+        <span className="kit-callout-label">MenuItemText</span>
+      </span>
+      <span className="kit-callout" data-callout="7" data-side="start">
+        <span className="kit-callout-label">MenuSeparator</span>
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+`ContextMenu` is a [Menu](/docs/components/menu) with another trigger. It is built from parts:
+
+- `ContextMenu`: holds the trigger and the content together. It draws nothing.
+- `ContextMenuTrigger`: renders the element that opens the menu, and gives it an `open` function. The menu is placed next to it.
+- `ContextMenuContent`: the panel, the same as `MenuContent`.
+- `MenuItem`, `MenuItemText`, `MenuItemIcon` and `MenuSeparator`: the items, those of [Menu](/docs/components/menu). `onPress` of an item is called once the menu has left the screen.
+
+**The preview.** While the menu is open, the screen is dimmed, and a copy of the element is shown above it, so the user sees what the actions apply to. The copy is on `background` with `radius.md` corners, as most rows draw no background of their own. The element itself is transparent meanwhile, and keeps its place in the list. `preview` shows something else instead, or nothing.
+
+The copy is a second instance of the element, made when the menu opens. It does not have the state the element holds inside, and it takes no press: a press on it closes the menu.
+
+**Where it opens.** As `Menu`: under the element, `spacing.xs` away, or above it when it does not fit under and there is more room above. When there is not enough room on either side, the preview moves up until the menu fits under it. When the two are taller than the safe area, the end of the preview is cut, down to half of the safe area, and the menu scrolls.
+
+**How it closes.** A press beside the menu closes it and does nothing else. The back action closes it too, and so does a change of the size of the window, such as a rotation.
+
+Nothing on the screen shows that an element has a menu. Give the same actions another way to be reached, for example a "more" button with a [Menu](/docs/components/menu).
+
+## Installation
+
+```npm
+npx nitro-ui-kit add context-menu
+```
+
+Also copies: `menu`, `pressable`, `text`, `base-text`, `icon`, `divider`.
+
+It also installs the npm packages [`nitro-ui-layer`](/docs/components/layer), which shows the menu above the app, and `nitro-ui-pressable`, which detects the long press, when your app does not list them yet. Both have native code: build the app again after that.
+
+## Usage
+
+```tsx
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuTrigger,
+} from '../components/ui/context-menu';
+import {
+  MenuItem,
+  MenuItemIcon,
+  MenuItemText,
+  MenuSeparator,
+} from '../components/ui/menu';
+```
+
+`ContextMenuTrigger` takes a function that renders the element. Give `open` to its `onLongPress`: [Pressable](/docs/components/pressable) and [Item](/docs/components/item) have one. Its `onPress` stays its own.
+
+```tsx
+<ContextMenu>
+  <ContextMenuTrigger>
+    {(open) => (
+      <Item onPress={openBook} onLongPress={open}>
+        <ItemContent>
+          <ItemTitle>{book.title}</ItemTitle>
+        </ItemContent>
+      </Item>
+    )}
+  </ContextMenuTrigger>
+  <ContextMenuContent>
+    <MenuItem onPress={share}>
+      <MenuItemIcon source={icons.share} />
+      <MenuItemText>Share</MenuItemText>
+    </MenuItem>
+    <MenuSeparator />
+    <MenuItem destructive onPress={remove}>
+      <MenuItemIcon source={icons.trash} />
+      <MenuItemText>Remove</MenuItemText>
+    </MenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
+`icons` holds one `IconSource` per icon, picked per platform. See [Icon](/docs/components/icon#usage).
+
+`ContextMenuTrigger` is a `View` around the element. The preview and the menu take its place and its size, so make it as large as the element: when the element is placed by its own `layout`, such as `alignSelf: 'flex-end'`, put that `layout` on `ContextMenuTrigger`.
+
+The function is called a second time for the copy, with an `open` that does nothing.
+
+## Use cases
+
+### Actions of a list row
+
+A press opens the book, and a hold opens its actions. The row fills the width of the list, and so does its preview.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Library</span>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img
+        className="kit-picture"
+        src="/covers/alice-in-wonderland.jpg"
+        alt=""
+      />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong" data-lines="1">
+        Alice in Wonderland
+      </span>
+      <span
+        className="kit-type-secondary"
+        data-text-color="secondary"
+        data-lines="1"
+      >
+        Lewis Carroll
+      </span>
+    </div>
+  </div>
+  <div className="kit-menu-anchor" data-lifted>
+    <div className="kit-item kit-context-menu-preview">
+      <div className="kit-item-media" data-variant="image">
+        <img className="kit-picture" src="/covers/dracula.jpg" alt="" />
+      </div>
+      <div className="kit-item-content">
+        <span className="kit-type-body-strong" data-lines="1">
+          Dracula
+        </span>
+        <span
+          className="kit-type-secondary"
+          data-text-color="secondary"
+          data-lines="1"
+        >
+          Bram Stoker
+        </span>
+      </div>
+    </div>
+    <div className="kit-menu" data-align="margin">
+      <div className="kit-menu-item">
+        <span className="kit-icon" data-size="20">
+          <svg viewBox="0 0 24 24">
+            <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
+          </svg>
+        </span>
+        <span className="kit-menu-item-text">Share</span>
+      </div>
+      <span className="kit-menu-separator" />
+      <div className="kit-menu-item" data-destructive>
+        <span className="kit-icon" data-size="20">
+          <svg viewBox="0 0 24 24">
+            <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
+          </svg>
+        </span>
+        <span className="kit-menu-item-text">Remove</span>
+      </div>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/peter-rabbit.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong" data-lines="1">
+        Peter Rabbit
+      </span>
+      <span
+        className="kit-type-secondary"
+        data-text-color="secondary"
+        data-lines="1"
+      >
+        Beatrix Potter
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/tom-sawyer.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong" data-lines="1">
+        Tom Sawyer
+      </span>
+      <span
+        className="kit-type-secondary"
+        data-text-color="secondary"
+        data-lines="1"
+      >
+        Mark Twain
+      </span>
+    </div>
+  </div>
+  <span className="kit-layer-backdrop" />
+</PhonePreview>
+
+```tsx
+function BookRow({ book }: { book: Book }) {
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger>
+        {(open) => (
+          <Item onPress={() => openBook(book)} onLongPress={open}>
+            <ItemMedia variant="image">
+              <Image
+                image={book.cover}
+                layout={{ width: '100%', height: '100%' }}
+              />
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>{book.title}</ItemTitle>
+              <ItemDescription>{book.author}</ItemDescription>
+            </ItemContent>
+          </Item>
+        )}
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        <MenuItem onPress={() => share(book)}>
+          <MenuItemIcon source={icons.share} />
+          <MenuItemText>Share</MenuItemText>
+        </MenuItem>
+        <MenuSeparator />
+        <MenuItem destructive onPress={() => remove(book)}>
+          <MenuItemIcon source={icons.trash} />
+          <MenuItemText>Remove</MenuItemText>
+        </MenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
+  );
+}
+```
+
+### Another preview, and a haptic feedback
+
+Give `preview` a node to show it in place of the copy, for example a larger picture. It is in the middle of the element, moved to stay on the screen, and draws its own background and corners. The element stays visible under the dimmed screen.
+
+The kit has no haptics. `onOpen` is the place to call the package of your app.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Covers</span>
+  </div>
+  <div className="kit-body" data-gap="xl">
+    <span className="kit-type-secondary" data-text-color="secondary">
+      12 books
+    </span>
+    <div className="kit-row" data-gap="lg" style={{ alignItems: 'flex-start' }}>
+      <div className="kit-menu-anchor" data-lifted>
+        <div className="kit-context-menu-cover">
+          <img className="kit-picture" src="/covers/wizard-of-oz.jpg" alt="" />
+        </div>
+        <div className="kit-context-menu-cover" data-large>
+          <img className="kit-picture" src="/covers/wizard-of-oz.jpg" alt="" />
+        </div>
+        <div className="kit-menu">
+          <div className="kit-menu-item">
+            <span className="kit-menu-item-text">Share</span>
+          </div>
+          <div className="kit-menu-item">
+            <span className="kit-menu-item-text">Change the cover</span>
+          </div>
+        </div>
+      </div>
+      <div className="kit-context-menu-cover">
+        <img
+          className="kit-picture"
+          src="/covers/wind-in-the-willows.jpg"
+          alt=""
+        />
+      </div>
+      <div className="kit-context-menu-cover">
+        <img
+          className="kit-picture"
+          src="/covers/anne-of-green-gables.jpg"
+          alt=""
+        />
+      </div>
+    </div>
+  </div>
+  <span className="kit-layer-backdrop" />
+</PhonePreview>
+
+```tsx
+<ContextMenuTrigger preview={<LargeCover book={book} />} onOpen={vibrate}>
+  {(open) => (
+    <Pressable onPress={openBook} onLongPress={open}>
+      <Cover book={book} />
+    </Pressable>
+  )}
+</ContextMenuTrigger>
+```
+
+### Actions on a message
+
+The message is at the end of its row, so `alignSelf` is on `ContextMenuTrigger`: the preview is as wide as the message, and not as the row. `style.cornerRadius` gives the preview the corners of the message, when they are not `radius.md`.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Book club</span>
+  </div>
+  <div className="kit-body">
+    <div
+      className="kit-stack"
+      data-gap="sm"
+      style={{ alignItems: 'flex-start' }}
+    >
+      <span className="kit-context-menu-message">Who has the next book?</span>
+      <div
+        className="kit-menu-anchor"
+        data-lifted
+        style={{ alignSelf: 'flex-end' }}
+      >
+        <div className="kit-context-menu-message" data-own>
+          I do. I bring it on Friday.
+        </div>
+        <div className="kit-menu" data-align="end">
+          <div className="kit-menu-item">
+            <span className="kit-menu-item-text">Reply</span>
+          </div>
+          <div className="kit-menu-item">
+            <span className="kit-menu-item-text">Copy</span>
+          </div>
+          <span className="kit-menu-separator" />
+          <div className="kit-menu-item" data-destructive>
+            <span className="kit-menu-item-text">Delete</span>
+          </div>
+        </div>
+      </div>
+      <span className="kit-context-menu-message">See you there!</span>
+    </div>
+  </div>
+  <span className="kit-layer-backdrop" />
+</PhonePreview>
+
+```tsx
+<ContextMenu>
+  <ContextMenuTrigger layout={{ alignSelf: 'flex-end' }}>
+    {(open) => (
+      <Pressable onLongPress={open}>
+        <MessageBubble message={message} />
+      </Pressable>
+    )}
+  </ContextMenuTrigger>
+  <ContextMenuContent>
+    <MenuItem onPress={reply}>
+      <MenuItemText>Reply</MenuItemText>
+    </MenuItem>
+    <MenuItem onPress={copy}>
+      <MenuItemText>Copy</MenuItemText>
+    </MenuItem>
+    <MenuSeparator />
+    <MenuItem destructive onPress={remove}>
+      <MenuItemText>Delete</MenuItemText>
+    </MenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
+## Props
+
+### ContextMenu
+
+| Prop       | Type        | Default | Description                                            |
+| ---------- | ----------- | ------- | ------------------------------------------------------ |
+| `children` | `ReactNode` | None    | One `ContextMenuTrigger` and one `ContextMenuContent`. |
+
+### ContextMenuTrigger
+
+The props of NitroUI `View`, and:
+
+| Prop       | Type                              | Default | Description                                                                                                                                                  |
+| ---------- | --------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `children` | `(open: () => void) => ReactNode` | None    | Renders the element that opens the menu. Call `open` from its long press.                                                                                    |
+| `preview`  | `boolean \| ReactNode`            | `true`  | `true`: a copy of the element is shown above the backdrop. A node is shown in its place instead. `false`: nothing is lifted, and the screen is still dimmed. |
+| `onOpen`   | `() => void`                      | None    | Called when the menu opens.                                                                                                                                  |
+
+`style.background`, `style.cornerRadius`, `style.maskedCorners` and `style.cornerCurve` are also those of the copy. Their defaults there are `background` and `radius.md`, with the `continuous` curve.
+
+### ContextMenuContent
+
+The props of `MenuContent`: those of NitroUI `View`, for the panel. `layout.width` changes its width.
+
+The items are on the [Menu](/docs/components/menu#menuitem) page.
+
+## Related
+
+- [Menu](/docs/components/menu): the same menu, opened by a button, and the items of both.
+- [Item](/docs/components/item): a row with an `onLongPress`.
+- [Pressable](/docs/components/pressable#long-press): the long press, and `delayLongPress`.
+- [Dialog](/docs/components/dialog): what an item can open, such as a confirmation.
+- [Layer](/docs/components/layer): what shows the menu above the app.
