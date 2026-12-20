@@ -1,5 +1,7 @@
 # nitro-ui-layer
 
+[![npm](https://img.shields.io/npm/v/nitro-ui-layer)](https://www.npmjs.com/package/nitro-ui-layer)
+
 A native layer system for [NitroUI](https://nitro-ui.com) apps: content drawn above the whole app, status bar area included. It is the base for dialogs, menus, bottom sheets and the like. It opens and closes the layers, stacks them and handles the back action. What is inside a layer is up to you: backdrop, content, position, gestures, animations.
 
 > nitro-ui-layer is in alpha, like NitroUI. Its API can change in breaking ways between releases.
