@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "classes": {
+    "LayerHost": {
+      "android": {
+        "implementation": {
+          "className": "HybridLayerHost"
+        },
+        "language": "kotlin"
+      },
+      "apple": {
+        "implementation": {
+          "className": "HybridLayerHost"
+        },
+        "language": "swift"
+      }
+    }
+  }
+}

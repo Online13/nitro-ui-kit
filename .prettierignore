@@ -13,5 +13,6 @@ apps/docs/public/r/
 .claude/
 # Native bindings, written by Nitrogen
 packages/pressable/nitrogen/
+packages/layer/nitrogen/
 # Pressable bench results, written by its runners
 apps/demo/scripts/pressable-bench/results/
