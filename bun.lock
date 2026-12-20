@@ -113,7 +113,7 @@
     },
     "packages/registry": {
       "name": "nitro-ui-kit",
-      "version": "0.6.2",
+      "version": "0.6.3",
       "bin": {
         "nitro-ui-kit": "dist/index.js",
       },
