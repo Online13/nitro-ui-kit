@@ -135,7 +135,9 @@ The outer `View` only places the panel: a press on its empty areas goes to the b
 
 With a `Backdrop`, the layer has to be closed first. The touches do not reach what is behind it, and neither do VoiceOver and TalkBack. A press beside the content closes the layer, and only that: it takes a second press to reach a button behind.
 
-Without one, the app stays usable: nothing is drawn behind the content, the screen scrolls, and its buttons work. Leave it out for what comes on its own and asks for nothing, such as a message.
+The touches in progress stop too. When a long press in a list opens the layer, moving the finger does not scroll the list, and lifting it neither presses the row nor closes the layer.
+
+Without one, the app stays usable: nothing is drawn behind the content, the screen scrolls, even with the finger that opened the layer, and its buttons work. Leave it out for what comes on its own and asks for nothing, such as a message.
 
 | For                               | Write                                               |
 | --------------------------------- | --------------------------------------------------- |

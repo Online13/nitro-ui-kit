@@ -54,7 +54,10 @@ final class LayerWindow: UIWindow {
     // The size and the safe areas are known when this returns.
     layoutIfNeeded()
     updateAccessibility()
-    if !layer.passThrough { UIAccessibility.post(notification: .screenChanged, argument: layer) }
+    if !layer.passThrough {
+      cancelTouches(behind: layer)
+      UIAccessibility.post(notification: .screenChanged, argument: layer)
+    }
   }
 
   func remove(_ layer: LayerView, controller: UIViewController) {
@@ -78,6 +81,29 @@ final class LayerWindow: UIWindow {
   /// VoiceOver reaches what is behind the window only when every layer lets the touches through.
   func updateAccessibility() {
     accessibilityViewIsModal = layers.contains { !$0.passThrough }
+  }
+
+  /// Ends the touches in progress behind a layer that has a backdrop, in the app and in the layers under it: a scroll
+  /// stops, and a press ends as a cancelled one. The finger does nothing more until it lifts.
+  func cancelTouches(behind layer: LayerView) {
+    // The layer got its backdrop in the middle of a React update, and a cancelled press calls JavaScript: after it.
+    DispatchQueue.main.async { [weak self, weak layer] in
+      guard let self, let layer, !layer.passThrough else { return }
+      guard let index = layers.firstIndex(where: { $0 === layer }) else { return }
+      for view in root.appWindow?.subviews ?? [] { cancelTouches(in: view) }
+      for under in layers[..<index] { cancelTouches(in: under) }
+    }
+  }
+
+  private func cancelTouches(in view: UIView) {
+    // Disabled, a recognizer drops its touches. Enabled again, it waits for new ones.
+    for recognizer in view.gestureRecognizers ?? [] where recognizer.isEnabled && recognizer.numberOfTouches > 0 {
+      recognizer.isEnabled = false
+      recognizer.isEnabled = true
+    }
+    // A control follows its touch without a recognizer.
+    if let control = view as? UIControl, control.isTracking { control.cancelTracking(with: nil) }
+    for subview in view.subviews { cancelTouches(in: subview) }
   }
 
   /// The back action goes to the last layer opened that does not ignore it, then to the app.

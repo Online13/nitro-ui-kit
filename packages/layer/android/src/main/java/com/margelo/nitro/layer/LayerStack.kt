@@ -1,5 +1,7 @@
 package com.margelo.nitro.layer
 
+import android.os.SystemClock
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
@@ -41,6 +43,7 @@ internal object LayerStack : ActivityAttachment {
     attach(layer, host ?: createHost(AndroidHost.activity))
     listenForBack()
     update()
+    if (!layer.passThrough) cancelTouchesBehind(layer)
   }
 
   fun remove(layer: LayerView) {
@@ -48,6 +51,31 @@ internal object LayerStack : ActivityAttachment {
     host?.removeView(layer)
     update()
     if (layers.isEmpty()) removeHost()
+  }
+
+  /**
+   * Ends the touches in progress behind a layer that has a backdrop, in the app and in the layers under it: a scroll
+   * stops, and a press ends as a cancelled one. The finger does nothing more until it lifts.
+   */
+  fun cancelTouchesBehind(layer: LayerView) {
+    val host = host ?: return
+    // The layer got its backdrop in the middle of a React update, and a cancelled press calls JavaScript: after it.
+    host.post {
+      val content = host.parent as? ViewGroup ?: return@post
+      if (layer !in layers || layer.passThrough) return@post
+      val siblings = (0 until content.childCount).map { content.getChildAt(it) }.filter { it !== host }
+      for (view in siblings + layers.takeWhile { it !== layer }) cancelTouches(view)
+    }
+  }
+
+  private fun cancelTouches(view: View) {
+    val now = SystemClock.uptimeMillis()
+    val cancel = MotionEvent.obtain(now, now, MotionEvent.ACTION_CANCEL, 0f, 0f, 0)
+    view.dispatchTouchEvent(cancel)
+    cancel.recycle()
+    // The parent still holds the view for this touch, and a scroll view would start again at the next move. With this
+    // call, the parent drops the view at the next event. It stays attached.
+    view.onStartTemporaryDetach()
   }
 
   /** The back action and the screen readers follow the props of the open layers. */
