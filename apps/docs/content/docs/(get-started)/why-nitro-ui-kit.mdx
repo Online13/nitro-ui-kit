@@ -33,4 +33,5 @@ When you add a component, the CLI also adds the kit items it is built on. Each c
 
 - **You don't want to maintain UI code.** Owning the code means updates don't arrive with a version bump. If you want a library that stays a black box and upgrades itself, a package suits you better.
 - **You need a stable API today.** The kit is in alpha. The CLI, the item format and the components can change in breaking ways between releases.
+- **Your app has to work with VoiceOver and TalkBack today.** The components give screen readers no role, name or state: a `Switch` is not announced as a switch, and an `IconButton` has no name. NitroUI has no accessibility props on `View` yet ([margelo/nitro-ui#838](https://github.com/margelo/nitro-ui/issues/838)), and the kit will use them once they are released ([#310](https://github.com/Online13/nitro-ui-kit/issues/310)). One part is there: with a [`Backdrop`](/docs/components/layer#with-or-without-a-backdrop), they do not reach what is behind a `Layer`.
 - **Your app is not a NitroUI app.** The components are built on NitroUI primitives and need a NitroUI app to run.

@@ -4,6 +4,7 @@ import type { MDXComponents } from 'mdx/types';
 import { ComponentGrid } from '@/components/component-grid';
 import { LayerPlanes } from '@/components/preview/layer-planes';
 import { PhonePreview } from '@/components/preview/phone-preview';
+import { TaskGrid } from '@/components/task-grid';
 import { ColorTokens, PaletteGrid } from '@/components/theme/color-tokens';
 import {
   MotionPreview,
@@ -17,6 +18,7 @@ export function getMDXComponents(components?: MDXComponents) {
   return {
     ...defaultMdxComponents,
     ComponentGrid,
+    TaskGrid,
     PhonePreview,
     LayerPlanes,
     PaletteGrid,
