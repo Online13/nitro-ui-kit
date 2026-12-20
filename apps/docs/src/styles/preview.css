@@ -7423,3 +7423,250 @@
     animation: none;
   }
 }
+
+/* ---------- Snackbar ---------- */
+
+/*
+ * The default snackbar: a row with a `kit-type-secondary` text in `onPrimary`, and a `ghost`
+ * `accent` `kit-button` for the action, on `primary`, with `radius.md` corners. It is as high with
+ * an action as without one. `kit-snackbar-layer` places it over a phone screen, a `spacing.sm`
+ * above the bottom safe area (34), or above the tab bar with `data-tab-bar`.
+ * `kit-snackbar-message` is the snackbar of an app, in a use case.
+ */
+.kit-snackbar {
+  display: flex;
+  align-items: center;
+  gap: var(--kit-spacing-sm);
+  width: 100%;
+  padding: var(--kit-spacing-xs) var(--kit-spacing-lg);
+  border-radius: var(--kit-radius-md);
+  background: var(--kit-color-primary);
+  color: var(--kit-color-on-primary);
+  font-size: var(--kit-type-secondary-size);
+  line-height: var(--kit-type-secondary-line);
+  font-weight: var(--kit-type-secondary-weight);
+}
+.kit-snackbar:has(> .kit-button) {
+  padding-right: var(--kit-spacing-xs);
+}
+
+.kit-snackbar-text {
+  flex: 1;
+  margin-block: var(--kit-spacing-md);
+}
+
+.kit-snackbar-layer {
+  --kit-snackbar-bottom: 34px;
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0 var(--kit-spacing-screen)
+    calc(var(--kit-snackbar-bottom) + var(--kit-spacing-sm));
+}
+.kit-snackbar-layer[data-tab-bar] {
+  --kit-snackbar-bottom: 83px;
+}
+
+.kit-snackbar-message {
+  display: flex;
+  align-items: center;
+  gap: var(--kit-spacing-md);
+  padding: var(--kit-spacing-sm);
+  border: var(--kit-size-hairline) solid var(--kit-color-border);
+  border-radius: var(--kit-radius-lg);
+  background: var(--kit-color-surface);
+}
+
+/* A native tab bar of iOS: 49 high, above the bottom safe area (34). `data-selected` on one tab. */
+.kit-snackbar-tab-bar {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  height: 83px;
+  padding-bottom: 34px;
+  border-top: var(--kit-size-hairline) solid var(--kit-color-border);
+  background: var(--kit-color-surface);
+}
+.kit-snackbar-tab {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--kit-color-on-muted);
+  font-size: 10px;
+  line-height: 12px;
+}
+.kit-snackbar-tab[data-selected] {
+  color: var(--kit-color-accent);
+}
+.kit-snackbar-tab .kit-icon {
+  color: inherit;
+}
+
+/*
+ * Top preview of the Snackbar page: a button, and the snackbar it shows under it. A `kit-touch`
+ * taps the button (`data-demo-press="1"`), then the action (`data-demo-press="2"`), which closes
+ * the snackbar.
+ *
+ * The loop lasts 8 seconds. In seconds: the indicator fades in beside the button (0.4 to 0.8),
+ * glides onto it (to 1.6), presses (1.68) and releases (1.92). The snackbar comes when the press
+ * animation ends (2.07 to 2.22), as `onPress` runs after it. The indicator glides onto the action
+ * (2.8 to 3.6), presses (3.68), releases (3.92) and fades out (4.16 to 4.56). The snackbar leaves
+ * (4.07 to 4.22), before the end of its 4 seconds. It slides by `spacing.xl` and fades in
+ * `motion.press` (0.15, 1.875% of the loop), ease-out. With reduced motion, the snackbar stays.
+ */
+.kit-snackbar-demo {
+  --kit-snackbar-demo-loop: 8s;
+  /* Indicator points, from the box: the button, and the action, 73 wide. */
+  --kit-snackbar-demo-row: calc(var(--kit-size-hit-target) / 2);
+  --kit-snackbar-demo-action-x: calc(100% - var(--kit-spacing-xs) - 36px);
+  --kit-snackbar-demo-action-y: calc(
+    100% - var(--kit-spacing-xs) - var(--kit-size-hit-target) / 2
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--kit-spacing-xxl);
+  width: 320px;
+  max-width: 100%;
+}
+
+.kit-snackbar-demo > .kit-snackbar {
+  animation: kit-snackbar-demo-show var(--kit-snackbar-demo-loop) infinite;
+}
+.kit-snackbar-demo [data-demo-press='1'] {
+  animation: kit-snackbar-demo-press var(--kit-snackbar-demo-loop) infinite;
+}
+.kit-snackbar-demo [data-demo-press='2'] {
+  animation: kit-snackbar-demo-press-action var(--kit-snackbar-demo-loop)
+    infinite;
+}
+.kit-snackbar-demo > .kit-touch {
+  animation:
+    kit-snackbar-demo-touch var(--kit-snackbar-demo-loop) infinite,
+    kit-snackbar-demo-touch-press var(--kit-snackbar-demo-loop) infinite;
+}
+
+@keyframes kit-snackbar-demo-show {
+  0%,
+  25.875% {
+    opacity: 0;
+    translate: 0 var(--kit-spacing-xl);
+    animation-timing-function: ease-out;
+  }
+  27.75%,
+  50.875% {
+    opacity: 1;
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  52.75%,
+  100% {
+    opacity: 0;
+    translate: 0 var(--kit-spacing-xl);
+  }
+}
+
+@keyframes kit-snackbar-demo-press {
+  0%,
+  21% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.875%,
+  24% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  25.875%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-snackbar-demo-press-action {
+  0%,
+  46% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  47.875%,
+  49% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  50.875%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-snackbar-demo-touch {
+  0%,
+  5% {
+    left: calc(100% - var(--kit-spacing-xl));
+    top: var(--kit-snackbar-demo-row);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    left: calc(100% - var(--kit-spacing-xl));
+    top: var(--kit-snackbar-demo-row);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  20%,
+  35% {
+    left: 50%;
+    top: var(--kit-snackbar-demo-row);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  45%,
+  52% {
+    left: var(--kit-snackbar-demo-action-x);
+    top: var(--kit-snackbar-demo-action-y);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  57%,
+  100% {
+    left: var(--kit-snackbar-demo-action-x);
+    top: var(--kit-snackbar-demo-action-y);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-snackbar-demo-touch-press {
+  0%,
+  21% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.875%,
+  24% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  25.875%,
+  46% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  47.875%,
+  49% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  50.875%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-snackbar-demo > .kit-snackbar,
+  .kit-snackbar-demo [data-demo-press] {
+    animation: none;
+  }
+}

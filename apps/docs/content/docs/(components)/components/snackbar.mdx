@@ -1,0 +1,462 @@
+---
+title: Snackbar
+description: A short message at the bottom of the screen with an action on what just happened, such as "Book removed" and "Undo". The app stays usable.
+status: new
+---
+
+<PhonePreview frame="none">
+  <div className="kit-body" data-align="center">
+    <div className="kit-touch-area kit-snackbar-demo">
+      <span className="kit-button" data-demo-press="1">
+        <span>Remove the book</span>
+      </span>
+      <div className="kit-snackbar">
+        <span className="kit-snackbar-text">Book removed</span>
+        <span
+          className="kit-button"
+          data-variant="ghost"
+          data-color="accent"
+          data-demo-press="2"
+        >
+          <span>Undo</span>
+        </span>
+      </div>
+      <span className="kit-touch" aria-hidden="true" />
+    </div>
+  </div>
+</PhonePreview>
+
+A snackbar says what just happened, and offers one action on it. `snackbar.show()` shows one from any code, also outside a component. It stays when the user leaves the screen that showed it, and its action still works.
+
+What a snackbar looks like is yours: `createSnackbar()` takes one component, which gets the data given to `show()`. The kit does the rest:
+
+- The snackbar is at the bottom of the screen, above the safe area and the keyboard. It fills the width up to 528 points (`sizes.hitTarget * 12`).
+- There is one at a time: a new one replaces the one on the screen.
+- It leaves after its `duration`, 4 seconds by default, or with a swipe down. The time starts again after a swipe that did not close it.
+- It slides and fades in and out in `motion.press` seconds.
+
+`snackbar`, the default one, shows a message in `secondary` text on `primary`, with `radius.md` corners, and its action in a `ghost` `Button` in `accent`.
+
+**Snackbar or Toast?** Use a snackbar when the user can act on what happened: undo, retry, open. Use a [Toast](/docs/components/toast) when there is nothing to do: "Link copied". An app can have both: the toasts are at the top of the screen, and the snackbar at the bottom.
+
+## Installation
+
+```npm
+npx nitro-ui-kit add snackbar
+```
+
+Also copies: `button`, `pressable`, `icon`, `spinner`, `text`, `base-text`, `use-messages`. The last one is a hook: it goes to the hooks folder of your config.
+
+It also installs the npm packages [`nitro-ui-layer`](/docs/components/layer) and `nitro-ui-pressable`, when your app does not list them yet. They have native code: build the app again after that.
+
+## Usage
+
+Write the `Host` once, at the root of the app. It draws the snackbar, above every screen:
+
+```tsx
+import { snackbar } from './components/ui/snackbar';
+
+export function App() {
+  return (
+    <>
+      <Routes />
+      <snackbar.Host />
+    </>
+  );
+}
+```
+
+Then show a snackbar from anywhere. A press on the action calls its `onPress`, then closes the snackbar:
+
+```tsx
+import { snackbar } from '../components/ui/snackbar';
+
+snackbar.show({
+  message: 'Book removed',
+  action: { label: 'Undo', onPress: () => restoreBook(book) },
+});
+```
+
+`show()` returns an `id`, to close the snackbar before its time. With `duration: Infinity`, it stays until then:
+
+```tsx
+const id = snackbar.show(
+  { message: 'You are offline' },
+  { duration: Infinity, swipeToClose: false },
+);
+// Once the network is back:
+snackbar.close(id);
+```
+
+### Snackbars of your own
+
+`createSnackbar()` takes a component that draws every snackbar, and the type of the data. Call it outside a component. For several types of snackbars, add a `type` key to the data, and choose from it:
+
+```tsx
+import {
+  createSnackbar,
+  type SnackbarComponentProps,
+} from './components/ui/snackbar';
+
+type AppSnackbarData =
+  { type: 'removed'; book: Book; onUndo: () => void } | { type: 'offline' };
+
+function AppSnackbar({ data, close }: SnackbarComponentProps<AppSnackbarData>) {
+  switch (data.type) {
+    case 'removed':
+      return (
+        <RemovedSnackbar
+          book={data.book}
+          onUndo={() => {
+            data.onUndo();
+            close();
+          }}
+        />
+      );
+    case 'offline':
+      return <OfflineSnackbar onHide={close} />;
+  }
+}
+
+export const appSnackbar = createSnackbar<AppSnackbarData>({
+  component: AppSnackbar,
+  duration: 6000,
+});
+```
+
+`RemovedSnackbar` and `OfflineSnackbar` are components of your app: views with any look. The kit knows nothing about actions: they are functions in your data, which your component calls. There is no `onDismiss`: do the work at once, and let "Undo" put things back.
+
+Each `createSnackbar()` has its own `Host`, and replaces only its own snackbars. Two of them show at the same place: use one for the whole app.
+
+## Use cases
+
+### Undo a removal
+
+The book leaves the list at once, with no question before. "Undo" puts it back.
+
+<PhonePreview view="bottom" align="start">
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Jungle Book</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Rudyard Kipling
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Secret Garden</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Frances Hodgson Burnett
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img
+        className="kit-picture"
+        src="/covers/anne-of-green-gables.jpg"
+        alt=""
+      />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">Anne of Green Gables</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        L. M. Montgomery
+      </span>
+    </div>
+  </div>
+  <div className="kit-snackbar-layer">
+    <div className="kit-snackbar">
+      <span className="kit-snackbar-text">Treasure Island removed</span>
+      <span className="kit-button" data-variant="ghost" data-color="accent">
+        <span>Undo</span>
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+// Not a component.
+export function removeBook(book: Book) {
+  shelf.remove(book);
+  snackbar.show({
+    message: `${book.title} removed`,
+    action: { label: 'Undo', onPress: () => shelf.restore(book) },
+  });
+}
+```
+
+Keep the list in a store outside the screen, as `shelf` here: the user can press "Undo" after the screen is left.
+
+### Above a tab bar
+
+The snackbar covers the whole app and does not know the bottom tab bar. A screen inside the tabs gives the height of the bar in `offset`. The keyboard covers the bar: while it is open, the snackbar is just above the keyboard.
+
+<PhonePreview view="bottom" align="start">
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Jungle Book</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Rudyard Kipling
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Secret Garden</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Frances Hodgson Burnett
+      </span>
+    </div>
+  </div>
+  <div className="kit-snackbar-tab-bar">
+    <div className="kit-snackbar-tab" data-selected>
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-5.5-2.5 7.51-3.49L17.5 6.5 9.99 9.99 6.5 17.5zm5.5-6.6c.61 0 1.1.49 1.1 1.1s-.49 1.1-1.1 1.1-1.1-.49-1.1-1.1.49-1.1 1.1-1.1z" />
+        </svg>
+      </span>
+      <span>Discover</span>
+    </div>
+    <div className="kit-snackbar-tab">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+        </svg>
+      </span>
+      <span>Search</span>
+    </div>
+    <div className="kit-snackbar-tab">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z" />
+        </svg>
+      </span>
+      <span>Favorites</span>
+    </div>
+  </div>
+  <div className="kit-snackbar-layer" data-tab-bar>
+    <div className="kit-snackbar">
+      <span className="kit-snackbar-text">Treasure Island removed</span>
+      <span className="kit-button" data-variant="ghost" data-color="accent">
+        <span>Undo</span>
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+With `createBottomTabNavigator` of `nitro-ui-navigation`, measure the bar rather than write its height: it changes with the platform and the device. On iOS the bar is in the bottom safe area of the screen of a tab. On Android that screen ends above the bar. In both cases, the height is how much higher the safe area ends in the tab than in the screen that holds the tabs. Write a hook for it, used only in the screens of the tabs:
+
+```tsx
+import { createContext, use, type ReactNode } from 'react';
+import { useRootContext, type ViewController } from 'nitro-ui-renderer';
+import { snackbar } from './components/ui/snackbar';
+
+/** The controller of the screen that holds the tabs. */
+const TabsControllerContext = createContext<ViewController | undefined>(
+  undefined,
+);
+
+export function TabSnackbarProvider({ children }: { children: ReactNode }) {
+  return (
+    <TabsControllerContext value={useRootContext()}>
+      {children}
+    </TabsControllerContext>
+  );
+}
+
+/** Where the safe area of a controller ends, in points from the top of the window. */
+function safeBottom({ view }: ViewController) {
+  const { y, height } = view.getFrameInWindow();
+  return y + height - view.safeAreaInsets.bottom;
+}
+
+export function useTabSnackbar(): typeof snackbar {
+  const tabs = use(TabsControllerContext);
+  const tab = useRootContext();
+  if (tabs === undefined) {
+    throw new Error('useTabSnackbar must be inside a TabSnackbarProvider.');
+  }
+  return {
+    ...snackbar,
+    show: (data, options) => {
+      const offset = Math.max(0, safeBottom(tabs) - safeBottom(tab));
+      return snackbar.show(data, { offset, ...options });
+    },
+  };
+}
+```
+
+Put the provider around the navigator, then use the hook in place of `snackbar`:
+
+```tsx
+export function Tabs() {
+  return (
+    <TabSnackbarProvider>
+      <Tab.Navigator>{/* The screens of the tabs. */}</Tab.Navigator>
+    </TabSnackbarProvider>
+  );
+}
+
+function DiscoverScreen() {
+  const snackbar = useTabSnackbar();
+  // snackbar.show() puts it above the bar.
+}
+```
+
+The `offset` does not change once the snackbar is shown: it stays at the same height when the user leaves the tabs.
+
+### A snackbar with a picture
+
+A snackbar of your own can show anything. Here, the `removed` type of an app shows the book.
+
+<PhonePreview view="bottom" align="start">
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Jungle Book</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Rudyard Kipling
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Secret Garden</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Frances Hodgson Burnett
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img
+        className="kit-picture"
+        src="/covers/anne-of-green-gables.jpg"
+        alt=""
+      />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">Anne of Green Gables</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        L. M. Montgomery
+      </span>
+    </div>
+  </div>
+  <div className="kit-snackbar-layer">
+    <div className="kit-snackbar-message">
+      <div className="kit-item-media" data-variant="image">
+        <img className="kit-picture" src="/covers/treasure-island.jpg" alt="" />
+      </div>
+      <div className="kit-item-content">
+        <span className="kit-type-body-strong">Treasure Island</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Removed from the shelf
+        </span>
+      </div>
+      <span className="kit-button" data-variant="ghost">
+        <span>Undo</span>
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function RemovedSnackbar({ book, onUndo }: { book: Book; onUndo: () => void }) {
+  const theme = useTheme();
+  return (
+    <View
+      layout={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: spacing.md,
+        padding: spacing.sm,
+        borderWidth: sizes.hairline,
+      }}
+      style={{
+        background: theme.surface,
+        borderColor: theme.border,
+        cornerRadius: radius.lg,
+      }}
+    >
+      <ItemMedia variant="image">
+        <Image
+          image={book.cover}
+          resizeMode="cover"
+          layout={{ width: sizes.hitTarget, height: sizes.hitTarget }}
+        />
+      </ItemMedia>
+      <View layout={{ flex: 1 }}>
+        <Text variant="strong">{book.title}</Text>
+        <Text variant="secondary">Removed from the shelf</Text>
+      </View>
+      <Button variant="ghost" onPress={onUndo}>
+        <ButtonText>Undo</ButtonText>
+      </Button>
+    </View>
+  );
+}
+```
+
+## Good to know
+
+- **Dialogs and menus.** A snackbar is above those that were open when it came. One that opens while a snackbar is shown is above this snackbar.
+- **Modal screens on Android.** A `modal` screen of `nitro-ui-navigation` has its own window, which covers the snackbar.
+- **Swipe on a button.** On Android, a swipe that starts on a button inside a snackbar does not move the snackbar: the button takes the touch.
+- **Screen readers.** A snackbar is not announced: NitroUI has no API for it yet ([margelo/nitro-ui#1021](https://github.com/margelo/nitro-ui/issues/1021)). Do not make its action the only way to do something.
+
+## Props
+
+`createSnackbar<T>()` takes:
+
+| Option         | Type                                       | Default  | Description                                                                                                                                             |
+| -------------- | ------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `component`    | `ComponentType<SnackbarComponentProps<T>>` | Required | Draws each snackbar, from its data.                                                                                                                     |
+| `duration`     | `number`                                   | `4000`   | Milliseconds on the screen. `Infinity`: until it is closed.                                                                                             |
+| `swipeToClose` | `boolean`                                  | `true`   | Whether a swipe down closes it.                                                                                                                         |
+| `offset`       | `number`                                   | `0`      | Points added above the bottom safe area, for a bottom tab bar for example. The keyboard covers such a bar: the snackbar is above the higher of the two. |
+
+It returns a snackbar. `snackbar` is one, with this data:
+
+| Key       | Type                                     | Default  | Description                                                                          |
+| --------- | ---------------------------------------- | -------- | ------------------------------------------------------------------------------------ |
+| `message` | `string`                                 | Required | The text. It wraps.                                                                  |
+| `action`  | `{ label: string; onPress: () => void }` | None     | A button after the message. A press on it calls `onPress`, then closes the snackbar. |
+
+| Member                 | Description                                                                                                                                               |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `show(data, options?)` | Shows a snackbar in place of the one on the screen, and returns its `id`. `options`: `duration`, `swipeToClose` and `offset`, over those of the snackbar. |
+| `close(id)`            | Closes a snackbar before the end of its duration.                                                                                                         |
+| `Host`                 | The component that draws the snackbar. It takes no prop.                                                                                                  |
+
+The component gets:
+
+| Prop    | Type         | Description                 |
+| ------- | ------------ | --------------------------- |
+| `data`  | `T`          | What was given to `show()`. |
+| `close` | `() => void` | Closes this snackbar.       |
+
+## Related
+
+- [Toast](/docs/components/toast): for a message with nothing to do.
+- [Dialog](/docs/components/dialog): for a question to answer before the work is done.
+- [Button](/docs/components/button): the action of the default snackbar.
+- [Layer](/docs/components/layer): what shows the snackbar above the app.

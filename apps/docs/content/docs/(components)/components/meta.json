@@ -37,6 +37,7 @@
     "spinner",
     "state-view",
     "toast",
+    "snackbar",
     "---Overlays---",
     "menu",
     "dialog"
