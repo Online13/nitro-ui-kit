@@ -309,11 +309,14 @@ export function DialogScreen() {
             <Dialog ref={picture}>
               <DialogBackdrop />
               <DialogContent layout={{ padding: 0, gap: 0 }}>
-                <Image
-                  image={treasureIsland}
-                  resizeMode="cover"
-                  layout={{ height: pictureHeight }}
-                />
+                {/* The frame cuts what the picture has above and below its height. */}
+                <View layout={{ height: pictureHeight, overflow: 'hidden' }}>
+                  <Image
+                    image={treasureIsland}
+                    resizeMode="cover"
+                    layout={{ width: '100%', height: '100%' }}
+                  />
+                </View>
                 <View layout={{ gap: spacing.md, padding: spacing.xl }}>
                   <DialogTitle>Treasure Island</DialogTitle>
                   <DialogActions>
