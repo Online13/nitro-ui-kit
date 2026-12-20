@@ -1,0 +1,530 @@
+---
+title: Layer
+description: Content above the whole app, for dialogs, menus, bottom sheets and messages. It comes from the `nitro-ui-layer` package, which opens, stacks and closes native layers.
+npm: nitro-ui-layer
+status: new
+---
+
+<PhonePreview frame="none">
+  <div className="kit-callouts">
+    <div
+      className="kit-callouts-figure kit-layer-callouts"
+      data-markers="sides"
+    >
+      <div className="kit-touch-area kit-layer-demo">
+        <div className="kit-row" data-gap="md">
+          <div className="kit-item-media" data-variant="image">
+            <img
+              className="kit-picture"
+              src="/covers/treasure-island.jpg"
+              alt=""
+            />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Treasure Island</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Robert Louis Stevenson
+            </span>
+          </div>
+        </div>
+        <span className="kit-button" data-demo-press="1">
+          <span>About this book</span>
+        </span>
+        <div
+          className="kit-layer"
+          data-callout-part="1"
+          data-callout-container="root"
+        >
+          <div className="kit-layer-backdrop" data-callout-part="2" />
+          <div className="kit-layer-panel" data-callout-part="3">
+            <span className="kit-type-heading">Adventure novel</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Published in 1883.
+            </span>
+          </div>
+        </div>
+        <span className="kit-touch" aria-hidden="true" />
+      </div>
+      <span className="kit-callout" data-callout="1" data-side="start">
+        <span className="kit-callout-label">Layer</span>
+      </span>
+      <span className="kit-callout" data-callout="2" data-side="start">
+        <span className="kit-callout-label">Backdrop</span>
+      </span>
+      <span className="kit-callout" data-callout="3" data-side="end">
+        <span className="kit-callout-label">View</span>
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+`Layer` shows its children above the whole app, status bar area included, wherever it is written in the React tree. It opens and closes, stacks with the other layers, and handles the back action. It has no look: what is inside is up to you, such as the panel of the preview, a `View`.
+
+`Backdrop` covers the screen behind the content. It is optional: see [With or without a Backdrop](#with-or-without-a-backdrop).
+
+For a dialog or a menu, the kit has [Dialog](/docs/components/dialog) and [Menu](/docs/components/menu), built on `Layer`. Use `Layer` for what they do not cover, such as a bottom panel or a message.
+
+## Installation
+
+`nitro-ui-layer` is an npm package, not a kit item: `nitro-ui-kit add` does not copy it. Install it in your app:
+
+```npm
+npm install nitro-ui-layer
+```
+
+The package has native code: build the app again after that.
+
+## How it works
+
+<PhonePreview frame="none">
+  <LayerPlanes />
+</PhonePreview>
+
+**`Layer` is native.** It is written in Swift and Kotlin: its children are mounted in a native view above the app, not in the views of the screen. So nothing of the screen can clip it or cover it, even when `Layer` is written deep in a list.
+
+- **iOS**: the layers are in a window above the window of the app, under the keyboard.
+- **Android**: the layers are in a view above the content of the activity.
+
+**The rest is JS.** `Backdrop` and your content are React components, in TypeScript, as the rest of your app. Only their views move: in React, the children stay where `Layer` is written, with the context of that place. All the open layers share one native host, created with the first layer and removed with the last.
+
+## Usage
+
+```tsx
+import {
+  Backdrop,
+  Layer,
+  useLayer,
+  useLayerExit,
+  type LayerRef,
+} from 'nitro-ui-layer';
+```
+
+Open and close it with a ref. The layer is closed until `open()`:
+
+```tsx
+function AboutButton() {
+  const theme = useTheme();
+  const layer = useRef<LayerRef>(null);
+  return (
+    <>
+      <Button onPress={() => layer.current?.open()}>
+        <ButtonText>About this book</ButtonText>
+      </Button>
+      <Layer ref={layer}>
+        <Backdrop />
+        <View
+          layout={{ flex: 1, justifyContent: 'center', padding: spacing.xxl }}
+        >
+          <View
+            layout={{ gap: spacing.xs, padding: spacing.lg }}
+            style={{ background: theme.surface, cornerRadius: radius.lg }}
+          >
+            <Title size="small">Adventure novel</Title>
+            <Text variant="secondary">Published in 1883.</Text>
+          </View>
+        </View>
+      </Layer>
+    </>
+  );
+}
+```
+
+The outer `View` only places the panel: a press on its empty areas goes to the backdrop, and closes the layer. The back action closes it too: the back button on Android, the VoiceOver escape gesture on iOS.
+
+### With or without a Backdrop
+
+With a `Backdrop`, the layer has to be closed first. The touches do not reach what is behind it, and neither do VoiceOver and TalkBack. A press beside the content closes the layer, and only that: it takes a second press to reach a button behind.
+
+Without one, the app stays usable: nothing is drawn behind the content, the screen scrolls, and its buttons work. Leave it out for what comes on its own and asks for nothing, such as a message.
+
+| For                               | Write                                               |
+| --------------------------------- | --------------------------------------------------- |
+| A dialog, a bottom sheet          | `<Layer><Backdrop />…</Layer>`                      |
+| A dialog that needs an answer     | `<Layer backBehavior="block"><Backdrop />…</Layer>` |
+| A menu, with nothing drawn behind | `<Layer><Backdrop transparent />…</Layer>`          |
+| A message, the app stays usable   | `<Layer backBehavior="ignore">…</Layer>`            |
+
+Write the `Backdrop` as a direct child of `Layer`, before the content.
+
+`backBehavior` sets what the back action does, and changes the backdrop with it:
+
+| `backBehavior` | Back action                          | `Backdrop`                                |
+| -------------- | ------------------------------------ | ----------------------------------------- |
+| `'close'`      | Closes the layer.                    | A press on it closes the layer.           |
+| `'block'`      | Does nothing.                        | A press on it does nothing.               |
+| `'ignore'`     | Goes to the layer below, or the app. | Not shown, with a warning in development. |
+
+### Close from the inside
+
+A component inside the layer closes it with `useLayer()`, without the ref:
+
+```tsx
+function CloseButton() {
+  const { close } = useLayer();
+  return (
+    <Button onPress={close}>
+      <ButtonText>Close</ButtonText>
+    </Button>
+  );
+}
+```
+
+### State of the children
+
+The children are mounted while the layer is open. When it closes, they stay on screen for the exit animations, then they are unmounted: their state is lost, and starts again at the next `open()`. Keep a value that must stay in the component that renders `Layer`:
+
+```tsx
+function NoteButton() {
+  const theme = useTheme();
+  const layer = useRef<LayerRef>(null);
+  const [note, setNote] = useState(''); // kept when the layer closes
+  return (
+    <>
+      <Button onPress={() => layer.current?.open()}>
+        <ButtonText>Write a note</ButtonText>
+      </Button>
+      <Layer ref={layer}>
+        <Backdrop />
+        <View layout={{ padding: spacing.xl }}>
+          <Input value={note} onChangeText={setNote} />
+        </View>
+      </Layer>
+    </>
+  );
+}
+```
+
+### A layer opened from another one
+
+The layers stack in the order they open: the last one opened is above, and takes the back action first.
+
+A `Layer` written inside another one is one of its children: when the outer layer closes, the inner one is unmounted with it. It leaves the screen at once, with no exit animation and no `onDismiss`. To open a layer that stays after the first one closes, write the two side by side:
+
+```tsx
+<>
+  <Layer ref={details}>…</Layer>
+  <Layer ref={confirm}>…</Layer>
+</>
+```
+
+### Animate the exit
+
+A layer adds no animation to its content. The default `Backdrop` fades, and the rest shows and leaves at once. To animate the exit of a component, call `useLayerExit()` in it. When the layer closes:
+
+1. `isOpen` becomes `false`. The children stay on screen.
+2. Each component that called `useLayerExit()` plays its exit, then calls `onExited`.
+3. Once all of them did, the layer removes its children and calls `onDismiss`.
+
+The layer does not wait for a component unmounted meanwhile. A component that never calls `onExited` keeps the layer on screen. See [Bottom panel](#bottom-panel) for the code.
+
+When the layer opens again during the exit, `isOpen` becomes `true` again. Call the `onExited` of the render where `isOpen` became `false`: with both in the dependencies of an effect, it is always the right one.
+
+### Change the backdrop
+
+`color` and `fadeDuration` change the default one:
+
+```tsx
+<Backdrop color="#000000cc" fadeDuration={0.4} />
+```
+
+An element in `children` replaces it. The backdrop still takes the press, and the element can use the two hooks, to fade out for example:
+
+```tsx
+<Backdrop>
+  <AccentBackdrop />
+</Backdrop>
+```
+
+### Safe areas and keyboard
+
+Inside a layer, `useSafeAreaInsets()` and `useKeyboardInset()` of NitroUI give the insets of the layer. Nothing moves by itself when the keyboard opens: add them to the padding of the view that places the content.
+
+```tsx
+function Centered({ children }: { children: ReactNode }) {
+  const insets = useSafeAreaInsets();
+  const keyboardInset = useKeyboardInset();
+  return (
+    <View
+      layout={{
+        flex: 1,
+        justifyContent: 'center',
+        paddingHorizontal: spacing.xl,
+        paddingTop: insets.top,
+        paddingBottom: insets.bottom + keyboardInset,
+      }}
+    >
+      {children}
+    </View>
+  );
+}
+```
+
+### On Android
+
+What has a window of its own is above the layers: a system dialog, or a modal screen of `nitro-ui-navigation`. A layer opened from a modal screen is under it.
+
+## Use cases
+
+### Bottom panel
+
+Show the details of a book without leaving the list. The panel slides in, and slides back before the layer goes, with `useLayerExit()`.
+
+<PhonePreview view="bottom">
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Jungle Book</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Rudyard Kipling
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/treasure-island.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">Treasure Island</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Robert Louis Stevenson
+      </span>
+    </div>
+  </div>
+  <div className="kit-fill" />
+  <div className="kit-layer" data-align="end">
+    <div className="kit-layer-backdrop" />
+    <div className="kit-layer-sheet">
+      <span className="kit-type-heading">Treasure Island</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Robert Louis Stevenson, 1883
+      </span>
+      <span className="kit-type-body">
+        Jim Hawkins finds a map in the chest of an old sailor, and goes to sea
+        to look for the treasure.
+      </span>
+      <span className="kit-button">
+        <span>Start reading</span>
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+const slide = 400; // in points, more than the height of the panel
+const slideDuration = 0.3; // in seconds
+
+function BottomPanel({ children }: { children: ReactNode }) {
+  const theme = useTheme();
+  const insets = useSafeAreaInsets();
+  const { isOpen, onExited } = useLayerExit();
+  const panel = useRef<ViewRef>(null);
+  const isFirst = useRef(true);
+
+  useLayoutEffect(() => {
+    const view = panel.current;
+    if (view === null) return;
+    if (isFirst.current) view.setTranslation(0, slide, 0);
+    isFirst.current = false;
+    view
+      .animate(slideDuration, AnimationCurve.EaseOut, () => {
+        view.setTranslation(0, isOpen ? 0 : slide, 0);
+      })
+      .startAnimation();
+    if (isOpen) return;
+    const exit = setTimeout(onExited, slideDuration * 1000);
+    return () => clearTimeout(exit);
+  }, [isOpen, onExited]);
+
+  return (
+    <View layout={{ flex: 1, justifyContent: 'flex-end' }}>
+      <View
+        ref={panel}
+        layout={{
+          gap: spacing.md,
+          padding: spacing.xl,
+          paddingBottom: insets.bottom + spacing.xl,
+        }}
+        style={{
+          background: theme.surface,
+          cornerRadius: radius.lg,
+          maskedCorners: ['topLeft', 'topRight'],
+        }}
+      >
+        {children}
+      </View>
+    </View>
+  );
+}
+```
+
+```tsx
+<Layer ref={details}>
+  <Backdrop />
+  <BottomPanel>
+    <Title size="small">Treasure Island</Title>
+    <Text variant="secondary">Robert Louis Stevenson, 1883</Text>
+    <Text>
+      Jim Hawkins finds a map in the chest of an old sailor, and goes to sea to
+      look for the treasure.
+    </Text>
+    <Button onPress={startReading}>
+      <ButtonText>Start reading</ButtonText>
+    </Button>
+  </BottomPanel>
+</Layer>
+```
+
+### Message over the screen
+
+Say that something is done while the app stays usable. There is no `Backdrop`, so the list still scrolls and its rows still open. With `backBehavior="ignore"`, the back action goes to the screen, not to the message.
+
+<PhonePreview view="bottom">
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Jungle Book</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Rudyard Kipling
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Secret Garden</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Frances Hodgson Burnett
+      </span>
+    </div>
+  </div>
+  <div className="kit-item">
+    <div className="kit-item-media" data-variant="image">
+      <img className="kit-picture" src="/covers/peter-rabbit.jpg" alt="" />
+    </div>
+    <div className="kit-item-content">
+      <span className="kit-type-body-strong">The Tale of Peter Rabbit</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Beatrix Potter
+      </span>
+    </div>
+  </div>
+  <div className="kit-fill" />
+  <div className="kit-layer" data-align="end">
+    <div className="kit-layer-message">
+      <span className="kit-type-body kit-grow">Treasure Island removed</span>
+      <span className="kit-button" data-variant="ghost" data-size="small">
+        <span>Undo</span>
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function Message({ text, onUndo }: { text: string; onUndo: () => void }) {
+  const theme = useTheme();
+  const insets = useSafeAreaInsets();
+  const { close } = useLayer();
+
+  useEffect(() => {
+    const timer = setTimeout(close, 4000);
+    return () => clearTimeout(timer);
+  }, [close]);
+
+  return (
+    <View
+      layout={{
+        flex: 1,
+        justifyContent: 'flex-end',
+        paddingHorizontal: spacing.lg,
+        paddingBottom: insets.bottom + spacing.lg,
+      }}
+    >
+      <View
+        layout={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          padding: spacing.md,
+          paddingLeft: spacing.lg,
+        }}
+        style={{ background: theme.muted, cornerRadius: radius.md }}
+      >
+        <View layout={{ flex: 1 }}>
+          <Text>{text}</Text>
+        </View>
+        <Button
+          variant="ghost"
+          size="small"
+          onPress={() => {
+            onUndo();
+            close();
+          }}
+        >
+          <ButtonText>Undo</ButtonText>
+        </Button>
+      </View>
+    </View>
+  );
+}
+```
+
+```tsx
+<Layer ref={message} backBehavior="ignore">
+  <Message text="Treasure Island removed" onUndo={putBack} />
+</Layer>
+```
+
+## Props
+
+### Layer
+
+| Prop           | Type                             | Default   | Description                                                                                                               |
+| -------------- | -------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `ref`          | `Ref<LayerRef>`                  | None      | `open()` and `close()`.                                                                                                   |
+| `children`     | `ReactNode`                      | None      | A `Backdrop` if the layer needs one, then the content. Mounted while the layer is open, and during its exit.              |
+| `backBehavior` | `'close' \| 'block' \| 'ignore'` | `'close'` | On the back action: the layer closes, nothing happens, or the back action goes to the layer below or to the screen.       |
+| `onShow`       | `() => void`                     | None      | Called once the layer is open.                                                                                            |
+| `onDismiss`    | `() => void`                     | None      | Called once the layer is closed, after the exit animations. Not called when `Layer` itself is unmounted while it is open. |
+
+### Backdrop
+
+| Prop           | Type           | Default                    | Description                                                            |
+| -------------- | -------------- | -------------------------- | ---------------------------------------------------------------------- |
+| `color`        | `ColorValue`   | `0x00000066`, black at 40% | Color of the backdrop, its opacity included.                           |
+| `fadeDuration` | `number`       | `0.2`                      | Duration of the fade in and of the fade out, in seconds. `0`: no fade. |
+| `children`     | `ReactElement` | None                       | Draws this element instead of the color.                               |
+| `transparent`  | `boolean`      | `false`                    | Draws nothing. The backdrop still takes the press.                     |
+
+`color` and `fadeDuration` go together. `children` or `transparent` replace them: the types refuse a mix.
+
+### useLayer
+
+`useLayer()` returns, in a component inside the layer:
+
+| Key      | Type         | Description                                                |
+| -------- | ------------ | ---------------------------------------------------------- |
+| `isOpen` | `boolean`    | `false` from the moment the layer closes, during its exit. |
+| `close`  | `() => void` | Closes the layer.                                          |
+
+### useLayerExit
+
+`useLayerExit()` returns, in a component inside the layer that animates its exit:
+
+| Key        | Type         | Description                                                                            |
+| ---------- | ------------ | -------------------------------------------------------------------------------------- |
+| `isOpen`   | `boolean`    | The exit starts when it becomes `false`.                                               |
+| `onExited` | `() => void` | Call it at the end of the exit. The layer waits for it before it removes its children. |
+
+Both hooks work in the children of a `Backdrop` too. Outside a `Layer`, they throw an error.
+
+## Related
+
+- [Dialog](/docs/components/dialog) and [Menu](/docs/components/menu): the kit components built on `Layer`.
+- [Pressable](/docs/components/pressable): the other native package of the kit, for the presses.
+- [Button](/docs/components/button): to open and close a layer.
+- [Motion](/docs/foundations/motion): the durations of the kit, for the animations of the content.

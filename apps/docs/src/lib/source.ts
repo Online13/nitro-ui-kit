@@ -2,6 +2,7 @@ import { getCollection } from 'astro:content';
 import { llms, loader } from 'fumadocs-core/source';
 import { toFumadocsSource } from '@fumadocs/astro/source';
 import { docsRoute } from './shared';
+import { statusPlugin } from './status';
 
 export const source = loader({
   source: toFumadocsSource(
@@ -9,6 +10,7 @@ export const source = loader({
     await getCollection('meta'),
   ),
   baseUrl: docsRoute,
+  plugins: [statusPlugin],
 });
 
 export const docsLlms = llms(source, {
