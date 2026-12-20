@@ -3,7 +3,8 @@ import type { CatalogSection } from '../types';
 
 /**
  * Every component of `packages/kit/registry.json`, in the sections and the order of the docs
- * sidebar (`apps/docs/content/docs/(components)/components/meta.json`).
+ * sidebar (`apps/docs/content/docs/(components)/components/meta.json`), then the npm packages of
+ * the repository that kit components are built on and that have no component of their own yet.
  */
 export const catalog: readonly CatalogSection[] = [
   {
@@ -157,6 +158,16 @@ export const catalog: readonly CatalogSection[] = [
         route: routes.STATE_VIEW,
         title: 'StateView',
         description: 'Empty, failed or offline view',
+      },
+    ],
+  },
+  {
+    title: 'Packages',
+    entries: [
+      {
+        route: routes.LAYER,
+        title: 'Layer',
+        description: 'nitro-ui-layer: content above the whole app',
       },
     ],
   },
