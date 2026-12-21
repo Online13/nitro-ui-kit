@@ -48,7 +48,7 @@ export interface TextareaProps {
 
 /**
  * Height of one line of the native field text, in points. `TextInput` has no font prop, so these
- * are read from the font NitroUI 0.6.1 sets, not from the theme:
+ * are read from the font NitroUI 0.7.0 sets, not from the theme:
  * - iOS: a `UITextView` with the system font at 17 pt and no line fragment padding. The `lineHeight`
  *   of SF Pro at 17 pt is 20.29.
  * - Android: an `EditText` at 17 sp with `includeFontPadding = false`, so a line is the ascent plus
