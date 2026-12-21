@@ -1,6 +1,6 @@
 {
   "name": "nitro-ui-layer",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "A native layer system for NitroUI apps: content drawn above the whole app",
   "license": "MIT",
   "type": "module",
