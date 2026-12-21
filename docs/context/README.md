@@ -22,7 +22,7 @@ The kit is copied into the app, not published as an npm package:
 
 Only the CLI (`packages/registry`) is published to npm, as `nitro-ui-kit`. Registry items are served as JSON.
 
-The CLI version follows NitroUI: major and minor match the NitroUI version the kit targets (`0.6.x` for NitroUI `0.6`). Patch releases are the kit's own.
+The CLI version follows NitroUI: major and minor match the NitroUI version the kit targets (`0.7.x` for NitroUI `0.7`). Patch releases are the kit's own.
 
 ## Repository layout
 

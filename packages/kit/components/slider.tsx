@@ -51,7 +51,7 @@ const thumbTop = (sizes.hitTarget - thumbSize) / 2; // 10
  * Controlled: it draws `value`. A drag calls `onChange` each time the value changes, and the thumb
  * follows when the app sets `value`. A drag that starts mostly vertical is left to the scroll view
  * around the Slider. A press on the rail does not move the thumb: the gesture recognizers of
- * NitroUI 0.6.1 do not give where the finger touched.
+ * NitroUI 0.7.0 do not give where the finger touched.
  *
  * The thumb and the filled part are placed by layout, in percent of the rail, so they follow the
  * width of the Slider. When `value` changes outside a drag, they slide to it in `motion.press`
