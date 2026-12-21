@@ -4,7 +4,7 @@
 
 nitro-ui-kit is a component kit for [NitroUI](https://nitro-ui.com) apps, distributed the way shadcn/ui is: a CLI copies component source code into the app, and the app owns that code from then on.
 
-> nitro-ui-kit is in alpha, like NitroUI itself. The CLI, the registry item format and the components can change in breaking ways between releases. The kit targets the NitroUI version pinned in `apps/example` (currently `0.6.1`).
+> nitro-ui-kit is in alpha, like NitroUI itself. The CLI, the registry item format and the components can change in breaking ways between releases. The kit targets the NitroUI version pinned in `apps/example` (currently `0.7.0`).
 
 ## Principles
 
