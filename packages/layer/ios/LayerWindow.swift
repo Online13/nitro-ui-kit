@@ -90,20 +90,28 @@ final class LayerWindow: UIWindow {
     DispatchQueue.main.async { [weak self, weak layer] in
       guard let self, let layer, !layer.passThrough else { return }
       guard let index = layers.firstIndex(where: { $0 === layer }) else { return }
+      // The windows have recognizers of their own. UIKit puts one at the top of the screen: when the finger lifts
+      // there, it scrolls the lists to their top, as a tap on the status bar does.
+      for window in [root.appWindow, self] { if let window { cancelRecognizers(of: window) } }
       for view in root.appWindow?.subviews ?? [] { cancelTouches(in: view) }
       for under in layers[..<index] { cancelTouches(in: under) }
     }
   }
 
   private func cancelTouches(in view: UIView) {
+    cancelRecognizers(of: view)
+    // A control follows its touch without a recognizer.
+    if let control = view as? UIControl, control.isTracking { control.cancelTracking(with: nil) }
+    for subview in view.subviews { cancelTouches(in: subview) }
+  }
+
+  /// The recognizers of the view, not those of its subviews.
+  private func cancelRecognizers(of view: UIView) {
     // Disabled, a recognizer drops its touches. Enabled again, it waits for new ones.
     for recognizer in view.gestureRecognizers ?? [] where recognizer.isEnabled && recognizer.numberOfTouches > 0 {
       recognizer.isEnabled = false
       recognizer.isEnabled = true
     }
-    // A control follows its touch without a recognizer.
-    if let control = view as? UIControl, control.isTracking { control.cancelTracking(with: nil) }
-    for subview in view.subviews { cancelTouches(in: subview) }
   }
 
   /// The back action goes to the last layer opened that does not ignore it, then to the app.

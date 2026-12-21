@@ -23,6 +23,20 @@
   opacity: var(--kit-press-opacity);
 }
 
+/* Sheet: slides up in `sheet` seconds, ease-out, as `BottomSheet` does. */
+.kit-motion-sheet {
+  cursor: pointer;
+}
+
+.kit-motion-sheet > span {
+  transform: translateY(75%);
+  transition: transform var(--kit-sheet) ease-out;
+}
+
+.kit-motion-sheet:active > span {
+  transform: translateY(25%);
+}
+
 /* Pulse: the opacity goes from 1 to `pulseOpacity` and back, `pulse` seconds each way, as `Skeleton` does. */
 .kit-motion-pulse {
   animation: kit-pulse var(--kit-pulse) ease-in-out infinite alternate;

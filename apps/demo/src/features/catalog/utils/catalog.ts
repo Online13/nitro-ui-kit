@@ -164,6 +164,16 @@ export const catalog: readonly CatalogSection[] = [
         title: 'StateView',
         description: 'Empty, failed or offline view',
       },
+      {
+        route: routes.TOAST,
+        title: 'Toast',
+        description: 'Short message that leaves by itself',
+      },
+      {
+        route: routes.SNACKBAR,
+        title: 'Snackbar',
+        description: 'Message with an action, at the bottom',
+      },
     ],
   },
   {
@@ -175,9 +185,19 @@ export const catalog: readonly CatalogSection[] = [
         description: 'Actions next to the button that opens them',
       },
       {
+        route: routes.CONTEXT_MENU,
+        title: 'ContextMenu',
+        description: 'Actions on an element, with a long press',
+      },
+      {
         route: routes.DIALOG,
         title: 'Dialog',
         description: 'Panel above the app that asks for an answer',
+      },
+      {
+        route: routes.BOTTOM_SHEET,
+        title: 'BottomSheet',
+        description: 'Panel that slides up from the bottom',
       },
     ],
   },

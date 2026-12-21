@@ -2,11 +2,13 @@ import { createStackNavigator, NavigationContainer } from 'nitro-ui-navigation';
 import { AppBarScreen } from '../screens/AppBarScreen';
 import { AvatarScreen } from '../screens/AvatarScreen';
 import { BaseTextScreen } from '../screens/BaseTextScreen';
+import { BottomSheetScreen } from '../screens/BottomSheetScreen';
 import { ButtonScreen } from '../screens/ButtonScreen';
 import { CardScreen } from '../screens/CardScreen';
 import { CheckboxScreen } from '../screens/CheckboxScreen';
 import { ChipGroupScreen } from '../screens/ChipGroupScreen';
 import { ChipScreen } from '../screens/ChipScreen';
+import { ContextMenuScreen } from '../screens/ContextMenuScreen';
 import { DialogScreen } from '../screens/DialogScreen';
 import { DividerScreen } from '../screens/DividerScreen';
 import { FieldScreen } from '../screens/FieldScreen';
@@ -23,6 +25,8 @@ import { SectionHeaderScreen } from '../screens/SectionHeaderScreen';
 import { SegmentedControlScreen } from '../screens/SegmentedControlScreen';
 import { SkeletonScreen } from '../screens/SkeletonScreen';
 import { SliderScreen } from '../screens/SliderScreen';
+import { SnackbarScreen } from '../screens/SnackbarScreen';
+import { SnackbarTabsScreen } from '../screens/SnackbarTabsScreen';
 import { SpinnerScreen } from '../screens/SpinnerScreen';
 import { StateViewScreen } from '../screens/StateViewScreen';
 import { SwitchScreen } from '../screens/SwitchScreen';
@@ -30,6 +34,7 @@ import { TabsScreen } from '../screens/TabsScreen';
 import { TextareaScreen } from '../screens/TextareaScreen';
 import { TextScreen } from '../screens/TextScreen';
 import { TitleScreen } from '../screens/TitleScreen';
+import { ToastScreen } from '../screens/ToastScreen';
 import type { RootRoutes } from './types';
 import { routes } from './route-names';
 
@@ -86,9 +91,23 @@ export function Routes() {
         <Stack.Screen name={routes.SKELETON} component={SkeletonScreen} />
         <Stack.Screen name={routes.SPINNER} component={SpinnerScreen} />
         <Stack.Screen name={routes.STATE_VIEW} component={StateViewScreen} />
+        <Stack.Screen name={routes.TOAST} component={ToastScreen} />
+        <Stack.Screen name={routes.SNACKBAR} component={SnackbarScreen} />
+        <Stack.Screen
+          name={routes.SNACKBAR_TABS}
+          component={SnackbarTabsScreen}
+        />
         {/* Overlays */}
         <Stack.Screen name={routes.MENU} component={MenuScreen} />
+        <Stack.Screen
+          name={routes.CONTEXT_MENU}
+          component={ContextMenuScreen}
+        />
         <Stack.Screen name={routes.DIALOG} component={DialogScreen} />
+        <Stack.Screen
+          name={routes.BOTTOM_SHEET}
+          component={BottomSheetScreen}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );

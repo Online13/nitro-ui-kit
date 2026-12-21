@@ -18,17 +18,19 @@ This app shows each component of the kit, one screen per component, and is where
 
 The code follows the conventions of [Shelfmark](../example), in `apps/example`:
 
-| Path                    | Content                                                                                         |
-| ----------------------- | ----------------------------------------------------------------------------------------------- |
-| `src/lib/ui`            | The kit components, copied by `nitro-ui-kit add`. Do not edit them here: change `packages/kit`. |
-| `src/lib/theme`         | The kit theme, copied by `nitro-ui-kit init`.                                                   |
-| `src/routes`            | `route-names.ts` (one constant per route), `types.ts`, `Routes.tsx` (the root stack).           |
-| `src/screens`           | `HomeScreen.tsx`, and one `<Component>Screen.tsx` per component.                                |
-| `src/features/catalog`  | The list of Home: the sections and the components in them.                                      |
-| `src/components`        | Parts of the screens, see [The parts of a screen](#the-parts-of-a-screen).                      |
-| `src/hooks/usePressLog` | What the last press of an example did, for its result line.                                     |
-| `src/utils`             | `toOptions`: the options of a `ChipGroup` or a `SegmentedControl` from a list of values.        |
-| `src/assets`            | Icons (an SF Symbol on iOS, a bundled SVG on Android) and images, with their `SOURCES.md`.      |
+| Path                     | Content                                                                                                                          |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| `src/lib/ui`             | The kit components, copied by `nitro-ui-kit add`. Do not edit them here: change `packages/kit`.                                  |
+| `src/lib/theme`          | The kit theme, copied by `nitro-ui-kit init`.                                                                                    |
+| `src/routes`             | `route-names.ts` (one constant per route), `types.ts`, `Routes.tsx` (the root stack).                                            |
+| `src/screens`            | `HomeScreen.tsx`, and one `<Component>Screen.tsx` per component.                                                                 |
+| `src/features/catalog`   | The list of Home: the sections and the components in them.                                                                       |
+| `src/features/toasts`    | The toasts of the demo, drawn by one component: `createToast()` of the Toast screen. Their host is in `App.tsx`.                 |
+| `src/features/snackbars` | The snackbars of the demo, drawn by one component, the books they remove, and `useTabSnackbar`, for the screens inside the tabs. |
+| `src/components`         | Parts of the screens, see [The parts of a screen](#the-parts-of-a-screen).                                                       |
+| `src/hooks/usePressLog`  | What the last press of an example did, for its result line.                                                                      |
+| `src/utils`              | `toOptions`: the options of a `ChipGroup` or a `SegmentedControl` from a list of values.                                         |
+| `src/assets`             | Icons (an SF Symbol on iOS, a bundled SVG on Android) and images, with their `SOURCES.md`.                                       |
 
 Imports are relative. Every style value comes from the theme tokens (`spacing`, `radius`, `sizes`, `useTheme()`), never a written color.
 

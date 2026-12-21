@@ -36,8 +36,12 @@
     "skeleton",
     "spinner",
     "state-view",
+    "toast",
+    "snackbar",
     "---Overlays---",
     "menu",
-    "dialog"
+    "context-menu",
+    "dialog",
+    "bottom-sheet"
   ]
 }

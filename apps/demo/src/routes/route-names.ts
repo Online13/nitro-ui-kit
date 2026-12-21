@@ -39,7 +39,18 @@ export const routes = {
   SKELETON: 'Skeleton',
   SPINNER: 'Spinner',
   STATE_VIEW: 'StateView',
+  TOAST: 'Toast',
+  SNACKBAR: 'Snackbar',
+  SNACKBAR_TABS: 'SnackbarTabs',
   // Overlays
   MENU: 'Menu',
+  CONTEXT_MENU: 'ContextMenu',
   DIALOG: 'Dialog',
+  BOTTOM_SHEET: 'BottomSheet',
+} as const;
+
+/** The tabs of `routes.SNACKBAR_TABS`. */
+export const snackbarTabs = {
+  BOOKS: 'Books',
+  LISTS: 'Lists',
 } as const;

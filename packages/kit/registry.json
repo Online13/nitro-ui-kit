@@ -399,6 +399,33 @@
       "registryDependencies": ["pressable", "text"]
     },
     {
+      "name": "use-messages",
+      "type": "hook",
+      "title": "useMessages",
+      "description": "A list of messages that any code can add to, also outside React, and the hook that reads it. Toast and Snackbar are built on it.",
+      "files": [{ "path": "hooks/use-messages.ts", "type": "hook" }],
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "toast",
+      "type": "component",
+      "title": "Toast",
+      "description": "A short message above the app, that leaves by itself. createToast makes toasts drawn by a component of the app.",
+      "files": [{ "path": "components/toast.tsx", "type": "component" }],
+      "dependencies": ["nitro-ui-layer@0.7.1"],
+      "registryDependencies": ["text", "use-messages"]
+    },
+    {
+      "name": "snackbar",
+      "type": "component",
+      "title": "Snackbar",
+      "description": "A short message at the bottom of the screen, with an action on what just happened. createSnackbar makes snackbars drawn by a component of the app.",
+      "files": [{ "path": "components/snackbar.tsx", "type": "component" }],
+      "dependencies": ["nitro-ui-layer@0.7.1"],
+      "registryDependencies": ["button", "text", "use-messages"]
+    },
+    {
       "name": "dialog",
       "type": "component",
       "title": "Dialog",
@@ -409,7 +436,7 @@
           "type": "component"
         }
       ],
-      "dependencies": ["nitro-ui-layer@0.7.0"],
+      "dependencies": ["nitro-ui-layer@0.7.1"],
       "registryDependencies": ["title", "text"]
     },
     {
@@ -423,8 +450,36 @@
           "type": "component"
         }
       ],
-      "dependencies": ["nitro-ui-layer@0.7.0"],
+      "dependencies": ["nitro-ui-layer@0.7.1"],
       "registryDependencies": ["pressable", "text", "icon", "divider"]
+    },
+    {
+      "name": "context-menu",
+      "type": "component",
+      "title": "ContextMenu",
+      "description": "A menu that opens with a long press on an element, lifted above the dimmed screen. Composed of ContextMenuTrigger and ContextMenuContent, with the items of Menu.",
+      "files": [
+        {
+          "path": "components/context-menu.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": ["nitro-ui-layer@0.7.1"],
+      "registryDependencies": ["menu"]
+    },
+    {
+      "name": "bottom-sheet",
+      "type": "component",
+      "title": "BottomSheet",
+      "description": "Panel that slides up from the bottom of the screen, above the whole app, and that a drag resizes or closes. Composed of BottomSheetBackdrop, BottomSheetFloating, BottomSheetContent and BottomSheetHandle.",
+      "files": [
+        {
+          "path": "components/bottom-sheet.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": ["nitro-ui-layer@0.7.1"],
+      "registryDependencies": []
     }
   ]
 }
