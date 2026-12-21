@@ -1,6 +1,6 @@
 {
   "name": "nitro-ui-kit",
-  "version": "0.6.3",
+  "version": "0.7.0",
   "description": "Copy NitroUI kit components into your app: npx nitro-ui-kit init, npx nitro-ui-kit add <item>.",
   "keywords": [
     "nitro-ui",
