@@ -413,7 +413,7 @@
       "title": "Toast",
       "description": "A short message above the app, that leaves by itself. createToast makes toasts drawn by a component of the app.",
       "files": [{ "path": "components/toast.tsx", "type": "component" }],
-      "dependencies": ["nitro-ui-layer@0.6.2"],
+      "dependencies": ["nitro-ui-layer@0.7.0"],
       "registryDependencies": ["text", "use-messages"]
     },
     {
@@ -422,7 +422,7 @@
       "title": "Snackbar",
       "description": "A short message at the bottom of the screen, with an action on what just happened. createSnackbar makes snackbars drawn by a component of the app.",
       "files": [{ "path": "components/snackbar.tsx", "type": "component" }],
-      "dependencies": ["nitro-ui-layer@0.6.2"],
+      "dependencies": ["nitro-ui-layer@0.7.0"],
       "registryDependencies": ["button", "text", "use-messages"]
     },
     {
@@ -464,7 +464,7 @@
           "type": "component"
         }
       ],
-      "dependencies": ["nitro-ui-layer@0.6.2"],
+      "dependencies": ["nitro-ui-layer@0.7.0"],
       "registryDependencies": ["menu"]
     },
     {
@@ -478,7 +478,7 @@
           "type": "component"
         }
       ],
-      "dependencies": ["nitro-ui-layer@0.6.2"],
+      "dependencies": ["nitro-ui-layer@0.7.0"],
       "registryDependencies": []
     }
   ]
