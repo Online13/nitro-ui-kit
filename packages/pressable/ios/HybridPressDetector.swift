@@ -1,4 +1,6 @@
+internal import NitroModulesCxx
 internal import NitroModules
+internal import NitroUIErrorReporting
 internal import NitroUIRenderer
 internal import UIKit
 
@@ -63,7 +65,7 @@ final class HybridPressDetector: HybridPressDetectorSpec {
     do {
       try call(self)
     } catch {
-      UIErrorHandler.report(error)
+      UncaughtErrorReporter.report(.uiCallback, error)
     }
   }
 }
