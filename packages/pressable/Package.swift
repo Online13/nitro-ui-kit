@@ -26,6 +26,7 @@ let package = Package(
   ],
   dependencies: [
     .package(path: "../nitro-core"),
+    .package(path: "../nitro-ui-core"),
     .package(path: "../nitro-ui-renderer"),
   ],
   targets: [
@@ -45,7 +46,10 @@ let package = Package(
     ),
     .target(
       name: name,
-      dependencies: [.target(name: "\(name)AppleCxx")] + nitroDependencies,
+      dependencies: [
+        .target(name: "\(name)AppleCxx"),
+        .product(name: "NitroUIErrorReporting", package: "nitro-ui-core"),
+      ] + nitroDependencies,
       path: ".",
       exclude: excludes(in: ".", keeping: swiftSources),
       sources: swiftSources,

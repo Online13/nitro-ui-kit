@@ -1,4 +1,6 @@
+internal import NitroModulesCxx
 internal import NitroModules
+internal import NitroUIErrorReporting
 internal import NitroUIRenderer
 internal import UIKit
 
@@ -36,7 +38,7 @@ final class HybridLayerHost: HybridLayerHostSpec {
       do {
         try self?.onBack?.callSync()
       } catch {
-        UIErrorHandler.report(error)
+        UncaughtErrorReporter.report(.uiCallback, error)
       }
     }
   }
