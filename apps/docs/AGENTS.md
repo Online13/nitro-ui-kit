@@ -15,6 +15,8 @@ This site is built with [Fumadocs](https://fumadocs.dev) on Astro. The APIs and 
 
 The site's own colors are the `--color-fd-*` variables of `src/styles/global.css`. They are not kit colors: keep the two apart.
 
+The two color schemes of the site share its layout and its type, not its drawing. What only the landing page has in light (the guides of the title, the ground of the wall, the ink terminal) is in `src/styles/home-light.css`, under `html:not(.dark)`: its rules only paint, and never reach dark or the docs. When `--color-fd-background` changes, update `theme-color` in `src/layouts/Layout.astro`.
+
 # Site UI
 
 When an interaction of the site is obvious, such as the light / dark toggle of the previews, show an icon for it, not a word. The site has no icon package: draw the icon as inline SVG with `currentColor` and `aria-hidden`, and give its button an accessible name (`aria-label`) and a `title`.

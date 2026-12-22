@@ -3,11 +3,12 @@
 @import 'fumadocs-ui/css/preset.css';
 @import './kit-tokens.css';
 @import './preview.css';
+@import './home-light.css';
 
 /*
  * Site theme. Its colors come from one hue, the orange of NitroUI (#ff5a0b), which is the
- * accent. In light the ground is a light gray and the cards are white. In dark the
- * ground is a neutral black, dark but not fully black. The orange is the only color.
+ * accent. In light the ground is a white paper with a black ink, and the grays have no tint. In dark the ground is a neutral black, dark but not fully black. The orange is the
+ * only color. What only the landing page has in light is in home-light.css.
  *
  * - `primary`, the color of the primary action, is the text color: a button is never orange.
  *   It is white in dark, and black in light, where a white button would not show.
@@ -30,28 +31,28 @@
   --radius-2xl: 8px;
   --radius-3xl: 8px;
 
-  --color-fd-background: #f5f5f6;
-  --color-fd-foreground: #18181b;
-  --color-fd-muted: #ededef;
-  --color-fd-muted-foreground: #5f5f68;
+  --color-fd-background: #ffffff;
+  --color-fd-foreground: #0c0c0c;
+  --color-fd-muted: #f2f2f2;
+  --color-fd-muted-foreground: #5c5c5c;
   --color-fd-popover: #ffffff;
-  --color-fd-popover-foreground: #18181b;
+  --color-fd-popover-foreground: #0c0c0c;
   --color-fd-card: #ffffff;
-  --color-fd-card-foreground: #18181b;
-  --color-fd-border: #e0e0e4;
-  --color-fd-primary: #18181b;
+  --color-fd-card-foreground: #0c0c0c;
+  --color-fd-border: #dedede;
+  --color-fd-primary: #0c0c0c;
   --color-fd-primary-foreground: #ffffff;
   --color-fd-secondary: #ffffff;
-  --color-fd-secondary-foreground: #18181b;
-  --color-fd-accent: #eaeaed;
-  --color-fd-accent-foreground: #18181b;
+  --color-fd-secondary-foreground: #0c0c0c;
+  --color-fd-accent: #f0f0f0;
+  --color-fd-accent-foreground: #0c0c0c;
   --color-fd-ring: #c2410c;
 
   --color-site-accent: #c2410c;
   /* The ASCII decorations at rest: lighter than the muted text, they are not there to be read. */
-  --color-site-ascii: #c6c6cc;
+  --color-site-ascii: #bdbdbd;
   /* The dots of a window. */
-  --color-site-dot: #d0d0d6;
+  --color-site-dot: #c8c8c8;
 }
 
 .dark {
@@ -334,9 +335,9 @@ body {
   backdrop-filter: none;
 }
 
-/* A code block is whiter than the ground in light, and darker than it in dark. */
+/* A code block is on the ground in light, with its border, and darker than it in dark. */
 #nd-page figure.shiki {
-  background: #ffffff;
+  background: var(--color-fd-card);
 }
 
 .dark #nd-page figure.shiki {
@@ -728,6 +729,19 @@ body {
   100% {
     color: var(--brick-rest, var(--color-fd-muted-foreground));
   }
+}
+
+/*
+ * In dark, a little more light on the bricks and between the surfaces of the figures than the
+ * tokens of the site give.
+ */
+.dark :is(.home-wall, .home-rows) {
+  --color-site-ascii: #3c3c3c;
+}
+
+.dark .home-figure {
+  --color-fd-border: #2b2b2b;
+  --color-fd-accent: #1f1f1f;
 }
 
 /* The hero and the wall take the height of the window under the header of 56px. */
