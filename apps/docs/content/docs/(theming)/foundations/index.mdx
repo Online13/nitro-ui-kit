@@ -9,12 +9,14 @@ The theme holds the design tokens of the kit: colors in light and dark, typograp
 
 The theme has two files: `theme.ts`, with the tokens and `useTheme()`, and `types.ts`, with types the components share. `nitro-ui-kit init` adds them to your app, in the `theme` folder of `nitro-ui-kit.config.json` (`src/theme` by default):
 
-```txt
-src/
-  theme/
-    theme.ts
-    types.ts
-```
+<FileTree
+  tree={`
+    src/
+      theme/
+        theme.ts
+        types.ts
+  `}
+/>
 
 Components import them through a relative path that the CLI writes when it copies them. Components don't list the theme as a dependency, so `nitro-ui-kit add` never asks to overwrite a theme you have changed.
 

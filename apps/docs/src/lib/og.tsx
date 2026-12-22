@@ -1,38 +1,33 @@
 import type { ReactNode } from 'react';
 import { ImageResponse } from 'takumi-js/response';
-import picture from '@/assets/home-dark.webp?inline';
 import nitroUILogo from '@/assets/nitroui-logo.svg?raw';
 import { Logo } from '@/components/logo';
 import { appName } from './shared';
 
 /*
- * The images of the link previews. They look like the site: its dark picture under a veil, its
- * colors (the `--color-fd-*` values of src/styles/global.css), its mark, and its type: medium
+ * The images of the link previews. They look like the site in dark: its colors (the `--color-fd-*`
+ * values of src/styles/global.css), a row of its ASCII bricks, its mark, and its type: medium
  * weight and tight tracking for titles, mono for labels and code. Geist is the font of the
  * renderer, as it is the one of the site.
  *
- * JPEG: a picture is behind every image, and a PNG of it is over the 500 KB that WhatsApp reads.
- * Not WebP, as some crawlers do not read it. The size and the format are `ogImage` in
+ * JPEG, as WhatsApp shows no preview for an image over 500 KB. Not WebP, as some crawlers do not
+ * read it. The size and the format are `ogImage` in
  * src/lib/seo.ts.
  */
 
 const colors = {
-  background: '#101010',
-  foreground: '#f5f5f5',
-  muted: '#b3b3b3',
-  border: 'rgb(255 255 255 / 0.12)',
+  background: '#0c0c0c',
+  foreground: '#ededed',
+  muted: '#a3a3a3',
+  border: '#232323',
+  accent: '#ff7a33',
+  ascii: '#343434',
 };
 
 const mono = 'Geist Mono, monospace';
 
-/** The bytes of a `data:` URL, as the `?inline` import of a picture gives it. */
-function dataUrlBytes(url: string): Buffer {
-  return Buffer.from(url.slice(url.indexOf(',') + 1), 'base64');
-}
-
-// The pictures the images use, by the name their `src` and `url()` take.
+// The pictures the images use, by the name their `src` takes.
 const images = [
-  { src: 'page-picture', data: dataUrlBytes(picture) },
   {
     src: 'nitroui-logo',
     // The letters of the wordmark take the text color.
@@ -50,37 +45,68 @@ function render(element: ReactNode) {
   });
 }
 
-/** The picture of the site under its veil, as behind the pages, and the content above. */
-function Canvas(props: { veil: string; children: ReactNode }) {
+/** The ground of the site, a row of its ASCII bricks along the bottom edge, and the content. */
+function Canvas(props: { children: ReactNode }) {
   return (
     <div
       style={{
         display: 'flex',
+        flexDirection: 'column',
         width: '100%',
         height: '100%',
+        padding: '56px 64px 72px',
         backgroundColor: colors.background,
-        backgroundImage: 'url(page-picture)',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
         color: colors.foreground,
         fontFamily: 'Geist, sans-serif',
       }}
     >
+      {props.children}
       <div
         style={{
           display: 'flex',
-          flexDirection: 'column',
-          width: '100%',
-          height: '100%',
-          padding: '56px 64px',
-          backgroundImage: props.veil,
+          position: 'absolute',
+          left: 0,
+          bottom: 22,
+          gap: 14,
+          fontFamily: mono,
+          fontSize: 20,
+          whiteSpace: 'nowrap',
+          color: colors.ascii,
         }}
       >
-        {props.children}
+        {bricks.map((name) => (
+          <span
+            key={name}
+            style={{ color: name === 'Button' ? colors.accent : colors.ascii }}
+          >
+            [ {name} ]
+          </span>
+        ))}
       </div>
     </div>
   );
 }
+
+// The bricks of the row: components of the kit, as on the landing page.
+const bricks = [
+  'Card',
+  'Switch',
+  'Dialog',
+  'Button',
+  'Tabs',
+  'Slider',
+  'Avatar',
+  'Menu',
+  'Toast',
+  'Input',
+  'Chip',
+  'Field',
+  'Radio',
+  'Item',
+  'Icon',
+  'Text',
+  'Title',
+];
 
 /** The mark and the name of the site, as in its header. */
 function Brand() {
@@ -100,7 +126,7 @@ function Brand() {
  */
 export function renderSiteOgImage() {
   return render(
-    <Canvas veil="linear-gradient(rgb(0 0 0 / 0.66), rgb(0 0 0 / 0.66))">
+    <Canvas>
       <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
         <Brand />
       </div>
@@ -166,7 +192,7 @@ export function renderDocsOgImage(page: {
   section?: string;
 }) {
   return render(
-    <Canvas veil="linear-gradient(rgb(0 0 0 / 0.81), rgb(0 0 0 / 0.81))">
+    <Canvas>
       <div
         style={{
           display: 'flex',

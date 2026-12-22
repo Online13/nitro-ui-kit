@@ -14,19 +14,21 @@ You can create your own registry. It uses the same item format as the kit, and t
 
 A registry in a public GitHub repository needs only the source: the CLI reads it from the repository, with no build and no hosting. See [GitHub repository](/docs/registry/github).
 
-```txt
-my-registry/
-  registry.json
-  components/
-    elapsed-time.tsx
-  hooks/
-    use-elapsed-seconds.ts
-  public/
-    r/
-      elapsed-time.json
-      index.json
-      use-elapsed-seconds.json
-```
+<FileTree
+  tree={`
+    my-registry/
+      registry.json
+      components/
+        elapsed-time.tsx
+      hooks/
+        use-elapsed-seconds.ts
+      public/
+        r/
+          elapsed-time.json
+          index.json
+          use-elapsed-seconds.json
+  `}
+/>
 
 ## How an app uses it
 

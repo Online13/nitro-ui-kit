@@ -5,13 +5,15 @@ description: Where to define components and hooks, the fields of an item, and th
 
 `registry.json` is the index of the registry. It lists every item, and each item lists its files. You write it by hand, at the root of the registry, next to the folders of the files:
 
-```txt
-my-registry/
-  registry.json
-  components/
-  hooks/
-  theme/
-```
+<FileTree
+  tree={`
+    my-registry/
+      registry.json
+      components/
+      hooks/
+      theme/
+  `}
+/>
 
 File paths in `registry.json` are relative to the folder of `registry.json`.
 

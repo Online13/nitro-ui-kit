@@ -86,7 +86,7 @@ export function Docs({
           <DocsDescription>
             {description && <Description text={description} npm={npm} />}
           </DocsDescription>
-          <div className="flex flex-row gap-2 items-center border-b -mt-4 pb-6">
+          <div className="docs-rule flex flex-row gap-2 items-center -mt-4 pb-6">
             <MarkdownCopyButton markdownUrl={markdownUrl} />
             <ViewOptionsPopover
               markdownUrl={markdownUrl}

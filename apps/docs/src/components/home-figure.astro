@@ -1,0 +1,277 @@
+---
+import NitroUILogo from '@/assets/nitroui-logo.svg';
+import { session } from '@/lib/home-session';
+
+/*
+ * The figures of the landing page. What they show comes from the docs, and must follow them:
+ * the folders `init` proposes, the values of the theme (`packages/kit/theme/theme.ts`), and the
+ * outputs of the CLI (src/lib/home-session.ts).
+ */
+interface Props {
+  name: 'stack' | 'theme' | 'registry' | 'agent';
+}
+
+const { name } = Astro.props;
+
+// The blocks of the stack: some components of the kit, with three dots for the others, and the
+// screens of the app.
+const components = [
+  'Button',
+  'Card',
+  'Field',
+  'Switch',
+  'Tabs',
+  'Input',
+  'Avatar',
+  'Slider',
+  'Menu',
+  'Checkbox',
+  'Toast',
+  'Chip',
+  'Dialog',
+  'AppBar',
+  '•••',
+];
+const screens = ['Home', 'Search', 'Library', 'Profile', 'Settings'];
+
+// The tokens of the theme: the colors, in light and in dark, then the text variants (name, size,
+// line height, weight), the corners and the spacing scale.
+const colors = [
+  ['#ffffff', '#000000'], // background
+  ['#f2f2f7', '#1c1c1e'], // surface
+  ['#d1d1d6', '#38383a'], // border
+  ['#636366', '#aeaeb2'], // secondary
+  ['#1c1c1e', '#ffffff'], // primary
+  ['#007aff', '#0a84ff'], // accent
+  ['#ff3b30', '#ff453a'], // destructive
+];
+const fonts = [
+  ['largeTitle', 34, 41, 700],
+  ['title', 24, 30, 700],
+  ['heading', 20, 25, 600],
+  ['body', 17, 22, 400],
+  ['secondary', 15, 20, 400],
+  ['caption', 13, 18, 400],
+] as const;
+const radii = [6, 12, 16, 20];
+const spacings = [2, 4, 8, 12, 16, 24, 32];
+
+// An example of a registry in a GitHub repository, and the apps that add its items.
+const items = [
+  'price-tag',
+  'rating',
+  'date-picker',
+  'use-cart',
+  'map-card',
+  '•••',
+];
+const apps = [
+  { name: 'Your app', added: ['price-tag', 'rating'] },
+  { name: 'Next app', added: ['rating', 'use-cart'] },
+  { name: 'Any app', added: ['date-picker', 'rating'] },
+];
+---
+
+{name === 'stack' && (
+  <div class="home-stack">
+    <div class="home-stack-group" data-kit>
+      <p>
+        <b>nitro-ui-kit</b>
+        <span>src/components/ui</span>
+      </p>
+      <div>
+        {components.map((component) => (
+          <span class="home-block">{component}</span>
+        ))}
+      </div>
+    </div>
+    <div class="home-stack-group">
+      <p>
+        <b>Your code</b>
+        <span>src/screens</span>
+      </p>
+      <div>
+        {screens.map((screen) => (
+          <span class="home-block">{screen}</span>
+        ))}
+      </div>
+    </div>
+    <div class="home-stack-base">
+      <NitroUILogo class="home-stack-logo" />
+      <span>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor">
+          <rect x="4" y="1.5" width="8" height="13" rx="2" />
+          <path d="M7 3.5h2" />
+        </svg>
+        iOS
+      </span>
+      <span>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor">
+          <rect x="4" y="1.5" width="8" height="13" rx="1.5" />
+          <path d="M6.5 12.5h3" />
+        </svg>
+        Android
+      </span>
+    </div>
+  </div>
+)}
+
+{name === 'theme' && (
+  <div class="home-window">
+    <div class="home-window-bar">src/theme/theme.ts</div>
+    <div class="home-tokens">
+      <div data-wide>
+        <span>colors</span>
+        <div class="home-tokens-colors">
+          {colors.map(([light, dark]) => (
+            <i style={`--light:${light};--dark:${dark}`} />
+          ))}
+        </div>
+      </div>
+      <div>
+        <span>typography</span>
+        <div class="home-tokens-fonts">
+          {fonts.map(([variant, size, lineHeight, weight]) => (
+            <p>
+              <i
+                style={`font-size:${size}px;line-height:${lineHeight}px;font-weight:${weight}`}
+              >
+                {variant}
+              </i>
+              {size}
+            </p>
+          ))}
+        </div>
+      </div>
+      <div class="home-tokens-shapes">
+        <div>
+          <span>radius</span>
+          <div class="home-tokens-radii">
+            {radii.map((radius) => (
+              <i style={`border-radius:${radius}px`} />
+            ))}
+          </div>
+        </div>
+        <div>
+          <span>spacing</span>
+          <div class="home-tokens-spacings">
+            {spacings.map((spacing) => (
+              <i style={`width:${spacing}px`} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+)}
+
+{name === 'registry' && (
+  <div class="home-registry">
+    <div class="home-window" data-source>
+      <div class="home-window-bar">github.com/you/ui</div>
+      <div class="home-registry-items">
+        {items.map((item) => (
+          <span class="home-block">{item}</span>
+        ))}
+      </div>
+    </div>
+    <p>
+      <span>
+        <i>$</i> npx nitro-ui-kit add you/ui/rating
+      </span>
+    </p>
+    <div class="home-registry-fork" />
+    <div class="home-registry-apps">
+      {apps.map((app) => (
+        <div>
+          <b>{app.name}</b>
+          {app.added.map((item) => (
+            <span class="home-block">{item}</span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+)}
+
+{name === 'agent' && (
+  <div class="home-window">
+    <div class="home-window-bar">agent</div>
+    <div class="home-terminal" data-terminal>
+      {session.map(({ command, output }) => (
+        <Fragment>
+          <div data-line="command">
+            <i>$ </i>
+            <span data-type>{command}</span>
+          </div>
+          {output.split('\n').map((line) => (
+            <div data-line={/^│ {4}src\//.test(line) ? 'file' : ''}>{line}</div>
+          ))}
+        </Fragment>
+      ))}
+    </div>
+  </div>
+)}
+
+<script>
+  // The terminal: a command is typed, its output comes line by line, and the session starts
+  // again after a while. The whole session is in the page: with reduced motion it is all there,
+  // from its first line.
+  const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+
+  async function play(terminal: HTMLElement) {
+    // It waits while it is out of the window, and ends when the page is left.
+    let visible = false;
+    const observer = new IntersectionObserver(
+      ([entry]) => (visible = entry.isIntersecting),
+      { threshold: 0.35 },
+    );
+    observer.observe(terminal);
+    const ready = async () => {
+      while (terminal.isConnected && !visible) await wait(250);
+      return terminal.isConnected;
+    };
+
+    const lines = [...terminal.querySelectorAll<HTMLElement>('[data-line]')];
+    const typed = new Map<HTMLElement, string>();
+    for (const line of lines) {
+      const command = line.querySelector<HTMLElement>('[data-type]');
+      if (command) typed.set(command, command.textContent ?? '');
+    }
+
+    do {
+      for (const line of lines) line.hidden = true;
+      for (const command of typed.keys()) command.textContent = '';
+      for (const [index, line] of lines.entries()) {
+        const command = line.querySelector<HTMLElement>('[data-type]');
+        // Time to read an output before the next command.
+        if (command && index > 0) await wait(1800);
+        if (!(await ready())) break;
+        line.hidden = false;
+        terminal.scrollTop = terminal.scrollHeight;
+        if (!command) {
+          await wait(60);
+          continue;
+        }
+        command.dataset.caret = '';
+        await wait(400);
+        for (const character of typed.get(command) ?? '') {
+          command.textContent += character;
+          await wait(25 + Math.random() * 35);
+        }
+        await wait(400);
+        delete command.dataset.caret;
+      }
+      await wait(4000);
+    } while (await ready());
+    observer.disconnect();
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (const terminal of document.querySelectorAll<HTMLElement>(
+      '[data-terminal]',
+    ))
+      play(terminal);
+  });
+</script>

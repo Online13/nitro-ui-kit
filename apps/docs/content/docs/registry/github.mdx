@@ -9,13 +9,15 @@ A public GitHub repository can be a registry. The CLI reads `registry.json` and 
 
 Put `registry.json` at the root of the repository, next to the folders of the files:
 
-```txt
-registry.json
-components/
-  elapsed-time.tsx
-hooks/
-  use-elapsed-seconds.ts
-```
+<FileTree
+  tree={`
+    registry.json
+    components/
+      elapsed-time.tsx
+    hooks/
+      use-elapsed-seconds.ts
+  `}
+/>
 
 `registry.json` has the same format as for a hosted registry. See [`registry.json`](/docs/registry/registry-json). The repository needs nothing else.
 
