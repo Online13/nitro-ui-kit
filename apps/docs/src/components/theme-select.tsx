@@ -48,7 +48,7 @@ export function ThemeSelect({ className }: { className?: string }) {
       <Select.Trigger
         aria-label="Theme"
         data-theme-toggle=""
-        className={`glass inline-flex h-8 items-center gap-2 rounded-md border px-2.5 text-sm text-fd-muted-foreground transition-colors hover:text-fd-accent-foreground data-popup-open:text-fd-accent-foreground ${className ?? ''}`}
+        className={`bg-fd-card hover:bg-fd-accent data-popup-open:bg-fd-accent inline-flex h-8 items-center gap-2 rounded-md border px-2.5 text-sm text-fd-muted-foreground transition-colors hover:text-fd-accent-foreground data-popup-open:text-fd-accent-foreground ${className ?? ''}`}
       >
         <Select.Value />
         <Select.Icon>
@@ -62,7 +62,7 @@ export function ThemeSelect({ className }: { className?: string }) {
           sideOffset={6}
           alignItemWithTrigger={false}
         >
-          <Select.Popup className="glass-menu min-w-32 origin-(--transform-origin) rounded-md border p-1 text-sm text-fd-popover-foreground shadow-lg outline-hidden transition-[scale,opacity] duration-100 data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0 motion-reduce:transition-none">
+          <Select.Popup className="bg-fd-popover min-w-32 origin-(--transform-origin) rounded-md border p-1 text-sm text-fd-popover-foreground shadow-lg outline-hidden transition-[scale,opacity] duration-100 data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0 motion-reduce:transition-none">
             {themes.map(({ value, label }) => (
               <Select.Item
                 key={value}

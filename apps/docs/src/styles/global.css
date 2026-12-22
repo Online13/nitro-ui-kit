@@ -5,16 +5,18 @@
 @import './preview.css';
 
 /*
- * The site has one palette, the dark one, in both color schemes: the scheme only changes the
- * picture behind the pages. So `dark:` always applies, whatever class the theme switch of
- * Fumadocs writes on <html>.
- */
-@custom-variant dark (&:where(html, html *));
-
-/*
- * Site theme: neutral grays on a near-black canvas, and no accent color: the primary action is
- * the foreground color. One sans family for text and headings, mono for code and labels (fonts
- * registered in astro.config.mjs). Small radii and hairline borders.
+ * Site theme. Its colors come from one hue, the orange of NitroUI (#ff5a0b), which is the
+ * accent. In light the ground is a light gray and the cards are white. In dark the
+ * ground is a neutral black, dark but not fully black. The orange is the only color.
+ *
+ * - `primary`, the color of the primary action, is the text color: a button is never orange.
+ *   It is white in dark, and black in light, where a white button would not show.
+ * - `--color-site-accent` is the orange, darker in light to stay readable as text. It marks
+ *   where the reader is, underlines the links and colors the ASCII decorations.
+ *
+ * The kit previews do not read these colors. One sans family for text and headings, mono for
+ * code, labels and the ASCII decorations (fonts registered in astro.config.mjs). Small radii
+ * and hairline borders.
  */
 @theme {
   --font-sans: var(--ff-body);
@@ -28,34 +30,55 @@
   --radius-2xl: 8px;
   --radius-3xl: 8px;
 
-  --color-fd-background: #101010;
-  --color-fd-foreground: #f5f5f5;
-  --color-fd-muted: #171717;
-  --color-fd-muted-foreground: #999999;
-  --color-fd-popover: #202020;
-  --color-fd-popover-foreground: #f5f5f5;
-  --color-fd-card: #171717;
-  --color-fd-card-foreground: #f5f5f5;
-  --color-fd-border: #292929;
-  --color-fd-primary: #f5f5f5;
-  --color-fd-primary-foreground: #101010;
-  --color-fd-secondary: #202020;
-  --color-fd-secondary-foreground: #f5f5f5;
-  --color-fd-accent: #2a2a2a;
-  --color-fd-accent-foreground: #f5f5f5;
-  --color-fd-ring: #a3a3a3;
+  --color-fd-background: #f5f5f6;
+  --color-fd-foreground: #18181b;
+  --color-fd-muted: #ededef;
+  --color-fd-muted-foreground: #5f5f68;
+  --color-fd-popover: #ffffff;
+  --color-fd-popover-foreground: #18181b;
+  --color-fd-card: #ffffff;
+  --color-fd-card-foreground: #18181b;
+  --color-fd-border: #e0e0e4;
+  --color-fd-primary: #18181b;
+  --color-fd-primary-foreground: #ffffff;
+  --color-fd-secondary: #ffffff;
+  --color-fd-secondary-foreground: #18181b;
+  --color-fd-accent: #eaeaed;
+  --color-fd-accent-foreground: #18181b;
+  --color-fd-ring: #c2410c;
+
+  --color-site-accent: #c2410c;
+  /* The ASCII decorations at rest: lighter than the muted text, they are not there to be read. */
+  --color-site-ascii: #c6c6cc;
+  /* The dots of a window. */
+  --color-site-dot: #d0d0d6;
 }
 
-/* Native controls and scrollbars are dark too. The theme switch sets the property inline. */
-html {
-  color-scheme: dark !important;
+.dark {
+  --color-fd-background: #0c0c0c;
+  --color-fd-foreground: #ededed;
+  --color-fd-muted: #141414;
+  --color-fd-muted-foreground: #a3a3a3;
+  --color-fd-popover: #161616;
+  --color-fd-popover-foreground: #ededed;
+  --color-fd-card: #111111;
+  --color-fd-card-foreground: #ededed;
+  --color-fd-border: #232323;
+  --color-fd-primary: #ededed;
+  --color-fd-primary-foreground: #0c0c0c;
+  --color-fd-secondary: #141414;
+  --color-fd-secondary-foreground: #ededed;
+  --color-fd-accent: #1c1c1c;
+  --color-fd-accent-foreground: #ededed;
+  --color-fd-ring: #ff8a4c;
+
+  --color-site-accent: #ff7a33;
+  --color-site-ascii: #343434;
+  --color-site-dot: #4a4a4a;
 }
 
-/* Code takes its dark theme in the light scheme as well. */
-.shiki:not(.not-fumadocs-codeblock *) code span,
-code.shiki:not(.not-fumadocs-code *) span {
-  color: var(--shiki-dark);
-  font-style: var(--shiki-dark-font-style);
+::selection {
+  background: color-mix(in srgb, var(--color-site-accent) 35%, transparent);
 }
 
 /* Headings are compact: medium weight, tight tracking. */
@@ -109,7 +132,7 @@ h3 {
   border-radius: 4px;
   padding: 0 0.3rem;
   font-family: var(--font-mono);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   line-height: 1rem;
   font-weight: 500;
   white-space: nowrap;
@@ -119,8 +142,8 @@ h3 {
 }
 
 .docs-new-tag {
-  border-color: color-mix(in srgb, var(--color-fd-foreground) 40%, transparent);
-  color: var(--color-fd-foreground);
+  border-color: var(--color-site-accent);
+  color: var(--color-site-accent);
 }
 
 /* At the end of a sidebar link. */
@@ -140,18 +163,117 @@ h3 {
 }
 
 /*
- * The section titles of the Components introduction are small labels above each grid: the
- * names of the components are what the page shows.
+ * The Components introduction: the title of a section is a small label, as on the landing page,
+ * and its components are a plain list under it. Their names are what the page shows.
  */
-.prose h2:has(+ .component-grid) {
-  margin-top: 0;
-  margin-bottom: 0;
+.prose .component-section h2 {
+  margin-block: 0 1rem;
+  font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: 1rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--color-site-accent);
+}
+
+.prose .component-section ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.prose .component-section li {
+  margin: 0;
+  padding: 0;
+}
+
+.prose .component-section li a {
+  display: inline-block;
+  padding-block: 0.3125rem;
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--color-fd-foreground);
+}
+
+.prose .component-section li a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/*
+ * A tree of files (src/components/file-tree.tsx). A line goes down from a folder, with a branch
+ * to each of its entries, and stops at the last one.
+ */
+.file-tree {
+  overflow-x: auto;
+  margin-block: 1.5rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: var(--radius-lg);
+  padding: 0.875rem 1.125rem;
+  background: var(--color-fd-card);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.75rem;
   color: var(--color-fd-muted-foreground);
+}
+
+.file-tree ul ul {
+  padding-inline-start: 1.625rem;
+}
+
+.file-tree li {
+  position: relative;
+}
+
+.file-tree span {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  white-space: nowrap;
+}
+
+.file-tree span[data-folder] {
+  color: var(--color-fd-foreground);
+}
+
+.file-tree svg {
+  flex: none;
+  width: 1rem;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+.file-tree span[data-folder] svg {
+  color: var(--color-site-accent);
+}
+
+/* The line of the folder, then the branch. */
+.file-tree ul ul > li::before,
+.file-tree ul ul > li::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: -1.125rem;
+  background: var(--color-site-dot);
+}
+
+.file-tree ul ul > li::before {
+  inset-block: 0;
+  width: 1px;
+}
+
+.file-tree ul ul > li:last-child::before {
+  inset-block: 0 auto;
+  height: 0.875rem;
+}
+
+.file-tree ul ul > li::after {
+  top: 0.875rem;
+  width: 0.75rem;
+  height: 1px;
 }
 
 /* Task lists (`- [x]`, the Roadmap): the checkbox takes the place of the bullet. */
@@ -199,121 +321,140 @@ html > body[data-scroll-locked] {
   --removed-body-scroll-bar-size: 0px !important;
 }
 
-/* ---------- Page picture ---------- */
+/* ---------- Page ground ---------- */
 
-/*
- * One picture per color scheme, fixed behind every page, under a veil of the background color.
- *
- * Under each picture sits its placeholder: the same picture 32px wide, small enough for the build
- * to inline it in this stylesheet. It shows from the first paint, and when the theme changes,
- * until the picture is loaded. Layout.astro preloads the pictures.
- */
-:root {
-  --page-picture: url('../assets/home-light.webp');
-  --page-placeholder: url('../assets/home-light-tiny.webp');
-  --veil-color: #000000;
-  --veil-opacity: 81%;
-  --home-veil-opacity: 62%;
-  --home-halo-opacity: 60%;
-  --page-veil: linear-gradient(
-    color-mix(in srgb, var(--veil-color) var(--veil-opacity), transparent) 0 0
-  );
-}
-
-.dark {
-  --page-picture: url('../assets/home-dark.webp');
-  --page-placeholder: url('../assets/home-dark-tiny.webp');
-}
-
-html {
+html,
+body {
   background: var(--color-fd-background);
 }
 
-body {
-  background: transparent;
-}
-
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background:
-    var(--page-veil),
-    var(--page-picture) center / cover no-repeat,
-    var(--page-placeholder) center / cover no-repeat;
-}
-
-/*
- * The header of the docs looks like it has no surface: it repeats the picture and the veil,
- * fixed to the viewport like the page's, so the text that scrolls under it stays hidden.
- */
+/* The header of the docs is opaque: the text that scrolls under it stays hidden. */
 #nd-subnav {
-  background:
-    var(--page-veil),
-    var(--page-picture) center / cover no-repeat fixed,
-    var(--page-placeholder) center / cover no-repeat fixed;
+  background: var(--color-fd-background);
   backdrop-filter: none;
 }
 
-/* On small screens the docs have a plain background. */
-@media (max-width: 767px) {
-  html:not(:has(.home-hero)) body::before {
-    display: none;
-  }
+/* A code block is whiter than the ground in light, and darker than it in dark. */
+#nd-page figure.shiki {
+  background: #ffffff;
+}
 
-  #nd-subnav {
-    background: var(--color-fd-background);
-  }
+.dark #nd-page figure.shiki {
+  background: #060606;
+}
+
+/* ---------- Where the reader is ---------- */
+
+/*
+ * The current tab, the current page and the current heading keep the text color, and take a
+ * mark in the accent color.
+ */
+#nd-subnav > [data-header-tabs] a.text-fd-primary {
+  border-color: var(--color-site-accent);
+  color: var(--color-fd-foreground);
+}
+
+#nd-sidebar a[data-active='true'] {
+  background: var(--color-fd-accent);
+  color: var(--color-fd-foreground);
+  font-weight: 500;
+}
+
+#nd-sidebar a[data-active='true']::before {
+  content: '';
+  position: absolute;
+  inset-block: 0.625rem;
+  inset-inline-start: 0;
+  width: 2px;
+  background: var(--color-site-accent);
+}
+
+#nd-toc a[data-active='true'] {
+  color: var(--color-fd-foreground);
+}
+
+/* Links of the text: the text keeps the color of the page, the underline is the accent. */
+.prose :where(a):not(:where(.not-prose, .not-prose *)) {
+  text-decoration-color: var(--color-site-accent);
+}
+
+/* ---------- ASCII decorations ---------- */
+
+/*
+ * The decorations of the site are drawn with characters, in the mono font. They sit beside the
+ * content, never behind it, and none of them is read by a screen reader: they are CSS content,
+ * or elements with `aria-hidden`.
+ */
+
+/* A sidebar separator is a label followed by a rule of dashes to the edge of the sidebar. */
+#nd-sidebar p {
+  display: flex;
+  overflow: hidden;
+  white-space: nowrap;
+  /* The rule is longer than the sidebar: it must not widen it. */
+  contain: inline-size;
+}
+
+#nd-sidebar p::after {
+  content: ' ----------------------------------------------------------------' /
+    '';
+  white-space: pre;
+  letter-spacing: 0;
+  color: var(--color-site-ascii);
+}
+
+/* The rule under the actions of a page (see docs.tsx) is a line of dashes. */
+.docs-rule {
+  position: relative;
+}
+
+.docs-rule::after {
+  content: '--------------------------------------------------------------------------------------------------------------------------------------------------------' /
+    '';
+  position: absolute;
+  inset: auto 0 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-site-ascii);
+  translate: 0 50%;
 }
 
 /*
- * Surfaces of a docs page (cards, tables, code blocks, previews) are frosted glass: a faint white
- * tint over a blur of what is behind, instead of a solid gray. Only the outermost surface blurs,
- * the ones nested in it add their tint. Menus are outside the page and stay solid.
+ * The mark of the kit in characters, at the end of the title line of a docs page: the three
+ * bricks of the base, and the brick on top in the accent color. Not on a narrow page, where the
+ * title needs the line.
  */
-#nd-page {
-  --color-fd-card: rgb(255 255 255 / 0.05);
-  --color-fd-secondary: rgb(255 255 255 / 0.06);
-  --color-fd-muted: rgb(255 255 255 / 0.06);
-  --color-fd-border: rgb(255 255 255 / 0.12);
-}
+@media (min-width: 768px) {
+  #nd-page > h1 {
+    position: relative;
+  }
 
-#nd-page
-  :is(.bg-fd-card, .bg-fd-secondary, table):not(
-    button,
-    .bg-fd-card *,
-    .bg-fd-secondary *
-  ) {
-  backdrop-filter: blur(14px);
-}
+  #nd-page > h1::before,
+  #nd-page > h1::after {
+    position: absolute;
+    inset-inline-end: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0;
+    white-space: pre;
+  }
 
-/*
- * The same glass for surfaces outside a docs page. `glass` is for a surface on the page,
- * `glass-menu` for one that opens over content: its tint is dark, so the text under it does not
- * show through the labels.
- */
-.glass,
-.glass-menu {
-  --color-fd-border: rgb(255 255 255 / 0.12);
-  border-color: var(--color-fd-border);
-  backdrop-filter: blur(14px);
-}
+  #nd-page > h1::before {
+    content: '   [=====]   ' / '';
+    top: 0;
+    color: var(--color-site-accent);
+  }
 
-.glass {
-  background: rgb(255 255 255 / 0.05);
-}
-
-button.glass:hover,
-button.glass[data-popup-open] {
-  background: rgb(255 255 255 / 0.1);
-}
-
-.glass-menu {
-  --color-fd-accent: rgb(255 255 255 / 0.1);
-  --color-fd-secondary: rgb(255 255 255 / 0.06);
-  --color-fd-card: rgb(255 255 255 / 0.06);
-  background: rgb(16 16 16 / 0.6);
+  #nd-page > h1::after {
+    content: '[===] [=====]\A[===========]' / '';
+    top: 1.15em;
+    color: var(--color-site-ascii);
+  }
 }
 
 /* ---------- Page grid ---------- */
@@ -462,34 +603,674 @@ button.glass[data-popup-open] {
   opacity: 0.88;
 }
 
-/*
- * The landing page shows more of the picture: its veil is lighter, and heavier behind the text
- * in the center. Its muted text and its borders are lighter to stay readable on it.
- */
-html:has(.home-hero) {
-  --page-veil:
-    radial-gradient(
-      ellipse 60% 55% at center,
-      color-mix(
-        in srgb,
-        var(--veil-color) var(--home-halo-opacity),
-        transparent
-      ),
-      transparent
-    ),
-    linear-gradient(
-      color-mix(
-          in srgb,
-          var(--veil-color) var(--home-veil-opacity),
-          transparent
-        )
-        0 0
-    );
+.home-action[data-variant='secondary'] {
+  border-color: var(--color-fd-border);
+  background: var(--color-fd-card);
+  color: var(--color-fd-foreground);
 }
 
-#nd-home-layout:has(.home-hero) {
-  --color-fd-muted-foreground: #b3b3b3;
-  --color-fd-border: #3a3a3a;
+.home-action[data-variant='secondary']:hover {
+  background: var(--color-fd-accent);
+}
+
+/*
+ * The wall of the landing page: rows of ASCII bricks under the hero. Each component of the kit
+ * has one brick with its name, `[ Button ]`, a link to its page; the other bricks are empty,
+ * `[=====]`. A row is wider than the window and cut at its edges, and the wall fades out under
+ * the text of the hero.
+ *
+ * The rows are laid one after the other, from the bottom, when the page loads. Then a few of
+ * the named bricks light up in the accent color, in turn: each has its own delay
+ * (`--lit-delay`, set in index.astro).
+ */
+.home-wall {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  overflow: hidden;
+  padding-bottom: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5rem;
+  color: var(--color-site-ascii);
+  mask-image: linear-gradient(transparent, #000 55%);
+  user-select: none;
+}
+
+.home-wall-row {
+  display: flex;
+  justify-content: center;
+  animation: home-brick-lay 240ms steps(1) var(--lay-delay, 0ms) both;
+}
+
+.home-wall-line {
+  flex: none;
+  white-space: pre;
+}
+
+/* A named brick is read: it takes the color of the muted text. */
+.home-brick {
+  color: var(--color-fd-muted-foreground);
+}
+
+.home-brick[data-lit] {
+  animation: home-brick-lit 16s steps(1) var(--lit-delay, 0s) infinite;
+}
+
+.home-brick:hover {
+  background: var(--color-site-accent);
+  color: var(--color-fd-background);
+  cursor: pointer;
+  /* A brick that is lit takes the colors of the hover too. */
+  animation: none;
+}
+
+/*
+ * The card of the brick under the pointer (src/components/brick-card.astro): the component alone,
+ * live, on the background of its screen. The script sizes the card to the component, places it
+ * above the pointer (`translate`) and moves it a little behind, so it glides from a brick to the
+ * next. The size and the place change at the same pace: the bottom edge stays above the pointer.
+ */
+.home-brick-card {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  overflow: hidden;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 16px;
+  background: var(--color-fd-popover);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.2);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  transition: 180ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  transition-property: translate, height;
+}
+
+/*
+ * The demo is laid out as in a wide preview of its page, then the script scales it. The card
+ * draws the background: the screen is transparent.
+ */
+.home-brick-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 760px;
+  transform-origin: 0 0;
+}
+
+.home-brick-card:has(> [data-scheme='dark']) {
+  background: #000;
+}
+
+.home-brick-stage > .kit-screen {
+  overflow: visible;
+  background: none;
+}
+
+.home-brick-card[hidden] {
+  display: none;
+}
+
+@keyframes home-brick-lay {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes home-brick-lit {
+  0%,
+  11% {
+    color: var(--color-site-accent);
+  }
+
+  12%,
+  100% {
+    color: var(--brick-rest, var(--color-fd-muted-foreground));
+  }
+}
+
+/* The hero and the wall take the height of the window under the header of 56px. */
+.home-first-screen {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 56px);
+}
+
+/*
+ * The sections of the landing page under the wall (src/components/home-sections.astro): a
+ * text and its figure, straight on the page, with only space between two sections. On a
+ * wide window they are side by side, and the figure changes side from a section to the next.
+ */
+.home-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 6rem;
+  padding-block: 5rem 7rem;
+}
+
+.home-sections section {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 1200px;
+}
+
+.home-label {
+  margin-bottom: 0.875rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-site-accent);
+}
+
+.home-sections h2 {
+  font-size: clamp(1.625rem, 1.375rem + 0.75vw, 2.0625rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.home-sections h2 + p {
+  max-width: 28rem;
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+  color: var(--color-fd-muted-foreground);
+}
+
+.home-sections ul {
+  display: grid;
+  gap: 0.625rem;
+  margin-block: 1.5rem 2rem;
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+}
+
+/*
+ * Rows of the wall between two sections, from one edge of the window to the other. Its bricks are
+ * empty, and a few of them light up in turn.
+ */
+.home-rows {
+  --brick-rest: var(--color-site-ascii);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.125rem;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5rem;
+  color: var(--color-site-ascii);
+  user-select: none;
+}
+
+.home-rows > div {
+  display: flex;
+  justify-content: center;
+  gap: 1ch;
+}
+
+.home-rows span {
+  flex: none;
+}
+
+.home-rows [data-lit] {
+  animation: home-brick-lit 16s steps(1) var(--lit-delay, 0s) infinite;
+}
+
+.home-note {
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  color: var(--color-fd-muted-foreground);
+}
+
+.home-note a {
+  color: var(--color-fd-foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--color-fd-border);
+  text-underline-offset: 4px;
+}
+
+.home-note a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* The mark of a point is a small brick of the wall. */
+.home-sections li {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.home-sections li::before {
+  content: '[=]' / '';
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-site-accent);
+}
+
+@media (min-width: 1024px) {
+  .home-sections {
+    gap: 10rem;
+    padding-block: 8rem 10rem;
+  }
+
+  .home-sections section {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4rem;
+  }
+
+  .home-sections section:nth-of-type(even) {
+    flex-direction: row-reverse;
+  }
+
+  .home-sections section > :first-child {
+    flex: 0 1 29rem;
+  }
+
+  /* The figures have one height, the one of the longest text: a text and its figure weigh the same. */
+  .home-sections section .home-figure {
+    flex: 0 1 38rem;
+    height: 25.5rem;
+  }
+}
+
+/*
+ * The figures (src/components/home-figure.astro). They are flat, in hairlines and the colors of
+ * the page. The accent color marks what the sentence is about.
+ */
+.home-figure {
+  display: grid;
+  min-width: 0;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: var(--color-fd-muted-foreground);
+}
+
+.home-figure i {
+  font-style: normal;
+}
+
+.home-window {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 14px;
+  background: var(--color-fd-card);
+}
+
+.home-window-bar {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--color-fd-border);
+  padding: 0.625rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+/* The three dots, drawn as one dot and its two shadows. */
+.home-window-bar::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: 2.25rem;
+  border-radius: 50%;
+  background: var(--color-site-dot);
+  box-shadow:
+    12px 0 var(--color-site-dot),
+    24px 0 var(--color-site-dot);
+}
+
+/*
+ * The stack: NitroUI is the base. On it, at the same level, the components of the kit in their
+ * group, and the code of the app in another.
+ */
+.home-stack {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  grid-template-columns: 3fr 2fr;
+  gap: 0.5rem;
+}
+
+.home-stack b {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-fd-foreground);
+}
+
+.home-stack-group {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 0.875rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 14px;
+  padding: 0.875rem 0.5rem 0.5rem;
+  background: var(--color-fd-card);
+}
+
+.home-stack-group[data-kit] {
+  border-color: var(--color-site-accent);
+}
+
+.home-stack-group[data-kit] b {
+  color: var(--color-site-accent);
+}
+
+.home-stack-group p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding-inline: 0.5rem;
+}
+
+.home-stack-group p span {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.home-stack-group > div {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.home-stack-group[data-kit] > div {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Two columns on a phone, with fewer components, so that both groups keep the same rows. */
+@media (max-width: 639px) {
+  .home-stack-group[data-kit] > div {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .home-stack-group[data-kit] .home-block:nth-child(n + 10):not(:last-child) {
+    display: none;
+  }
+}
+
+.home-block {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  border-radius: 8px;
+  background: var(--color-fd-accent);
+  color: var(--color-fd-foreground);
+}
+
+.home-stack-base {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-radius: 14px;
+  padding: 1.125rem 1rem;
+  background: var(--color-fd-accent);
+}
+
+/* The NitroUI wordmark. Its margins take back its empty edges: the bar keeps its height. */
+.home-stack-logo {
+  width: auto;
+  height: 2.25rem;
+  margin-block: -0.5rem;
+  margin-inline-end: auto;
+  color: var(--color-fd-foreground);
+}
+
+.home-stack-base span {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.home-stack-base span svg {
+  width: 1rem;
+}
+
+/*
+ * The theme: the tokens of the file. The colors are a row of squares; under it, the text variants
+ * are each written in their own style, beside the corners and the spacing scale.
+ */
+.home-tokens {
+  display: grid;
+  flex: 1;
+  align-content: space-between;
+  gap: 1.25rem 2rem;
+  padding: 1rem 1.25rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.home-tokens span {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.home-tokens-colors {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.home-tokens-colors i {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: var(--light);
+  box-shadow: inset 0 0 0 1px rgb(128 128 128 / 0.35);
+}
+
+.dark .home-tokens-colors i {
+  background: var(--dark);
+}
+
+.home-tokens-fonts p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.home-tokens-fonts i {
+  font-family: var(--font-sans);
+  letter-spacing: -0.02em;
+  color: var(--color-fd-foreground);
+}
+
+.home-tokens-shapes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
+}
+
+.home-tokens-radii {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.home-tokens-radii i {
+  aspect-ratio: 1;
+  border: 1.5px solid var(--color-fd-foreground);
+}
+
+.home-tokens-spacings {
+  display: flex;
+  justify-content: space-between;
+  height: 2rem;
+}
+
+.home-tokens-spacings i {
+  border-radius: 1px;
+  background: var(--color-fd-foreground);
+}
+
+@media (min-width: 640px) {
+  .home-tokens {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-tokens > [data-wide] {
+    grid-column: 1 / -1;
+  }
+
+  .home-tokens-shapes {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: space-between;
+  }
+}
+
+/*
+ * The registry: the items of a repository, the command that adds one, and the apps that have
+ * them. A line goes down from the repository, through the command, and splits to the apps.
+ */
+.home-registry {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-registry .home-window {
+  flex: 1 0 auto;
+}
+
+.home-registry .home-window[data-source] {
+  border-color: var(--color-site-accent);
+}
+
+.home-registry-items {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.375rem;
+  padding: 0.5rem;
+}
+
+.home-registry > p {
+  display: grid;
+  justify-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-fd-foreground);
+}
+
+.home-registry > p::before,
+.home-registry > p::after {
+  content: '';
+  width: 1px;
+  height: 0.875rem;
+  background: var(--color-site-dot);
+}
+
+.home-registry > p span {
+  border: 1px solid var(--color-fd-border);
+  border-radius: 9px;
+  padding: 0.5rem 0.875rem;
+  background: var(--color-fd-card);
+}
+
+.home-registry > p i {
+  color: var(--color-site-accent);
+}
+
+/* From the middle of the first app to the middle of the last one, with a line to the second. */
+.home-registry-fork {
+  height: 0.875rem;
+  margin-inline: calc((100% - 1rem) / 6);
+  border: 1px solid var(--color-site-dot);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(var(--color-site-dot), var(--color-site-dot))
+    center / 1px 100% no-repeat;
+}
+
+.home-registry-apps {
+  display: grid;
+  flex: 1 0 auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.home-registry-apps > div {
+  display: grid;
+  grid-template-rows: auto 1fr 1fr;
+  gap: 0.375rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 14px;
+  padding: 0.75rem 0.5rem 0.5rem;
+  background: var(--color-fd-card);
+}
+
+.home-registry-apps b {
+  padding-inline: 0.375rem;
+  padding-bottom: 0.25rem;
+  font-weight: 500;
+  color: var(--color-fd-foreground);
+}
+
+.home-registry .home-block {
+  min-height: 2.25rem;
+}
+
+/* The terminal of the agent. Its height does not follow its lines: it scrolls to the last one. */
+.home-terminal {
+  overflow-y: auto;
+  height: 20rem;
+  padding: 1rem;
+  scrollbar-width: none;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+
+.home-terminal [data-line] {
+  min-height: 1lh;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* The next command is a line away from the output above. */
+.home-terminal [data-line='command']:not(:first-child) {
+  margin-top: 1lh;
+}
+
+.home-terminal :is([data-line='command'], [data-line='file']) {
+  color: var(--color-fd-foreground);
+}
+
+.home-terminal i {
+  color: var(--color-site-accent);
+}
+
+.home-terminal [data-caret]::after {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-inline-start: 1px;
+  background: var(--color-site-accent);
+  vertical-align: text-bottom;
+  animation: home-caret 1s steps(1) infinite;
+}
+
+@keyframes home-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Beside a text, the terminal takes the height of the figures. */
+@media (min-width: 1024px) {
+  .home-terminal {
+    flex: 1;
+    min-height: 0;
+  }
 }
 
 /* At the top of the page the header is transparent: no border and no blur either. */
@@ -502,6 +1283,16 @@ html:has(.home-hero) {
 
 @media (prefers-reduced-motion: reduce) {
   .home-action {
+    transition: none;
+  }
+
+  .home-wall-row,
+  .home-brick[data-lit],
+  .home-rows [data-lit] {
+    animation: none;
+  }
+
+  .home-brick-card {
     transition: none;
   }
 }

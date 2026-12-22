@@ -1,7 +1,11 @@
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import { DocsBody } from 'fumadocs-ui/layouts/notebook/page';
 import type { MDXComponents } from 'mdx/types';
-import { ComponentGrid } from '@/components/component-grid';
+import {
+  ComponentColumns,
+  ComponentSection,
+} from '@/components/component-columns';
+import { FileTree } from '@/components/file-tree';
 import { LayerPlanes } from '@/components/preview/layer-planes';
 import { PhonePreview } from '@/components/preview/phone-preview';
 import { TaskGrid } from '@/components/task-grid';
@@ -17,7 +21,9 @@ import {
 export function getMDXComponents(components?: MDXComponents) {
   return {
     ...defaultMdxComponents,
-    ComponentGrid,
+    ComponentColumns,
+    ComponentSection,
+    FileTree,
     TaskGrid,
     PhonePreview,
     LayerPlanes,
