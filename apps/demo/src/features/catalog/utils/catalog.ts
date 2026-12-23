@@ -48,6 +48,11 @@ export const catalog: readonly CatalogSection[] = [
         description: 'Tappable icon',
       },
       {
+        route: routes.FAB,
+        title: 'Fab',
+        description: 'Button that floats above the content',
+      },
+      {
         route: routes.CHIP,
         title: 'Chip',
         description: 'Tag, filter or selectable option',
@@ -98,6 +103,11 @@ export const catalog: readonly CatalogSection[] = [
         description: 'One option of a single choice',
       },
       {
+        route: routes.SELECT,
+        title: 'Select',
+        description: 'Field that opens a list of choices',
+      },
+      {
         route: routes.SLIDER,
         title: 'Slider',
         description: 'Number in a range, by dragging a thumb',
@@ -143,6 +153,11 @@ export const catalog: readonly CatalogSection[] = [
         route: routes.TABS,
         title: 'Tabs',
         description: 'Bar of tabs and the selected panel',
+      },
+      {
+        route: routes.ACCORDION,
+        title: 'Accordion',
+        description: 'Sections that open and close',
       },
     ],
   },

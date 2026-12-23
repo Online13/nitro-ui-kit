@@ -14,6 +14,7 @@ export const routes = {
   // Actions
   BUTTON: 'Button',
   ICON_BUTTON: 'IconButton',
+  FAB: 'Fab',
   CHIP: 'Chip',
   // Forms
   INPUT: 'Input',
@@ -24,6 +25,7 @@ export const routes = {
   SWITCH: 'Switch',
   CHECKBOX: 'Checkbox',
   RADIO: 'Radio',
+  SELECT: 'Select',
   SLIDER: 'Slider',
   // Display
   ICON: 'Icon',
@@ -35,6 +37,7 @@ export const routes = {
   SECTION_HEADER: 'SectionHeader',
   DIVIDER: 'Divider',
   TABS: 'Tabs',
+  ACCORDION: 'Accordion',
   // Feedback
   SKELETON: 'Skeleton',
   SPINNER: 'Spinner',

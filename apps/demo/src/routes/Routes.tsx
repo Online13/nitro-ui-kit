@@ -1,4 +1,5 @@
 import { createStackNavigator, NavigationContainer } from 'nitro-ui-navigation';
+import { AccordionScreen } from '../screens/AccordionScreen';
 import { AppBarScreen } from '../screens/AppBarScreen';
 import { AvatarScreen } from '../screens/AvatarScreen';
 import { BaseTextScreen } from '../screens/BaseTextScreen';
@@ -11,6 +12,7 @@ import { ChipScreen } from '../screens/ChipScreen';
 import { ContextMenuScreen } from '../screens/ContextMenuScreen';
 import { DialogScreen } from '../screens/DialogScreen';
 import { DividerScreen } from '../screens/DividerScreen';
+import { FabScreen } from '../screens/FabScreen';
 import { FieldScreen } from '../screens/FieldScreen';
 import { HomeScreen } from '../screens/HomeScreen';
 import { IconButtonScreen } from '../screens/IconButtonScreen';
@@ -23,6 +25,7 @@ import { PressableScreen } from '../screens/PressableScreen';
 import { RadioScreen } from '../screens/RadioScreen';
 import { SectionHeaderScreen } from '../screens/SectionHeaderScreen';
 import { SegmentedControlScreen } from '../screens/SegmentedControlScreen';
+import { SelectScreen } from '../screens/SelectScreen';
 import { SkeletonScreen } from '../screens/SkeletonScreen';
 import { SliderScreen } from '../screens/SliderScreen';
 import { SnackbarScreen } from '../screens/SnackbarScreen';
@@ -60,6 +63,7 @@ export function Routes() {
         {/* Actions */}
         <Stack.Screen name={routes.BUTTON} component={ButtonScreen} />
         <Stack.Screen name={routes.ICON_BUTTON} component={IconButtonScreen} />
+        <Stack.Screen name={routes.FAB} component={FabScreen} />
         <Stack.Screen name={routes.CHIP} component={ChipScreen} />
         {/* Forms */}
         <Stack.Screen name={routes.INPUT} component={InputScreen} />
@@ -73,6 +77,7 @@ export function Routes() {
         <Stack.Screen name={routes.SWITCH} component={SwitchScreen} />
         <Stack.Screen name={routes.CHECKBOX} component={CheckboxScreen} />
         <Stack.Screen name={routes.RADIO} component={RadioScreen} />
+        <Stack.Screen name={routes.SELECT} component={SelectScreen} />
         <Stack.Screen name={routes.SLIDER} component={SliderScreen} />
         {/* Display */}
         <Stack.Screen name={routes.ICON} component={IconScreen} />
@@ -87,6 +92,7 @@ export function Routes() {
         />
         <Stack.Screen name={routes.DIVIDER} component={DividerScreen} />
         <Stack.Screen name={routes.TABS} component={TabsScreen} />
+        <Stack.Screen name={routes.ACCORDION} component={AccordionScreen} />
         {/* Feedback */}
         <Stack.Screen name={routes.SKELETON} component={SkeletonScreen} />
         <Stack.Screen name={routes.SPINNER} component={SpinnerScreen} />

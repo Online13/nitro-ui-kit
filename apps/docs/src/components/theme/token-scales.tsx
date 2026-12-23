@@ -2,9 +2,14 @@ import type { CSSProperties, ReactNode } from 'react';
 import { asMarkdown } from 'fumadocs-core/server';
 import {
   cssFontWeight,
+  cssShadow,
   motion,
+  paletteColor,
   radius,
   radiusControl,
+  schemeBackground,
+  schemeSurface,
+  shadow,
   sizes,
   spacing,
   typography,
@@ -219,6 +224,61 @@ export function SizesScale() {
           <Label>avatar</Label>
           <Value>{sizes.avatar}</Value>
         </div>
+      </div>
+    </Frame>
+  );
+}
+
+/** The `shadow` of each scheme, under a white circle on a `surface` of the scheme. */
+export function ShadowPreview() {
+  const schemes = ['light', 'dark'] as const;
+  if (asMarkdown())
+    return markdownTable(
+      ['Key', 'Light', 'Dark'],
+      [
+        ...(['offsetX', 'offsetY', 'blurRadius'] as const).map((key) => [
+          `\`${key}\``,
+          String(shadow.light[key]),
+          String(shadow.dark[key]),
+        ]),
+        [
+          '`color`',
+          ...schemes.map(
+            (scheme) =>
+              `\`${shadow[scheme].color}\` (\`${paletteColor(shadow[scheme].color)}\`)`,
+          ),
+        ],
+      ],
+    );
+
+  return (
+    <Frame>
+      <div className="grid sm:grid-cols-2">
+        {schemes.map((scheme) => (
+          <div key={scheme}>
+            <div
+              className="flex justify-center p-10"
+              style={{ background: schemeBackground[scheme] }}
+            >
+              <div
+                className="flex items-center justify-center rounded-2xl p-10"
+                style={{ background: schemeSurface[scheme] }}
+              >
+                <div
+                  className="size-14 rounded-full bg-white"
+                  style={{ boxShadow: cssShadow(shadow[scheme]) }}
+                />
+              </div>
+            </div>
+            <div className="flex flex-col gap-1 p-4">
+              <Label>{scheme}</Label>
+              <Value>
+                offset {shadow[scheme].offsetX}, {shadow[scheme].offsetY} · blur{' '}
+                {shadow[scheme].blurRadius} · {shadow[scheme].color}
+              </Value>
+            </div>
+          </div>
+        ))}
       </div>
     </Frame>
   );

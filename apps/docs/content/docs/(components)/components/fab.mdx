@@ -1,0 +1,414 @@
+---
+title: Fab
+description: A button that floats above the content, for the main action of a screen. Round with an icon, or wider with a text.
+status: new
+---
+
+<PhonePreview frame="none">
+  <div className="kit-callouts">
+    <div className="kit-callouts-figure kit-fab-callouts" data-markers="sides">
+      <div className="kit-touch-area kit-fab-demo">
+        <span className="kit-fab" data-demo-press="1">
+          <span className="kit-icon" data-callout-part="2">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+            </svg>
+          </span>
+        </span>
+        <span
+          className="kit-fab"
+          data-demo-press="2"
+          data-callout-part="1"
+          data-callout-container="root"
+        >
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+            </svg>
+          </span>
+          <span data-callout-part="3">Add a book</span>
+        </span>
+        <span className="kit-touch" aria-hidden />
+      </div>
+      <span className="kit-callout" data-callout="1" data-side="start">
+        <span className="kit-callout-label">Fab</span>
+      </span>
+      <span className="kit-callout" data-callout="2" data-side="start">
+        <span className="kit-callout-label">FabIcon</span>
+      </span>
+      <span className="kit-callout" data-callout="3" data-side="end">
+        <span className="kit-callout-label">FabText</span>
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+`Fab` holds its parts: `FabIcon` and `FabText`. It lays them out in a row, in the order you write them, with a `spacing.sm` gap. With an icon alone, it is a circle of `sizes.hitTarget + spacing.md` (56). With a text, it is a pill of the same height, as wide as its content.
+
+It is placed with `position: 'absolute'`, at the bottom right of the view that contains it, `spacing.screen` (16) from the edges. Write it after the content, so it is above it: the content scrolls under the button, and the button stays in place.
+
+`color` picks the theme colors, as in `Button`: `primary`, `secondary`, `destructive` or `accent` for the background, and their `on` pair for the icon and the text.
+
+Under the button is the `shadow` of the theme. See [Shadow](/docs/foundations/shadow). NitroUI draws shadows on Android from API 31 (Android 12): on an earlier version, the button has no shadow.
+
+It is built on `Pressable`: while pressed, it scales to `motion.pressScale`, with its shadow. `disabled` sets the opacity to `opacity.disabled` (0.4) and stops press handling.
+
+## Installation
+
+```npm
+npx nitro-ui-kit add fab
+```
+
+Also copies: `button`, `icon`, `pressable`, `spinner`.
+
+`Fab` reads `theme.shadow`. A theme copied before this token existed doesn't have it: [add it](/docs/foundations/shadow#in-a-theme-you-already-have).
+
+## Usage
+
+```tsx
+import { Fab, FabIcon, FabText } from '../components/ui/fab';
+```
+
+```tsx
+<View layout={{ flex: 1 }}>
+  <BookList />
+  <Fab onPress={addBook}>
+    <FabIcon source={icons.plus} />
+  </Fab>
+</View>
+```
+
+`icons` holds one `IconSource` per icon, picked per platform. See [Icon](/docs/components/icon#usage).
+
+`FabIcon` and `FabText` throw an error outside a `Fab`.
+
+`Fab` does not read the safe area: give it the bottom inset in `offset`, which is added under the button.
+
+```tsx
+const insets = useSafeAreaInsets();
+
+<Fab onPress={addBook} offset={insets.bottom}>
+  <FabIcon source={icons.plus} />
+  <FabText>Add a book</FabText>
+</Fab>;
+```
+
+`layout` is merged into the button layout. A `left` in it takes the place of the default `right`, and a `top` the place of the default `bottom`. With both `left` and `right`, the button is as wide as the space between them.
+
+```tsx
+<Fab onPress={addBook} layout={{ left: spacing.screen }}>
+  <FabIcon source={icons.plus} />
+</Fab>
+```
+
+## Use cases
+
+### Main action of a list
+
+An icon alone, for an action the screen makes clear. Give the list a bottom padding as high as the button and its space, so the last row can scroll above it.
+
+<PhonePreview view="bottom">
+  <div className="kit-body" data-safe-area="bottom">
+    <div className="kit-item-group">
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img
+            className="kit-picture"
+            src="/covers/treasure-island.jpg"
+            alt=""
+          />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Treasure Island</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Robert Louis Stevenson
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">The Secret Garden</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Frances Hodgson Burnett
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">The Jungle Book</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Rudyard Kipling
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/covers/dracula.jpg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Dracula</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Bram Stoker
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/covers/tom-sawyer.jpg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Tom Sawyer</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Mark Twain
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span className="kit-fab" data-placed="safe-area">
+    <span className="kit-icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+      </svg>
+    </span>
+  </span>
+</PhonePreview>
+
+```tsx
+function Library({ books, onAdd }: { books: Book[]; onAdd: () => void }) {
+  const insets = useSafeAreaInsets();
+  // The height of the Fab, and its space from the edge and from the last row.
+  const fabSpace = sizes.hitTarget + spacing.md + spacing.screen * 2;
+  return (
+    <View layout={{ flex: 1 }}>
+      <ScrollView layout={{ flex: 1 }} contentInsetAdjustmentBehavior="never">
+        <ScrollViewContent
+          layout={{
+            paddingHorizontal: spacing.screen,
+            paddingBottom: insets.bottom + fabSpace,
+          }}
+        >
+          <ItemGroup>
+            {books.map((book) => (
+              <Item key={book.id}>
+                <ItemMedia variant="image">
+                  <Image
+                    image={book.cover}
+                    layout={{ width: '100%', height: '100%' }}
+                  />
+                </ItemMedia>
+                <ItemContent>
+                  <ItemTitle>{book.title}</ItemTitle>
+                  <ItemDescription>{book.author}</ItemDescription>
+                </ItemContent>
+              </Item>
+            ))}
+          </ItemGroup>
+        </ScrollViewContent>
+      </ScrollView>
+      <Fab onPress={onAdd} offset={insets.bottom}>
+        <FabIcon source={icons.plus} />
+      </Fab>
+    </View>
+  );
+}
+```
+
+### Icon and text
+
+`FabText` says what the button does, when the icon alone is not enough. It is one line: keep it to two or three words.
+
+<PhonePreview view="bottom">
+  <div className="kit-body" data-safe-area="bottom">
+    <span className="kit-type-heading">Reading lists</span>
+    <div className="kit-item-group">
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Summer reads</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            12 books
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Sea stories</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            8 books
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">For the children</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            15 books
+          </span>
+        </div>
+      </div>
+    </div>
+    <div className="kit-fab-room" />
+  </div>
+  <span className="kit-fab" data-placed="safe-area" data-color="accent">
+    <span className="kit-icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+      </svg>
+    </span>
+    <span>New list</span>
+  </span>
+</PhonePreview>
+
+```tsx
+<Fab color="accent" onPress={createList} offset={insets.bottom}>
+  <FabIcon source={icons.plus} />
+  <FabText>New list</FabText>
+</Fab>
+```
+
+### Above a tab bar
+
+`offset` also takes the height of a bar under the button. In a screen of `createBottomTabNavigator`, from `nitro-ui-navigation`, the bottom inset is enough: on iOS it holds the tab bar, and on Android the screen ends above the bar. For a bar of your own, drawn over the content, pass its height.
+
+<PhonePreview view="bottom">
+  <div className="kit-body">
+    <div className="kit-item-group">
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img
+            className="kit-picture"
+            src="/covers/treasure-island.jpg"
+            alt=""
+          />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Treasure Island</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Robert Louis Stevenson
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">The Secret Garden</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Frances Hodgson Burnett
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">The Jungle Book</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Rudyard Kipling
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/covers/dracula.jpg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Dracula</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Bram Stoker
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div className="kit-fab-room" data-tab-bar />
+  <div className="kit-snackbar-tab-bar">
+    <div className="kit-snackbar-tab" data-selected>
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-5.5-2.5 7.51-3.49L17.5 6.5 9.99 9.99 6.5 17.5zm5.5-6.6c.61 0 1.1.49 1.1 1.1s-.49 1.1-1.1 1.1-1.1-.49-1.1-1.1.49-1.1 1.1-1.1z" />
+        </svg>
+      </span>
+      <span>Discover</span>
+    </div>
+    <div className="kit-snackbar-tab">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+        </svg>
+      </span>
+      <span>Search</span>
+    </div>
+    <div className="kit-snackbar-tab">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z" />
+        </svg>
+      </span>
+      <span>Favorites</span>
+    </div>
+  </div>
+  <span className="kit-fab" data-placed="tab-bar">
+    <span className="kit-icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+      </svg>
+    </span>
+  </span>
+</PhonePreview>
+
+```tsx
+function DiscoverTab() {
+  const insets = useSafeAreaInsets(); // with the tab bar, on iOS
+  return (
+    <View layout={{ flex: 1 }}>
+      <BookList />
+      <Fab onPress={addBook} offset={insets.bottom}>
+        <FabIcon source={icons.plus} />
+      </Fab>
+    </View>
+  );
+}
+```
+
+## Props
+
+### Fab
+
+| Prop       | Type                                                    | Default     | Description                                                           |
+| ---------- | ------------------------------------------------------- | ----------- | --------------------------------------------------------------------- |
+| `children` | `ReactNode`                                             | Required    | `FabIcon` and `FabText`, in any order.                                |
+| `onPress`  | `() => void`                                            | Required    | Called after a press, once the press animation has ended.             |
+| `color`    | `'primary' \| 'secondary' \| 'destructive' \| 'accent'` | `'primary'` | Theme colors, as in `Button`.                                         |
+| `offset`   | `number`                                                | `0`         | Points added under the button, for the bottom safe area or a tab bar. |
+| `disabled` | `boolean`                                               | `false`     | Opacity `opacity.disabled`, and no press handling.                    |
+| `layout`   | `ViewProps['layout']`                                   | None        | Merged into the button layout, for example to place it on the left.   |
+
+### FabIcon
+
+| Prop     | Type         | Default  | Description                                        |
+| -------- | ------------ | -------- | -------------------------------------------------- |
+| `source` | `IconSource` | Required | The icon, `sizes.icon` (24), in the content color. |
+
+### FabText
+
+Takes the props of `ButtonText`: those of NitroUI `Text`, without `color`, `fontSize`, `fontWeight`, `lineHeight` and `font`, which come from the `Fab`. `numberOfLines` is 1 by default.
+
+| Prop       | Type     | Default  | Description |
+| ---------- | -------- | -------- | ----------- |
+| `children` | `string` | Required | The text.   |
+
+## Related
+
+- [Button](/docs/components/button)
+- [IconButton](/docs/components/icon-button)
+- [Icon](/docs/components/icon)
+- [Pressable](/docs/components/pressable)

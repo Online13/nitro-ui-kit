@@ -36,11 +36,24 @@ export interface ThemeColors {
   onDestructive: ColorValue;
 }
 
-export type Theme = ThemeColors;
+/** One shadow, as an entry of the NitroUI `boxShadow`. Lengths are in points. */
+export interface ShadowStyle {
+  offsetX: number;
+  offsetY: number;
+  blurRadius: number;
+  color: ColorValue;
+}
+
+/** What `useTheme()` returns: the colors, and the shadow, which changes with them. */
+export interface Theme extends ThemeColors {
+  /** Under a view that floats above the content: Fab. */
+  shadow: ShadowStyle;
+}
 
 /**
  * Base color palette: the only place where color values are written.
- * `white`, `black`, and one gray, one blue and one red scale. In each scale, a lower step is lighter.
+ * `white`, `black`, and one gray, one blue and one red scale, then `blackAlpha`, the transparent
+ * blacks of the shadows, by opacity in percent. In each scale, a lower step is lighter.
  * To use a new color, add it here first. The palette is not exported: components read the
  * semantic colors below through `useTheme()`, never the palette.
  */
@@ -67,10 +80,14 @@ const palette = {
     400: '#ff453a',
     500: '#ff3b30',
   },
+  blackAlpha: {
+    20: '#00000033',
+    50: '#00000080',
+  },
 } as const;
 
-/** Semantic colors, in one place: each key gets a palette entry for light and for dark. */
-export const light: ThemeColors = {
+/** Semantic colors and shadow, in one place: each color is a palette entry, for light and for dark. */
+export const light: Theme = {
   background: palette.white,
   surface: palette.gray[50],
   text: palette.black,
@@ -85,9 +102,15 @@ export const light: ThemeColors = {
   onAccent: palette.white,
   destructive: palette.red[500],
   onDestructive: palette.white,
+  shadow: {
+    offsetX: 0,
+    offsetY: 4,
+    blurRadius: 12,
+    color: palette.blackAlpha[20],
+  },
 };
 
-export const dark: ThemeColors = {
+export const dark: Theme = {
   background: palette.black,
   surface: palette.gray[900],
   text: palette.white,
@@ -102,6 +125,12 @@ export const dark: ThemeColors = {
   onAccent: palette.white,
   destructive: palette.red[400],
   onDestructive: palette.white,
+  shadow: {
+    offsetX: 0,
+    offsetY: 4,
+    blurRadius: 12,
+    color: palette.blackAlpha[50],
+  },
 };
 
 /**
@@ -177,7 +206,10 @@ export const sizes = {
 };
 
 export const opacity = {
-  /** Disabled controls: Button, IconButton, Checkbox, Radio, Switch, Slider, TabsTrigger. */
+  /**
+   * Disabled controls: Button, IconButton, Fab, Checkbox, Radio, Select, Switch, Slider, TabsTrigger,
+   * AccordionTrigger.
+   */
   disabled: 0.4,
 };
 

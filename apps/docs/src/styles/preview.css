@@ -5653,6 +5653,486 @@
   );
 }
 
+/* ---------- Accordion ---------- */
+
+/*
+ * `Accordion`: `kit-accordion` is a column of `kit-accordion-item`s, with a `sizes.hairline`
+ * `border` line between two of them. `data-open` on an item turns its chevron over and shows its
+ * `kit-accordion-content`, which has a `spacing.lg` space under it. `kit-accordion-trigger` is the
+ * header, a row at least `sizes.hitTarget` high with a `spacing.sm` vertical padding and a
+ * `spacing.md` gap; `data-disabled` dims it to `opacity.disabled`. `kit-accordion-title` is a
+ * `kit-type-body-strong` that fills the row.
+ *
+ * `kit-accordion-chevron` is a box of `sizes.icon`, and in it the bottom and right strokes
+ * (`spacing.xxs`) of a square of `spacing.sm`, rotated 45 degrees, with a `spacing.xs` bottom
+ * margin that moves them up to the center of the box.
+ */
+.kit-accordion {
+  display: flex;
+  flex-direction: column;
+}
+
+.kit-accordion-item + .kit-accordion-item {
+  border-top: var(--kit-size-hairline) solid var(--kit-color-border);
+}
+
+.kit-accordion-trigger {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: var(--kit-spacing-md);
+  min-height: var(--kit-size-hit-target);
+  padding: var(--kit-spacing-sm) 0;
+  transition: opacity calc(var(--kit-motion-press) * 1s) ease-out;
+}
+
+/* Built on Pressable: while pressed, it fades to `motion.pressOpacity` and does not scale. */
+.kit-accordion-trigger:not([data-disabled]):active {
+  opacity: var(--kit-motion-press-opacity);
+}
+
+.kit-accordion-trigger[data-disabled] {
+  opacity: var(--kit-opacity-disabled);
+}
+
+.kit-accordion-title {
+  flex: 1;
+  min-width: 0;
+  color: var(--kit-color-text);
+}
+
+.kit-accordion-chevron {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--kit-size-icon);
+  height: var(--kit-size-icon);
+}
+
+.kit-accordion-chevron::before {
+  content: '';
+  box-sizing: border-box;
+  width: var(--kit-spacing-sm);
+  height: var(--kit-spacing-sm);
+  margin-bottom: var(--kit-spacing-xs);
+  border-right: var(--kit-spacing-xxs) solid var(--kit-color-on-muted);
+  border-bottom: var(--kit-spacing-xxs) solid var(--kit-color-on-muted);
+  rotate: 45deg;
+}
+
+.kit-accordion-item[data-open] .kit-accordion-chevron {
+  rotate: 180deg;
+}
+
+.kit-accordion-content {
+  display: none;
+  padding-bottom: var(--kit-spacing-lg);
+}
+
+.kit-accordion-item[data-open] > .kit-accordion-content {
+  display: block;
+}
+
+/*
+ * Top preview of the Accordion page: three sections, 300 wide (less on a narrow preview), without
+ * `multiple`, the first one open. A `kit-touch` taps the second header, then the third, then the
+ * first. One section is always open, and each content is one line of `body` text, so the height
+ * of the component does not change, and the headers move between points known from the tokens.
+ *
+ * The loop lasts 6 seconds, with the timings of the Tabs demo. Each tap, as in the `Pressable` the
+ * header is built on: the indicator presses, the header fades to `motion.pressOpacity` in
+ * `motion.press` (0.15, 2.5% of the loop), the indicator releases 0.3 seconds after the press and
+ * the header fades back, and `onChange` runs `motion.press` after the release: the open section
+ * closes and the pressed one opens, at once. In seconds: the indicator fades in at the end of the
+ * first content (0.24 to 0.48), glides onto the second header (to 0.96), presses (0.96) and
+ * releases (1.26), and the second section opens (1.41). It glides to the third header (1.8 to
+ * 2.28), presses (2.28), releases (2.58), and the third section opens (2.73). It glides to the
+ * first header (3.12 to 3.72), presses (3.72), releases (4.02), and the first section opens again
+ * (4.17). It glides back into the first content and fades out (4.5 to 5.1).
+ */
+.kit-accordion-callouts {
+  --kit-accordion-demo-loop: 6s;
+  /* Height of an open content: a `body` line, and the space under it. */
+  --kit-accordion-demo-content: calc(
+    var(--kit-type-body-line) + var(--kit-spacing-lg)
+  );
+  /* From the top of a section to the top of the next one, both closed. */
+  --kit-accordion-demo-step: calc(
+    var(--kit-size-hit-target) + var(--kit-size-hairline)
+  );
+  /* The middle of the content of the first section, when it is open. */
+  --kit-accordion-demo-line: calc(
+    var(--kit-size-hit-target) + var(--kit-type-body-line) / 2
+  );
+}
+
+.kit-accordion-demo {
+  width: 300px;
+  max-width: 100%;
+}
+
+/* A closed content keeps its box, with no height: its height is what the loop changes. */
+.kit-accordion-demo .kit-accordion-content {
+  display: block;
+  box-sizing: border-box;
+  height: 0;
+  padding-bottom: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  visibility: hidden;
+}
+
+.kit-accordion-demo [data-open] > .kit-accordion-content {
+  height: var(--kit-accordion-demo-content);
+  visibility: visible;
+}
+
+.kit-accordion-demo [data-demo-section='1'] {
+  --kit-accordion-demo-open: kit-accordion-demo-open-1;
+  --kit-accordion-demo-turn: kit-accordion-demo-turn-1;
+  --kit-accordion-demo-press: kit-accordion-demo-press-1;
+}
+.kit-accordion-demo [data-demo-section='2'] {
+  --kit-accordion-demo-open: kit-accordion-demo-open-2;
+  --kit-accordion-demo-turn: kit-accordion-demo-turn-2;
+  --kit-accordion-demo-press: kit-accordion-demo-press-2;
+}
+.kit-accordion-demo [data-demo-section='3'] {
+  --kit-accordion-demo-open: kit-accordion-demo-open-3;
+  --kit-accordion-demo-turn: kit-accordion-demo-turn-3;
+  --kit-accordion-demo-press: kit-accordion-demo-press-3;
+}
+
+.kit-accordion-demo .kit-accordion-content {
+  animation: var(--kit-accordion-demo-open) var(--kit-accordion-demo-loop)
+    step-end infinite;
+}
+.kit-accordion-demo .kit-accordion-chevron {
+  animation: var(--kit-accordion-demo-turn) var(--kit-accordion-demo-loop)
+    step-end infinite;
+}
+.kit-accordion-demo .kit-accordion-trigger {
+  animation: var(--kit-accordion-demo-press) var(--kit-accordion-demo-loop)
+    infinite;
+}
+.kit-accordion-demo > .kit-touch {
+  animation:
+    kit-accordion-demo-touch var(--kit-accordion-demo-loop) infinite,
+    kit-accordion-demo-touch-press var(--kit-accordion-demo-loop) infinite;
+}
+
+/* The first section is open from the start to the first change, and from the last change. */
+@keyframes kit-accordion-demo-open-1 {
+  0% {
+    height: var(--kit-accordion-demo-content);
+    visibility: visible;
+  }
+  23.5% {
+    height: 0;
+    visibility: hidden;
+  }
+  69.5%,
+  100% {
+    height: var(--kit-accordion-demo-content);
+    visibility: visible;
+  }
+}
+
+@keyframes kit-accordion-demo-open-2 {
+  0% {
+    height: 0;
+    visibility: hidden;
+  }
+  23.5% {
+    height: var(--kit-accordion-demo-content);
+    visibility: visible;
+  }
+  45.5%,
+  100% {
+    height: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-accordion-demo-open-3 {
+  0% {
+    height: 0;
+    visibility: hidden;
+  }
+  45.5% {
+    height: var(--kit-accordion-demo-content);
+    visibility: visible;
+  }
+  69.5%,
+  100% {
+    height: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-accordion-demo-turn-1 {
+  0% {
+    rotate: 180deg;
+  }
+  23.5% {
+    rotate: 0deg;
+  }
+  69.5%,
+  100% {
+    rotate: 180deg;
+  }
+}
+
+@keyframes kit-accordion-demo-turn-2 {
+  0% {
+    rotate: 0deg;
+  }
+  23.5% {
+    rotate: 180deg;
+  }
+  45.5%,
+  100% {
+    rotate: 0deg;
+  }
+}
+
+@keyframes kit-accordion-demo-turn-3 {
+  0% {
+    rotate: 0deg;
+  }
+  45.5% {
+    rotate: 180deg;
+  }
+  69.5%,
+  100% {
+    rotate: 0deg;
+  }
+}
+
+/* The press of each header: 16% for the second, 38% for the third, 62% for the first. */
+@keyframes kit-accordion-demo-press-2 {
+  0%,
+  16% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  18.5%,
+  21% {
+    opacity: var(--kit-motion-press-opacity);
+    animation-timing-function: ease-out;
+  }
+  23.5%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-accordion-demo-press-3 {
+  0%,
+  38% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  40.5%,
+  43% {
+    opacity: var(--kit-motion-press-opacity);
+    animation-timing-function: ease-out;
+  }
+  45.5%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-accordion-demo-press-1 {
+  0%,
+  62% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  64.5%,
+  67% {
+    opacity: var(--kit-motion-press-opacity);
+    animation-timing-function: ease-out;
+  }
+  69.5%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/*
+ * The middle of the pressed headers: the second one under the open first section, then the third
+ * one under the open second section, then the first one. An open content above adds its height.
+ */
+@keyframes kit-accordion-demo-touch {
+  0%,
+  4% {
+    left: 86%;
+    top: var(--kit-accordion-demo-line);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  8% {
+    left: 86%;
+    top: var(--kit-accordion-demo-line);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  16%,
+  30% {
+    left: 72%;
+    top: calc(
+      var(--kit-accordion-demo-step) + var(--kit-accordion-demo-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  38%,
+  52% {
+    left: 72%;
+    top: calc(
+      var(--kit-accordion-demo-step) * 2 + var(--kit-accordion-demo-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  62%,
+  75% {
+    left: 72%;
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  85%,
+  100% {
+    left: 86%;
+    top: var(--kit-accordion-demo-line);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-accordion-demo-touch-press {
+  0%,
+  16% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  18.5%,
+  21% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  23.5%,
+  38% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  40.5%,
+  43% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  45.5%,
+  62% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  64.5%,
+  67% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  69.5%,
+  100% {
+    scale: 1;
+  }
+}
+
+/*
+ * Callouts of the top preview. The header of the first section does not move, so its parts are
+ * named on it. `Accordion` is named on the start edge of its dashed outline, level with its top.
+ * `AccordionTitle` ends a `spacing.xs` before its text, and `AccordionItem` on the start edge of
+ * the outline of the first section, near the bottom of its header. On the end side,
+ * `AccordionTrigger` is named on the end edge of the header, near its top, and
+ * `AccordionChevron` on the end of its strokes, at the middle of the header. `AccordionContent` has
+ * no outline at rest, as it would meet the one of its section: its callout ends a `spacing.xs`
+ * before its text, and follows the open section, with the step of `onChange`.
+ *
+ * The indicator moves between 72% and 86% of the width, past the end of the texts: its edge comes
+ * no nearer than 20 points to the end edge of the component, and the end lines stop within 4
+ * points of that edge. It crosses no line, no dot and no legend.
+ */
+.kit-accordion-callouts > [data-callout='1'] {
+  --kit-callout-x: calc(var(--kit-spacing-sm) * -1);
+  --kit-callout-y: 0px;
+}
+
+.kit-accordion-callouts > [data-callout='2'] {
+  --kit-callout-x: calc(var(--kit-spacing-xs) * -1);
+  --kit-callout-y: calc(var(--kit-size-hit-target) - var(--kit-spacing-xs));
+}
+
+.kit-accordion-callouts > [data-callout='3'] {
+  --kit-callout-x: 100%;
+  --kit-callout-y: var(--kit-spacing-xs);
+}
+
+.kit-accordion-callouts > [data-callout='4'] {
+  --kit-callout-x: calc(var(--kit-spacing-xs) * -1);
+  --kit-callout-y: calc(var(--kit-size-hit-target) / 2);
+}
+
+.kit-accordion-callouts > [data-callout='5'] {
+  --kit-callout-x: calc(100% - var(--kit-spacing-xs));
+  --kit-callout-y: calc(var(--kit-size-hit-target) / 2);
+}
+
+.kit-accordion-callouts > [data-callout='6'] {
+  --kit-callout-x: calc(var(--kit-spacing-xs) * -1);
+  --kit-callout-y: calc(
+    var(--kit-accordion-demo-line) + var(--kit-spacing-xxs)
+  );
+  animation: kit-accordion-demo-callout var(--kit-accordion-demo-loop) step-end
+    infinite;
+}
+
+@keyframes kit-accordion-demo-callout {
+  0% {
+    --kit-callout-y: calc(
+      var(--kit-accordion-demo-line) + var(--kit-spacing-xxs)
+    );
+  }
+  23.5% {
+    --kit-callout-y: calc(
+      var(--kit-accordion-demo-step) + var(--kit-accordion-demo-line)
+    );
+  }
+  45.5% {
+    --kit-callout-y: calc(
+      var(--kit-accordion-demo-step) * 2 + var(--kit-accordion-demo-line)
+    );
+  }
+  69.5%,
+  100% {
+    --kit-callout-y: calc(
+      var(--kit-accordion-demo-line) + var(--kit-spacing-xxs)
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-accordion-demo .kit-accordion-content,
+  .kit-accordion-demo .kit-accordion-chevron,
+  .kit-accordion-demo .kit-accordion-trigger,
+  .kit-accordion-callouts > [data-callout='6'] {
+    animation: none;
+  }
+}
+
 /* ---------- Dialog ---------- */
 
 /*
@@ -8443,5 +8923,600 @@
   .kit-bottom-sheet-callouts > .kit-callout,
   .kit-bottom-sheet-callouts > .kit-callout::after {
     animation: none;
+  }
+}
+
+/* ---------- Fab ---------- */
+
+/*
+ * `Fab`: `data-color` (`primary` by default, `secondary`, `destructive`, `accent`) and
+ * `data-disabled`. The icon is a `kit-icon`, the text a plain `span`, both in the content color.
+ * It is `sizes.hitTarget + spacing.md` (56) high, and at least as wide: a circle with an icon alone.
+ * `data-placed` puts it at the bottom right of the phone, `spacing.screen` from the edges, above an
+ * `offset`: `safe-area` (34), or `tab-bar` (83, the bar and the safe area under it).
+ */
+.kit-fab {
+  --kit-fab-main: var(--kit-color-primary);
+  --kit-fab-on: var(--kit-color-on-primary);
+  --kit-fab-size: calc(var(--kit-size-hit-target) + var(--kit-spacing-md));
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kit-spacing-sm);
+  min-width: var(--kit-fab-size);
+  height: var(--kit-fab-size);
+  padding: 0 var(--kit-spacing-lg);
+  /* `radius.full` of the height. */
+  border-radius: calc(var(--kit-fab-size) / 2);
+  background: var(--kit-fab-main);
+  box-shadow: var(--kit-shadow);
+  color: var(--kit-fab-on);
+  font-size: var(--kit-type-body-strong-size);
+  line-height: var(--kit-type-body-strong-line);
+  /* FabText is semibold, as ButtonText. */
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform calc(var(--kit-motion-press) * 1s) ease-out;
+}
+
+/* Built on Pressable: while pressed, it scales to `motion.pressScale` in `motion.press`. */
+.kit-fab:not([data-disabled]):active {
+  transform: scale(var(--kit-motion-press-scale));
+}
+
+.kit-fab[data-color='secondary'] {
+  --kit-fab-main: var(--kit-color-secondary);
+  --kit-fab-on: var(--kit-color-on-secondary);
+}
+.kit-fab[data-color='destructive'] {
+  --kit-fab-main: var(--kit-color-destructive);
+  --kit-fab-on: var(--kit-color-on-destructive);
+}
+.kit-fab[data-color='accent'] {
+  --kit-fab-main: var(--kit-color-accent);
+  --kit-fab-on: var(--kit-color-on-accent);
+}
+
+.kit-fab[data-disabled] {
+  opacity: var(--kit-opacity-disabled);
+}
+
+.kit-fab .kit-icon {
+  color: inherit;
+}
+
+.kit-fab[data-placed] {
+  position: absolute;
+  right: var(--kit-spacing-screen);
+  bottom: calc(var(--kit-spacing-screen) + 34px);
+}
+.kit-fab[data-placed='tab-bar'] {
+  bottom: calc(var(--kit-spacing-screen) + 83px);
+}
+
+/* The bottom padding of a content that ends above the button, or above the tab bar. */
+.kit-fab-room {
+  flex: none;
+  height: calc(var(--kit-size-hit-target) + var(--kit-spacing-xxl));
+}
+.kit-fab-room[data-tab-bar] {
+  height: 83px;
+}
+
+/*
+ * Top preview of the Fab page: a button with an icon alone, and under it one with a text, centered
+ * in a column. The box is as wide as the button with a text, so the centers of the buttons are at
+ * known points of the box, for the indicator. A `kit-touch` taps the first button
+ * (`data-demo-press="1"`), then the second one (`data-demo-press="2"`).
+ *
+ * The loop lasts 6.4 seconds, as the Button demo. In seconds: the indicator fades in right of the
+ * first button (0.32 to 0.64), glides onto it (to 1.22), presses (1.28), releases (1.6), stays,
+ * glides down onto the second one (2.56 to 3.94), presses (4), releases (4.32) and fades out on it
+ * (4.64 to 5.12). A press scales the button to `motion.pressScale` in `motion.press` (0.15,
+ * 2.34375% of the loop), ease-out, and back. The shadow scales with the button.
+ */
+.kit-fab-demo {
+  --kit-fab-demo-loop: 6.4s;
+  --kit-fab-demo-size: calc(var(--kit-size-hit-target) + var(--kit-spacing-md));
+  --kit-fab-demo-row-1: calc(var(--kit-fab-demo-size) / 2);
+  --kit-fab-demo-row-2: calc(
+    var(--kit-fab-demo-size) * 1.5 + var(--kit-spacing-xl)
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--kit-spacing-xl);
+}
+
+.kit-fab-demo > [data-demo-press='1'] {
+  animation: kit-fab-demo-press-1 var(--kit-fab-demo-loop) infinite;
+}
+.kit-fab-demo > [data-demo-press='2'] {
+  animation: kit-fab-demo-press-2 var(--kit-fab-demo-loop) infinite;
+}
+.kit-fab-demo > .kit-touch {
+  animation:
+    kit-fab-demo-touch var(--kit-fab-demo-loop) infinite,
+    kit-fab-demo-touch-press var(--kit-fab-demo-loop) infinite;
+}
+
+@keyframes kit-fab-demo-press-1 {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.34375%,
+  25% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  27.34375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-fab-demo-press-2 {
+  0%,
+  62.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  64.84375%,
+  67.5% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  69.84375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-fab-demo-touch {
+  0%,
+  5% {
+    left: calc(50% + var(--kit-fab-demo-size));
+    top: calc(var(--kit-fab-demo-row-1) + 12px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    left: calc(50% + var(--kit-fab-demo-size));
+    top: calc(var(--kit-fab-demo-row-1) + 12px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  19%,
+  40% {
+    left: 50%;
+    top: var(--kit-fab-demo-row-1);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  61.5%,
+  72.5% {
+    left: 50%;
+    top: var(--kit-fab-demo-row-2);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  80%,
+  100% {
+    left: calc(50% + 10px);
+    top: calc(var(--kit-fab-demo-row-2) + 14px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-fab-demo-touch-press {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.34375%,
+  25% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  27.34375%,
+  62.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  64.84375%,
+  67.5% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  69.84375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-fab-demo > [data-demo-press] {
+    animation: none;
+  }
+}
+
+/*
+ * Callouts of the top preview. The touch indicator comes from the right of the first button, at
+ * its height, and taps the middle of both: it crosses none of them. `FabIcon` is named in the first
+ * button, on the start side, and its line ends a `spacing.xs` before the icon. `Fab` is the
+ * button with a text, named on the start edge of its dashed outline, at the middle, where a pill is
+ * the widest. `FabText` is named on the end side, as the icon is before the text: its line ends a
+ * `spacing.xs` after the text, in the padding of the button.
+ */
+.kit-fab-callouts {
+  --kit-fab-callouts-size: calc(
+    var(--kit-size-hit-target) + var(--kit-spacing-md)
+  );
+}
+
+.kit-fab-callouts > .kit-callout {
+  --kit-callout-y: calc(
+    var(--kit-fab-callouts-size) * 1.5 + var(--kit-spacing-xl)
+  );
+}
+
+.kit-fab-callouts > [data-callout='1'] {
+  --kit-callout-x: calc(var(--kit-spacing-sm) * -1);
+}
+
+.kit-fab-callouts > [data-callout='2'] {
+  --kit-callout-x: calc(50% - var(--kit-size-icon) / 2 - var(--kit-spacing-xs));
+  --kit-callout-y: calc(var(--kit-fab-callouts-size) / 2);
+}
+
+.kit-fab-callouts > [data-callout='3'] {
+  --kit-callout-x: calc(100% - var(--kit-spacing-lg) + var(--kit-spacing-xs));
+}
+
+/* ---------- Select ---------- */
+
+/*
+ * `Select`: the field is the `kit-input-field` of a `kit-input`, with its `data-variant` and its
+ * `data-error`, and `data-disabled` for its opacity. `kit-select` goes on the `kit-input` too. In
+ * the field, a `kit-input-text` is `SelectValue`, and `kit-select-chevron` is `SelectChevron`.
+ *
+ * `SelectMenu` is a `kit-menu`, as wide as the field: in a screen, the root is also its
+ * `kit-menu-anchor`. `SelectSheet` is a `kit-bottom-sheet`, with its items in a `kit-select-sheet`
+ * under the handle. A `SelectItem` is a `kit-menu-item`, and `kit-select-check` is
+ * `SelectItemCheck`, drawn with `data-selected` only.
+ *
+ * The chevron and the check are the bottom and right strokes (`spacing.xxs`) of a box, rotated 45
+ * degrees in a 20 point square (`sizes.icon - spacing.xs`): `spacing.sm` wide and high for the
+ * chevron, `spacing.md / 2` wide and `spacing.md` high for the check. A `spacing.xs` bottom margin
+ * moves them up to the center.
+ */
+.kit-select > .kit-input-field[data-disabled] {
+  opacity: var(--kit-opacity-disabled);
+}
+
+.kit-select > .kit-menu {
+  width: auto;
+}
+
+.kit-select.kit-menu-anchor > .kit-menu {
+  right: 0;
+}
+
+.kit-select-sheet {
+  padding: 0 calc(var(--kit-spacing-screen) - var(--kit-spacing-md))
+    var(--kit-spacing-sm);
+}
+
+.kit-select-chevron,
+.kit-select-check {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--kit-size-icon) - var(--kit-spacing-xs));
+  height: calc(var(--kit-size-icon) - var(--kit-spacing-xs));
+}
+
+.kit-select-chevron::before,
+.kit-select-check::before {
+  content: '';
+  box-sizing: border-box;
+  width: var(--kit-spacing-sm);
+  height: var(--kit-spacing-sm);
+  margin-bottom: var(--kit-spacing-xs);
+  border: solid var(--kit-color-on-muted);
+  border-width: 0 var(--kit-spacing-xxs) var(--kit-spacing-xxs) 0;
+  rotate: 45deg;
+}
+
+.kit-select-check::before {
+  width: calc(var(--kit-spacing-md) / 2);
+  height: var(--kit-spacing-md);
+  border-color: var(--kit-color-primary);
+  opacity: 0;
+}
+
+.kit-select-check[data-selected]::before {
+  opacity: 1;
+}
+
+/*
+ * Top preview of the Select page: a field 280 wide, and its menu of three items, `spacing.xs` under
+ * it. The menu is open when the loop starts, with the first item chosen. A `kit-touch` taps the
+ * second item: the menu closes and the field shows the new value. It taps the field, which opens the
+ * menu again. Then the same with the first item, so the loop ends as it started.
+ *
+ * The loop is two rounds of 6.4 seconds, with the timings of the Menu page. In seconds, from the
+ * start of a round: the indicator fades in on the third item, which it does not press (0.32 to
+ * 0.64), glides onto the item (to 1.22), presses (1.28) and releases (1.6). The item has a `muted`
+ * background from press-in to release. `onPress` of the `Pressable` runs `motion.press` after the
+ * release (1.75): the value and the check change at once, and the menu fades out in `motion.press`.
+ * The indicator glides onto the field (2.11 to 2.82), presses (2.88) and releases (3.2), and the menu
+ * fades in, from 3.35 to 3.5. The indicator glides back to the third item (3.71 to 4.22) and fades
+ * out (4.61 to 4.99). The field and the menu run on the keyframes of the Menu page, once per round.
+ */
+.kit-select-demo {
+  --kit-select-demo-round: 6.4s;
+  --kit-select-demo-loop: calc(var(--kit-select-demo-round) * 2);
+  --kit-select-demo-field: calc(
+    var(--kit-size-hit-target) + var(--kit-spacing-xs)
+  );
+  /* The top of the first item. */
+  --kit-select-demo-items: calc(
+    var(--kit-select-demo-field) + var(--kit-spacing-xs) * 2 +
+      var(--kit-size-hairline)
+  );
+  width: 280px;
+  max-width: 100%;
+}
+
+/* The two values, one over the other. */
+.kit-select-demo-value {
+  display: grid;
+  flex: 1;
+}
+
+.kit-select-demo-value > span {
+  grid-area: 1 / 1;
+}
+
+.kit-select-demo-value > :last-child {
+  opacity: 0;
+}
+
+.kit-select-demo .kit-menu-item:first-child > .kit-select-check::before {
+  opacity: 1;
+}
+
+.kit-select-demo > .kit-input-field {
+  animation: kit-menu-demo-trigger var(--kit-select-demo-round) infinite;
+}
+.kit-select-demo > .kit-menu {
+  animation: kit-menu-demo-panel var(--kit-select-demo-round) infinite;
+}
+.kit-select-demo .kit-menu-item:nth-child(1) {
+  animation: kit-select-demo-item var(--kit-select-demo-loop) step-end infinite;
+  animation-delay: calc(var(--kit-select-demo-round) * -1);
+}
+.kit-select-demo .kit-menu-item:nth-child(2) {
+  animation: kit-select-demo-item var(--kit-select-demo-loop) step-end infinite;
+}
+.kit-select-demo-value > :first-child,
+.kit-select-demo .kit-menu-item:nth-child(1) > .kit-select-check::before {
+  animation: kit-select-demo-first var(--kit-select-demo-loop) step-end infinite;
+}
+.kit-select-demo-value > :last-child,
+.kit-select-demo .kit-menu-item:nth-child(2) > .kit-select-check::before {
+  animation: kit-select-demo-second var(--kit-select-demo-loop) step-end
+    infinite;
+}
+.kit-select-demo > .kit-touch {
+  left: 50%;
+  animation:
+    kit-select-demo-touch var(--kit-select-demo-loop) infinite,
+    kit-menu-demo-touch-press var(--kit-select-demo-round) infinite;
+}
+
+/* The press on the item of the first round. The other item is one round later. */
+@keyframes kit-select-demo-item {
+  0% {
+    background-color: transparent;
+  }
+  10% {
+    background-color: var(--kit-color-muted);
+  }
+  12.5%,
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes kit-select-demo-first {
+  0% {
+    opacity: 1;
+  }
+  13.671875% {
+    opacity: 0;
+  }
+  63.671875%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-select-demo-second {
+  0% {
+    opacity: 0;
+  }
+  13.671875% {
+    opacity: 1;
+  }
+  63.671875%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-select-demo-touch {
+  0%,
+  2.5%,
+  39%,
+  52.5%,
+  89%,
+  100% {
+    top: calc(var(--kit-select-demo-items) + var(--kit-size-hit-target) * 2.5);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  5%,
+  55% {
+    top: calc(var(--kit-select-demo-items) + var(--kit-size-hit-target) * 2.5);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  9.5%,
+  16.5% {
+    top: calc(var(--kit-select-demo-items) + var(--kit-size-hit-target) * 1.5);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  59.5%,
+  66.5% {
+    top: calc(var(--kit-select-demo-items) + var(--kit-size-hit-target) * 0.5);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  22%,
+  29%,
+  72%,
+  79% {
+    top: calc(var(--kit-select-demo-field) / 2);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  33%,
+  36%,
+  83%,
+  86% {
+    top: calc(var(--kit-select-demo-items) + var(--kit-size-hit-target) * 2.5);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+}
+
+/*
+ * Callouts of the top preview. On the start side: `Select` on the start edge of its dashed outline,
+ * `SelectValue` in the start padding of the field, `SelectMenu` on the start edge of the panel, above
+ * the line of `SelectItem`, which ends in the padding of the first item, and `SelectItemText` before
+ * the text of the second one. On the end side: `SelectTrigger` on the end edge of the field, near its
+ * top, `SelectChevron` on the end of the chevron, and `SelectItemCheck` on the end of the check: it
+ * goes from the first item to the second one and back, with the choice, while the menu is closed. The
+ * points are read from the box, as the points of the indicator. The callouts of the panel fade with
+ * it.
+ *
+ * The indicator only moves up and down the middle of the component, which it never leaves. The lines
+ * end in the paddings of the field and of the items, on both sides. So it crosses no line, no dot and
+ * no legend.
+ */
+.kit-select-callouts {
+  --kit-select-callouts-field: calc(
+    var(--kit-size-hit-target) + var(--kit-spacing-xs)
+  );
+  --kit-select-callouts-items: calc(
+    var(--kit-select-callouts-field) + var(--kit-spacing-xs) * 2 +
+      var(--kit-size-hairline)
+  );
+  /* The middle of the first two items. */
+  --kit-select-callouts-first: calc(
+    var(--kit-select-callouts-items) + var(--kit-size-hit-target) / 2
+  );
+  --kit-select-callouts-second: calc(
+    var(--kit-select-callouts-items) + var(--kit-size-hit-target) * 1.5
+  );
+}
+
+.kit-select-callouts > [data-callout='1'] {
+  --kit-callout-x: calc(var(--kit-spacing-sm) * -1);
+  --kit-callout-y: 0px;
+}
+
+.kit-select-callouts > [data-callout='2'] {
+  --kit-callout-x: calc(100% - var(--kit-size-hairline) / 2);
+  --kit-callout-y: calc(
+    var(--kit-select-callouts-field) / 2 - var(--kit-spacing-lg)
+  );
+}
+
+.kit-select-callouts > [data-callout='3'] {
+  --kit-callout-x: calc(var(--kit-spacing-md) / 2);
+  --kit-callout-y: calc(var(--kit-select-callouts-field) / 2);
+}
+
+.kit-select-callouts > [data-callout='4'] {
+  --kit-callout-x: calc(100% - var(--kit-spacing-md));
+  --kit-callout-y: calc(var(--kit-select-callouts-field) / 2);
+}
+
+.kit-select-callouts > [data-callout='5'] {
+  --kit-callout-x: 0px;
+  --kit-callout-y: calc(
+    var(--kit-select-callouts-items) + var(--kit-spacing-xs)
+  );
+}
+
+.kit-select-callouts > [data-callout='6'] {
+  --kit-callout-x: calc(var(--kit-spacing-xs) + var(--kit-spacing-md) / 2);
+  --kit-callout-y: var(--kit-select-callouts-first);
+}
+
+.kit-select-callouts > [data-callout='7'] {
+  --kit-callout-x: calc(var(--kit-spacing-md) + var(--kit-size-hairline));
+  --kit-callout-y: var(--kit-select-callouts-second);
+}
+
+.kit-select-callouts > [data-callout='8'] {
+  --kit-callout-x: calc(
+    100% - var(--kit-spacing-lg) - var(--kit-size-hairline)
+  );
+  --kit-callout-y: var(--kit-select-callouts-first);
+}
+
+.kit-select-callouts
+  > :is([data-callout='5'], [data-callout='6'], [data-callout='7']) {
+  animation: kit-menu-callouts-panel 6.4s infinite;
+}
+
+.kit-select-callouts > [data-callout='8'] {
+  animation:
+    kit-menu-callouts-panel 6.4s infinite,
+    kit-select-callouts-check 12.8s step-end infinite;
+}
+
+/* At 2.2 seconds of each round, once the menu is closed. */
+@keyframes kit-select-callouts-check {
+  0% {
+    --kit-callout-y: var(--kit-select-callouts-first);
+  }
+  17.1875% {
+    --kit-callout-y: var(--kit-select-callouts-second);
+  }
+  67.1875%,
+  100% {
+    --kit-callout-y: var(--kit-select-callouts-first);
+  }
+}
+
+/* Reduced motion: the menu stays open, with the first item chosen. */
+@media (prefers-reduced-motion: reduce) {
+  .kit-select-demo > *,
+  .kit-select-demo .kit-menu-item,
+  .kit-select-demo-value > span,
+  .kit-select-demo .kit-select-check::before,
+  .kit-select-callouts > .kit-callout {
+    animation: none !important;
   }
 }

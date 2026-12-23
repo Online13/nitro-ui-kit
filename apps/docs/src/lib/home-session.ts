@@ -13,11 +13,11 @@ export const session: { command: string; output: string }[] = [
 │
 ◇  https://nitro-ui-kit.dev/r, the registry of the config
 │  Installed: theme, pressable, icon, button, spinner
-│  Not installed: base-text, title, text, icon-button, chip, chip-group,
-│    item, input, textarea, app-bar, skeleton, section-header, card,
-│    state-view, avatar, segmented-control, field, switch, checkbox, radio,
-│    divider, slider, tabs, use-messages, toast, snackbar, dialog, menu,
-│    context-menu, bottom-sheet
+│  Not installed: base-text, title, text, icon-button, fab, chip,
+│    chip-group, item, input, textarea, app-bar, skeleton, section-header,
+│    card, state-view, avatar, segmented-control, field, switch, checkbox,
+│    radio, divider, slider, select, tabs, accordion, use-messages, toast,
+│    snackbar, dialog, menu, context-menu, bottom-sheet
 │
 └  Add an item with nitro-ui-kit add <item>.`,
   },

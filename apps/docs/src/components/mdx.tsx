@@ -12,6 +12,7 @@ import { TaskGrid } from '@/components/task-grid';
 import { ColorTokens, PaletteGrid } from '@/components/theme/color-tokens';
 import {
   MotionPreview,
+  ShadowPreview,
   RadiusScale,
   SizesScale,
   SpacingScale,
@@ -34,6 +35,7 @@ export function getMDXComponents(components?: MDXComponents) {
     RadiusScale,
     SizesScale,
     MotionPreview,
+    ShadowPreview,
     ...components,
   } satisfies MDXComponents;
 }
