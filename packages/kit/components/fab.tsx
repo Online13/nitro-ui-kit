@@ -116,7 +116,7 @@ export function FabIcon({ source }: FabIconProps) {
   return <Icon source={source} color={useFab('FabIcon')} />;
 }
 
-/** Text of a Fab: `bodyStrong` size, semibold as in `Button`, in the content color. */
+/** Text of a Fab: `bodyStrong` font and size, semibold as in `Button`, in the content color. */
 export function FabText(props: FabTextProps) {
   const content = useFab('FabText');
   const style = typography.bodyStrong;
@@ -124,6 +124,7 @@ export function FabText(props: FabTextProps) {
     <NativeText
       numberOfLines={1}
       {...props}
+      font={style.font}
       fontSize={style.fontSize}
       lineHeight={style.lineHeight}
       fontWeight="semibold"

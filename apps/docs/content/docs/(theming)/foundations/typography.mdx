@@ -86,7 +86,7 @@ export const typography: Record<TypographyVariant, TypographyStyle> = {
 
 Then rebuild the app: the build puts the fonts in it.
 
-- **A file is one weight.** With a `font`, `fontWeight` and the `weight` prop of `BaseText`, `Text` and `Title` have no effect. Choose the weight with the variant, and give `bodyStrong` a bold file: the labels of `Button` use it too.
+- **A file is one weight.** With a `font`, `fontWeight` and the `weight` prop of `BaseText`, `Text` and `Title` have no effect. Choose the weight with the variant, and give `bodyStrong` a bold file: the labels of `Button` and `Fab` use it too.
 - **The text typed in an `Input` or a `Textarea`, and its placeholder, stay in the system font.** NitroUI `TextInput` has no font prop.
 - **If your `theme.ts` has no `font` in `TypographyStyle`**, it is older than this key. Add `font?: FontAsset`, with the `FontAsset` type of `nitro-ui-renderer`, before you update `BaseText` or `Button`.
 
