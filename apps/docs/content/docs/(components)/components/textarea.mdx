@@ -71,7 +71,7 @@ The field starts at `minRows` lines (3 by default) and grows with its text. With
 <Textarea minRows={4} maxRows={4} value={note} onChangeText={setNote} />
 ```
 
-A line is about 20 points high: NitroUI `TextInput` has no font prop, so the field text is the platform default at 17 points, and the height of a number of lines is a constant of the component, one for iOS and one for Android. On Android the text follows the system font size and the constant does not: with a larger system font, a field of 3 lines shows fewer.
+A line is about 20 points high: NitroUI `TextInput` has no font prop, so the field text is the platform default at 17 points, also with [a font in the theme](/docs/foundations/typography#use-your-own-font), and the height of a number of lines is a constant of the component, one for iOS and one for Android. On Android the text follows the system font size and the constant does not: with a larger system font, a field of 3 lines shows fewer.
 
 The field has `spacing.md` of padding on every side, inside the native field: the text scrolls under it. The text and placeholder colors are the platform defaults.
 
