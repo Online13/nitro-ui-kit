@@ -27,6 +27,7 @@ export * from './components/radio';
 export * from './components/spinner';
 export * from './components/divider';
 export * from './components/slider';
+export * from './components/select';
 export * from './components/textarea';
 export * from './components/tabs';
 export * from './hooks/use-messages';
