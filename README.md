@@ -54,7 +54,7 @@ import { Button, ButtonText } from '../components/ui/button';
 | Actions    | `pressable`, `button`, `icon-button`, `fab`, `chip`, `chip-group`, `segmented-control`               |
 | Content    | `card`, `item`, `avatar`, `icon`, `section-header`, `divider`, `accordion`                           |
 | Navigation | `app-bar`, `tabs`                                                                                    |
-| Forms      | `input`, `textarea`, `field`, `switch`, `checkbox`, `radio`, `slider`                                |
+| Forms      | `input`, `textarea`, `field`, `switch`, `checkbox`, `radio`, `select`, `slider`                      |
 | Feedback   | `skeleton`, `spinner`, `state-view`, `toast`, `snackbar`                                             |
 | Overlays   | `menu`, `context-menu`, `dialog`, `bottom-sheet`                                                     |
 | Theme      | `theme`: colors and shadow in light and dark, typography, spacing, radius, sizes, opacity and motion |

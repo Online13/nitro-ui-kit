@@ -394,6 +394,20 @@
       "registryDependencies": []
     },
     {
+      "name": "select",
+      "type": "component",
+      "title": "Select",
+      "description": "A field that opens a list of choices, in a menu or in a bottom sheet, built from parts.",
+      "files": [
+        {
+          "path": "components/select.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": ["nitro-ui-layer@0.7.1"],
+      "registryDependencies": ["bottom-sheet", "menu", "pressable", "text"]
+    },
+    {
       "name": "tabs",
       "type": "component",
       "title": "Tabs",

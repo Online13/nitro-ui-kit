@@ -103,6 +103,11 @@ export const catalog: readonly CatalogSection[] = [
         description: 'One option of a single choice',
       },
       {
+        route: routes.SELECT,
+        title: 'Select',
+        description: 'Field that opens a list of choices',
+      },
+      {
         route: routes.SLIDER,
         title: 'Slider',
         description: 'Number in a range, by dragging a thumb',

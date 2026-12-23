@@ -9176,3 +9176,347 @@
 .kit-fab-callouts > [data-callout='3'] {
   --kit-callout-x: calc(100% - var(--kit-spacing-lg) + var(--kit-spacing-xs));
 }
+
+/* ---------- Select ---------- */
+
+/*
+ * `Select`: the field is the `kit-input-field` of a `kit-input`, with its `data-variant` and its
+ * `data-error`, and `data-disabled` for its opacity. `kit-select` goes on the `kit-input` too. In
+ * the field, a `kit-input-text` is `SelectValue`, and `kit-select-chevron` is `SelectChevron`.
+ *
+ * `SelectMenu` is a `kit-menu`, as wide as the field: in a screen, the root is also its
+ * `kit-menu-anchor`. `SelectSheet` is a `kit-bottom-sheet`, with its items in a `kit-select-sheet`
+ * under the handle. A `SelectItem` is a `kit-menu-item`, and `kit-select-check` is
+ * `SelectItemCheck`, drawn with `data-selected` only.
+ *
+ * The chevron and the check are the bottom and right strokes (`spacing.xxs`) of a box, rotated 45
+ * degrees in a 20 point square (`sizes.icon - spacing.xs`): `spacing.sm` wide and high for the
+ * chevron, `spacing.md / 2` wide and `spacing.md` high for the check. A `spacing.xs` bottom margin
+ * moves them up to the center.
+ */
+.kit-select > .kit-input-field[data-disabled] {
+  opacity: var(--kit-opacity-disabled);
+}
+
+.kit-select > .kit-menu {
+  width: auto;
+}
+
+.kit-select.kit-menu-anchor > .kit-menu {
+  right: 0;
+}
+
+.kit-select-sheet {
+  padding: 0 calc(var(--kit-spacing-screen) - var(--kit-spacing-md))
+    var(--kit-spacing-sm);
+}
+
+.kit-select-chevron,
+.kit-select-check {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--kit-size-icon) - var(--kit-spacing-xs));
+  height: calc(var(--kit-size-icon) - var(--kit-spacing-xs));
+}
+
+.kit-select-chevron::before,
+.kit-select-check::before {
+  content: '';
+  box-sizing: border-box;
+  width: var(--kit-spacing-sm);
+  height: var(--kit-spacing-sm);
+  margin-bottom: var(--kit-spacing-xs);
+  border: solid var(--kit-color-on-muted);
+  border-width: 0 var(--kit-spacing-xxs) var(--kit-spacing-xxs) 0;
+  rotate: 45deg;
+}
+
+.kit-select-check::before {
+  width: calc(var(--kit-spacing-md) / 2);
+  height: var(--kit-spacing-md);
+  border-color: var(--kit-color-primary);
+  opacity: 0;
+}
+
+.kit-select-check[data-selected]::before {
+  opacity: 1;
+}
+
+/*
+ * Top preview of the Select page: a field 280 wide, and its menu of three items, `spacing.xs` under
+ * it. The menu is open when the loop starts, with the first item chosen. A `kit-touch` taps the
+ * second item: the menu closes and the field shows the new value. It taps the field, which opens the
+ * menu again. Then the same with the first item, so the loop ends as it started.
+ *
+ * The loop is two rounds of 6.4 seconds, with the timings of the Menu page. In seconds, from the
+ * start of a round: the indicator fades in on the third item, which it does not press (0.32 to
+ * 0.64), glides onto the item (to 1.22), presses (1.28) and releases (1.6). The item has a `muted`
+ * background from press-in to release. `onPress` of the `Pressable` runs `motion.press` after the
+ * release (1.75): the value and the check change at once, and the menu fades out in `motion.press`.
+ * The indicator glides onto the field (2.11 to 2.82), presses (2.88) and releases (3.2), and the menu
+ * fades in, from 3.35 to 3.5. The indicator glides back to the third item (3.71 to 4.22) and fades
+ * out (4.61 to 4.99). The field and the menu run on the keyframes of the Menu page, once per round.
+ */
+.kit-select-demo {
+  --kit-select-demo-round: 6.4s;
+  --kit-select-demo-loop: calc(var(--kit-select-demo-round) * 2);
+  --kit-select-demo-field: calc(
+    var(--kit-size-hit-target) + var(--kit-spacing-xs)
+  );
+  /* The top of the first item. */
+  --kit-select-demo-items: calc(
+    var(--kit-select-demo-field) + var(--kit-spacing-xs) * 2 +
+      var(--kit-size-hairline)
+  );
+  width: 280px;
+  max-width: 100%;
+}
+
+/* The two values, one over the other. */
+.kit-select-demo-value {
+  display: grid;
+  flex: 1;
+}
+
+.kit-select-demo-value > span {
+  grid-area: 1 / 1;
+}
+
+.kit-select-demo-value > :last-child {
+  opacity: 0;
+}
+
+.kit-select-demo .kit-menu-item:first-child > .kit-select-check::before {
+  opacity: 1;
+}
+
+.kit-select-demo > .kit-input-field {
+  animation: kit-menu-demo-trigger var(--kit-select-demo-round) infinite;
+}
+.kit-select-demo > .kit-menu {
+  animation: kit-menu-demo-panel var(--kit-select-demo-round) infinite;
+}
+.kit-select-demo .kit-menu-item:nth-child(1) {
+  animation: kit-select-demo-item var(--kit-select-demo-loop) step-end infinite;
+  animation-delay: calc(var(--kit-select-demo-round) * -1);
+}
+.kit-select-demo .kit-menu-item:nth-child(2) {
+  animation: kit-select-demo-item var(--kit-select-demo-loop) step-end infinite;
+}
+.kit-select-demo-value > :first-child,
+.kit-select-demo .kit-menu-item:nth-child(1) > .kit-select-check::before {
+  animation: kit-select-demo-first var(--kit-select-demo-loop) step-end infinite;
+}
+.kit-select-demo-value > :last-child,
+.kit-select-demo .kit-menu-item:nth-child(2) > .kit-select-check::before {
+  animation: kit-select-demo-second var(--kit-select-demo-loop) step-end
+    infinite;
+}
+.kit-select-demo > .kit-touch {
+  left: 50%;
+  animation:
+    kit-select-demo-touch var(--kit-select-demo-loop) infinite,
+    kit-menu-demo-touch-press var(--kit-select-demo-round) infinite;
+}
+
+/* The press on the item of the first round. The other item is one round later. */
+@keyframes kit-select-demo-item {
+  0% {
+    background-color: transparent;
+  }
+  10% {
+    background-color: var(--kit-color-muted);
+  }
+  12.5%,
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes kit-select-demo-first {
+  0% {
+    opacity: 1;
+  }
+  13.671875% {
+    opacity: 0;
+  }
+  63.671875%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-select-demo-second {
+  0% {
+    opacity: 0;
+  }
+  13.671875% {
+    opacity: 1;
+  }
+  63.671875%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-select-demo-touch {
+  0%,
+  2.5%,
+  39%,
+  52.5%,
+  89%,
+  100% {
+    top: calc(var(--kit-select-demo-items) + var(--kit-size-hit-target) * 2.5);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  5%,
+  55% {
+    top: calc(var(--kit-select-demo-items) + var(--kit-size-hit-target) * 2.5);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  9.5%,
+  16.5% {
+    top: calc(var(--kit-select-demo-items) + var(--kit-size-hit-target) * 1.5);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  59.5%,
+  66.5% {
+    top: calc(var(--kit-select-demo-items) + var(--kit-size-hit-target) * 0.5);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  22%,
+  29%,
+  72%,
+  79% {
+    top: calc(var(--kit-select-demo-field) / 2);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  33%,
+  36%,
+  83%,
+  86% {
+    top: calc(var(--kit-select-demo-items) + var(--kit-size-hit-target) * 2.5);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+}
+
+/*
+ * Callouts of the top preview. On the start side: `Select` on the start edge of its dashed outline,
+ * `SelectValue` in the start padding of the field, `SelectMenu` on the start edge of the panel, above
+ * the line of `SelectItem`, which ends in the padding of the first item, and `SelectItemText` before
+ * the text of the second one. On the end side: `SelectTrigger` on the end edge of the field, near its
+ * top, `SelectChevron` on the end of the chevron, and `SelectItemCheck` on the end of the check: it
+ * goes from the first item to the second one and back, with the choice, while the menu is closed. The
+ * points are read from the box, as the points of the indicator. The callouts of the panel fade with
+ * it.
+ *
+ * The indicator only moves up and down the middle of the component, which it never leaves. The lines
+ * end in the paddings of the field and of the items, on both sides. So it crosses no line, no dot and
+ * no legend.
+ */
+.kit-select-callouts {
+  --kit-select-callouts-field: calc(
+    var(--kit-size-hit-target) + var(--kit-spacing-xs)
+  );
+  --kit-select-callouts-items: calc(
+    var(--kit-select-callouts-field) + var(--kit-spacing-xs) * 2 +
+      var(--kit-size-hairline)
+  );
+  /* The middle of the first two items. */
+  --kit-select-callouts-first: calc(
+    var(--kit-select-callouts-items) + var(--kit-size-hit-target) / 2
+  );
+  --kit-select-callouts-second: calc(
+    var(--kit-select-callouts-items) + var(--kit-size-hit-target) * 1.5
+  );
+}
+
+.kit-select-callouts > [data-callout='1'] {
+  --kit-callout-x: calc(var(--kit-spacing-sm) * -1);
+  --kit-callout-y: 0px;
+}
+
+.kit-select-callouts > [data-callout='2'] {
+  --kit-callout-x: calc(100% - var(--kit-size-hairline) / 2);
+  --kit-callout-y: calc(
+    var(--kit-select-callouts-field) / 2 - var(--kit-spacing-lg)
+  );
+}
+
+.kit-select-callouts > [data-callout='3'] {
+  --kit-callout-x: calc(var(--kit-spacing-md) / 2);
+  --kit-callout-y: calc(var(--kit-select-callouts-field) / 2);
+}
+
+.kit-select-callouts > [data-callout='4'] {
+  --kit-callout-x: calc(100% - var(--kit-spacing-md));
+  --kit-callout-y: calc(var(--kit-select-callouts-field) / 2);
+}
+
+.kit-select-callouts > [data-callout='5'] {
+  --kit-callout-x: 0px;
+  --kit-callout-y: calc(
+    var(--kit-select-callouts-items) + var(--kit-spacing-xs)
+  );
+}
+
+.kit-select-callouts > [data-callout='6'] {
+  --kit-callout-x: calc(var(--kit-spacing-xs) + var(--kit-spacing-md) / 2);
+  --kit-callout-y: var(--kit-select-callouts-first);
+}
+
+.kit-select-callouts > [data-callout='7'] {
+  --kit-callout-x: calc(var(--kit-spacing-md) + var(--kit-size-hairline));
+  --kit-callout-y: var(--kit-select-callouts-second);
+}
+
+.kit-select-callouts > [data-callout='8'] {
+  --kit-callout-x: calc(
+    100% - var(--kit-spacing-lg) - var(--kit-size-hairline)
+  );
+  --kit-callout-y: var(--kit-select-callouts-first);
+}
+
+.kit-select-callouts
+  > :is([data-callout='5'], [data-callout='6'], [data-callout='7']) {
+  animation: kit-menu-callouts-panel 6.4s infinite;
+}
+
+.kit-select-callouts > [data-callout='8'] {
+  animation:
+    kit-menu-callouts-panel 6.4s infinite,
+    kit-select-callouts-check 12.8s step-end infinite;
+}
+
+/* At 2.2 seconds of each round, once the menu is closed. */
+@keyframes kit-select-callouts-check {
+  0% {
+    --kit-callout-y: var(--kit-select-callouts-first);
+  }
+  17.1875% {
+    --kit-callout-y: var(--kit-select-callouts-second);
+  }
+  67.1875%,
+  100% {
+    --kit-callout-y: var(--kit-select-callouts-first);
+  }
+}
+
+/* Reduced motion: the menu stays open, with the first item chosen. */
+@media (prefers-reduced-motion: reduce) {
+  .kit-select-demo > *,
+  .kit-select-demo .kit-menu-item,
+  .kit-select-demo-value > span,
+  .kit-select-demo .kit-select-check::before,
+  .kit-select-callouts > .kit-callout {
+    animation: none !important;
+  }
+}
