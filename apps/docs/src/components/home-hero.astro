@@ -23,7 +23,7 @@ const titles = new Map(
  * Every brick has one size. A component too tall for it is drawn smaller: `zoom`. Rows of an odd
  * and an even number of bricks, centered, put each joint over the middle of a brick.
  *
- * The grounds are gray, black and one orange. Each row has two dark bricks, three or four steps
+ * The grounds are gray, black and one orange. Each row has two dark bricks, three to five steps
  * apart, also from the last one to the first one of the next turn. The orange is on one brick of
  * the whole wall, halfway between two dark ones.
  */
@@ -40,6 +40,7 @@ const rows: Brick[][] = [
   ],
   [
     ['toast'],
+    ['select'],
     ['state-view', undefined, 0.8],
     ['card', 'dark'],
     ['item', undefined, 0.7],

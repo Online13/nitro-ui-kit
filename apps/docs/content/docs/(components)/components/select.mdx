@@ -1,0 +1,504 @@
+---
+title: Select
+description: A field that shows the chosen value, and opens a list of choices in a menu or in a bottom sheet.
+status: new
+---
+
+<PhonePreview frame="none">
+  <div className="kit-callouts">
+    <div
+      className="kit-callouts-figure kit-select-callouts"
+      data-markers="sides"
+    >
+      <div
+        className="kit-touch-area kit-input kit-select kit-select-demo"
+        data-callout-part="1"
+        data-callout-container="root"
+      >
+        <div className="kit-input-field" data-callout-part="2">
+          <span className="kit-select-demo-value" data-callout-part="3">
+            <span>Adventure</span>
+            <span>Mystery</span>
+          </span>
+          <span className="kit-select-chevron" data-callout-part="4" />
+        </div>
+        <div className="kit-menu" data-callout-part="5">
+          <div className="kit-menu-item" data-callout-part="6">
+            <span className="kit-menu-item-text">Adventure</span>
+            <span className="kit-select-check" data-callout-part="8" />
+          </div>
+          <div className="kit-menu-item">
+            <span className="kit-menu-item-text" data-callout-part="7">
+              Mystery
+            </span>
+            <span className="kit-select-check" data-callout-part="8" />
+          </div>
+          <div className="kit-menu-item">
+            <span className="kit-menu-item-text">Poetry</span>
+          </div>
+        </div>
+        <span className="kit-touch" aria-hidden />
+      </div>
+      <span className="kit-callout" data-callout="1" data-side="start">
+        <span className="kit-callout-label">Select</span>
+      </span>
+      <span className="kit-callout" data-callout="2" data-side="end">
+        <span className="kit-callout-label">SelectTrigger</span>
+      </span>
+      <span className="kit-callout" data-callout="3" data-side="start">
+        <span className="kit-callout-label">SelectValue</span>
+      </span>
+      <span className="kit-callout" data-callout="4" data-side="end">
+        <span className="kit-callout-label">SelectChevron</span>
+      </span>
+      <span className="kit-callout" data-callout="5" data-side="start">
+        <span className="kit-callout-label">SelectMenu</span>
+      </span>
+      <span className="kit-callout" data-callout="6" data-side="start">
+        <span className="kit-callout-label">SelectItem</span>
+      </span>
+      <span className="kit-callout" data-callout="7" data-side="start">
+        <span className="kit-callout-label">SelectItemText</span>
+      </span>
+      <span className="kit-callout" data-callout="8" data-side="end">
+        <span className="kit-callout-label">SelectItemCheck</span>
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+`Select` is built from parts:
+
+- `Select`: holds the value, the field and the list together. It draws nothing.
+- `SelectTrigger`: the field, a row with the look of [Input](/docs/components/input). A press on it opens the list.
+- `SelectValue`: the text of the chosen value, or the placeholder in the secondary color. It is on one line, and a text that is too long is cut.
+- `SelectChevron`: the chevron, in `onMuted`.
+- `SelectMenu`: the list, in the panel of a [Menu](/docs/components/menu) next to the field. It is as wide as the field.
+- `SelectSheet`: the list, in a [BottomSheet](/docs/components/bottom-sheet). It replaces `SelectMenu`.
+- `SelectItem`: one choice, at least `sizes.hitTarget` (44 points) high. Pressed, its background is `muted`. `disabled` dims it to `opacity.disabled`, and it takes no press.
+- `SelectItemText`: the label of the item. It fills the free width.
+- `SelectItemCheck`: the check of a chosen item, in `primary`. On the others, it draws nothing and keeps its place.
+
+`SelectTrigger` and `SelectItem` are rows that take any children, in any order.
+
+**Where the list opens.** `SelectMenu` opens under the field, or above it when it does not fit under and there is more room above. It scrolls when it is taller than the room. `SelectSheet` slides up from the bottom of the screen: a handle, then the items, which scroll when they are taller than the screen. Write one of the two in a `Select`: with both, a warning says so in development.
+
+**What a press does.** With one choice, a press on an item calls `onChange`, then closes the list. A press on the chosen item only closes it. With `multiple`, a press adds the item at the end of the values, or removes it when it is chosen, and the list stays open.
+
+**How the list closes.** A press beside the list and the back action close it, with no `onChange`. So does a drag down of the sheet.
+
+## When to use it
+
+| Use                                                                                                | For                                                             |
+| -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `Select` with `SelectMenu`                                                                         | A choice in a form, among a few short options.                  |
+| `Select` with `SelectSheet`                                                                        | A longer list, items with more than a line, or several choices. |
+| [SegmentedControl](/docs/components/segmented-control) or [ChipGroup](/docs/components/chip-group) | Two to five options that stay in view.                          |
+| [Radio](/docs/components/radio) in a list                                                          | Options that need a description, on the screen itself.          |
+| [Menu](/docs/components/menu)                                                                      | Actions, not a value.                                           |
+
+All the items are mounted when the list opens. `Select` is not made for lists of hundreds of items, and has no search.
+
+## Installation
+
+```npm
+npx nitro-ui-kit add select
+```
+
+Also copies: `bottom-sheet`, `menu`, `pressable`, `text`, `base-text`, `icon`, `divider`.
+
+It also installs the npm packages [`nitro-ui-layer`](/docs/components/layer), which shows the list above the app, and `nitro-ui-pressable`, which `pressable` needs, when your app does not list them yet. Both have native code: build the app again after that.
+
+`bottom-sheet` reads the token `motion.sheet`. If your `theme.ts` does not have it, see [BottomSheet](/docs/components/bottom-sheet#installation).
+
+## Usage
+
+```tsx
+import {
+  Select,
+  SelectChevron,
+  SelectItem,
+  SelectItemCheck,
+  SelectItemText,
+  SelectMenu,
+  SelectTrigger,
+  SelectValue,
+} from '../components/ui/select';
+```
+
+`Select` is controlled: the app holds `value`, and updates it in `onChange`. `null` means that nothing is chosen.
+
+```tsx
+const [country, setCountry] = useState<string | null>(null);
+
+<Select value={country} onChange={setCountry}>
+  <SelectTrigger>
+    <SelectValue placeholder="Choose a country">
+      {countries.find((c) => c.code === country)?.name}
+    </SelectValue>
+    <SelectChevron />
+  </SelectTrigger>
+  <SelectMenu>
+    {countries.map((c) => (
+      <SelectItem key={c.code} value={c.code}>
+        <SelectItemText>{c.name}</SelectItemText>
+        <SelectItemCheck />
+      </SelectItem>
+    ))}
+  </SelectMenu>
+</Select>;
+```
+
+The items are mounted only while the list is open, so the field cannot read its text from them: the app writes the text of the chosen value in `SelectValue`.
+
+For a bottom sheet, write `SelectSheet` in place of `SelectMenu`, with the same items.
+
+With `multiple`, `value` is a list, and `onChange` gives the new one:
+
+```tsx
+const [genres, setGenres] = useState<string[]>([]);
+
+<Select multiple value={genres} onChange={setGenres}>
+  <SelectTrigger>
+    <SelectValue placeholder="Choose genres">{genres.join(', ')}</SelectValue>
+    <SelectChevron />
+  </SelectTrigger>
+  <SelectSheet>{/* the same SelectItems */}</SelectSheet>
+</Select>;
+```
+
+## Use cases
+
+### In a form
+
+In a [Field](/docs/components/field), under a label, next to the other controls. The list opens on the field, and the rest of the form stays in view.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">New book</span>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-field">
+      <span
+        className="kit-field-label kit-type-secondary"
+        data-text-color="primary"
+      >
+        Title
+      </span>
+      <div className="kit-input">
+        <div className="kit-input-field">
+          <span className="kit-input-text">Treasure Island</span>
+        </div>
+      </div>
+    </div>
+    <div className="kit-field">
+      <span
+        className="kit-field-label kit-type-secondary"
+        data-text-color="primary"
+      >
+        Genre
+      </span>
+      <div className="kit-input kit-select kit-menu-anchor">
+        <div className="kit-input-field" data-pressable>
+          <span className="kit-input-text">Adventure</span>
+          <span className="kit-select-chevron" />
+        </div>
+        <div className="kit-menu">
+          <div className="kit-menu-item">
+            <span className="kit-menu-item-text">Adventure</span>
+            <span className="kit-select-check" data-selected />
+          </div>
+          <div className="kit-menu-item">
+            <span className="kit-menu-item-text">Mystery</span>
+            <span className="kit-select-check" />
+          </div>
+          <div className="kit-menu-item">
+            <span className="kit-menu-item-text">Poetry</span>
+            <span className="kit-select-check" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<Field>
+  <FieldLabel>Genre</FieldLabel>
+  <Select value={genre} onChange={setGenre}>
+    <SelectTrigger>
+      <SelectValue placeholder="Choose a genre">
+        {genres.find((g) => g.id === genre)?.name}
+      </SelectValue>
+      <SelectChevron />
+    </SelectTrigger>
+    <SelectMenu>
+      {genres.map((g) => (
+        <SelectItem key={g.id} value={g.id}>
+          <SelectItemText>{g.name}</SelectItemText>
+          <SelectItemCheck />
+        </SelectItem>
+      ))}
+    </SelectMenu>
+  </Select>
+</Field>
+```
+
+### Required choice
+
+When the form is sent with no choice, `invalid` gives the field its error look, and a `FieldError` says what is missing.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Delivery</span>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-field">
+      <span
+        className="kit-field-label kit-type-secondary"
+        data-text-color="primary"
+      >
+        City
+      </span>
+      <div className="kit-input" data-variant="outline">
+        <div className="kit-input-field">
+          <span className="kit-input-text">Antananarivo</span>
+        </div>
+      </div>
+    </div>
+    <div className="kit-field">
+      <span
+        className="kit-field-label kit-type-secondary"
+        data-text-color="primary"
+      >
+        Country
+      </span>
+      <div className="kit-input kit-select" data-variant="outline" data-error>
+        <div className="kit-input-field" data-pressable>
+          <span className="kit-input-text" data-placeholder>
+            Choose a country
+          </span>
+          <span className="kit-select-chevron" />
+        </div>
+      </div>
+      <span className="kit-field-error kit-type-caption">
+        Choose the country of the delivery.
+      </span>
+    </div>
+    <span className="kit-button">
+      <span>Continue</span>
+    </span>
+  </div>
+</PhonePreview>
+
+```tsx
+const missing = sent && country === null;
+
+<Field>
+  <FieldLabel>Country</FieldLabel>
+  <Select value={country} onChange={setCountry}>
+    <SelectTrigger variant="outline" invalid={missing}>
+      <SelectValue placeholder="Choose a country">
+        {countries.find((c) => c.code === country)?.name}
+      </SelectValue>
+      <SelectChevron />
+    </SelectTrigger>
+    <SelectSheet>{/* one SelectItem per country */}</SelectSheet>
+  </Select>
+  {missing && <FieldError>Choose the country of the delivery.</FieldError>}
+</Field>;
+```
+
+### Long list in a sheet
+
+A sheet has more room than a menu, and is near the thumb. The items scroll under its handle.
+
+<PhonePreview view="bottom">
+  <div className="kit-fill" />
+  <div className="kit-bottom-sheet-layer">
+    <div className="kit-bottom-sheet" data-safe-area="bottom">
+      <div className="kit-bottom-sheet-handle" />
+      <div className="kit-select-sheet">
+        <div className="kit-menu-item">
+          <span className="kit-menu-item-text">English</span>
+          <span className="kit-select-check" />
+        </div>
+        <div className="kit-menu-item">
+          <span className="kit-menu-item-text">French</span>
+          <span className="kit-select-check" data-selected />
+        </div>
+        <div className="kit-menu-item">
+          <span className="kit-menu-item-text">German</span>
+          <span className="kit-select-check" />
+        </div>
+        <div className="kit-menu-item">
+          <span className="kit-menu-item-text">Italian</span>
+          <span className="kit-select-check" />
+        </div>
+        <div className="kit-menu-item">
+          <span className="kit-menu-item-text">Malagasy</span>
+          <span className="kit-select-check" />
+        </div>
+        <div className="kit-menu-item" data-disabled>
+          <span className="kit-menu-item-text">Portuguese</span>
+          <span className="kit-select-check" />
+        </div>
+        <div className="kit-menu-item">
+          <span className="kit-menu-item-text">Spanish</span>
+          <span className="kit-select-check" />
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<Select value={language} onChange={setLanguage}>
+  <SelectTrigger>
+    <SelectValue placeholder="Choose a language">
+      {languages.find((l) => l.code === language)?.name}
+    </SelectValue>
+    <SelectChevron />
+  </SelectTrigger>
+  <SelectSheet>
+    {languages.map((l) => (
+      <SelectItem key={l.code} value={l.code} disabled={!l.available}>
+        <SelectItemText>{l.name}</SelectItemText>
+        <SelectItemCheck />
+      </SelectItem>
+    ))}
+  </SelectSheet>
+</Select>
+```
+
+### Several choices with a mark of your own
+
+With `multiple`, the list stays open until a press beside it. `useSelectItem` gives the state of the item to any component inside it: here a [Checkbox](/docs/components/checkbox), which says better than a check that several items can be chosen.
+
+<PhonePreview view="bottom">
+  <div className="kit-fill" />
+  <div className="kit-bottom-sheet-layer">
+    <div className="kit-bottom-sheet" data-safe-area="bottom">
+      <div className="kit-bottom-sheet-handle" />
+      <div className="kit-select-sheet">
+        <div className="kit-menu-item">
+          <span className="kit-checkbox-box" data-checked>
+            <span className="kit-checkbox-mark" />
+          </span>
+          <span className="kit-menu-item-text">Adventure</span>
+        </div>
+        <div className="kit-menu-item">
+          <span className="kit-checkbox-box" />
+          <span className="kit-menu-item-text">Mystery</span>
+        </div>
+        <div className="kit-menu-item">
+          <span className="kit-checkbox-box" data-checked>
+            <span className="kit-checkbox-mark" />
+          </span>
+          <span className="kit-menu-item-text">Poetry</span>
+        </div>
+        <div className="kit-menu-item">
+          <span className="kit-checkbox-box" />
+          <span className="kit-menu-item-text">Science fiction</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function GenreMark() {
+  const { selected } = useSelectItem();
+  return (
+    <Checkbox
+      checked={selected}
+      layout={{ width: sizes.icon, height: sizes.icon }}
+    />
+  );
+}
+
+<Select multiple value={genres} onChange={setGenres}>
+  <SelectTrigger>
+    <SelectValue placeholder="Every genre">{genres.join(', ')}</SelectValue>
+    <SelectChevron />
+  </SelectTrigger>
+  <SelectSheet>
+    {allGenres.map((genre) => (
+      <SelectItem key={genre} value={genre}>
+        <GenreMark />
+        <SelectItemText>{genre}</SelectItemText>
+      </SelectItem>
+    ))}
+  </SelectSheet>
+</Select>;
+```
+
+## Props
+
+### Select
+
+| Prop       | Type                                            | Default  | Description                                                                                                                              |
+| ---------- | ----------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`    | `T \| null`, or `readonly T[]`                  | Required | Value of the chosen item, `null` when nothing is chosen. With `multiple`, the values of the chosen items. `T` is a string type.          |
+| `onChange` | `(value: T) => void`, or `(value: T[]) => void` | Required | Called with the value of a pressed item that is not the chosen one. With `multiple`, called on each press on an item, with the new list. |
+| `multiple` | `boolean`                                       | `false`  | Several choices.                                                                                                                         |
+| `children` | `ReactNode`                                     | Required | One `SelectTrigger`, and one `SelectMenu` or `SelectSheet`.                                                                              |
+
+### SelectTrigger
+
+The props of NitroUI `View`, for the row, and:
+
+| Prop       | Type                    | Default    | Description                                                               |
+| ---------- | ----------------------- | ---------- | ------------------------------------------------------------------------- |
+| `variant`  | `'filled' \| 'outline'` | `'filled'` | The look of the field, as in `Input`.                                     |
+| `invalid`  | `boolean`               | `false`    | Switches the field to its error look. The message goes in a `FieldError`. |
+| `disabled` | `boolean`               | `false`    | Dims the field to `opacity.disabled`, and it takes no press.              |
+
+### SelectValue
+
+| Prop          | Type     | Default | Description                                             |
+| ------------- | -------- | ------- | ------------------------------------------------------- |
+| `children`    | `string` | None    | The text of the chosen value, written by the app.       |
+| `placeholder` | `string` | None    | Shown when `children` is empty, in the secondary color. |
+
+### SelectMenu
+
+The props of NitroUI `View`, for the panel. It adds none. `layout.width` replaces the width of the field.
+
+### SelectSheet
+
+The props of NitroUI `View`, for the panel of the sheet. It adds none.
+
+### SelectItem
+
+The props of NitroUI `View`, for the row, and:
+
+| Prop       | Type      | Default  | Description                                                 |
+| ---------- | --------- | -------- | ----------------------------------------------------------- |
+| `value`    | `string`  | Required | The value this item chooses.                                |
+| `disabled` | `boolean` | `false`  | Dims the item to `opacity.disabled`, and it takes no press. |
+
+### SelectItemText
+
+The props of the kit `Text`, without `variant`. A long label wraps: pass `numberOfLines={1}` to cut it.
+
+### SelectChevron and SelectItemCheck
+
+They have no props.
+
+### useSelectItem
+
+```ts
+function useSelectItem(): { selected: boolean; disabled: boolean };
+```
+
+The state of the `SelectItem` around the component that calls it. It throws outside a `SelectItem`.
+
+## Related
+
+- [Field](/docs/components/field): the label and the error message around a `Select`.
+- [Input](/docs/components/input): the field for a text, with the same look.
+- [Menu](/docs/components/menu): the panel of `SelectMenu`, for actions.
+- [BottomSheet](/docs/components/bottom-sheet): the sheet of `SelectSheet`.
+- [Radio](/docs/components/radio) and [SegmentedControl](/docs/components/segmented-control): a single choice, with the options in view.
+- [Checkbox](/docs/components/checkbox): several choices in view, or the mark of an item.
