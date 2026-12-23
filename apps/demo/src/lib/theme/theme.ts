@@ -177,7 +177,7 @@ export const sizes = {
 };
 
 export const opacity = {
-  /** Disabled controls: Button, IconButton, Checkbox, Radio, Switch, Slider, TabsTrigger. */
+  /** Disabled controls: Button, IconButton, Checkbox, Radio, Select, Switch, Slider, TabsTrigger. */
   disabled: 0.4,
 };
 
