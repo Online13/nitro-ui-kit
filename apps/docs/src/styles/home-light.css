@@ -1,203 +1,28 @@
 /*
- * The landing page in light. In dark the page is a terminal; in light it is the construction
- * drawing of the same wall, printed on paper:
+ * The landing page in light: the cards of its figures, and the editor of the Theming section, keep
+ * the colors of the dark theme. They are laid on the white of the page, with no ground around them.
  *
- * - The hero title is drawn on its guides: the baselines, the cap heights and the two edges of its
- *   lines, with one orange mark where the drawing starts.
- * - The wall stands on the ground, a line with the hatching of a section drawing under it. The same
- *   hatching is the NitroUI base of the first figure.
- * - What is solid is in ink: the primary button, the spacing bars, the terminal.
- *
- * Every rule is under `html:not(.dark)`: nothing here reaches the dark theme. The rules only paint:
- * sizes, spacing and type are those of global.css, for both themes. The docs share the colors of
- * the paper (`@theme` in global.css), and none of the drawing.
+ * Every rule is under `html:not(.dark)`: nothing here reaches the dark theme, nor the docs. The
+ * rules only paint: sizes and spacing are those of global.css, for both themes.
  */
 html:not(.dark) {
-  /* The orange of the logo, for lines and marks. As text it is too light: `--color-site-accent`. */
-  --paper-mark: #ff5a0b;
-  /* The guides of the title. */
-  --paper-guide: #d9d9d9;
-  /* The line of the ground, and its hatching. */
-  --paper-ground: #858585;
-  --paper-hatch: repeating-linear-gradient(
-    -45deg,
-    #b0b0b0 0 1px,
-    transparent 1px 6px
-  );
-  /* The gray paper under the last section and the footer. */
-  --paper-deep: #f0f0f0;
-
-  /* ---------- Hero ---------- */
-
-  .home-first-screen {
-    overflow-x: clip;
-  }
-
-  .home-hero-title {
-    position: relative;
-    isolation: isolate;
-  }
-
-  .home-hero-title::before,
-  .home-hero-title::after {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    pointer-events: none;
-  }
-
-  /*
-   * The cap height and the baseline of the two lines, in em from the top of the title: the metrics
-   * of Geist at a line height of 1.05, and the height of the logo in the second line.
-   */
-  .home-hero-title::before {
-    --line: linear-gradient(var(--paper-guide) 0 0) no-repeat;
-
-    inset: 0 -50vw;
-    background:
-      var(--line) 0 0.145em / 100% 1px,
-      var(--line) 0 0.865em / 100% 1px,
-      var(--line) 0 1.475em / 100% 1px,
-      var(--line) 0 2.195em / 100% 1px;
-    mask-image: linear-gradient(
-      90deg,
-      transparent 12%,
-      #000 40% 60%,
-      transparent 88%
-    );
-  }
-
-  /* The edges of the title, and the mark on the last baseline, at the start of the line. */
-  .home-hero-title::after {
-    --edge: linear-gradient(transparent, var(--paper-guide) 45%) no-repeat;
-    --mark: linear-gradient(var(--paper-mark) 0 0) no-repeat;
-
-    inset: -2em -8px calc(0.305em - 9px);
-    background:
-      var(--mark) 0 calc(100% - 8px) / 17px 1px,
-      var(--mark) 8px 100% / 1px 17px,
-      var(--edge) 8px 0 / 1px 100%,
-      var(--edge) calc(100% - 8px) 0 / 1px 100%;
-  }
-
-  /* ---------- The wall ---------- */
-
-  .home-wall,
-  .home-rows {
-    --color-site-ascii: #adadad;
-  }
-
-  .home-wall {
-    background:
-      linear-gradient(var(--paper-ground) 0 0) 0 calc(100% - 0.75rem) / 100% 1px
-        no-repeat,
-      var(--paper-hatch) 0 100% / 100% 0.75rem no-repeat;
-  }
-
-  /* A named brick is a solid one, in the row of the empty ones. */
-  .home-brick:not(:hover) {
-    background: var(--paper-deep);
-  }
-
-  /* ---------- Figures ---------- */
-
-  .home-figure {
-    --color-fd-border: #c4c4c4;
-    --color-fd-accent: #f4f4f4;
-    --color-site-dot: #adadad;
-  }
-
-  .home-block {
-    box-shadow: inset 0 0 0 1px #dcdcdc;
-  }
-
-  /* What comes from the kit, or from the registry, is outlined in the orange of the logo. */
-  .home-stack-group[data-kit],
-  .home-registry .home-window[data-source] {
-    border-color: var(--paper-mark);
-  }
-
-  .home-stack-base {
-    box-shadow: inset 0 0 0 1px var(--color-fd-border);
-  }
-
-  /*
-   * The base is the ground of the stack, in a lighter hatching. It stays clear of the logo and the
-   * platforms, so not on a phone, where they take the width of the base.
-   */
-  @media (min-width: 640px) {
-    .home-stack-base {
-      --hatch: color-mix(in srgb, var(--color-fd-border) 60%, transparent);
-
-      background:
-        linear-gradient(
-          90deg,
-          var(--color-fd-accent) 10rem,
-          transparent 10rem calc(100% - 10.5rem),
-          var(--color-fd-accent) calc(100% - 10.5rem)
-        ),
-        repeating-linear-gradient(
-          -45deg,
-          var(--hatch) 0 1px,
-          transparent 1px 6px
-        ),
-        var(--color-fd-accent);
-    }
-  }
-
-  /* A row of the type specimen sits on a hairline. */
-  .home-tokens-fonts p {
-    box-shadow: 0 1px #e4e4e4;
-  }
-
-  /* From the registry to the apps. */
-  .home-registry > p::before,
-  .home-registry > p::after {
-    background: var(--paper-mark);
-  }
-
-  .home-registry-fork {
-    border-color: var(--paper-mark);
-    background-image: linear-gradient(var(--paper-mark) 0 0);
-  }
-
-  /* The terminal is the ink of the page: the colors of the dark theme. */
-  .home-window:has(.home-terminal) {
-    --color-fd-card: #0c0c0c;
-    --color-fd-border: #2b2b2b;
+  /* The colors of `.dark` and of `.dark .home-figure` in global.css. */
+  .home-figure,
+  .home-theme-code {
+    --color-fd-background: #0c0c0c;
     --color-fd-foreground: #ededed;
     --color-fd-muted-foreground: #a3a3a3;
+    --color-fd-card: #111111;
+    --color-fd-border: #2b2b2b;
+    --color-fd-accent: #1f1f1f;
     --color-site-accent: #ff7a33;
     --color-site-dot: #4a4a4a;
 
-    border-color: var(--color-fd-card);
-    color: var(--color-fd-muted-foreground);
+    color-scheme: dark;
   }
 
-  /* ---------- The last section ---------- */
-
-  /*
-   * The rows of bricks stand on a deeper paper, which goes on to the end of the page. It is painted
-   * out of the section, up to the rows and down to the footer: the gap and the padding of
-   * `home-sections`.
-   */
-  .home-sections section:last-of-type {
-    --color-site-accent: #b33a08;
-
-    border-image: linear-gradient(
-        var(--paper-ground) 1px,
-        var(--paper-deep) 1px
-      )
-      fill 0 / 0 / 6rem 100vw 7rem;
-  }
-
-  .home-sections ~ footer {
-    background: var(--paper-deep);
-  }
-
-  @media (min-width: 1024px) {
-    .home-sections section:last-of-type {
-      border-image-outset: 10rem 100vw;
-    }
+  /* The arrows are on the page, not on a card: the orange of the light theme. */
+  .home-registry-arrow {
+    stroke: #c2410c;
   }
 }

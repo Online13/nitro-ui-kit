@@ -488,14 +488,6 @@ body {
   }
 }
 
-/* The hero of the landing page sits further in than the header: 36px of padding, 1316px at most. */
-@media (min-width: 768px) {
-  .home-container.home-hero {
-    max-width: 1316px;
-    padding-inline: 36px;
-  }
-}
-
 /* The header lines of the docs run to the edges of the window, as in the home header. */
 /*
  * The reading column of the docs. The body of the page is not a direct child: it sits in an
@@ -564,7 +556,7 @@ body {
 /* ---------- Landing page (src/pages/index.astro) ---------- */
 
 .home-hero-title {
-  font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem);
+  font-size: clamp(2rem, 1.375rem + 2.2vw, 3rem);
   line-height: 1.05;
   letter-spacing: -0.04em;
 }
@@ -614,160 +606,301 @@ body {
   background: var(--color-fd-accent);
 }
 
-/*
- * The wall of the landing page: rows of ASCII bricks under the hero. Each component of the kit
- * has one brick with its name, `[ Button ]`, a link to its page; the other bricks are empty,
- * `[=====]`. A row is wider than the window and cut at its edges, and the wall fades out under
- * the text of the hero.
- *
- * The rows are laid one after the other, from the bottom, when the page loads. Then a few of
- * the named bricks light up in the accent color, in turn: each has its own delay
- * (`--lit-delay`, set in index.astro).
- */
-.home-wall {
-  display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
-  overflow: hidden;
-  padding-bottom: 1.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.5rem;
-  color: var(--color-site-ascii);
-  mask-image: linear-gradient(transparent, #000 55%);
-  user-select: none;
+.home-hero {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 4rem 3.5rem;
 }
 
-.home-wall-row {
-  display: flex;
-  justify-content: center;
-  animation: home-brick-lay 240ms steps(1) var(--lay-delay, 0ms) both;
+@media (min-width: 1024px) {
+  .home-hero {
+    grid-template-columns: 1fr 30rem;
+    align-items: center;
+    gap: 4rem;
+    padding-block: 7rem;
+  }
 }
 
-.home-wall-line {
-  flex: none;
-  white-space: pre;
+.home-hero-intro {
+  display: grid;
+  gap: 1.25rem;
 }
 
-/* A named brick is read: it takes the color of the muted text. */
-.home-brick {
+.home-hero-intro p {
+  max-width: 32rem;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  text-wrap: pretty;
   color: var(--color-fd-muted-foreground);
 }
 
-.home-brick[data-lit] {
-  animation: home-brick-lit 16s steps(1) var(--lit-delay, 0s) infinite;
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
-.home-brick:hover {
-  background: var(--color-site-accent);
-  color: var(--color-fd-background);
-  cursor: pointer;
-  /* A brick that is lit takes the colors of the hover too. */
-  animation: none;
+.home-hero-actions .home-action {
+  min-height: 44px;
 }
 
-/*
- * The card of the brick under the pointer (src/components/brick-card.astro): the component alone,
- * live, on the background of its screen. The script sizes the card to the component, places it
- * above the pointer (`translate`) and moves it a little behind, so it glides from a brick to the
- * next. The size and the place change at the same pace: the bottom edge stays above the pointer.
- */
-.home-brick-card {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 50;
-  overflow: hidden;
+.home-command {
+  display: flex;
+  flex: 0 1 19rem;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
   border: 1px solid var(--color-fd-border);
-  border-radius: 16px;
-  background: var(--color-fd-popover);
-  box-shadow: 0 16px 40px rgb(0 0 0 / 0.2);
-  transform-origin: 50% 100%;
-  pointer-events: none;
-  transition: 180ms cubic-bezier(0.2, 0.7, 0.3, 1);
-  transition-property: translate, height;
+  border-radius: var(--radius-md);
+  padding-inline: 0.875rem 0.25rem;
+  background: var(--color-fd-card);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.home-command > span {
+  color: var(--color-site-accent);
+}
+
+.home-command code {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.home-command button {
+  min-height: 36px;
+  padding-inline: 0.625rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: var(--color-fd-muted-foreground);
 }
 
 /*
- * The demo is laid out as in a wide preview of its page, then the script scales it. The card
- * draws the background: the screen is transparent.
+ * The wall of the landing page (src/components/home-hero.astro): the components of the kit, live, in
+ * rows of bricks of one size.
  */
-.home-brick-stage {
+.home-wall {
+  --joint: 8px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--joint);
+  overflow: hidden;
+}
+
+.home-wall-row {
+  overflow: clip;
+}
+
+/* The joint is a margin of each brick, so a copy of the bricks starts at a whole step. */
+.home-wall-line {
+  --step: calc(360px + var(--joint));
+
+  position: relative;
+  display: flex;
+  width: max-content;
+}
+
+/*
+ * The rows move on their own, without end, one brick every 9 seconds, and the middle one the
+ * other way. A row stops while the pointer is over it.
+ */
+.home-wall-line[data-moving] {
+  animation: home-wall-row calc(var(--bricks) * 9s) linear infinite;
+  /* Starts in the middle of a brick: the window cuts the first one. */
+  animation-delay: -4.5s;
+}
+
+.home-wall-row:nth-child(even) .home-wall-line {
+  animation-direction: reverse;
+  animation-delay: 0s;
+}
+
+@media (hover: hover) {
+  .home-wall-row:hover .home-wall-line {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes home-wall-row {
+  to {
+    transform: translateX(calc(var(--bricks) * var(--step) * -1));
+  }
+}
+
+/* With reduced motion the rows are still, so they are moved by hand. */
+@media (prefers-reduced-motion: reduce) {
+  .home-wall-row {
+    overflow-x: auto;
+  }
+}
+
+.home-brick {
+  position: relative;
+  flex: none;
+  width: 360px;
+  height: 280px;
+  margin-inline-end: var(--joint);
+  overflow: hidden;
+  border-radius: 6px;
+  background: #f2f2f2;
+  color: #0c0c0c;
+}
+
+.home-brick[data-ground='dark'] {
+  background: #0c0c0c;
+  color: #fff;
+}
+
+.home-brick[data-ground='orange'] {
+  background: #ff5a0b;
+}
+
+.dark .home-brick[data-ground='dark'] {
+  background: #1c1c1c;
+}
+
+.home-brick-name {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 760px;
-  transform-origin: 0 0;
+  top: 0.625rem;
+  left: 0.875rem;
+  z-index: 1;
+  font-size: 0.8125rem;
+  font-weight: 500;
 }
 
-.home-brick-card:has(> [data-scheme='dark']) {
-  background: #000;
+.home-brick .kit-preview {
+  display: grid;
+  height: 100%;
+  /* The room of the name: the component is centered under it. */
+  padding-top: 1.5rem;
 }
 
-.home-brick-stage > .kit-screen {
+.home-brick .kit-screen {
   overflow: visible;
+  min-height: 0;
+  padding: 0;
   background: none;
 }
 
-.home-brick-card[hidden] {
-  display: none;
+/* The wall has no color but its orange: the links and the errors of the components are neutral. */
+.home-brick .kit-screen {
+  --kit-color-accent: var(--kit-color-text);
+  --kit-color-on-accent: var(--kit-color-background);
+  --kit-color-destructive: var(--kit-color-text);
+  --kit-color-on-destructive: var(--kit-color-background);
 }
 
-@keyframes home-brick-lay {
-  from {
-    opacity: 0;
-  }
+/* The light gray of the kit is lost on the orange brick: the track of the switch is a dark gray. */
+.home-brick[data-ground='orange'] .kit-screen {
+  --kit-color-border: #5c5c5c;
 }
 
-@keyframes home-brick-lit {
-  0%,
-  11% {
-    color: var(--color-site-accent);
-  }
-
-  12%,
-  100% {
-    color: var(--brick-rest, var(--color-fd-muted-foreground));
-  }
-}
-
-/*
- * In dark, a little more light on the bricks and between the surfaces of the figures than the
- * tokens of the site give.
- */
-.dark :is(.home-wall, .home-rows) {
-  --color-site-ascii: #3c3c3c;
-}
-
+/* In dark, a little more light between the surfaces of the figures than the tokens of the site give. */
 .dark .home-figure {
   --color-fd-border: #2b2b2b;
   --color-fd-accent: #1f1f1f;
 }
 
-/* The hero and the wall take the height of the window under the header of 56px. */
-.home-first-screen {
-  display: flex;
-  flex-direction: column;
-  min-height: calc(100svh - 56px);
-}
-
 /*
- * The sections of the landing page under the wall (src/components/home-sections.astro): a
- * text and its figure, straight on the page, with only space between two sections. On a
- * wide window they are side by side, and the figure changes side from a section to the next.
+ * A section of the landing page (src/components/home-section.astro): a text and its figure. On a
+ * wide window they are side by side, and the figure of the last section is on the other side.
  */
-.home-sections {
-  display: flex;
-  flex-direction: column;
-  gap: 6rem;
-  padding-block: 5rem 7rem;
+.home-section {
+  padding-block: 5rem;
 }
 
-.home-sections section {
+.home-section > .home-container {
   display: flex;
   flex-direction: column;
   gap: 2rem;
   max-width: 1200px;
+}
+
+/* The padding of the section above is the space between the two. */
+.home-section[data-figure='agent'] {
+  padding-block: 0 4rem;
+}
+
+/*
+ * The band between two sections (src/components/home-band.astro): one line, the width of the
+ * window, with the padding of the hero. Its title is the one of a section. To stand out, it has the
+ * colors of the other color scheme: those of `.dark` in light, and those of `@theme` in dark.
+ */
+.home-band {
+  --color-fd-background: #0c0c0c;
+  --color-fd-foreground: #ededed;
+  --color-fd-muted-foreground: #a3a3a3;
+  --color-fd-primary: #ededed;
+  --color-fd-primary-foreground: #0c0c0c;
+  --color-fd-ring: #ff8a4c;
+  --color-site-accent: #ff7a33;
+
+  padding-block: 2.5rem;
+  background: var(--color-fd-background);
+  color: var(--color-fd-foreground);
+}
+
+.dark .home-band {
+  --color-fd-background: #f2f2f2;
+  --color-fd-foreground: #0c0c0c;
+  --color-fd-muted-foreground: #5c5c5c;
+  --color-fd-primary: #0c0c0c;
+  --color-fd-primary-foreground: #ffffff;
+  --color-fd-ring: #c2410c;
+  --color-site-accent: #c2410c;
+}
+
+.home-band > .home-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.home-band p {
+  line-height: 1.5rem;
+  text-wrap: pretty;
+  color: var(--color-fd-muted-foreground);
+}
+
+.home-band p a {
+  color: var(--color-fd-foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--color-site-accent);
+  text-underline-offset: 4px;
+}
+
+.home-band p a:hover {
+  color: var(--color-site-accent);
+}
+
+.home-band .home-action {
+  flex: none;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+
+.home-band .home-action svg {
+  width: 1.125rem;
+  fill: #ff5a0b;
+}
+
+@media (min-width: 1024px) {
+  .home-band > .home-container {
+    flex-direction: row;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .home-band h2 {
+    flex: none;
+  }
+
+  .home-band p {
+    max-width: 27rem;
+    margin-inline-start: auto;
+  }
 }
 
 .home-label {
@@ -781,14 +914,14 @@ body {
   color: var(--color-site-accent);
 }
 
-.home-sections h2 {
+:is(.home-section, .home-band) h2 {
   font-size: clamp(1.625rem, 1.375rem + 0.75vw, 2.0625rem);
   line-height: 1.15;
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
-.home-sections h2 + p {
+.home-section h2 + p {
   max-width: 28rem;
   margin-top: 1rem;
   font-size: 1.0625rem;
@@ -797,44 +930,12 @@ body {
   color: var(--color-fd-muted-foreground);
 }
 
-.home-sections ul {
+.home-section > .home-container > :first-child > ul {
   display: grid;
   gap: 0.625rem;
   margin-block: 1.5rem 2rem;
   font-size: 0.9375rem;
   line-height: 1.5rem;
-}
-
-/*
- * Rows of the wall between two sections, from one edge of the window to the other. Its bricks are
- * empty, and a few of them light up in turn.
- */
-.home-rows {
-  --brick-rest: var(--color-site-ascii);
-
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.125rem;
-  overflow: hidden;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.5rem;
-  color: var(--color-site-ascii);
-  user-select: none;
-}
-
-.home-rows > div {
-  display: flex;
-  justify-content: center;
-  gap: 1ch;
-}
-
-.home-rows span {
-  flex: none;
-}
-
-.home-rows [data-lit] {
-  animation: home-brick-lit 16s steps(1) var(--lit-delay, 0s) infinite;
 }
 
 .home-note {
@@ -855,13 +956,13 @@ body {
   text-decoration-color: currentColor;
 }
 
-/* The mark of a point is a small brick of the wall. */
-.home-sections li {
+/* The mark of a point is a small brick. */
+.home-section > .home-container > :first-child > ul > li {
   display: flex;
   gap: 0.75rem;
 }
 
-.home-sections li::before {
+.home-section > .home-container > :first-child > ul > li::before {
   content: '[=]' / '';
   flex: none;
   font-family: var(--font-mono);
@@ -870,30 +971,38 @@ body {
 }
 
 @media (min-width: 1024px) {
-  .home-sections {
-    gap: 10rem;
-    padding-block: 8rem 10rem;
+  .home-section {
+    padding-block: 8rem;
   }
 
-  .home-sections section {
+  .home-section[data-figure='agent'] {
+    padding-block: 0 6rem;
+  }
+
+  .home-section > .home-container {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
     gap: 4rem;
   }
 
-  .home-sections section:nth-of-type(even) {
+  .home-section[data-figure='agent'] > .home-container {
     flex-direction: row-reverse;
   }
 
-  .home-sections section > :first-child {
+  .home-section > .home-container > :first-child {
     flex: 0 1 29rem;
   }
 
   /* The figures have one height, the one of the longest text: a text and its figure weigh the same. */
-  .home-sections section .home-figure {
+  .home-section .home-figure {
     flex: 0 1 38rem;
     height: 25.5rem;
+  }
+
+  /* Three steps, one under the other, need more. */
+  .home-section[data-figure='registry'] .home-figure {
+    height: auto;
   }
 }
 
@@ -951,7 +1060,8 @@ body {
  */
 .home-stack {
   display: grid;
-  grid-template-rows: 1fr auto;
+  position: relative;
+  grid-template-rows: auto 1fr auto;
   grid-template-columns: 3fr 2fr;
   gap: 0.5rem;
 }
@@ -1015,7 +1125,7 @@ body {
 .home-block {
   display: grid;
   place-items: center;
-  min-height: 2.75rem;
+  min-height: 2.5rem;
   border-radius: 8px;
   background: var(--color-fd-accent);
   color: var(--color-fd-foreground);
@@ -1050,186 +1160,180 @@ body {
   width: 1rem;
 }
 
-/*
- * The theme: the tokens of the file. The colors are a row of squares; under it, the text variants
- * are each written in their own style, beside the corners and the spacing scale.
- */
-.home-tokens {
-  display: grid;
-  flex: 1;
-  align-content: space-between;
-  gap: 1.25rem 2rem;
-  padding: 1rem 1.25rem 1.25rem;
+/* The command that fills the group of the kit. */
+.home-stack-command {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 14px;
+  padding: 0.5rem 1rem;
+  background: var(--color-fd-card);
   font-family: var(--font-mono);
   font-size: 0.75rem;
+  white-space: nowrap;
 }
 
-.home-tokens span {
-  display: block;
-  margin-bottom: 0.5rem;
-}
-
-.home-tokens-colors {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 0.5rem;
-}
-
-.home-tokens-colors i {
-  aspect-ratio: 1;
-  border-radius: 10px;
-  background: var(--light);
-  box-shadow: inset 0 0 0 1px rgb(128 128 128 / 0.35);
-}
-
-.dark .home-tokens-colors i {
-  background: var(--dark);
-}
-
-.home-tokens-fonts p {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-}
-
-.home-tokens-fonts i {
-  font-family: var(--font-sans);
-  letter-spacing: -0.02em;
+.home-stack-command > :first-child {
   color: var(--color-fd-foreground);
 }
 
-.home-tokens-shapes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem 2rem;
+.home-stack-command i {
+  color: var(--color-site-accent);
 }
 
-.home-tokens-radii {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.5rem;
+@media (max-width: 639px) {
+  .home-stack-command [data-result] {
+    display: none;
+  }
 }
 
-.home-tokens-radii i {
-  aspect-ratio: 1;
-  border: 1.5px solid var(--color-fd-foreground);
+/* A place with no component yet, and the component `add` was asked for. */
+.home-stack .home-block[data-empty] {
+  background: none;
+  box-shadow: none;
+  outline: 1px dashed var(--color-fd-border);
+  outline-offset: -1px;
 }
 
-.home-tokens-spacings {
+.home-stack .home-block[data-added] {
+  box-shadow: inset 0 0 0 1px var(--color-site-accent);
+}
+
+/* The code of a component, over the two groups. */
+.home-stack-code {
+  z-index: 1;
+  grid-row: 2;
+  grid-column: 1 / -1;
   display: flex;
-  justify-content: space-between;
-  height: 2rem;
+  flex-direction: column;
+  overflow: hidden;
+  container-type: inline-size;
+  /* It takes the height of the groups, and never gives them its own. */
+  height: 0;
+  min-height: 100%;
+  border: 1px solid var(--color-site-accent);
+  border-radius: 14px;
+  background: var(--color-fd-card);
 }
 
-.home-tokens-spacings i {
-  border-radius: 1px;
-  background: var(--color-fd-foreground);
+.home-stack-code[hidden] {
+  display: none;
 }
 
-@media (min-width: 640px) {
-  .home-tokens {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.home-stack-group[data-kit] {
+  grid-row: 2;
+  grid-column: 1;
+}
 
-  .home-tokens > [data-wide] {
-    grid-column: 1 / -1;
-  }
+.home-stack-group:not([data-kit]) {
+  grid-row: 2;
+  grid-column: 2;
+}
 
-  .home-tokens-shapes {
-    grid-template-columns: minmax(0, 1fr);
-    align-content: space-between;
+.home-stack-code > p {
+  border-bottom: 1px solid var(--color-fd-border);
+  padding: 0.625rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-fd-foreground);
+}
+
+.home-stack-code > div {
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.home-stack-code pre {
+  padding-block: 0.75rem;
+  background: none !important;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.125rem;
+  will-change: transform;
+}
+
+.home-stack-code code {
+  display: block;
+  font-family: inherit;
+}
+
+/* The figures are dark in both color schemes. */
+.home-stack-code pre,
+.home-stack-code pre span {
+  color: var(--shiki-dark) !important;
+}
+
+.home-stack-code .line {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  padding-inline: 1rem;
+  vertical-align: top;
+}
+
+/* A line that uses another component of the kit, with the file of that component. */
+.home-stack-code [data-use] {
+  background: color-mix(in srgb, var(--color-site-accent) 16%, transparent);
+  box-shadow: inset 2px 0 var(--color-site-accent);
+}
+
+@container (min-width: 37rem) {
+  .home-stack-code [data-file]::after {
+    content: attr(data-file);
+    position: absolute;
+    inset-inline-end: 1rem;
+    color: var(--color-site-accent);
   }
+}
+
+.home-stack-pointer {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 1.25rem;
+  opacity: 0;
+  fill: var(--color-fd-foreground);
+  stroke: var(--color-fd-background);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+  pointer-events: none;
 }
 
 /*
- * The registry: the items of a repository, the command that adds one, and the apps that have
- * them. A line goes down from the repository, through the command, and splits to the apps.
+ * The registry, read from top to bottom: a repository, the command, and the files the app gets. An
+ * arrow goes from each step to the next.
  */
 .home-registry {
   display: flex;
   flex-direction: column;
 }
 
-.home-registry .home-window {
-  flex: 1 0 auto;
+.home-registry-arrow {
+  flex: none;
+  align-self: center;
+  width: 0.75rem;
+  margin-block: 0.25rem;
+  stroke: var(--color-site-accent);
+  stroke-width: 1.25;
 }
 
-.home-registry .home-window[data-source] {
-  border-color: var(--color-site-accent);
-}
-
-.home-registry-items {
-  display: grid;
-  flex: 1;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.375rem;
-  padding: 0.5rem;
-}
-
-.home-registry > p {
-  display: grid;
-  justify-items: center;
-  font-family: var(--font-mono);
+.home-registry .file-tree {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 0.625rem 1rem;
   font-size: 0.75rem;
-  color: var(--color-fd-foreground);
 }
 
-.home-registry > p::before,
-.home-registry > p::after {
-  content: '';
-  width: 1px;
-  height: 0.875rem;
-  background: var(--color-site-dot);
-}
-
-.home-registry > p span {
-  border: 1px solid var(--color-fd-border);
-  border-radius: 9px;
-  padding: 0.5rem 0.875rem;
-  background: var(--color-fd-card);
-}
-
-.home-registry > p i {
+/* The files that `add` writes. */
+.home-registry .file-tree span[data-added],
+.home-registry .file-tree span[data-added] svg {
   color: var(--color-site-accent);
-}
-
-/* From the middle of the first app to the middle of the last one, with a line to the second. */
-.home-registry-fork {
-  height: 0.875rem;
-  margin-inline: calc((100% - 1rem) / 6);
-  border: 1px solid var(--color-site-dot);
-  border-bottom: 0;
-  border-radius: 10px 10px 0 0;
-  background: linear-gradient(var(--color-site-dot), var(--color-site-dot))
-    center / 1px 100% no-repeat;
-}
-
-.home-registry-apps {
-  display: grid;
-  flex: 1 0 auto;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
-}
-
-.home-registry-apps > div {
-  display: grid;
-  grid-template-rows: auto 1fr 1fr;
-  gap: 0.375rem;
-  border: 1px solid var(--color-fd-border);
-  border-radius: 14px;
-  padding: 0.75rem 0.5rem 0.5rem;
-  background: var(--color-fd-card);
-}
-
-.home-registry-apps b {
-  padding-inline: 0.375rem;
-  padding-bottom: 0.25rem;
-  font-weight: 500;
-  color: var(--color-fd-foreground);
-}
-
-.home-registry .home-block {
-  min-height: 2.25rem;
 }
 
 /* The terminal of the agent. Its height does not follow its lines: it scrolls to the last one. */
@@ -1262,7 +1366,7 @@ body {
   color: var(--color-site-accent);
 }
 
-.home-terminal [data-caret]::after {
+.home-figure [data-caret]::after {
   content: '';
   display: inline-block;
   width: 0.55em;
@@ -1271,6 +1375,11 @@ body {
   background: var(--color-site-accent);
   vertical-align: text-bottom;
   animation: home-caret 1s steps(1) infinite;
+}
+
+/* The terminal of the registry shows one command, and does not scroll. */
+.home-registry .home-terminal {
+  height: auto;
 }
 
 @keyframes home-caret {
@@ -1287,26 +1396,8 @@ body {
   }
 }
 
-/* At the top of the page the header is transparent: no border and no blur either. */
-#nd-home-layout:has(.home-hero)
-  > #nd-nav
-  > nav:not([class*='bg-fd-background']) {
-  border-color: transparent;
-  backdrop-filter: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .home-action {
-    transition: none;
-  }
-
-  .home-wall-row,
-  .home-brick[data-lit],
-  .home-rows [data-lit] {
-    animation: none;
-  }
-
-  .home-brick-card {
     transition: none;
   }
 }
