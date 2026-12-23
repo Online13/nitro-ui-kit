@@ -14,6 +14,7 @@ export const routes = {
   // Actions
   BUTTON: 'Button',
   ICON_BUTTON: 'IconButton',
+  FAB: 'Fab',
   CHIP: 'Chip',
   // Forms
   INPUT: 'Input',

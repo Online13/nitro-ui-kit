@@ -8925,3 +8925,254 @@
     animation: none;
   }
 }
+
+/* ---------- Fab ---------- */
+
+/*
+ * `Fab`: `data-color` (`primary` by default, `secondary`, `destructive`, `accent`) and
+ * `data-disabled`. The icon is a `kit-icon`, the text a plain `span`, both in the content color.
+ * It is `sizes.hitTarget + spacing.md` (56) high, and at least as wide: a circle with an icon alone.
+ * `data-placed` puts it at the bottom right of the phone, `spacing.screen` from the edges, above an
+ * `offset`: `safe-area` (34), or `tab-bar` (83, the bar and the safe area under it).
+ */
+.kit-fab {
+  --kit-fab-main: var(--kit-color-primary);
+  --kit-fab-on: var(--kit-color-on-primary);
+  --kit-fab-size: calc(var(--kit-size-hit-target) + var(--kit-spacing-md));
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kit-spacing-sm);
+  min-width: var(--kit-fab-size);
+  height: var(--kit-fab-size);
+  padding: 0 var(--kit-spacing-lg);
+  /* `radius.full` of the height. */
+  border-radius: calc(var(--kit-fab-size) / 2);
+  background: var(--kit-fab-main);
+  box-shadow: var(--kit-shadow);
+  color: var(--kit-fab-on);
+  font-size: var(--kit-type-body-strong-size);
+  line-height: var(--kit-type-body-strong-line);
+  /* FabText is semibold, as ButtonText. */
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform calc(var(--kit-motion-press) * 1s) ease-out;
+}
+
+/* Built on Pressable: while pressed, it scales to `motion.pressScale` in `motion.press`. */
+.kit-fab:not([data-disabled]):active {
+  transform: scale(var(--kit-motion-press-scale));
+}
+
+.kit-fab[data-color='secondary'] {
+  --kit-fab-main: var(--kit-color-secondary);
+  --kit-fab-on: var(--kit-color-on-secondary);
+}
+.kit-fab[data-color='destructive'] {
+  --kit-fab-main: var(--kit-color-destructive);
+  --kit-fab-on: var(--kit-color-on-destructive);
+}
+.kit-fab[data-color='accent'] {
+  --kit-fab-main: var(--kit-color-accent);
+  --kit-fab-on: var(--kit-color-on-accent);
+}
+
+.kit-fab[data-disabled] {
+  opacity: var(--kit-opacity-disabled);
+}
+
+.kit-fab .kit-icon {
+  color: inherit;
+}
+
+.kit-fab[data-placed] {
+  position: absolute;
+  right: var(--kit-spacing-screen);
+  bottom: calc(var(--kit-spacing-screen) + 34px);
+}
+.kit-fab[data-placed='tab-bar'] {
+  bottom: calc(var(--kit-spacing-screen) + 83px);
+}
+
+/* The bottom padding of a content that ends above the button, or above the tab bar. */
+.kit-fab-room {
+  flex: none;
+  height: calc(var(--kit-size-hit-target) + var(--kit-spacing-xxl));
+}
+.kit-fab-room[data-tab-bar] {
+  height: 83px;
+}
+
+/*
+ * Top preview of the Fab page: a button with an icon alone, and under it one with a text, centered
+ * in a column. The box is as wide as the button with a text, so the centers of the buttons are at
+ * known points of the box, for the indicator. A `kit-touch` taps the first button
+ * (`data-demo-press="1"`), then the second one (`data-demo-press="2"`).
+ *
+ * The loop lasts 6.4 seconds, as the Button demo. In seconds: the indicator fades in right of the
+ * first button (0.32 to 0.64), glides onto it (to 1.22), presses (1.28), releases (1.6), stays,
+ * glides down onto the second one (2.56 to 3.94), presses (4), releases (4.32) and fades out on it
+ * (4.64 to 5.12). A press scales the button to `motion.pressScale` in `motion.press` (0.15,
+ * 2.34375% of the loop), ease-out, and back. The shadow scales with the button.
+ */
+.kit-fab-demo {
+  --kit-fab-demo-loop: 6.4s;
+  --kit-fab-demo-size: calc(var(--kit-size-hit-target) + var(--kit-spacing-md));
+  --kit-fab-demo-row-1: calc(var(--kit-fab-demo-size) / 2);
+  --kit-fab-demo-row-2: calc(
+    var(--kit-fab-demo-size) * 1.5 + var(--kit-spacing-xl)
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--kit-spacing-xl);
+}
+
+.kit-fab-demo > [data-demo-press='1'] {
+  animation: kit-fab-demo-press-1 var(--kit-fab-demo-loop) infinite;
+}
+.kit-fab-demo > [data-demo-press='2'] {
+  animation: kit-fab-demo-press-2 var(--kit-fab-demo-loop) infinite;
+}
+.kit-fab-demo > .kit-touch {
+  animation:
+    kit-fab-demo-touch var(--kit-fab-demo-loop) infinite,
+    kit-fab-demo-touch-press var(--kit-fab-demo-loop) infinite;
+}
+
+@keyframes kit-fab-demo-press-1 {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.34375%,
+  25% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  27.34375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-fab-demo-press-2 {
+  0%,
+  62.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  64.84375%,
+  67.5% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  69.84375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-fab-demo-touch {
+  0%,
+  5% {
+    left: calc(50% + var(--kit-fab-demo-size));
+    top: calc(var(--kit-fab-demo-row-1) + 12px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    left: calc(50% + var(--kit-fab-demo-size));
+    top: calc(var(--kit-fab-demo-row-1) + 12px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  19%,
+  40% {
+    left: 50%;
+    top: var(--kit-fab-demo-row-1);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  61.5%,
+  72.5% {
+    left: 50%;
+    top: var(--kit-fab-demo-row-2);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  80%,
+  100% {
+    left: calc(50% + 10px);
+    top: calc(var(--kit-fab-demo-row-2) + 14px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-fab-demo-touch-press {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.34375%,
+  25% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  27.34375%,
+  62.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  64.84375%,
+  67.5% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  69.84375%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-fab-demo > [data-demo-press] {
+    animation: none;
+  }
+}
+
+/*
+ * Callouts of the top preview. The touch indicator comes from the right of the first button, at
+ * its height, and taps the middle of both: it crosses none of them. `FabIcon` is named in the first
+ * button, on the start side, and its line ends a `spacing.xs` before the icon. `Fab` is the
+ * button with a text, named on the start edge of its dashed outline, at the middle, where a pill is
+ * the widest. `FabText` is named on the end side, as the icon is before the text: its line ends a
+ * `spacing.xs` after the text, in the padding of the button.
+ */
+.kit-fab-callouts {
+  --kit-fab-callouts-size: calc(
+    var(--kit-size-hit-target) + var(--kit-spacing-md)
+  );
+}
+
+.kit-fab-callouts > .kit-callout {
+  --kit-callout-y: calc(
+    var(--kit-fab-callouts-size) * 1.5 + var(--kit-spacing-xl)
+  );
+}
+
+.kit-fab-callouts > [data-callout='1'] {
+  --kit-callout-x: calc(var(--kit-spacing-sm) * -1);
+}
+
+.kit-fab-callouts > [data-callout='2'] {
+  --kit-callout-x: calc(50% - var(--kit-size-icon) / 2 - var(--kit-spacing-xs));
+  --kit-callout-y: calc(var(--kit-fab-callouts-size) / 2);
+}
+
+.kit-fab-callouts > [data-callout='3'] {
+  --kit-callout-x: calc(100% - var(--kit-spacing-lg) + var(--kit-spacing-xs));
+}

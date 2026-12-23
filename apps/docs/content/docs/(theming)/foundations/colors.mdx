@@ -12,7 +12,7 @@ Components read the tokens through `useTheme()`, never the palette. The palette 
 
 ## Palette
 
-`white`, `black`, and one gray, one blue and one red scale. In each scale, a lower step is lighter.
+`white`, `black`, and one gray, one blue and one red scale, then `blackAlpha`, the transparent blacks of the [shadow](/docs/foundations/shadow), by opacity in percent. In each scale, a lower step is lighter.
 
 <PaletteGrid />
 
@@ -40,6 +40,10 @@ const palette = {
     400: '#ff453a',
     500: '#ff3b30',
   },
+  blackAlpha: {
+    20: '#00000033',
+    50: '#00000080',
+  },
 } as const;
 ```
 
@@ -50,7 +54,7 @@ Each token, the palette entry it takes in `light` and in `dark`, its role, and t
 <ColorTokens />
 
 ```ts title="src/theme/theme.ts"
-export const light: ThemeColors = {
+export const light: Theme = {
   background: palette.white,
   surface: palette.gray[50],
   text: palette.black,
@@ -65,9 +69,15 @@ export const light: ThemeColors = {
   onAccent: palette.white,
   destructive: palette.red[500],
   onDestructive: palette.white,
+  shadow: {
+    offsetX: 0,
+    offsetY: 4,
+    blurRadius: 12,
+    color: palette.blackAlpha[20],
+  },
 };
 
-export const dark: ThemeColors = {
+export const dark: Theme = {
   background: palette.black,
   surface: palette.gray[900],
   text: palette.white,
@@ -82,6 +92,12 @@ export const dark: ThemeColors = {
   onAccent: palette.white,
   destructive: palette.red[400],
   onDestructive: palette.white,
+  shadow: {
+    offsetX: 0,
+    offsetY: 4,
+    blurRadius: 12,
+    color: palette.blackAlpha[50],
+  },
 };
 ```
 

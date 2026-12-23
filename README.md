@@ -48,16 +48,16 @@ import { Button, ButtonText } from '../components/ui/button';
 
 ## What is in the kit
 
-| Kind       | Items                                                                                     |
-| ---------- | ----------------------------------------------------------------------------------------- |
-| Text       | `base-text`, `text`, `title`                                                              |
-| Actions    | `pressable`, `button`, `icon-button`, `chip`, `chip-group`, `segmented-control`           |
-| Content    | `card`, `item`, `avatar`, `icon`, `section-header`, `divider`, `accordion`                |
-| Navigation | `app-bar`, `tabs`                                                                         |
-| Forms      | `input`, `textarea`, `field`, `switch`, `checkbox`, `radio`, `slider`                     |
-| Feedback   | `skeleton`, `spinner`, `state-view`, `toast`, `snackbar`                                  |
-| Overlays   | `menu`, `context-menu`, `dialog`, `bottom-sheet`                                          |
-| Theme      | `theme`: colors in light and dark, typography, spacing, radius, sizes, opacity and motion |
+| Kind       | Items                                                                                                |
+| ---------- | ---------------------------------------------------------------------------------------------------- |
+| Text       | `base-text`, `text`, `title`                                                                         |
+| Actions    | `pressable`, `button`, `icon-button`, `fab`, `chip`, `chip-group`, `segmented-control`               |
+| Content    | `card`, `item`, `avatar`, `icon`, `section-header`, `divider`, `accordion`                           |
+| Navigation | `app-bar`, `tabs`                                                                                    |
+| Forms      | `input`, `textarea`, `field`, `switch`, `checkbox`, `radio`, `slider`                                |
+| Feedback   | `skeleton`, `spinner`, `state-view`, `toast`, `snackbar`                                             |
+| Overlays   | `menu`, `context-menu`, `dialog`, `bottom-sheet`                                                     |
+| Theme      | `theme`: colors and shadow in light and dark, typography, spacing, radius, sizes, opacity and motion |
 
 The props and examples of each component are under [Components](https://nitro-ui-kit.dev/docs/components). The tokens of the theme are under [Foundations](https://nitro-ui-kit.dev/docs/foundations). To serve your own items, see [Registry](https://nitro-ui-kit.dev/docs/registry).
 
