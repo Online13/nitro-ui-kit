@@ -3,7 +3,7 @@ title: Foundations
 description: The theme every component reads, where it lives in your app, and how to change it.
 ---
 
-The theme holds the design tokens of the kit: colors in light and dark, typography, spacing, radius, sizes, opacity and motion. Components never hard-code these values. They read them from the theme, so a change to the theme reaches every component.
+The theme holds the design tokens of the kit: colors and shadow in light and dark, typography, spacing, radius, sizes, opacity and motion. Components never hard-code these values. They read them from the theme, so a change to the theme reaches every component.
 
 ## Where the theme lives
 
@@ -22,7 +22,7 @@ Components import them through a relative path that the CLI writes when it copie
 
 ## The `Theme` contract
 
-Colors change with the color scheme. `ThemeColors` names them by role, and `Theme` is the type `useTheme()` returns:
+Colors change with the color scheme, and so does the shadow. `ThemeColors` names the colors by role, and `Theme` is the type `useTheme()` returns: the colors and `shadow`.
 
 ```ts title="src/theme/theme.ts"
 /** Colors. One object for light, one for dark, with the same keys. */
@@ -57,16 +57,28 @@ interface ThemeColors {
   onDestructive: ColorValue;
 }
 
-type Theme = ThemeColors;
+/** One shadow, as an entry of the NitroUI `boxShadow`. Lengths are in points. */
+interface ShadowStyle {
+  offsetX: number;
+  offsetY: number;
+  blurRadius: number;
+  color: ColorValue;
+}
+
+/** What `useTheme()` returns: the colors, and the shadow, which changes with them. */
+interface Theme extends ThemeColors {
+  /** Under a view that floats above the content: Fab. */
+  shadow: ShadowStyle;
+}
 ```
 
-The other tokens (`typography`, `spacing`, `radius`, `sizes`, `opacity`, `motion`) are constants: they are the same in light and dark, and you import them directly. `opacity` has one key, `disabled` (`0.4`): the opacity of a disabled `Button`, `IconButton`, `Checkbox`, `Radio`, `Switch`, `Slider` or `TabsTrigger`.
+The other tokens (`typography`, `spacing`, `radius`, `sizes`, `opacity`, `motion`) are constants: they are the same in light and dark, and you import them directly. `opacity` has one key, `disabled` (`0.4`): the opacity of a disabled `Button`, `IconButton`, `Fab`, `Checkbox`, `Radio`, `Switch`, `Slider` or `TabsTrigger`.
 
 ## `light` and `dark`
 
-The theme exports two `ThemeColors` objects with the same keys: `light` and `dark`. Both are typed as `ThemeColors`, so a key missing from one of them fails type-checking.
+The theme exports two `Theme` objects with the same keys: `light` and `dark`. Both are typed as `Theme`, so a key missing from one of them fails type-checking.
 
-Neither writes a color value: each token points to an entry of the base palette, the only place in the theme where colors are written. See [Colors](/docs/foundations/colors) for the palette and every token.
+Neither writes a color value: each color points to an entry of the base palette, the only place in the theme where colors are written. See [Colors](/docs/foundations/colors) for the palette and every color, and [Shadow](/docs/foundations/shadow) for `shadow`.
 
 ## `useTheme()`
 
@@ -74,7 +86,7 @@ Neither writes a color value: each token points to an entry of the base palette,
 
 ```tsx
 function Card({ children }: { children: ReactNode }) {
-  const theme = useTheme(); // light or dark colors, follows the color scheme
+  const theme = useTheme(); // light or dark theme, follows the color scheme
   return (
     <View
       style={{
@@ -134,6 +146,9 @@ Keep the existing keys. Components read them by name, so a renamed or removed ke
   </Card>
   <Card title="Sizes" href="/docs/foundations/sizes">
     `hitTarget`, `icon`, `hairline` and `avatar`.
+  </Card>
+  <Card title="Shadow" href="/docs/foundations/shadow">
+    The shadow under a view that floats above the content.
   </Card>
   <Card title="Motion" href="/docs/foundations/motion">
     Durations and values of the press and pulse animations.

@@ -32,6 +32,10 @@ export const palette = {
     400: '#ff453a',
     500: '#ff3b30',
   },
+  blackAlpha: {
+    20: '#00000033',
+    50: '#00000080',
+  },
 };
 
 /** A palette entry as written in `theme.ts` without `palette.`: `white`, `gray[900]`. */
@@ -100,7 +104,7 @@ export const colorTokens: ColorToken[] = [
     light: 'gray[900]',
     dark: 'white',
     usedBy:
-      '`Button` `color="primary"`: `fill` background, `contained` border and content, `ghost` and `link` content. Checked `Checkbox` box. Selected `Radio` border and dot. `Switch` track when on. `Slider` fill and thumb ring. `TabsList` line under the selected tab.',
+      '`Button` `color="primary"`: `fill` background, `contained` border and content, `ghost` and `link` content. `Fab` `color="primary"` background. Checked `Checkbox` box. Selected `Radio` border and dot. `Switch` track when on. `Slider` fill and thumb ring. `TabsList` line under the selected tab.',
   },
   {
     name: 'onPrimary',
@@ -108,7 +112,7 @@ export const colorTokens: ColorToken[] = [
     light: 'white',
     dark: 'black',
     usedBy:
-      '`Button` `fill` `primary` content. `BaseText` `onPrimary` color. `Checkbox` check mark. `Switch` thumb. `Slider` thumb.',
+      '`Button` `fill` `primary` content. `Fab` `primary` content. `BaseText` `onPrimary` color. `Checkbox` check mark. `Switch` thumb. `Slider` thumb.',
   },
   {
     name: 'secondary',
@@ -116,14 +120,14 @@ export const colorTokens: ColorToken[] = [
     light: 'gray[700]',
     dark: 'gray[400]',
     usedBy:
-      '`Button` `color="secondary"`: `fill` background, `contained` border and content, `ghost` and `link` content.',
+      '`Button` `color="secondary"`: `fill` background, `contained` border and content, `ghost` and `link` content. `Fab` `color="secondary"` background.',
   },
   {
     name: 'onSecondary',
     role: 'Text and icons on `secondary`.',
     light: 'white',
     dark: 'black',
-    usedBy: '`Button` `fill` `secondary` content.',
+    usedBy: '`Button` `fill` `secondary` content. `Fab` `secondary` content.',
   },
   {
     name: 'muted',
@@ -147,14 +151,15 @@ export const colorTokens: ColorToken[] = [
     light: 'blue[500]',
     dark: 'blue[400]',
     usedBy:
-      '`BaseText` `accent` color. `Button` `color="accent"`: `fill` background, `contained` border and content, `ghost` and `link` content.',
+      '`BaseText` `accent` color. `Button` `color="accent"`: `fill` background, `contained` border and content, `ghost` and `link` content. `Fab` `color="accent"` background.',
   },
   {
     name: 'onAccent',
     role: 'Text and icons on `accent`.',
     light: 'white',
     dark: 'white',
-    usedBy: '`BaseText` `onAccent` color. `Button` `fill` `accent` content.',
+    usedBy:
+      '`BaseText` `onAccent` color. `Button` `fill` `accent` content. `Fab` `accent` content.',
   },
   {
     name: 'destructive',
@@ -162,14 +167,15 @@ export const colorTokens: ColorToken[] = [
     light: 'red[500]',
     dark: 'red[400]',
     usedBy:
-      '`Button` `color="destructive"`: `fill` background, `contained` border and content, `ghost` and `link` content. `Input` and `Textarea` error border and message. `Checkbox` border with `invalid`. `BaseText` `destructive` color: `FieldError`.',
+      '`Button` `color="destructive"`: `fill` background, `contained` border and content, `ghost` and `link` content. `Fab` `color="destructive"` background. `Input` and `Textarea` error border and message. `Checkbox` border with `invalid`. `BaseText` `destructive` color: `FieldError`.',
   },
   {
     name: 'onDestructive',
     role: 'Text and icons on `destructive`.',
     light: 'white',
     dark: 'white',
-    usedBy: '`Button` `fill` `destructive` content.',
+    usedBy:
+      '`Button` `fill` `destructive` content. `Fab` `destructive` content.',
   },
 ];
 
@@ -180,6 +186,33 @@ export const schemeBackground = {
   light: paletteColor(background.light),
   dark: paletteColor(background.dark),
 };
+
+const surface = colorTokens.find((token) => token.name === 'surface')!;
+
+/** The `surface` of each scheme, drawn behind the shadow of that scheme. */
+export const schemeSurface = {
+  light: paletteColor(surface.light),
+  dark: paletteColor(surface.dark),
+};
+
+/** A shadow of the kit theme, with its color as a palette entry. Lengths are in points. */
+export interface ShadowStyle {
+  offsetX: number;
+  offsetY: number;
+  blurRadius: number;
+  color: PaletteRef;
+}
+
+/** The `shadow` token, in `light` and in `dark`. */
+export const shadow: Record<'light' | 'dark', ShadowStyle> = {
+  light: { offsetX: 0, offsetY: 4, blurRadius: 12, color: 'blackAlpha[20]' },
+  dark: { offsetX: 0, offsetY: 4, blurRadius: 12, color: 'blackAlpha[50]' },
+};
+
+/** A shadow as a CSS `box-shadow`. */
+export function cssShadow(style: ShadowStyle): string {
+  return `${style.offsetX}px ${style.offsetY}px ${style.blurRadius}px ${paletteColor(style.color)}`;
+}
 
 /* The constant tokens: the same in light and dark. */
 
@@ -242,7 +275,7 @@ export const sizes = {
 };
 
 export const opacity = {
-  /** Disabled controls: Button, IconButton, Checkbox, Radio, Switch, Slider, TabsTrigger. */
+  /** Disabled controls: Button, IconButton, Fab, Checkbox, Radio, Switch, Slider, TabsTrigger. */
   disabled: 0.4,
 };
 

@@ -1,12 +1,14 @@
 import {
   colorTokens,
   cssFontWeight,
+  cssShadow,
   motion,
   opacity,
   palette,
   paletteColor,
   radius,
   radiusControl,
+  shadow,
   sizes,
   spacing,
   typography,
@@ -29,11 +31,12 @@ function paletteVariables(): Record<string, string> {
 }
 
 /**
- * The kit theme as CSS variables, for the previews of `preview.css`. Colors are the tokens of
- * `scheme`; the other groups are the same in both schemes.
+ * The kit theme as CSS variables, for the previews of `preview.css`. Colors and the shadow are the
+ * tokens of `scheme`; the other groups are the same in both schemes.
  *
  * - `--kit-palette-<entry>`: `--kit-palette-gray-900`
  * - `--kit-color-<token>`: `--kit-color-on-primary`
+ * - `--kit-shadow`: the `shadow` token as a `box-shadow` value
  * - `--kit-spacing-<key>`, `--kit-radius-<key>`, `--kit-size-<key>`: in px. `--kit-radius-control` is
  *   what `radius.control(height)` returns in the kit, for every height.
  * - `--kit-opacity-<key>`: a number, `--kit-opacity-disabled`
@@ -46,6 +49,7 @@ export function previewVariables(scheme: Scheme): Record<string, string> {
   const variables = paletteVariables();
   for (const token of colorTokens)
     variables[`--kit-color-${kebab(token.name)}`] = paletteColor(token[scheme]);
+  variables['--kit-shadow'] = cssShadow(shadow[scheme]);
   for (const [key, value] of Object.entries(spacing))
     variables[`--kit-spacing-${key}`] = `${value}px`;
   for (const [key, value] of Object.entries(radius))

@@ -50,12 +50,12 @@ Each component ships with a page in `apps/docs` and a screen in `apps/demo`. A c
 - Landing page at `/`, docs at `/docs`.
 - The docs have four tabs. Each tab is a root folder of `apps/docs/content/docs` (`"root": true` in its `meta.json`):
 
-| Tab         | Folder          | Pages                                                                                      |
-| ----------- | --------------- | ------------------------------------------------------------------------------------------ |
-| Get Started | `(get-started)` | Introduction, Why, Getting started, Roadmap, CLI section (`cli`, `configuration`)          |
-| Components  | `(components)`  | Introduction, one page per component, under `/docs/components`                             |
-| Theming     | `(theming)`     | Foundations, Colors, Typography, Spacing, Radius, Sizes, Motion, under `/docs/foundations` |
-| Agent       | `agent`         | Coding agents: the `AGENTS.md` block, the text version of the docs, the commands that read |
+| Tab         | Folder          | Pages                                                                                              |
+| ----------- | --------------- | -------------------------------------------------------------------------------------------------- |
+| Get Started | `(get-started)` | Introduction, Why, Getting started, Roadmap, CLI section (`cli`, `configuration`)                  |
+| Components  | `(components)`  | Introduction, one page per component, under `/docs/components`                                     |
+| Theming     | `(theming)`     | Foundations, Colors, Typography, Spacing, Radius, Sizes, Shadow, Motion, under `/docs/foundations` |
+| Agent       | `agent`         | Coding agents: the `AGENTS.md` block, the text version of the docs, the commands that read         |
 
 - Install guide (`init`, `add`).
 - Component page template: preview, install command, usage, props, related.
