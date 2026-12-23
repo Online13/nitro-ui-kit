@@ -84,7 +84,7 @@ export const colorTokens: ColorToken[] = [
     light: 'black',
     dark: 'white',
     usedBy:
-      '`BaseText` `primary` color: `Title`, `Text`, `ItemTitle`, `CardTitle`, `DialogTitle`, `FieldLabel`, unselected `Chip` label, `SegmentedControl` label, selected `TabsTrigger` label, `Avatar` fallback, value of an `Input` with `onPress`. `Icon` and `Spinner` default color. Selected `Chip` background and border. Close icon of an unselected `Chip`.',
+      '`BaseText` `primary` color: `Title`, `Text`, `ItemTitle`, `CardTitle`, `AccordionTitle`, `DialogTitle`, `FieldLabel`, unselected `Chip` label, `SegmentedControl` label, selected `TabsTrigger` label, `Avatar` fallback, value of an `Input` with `onPress`. `Icon` and `Spinner` default color. Selected `Chip` background and border. Close icon of an unselected `Chip`.',
   },
   {
     name: 'border',
@@ -92,7 +92,7 @@ export const colorTokens: ColorToken[] = [
     light: 'gray[200]',
     dark: 'gray[800]',
     usedBy:
-      'Unselected `Chip` border. `Input` and `Textarea` `variant="outline"` border without an error. `ItemGroup` border and separators. `Divider`. Unchecked `Checkbox` border without `invalid`. Unselected `Radio` border. `Switch` track when off. `Slider` rail. `TabsList` hairline.',
+      'Unselected `Chip` border. `Input` and `Textarea` `variant="outline"` border without an error. `ItemGroup` border and separators. `Divider`. Unchecked `Checkbox` border without `invalid`. Unselected `Radio` border. `Switch` track when off. `Slider` rail. `TabsList` hairline. `Accordion` separators.',
   },
   {
     name: 'primary',
@@ -139,7 +139,7 @@ export const colorTokens: ColorToken[] = [
     light: 'gray[700]',
     dark: 'gray[500]',
     usedBy:
-      '`BaseText` `secondary` color: `Text` `secondary` and `caption`, `ItemDescription`, `CardDescription`, `FieldDescription`, `SectionHeaderDescription`, `StateViewDescription`, `DialogDescription`, unselected `TabsTrigger` label, placeholder of an `Input` with `onPress`.',
+      '`BaseText` `secondary` color: `Text` `secondary` and `caption`, `ItemDescription`, `CardDescription`, `FieldDescription`, `SectionHeaderDescription`, `StateViewDescription`, `DialogDescription`, unselected `TabsTrigger` label, placeholder of an `Input` with `onPress`. `AccordionChevron`.',
   },
   {
     name: 'accent',
