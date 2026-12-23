@@ -1,4 +1,5 @@
 import { createStackNavigator, NavigationContainer } from 'nitro-ui-navigation';
+import { AccordionScreen } from '../screens/AccordionScreen';
 import { AppBarScreen } from '../screens/AppBarScreen';
 import { AvatarScreen } from '../screens/AvatarScreen';
 import { BaseTextScreen } from '../screens/BaseTextScreen';
@@ -87,6 +88,7 @@ export function Routes() {
         />
         <Stack.Screen name={routes.DIVIDER} component={DividerScreen} />
         <Stack.Screen name={routes.TABS} component={TabsScreen} />
+        <Stack.Screen name={routes.ACCORDION} component={AccordionScreen} />
         {/* Feedback */}
         <Stack.Screen name={routes.SKELETON} component={SkeletonScreen} />
         <Stack.Screen name={routes.SPINNER} component={SpinnerScreen} />
