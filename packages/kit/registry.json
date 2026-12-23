@@ -6,7 +6,7 @@
       "name": "theme",
       "type": "theme",
       "title": "Theme",
-      "description": "Design tokens every component reads (colors in light and dark, typography, spacing, radius, sizes, opacity, motion), and the types shared by kit items.",
+      "description": "Design tokens every component reads (colors and shadow in light and dark, typography, spacing, radius, sizes, opacity, motion), and the types shared by kit items.",
       "files": [
         {
           "path": "theme/theme.ts",
@@ -117,6 +117,15 @@
       ],
       "dependencies": [],
       "registryDependencies": ["pressable", "icon", "spinner"]
+    },
+    {
+      "name": "fab",
+      "type": "component",
+      "title": "Fab",
+      "description": "A button that floats above the content, for the main action of a screen.",
+      "files": [{ "path": "components/fab.tsx", "type": "component" }],
+      "dependencies": [],
+      "registryDependencies": ["button", "icon", "pressable"]
     },
     {
       "name": "chip",
