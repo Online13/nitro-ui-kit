@@ -42,8 +42,6 @@ const css = [
       `${checked} [data-code='${theme.id}']{display:block}`,
     ];
   }),
-  // The theme of the app has no font to add.
-  `.home-theme:has([value='shelfmark']:checked) .home-theme-font{display:none}`,
   ...screens.map(
     ([id]) =>
       `.home-theme:has([value='${id}']:checked) [data-screen='${id}']{display:flex}`,
@@ -139,12 +137,6 @@ const css = [
             />
           </div>
         ))}
-        <p class="home-theme-font">
-          <code>font</code> is not a key of the kit yet: add it to{' '}
-          <code>TypographyStyle</code>, then <code>{'font={style.font}'}</code>{' '}
-          to <code>BaseText</code> and <code>ButtonText</code>. Both files are
-          in your app.
-        </p>
       </div>
 
       <div class="home-theme-phone" aria-hidden="true">
