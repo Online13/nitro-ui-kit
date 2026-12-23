@@ -6,6 +6,7 @@ import editSvg from './edit.svg';
 import heartFilledSvg from './heart-filled.svg';
 import heartSvg from './heart.svg';
 import moreSvg from './more.svg';
+import plusSvg from './plus.svg';
 import searchSvg from './search.svg';
 import shareSvg from './share.svg';
 import starSvg from './star.svg';
@@ -34,6 +35,7 @@ export const icons = {
   heartFilled: icon('heart.fill', heartFilledSvg),
   more: icon('ellipsis', moreSvg),
   noNetwork: icon('wifi.slash', wifiOffSvg),
+  plus: icon('plus', plusSvg),
   search: icon('magnifyingglass', searchSvg),
   share: icon('square.and.arrow.up', shareSvg),
   star: icon('star.fill', starSvg),

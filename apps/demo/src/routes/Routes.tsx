@@ -11,6 +11,7 @@ import { ChipScreen } from '../screens/ChipScreen';
 import { ContextMenuScreen } from '../screens/ContextMenuScreen';
 import { DialogScreen } from '../screens/DialogScreen';
 import { DividerScreen } from '../screens/DividerScreen';
+import { FabScreen } from '../screens/FabScreen';
 import { FieldScreen } from '../screens/FieldScreen';
 import { HomeScreen } from '../screens/HomeScreen';
 import { IconButtonScreen } from '../screens/IconButtonScreen';
@@ -60,6 +61,7 @@ export function Routes() {
         {/* Actions */}
         <Stack.Screen name={routes.BUTTON} component={ButtonScreen} />
         <Stack.Screen name={routes.ICON_BUTTON} component={IconButtonScreen} />
+        <Stack.Screen name={routes.FAB} component={FabScreen} />
         <Stack.Screen name={routes.CHIP} component={ChipScreen} />
         {/* Forms */}
         <Stack.Screen name={routes.INPUT} component={InputScreen} />
