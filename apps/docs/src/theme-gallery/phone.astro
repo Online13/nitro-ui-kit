@@ -1,0 +1,43 @@
+---
+import './gallery.css';
+import './themes/overrides.css';
+import { themes, themeStyle, type ThemeId } from './themes';
+
+// A phone whose screen reads one theme. Its content is made of the `kit-*` components.
+const { theme, os = 'ios' } = Astro.props as {
+  theme: ThemeId;
+  os?: 'ios' | 'android';
+};
+---
+
+<div class="theme-phone" data-os={os} aria-hidden="true">
+  <div
+    class={`kit-screen theme-screen theme-${theme}`}
+    data-theme={theme}
+    style={themeStyle(themes[theme])}
+  >
+    <div class="theme-status">
+      <span>9:41</span>
+      <i></i>
+      <svg width="26" height="12" viewBox="0 0 26 12" fill="currentColor">
+        <rect
+          x=".5"
+          y=".5"
+          width="21"
+          height="11"
+          rx="3"
+          fill="none"
+          stroke="currentColor"
+          opacity=".5"
+        ></rect>
+        <rect x="2.5" y="2.5" width="15" height="7" rx="1.5"></rect>
+        <path
+          d="M23.5 4v4c.9-.3 1.5-1.1 1.5-2s-.6-1.7-1.5-2z"
+          opacity=".5"
+        ></path>
+      </svg>
+    </div>
+    <slot />
+    <div class="theme-home"></div>
+  </div>
+</div>

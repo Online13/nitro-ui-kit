@@ -1,0 +1,83 @@
+/*
+ * What a theme changes in the components themselves, where a token is not enough. In an app,
+ * these are edits in the copied files, such as `components/ui/button.tsx`. Colors are tokens.
+ */
+
+/* Classic: the card floats. */
+[data-theme='classic'] .kit-card[data-filled] {
+  box-shadow:
+    0 1px 3px rgb(0 0 0 / 0.08),
+    0 14px 34px rgb(0 0 0 / 0.12);
+}
+
+/* Track: the numbers' face on the buttons, and square icon buttons. */
+[data-theme='track'] .kit-button {
+  font-family: var(--kit-font-heading);
+  font-size: var(--kit-type-heading-size);
+  font-weight: var(--kit-type-heading-weight);
+}
+[data-theme='track'] .kit-icon-button[data-background] {
+  border-radius: 0;
+}
+
+/* Dusk: an outline is lost on the gradient, so `contained` gets the veil. */
+[data-theme='dusk'] .kit-button[data-variant='contained'] {
+  border-color: transparent;
+  background: var(--kit-color-surface);
+}
+
+/* Frost: the edge of the glass catches the light. */
+[data-theme='frost'] :is(.kit-card[data-filled], .kit-segmented-control) {
+  border: var(--kit-size-hairline) solid var(--kit-color-border);
+}
+[data-theme='frost'] .kit-item-group {
+  background: var(--kit-color-surface);
+}
+[data-theme='frost'] .kit-segment[data-selected] {
+  background: var(--kit-color-secondary);
+}
+[data-theme='frost'] .kit-switch:not([data-on]) .kit-switch-track {
+  background: var(--kit-color-on-muted);
+}
+[data-theme='frost'] .kit-checkbox-box:not([data-checked]) {
+  border-color: var(--kit-color-on-muted);
+}
+
+/* Press: a card is a rule above its text, and a group is rules between its rows. */
+[data-theme='press'] .kit-card[data-filled] {
+  border-top: 4px solid var(--kit-color-border);
+  padding-inline: 0;
+}
+[data-theme='press'] .kit-item-group {
+  border-inline: 0;
+}
+[data-theme='press'] .kit-item {
+  padding-inline: 0;
+}
+[data-theme='press'] .kit-avatar {
+  border-radius: 0;
+}
+
+/* Play: a darker edge under what can be pressed. It is a border, so it takes its place. */
+[data-theme='play'] .kit-button:not([data-variant='link']) {
+  --edge: color-mix(in srgb, var(--kit-button-main) 78%, black);
+
+  border-bottom: 5px solid var(--edge);
+}
+[data-theme='play']
+  .kit-button:is([data-variant='contained'], [data-variant='ghost']) {
+  --edge: var(--kit-color-border);
+
+  border-color: var(--kit-color-border);
+  color: var(--kit-color-text);
+}
+[data-theme='play'] :is(.kit-card[data-filled], .kit-item-group) {
+  border: var(--kit-size-hairline) solid var(--kit-color-border);
+  border-bottom-width: 5px;
+}
+
+/* Night and Violet: a group is a tile, with no line around it. */
+:is([data-theme='night'], [data-theme='violet']) .kit-item-group {
+  border: 0;
+  background: var(--kit-color-surface);
+}

@@ -1,0 +1,865 @@
+---
+import Phone from './phone.astro';
+import { docsRoute } from '@/lib/shared';
+import { themes } from './themes';
+
+/*
+ * Not used by the site, kept for later: nine invented apps, each with its own theme from `themes/`.
+ * It was the Theming section of the landing page. To show it again, import this file in a page.
+ *
+ * It goes further than the kit theme does: the fonts and the background images are not in the kit
+ * `theme.ts`, and `themes/overrides.css` changes the components themselves.
+ */
+const screens = [
+  { id: 'classic', os: 'ios' },
+  { id: 'cobalt', os: 'android' },
+  { id: 'track', os: 'ios' },
+  { id: 'dusk', os: 'android' },
+  { id: 'play', os: 'ios' },
+  { id: 'night', os: 'android' },
+  { id: 'frost', os: 'ios' },
+  { id: 'violet', os: 'android' },
+  { id: 'press', os: 'ios' },
+] as const;
+const swatches = ['background', 'primary', 'secondary'] as const;
+const icons = {
+  search:
+    'M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z',
+  home: 'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z',
+  library: 'M4 4h4v16H4zM10 4h4v16h-4zM16.2 4.6l3.9-1 4 15.5-3.9 1z',
+  profile:
+    'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z',
+  down: 'M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z',
+  bookmark: 'M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2z',
+  pause: 'M6 5h4v14H6zM14 5h4v14h-4z',
+  stop: 'M6 6h12v12H6z',
+  play: 'M8 5v14l11-7z',
+  sun: 'M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z',
+  set: 'M6 14a6 6 0 0 1 12 0zM2 16h20v2H2z',
+  lamp: 'M9 21h6v-1.5H9zM12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z',
+  lock: 'M18 9h-1V7A5 5 0 0 0 7 7v2H6v12h12zM9 7a3 3 0 0 1 6 0v2H9z',
+  send: 'M12 4l8 8-1.4 1.4L13 7.8V20h-2V7.8l-5.6 5.6L4 12z',
+  add: 'M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z',
+  card: 'M3 5h18v14H3zM5 11v6h14v-6zM5 7v1h14V7z',
+  more: 'M6 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+  close:
+    'M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z',
+  sound: 'M4 9v6h4l5 5V4L8 9zm12 3a4 4 0 0 0-2-3.5v7a4 4 0 0 0 2-3.5z',
+  moon: 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z',
+};
+const books = [
+  ['secret-garden', 'The Secret Garden', 'F. H. Burnett'],
+  ['dracula', 'Dracula', 'Bram Stoker'],
+  ['wizard-of-oz', 'The Wizard of Oz', 'L. Frank Baum'],
+];
+const tabs = [
+  ['Home', icons.home],
+  ['Library', icons.library],
+  ['Search', icons.search],
+  ['Profile', icons.profile],
+];
+const days = [
+  ['Sunday', '15° to 23°'],
+  ['Monday', '14° to 19°'],
+  ['Tuesday', '16° to 24°'],
+];
+const wave = [
+  14, 26, 40, 22, 52, 34, 64, 44, 28, 58, 72, 38, 50, 30, 62, 42, 24, 54, 36,
+  46, 20, 32, 48, 26, 38, 18, 30, 14,
+];
+const week = [
+  ['M', 42],
+  ['T', 68],
+  ['W', 30],
+  ['T', 84],
+  ['F', 56],
+  ['S', 100],
+  ['S', 12],
+] as const;
+const hours = [
+  ['18', 21, 'sun'],
+  ['19', 20, 'sun'],
+  ['20', 18, 'set'],
+  ['21', 16, 'moon'],
+  ['22', 15, 'moon'],
+] as const;
+const answers = ['the bread', 'the apple', 'the cheese'];
+const recent = [
+  ['treasure-island', 'Treasure Island'],
+  ['jungle-book', 'The Jungle Book'],
+  ['dracula', 'Dracula'],
+  ['tom-sawyer', 'Tom Sawyer'],
+];
+const shelf = [
+  ['hound-of-the-baskervilles', 'Mystery night', 'Holmes, Dupin'],
+  ['peter-rabbit', 'Before sleep', 'Short tales'],
+  ['anne-of-green-gables', 'Green summers', 'Montgomery'],
+];
+const payments = [
+  ['Bakery', 'Today, 8:12', '−€4.20'],
+  ['Liam', 'Yesterday', '+€35.00'],
+  ['Train ticket', 'Friday', '−€18.90'],
+];
+const articles = [
+  ['2', 'The spider who saved a hat maker'],
+  ['3', 'Letters from a lighthouse'],
+];
+const habits = [
+  ['Walk 20 minutes', 'Every day', true],
+  ['Read a chapter', 'Before bed', false],
+  ['Call Sam', 'On Sunday', false],
+] as const;
+---
+
+<section class="home-themes" id="theming">
+  <div class="home-container home-themes-text">
+    <p class="home-label">Theming</p>
+    <h2>Make it look like yours.</h2>
+    <div>
+      <p>
+        Set your colors, type and corners in one file, and the components
+        follow.
+      </p>
+      <a
+        class="home-action"
+        data-variant="secondary"
+        href={`${docsRoute}/foundations`}
+      >
+        See the foundations
+      </a>
+    </div>
+  </div>
+
+  <div class="theme-row">
+    <ul
+      class="theme-line"
+      style={`--phones:${screens.length}`}
+      aria-label="Nine themes"
+    >
+      {screens.map(({ id, os }) => (
+        <li>
+          <p>
+            <b>{themes[id].name}</b>
+            <span aria-hidden="true">
+              {swatches.map((token) => (
+                <i style={`background:${themes[id].light[token]}`} />
+              ))}
+            </span>
+          </p>
+          <Phone theme={id} os={os}>
+            {id === 'classic' && (
+              <>
+                <div class="kit-section-header top">
+                  <div class="kit-section-header-content">
+                    <span
+                      class="kit-type-secondary"
+                      data-text-color="secondary"
+                    >
+                      Good morning
+                    </span>
+                    <span class="kit-type-large-title">Maya</span>
+                  </div>
+                  <span class="kit-avatar">
+                    <img src="/avatars/maya.svg" alt="" />
+                  </span>
+                </div>
+                <div class="kit-input">
+                  <div class="kit-input-field">
+                    <span class="kit-icon" data-size="20" data-color="onMuted">
+                      <svg viewBox="0 0 24 24">
+                        <path d={icons.search} />
+                      </svg>
+                    </span>
+                    <span class="kit-input-text" data-placeholder>
+                      Title or author
+                    </span>
+                  </div>
+                </div>
+                <div class="kit-card reading" data-filled>
+                  <div class="kit-card-media" data-radius="sm">
+                    <img
+                      class="kit-card-image"
+                      src="/covers/treasure-island.jpg"
+                      alt=""
+                    />
+                  </div>
+                  <div class="kit-card-content">
+                    <span class="kit-type-caption" data-text-color="secondary">
+                      Continue reading
+                    </span>
+                    <span class="kit-type-heading">Treasure Island</span>
+                    <span
+                      class="kit-type-secondary"
+                      data-text-color="secondary"
+                    >
+                      Chapter 12 of 34
+                    </span>
+                    <span class="kit-slider" style="--kit-slider-value: 0.35">
+                      <span class="kit-slider-rail">
+                        <span class="kit-slider-fill" />
+                      </span>
+                      <span class="kit-slider-thumb" />
+                    </span>
+                    <span class="kit-button" data-self="start">
+                      <span>Resume</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="kit-section-header">
+                  <div class="kit-section-header-content">
+                    <span class="kit-type-heading">For you</span>
+                  </div>
+                  <div class="kit-section-header-action">
+                    <span
+                      class="kit-button"
+                      data-variant="link"
+                      data-color="accent"
+                    >
+                      <span>See all</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="books">
+                  {books.map(([cover, title, author]) => (
+                    <div class="kit-card">
+                      <div class="kit-card-media" data-radius="sm">
+                        <img
+                          class="kit-card-image"
+                          src={`/covers/${cover}.jpg`}
+                          alt=""
+                        />
+                      </div>
+                      <div class="kit-card-content">
+                        <span class="kit-type-body-strong" data-lines="1">
+                          {title}
+                        </span>
+                        <span
+                          class="kit-type-secondary"
+                          data-text-color="secondary"
+                          data-lines="1"
+                        >
+                          {author}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div class="tab-bar">
+                  <div class="kit-divider" />
+                  {tabs.map(([label, path], index) => (
+                    <span
+                      class="kit-type-caption"
+                      data-text-color={index === 0 ? 'accent' : 'secondary'}
+                    >
+                      <span
+                        class="kit-icon"
+                        data-color={index === 0 ? 'accent' : 'onMuted'}
+                      >
+                        <svg viewBox="0 0 24 24">
+                          <path d={path} />
+                        </svg>
+                      </span>
+                      {label}
+                    </span>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {id === 'cobalt' && (
+              <>
+                <div class="between top">
+                  <span class="kit-icon-button" data-background="secondary">
+                    <span class="kit-icon">
+                      <svg viewBox="0 0 24 24">
+                        <path d={icons.down} />
+                      </svg>
+                    </span>
+                  </span>
+                  <span class="kit-type-body-strong">Chapter 5</span>
+                  <span class="kit-icon-button" data-background="secondary">
+                    <span class="kit-icon">
+                      <svg viewBox="0 0 24 24">
+                        <path d={icons.bookmark} />
+                      </svg>
+                    </span>
+                  </span>
+                </div>
+                <div class="disc">
+                  <div class="kit-card-media" data-radius="sm">
+                    <img
+                      class="kit-card-image"
+                      src="/covers/wind-in-the-willows.jpg"
+                      alt=""
+                    />
+                  </div>
+                </div>
+                <span class="kit-type-large-title">
+                  The Wind in the Willows
+                </span>
+                <span class="kit-type-body" data-text-color="secondary">
+                  Kenneth Grahame
+                </span>
+                <div class="wave">
+                  {wave.map((height, index) => (
+                    <i
+                      style={`height:${height}px`}
+                      data-on={index < 12 ? '' : undefined}
+                    />
+                  ))}
+                </div>
+                <div
+                  class="between kit-type-caption"
+                  data-text-color="secondary"
+                >
+                  <span>14:08</span>
+                  <span>31:40</span>
+                </div>
+                <div class="controls">
+                  <span
+                    class="kit-button"
+                    data-variant="ghost"
+                    data-color="secondary"
+                  >
+                    <span>−15</span>
+                  </span>
+                  <span class="kit-icon-button" data-background="primary">
+                    <span class="kit-icon">
+                      <svg viewBox="0 0 24 24">
+                        <path d={icons.pause} />
+                      </svg>
+                    </span>
+                  </span>
+                  <span
+                    class="kit-button"
+                    data-variant="ghost"
+                    data-color="secondary"
+                  >
+                    <span>+30</span>
+                  </span>
+                </div>
+                <div class="chips">
+                  <span
+                    class="kit-chip kit-type-body-strong"
+                    data-variant="filled"
+                    data-size="big"
+                  >
+                    Speed 1.2
+                  </span>
+                  <span
+                    class="kit-chip kit-type-body-strong"
+                    data-variant="filled"
+                    data-size="big"
+                  >
+                    Sleep timer
+                  </span>
+                </div>
+              </>
+            )}
+
+            {id === 'track' && (
+              <>
+                <div class="between top">
+                  <span class="kit-type-body-strong">Saturday run</span>
+                  <span class="kit-type-body">Lap 9</span>
+                </div>
+                <span class="kit-type-large-title">8.42</span>
+                <div class="between kit-type-body">
+                  <span>kilometers</span>
+                  <span>of 10</span>
+                </div>
+                <div class="progress">
+                  <i />
+                </div>
+                <div class="tiles">
+                  <div class="kit-card" data-filled="primary">
+                    <span class="kit-type-caption">Pace</span>
+                    <span class="kit-type-title">5:12</span>
+                  </div>
+                  <div class="kit-card" data-filled="secondary">
+                    <span class="kit-type-caption">Time</span>
+                    <span class="kit-type-title">43:47</span>
+                  </div>
+                  <div class="kit-card" data-filled="surface">
+                    <span class="kit-type-caption">This week</span>
+                    <div class="week kit-type-caption">
+                      {week.map(([day, value], index) => (
+                        <span data-on={index === 5 ? '' : undefined}>
+                          <i style={`height:${value}%`} />
+                          {day}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <div class="actions">
+                  <span class="kit-button" data-flex>
+                    <span>Pause</span>
+                  </span>
+                  <span class="kit-icon-button" data-background="secondary">
+                    <span class="kit-icon">
+                      <svg viewBox="0 0 24 24">
+                        <path d={icons.stop} />
+                      </svg>
+                    </span>
+                  </span>
+                </div>
+              </>
+            )}
+
+            {id === 'dusk' && (
+              <>
+                <div class="center top">
+                  <span class="kit-type-title">Lisbon</span>
+                  <span class="kit-type-secondary">Sunset at 20:14</span>
+                  <span class="kit-type-large-title">21°</span>
+                  <span class="kit-type-body">
+                    Clear, with a light wind from the sea
+                  </span>
+                  <svg
+                    class="arc"
+                    viewBox="0 0 345 150"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                  >
+                    <path
+                      d="M10 140a162 130 0 0 1 325 0"
+                      opacity=".5"
+                      stroke-width="2"
+                      stroke-dasharray="2 7"
+                    />
+                    <path d="M10 140a162 130 0 0 1 270-98" stroke-width="3" />
+                    <circle cx="280" cy="42" r="15" />
+                  </svg>
+                </div>
+                <div class="kit-segmented-control">
+                  <span class="kit-segment" data-selected>
+                    <span>Today</span>
+                  </span>
+                  <span class="kit-segment">
+                    <span>Tomorrow</span>
+                  </span>
+                  <span class="kit-segment">
+                    <span>Week</span>
+                  </span>
+                </div>
+                <div class="kit-card hours" data-filled="surface">
+                  {hours.map(([hour, degrees, sky]) => (
+                    <div>
+                      <span
+                        class="kit-type-caption"
+                        data-text-color="secondary"
+                      >
+                        {hour}h
+                      </span>
+                      <span class="kit-icon" data-color="accent">
+                        <svg viewBox="0 0 24 24">
+                          <path d={icons[sky]} />
+                        </svg>
+                      </span>
+                      <span class="kit-type-body-strong">{degrees}°</span>
+                    </div>
+                  ))}
+                </div>
+                <div class="kit-item-group">
+                  {days.map(([day, range]) => (
+                    <div class="kit-item">
+                      <div class="kit-item-content">
+                        <span class="kit-type-body-strong">{day}</span>
+                      </div>
+                      <div class="kit-item-actions">
+                        <span
+                          class="kit-type-secondary"
+                          data-text-color="secondary"
+                        >
+                          {range}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {id === 'frost' && (
+              <>
+                <div class="between top">
+                  <span class="kit-type-title">Home</span>
+                  <span class="kit-avatar">
+                    <img src="/avatars/liam.svg" alt="" />
+                  </span>
+                </div>
+                <span class="kit-type-large-title">21.5°</span>
+                <span class="kit-type-body" data-text-color="secondary">
+                  Living room, 48% humidity
+                </span>
+                <div class="kit-segmented-control">
+                  <span class="kit-segment" data-selected>
+                    <span>Living</span>
+                  </span>
+                  <span class="kit-segment">
+                    <span>Kitchen</span>
+                  </span>
+                  <span class="kit-segment">
+                    <span>Bed</span>
+                  </span>
+                </div>
+                <div class="kit-card" data-filled>
+                  <div class="between">
+                    <span class="kit-type-body-strong">Ceiling light</span>
+                    <span
+                      class="kit-type-secondary"
+                      data-text-color="secondary"
+                    >
+                      70%
+                    </span>
+                  </div>
+                  <span class="kit-slider" style="--kit-slider-value: 0.7">
+                    <span class="kit-slider-rail">
+                      <span class="kit-slider-fill" />
+                    </span>
+                    <span class="kit-slider-thumb" />
+                  </span>
+                </div>
+                <div class="pair">
+                  <div class="kit-card" data-filled>
+                    <span class="kit-icon">
+                      <svg viewBox="0 0 24 24">
+                        <path d={icons.lamp} />
+                      </svg>
+                    </span>
+                    <span class="kit-type-body-strong">Lamp</span>
+                    <span class="kit-switch" data-on={true ? '' : undefined}>
+                      <span class="kit-switch-track">
+                        <span class="kit-switch-thumb" />
+                      </span>
+                    </span>
+                  </div>
+                  <div class="kit-card" data-filled>
+                    <span class="kit-icon">
+                      <svg viewBox="0 0 24 24">
+                        <path d={icons.lock} />
+                      </svg>
+                    </span>
+                    <span class="kit-type-body-strong">Door</span>
+                    <span class="kit-switch" data-on={false ? '' : undefined}>
+                      <span class="kit-switch-track">
+                        <span class="kit-switch-thumb" />
+                      </span>
+                    </span>
+                  </div>
+                </div>
+                <span class="kit-button">
+                  <span>Leave home</span>
+                </span>
+              </>
+            )}
+
+            {id === 'press' && (
+              <>
+                <div class="between top">
+                  <span class="kit-type-heading">The Reader</span>
+                  <span class="kit-type-caption" data-text-color="secondary">
+                    Sunday, no. 12
+                  </span>
+                </div>
+                <span class="kit-type-large-title">
+                  Down the rabbit hole, again
+                </span>
+                <span class="kit-type-secondary" data-text-color="accent">
+                  Books, by Nora Lind
+                </span>
+                <div class="lead">
+                  <span class="kit-type-body">
+                    Alice falls for a very long time, and has the calm to look
+                    around. That is still the best joke in the book.
+                  </span>
+                  <div class="kit-card-media">
+                    <img
+                      class="kit-card-image"
+                      src="/covers/alice-in-wonderland.jpg"
+                      alt=""
+                    />
+                  </div>
+                </div>
+                <span class="kit-button">
+                  <span>Keep reading</span>
+                </span>
+                <div
+                  class="kit-card"
+                  data-filled
+                  style="margin-top:22px;padding-bottom:4px"
+                >
+                  <span class="kit-type-heading">Also this week</span>
+                </div>
+                <div class="kit-item-group">
+                  {articles.map(([number, title]) => (
+                    <div class="kit-item">
+                      <span class="kit-type-heading" data-text-color="accent">
+                        {number}
+                      </span>
+                      <div class="kit-item-content">
+                        <span class="kit-type-body">{title}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {id === 'play' && (
+              <>
+                <div class="top">
+                  <span class="kit-icon" data-color="onMuted">
+                    <svg viewBox="0 0 24 24">
+                      <path d={icons.close} />
+                    </svg>
+                  </span>
+                  <div class="progress">
+                    <i />
+                  </div>
+                  <span class="kit-type-body-strong">3 left</span>
+                </div>
+                <span class="kit-type-large-title">What does this mean?</span>
+                <div class="phrase">
+                  <span
+                    class="kit-icon-button"
+                    data-background="secondary"
+                    data-size="big"
+                  >
+                    <span class="kit-icon">
+                      <svg viewBox="0 0 24 24">
+                        <path d={icons.sound} />
+                      </svg>
+                    </span>
+                  </span>
+                  <div class="kit-card" data-filled>
+                    <span class="kit-type-heading">la manzana</span>
+                  </div>
+                </div>
+                <div class="answers">
+                  {answers.map((answer, index) => (
+                    <div
+                      class="kit-card"
+                      data-filled
+                      data-selected={index === 1 ? '' : undefined}
+                    >
+                      <span class="kit-type-body-strong">{answer}</span>
+                      <span
+                        class="kit-type-caption"
+                        data-text-color="secondary"
+                      >
+                        {index + 1}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                <span class="kit-button" data-size="big">
+                  <span>Check</span>
+                </span>
+                <span
+                  class="kit-button"
+                  data-size="big"
+                  data-variant="contained"
+                  style="margin-top:12px"
+                >
+                  <span>Skip</span>
+                </span>
+              </>
+            )}
+
+            {id === 'night' && (
+              <>
+                <div class="between top">
+                  <span class="kit-type-title">Good evening</span>
+                  <span class="kit-avatar">
+                    <img src="/avatars/maya.svg" alt="" />
+                  </span>
+                </div>
+                <div class="chips">
+                  <span class="kit-chip kit-type-body-strong" data-selected>
+                    All
+                  </span>
+                  <span
+                    class="kit-chip kit-type-body-strong"
+                    data-variant="filled"
+                  >
+                    Stories
+                  </span>
+                  <span
+                    class="kit-chip kit-type-body-strong"
+                    data-variant="filled"
+                  >
+                    Podcasts
+                  </span>
+                </div>
+                <div class="recent">
+                  {recent.map(([cover, title]) => (
+                    <div class="kit-item">
+                      <img src={`/covers/${cover}.jpg`} alt="" />
+                      <div class="kit-item-content">
+                        <span class="kit-type-caption">{title}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <span class="kit-type-heading">Made for Maya</span>
+                <div class="shelf">
+                  {shelf.map(([cover, title, text]) => (
+                    <div class="kit-card">
+                      <div class="kit-card-media" data-radius="sm">
+                        <img
+                          class="kit-card-image"
+                          src={`/covers/${cover}.jpg`}
+                          alt=""
+                        />
+                      </div>
+                      <div class="kit-card-content">
+                        <span class="kit-type-body-strong">{title}</span>
+                        <span
+                          class="kit-type-secondary"
+                          data-text-color="secondary"
+                        >
+                          {text}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <span class="kit-button">
+                  <span>Play something</span>
+                </span>
+                <div class="kit-item player">
+                  <div class="kit-item-media" data-variant="image">
+                    <img src="/covers/dracula.jpg" alt="" />
+                  </div>
+                  <div class="kit-item-content">
+                    <span class="kit-type-body-strong">Dracula</span>
+                    <span class="kit-type-caption" data-text-color="secondary">
+                      Chapter 3
+                    </span>
+                  </div>
+                  <span class="kit-icon">
+                    <svg viewBox="0 0 24 24">
+                      <path d={icons.pause} />
+                    </svg>
+                  </span>
+                </div>
+              </>
+            )}
+
+            {id === 'violet' && (
+              <>
+                <div class="between top">
+                  <span class="kit-avatar">
+                    <img src="/avatars/sam.svg" alt="" />
+                  </span>
+                  <span
+                    class="kit-chip kit-type-body-strong"
+                    data-variant="filled"
+                  >
+                    Main account
+                  </span>
+                </div>
+                <span class="kit-type-body balance" data-text-color="secondary">
+                  Balance
+                </span>
+                <span class="kit-type-large-title">€2,480.50</span>
+                <div class="shortcuts kit-type-caption">
+                  <span>
+                    <span class="kit-icon-button" data-background="primary">
+                      <span class="kit-icon">
+                        <svg viewBox="0 0 24 24">
+                          <path d={icons.send} />
+                        </svg>
+                      </span>
+                    </span>
+                    Send
+                  </span>
+                  <span>
+                    <span class="kit-icon-button" data-background="surface">
+                      <span class="kit-icon">
+                        <svg viewBox="0 0 24 24">
+                          <path d={icons.add} />
+                        </svg>
+                      </span>
+                    </span>
+                    Add
+                  </span>
+                  <span>
+                    <span class="kit-icon-button" data-background="surface">
+                      <span class="kit-icon">
+                        <svg viewBox="0 0 24 24">
+                          <path d={icons.card} />
+                        </svg>
+                      </span>
+                    </span>
+                    Cards
+                  </span>
+                  <span>
+                    <span class="kit-icon-button" data-background="surface">
+                      <span class="kit-icon">
+                        <svg viewBox="0 0 24 24">
+                          <path d={icons.more} />
+                        </svg>
+                      </span>
+                    </span>
+                    More
+                  </span>
+                </div>
+                <div class="kit-card" data-filled="secondary">
+                  <span class="kit-type-body-strong">Trip to Lisbon</span>
+                  <span class="kit-type-secondary">€640 saved of €900</span>
+                </div>
+                <div class="between">
+                  <span class="kit-type-heading">Payments</span>
+                  <span class="kit-type-secondary" data-text-color="secondary">
+                    See all
+                  </span>
+                </div>
+                <div class="kit-item-group">
+                  {payments.map(([name, when, amount]) => (
+                    <div class="kit-item">
+                      <div class="kit-item-content">
+                        <span class="kit-type-body-strong">{name}</span>
+                        <span
+                          class="kit-type-secondary"
+                          data-text-color="secondary"
+                        >
+                          {when}
+                        </span>
+                      </div>
+                      <span class="kit-type-body-strong">{amount}</span>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+          </Phone>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  // The same loop as the wall of the hero: copies follow the last phone, enough to fill the window.
+  document.addEventListener('astro:page-load', () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (const line of document.querySelectorAll(
+      '.theme-line:not([data-moving])',
+    )) {
+      const phones = [...line.children];
+      const width = line.getBoundingClientRect().width;
+      const copies = Math.ceil(Math.max(screen.width, innerWidth) / width);
+      for (let copy = 0; copy < copies; copy++)
+        for (const phone of phones) {
+          const clone = phone.cloneNode(true) as HTMLElement;
+          clone.setAttribute('aria-hidden', 'true');
+          line.append(clone);
+        }
+      line.setAttribute('data-moving', '');
+    }
+  });
+</script>
