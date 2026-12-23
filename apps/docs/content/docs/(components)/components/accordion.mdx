@@ -1,0 +1,482 @@
+---
+title: Accordion
+description: A list of sections, each with a header that opens and closes its content.
+status: new
+---
+
+<PhonePreview frame="none">
+  <div className="kit-callouts">
+    <div
+      className="kit-callouts-figure kit-accordion-callouts"
+      data-markers="sides"
+    >
+      <div
+        className="kit-accordion kit-touch-area kit-accordion-demo"
+        data-callout-part="1"
+        data-callout-container="root"
+      >
+        <div
+          className="kit-accordion-item"
+          data-open
+          data-demo-section="1"
+          data-callout-part="2"
+          data-callout-container
+        >
+          <div className="kit-accordion-trigger" data-callout-part="3">
+            <span className="kit-accordion-title kit-type-body-strong">
+              <span data-callout-part="4">Shipping</span>
+            </span>
+            <span className="kit-accordion-chevron" data-callout-part="5" />
+          </div>
+          <div className="kit-accordion-content" data-callout-part="6">
+            <span className="kit-type-body" data-text-color="primary">
+              Delivered in 3 to 5 days.
+            </span>
+          </div>
+        </div>
+        <div className="kit-accordion-item" data-demo-section="2">
+          <div className="kit-accordion-trigger">
+            <span className="kit-accordion-title kit-type-body-strong">
+              Returns
+            </span>
+            <span className="kit-accordion-chevron" />
+          </div>
+          <div className="kit-accordion-content" data-callout-part="6">
+            <span className="kit-type-body" data-text-color="primary">
+              Free for 30 days.
+            </span>
+          </div>
+        </div>
+        <div className="kit-accordion-item" data-demo-section="3">
+          <div className="kit-accordion-trigger">
+            <span className="kit-accordion-title kit-type-body-strong">
+              Payment
+            </span>
+            <span className="kit-accordion-chevron" />
+          </div>
+          <div className="kit-accordion-content" data-callout-part="6">
+            <span className="kit-type-body" data-text-color="primary">
+              By card or on invoice.
+            </span>
+          </div>
+        </div>
+        <span className="kit-touch" aria-hidden="true" />
+      </div>
+      <span className="kit-callout" data-callout="1" data-side="start">
+        <span className="kit-callout-label">Accordion</span>
+      </span>
+      <span className="kit-callout" data-callout="2" data-side="start">
+        <span className="kit-callout-label">AccordionItem</span>
+      </span>
+      <span className="kit-callout" data-callout="3" data-side="end">
+        <span className="kit-callout-label">AccordionTrigger</span>
+      </span>
+      <span className="kit-callout" data-callout="4" data-side="start">
+        <span className="kit-callout-label">AccordionTitle</span>
+      </span>
+      <span className="kit-callout" data-callout="5" data-side="end">
+        <span className="kit-callout-label">AccordionChevron</span>
+      </span>
+      <span className="kit-callout" data-callout="6" data-side="start">
+        <span className="kit-callout-label">AccordionContent</span>
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+`Accordion` is built from parts, like `Tabs`:
+
+- `Accordion`: holds `value`, what is open, and `onChange`. It draws a `border` hairline between two sections, and no frame around them.
+- `AccordionItem`: one section, with its `value`.
+- `AccordionTrigger`: the header, a row that opens and closes the section when it is pressed. It takes any children, in any order.
+- `AccordionTitle`: the title, `Text` `strong`. It fills the free width of the row, and a long title wraps.
+- `AccordionChevron`: an `onMuted` chevron, turned over when the section is open. It takes no props.
+- `AccordionContent`: what the section shows when it is open, with a `spacing.lg` space under it.
+
+`Accordion` is controlled: a press on a header calls `onChange`, and the app sets `value`. A press on a closed section opens it, and a press on an open section closes it. By default one section is open at most: opening one closes the other. With `multiple`, several can be open, and `value` is a list.
+
+A header is at least `sizes.hitTarget` (44 points) high. Pressed, it fades to `motion.pressOpacity`, and does not scale. The header of a `disabled` section is dimmed to `opacity.disabled` and takes no press.
+
+A section opens and closes at once, with no animation, and what is below moves with it. An open section has the height of its content. The content of a closed section is not mounted: it loses its state, such as a text being typed, when the section closes. Keep that state above `Accordion` when it must stay.
+
+The header and the content have no horizontal padding: they line up with what is around the accordion.
+
+## Installation
+
+```npm
+npx nitro-ui-kit add accordion
+```
+
+Also copies: `pressable`, `text`, `base-text`.
+
+## Usage
+
+```tsx
+import {
+  Accordion,
+  AccordionChevron,
+  AccordionContent,
+  AccordionItem,
+  AccordionTitle,
+  AccordionTrigger,
+} from '../components/ui/accordion';
+```
+
+Put the `AccordionItem`s right in the `Accordion`: it draws a separator between two children. A child that is `false` or `null` counts for nothing, so a section can depend on a condition.
+
+```tsx
+const [open, setOpen] = useState<string | null>('shipping');
+
+<Accordion value={open} onChange={setOpen}>
+  <AccordionItem value="shipping">
+    <AccordionTrigger>
+      <AccordionTitle>Shipping</AccordionTitle>
+      <AccordionChevron />
+    </AccordionTrigger>
+    <AccordionContent>
+      <Text>Delivered in 3 to 5 days.</Text>
+    </AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="returns" disabled>
+    <AccordionTrigger>
+      <AccordionTitle>Returns</AccordionTitle>
+      <AccordionChevron />
+    </AccordionTrigger>
+    <AccordionContent>
+      <Text>Free for 30 days.</Text>
+    </AccordionContent>
+  </AccordionItem>
+</Accordion>;
+```
+
+With `multiple`, `value` is the list of the open sections:
+
+```tsx
+const [open, setOpen] = useState<string[]>([]);
+
+<Accordion multiple value={open} onChange={setOpen}>
+  ...
+</Accordion>;
+```
+
+For another icon than the chevron, write a component that reads the state of its section with `useAccordionItem`:
+
+```tsx
+function PlusMinus() {
+  const { expanded } = useAccordionItem();
+  return <Icon source={expanded ? icons.minus : icons.plus} />;
+}
+
+<AccordionTrigger>
+  <AccordionTitle>Shipping</AccordionTitle>
+  <PlusMinus />
+</AccordionTrigger>;
+```
+
+`AccordionItem` takes any children too: a line that is always visible between the header and the content, or the content above the header.
+
+## Use cases
+
+### Frequent questions
+
+A help screen lists its questions, and opens one answer at a time. The list stays short, and the next question is always near.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Help</span>
+  </div>
+  <div className="kit-body">
+    <div className="kit-accordion">
+      <div className="kit-accordion-item" data-open>
+        <div className="kit-accordion-trigger">
+          <span className="kit-accordion-title kit-type-body-strong">
+            Where is my order?
+          </span>
+          <span className="kit-accordion-chevron" />
+        </div>
+        <div className="kit-accordion-content">
+          <span className="kit-type-body" data-text-color="primary">
+            Open the order in your account. The link of the parcel is under its
+            date.
+          </span>
+        </div>
+      </div>
+      <div className="kit-accordion-item">
+        <div className="kit-accordion-trigger">
+          <span className="kit-accordion-title kit-type-body-strong">
+            Can I change the address?
+          </span>
+          <span className="kit-accordion-chevron" />
+        </div>
+      </div>
+      <div className="kit-accordion-item">
+        <div className="kit-accordion-trigger">
+          <span className="kit-accordion-title kit-type-body-strong">
+            How do I return a book?
+          </span>
+          <span className="kit-accordion-chevron" />
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+const [open, setOpen] = useState<string | null>('order');
+
+<Accordion value={open} onChange={setOpen}>
+  {questions.map((question) => (
+    <AccordionItem key={question.id} value={question.id}>
+      <AccordionTrigger>
+        <AccordionTitle>{question.title}</AccordionTitle>
+        <AccordionChevron />
+      </AccordionTrigger>
+      <AccordionContent>
+        <Text>{question.answer}</Text>
+      </AccordionContent>
+    </AccordionItem>
+  ))}
+</Accordion>;
+```
+
+### Details of a product
+
+The page of a book keeps its details in sections. With `multiple`, the reader opens those to compare. The accordion draws no frame: here it is in a `Card` on `surface`. A section that has nothing to show yet is `disabled`.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Treasure Island</span>
+  </div>
+  <div className="kit-body">
+    <div className="kit-surface" style={{ padding: '0 var(--kit-spacing-lg)' }}>
+      <div className="kit-accordion">
+        <div className="kit-accordion-item" data-open>
+          <div className="kit-accordion-trigger">
+            <span className="kit-accordion-title kit-type-body-strong">
+              Details
+            </span>
+            <span className="kit-accordion-chevron" />
+          </div>
+          <div className="kit-accordion-content">
+            <span className="kit-type-body" data-text-color="primary">
+              Paperback, 292 pages, 1883
+            </span>
+          </div>
+        </div>
+        <div className="kit-accordion-item" data-open>
+          <div className="kit-accordion-trigger">
+            <span className="kit-accordion-title kit-type-body-strong">
+              Shipping
+            </span>
+            <span className="kit-accordion-chevron" />
+          </div>
+          <div className="kit-accordion-content">
+            <span className="kit-type-body" data-text-color="primary">
+              Delivered in 3 to 5 days.
+            </span>
+          </div>
+        </div>
+        <div className="kit-accordion-item">
+          <div className="kit-accordion-trigger" data-disabled>
+            <span className="kit-accordion-title kit-type-body-strong">
+              Reviews
+            </span>
+            <span className="kit-accordion-chevron" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+const [open, setOpen] = useState<string[]>(['details', 'shipping']);
+
+<Card
+  layout={{ paddingHorizontal: spacing.lg }}
+  style={{ background: theme.surface, cornerRadius: radius.md }}
+>
+  <Accordion multiple value={open} onChange={setOpen}>
+    <AccordionItem value="details">
+      <AccordionTrigger>
+        <AccordionTitle>Details</AccordionTitle>
+        <AccordionChevron />
+      </AccordionTrigger>
+      <AccordionContent>
+        <Text>Paperback, 292 pages, 1883</Text>
+      </AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="shipping">
+      <AccordionTrigger>
+        <AccordionTitle>Shipping</AccordionTitle>
+        <AccordionChevron />
+      </AccordionTrigger>
+      <AccordionContent>
+        <Text>Delivered in 3 to 5 days.</Text>
+      </AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="reviews" disabled={reviews.length === 0}>
+      <AccordionTrigger>
+        <AccordionTitle>Reviews</AccordionTitle>
+        <AccordionChevron />
+      </AccordionTrigger>
+      <AccordionContent>
+        <ReviewList reviews={reviews} />
+      </AccordionContent>
+    </AccordionItem>
+  </Accordion>
+</Card>;
+```
+
+### Groups of filters
+
+A group of filters says what is chosen while it is closed, and shows the choices when it is open. The value in the header is a component of the app: `useAccordionItem` tells it when to hide.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Filters</span>
+  </div>
+  <div className="kit-body">
+    <div className="kit-accordion">
+      <div className="kit-accordion-item" data-open>
+        <div className="kit-accordion-trigger">
+          <span className="kit-accordion-title kit-type-body-strong">
+            Format
+          </span>
+          <span className="kit-accordion-chevron" />
+        </div>
+        <div className="kit-accordion-content">
+          <div className="kit-row" data-wrap>
+            <span className="kit-chip" data-selected>
+              <span className="kit-type-body-strong">Paper</span>
+            </span>
+            <span className="kit-chip" data-pressable>
+              <span className="kit-type-body-strong">E-book</span>
+            </span>
+            <span className="kit-chip" data-pressable>
+              <span className="kit-type-body-strong">Audio</span>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div className="kit-accordion-item">
+        <div className="kit-accordion-trigger">
+          <span className="kit-accordion-title kit-type-body-strong">
+            Language
+          </span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            English
+          </span>
+          <span className="kit-accordion-chevron" />
+        </div>
+      </div>
+      <div className="kit-accordion-item">
+        <div className="kit-accordion-trigger">
+          <span className="kit-accordion-title kit-type-body-strong">
+            Sort by
+          </span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Newest
+          </span>
+          <span className="kit-accordion-chevron" />
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function ClosedValue({ children }: { children: string }) {
+  const { expanded } = useAccordionItem();
+  if (expanded) return null;
+  return <Text variant="secondary">{children}</Text>;
+}
+
+<Accordion value={open} onChange={setOpen}>
+  <AccordionItem value="format">
+    <AccordionTrigger>
+      <AccordionTitle>Format</AccordionTitle>
+      <ClosedValue>{formatLabels[format]}</ClosedValue>
+      <AccordionChevron />
+    </AccordionTrigger>
+    <AccordionContent>
+      <ChipGroup options={formats} value={format} onChange={setFormat} />
+    </AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="language">
+    <AccordionTrigger>
+      <AccordionTitle>Language</AccordionTitle>
+      <ClosedValue>{languageLabels[language]}</ClosedValue>
+      <AccordionChevron />
+    </AccordionTrigger>
+    <AccordionContent>
+      <ChipGroup options={languages} value={language} onChange={setLanguage} />
+    </AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="sort">
+    <AccordionTrigger>
+      <AccordionTitle>Sort by</AccordionTitle>
+      <ClosedValue>{sortLabels[sort]}</ClosedValue>
+      <AccordionChevron />
+    </AccordionTrigger>
+    <AccordionContent>
+      <ChipGroup options={sorts} value={sort} onChange={setSort} />
+    </AccordionContent>
+  </AccordionItem>
+</Accordion>;
+```
+
+## Props
+
+### Accordion
+
+The props of NitroUI `View`, and:
+
+| Prop       | Type                                                                    | Default | Description                                                                                                                                    |
+| ---------- | ----------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `multiple` | `boolean`                                                               | `false` | Several sections can be open. It sets the type of `value` and `onChange`.                                                                      |
+| `value`    | `T \| null`, or `readonly T[]` with `multiple`                          | None    | The value of the open section, `null` when all are closed. With `multiple`, the values of the open sections.                                   |
+| `onChange` | `(value: T \| null) => void`, or `(value: T[]) => void` with `multiple` | None    | Called on a press on a header, with the section to open, or `null` to close the open one. With `multiple`, with the new list of open sections. |
+
+`T` extends `string`.
+
+### AccordionItem
+
+The props of NitroUI `View`, and:
+
+| Prop       | Type      | Default | Description                                                   |
+| ---------- | --------- | ------- | ------------------------------------------------------------- |
+| `value`    | `string`  | None    | The value of this section.                                    |
+| `disabled` | `boolean` | `false` | Dims the header to `opacity.disabled`, and it takes no press. |
+
+### AccordionTrigger
+
+The props of NitroUI `View`. It adds none. Its `layout` is merged over the row of the header: its children are centered across the row, `spacing.md` apart, with a `spacing.sm` vertical padding.
+
+### AccordionTitle
+
+The props of [Text](/docs/components/text), without `variant`.
+
+### AccordionChevron
+
+It takes no props.
+
+### AccordionContent
+
+The props of NitroUI `View`. It adds none. Its `layout` is merged over `paddingBottom: spacing.lg`.
+
+### useAccordionItem
+
+Returns the state of the `AccordionItem` around the component that calls it, and throws outside of one.
+
+| Value      | Type      | Description                |
+| ---------- | --------- | -------------------------- |
+| `expanded` | `boolean` | The section is open.       |
+| `disabled` | `boolean` | The section is `disabled`. |
+
+## Related
+
+- [Tabs](/docs/components/tabs): one panel at a time, with a bar of tabs above it.
+- [Card](/docs/components/card): a frame around the accordion.
+- [Text](/docs/components/text): `AccordionTitle` is a `Text`.
+- [Pressable](/docs/components/pressable): the press handling of `AccordionTrigger`.

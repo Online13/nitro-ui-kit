@@ -29,6 +29,7 @@ export * from './components/divider';
 export * from './components/slider';
 export * from './components/textarea';
 export * from './components/tabs';
+export * from './components/accordion';
 export * from './hooks/use-messages';
 export * from './components/toast';
 export * from './components/snackbar';

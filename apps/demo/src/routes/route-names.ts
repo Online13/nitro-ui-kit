@@ -35,6 +35,7 @@ export const routes = {
   SECTION_HEADER: 'SectionHeader',
   DIVIDER: 'Divider',
   TABS: 'Tabs',
+  ACCORDION: 'Accordion',
   // Feedback
   SKELETON: 'Skeleton',
   SPINNER: 'Spinner',

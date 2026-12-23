@@ -5653,6 +5653,486 @@
   );
 }
 
+/* ---------- Accordion ---------- */
+
+/*
+ * `Accordion`: `kit-accordion` is a column of `kit-accordion-item`s, with a `sizes.hairline`
+ * `border` line between two of them. `data-open` on an item turns its chevron over and shows its
+ * `kit-accordion-content`, which has a `spacing.lg` space under it. `kit-accordion-trigger` is the
+ * header, a row at least `sizes.hitTarget` high with a `spacing.sm` vertical padding and a
+ * `spacing.md` gap; `data-disabled` dims it to `opacity.disabled`. `kit-accordion-title` is a
+ * `kit-type-body-strong` that fills the row.
+ *
+ * `kit-accordion-chevron` is a box of `sizes.icon`, and in it the bottom and right strokes
+ * (`spacing.xxs`) of a square of `spacing.sm`, rotated 45 degrees, with a `spacing.xs` bottom
+ * margin that moves them up to the center of the box.
+ */
+.kit-accordion {
+  display: flex;
+  flex-direction: column;
+}
+
+.kit-accordion-item + .kit-accordion-item {
+  border-top: var(--kit-size-hairline) solid var(--kit-color-border);
+}
+
+.kit-accordion-trigger {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: var(--kit-spacing-md);
+  min-height: var(--kit-size-hit-target);
+  padding: var(--kit-spacing-sm) 0;
+  transition: opacity calc(var(--kit-motion-press) * 1s) ease-out;
+}
+
+/* Built on Pressable: while pressed, it fades to `motion.pressOpacity` and does not scale. */
+.kit-accordion-trigger:not([data-disabled]):active {
+  opacity: var(--kit-motion-press-opacity);
+}
+
+.kit-accordion-trigger[data-disabled] {
+  opacity: var(--kit-opacity-disabled);
+}
+
+.kit-accordion-title {
+  flex: 1;
+  min-width: 0;
+  color: var(--kit-color-text);
+}
+
+.kit-accordion-chevron {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--kit-size-icon);
+  height: var(--kit-size-icon);
+}
+
+.kit-accordion-chevron::before {
+  content: '';
+  box-sizing: border-box;
+  width: var(--kit-spacing-sm);
+  height: var(--kit-spacing-sm);
+  margin-bottom: var(--kit-spacing-xs);
+  border-right: var(--kit-spacing-xxs) solid var(--kit-color-on-muted);
+  border-bottom: var(--kit-spacing-xxs) solid var(--kit-color-on-muted);
+  rotate: 45deg;
+}
+
+.kit-accordion-item[data-open] .kit-accordion-chevron {
+  rotate: 180deg;
+}
+
+.kit-accordion-content {
+  display: none;
+  padding-bottom: var(--kit-spacing-lg);
+}
+
+.kit-accordion-item[data-open] > .kit-accordion-content {
+  display: block;
+}
+
+/*
+ * Top preview of the Accordion page: three sections, 300 wide (less on a narrow preview), without
+ * `multiple`, the first one open. A `kit-touch` taps the second header, then the third, then the
+ * first. One section is always open, and each content is one line of `body` text, so the height
+ * of the component does not change, and the headers move between points known from the tokens.
+ *
+ * The loop lasts 6 seconds, with the timings of the Tabs demo. Each tap, as in the `Pressable` the
+ * header is built on: the indicator presses, the header fades to `motion.pressOpacity` in
+ * `motion.press` (0.15, 2.5% of the loop), the indicator releases 0.3 seconds after the press and
+ * the header fades back, and `onChange` runs `motion.press` after the release: the open section
+ * closes and the pressed one opens, at once. In seconds: the indicator fades in at the end of the
+ * first content (0.24 to 0.48), glides onto the second header (to 0.96), presses (0.96) and
+ * releases (1.26), and the second section opens (1.41). It glides to the third header (1.8 to
+ * 2.28), presses (2.28), releases (2.58), and the third section opens (2.73). It glides to the
+ * first header (3.12 to 3.72), presses (3.72), releases (4.02), and the first section opens again
+ * (4.17). It glides back into the first content and fades out (4.5 to 5.1).
+ */
+.kit-accordion-callouts {
+  --kit-accordion-demo-loop: 6s;
+  /* Height of an open content: a `body` line, and the space under it. */
+  --kit-accordion-demo-content: calc(
+    var(--kit-type-body-line) + var(--kit-spacing-lg)
+  );
+  /* From the top of a section to the top of the next one, both closed. */
+  --kit-accordion-demo-step: calc(
+    var(--kit-size-hit-target) + var(--kit-size-hairline)
+  );
+  /* The middle of the content of the first section, when it is open. */
+  --kit-accordion-demo-line: calc(
+    var(--kit-size-hit-target) + var(--kit-type-body-line) / 2
+  );
+}
+
+.kit-accordion-demo {
+  width: 300px;
+  max-width: 100%;
+}
+
+/* A closed content keeps its box, with no height: its height is what the loop changes. */
+.kit-accordion-demo .kit-accordion-content {
+  display: block;
+  box-sizing: border-box;
+  height: 0;
+  padding-bottom: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  visibility: hidden;
+}
+
+.kit-accordion-demo [data-open] > .kit-accordion-content {
+  height: var(--kit-accordion-demo-content);
+  visibility: visible;
+}
+
+.kit-accordion-demo [data-demo-section='1'] {
+  --kit-accordion-demo-open: kit-accordion-demo-open-1;
+  --kit-accordion-demo-turn: kit-accordion-demo-turn-1;
+  --kit-accordion-demo-press: kit-accordion-demo-press-1;
+}
+.kit-accordion-demo [data-demo-section='2'] {
+  --kit-accordion-demo-open: kit-accordion-demo-open-2;
+  --kit-accordion-demo-turn: kit-accordion-demo-turn-2;
+  --kit-accordion-demo-press: kit-accordion-demo-press-2;
+}
+.kit-accordion-demo [data-demo-section='3'] {
+  --kit-accordion-demo-open: kit-accordion-demo-open-3;
+  --kit-accordion-demo-turn: kit-accordion-demo-turn-3;
+  --kit-accordion-demo-press: kit-accordion-demo-press-3;
+}
+
+.kit-accordion-demo .kit-accordion-content {
+  animation: var(--kit-accordion-demo-open) var(--kit-accordion-demo-loop)
+    step-end infinite;
+}
+.kit-accordion-demo .kit-accordion-chevron {
+  animation: var(--kit-accordion-demo-turn) var(--kit-accordion-demo-loop)
+    step-end infinite;
+}
+.kit-accordion-demo .kit-accordion-trigger {
+  animation: var(--kit-accordion-demo-press) var(--kit-accordion-demo-loop)
+    infinite;
+}
+.kit-accordion-demo > .kit-touch {
+  animation:
+    kit-accordion-demo-touch var(--kit-accordion-demo-loop) infinite,
+    kit-accordion-demo-touch-press var(--kit-accordion-demo-loop) infinite;
+}
+
+/* The first section is open from the start to the first change, and from the last change. */
+@keyframes kit-accordion-demo-open-1 {
+  0% {
+    height: var(--kit-accordion-demo-content);
+    visibility: visible;
+  }
+  23.5% {
+    height: 0;
+    visibility: hidden;
+  }
+  69.5%,
+  100% {
+    height: var(--kit-accordion-demo-content);
+    visibility: visible;
+  }
+}
+
+@keyframes kit-accordion-demo-open-2 {
+  0% {
+    height: 0;
+    visibility: hidden;
+  }
+  23.5% {
+    height: var(--kit-accordion-demo-content);
+    visibility: visible;
+  }
+  45.5%,
+  100% {
+    height: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-accordion-demo-open-3 {
+  0% {
+    height: 0;
+    visibility: hidden;
+  }
+  45.5% {
+    height: var(--kit-accordion-demo-content);
+    visibility: visible;
+  }
+  69.5%,
+  100% {
+    height: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-accordion-demo-turn-1 {
+  0% {
+    rotate: 180deg;
+  }
+  23.5% {
+    rotate: 0deg;
+  }
+  69.5%,
+  100% {
+    rotate: 180deg;
+  }
+}
+
+@keyframes kit-accordion-demo-turn-2 {
+  0% {
+    rotate: 0deg;
+  }
+  23.5% {
+    rotate: 180deg;
+  }
+  45.5%,
+  100% {
+    rotate: 0deg;
+  }
+}
+
+@keyframes kit-accordion-demo-turn-3 {
+  0% {
+    rotate: 0deg;
+  }
+  45.5% {
+    rotate: 180deg;
+  }
+  69.5%,
+  100% {
+    rotate: 0deg;
+  }
+}
+
+/* The press of each header: 16% for the second, 38% for the third, 62% for the first. */
+@keyframes kit-accordion-demo-press-2 {
+  0%,
+  16% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  18.5%,
+  21% {
+    opacity: var(--kit-motion-press-opacity);
+    animation-timing-function: ease-out;
+  }
+  23.5%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-accordion-demo-press-3 {
+  0%,
+  38% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  40.5%,
+  43% {
+    opacity: var(--kit-motion-press-opacity);
+    animation-timing-function: ease-out;
+  }
+  45.5%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-accordion-demo-press-1 {
+  0%,
+  62% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  64.5%,
+  67% {
+    opacity: var(--kit-motion-press-opacity);
+    animation-timing-function: ease-out;
+  }
+  69.5%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/*
+ * The middle of the pressed headers: the second one under the open first section, then the third
+ * one under the open second section, then the first one. An open content above adds its height.
+ */
+@keyframes kit-accordion-demo-touch {
+  0%,
+  4% {
+    left: 86%;
+    top: var(--kit-accordion-demo-line);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  8% {
+    left: 86%;
+    top: var(--kit-accordion-demo-line);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  16%,
+  30% {
+    left: 72%;
+    top: calc(
+      var(--kit-accordion-demo-step) + var(--kit-accordion-demo-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  38%,
+  52% {
+    left: 72%;
+    top: calc(
+      var(--kit-accordion-demo-step) * 2 + var(--kit-accordion-demo-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  62%,
+  75% {
+    left: 72%;
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  85%,
+  100% {
+    left: 86%;
+    top: var(--kit-accordion-demo-line);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-accordion-demo-touch-press {
+  0%,
+  16% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  18.5%,
+  21% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  23.5%,
+  38% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  40.5%,
+  43% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  45.5%,
+  62% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  64.5%,
+  67% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  69.5%,
+  100% {
+    scale: 1;
+  }
+}
+
+/*
+ * Callouts of the top preview. The header of the first section does not move, so its parts are
+ * named on it. `Accordion` is named on the start edge of its dashed outline, level with its top.
+ * `AccordionTitle` ends a `spacing.xs` before its text, and `AccordionItem` on the start edge of
+ * the outline of the first section, near the bottom of its header. On the end side,
+ * `AccordionTrigger` is named on the end edge of the header, near its top, and
+ * `AccordionChevron` on the end of its strokes, at the middle of the header. `AccordionContent` has
+ * no outline at rest, as it would meet the one of its section: its callout ends a `spacing.xs`
+ * before its text, and follows the open section, with the step of `onChange`.
+ *
+ * The indicator moves between 72% and 86% of the width, past the end of the texts: its edge comes
+ * no nearer than 20 points to the end edge of the component, and the end lines stop within 4
+ * points of that edge. It crosses no line, no dot and no legend.
+ */
+.kit-accordion-callouts > [data-callout='1'] {
+  --kit-callout-x: calc(var(--kit-spacing-sm) * -1);
+  --kit-callout-y: 0px;
+}
+
+.kit-accordion-callouts > [data-callout='2'] {
+  --kit-callout-x: calc(var(--kit-spacing-xs) * -1);
+  --kit-callout-y: calc(var(--kit-size-hit-target) - var(--kit-spacing-xs));
+}
+
+.kit-accordion-callouts > [data-callout='3'] {
+  --kit-callout-x: 100%;
+  --kit-callout-y: var(--kit-spacing-xs);
+}
+
+.kit-accordion-callouts > [data-callout='4'] {
+  --kit-callout-x: calc(var(--kit-spacing-xs) * -1);
+  --kit-callout-y: calc(var(--kit-size-hit-target) / 2);
+}
+
+.kit-accordion-callouts > [data-callout='5'] {
+  --kit-callout-x: calc(100% - var(--kit-spacing-xs));
+  --kit-callout-y: calc(var(--kit-size-hit-target) / 2);
+}
+
+.kit-accordion-callouts > [data-callout='6'] {
+  --kit-callout-x: calc(var(--kit-spacing-xs) * -1);
+  --kit-callout-y: calc(
+    var(--kit-accordion-demo-line) + var(--kit-spacing-xxs)
+  );
+  animation: kit-accordion-demo-callout var(--kit-accordion-demo-loop) step-end
+    infinite;
+}
+
+@keyframes kit-accordion-demo-callout {
+  0% {
+    --kit-callout-y: calc(
+      var(--kit-accordion-demo-line) + var(--kit-spacing-xxs)
+    );
+  }
+  23.5% {
+    --kit-callout-y: calc(
+      var(--kit-accordion-demo-step) + var(--kit-accordion-demo-line)
+    );
+  }
+  45.5% {
+    --kit-callout-y: calc(
+      var(--kit-accordion-demo-step) * 2 + var(--kit-accordion-demo-line)
+    );
+  }
+  69.5%,
+  100% {
+    --kit-callout-y: calc(
+      var(--kit-accordion-demo-line) + var(--kit-spacing-xxs)
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-accordion-demo .kit-accordion-content,
+  .kit-accordion-demo .kit-accordion-chevron,
+  .kit-accordion-demo .kit-accordion-trigger,
+  .kit-accordion-callouts > [data-callout='6'] {
+    animation: none;
+  }
+}
+
 /* ---------- Dialog ---------- */
 
 /*

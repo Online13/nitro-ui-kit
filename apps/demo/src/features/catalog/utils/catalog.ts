@@ -144,6 +144,11 @@ export const catalog: readonly CatalogSection[] = [
         title: 'Tabs',
         description: 'Bar of tabs and the selected panel',
       },
+      {
+        route: routes.ACCORDION,
+        title: 'Accordion',
+        description: 'Sections that open and close',
+      },
     ],
   },
   {

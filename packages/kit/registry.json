@@ -399,6 +399,20 @@
       "registryDependencies": ["pressable", "text"]
     },
     {
+      "name": "accordion",
+      "type": "component",
+      "title": "Accordion",
+      "description": "A list of sections that open and close, built from parts.",
+      "files": [
+        {
+          "path": "components/accordion.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": ["pressable", "text"]
+    },
+    {
       "name": "use-messages",
       "type": "hook",
       "title": "useMessages",
