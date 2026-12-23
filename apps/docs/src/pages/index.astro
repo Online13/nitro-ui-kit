@@ -1,173 +1,64 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import { Home } from '@/components/home';
-import BrickCard from '@/components/brick-card.astro';
-import HomeSections from '@/components/home-sections.astro';
-import NitroUILogo from '@/assets/nitroui-logo.svg';
+import HomeBand from '@/components/home-band.astro';
+import HomeHero from '@/components/home-hero.astro';
+import HomeSection from '@/components/home-section.astro';
+import HomeThemes from '@/components/home-themes.astro';
 import { appName, docsRoute, githubUrl } from '@/lib/shared';
-import { emptyBricks, sequence } from '@/lib/bricks';
-import { source } from '@/lib/source';
-
-const command = 'npx nitro-ui-kit init';
-
-// The wall under the hero: rows of ASCII bricks, where each component of the kit has one brick
-// with its name, `[ Button ]`, once. The named bricks are scattered over the rows, in the part
-// of a row a desktop window shows, and the rest of the wall is empty bricks, `[=====]`.
-// Nothing here is random at build time: the same wall is drawn at every build.
-const componentsRoute = `${docsRoute}/components/`;
-const components = source
-  .getPages()
-  .filter((page) => page.url.startsWith(componentsRoute))
-  .map((page) => ({ name: page.data.title, url: page.url }));
-
-const next = sequence(13);
-const rowCount = 8;
-// A row in characters: wider than a wide window, which cuts it on both sides.
-const rowWidth = 300;
-// The named bricks are in the middle of a row, in what a window 1280 wide shows.
-const namedWidth = 150;
-const namedStart = (rowWidth - namedWidth) / 2;
-// The wall fades out over its first rows (the mask of `home-wall` in global.css): a name there
-// would not be read, so those rows hold empty bricks only.
-const fadedRows = 3;
-const namedRows = rowCount - fadedRows;
-
-// The components in another order than the sidebar, so that a row is not a section.
-const shuffled = [...components];
-for (let index = shuffled.length - 1; index > 0; index--) {
-  const other = Math.floor(next() * (index + 1));
-  [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]];
-}
-
-type Part = { text: string; name?: string; url?: string; litDelay?: number };
-
-// Every row under the faded ones has its share of the named bricks: six or seven of the 34
-// components.
-const rowStart = (row: number) =>
-  Math.round((Math.max(row - fadedRows, 0) * shuffled.length) / namedRows);
-const wall = Array.from({ length: rowCount }, (_, row) => {
-  const names = shuffled.slice(rowStart(row), rowStart(row + 1));
-  const parts: Part[] = [];
-  let column = 0;
-  names.forEach((component, index) => {
-    // Each named brick has its own share of the middle of the row, and a place in it.
-    const share = namedWidth / names.length;
-    const brick = `[ ${component.name} ]`;
-    const free = Math.max(share - brick.length - 2, 0);
-    // One row in two starts a quarter of a share later, so the names do not line up in columns.
-    const shift = row % 2 === 0 ? 0 : share / 4;
-    const start = Math.max(
-      Math.floor(namedStart + shift + index * share + next() * free),
-      column + 2,
-    );
-    // A space on each side of the empty bricks, but none at the start of the row.
-    const lead = column === 0 ? '' : ' ';
-    parts.push({
-      text: `${lead}${emptyBricks(start - column - lead.length - 1, next)} `,
-    });
-    // One named brick in two lights up, each at its own time in the loop of 16 seconds.
-    parts.push({
-      text: brick,
-      name: component.name,
-      url: component.url,
-      litDelay: next() < 0.5 ? -next() * 16 : undefined,
-    });
-    column = start + brick.length;
-  });
-  parts.push({ text: ` ${emptyBricks(rowWidth - column - 1, next)}` });
-  return parts;
-});
 ---
 
 <Layout>
   <Home client:load pathname={Astro.url.pathname} params={Astro.params}>
-    {/* The hero and the wall fill the first screen, under the header. */}
-    <div class="home-first-screen">
-      <section class="home-container home-hero flex flex-1 flex-col items-center justify-center pt-16 pb-10 text-center md:pt-20">
-        <div class="flex flex-col items-center gap-8">
-          <div class="flex flex-col items-center gap-5">
-            <h1 class="home-hero-title">
-              Building blocks
-              <br />
-              for{' '}
-              <NitroUILogo
-                class="home-hero-logo"
-                role="img"
-                aria-label="NitroUI"
-              />
-            </h1>
-            <p class="max-w-xl text-base text-balance leading-relaxed text-fd-muted-foreground">
-              Components and a theme for{' '}
-              <a
-                class="text-fd-foreground underline decoration-fd-border underline-offset-4 transition-colors hover:decoration-fd-foreground"
-                href="https://nitro-ui.com"
-              >
-                NitroUI
-              </a>{' '}
-              apps, on iOS and Android. A CLI copies their source into your app,
-              and the code is yours to change.
-            </p>
-          </div>
+    <HomeHero />
 
-          <div class="flex w-full max-w-md flex-wrap items-stretch justify-center gap-3 text-left">
-            <div class="flex min-w-64 flex-1 items-center gap-3 rounded-md border bg-fd-card py-1 pr-1 pl-3.5 font-mono text-[13px]">
-              <span class="select-none text-(--color-site-accent)">$</span>
-              <code class="flex-1 overflow-x-auto whitespace-nowrap">
-                {command}
-              </code>
-              <button
-                type="button"
-                class="rounded-sm px-2 py-1 font-sans text-xs text-fd-muted-foreground transition-colors hover:bg-fd-accent hover:text-fd-foreground"
-                data-copy={command}
-                aria-label={`Copy ${command}`}
-              >
-                Copy
-              </button>
-            </div>
-            <a class="home-action" data-variant="primary" href={docsRoute}>
-              Getting started
-            </a>
-          </div>
-        </div>
-      </section>
+    <HomeSection
+      figure="stack"
+      label="Components"
+      title="The code lands in your app."
+      text="The CLI copies the source of a component next to yours. Change it like any file you wrote."
+      points={[
+        'Only the components you add, and what they need',
+        'Plain TypeScript and React, built on NitroUI',
+        'The CLI asks before it replaces a file you changed',
+      ]}
+      link={{ text: 'Browse the components', href: `${docsRoute}/components` }}
+    >
+      <p class="home-note">
+        Inspired by <a href="https://ui.shadcn.com">shadcn/ui</a>, for NitroUI
+        apps.
+      </p>
+    </HomeSection>
 
-      {/* A decoration: the components are in the navigation of the docs, for a screen reader and the keyboard. */}
-      <div class="home-wall" aria-hidden="true">
-        {wall.map((row, index) => (
-          <div
-            class="home-wall-row"
-            style={`--lay-delay:${(rowCount - 1 - index) * 110}ms`}
-          >
-            <span class="home-wall-line">
-              {row.map((part) =>
-                part.url ? (
-                  <a
-                    class="home-brick"
-                    href={part.url}
-                    tabindex="-1"
-                    data-name={part.name}
-                    data-lit={part.litDelay === undefined ? undefined : ''}
-                    style={
-                      part.litDelay === undefined
-                        ? undefined
-                        : `--lit-delay:${part.litDelay.toFixed(1)}s`
-                    }
-                  >
-                    {part.text}
-                  </a>
-                ) : (
-                  part.text
-                ),
-              )}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
+    <HomeThemes />
 
-    <HomeSections />
+    <HomeBand />
 
-    <BrickCard />
+    <HomeSection
+      figure="registry"
+      label="Registry"
+      title="Your components, one command away."
+      text="Put your components in a public GitHub repository. Any app that uses the kit can add them with the same CLI."
+      points={[
+        'A registry.json and your source files, nothing to build or host',
+        'Your components can build on those of the kit',
+        'Your files get their own folder, apart from the kit',
+      ]}
+      link={{ text: 'Create your registry', href: `${docsRoute}/registry` }}
+    />
+
+    <HomeSection
+      figure="agent"
+      label="Agents"
+      title="Agents look before they write."
+      text="A coding agent sees what your app has, and what would change, before it adds to it."
+      points={[
+        'The rules of the kit, written in your AGENTS.md',
+        'Every page of the docs as plain text',
+        'Commands that show the changes and write nothing',
+      ]}
+      link={{ text: 'Set up your agent', href: `${docsRoute}/agent` }}
+    />
 
     <footer class="border-t border-fd-border">
       <div class="home-container flex flex-col gap-4 py-8 text-base text-fd-muted-foreground sm:flex-row sm:items-center sm:justify-between">
@@ -181,6 +72,12 @@ const wall = Array.from({ length: rowCount }, (_, row) => {
             href={docsRoute}
           >
             Docs
+          </a>
+          <a
+            class="transition-colors hover:text-fd-foreground"
+            href={`${docsRoute}/registry`}
+          >
+            Registry
           </a>
           <a
             class="transition-colors hover:text-fd-foreground"
@@ -199,17 +96,3 @@ const wall = Array.from({ length: rowCount }, (_, row) => {
     </footer>
   </Home>
 </Layout>
-
-<script>
-  // Copy buttons of the commands. One listener on the document, so it survives client navigation.
-  document.addEventListener('click', (event) => {
-    const button = (event.target as Element).closest<HTMLElement>(
-      '[data-copy]',
-    );
-    if (!button) return;
-    navigator.clipboard.writeText(button.dataset.copy ?? '').then(() => {
-      button.textContent = 'Copied';
-      setTimeout(() => (button.textContent = 'Copy'), 1500);
-    });
-  });
-</script>

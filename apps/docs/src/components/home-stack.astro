@@ -1,0 +1,266 @@
+---
+import { Code } from 'astro:components';
+import NitroUILogo from '@/assets/nitroui-logo.svg';
+import { scene } from '@/lib/home-scenes';
+
+/*
+ * The first figure of the landing page: NitroUI, and on it the kit and the code of the app. It
+ * plays in a loop, one scene per component: `add` is typed, the component and what it needs land
+ * in the group of the kit, then a pointer opens the component, and its code scrolls to its end,
+ * with the lines that use another component marked.
+ *
+ * With reduced motion or without JavaScript, the figure is what is written here: a full kit.
+ */
+
+// Short files, that use other components: a scene must not last.
+const scenes = ['button', 'app-bar', 'chip'].map(scene);
+
+// Some components of the kit, with three dots for the others, and the screens of the app.
+const components = [
+  'Button',
+  'Card',
+  'Field',
+  'Switch',
+  'Tabs',
+  'Input',
+  'Avatar',
+  'Slider',
+  'Menu',
+  'Checkbox',
+  'Toast',
+  'Chip',
+  'Dialog',
+  'AppBar',
+  '•••',
+];
+const screens = ['Home', 'Search', 'Library', 'Profile', 'Settings'];
+---
+
+<div class="home-stack" data-stack>
+  <div class="home-stack-command">
+    <span>
+      <i>$ </i>npx nitro-ui-kit add <span data-name>&lt;component&gt;</span>
+    </span>
+    <span data-result></span>
+  </div>
+  <div class="home-stack-group" data-kit>
+    <p>
+      <b>nitro-ui-kit</b>
+      <span>src/components/ui</span>
+    </p>
+    <div>
+      {components.map((component) => (
+        <span class="home-block">{component}</span>
+      ))}
+    </div>
+  </div>
+  <div class="home-stack-group">
+    <p>
+      <b>Your code</b>
+      <span>src/screens</span>
+    </p>
+    <div>
+      {screens.map((screen) => (
+        <span class="home-block">{screen}</span>
+      ))}
+    </div>
+  </div>
+  {scenes.map(({ name, items, code, uses }) => (
+    <div
+      class="home-stack-code"
+      data-scene={name}
+      data-items={items.join()}
+      hidden
+    >
+      <p>src/components/ui/{name}.tsx</p>
+      <div>
+        <Code
+          code={code}
+          lang="tsx"
+          themes={{ light: 'light-plus', dark: 'dark-plus' }}
+          wrap={null}
+          transformers={[
+            {
+              line(node, line) {
+                const file = uses.get(line);
+                if (!file) return;
+                node.properties['data-use'] = '';
+                // The name of the file is at the end of the line, when the line leaves room.
+                const { length } = this.source.split('\n')[line - 1];
+                if (length + file.length < 84)
+                  node.properties['data-file'] = file;
+              },
+            },
+          ]}
+        />
+      </div>
+    </div>
+  ))}
+  <div class="home-stack-base">
+    <NitroUILogo class="home-stack-logo" />
+    <span>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor">
+        <rect x="4" y="1.5" width="8" height="13" rx="2" />
+        <path d="M7 3.5h2" />
+      </svg>
+      iOS
+    </span>
+    <span>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor">
+        <rect x="4" y="1.5" width="8" height="13" rx="1.5" />
+        <path d="M6.5 12.5h3" />
+      </svg>
+      Android
+    </span>
+  </div>
+  <svg class="home-stack-pointer" viewBox="0 0 20 20" data-pointer>
+    <path d="M4 2.5v13.2l3.6-3.3 2.3 5.2 2.5-1.1-2.3-5.1h4.9z"></path>
+  </svg>
+</div>
+
+<script>
+  import { type, wait, whileVisible } from '@/lib/loop';
+
+  const ease = 'cubic-bezier(0.3, 0, 0.1, 1)';
+
+  /** Animates an element from where it is, and leaves it at the end of the animation. */
+  async function move(
+    element: Element,
+    to: Keyframe,
+    duration: number,
+    easing = ease,
+  ) {
+    const animation = element.animate(to, {
+      duration,
+      easing,
+      fill: 'forwards',
+    });
+    await animation.finished;
+    animation.commitStyles();
+    animation.cancel();
+  }
+
+  /** Scrolls the code to its end, with a stop where it uses another component. */
+  async function read(panel: HTMLElement) {
+    const view = panel.querySelector<HTMLElement>(':scope > div')!;
+    const code = view.querySelector<HTMLElement>('pre')!;
+    const end = Math.max(0, code.offsetHeight - view.clientHeight);
+    let top = 0;
+    const scrollTo = async (target: number) => {
+      const distance = Math.abs(target - top);
+      top = target;
+      await move(
+        code,
+        { transform: `translateY(${-top}px)` },
+        Math.min(1800, 500 + distance * 0.6),
+        'cubic-bezier(0.45, 0, 0.25, 1)',
+      );
+    };
+
+    await wait(700);
+    for (const [index, line] of [
+      ...code.querySelectorAll<HTMLElement>('[data-use]'),
+    ].entries()) {
+      const y =
+        line.getBoundingClientRect().top - code.getBoundingClientRect().top;
+      const seen = y < top + view.clientHeight * 0.8;
+      if (!seen) await scrollTo(Math.min(end, y - view.clientHeight * 0.4));
+      if (!seen || index === 0) await wait(1300);
+    }
+    if (top < end) await scrollTo(end);
+    await wait(1200);
+  }
+
+  async function play(stack: HTMLElement) {
+    const ready = whileVisible(stack);
+    const name = stack.querySelector<HTMLElement>('[data-name]')!;
+    const result = stack.querySelector<HTMLElement>('[data-result]')!;
+    const pointer = stack.querySelector<SVGElement>('[data-pointer]')!;
+    const slots = [
+      ...stack.querySelectorAll<HTMLElement>('[data-kit] .home-block'),
+    ];
+    const panels = [...stack.querySelectorAll<HTMLElement>('[data-scene]')];
+
+    const reset = () => {
+      name.textContent = '';
+      result.textContent = '';
+      for (const slot of slots) {
+        slot.textContent = '';
+        slot.dataset.empty = '';
+        delete slot.dataset.added;
+      }
+    };
+    reset();
+
+    for (let index = 0; await ready(); index = (index + 1) % panels.length) {
+      const panel = panels[index];
+      const items = panel.dataset.items!.split(',');
+
+      // The command, then the component and what it needs.
+      await type(name, panel.dataset.scene!);
+      for (const [index, item] of items.entries()) {
+        const slot = slots[index];
+        slot.textContent = item;
+        delete slot.dataset.empty;
+        if (index === 0) slot.dataset.added = '';
+        slot.animate(
+          {
+            opacity: [0, 1],
+            transform: ['translateY(-10px) scale(0.92)', 'none'],
+          },
+          { duration: 320, easing: ease },
+        );
+        await wait(index === 0 ? 420 : 170);
+      }
+      result.textContent = `Wrote ${items.length} files`;
+      await wait(1000);
+      if (!(await ready())) return;
+
+      // The pointer comes from the bottom of the group, and presses the component.
+      const block = slots[0];
+      const origin = stack.getBoundingClientRect();
+      const box = block.getBoundingClientRect();
+      const x = box.left - origin.left + box.width * 0.62;
+      const y = box.top - origin.top + box.height * 0.55;
+      pointer.style.transform = `translate(${x + 110}px, ${y + 150}px)`;
+      move(pointer, { opacity: 1 }, 200);
+      await move(pointer, { transform: `translate(${x}px, ${y}px)` }, 750);
+      await wait(150);
+      await move(block, { transform: 'scale(0.94)' }, 110);
+      await move(block, { transform: 'none' }, 110);
+
+      // The code opens from the block, and closes back into it.
+      panel.hidden = false;
+      const area = panel.getBoundingClientRect();
+      const closed = `inset(${box.top - area.top}px ${area.right - box.right}px ${area.bottom - box.bottom}px ${box.left - area.left}px round 8px)`;
+      panel.style.clipPath = closed;
+      panel.style.opacity = '0';
+      move(pointer, { opacity: 0 }, 200);
+      move(panel, { opacity: 1 }, 120);
+      await move(panel, { clipPath: 'inset(0px 0px 0px 0px round 14px)' }, 480);
+      await read(panel);
+      move(panel, { clipPath: closed }, 420);
+      await wait(300);
+      await move(panel, { opacity: 0 }, 140);
+      panel.hidden = true;
+      panel.querySelector('pre')!.style.transform = '';
+      await wait(700);
+
+      // Back to an app with nothing from the kit.
+      await Promise.all(
+        slots
+          .slice(0, items.length)
+          .map((slot) => move(slot, { opacity: 0 }, 250)),
+      );
+      reset();
+      for (const slot of slots) slot.removeAttribute('style');
+      await wait(500);
+    }
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (const stack of document.querySelectorAll<HTMLElement>('[data-stack]'))
+      play(stack);
+  });
+</script>

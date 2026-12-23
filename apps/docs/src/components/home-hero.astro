@@ -1,0 +1,173 @@
+---
+import NitroUILogo from '@/assets/nitroui-logo.svg';
+import { previewVariables, type Scheme } from '@/components/preview/variables';
+import { componentDemo } from '@/lib/component-demos';
+import { source } from '@/lib/source';
+import { docsRoute } from '@/lib/shared';
+
+const command = 'npx nitro-ui-kit init';
+
+/*
+ * The hero of the landing page, and the wall under it: its bricks are the components themselves,
+ * live, in rows laid as brickwork. A brick is the top preview of its page, and a link to it.
+ */
+const route = `${docsRoute}/components/`;
+const titles = new Map(
+  source
+    .getPages()
+    .filter((page) => page.url.startsWith(route))
+    .map((page) => [page.url.slice(route.length), page.data.title]),
+);
+
+/*
+ * Every brick has one size. A component too tall for it is drawn smaller: `zoom`. Rows of an odd
+ * and an even number of bricks, centered, put each joint over the middle of a brick.
+ *
+ * The grounds are gray, black and one orange. Each row has two dark bricks, three or four steps
+ * apart, also from the last one to the first one of the next turn. The orange is on one brick of
+ * the whole wall, halfway between two dark ones.
+ */
+type Brick = [name: string, ground?: 'dark' | 'orange', zoom?: number];
+const rows: Brick[][] = [
+  [
+    ['avatar', 'dark'],
+    ['chip-group'],
+    ['switch', 'orange'],
+    ['segmented-control'],
+    ['button', 'dark'],
+    ['slider'],
+    ['icon-button'],
+  ],
+  [
+    ['toast'],
+    ['state-view', undefined, 0.8],
+    ['card', 'dark'],
+    ['item', undefined, 0.7],
+    ['menu'],
+    ['bottom-sheet', undefined, 0.7],
+    ['context-menu', 'dark', 0.8],
+    ['checkbox'],
+  ],
+  [
+    ['skeleton'],
+    ['radio'],
+    ['tabs'],
+    ['input', 'dark'],
+    ['chip'],
+    ['snackbar'],
+    ['spinner', 'dark'],
+  ],
+];
+
+const variables = (scheme: Scheme) =>
+  Object.entries(previewVariables(scheme))
+    .map(([name, value]) => `${name}:${value}`)
+    .join(';');
+const style = { light: variables('light'), dark: variables('dark') };
+---
+
+<div>
+  <section class="home-container home-hero">
+    <h1 class="home-hero-title">
+      Building blocks
+      <br />
+      for <NitroUILogo class="home-hero-logo" role="img" aria-label="NitroUI" />
+    </h1>
+    <div class="home-hero-intro">
+      <p>
+        {titles.size} components and a theme, on iOS and Android. A CLI copies
+        their source into your app, and the code is yours to change.
+      </p>
+      <div class="home-hero-actions">
+        <div class="home-command">
+          <span aria-hidden="true">$</span>
+          <code>{command}</code>
+          <button
+            type="button"
+            data-copy={command}
+            aria-label={`Copy ${command}`}
+          >
+            Copy
+          </button>
+        </div>
+        <a
+          class="home-action"
+          data-variant="primary"
+          href={`${docsRoute}/getting-started`}
+        >
+          Getting started
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* A decoration: the components are in the navigation of the docs, for a screen reader and the keyboard. */}
+  <div class="home-wall" aria-hidden="true">
+    {rows.map((row) => (
+      <div class="home-wall-row" style={`--bricks:${row.length}`}>
+        <div class="home-wall-line">
+          {row.map(([name, ground, zoom]) => (
+            <a
+              class="home-brick"
+              tabindex="-1"
+              href={`${route}${name}`}
+              data-ground={ground}
+            >
+              <span class="home-brick-name">{titles.get(name)}</span>
+              <div
+                class="kit-preview"
+                data-callouts="off"
+                data-scheme={ground === 'dark' ? 'dark' : 'light'}
+                style={style[ground === 'dark' ? 'dark' : 'light']}
+              >
+                <div
+                  class="kit-screen"
+                  data-frame="none"
+                  style={zoom ? `zoom:${zoom}` : undefined}
+                  set:html={componentDemo(name)}
+                />
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  // The copy button. One listener on the document, so it survives client navigation.
+  document.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest<HTMLElement>(
+      '[data-copy]',
+    );
+    if (!button) return;
+    navigator.clipboard.writeText(button.dataset.copy ?? '').then(() => {
+      button.textContent = 'Copied';
+      setTimeout(() => (button.textContent = 'Copy'), 1500);
+    });
+  });
+
+  document.addEventListener('astro:page-load', () => {
+    // A row moves by the width of its bricks, then starts again: copies of them follow the last
+    // one, enough to fill the window at any time. With reduced motion, the row does not move.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      for (const line of document.querySelectorAll('.home-wall-line')) {
+        const bricks = [...line.children];
+        const width = line.getBoundingClientRect().width;
+        const copies = Math.ceil(Math.max(screen.width, innerWidth) / width);
+        for (let copy = 0; copy < copies; copy++)
+          line.append(...bricks.map((brick) => brick.cloneNode(true)));
+        line.setAttribute('data-moving', '');
+      }
+    // The overlays wait closed at the start of their loop: they start as they open.
+    for (const loop of document.getAnimations()) {
+      const target = (loop.effect as KeyframeEffect | null)?.target;
+      const name = target?.closest('.home-brick')?.getAttribute('href');
+      const duration = Number(loop.effect?.getComputedTiming().duration);
+      if (!name || !(duration > 2000)) continue;
+      if (/\/(menu|context-menu|bottom-sheet)$/.test(name))
+        loop.currentTime = duration * 0.45;
+    }
+  });
+</script>

@@ -1,0 +1,562 @@
+/*
+ * The Theming section of the landing page (src/components/home-themes.astro). The colors, the type
+ * and the corners of the screen are not here: they are the `--kit-*` variables of the theme, from
+ * src/lib/home-themes.ts. Only the layout of the screen is.
+ */
+
+/*
+ * The fonts of the themes, one file per face, as in an app: a family has one weight, and the browser
+ * draws no other. They are loaded when a theme shows them. Sources: src/assets/home-fonts/SOURCES.md.
+ */
+@font-face {
+  font-family: 'Home Abril';
+  src: url('../assets/home-fonts/abril-fatface.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Home Newsreader';
+  src: url('../assets/home-fonts/newsreader-400.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Home Newsreader Bold';
+  src: url('../assets/home-fonts/newsreader-600.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Home Cormorant';
+  src: url('../assets/home-fonts/cormorant-700.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Home Garamond';
+  src: url('../assets/home-fonts/eb-garamond-500.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Home Garamond Bold';
+  src: url('../assets/home-fonts/eb-garamond-700.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Home Fredoka';
+  src: url('../assets/home-fonts/fredoka-600.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Home Nunito';
+  src: url('../assets/home-fonts/nunito-600.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Home Nunito Bold';
+  src: url('../assets/home-fonts/nunito-800.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Home Literata';
+  src: url('../assets/home-fonts/literata-400.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Home Literata Bold';
+  src: url('../assets/home-fonts/literata-600.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Home Special Elite';
+  src: url('../assets/home-fonts/special-elite.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Home Courier';
+  src: url('../assets/home-fonts/courier-prime-400.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Home Courier Bold';
+  src: url('../assets/home-fonts/courier-prime-700.woff2') format('woff2');
+  font-display: swap;
+}
+
+.home-themes {
+  padding-bottom: 5rem;
+}
+.home-themes > .home-container {
+  max-width: 1200px;
+}
+.home-themes-text {
+  margin-bottom: 2.5rem;
+}
+.home-themes-text h2 {
+  font-size: clamp(1.625rem, 1.375rem + 0.75vw, 2.0625rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.home-themes-text > div > p {
+  max-width: 28rem;
+  margin-block: 1rem 1.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+  color: var(--color-fd-muted-foreground);
+}
+
+/* On a phone: the two pickers, the screen, its note, then the code. */
+.home-theme {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+.home-theme-phone {
+  order: 1;
+}
+.home-theme-note {
+  order: 2;
+  margin-top: 0;
+  text-align: center;
+  text-wrap: balance;
+}
+.home-theme-code {
+  order: 3;
+}
+
+@media (min-width: 1024px) {
+  .home-themes {
+    padding-bottom: 8rem;
+  }
+  .home-themes-text {
+    display: grid;
+    grid-template-columns: 1fr 28rem;
+    column-gap: 4rem;
+    margin-bottom: 3rem;
+  }
+  .home-themes-text > .home-label {
+    grid-column: 1 / -1;
+  }
+  .home-themes-text > div > p {
+    margin-top: 0.25rem;
+  }
+  .home-theme {
+    grid-template-columns: minmax(0, 1fr) 23rem;
+    column-gap: 3rem;
+  }
+  /* The themes are over the code, and the screens over the phone. The code is as tall as the phone for
+     every theme, so the page does not move. */
+  .home-theme-code {
+    order: 1;
+    min-height: 47.125rem;
+  }
+  .home-theme-phone {
+    order: 2;
+  }
+  .home-theme-note {
+    order: 3;
+    grid-column: 2;
+  }
+}
+
+/* ---------- The pickers ---------- */
+
+.home-theme-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.home-theme-picker label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  border: 1px solid var(--color-fd-border);
+  border-radius: var(--radius-md);
+  padding-inline: 0.625rem;
+  background: var(--color-fd-card);
+  cursor: pointer;
+}
+/* A theme is named in its own type. */
+.home-theme-picker b {
+  font-size: 1rem;
+  font-weight: 500;
+  font-synthesis: none;
+  white-space: nowrap;
+}
+.home-theme-picker label:hover {
+  background: var(--color-fd-accent);
+}
+.home-theme-picker label:has(:checked) {
+  border-color: var(--color-fd-foreground);
+  box-shadow: inset 0 0 0 1px var(--color-fd-foreground);
+}
+.home-theme-picker label:has(:focus-visible) {
+  outline: 2px solid var(--color-site-accent);
+  outline-offset: 2px;
+}
+.home-theme-picker span {
+  display: flex;
+}
+.home-theme-picker i {
+  width: 1rem;
+  height: 1rem;
+  margin-inline-start: -0.25rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(128 128 128 / 0.4);
+}
+.home-theme-picker i:first-child {
+  margin-inline-start: 0;
+}
+
+/* The screens: quieter than the themes, which are the subject. */
+.home-theme-tabs {
+  display: flex;
+  align-self: end;
+  justify-content: center;
+  gap: 1.5rem;
+}
+.home-theme-tabs label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border-block: 2px solid transparent;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-fd-muted-foreground);
+  cursor: pointer;
+}
+.home-theme-tabs label:hover {
+  color: var(--color-fd-foreground);
+}
+.home-theme-tabs label:has(:checked) {
+  border-bottom-color: var(--color-fd-foreground);
+  color: var(--color-fd-foreground);
+}
+.home-theme-tabs label:has(:focus-visible) {
+  outline: 2px solid var(--color-site-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- The code ---------- */
+
+.home-theme-code [data-code] {
+  display: none;
+  overflow-x: auto;
+}
+.home-theme-code .home-window-bar {
+  color: var(--color-fd-muted-foreground);
+}
+.home-theme-code .home-window-bar span {
+  margin-inline-start: auto;
+  font-family: var(--font-sans);
+}
+@media (max-width: 639px) {
+  .home-theme-code .home-window-bar span {
+    visibility: hidden;
+    width: 0;
+    height: 0;
+  }
+}
+.home-theme-code pre {
+  width: max-content;
+  min-width: 100%;
+  padding-block: 1rem;
+  background: none !important;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.0625rem;
+}
+.home-theme-code code {
+  font-family: inherit;
+}
+/* The editor is dark in both color schemes. */
+.home-theme-code pre,
+.home-theme-code pre span {
+  color: var(--shiki-dark) !important;
+}
+.home-theme-code .line {
+  position: relative;
+  display: inline-block;
+  min-height: 1lh;
+  padding-inline: 2.5rem 1rem;
+  vertical-align: top;
+}
+.home-theme-font {
+  margin-top: auto;
+  border-top: 1px solid var(--color-fd-border);
+  padding: 0.75rem 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: var(--color-fd-muted-foreground);
+}
+.home-theme-font code {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-fd-foreground);
+}
+/* The color that a line sets, in the margin. */
+.home-theme-code .line[style*='--swatch']::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 6px);
+  left: 1rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--swatch);
+  box-shadow: 0 0 0 1px rgb(128 128 128 / 0.4);
+}
+
+/* ---------- The phone ---------- */
+
+.home-theme-phone {
+  --kit-scale: 1;
+
+  zoom: 0.72;
+  place-self: start center;
+  width: 417px;
+  border: 12px solid #121212;
+  border-radius: 62px;
+  background: #121212;
+  box-shadow: 0 0 0 2px #3a3a3a;
+}
+@media (min-width: 1024px) {
+  .home-theme-phone {
+    zoom: 0.86;
+  }
+}
+.home-theme-phone .kit-screen {
+  font-family: var(--kit-type-body-font);
+  font-synthesis: none;
+  border-radius: 50px;
+}
+/* The font of each token, as `BaseText` and `ButtonText` would set it. */
+.home-theme-phone .kit-type-title {
+  font-family: var(--kit-type-title-font);
+}
+.home-theme-phone .kit-type-heading {
+  font-family: var(--kit-type-heading-font);
+}
+.home-theme-phone :is(.kit-type-body-strong, .kit-button, .kit-segment) {
+  font-family: var(--kit-type-body-strong-font);
+}
+.home-theme-phone [data-native] {
+  font:
+    400 17px/22px system-ui,
+    sans-serif;
+}
+/* A change of theme is seen as a change of the same screen. */
+.home-theme-phone :is(.kit-screen, .kit-screen *) {
+  transition:
+    background-color 250ms,
+    border-color 250ms,
+    border-radius 250ms,
+    color 250ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-theme-phone :is(.kit-screen, .kit-screen *) {
+    transition: none;
+  }
+}
+.home-theme-status {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: 58px;
+  padding: 6px 36px 0;
+  font:
+    600 16px/1 system-ui,
+    sans-serif;
+}
+.home-theme-status i {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 120px;
+  height: 34px;
+  border-radius: 17px;
+  background: #000;
+  translate: -50% 0;
+}
+.home-theme-home {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  width: 136px;
+  height: 5px;
+  border-radius: 3px;
+  background: currentColor;
+  translate: -50% 0;
+}
+
+/* ---------- The screens ---------- */
+
+/* A screen longer than the phone is cut by its edge, as at the top of a scroll. */
+.home-theme-phone [data-screen] {
+  display: none;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.home-theme-phone [data-screen] > * {
+  flex: none;
+}
+.home-theme-phone :is([data-screen='discover'], [data-screen='search']) {
+  padding: var(--kit-spacing-lg) var(--kit-spacing-screen) 0;
+}
+.home-theme-phone [data-overline],
+.home-theme-rating b {
+  font-weight: 600;
+}
+.home-theme-phone .kit-icon[data-text-color='secondary'] {
+  color: var(--kit-color-on-muted);
+}
+.home-theme-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kit-spacing-sm);
+}
+.home-theme-header {
+  display: grid;
+  gap: var(--kit-spacing-xs);
+  margin-bottom: var(--kit-spacing-lg);
+}
+.home-theme-ranking {
+  margin-top: var(--kit-spacing-xxl);
+}
+/* The link is centered on the line of the description. */
+.home-theme-ranking .kit-section-header-action {
+  translate: 0
+    calc((var(--kit-size-hit-target) - var(--kit-type-caption-line)) / 2);
+}
+/* The covers stand on a shelf that runs to the edge of the phone. */
+.home-theme-shelf {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  margin-top: var(--kit-spacing-lg);
+}
+.home-theme-shelf::after {
+  content: '';
+  position: absolute;
+  top: 156px;
+  inset-inline: -10px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--kit-color-border);
+}
+.home-theme-shelf .kit-card {
+  gap: 16px;
+  width: 104px;
+}
+.home-theme-shelf img {
+  width: 104px;
+  height: 156px;
+  border-radius: 4px 4px 0 0;
+  object-fit: cover;
+}
+.home-theme-rows {
+  margin-top: var(--kit-spacing-sm);
+}
+.home-theme-rows .kit-item {
+  gap: 14px;
+  padding: var(--kit-spacing-sm) 0;
+}
+.home-theme-rows img {
+  flex: none;
+  width: 64px;
+  height: 96px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.home-theme-rating {
+  display: flex;
+  align-items: center;
+  gap: var(--kit-spacing-xs);
+}
+.home-theme-rating .kit-icon {
+  width: 14px;
+  height: 14px;
+}
+.home-theme-search {
+  display: flex;
+  align-items: center;
+  gap: var(--kit-spacing-md);
+  margin-bottom: var(--kit-spacing-md);
+}
+.home-theme-search .kit-input {
+  flex: 1;
+}
+.home-theme-search .kit-icon-button .kit-icon {
+  color: var(--kit-color-on-primary);
+}
+.home-theme-summary {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--kit-spacing-lg);
+}
+.home-theme-cover {
+  display: grid;
+  justify-items: center;
+  margin-top: var(--kit-spacing-xl);
+}
+.home-theme-cover img {
+  width: 160px;
+  height: 240px;
+  border-radius: 4px 4px 0 0;
+  object-fit: cover;
+}
+.home-theme-cover::after {
+  content: '';
+  width: 272px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--kit-color-border);
+}
+.home-theme-heading,
+.home-theme-section {
+  display: grid;
+  margin: var(--kit-spacing-xl) var(--kit-spacing-screen) 0;
+}
+.home-theme-heading > .home-theme-rating {
+  margin-block: var(--kit-spacing-xs) var(--kit-spacing-sm);
+}
+.home-theme-heading > .kit-button {
+  justify-self: start;
+}
+.home-theme-section {
+  gap: var(--kit-spacing-md);
+}
+[data-screen='filters'] .kit-app-bar {
+  padding-left: var(--kit-spacing-screen);
+}
+.home-theme-form {
+  display: grid;
+  gap: var(--kit-spacing-xl);
+  padding: var(--kit-spacing-xl) var(--kit-spacing-screen);
+}
+.home-theme-form > div {
+  display: grid;
+  gap: var(--kit-spacing-md);
+}
+.home-theme-label {
+  display: grid;
+  gap: var(--kit-spacing-xs);
+}
+.home-theme-years {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--kit-spacing-md);
+}
+.home-theme-footer {
+  display: flex;
+  gap: var(--kit-spacing-md);
+  margin-top: auto;
+  padding: var(--kit-spacing-md) var(--kit-spacing-screen) 34px;
+}
+.home-theme-footer .kit-button[data-variant='ghost'] {
+  padding-inline: var(--kit-spacing-lg);
+}

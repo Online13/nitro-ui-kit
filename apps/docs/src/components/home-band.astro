@@ -1,0 +1,28 @@
+---
+import { appVersion, docsRoute, githubUrl } from '@/lib/shared';
+
+/*
+ * A band across the landing page, between two of its sections: a short break, on one line. The
+ * version is the one of the CLI.
+ */
+---
+
+<section class="home-band">
+  <div class="home-container">
+    <h2>Follow what comes next.</h2>
+    <p>
+      Version {appVersion} is out, and the kit is still in alpha. See{' '}
+      <a href={`${docsRoute}/roadmap`}>the roadmap</a>, or{' '}
+      <a href={`${githubUrl}/discussions/new?category=ideas`}>
+        suggest a component
+      </a>
+      .
+    </p>
+    <a class="home-action" data-variant="primary" href={githubUrl}>
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="m8 1.75 1.93 3.91 4.32.63-3.13 3.05.74 4.3L8 11.61l-3.86 2.03.74-4.3L1.75 6.29l4.32-.63z"></path>
+      </svg>
+      Star on GitHub
+    </a>
+  </div>
+</section>

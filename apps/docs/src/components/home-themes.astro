@@ -1,0 +1,184 @@
+---
+import '@/styles/home-themes.css';
+import { Code } from 'astro:components';
+import Screens from '@/components/home-theme-screens.astro';
+import { previewVariables } from '@/components/preview/variables';
+import {
+  homeThemeCode,
+  homeThemeColor,
+  homeThemeFont,
+  homeThemeLineColor,
+  homeThemes,
+  homeThemeVariables,
+} from '@/lib/home-themes';
+import { docsRoute, githubUrl } from '@/lib/shared';
+
+/*
+ * The Theming section of the landing page: a screen, and the `theme.ts` that draws it. The screens
+ * (home-theme-screens.astro) are those of Shelfmark (`apps/example`), a real app made with the kit.
+ * They never change with the theme: only the values of the code do.
+ *
+ * There is no script: a checked radio picks the code and the variables of the phone, another one
+ * the screen, in CSS.
+ */
+const initial = 'cloth';
+const screens = [
+  ['discover', 'Discover'],
+  ['search', 'Search'],
+  ['book', 'Book'],
+  ['filters', 'Filters'],
+];
+const swatches = ['background', 'primary'] as const;
+
+const base = Object.entries(previewVariables('light'))
+  .map(([name, value]) => `${name}:${value}`)
+  .join(';');
+const css = [
+  `.home-theme-phone{${base}}`,
+  ...homeThemes.flatMap((theme) => {
+    const checked = `.home-theme:has([value='${theme.id}']:checked)`;
+    return [
+      `${checked} .home-theme-phone{${homeThemeVariables(theme)}}`,
+      `${checked} [data-code='${theme.id}']{display:block}`,
+    ];
+  }),
+  // The theme of the app has no font to add.
+  `.home-theme:has([value='shelfmark']:checked) .home-theme-font{display:none}`,
+  ...screens.map(
+    ([id]) =>
+      `.home-theme:has([value='${id}']:checked) [data-screen='${id}']{display:flex}`,
+  ),
+].join('\n');
+---
+
+<style is:inline set:html={css}></style>
+
+<section class="home-themes" id="theming">
+  <div class="home-container">
+    <div class="home-themes-text">
+      <p class="home-label">Theming</p>
+      <h2>Make it look like yours.</h2>
+      <div>
+        <p>
+          Set your colors, type and corners in one file, and the components
+          follow. Pick a theme: the code of the screens does not change.
+        </p>
+        <a
+          class="home-action"
+          data-variant="secondary"
+          href={`${docsRoute}/foundations`}
+        >
+          See the foundations
+        </a>
+      </div>
+    </div>
+
+    <div class="home-theme">
+      <fieldset class="home-theme-picker">
+        <legend class="sr-only">Theme</legend>
+        {homeThemes.map((theme) => (
+          <label>
+            <input
+              class="sr-only"
+              type="radio"
+              name="home-theme"
+              value={theme.id}
+              checked={theme.id === initial}
+            />
+            <span aria-hidden="true">
+              {swatches.map((key) => (
+                <i style={`background:${homeThemeColor(theme, key)}`} />
+              ))}
+            </span>
+            <b style={`font-family:${homeThemeFont(theme, 'display')}`}>
+              {theme.name}
+            </b>
+          </label>
+        ))}
+      </fieldset>
+
+      <fieldset class="home-theme-tabs">
+        <legend class="sr-only">Screen</legend>
+        {screens.map(([id, name], index) => (
+          <label>
+            <input
+              class="sr-only"
+              type="radio"
+              name="home-theme-screen"
+              value={id}
+              checked={index === 0}
+            />
+            {name}
+          </label>
+        ))}
+      </fieldset>
+
+      <div class="home-window home-theme-code">
+        <div class="home-window-bar">
+          src/theme/theme.ts
+          {homeThemes.map((theme) => (
+            <span data-code={theme.id}>{theme.note}</span>
+          ))}
+        </div>
+        {homeThemes.map((theme) => (
+          <div data-code={theme.id}>
+            <Code
+              code={homeThemeCode(theme)}
+              lang="ts"
+              themes={{ light: 'light-plus', dark: 'dark-plus' }}
+              wrap={null}
+              transformers={[
+                {
+                  line(node, line) {
+                    const text = this.source.split('\n')[line - 1];
+                    const color = homeThemeLineColor(theme, text);
+                    if (color) node.properties.style = `--swatch:${color}`;
+                  },
+                },
+              ]}
+            />
+          </div>
+        ))}
+        <p class="home-theme-font">
+          <code>font</code> is not a key of the kit yet: add it to{' '}
+          <code>TypographyStyle</code>, then <code>{'font={style.font}'}</code>{' '}
+          to <code>BaseText</code> and <code>ButtonText</code>. Both files are
+          in your app.
+        </p>
+      </div>
+
+      <div class="home-theme-phone" aria-hidden="true">
+        <div class="kit-screen">
+          <div class="home-theme-status">
+            <span>9:41</span>
+            <i></i>
+            <svg width="26" height="12" viewBox="0 0 26 12" fill="currentColor">
+              <rect
+                x=".5"
+                y=".5"
+                width="21"
+                height="11"
+                rx="3"
+                fill="none"
+                stroke="currentColor"
+                opacity=".5"
+              ></rect>
+              <rect x="2.5" y="2.5" width="15" height="7" rx="1.5"></rect>
+              <path
+                d="M23.5 4v4c.9-.3 1.5-1.1 1.5-2s-.6-1.7-1.5-2z"
+                opacity=".5"
+              ></path>
+            </svg>
+          </div>
+          <Screens />
+          <div class="home-theme-home"></div>
+        </div>
+      </div>
+
+      <p class="home-note home-theme-note">
+        The screens are from Shelfmark, an app made with the kit.{' '}
+        <a href={`${githubUrl}/tree/main/apps/example`}>See its code</a>
+      </p>
+    </div>
+  </div>
+</section>

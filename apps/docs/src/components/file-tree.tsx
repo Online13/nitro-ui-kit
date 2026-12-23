@@ -30,12 +30,15 @@ function parse(lines: string[]): Entry[] {
   return root;
 }
 
-function Entries({ entries }: { entries: Entry[] }) {
+function Entries({ entries, added }: { entries: Entry[]; added: string[] }) {
   return (
     <ul>
       {entries.map(({ name, folder, children }) => (
         <li key={name}>
-          <span data-folder={folder ? '' : undefined}>
+          <span
+            data-folder={folder ? '' : undefined}
+            data-added={added.includes(name) ? '' : undefined}
+          >
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
               {folder ? (
                 <path d="M1.75 4c0-.7.55-1.25 1.25-1.25h3l1.5 1.75H13c.7 0 1.25.55 1.25 1.25V12c0 .7-.55 1.25-1.25 1.25H3c-.7 0-1.25-.55-1.25-1.25V4Z" />
@@ -45,7 +48,7 @@ function Entries({ entries }: { entries: Entry[] }) {
             </svg>
             {name}
           </span>
-          {children.length > 0 && <Entries entries={children} />}
+          {children.length > 0 && <Entries entries={children} added={added} />}
         </li>
       ))}
     </ul>
@@ -56,14 +59,21 @@ function Entries({ entries }: { entries: Entry[] }) {
  * A tree of files and folders. `tree` is the text of the tree: see `parse`. In a page, indent every
  * line of it by four spaces: MDX removes two of them from each line, and would flatten the tree
  * without them. The Markdown output of the page has that text, in a code block.
+ * `added` names the entries to mark as new: only the landing page has a style for them.
  */
-export function FileTree({ tree }: { tree: string }) {
+export function FileTree({
+  tree,
+  added = [],
+}: {
+  tree: string;
+  added?: string[];
+}) {
   const lines = dedent(tree);
   if (asMarkdown()) return `\`\`\`txt\n${lines.join('\n')}\n\`\`\``;
 
   return (
     <div className="file-tree not-prose">
-      <Entries entries={parse(lines)} />
+      <Entries entries={parse(lines)} added={added} />
     </div>
   );
 }

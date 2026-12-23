@@ -1,0 +1,654 @@
+/*
+ * The gallery of nine themed apps (gallery.astro), which the site does not use. Each screen is 393
+ * by 852, in the px of a phone, and the row scales them with `--theme-zoom`. No color, corner or
+ * font is written here: they come from `themes/`.
+ */
+@font-face {
+  font-family: 'DS Anton';
+  src: url('./fonts/anton.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DS Outfit';
+  font-weight: 300 700;
+  src: url('./fonts/outfit.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DS Unbounded';
+  font-weight: 400 700;
+  src: url('./fonts/unbounded.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DS Bodoni Moda';
+  font-weight: 400 700;
+  src: url('./fonts/bodoni-moda.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DS Inter Tight';
+  font-weight: 400 700;
+  src: url('./fonts/inter-tight.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DS Nunito';
+  font-weight: 400 700;
+  src: url('./fonts/nunito.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DS Sora';
+  font-weight: 400 700;
+  src: url('./fonts/sora.woff2') format('woff2');
+}
+
+.home-themes > .home-container {
+  max-width: 1200px;
+}
+.home-themes-text {
+  margin-bottom: 2.5rem;
+}
+.home-themes-text h2 {
+  font-size: clamp(1.625rem, 1.375rem + 0.75vw, 2.0625rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.home-themes-text > div > p {
+  max-width: 28rem;
+  margin-block: 1rem 1.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+  color: var(--color-fd-muted-foreground);
+}
+@media (min-width: 1024px) {
+  .home-themes-text {
+    display: grid;
+    grid-template-columns: 1fr 28rem;
+    column-gap: 4rem;
+    margin-bottom: 4rem;
+  }
+  .home-themes-text > .home-label {
+    grid-column: 1 / -1;
+  }
+  .home-themes-text > div > p {
+    margin-top: 0.25rem;
+  }
+}
+
+/*
+ * The row of phones moves on its own, without end, one phone every 9 seconds. The gap is a margin
+ * of each phone, so a copy of the phones starts at a whole step.
+ */
+.theme-row {
+  --theme-zoom: 0.68;
+  --theme-gap: 1.125rem;
+  --theme-step: calc(417px * var(--theme-zoom) + var(--theme-gap));
+
+  overflow: clip;
+  padding-top: 4px;
+}
+@media (min-width: 1280px) {
+  .theme-row {
+    --theme-zoom: 0.61;
+  }
+}
+@media (min-width: 1600px) {
+  .theme-row {
+    --theme-zoom: 0.7;
+  }
+}
+.theme-line {
+  display: flex;
+  width: max-content;
+}
+.theme-line[data-moving] {
+  animation: theme-line calc(var(--phones) * 9s) linear infinite;
+}
+@keyframes theme-line {
+  to {
+    transform: translateX(calc(var(--phones) * var(--theme-step) * -1));
+  }
+}
+/* With reduced motion the row is still, so it is moved by hand. */
+@media (prefers-reduced-motion: reduce) {
+  .theme-row {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+.theme-line > li {
+  flex: none;
+  margin-inline-end: var(--theme-gap);
+}
+/* The name of a theme, and three of its colors. */
+.theme-line > li > p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.75rem 1rem;
+  font-size: 0.9375rem;
+}
+.theme-line > li > p b {
+  font-weight: 500;
+}
+.theme-line > li > p span {
+  display: flex;
+}
+.theme-line > li > p i {
+  width: 1rem;
+  height: 1rem;
+  margin-left: -0.25rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(128 128 128 / 0.4);
+}
+
+/* ---------- The phone ---------- */
+
+.theme-phone {
+  zoom: var(--theme-zoom);
+  width: 417px;
+  border: 12px solid #121212;
+  border-radius: 62px;
+  background: #121212;
+  box-shadow: 0 0 0 2px #3a3a3a;
+}
+.theme-phone[data-os='android'] {
+  border-radius: 46px;
+}
+/* In the row, only the top 75% of a phone shows, cut straight: 657 of its 876 px. */
+.theme-row .theme-phone {
+  height: 657px;
+  overflow: hidden;
+  border-bottom: 0;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+  clip-path: inset(-2px -2px 0);
+}
+.kit-screen.theme-screen {
+  --kit-scale: 1;
+
+  border-radius: 50px;
+  padding: 0 var(--kit-spacing-screen);
+  background: var(--kit-background-image), var(--kit-color-background);
+  font-family: var(--kit-font-body);
+  font-synthesis: none;
+}
+.theme-phone[data-os='android'] .kit-screen.theme-screen {
+  border-radius: 34px;
+}
+.theme-screen svg {
+  flex: none;
+  fill: currentColor;
+}
+.theme-screen svg[fill='none'] {
+  fill: none;
+}
+.theme-status {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: 58px;
+  padding: 6px 12px 0;
+  font:
+    600 16px/1 system-ui,
+    sans-serif;
+}
+.theme-status i {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 120px;
+  height: 34px;
+  border-radius: 17px;
+  background: #000;
+  translate: -50% 0;
+}
+[data-os='android'] .theme-status {
+  height: 48px;
+  padding: 0 4px;
+}
+[data-os='android'] .theme-status i {
+  top: 13px;
+  width: 22px;
+  height: 22px;
+}
+.theme-home {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  width: 136px;
+  height: 5px;
+  border-radius: 3px;
+  background: currentColor;
+  translate: -50% 0;
+}
+[data-os='android'] .theme-home {
+  width: 108px;
+  height: 4px;
+}
+
+/* ---------- What the previews of the kit do not have yet ---------- */
+
+.theme-screen :is(.kit-type-large-title, .kit-type-title, .kit-type-heading) {
+  font-family: var(--kit-font-heading);
+}
+.theme-screen .kit-avatar img {
+  width: 100%;
+}
+.theme-screen .kit-chip {
+  justify-content: center;
+}
+.theme-screen .kit-icon-button[data-background='secondary'] {
+  background: var(--kit-color-secondary);
+}
+.theme-screen .kit-icon-button[data-background='accent'] {
+  background: var(--kit-color-accent);
+}
+.theme-screen .kit-icon-button[data-background='primary'] .kit-icon {
+  color: var(--kit-color-on-primary);
+}
+.theme-screen .kit-icon-button[data-background='secondary'] .kit-icon {
+  color: var(--kit-color-on-secondary);
+}
+.theme-screen .kit-icon-button[data-background='accent'] .kit-icon {
+  color: var(--kit-color-on-accent);
+}
+/* A Card with a ground, set by the app through its `style` and `layout`. */
+.theme-screen .kit-card[data-filled] {
+  border-radius: var(--kit-radius-lg);
+  padding: var(--kit-spacing-lg);
+  background: var(--kit-color-surface);
+}
+.theme-screen .kit-card[data-filled='primary'] {
+  background: var(--kit-color-primary);
+  color: var(--kit-color-on-primary);
+}
+.theme-screen .kit-card[data-filled='secondary'] {
+  background: var(--kit-color-secondary);
+  color: var(--kit-color-on-secondary);
+}
+
+/* ---------- The layout of each screen ---------- */
+
+.theme-screen > * {
+  flex: none;
+}
+.theme-screen .between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.theme-screen .top {
+  margin-top: 14px;
+}
+
+.theme-classic .kit-input {
+  margin-top: 20px;
+}
+.theme-classic .reading {
+  flex-direction: row;
+  gap: 18px;
+  margin: 24px 0 18px;
+}
+.theme-classic .reading .kit-card-media {
+  flex: none;
+  width: 112px;
+  height: 168px;
+}
+.theme-classic .reading .kit-card-content {
+  flex: 1;
+}
+.theme-classic .reading .kit-slider {
+  margin-inline: -12px;
+}
+.theme-classic .reading .kit-button {
+  margin-top: auto;
+}
+.theme-classic .kit-section-header:not(.top) {
+  align-items: center;
+}
+.theme-classic .books {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+}
+.theme-classic .books .kit-card {
+  width: 150px;
+}
+.theme-classic .books .kit-card-media {
+  height: 176px;
+}
+.theme-classic .tab-bar {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 9px 16px 26px;
+  background: var(--kit-color-background);
+}
+.theme-classic .tab-bar .kit-divider {
+  position: absolute;
+  inset: 0 0 auto;
+}
+.theme-classic .tab-bar > span {
+  display: grid;
+  justify-items: center;
+}
+
+.theme-cobalt .disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 280px;
+  margin: 8px 0 4px;
+}
+.theme-cobalt .disc::before {
+  content: '';
+  position: absolute;
+  width: 278px;
+  height: 278px;
+  border-radius: 50%;
+  background: var(--kit-color-primary);
+}
+.theme-cobalt .disc .kit-card-media {
+  width: 154px;
+  height: 225px;
+  rotate: -7deg;
+}
+.theme-cobalt .kit-type-large-title {
+  margin-bottom: 6px;
+}
+.theme-cobalt .wave {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 74px;
+  margin-top: 12px;
+}
+.theme-cobalt .wave i {
+  width: 7px;
+  border-radius: 4px;
+  background: var(--kit-color-border);
+}
+.theme-cobalt .wave i[data-on] {
+  background: var(--kit-color-primary);
+}
+.theme-cobalt .controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.theme-cobalt .controls .kit-button {
+  width: 88px;
+}
+.theme-cobalt .controls .kit-icon-button {
+  width: 84px;
+  height: 84px;
+}
+.theme-cobalt .controls .kit-icon {
+  width: 40px;
+  height: 40px;
+}
+.theme-cobalt .chips {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+.theme-cobalt .chips > * {
+  flex: 1;
+}
+
+.theme-track .kit-type-large-title {
+  margin: 0 0 0 -5px;
+  white-space: nowrap;
+}
+.theme-track .progress {
+  height: 16px;
+  margin-top: 12px;
+  background: var(--kit-color-muted);
+}
+.theme-track .progress i {
+  display: block;
+  width: 84%;
+  height: 100%;
+  background: var(--kit-color-primary);
+}
+.theme-track .tiles {
+  display: grid;
+  flex: 1;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 20px -20px 4px;
+}
+.theme-track .tiles .kit-card {
+  gap: 0;
+  padding: 12px 16px;
+}
+.theme-track .tiles .kit-card:last-child {
+  grid-column: 1 / -1;
+}
+.theme-track .week {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+  margin-top: 8px;
+}
+.theme-track .week span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  text-align: center;
+}
+.theme-track .week i {
+  flex-shrink: 1;
+  background: var(--kit-color-primary);
+}
+.theme-track .week [data-on] i {
+  background: var(--kit-color-secondary);
+}
+.theme-track .actions {
+  display: flex;
+  gap: 4px;
+  margin: 0 -20px 30px;
+}
+.theme-track .actions > * {
+  height: 76px;
+}
+.theme-track .actions .kit-icon-button {
+  width: 76px;
+}
+
+.theme-dusk .center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.theme-dusk .kit-type-large-title {
+  margin: 0 0 4px 0.28em;
+}
+.theme-dusk .arc {
+  width: 335px;
+  height: 146px;
+  margin: 6px 0 10px;
+}
+.theme-dusk .arc circle {
+  fill: var(--kit-color-primary);
+  stroke: none;
+}
+.theme-dusk .kit-card.hours {
+  flex-direction: row;
+  justify-content: space-between;
+  margin: 10px 0;
+  padding: 12px 22px;
+}
+.theme-dusk .hours div {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.theme-dusk .kit-item-group {
+  background: var(--kit-color-surface);
+}
+.theme-dusk .kit-item {
+  padding-block: 10px;
+}
+
+.theme-frost > .kit-type-large-title {
+  margin: 14px 0 0 -4px;
+}
+.theme-frost > .kit-segmented-control {
+  margin: 18px 0 14px;
+}
+.theme-frost .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0;
+}
+.theme-frost .pair .kit-icon {
+  margin-bottom: 14px;
+}
+.theme-frost .kit-slider {
+  margin-inline: -8px;
+}
+
+.theme-press .top {
+  border-bottom: 1px solid;
+  padding-bottom: 10px;
+}
+.theme-press .kit-type-large-title {
+  margin: 18px 0 12px;
+}
+.theme-press .lead {
+  display: grid;
+  grid-template-columns: 1fr 150px;
+  gap: 18px;
+  margin: 16px 0 22px;
+}
+.theme-press .lead .kit-card-media {
+  height: 208px;
+}
+.theme-press > .kit-item-group .kit-item {
+  align-items: baseline;
+}
+
+.theme-play .top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.theme-play .progress {
+  flex: 1;
+  height: 18px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--kit-color-border);
+}
+.theme-play .progress i {
+  display: block;
+  width: 60%;
+  height: 100%;
+  border-radius: 9px;
+  background: var(--kit-color-secondary);
+}
+.theme-play > .kit-type-large-title {
+  margin: 22px 0 18px;
+}
+.theme-play .phrase {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.theme-play .answers {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.theme-play .answers .kit-card {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+}
+.theme-screen.theme-play .answers .kit-card[data-selected] {
+  background: color-mix(in srgb, var(--kit-color-accent) 10%, white);
+  border-color: var(--kit-color-accent);
+  color: var(--kit-color-accent);
+}
+
+.theme-night .chips {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+.theme-night .recent {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+.theme-night .recent .kit-item {
+  gap: 10px;
+  overflow: hidden;
+  border-radius: var(--kit-radius-sm);
+  padding: 0 8px 0 0;
+  background: var(--kit-color-muted);
+}
+.theme-night .recent img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+}
+.theme-night .recent .kit-type-caption {
+  font-weight: 600;
+}
+.theme-night .shelf {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  margin: 14px 0 20px;
+}
+.theme-night .shelf .kit-card {
+  width: 152px;
+}
+.theme-night .shelf .kit-card-media {
+  height: 152px;
+}
+.theme-night .player {
+  margin-top: auto;
+  margin-bottom: 34px;
+  border-radius: var(--kit-radius-md);
+  padding: 8px 12px 8px 8px;
+  background: var(--kit-color-muted);
+}
+
+.theme-violet > .kit-type-large-title {
+  margin: 4px 0 22px;
+}
+.theme-violet .balance {
+  margin-top: 26px;
+}
+.theme-violet .shortcuts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 24px;
+}
+.theme-violet .shortcuts > span {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.theme-violet .shortcuts .kit-icon-button {
+  width: 60px;
+  height: 60px;
+}
+.theme-violet .kit-card {
+  margin-bottom: 22px;
+}
+.theme-violet > .kit-item-group {
+  margin-top: 12px;
+}

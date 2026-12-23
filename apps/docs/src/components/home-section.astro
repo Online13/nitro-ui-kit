@@ -1,0 +1,41 @@
+---
+import HomeFigure from '@/components/home-figure.astro';
+
+/*
+ * A section of the landing page: a sentence, what it means in practice, a link to its page of the
+ * docs, and a figure. The figure repeats the sentence, so a screen reader skips it. The slot is a
+ * note under the link.
+ */
+interface Props {
+  figure: 'stack' | 'registry' | 'agent';
+  label: string;
+  title: string;
+  text: string;
+  points: string[];
+  link: { text: string; href: string };
+}
+
+const { figure, label, title, text, points, link } = Astro.props;
+---
+
+<section class="home-section" data-figure={figure}>
+  <div class="home-container">
+    <div>
+      <p class="home-label">{label}</p>
+      <h2>{title}</h2>
+      <p>{text}</p>
+      <ul>
+        {points.map((point) => (
+          <li>{point}</li>
+        ))}
+      </ul>
+      <a class="home-action" data-variant="secondary" href={link.href}>
+        {link.text}
+      </a>
+      <slot />
+    </div>
+    <div class="home-figure" aria-hidden="true">
+      <HomeFigure name={figure} />
+    </div>
+  </div>
+</section>
