@@ -206,7 +206,10 @@ export const sizes = {
 };
 
 export const opacity = {
-  /** Disabled controls: Button, IconButton, Fab, Checkbox, Radio, Switch, Slider, TabsTrigger. */
+  /**
+   * Disabled controls: Button, IconButton, Fab, Checkbox, Radio, Select, Switch, Slider, TabsTrigger,
+   * AccordionTrigger.
+   */
   disabled: 0.4,
 };
 
