@@ -4,6 +4,8 @@
 @import './kit-tokens.css';
 @import './preview.css';
 @import './home-light.css';
+@import './christmas.css';
+@import './christmas-play.css';
 
 /*
  * Site theme. Its colors come from one hue, the orange of NitroUI (#ff5a0b), which is the
@@ -703,7 +705,7 @@ body {
 
 /*
  * The rows move on their own, without end, one brick every 9 seconds, and the middle one the
- * other way. A row stops while the pointer is over it.
+ * other way.
  */
 .home-wall-line[data-moving] {
   animation: home-wall-row calc(var(--bricks) * 9s) linear infinite;
@@ -714,12 +716,6 @@ body {
 .home-wall-row:nth-child(even) .home-wall-line {
   animation-direction: reverse;
   animation-delay: 0s;
-}
-
-@media (hover: hover) {
-  .home-wall-row:hover .home-wall-line {
-    animation-play-state: paused;
-  }
 }
 
 @keyframes home-wall-row {

@@ -1,12 +1,15 @@
 import { Select } from '@base-ui/react/select';
 import { useTheme } from 'fumadocs-ui/provider/base';
 import { useSyncExternalStore, type ComponentProps } from 'react';
+import { isChristmasSeason, setChristmas, useChristmas } from '@/lib/season';
 
 const themes = [
   { value: 'system', label: 'System' },
   { value: 'dark', label: 'Dark' },
   { value: 'light', label: 'Light' },
 ];
+
+const seasonThemes = [...themes, { value: 'christmas', label: 'Christmas' }];
 
 const noop = () => () => {};
 
@@ -28,22 +31,32 @@ function Path({ d, ...props }: ComponentProps<'svg'> & { d: string }) {
 }
 
 /**
- * The theme switch of the layouts: a select with System, Dark and Light.
+ * The theme switch of the layouts: a select with System, Dark and Light, and Christmas in its season.
+ * Christmas keeps the light or dark theme the reader has: see src/lib/season.ts.
  * The stored theme is only known in the browser, so the server renders System.
  */
 export function ThemeSelect({ className }: { className?: string }) {
   const { theme, setTheme } = useTheme();
+  const christmas = useChristmas();
   const mounted = useSyncExternalStore(
     noop,
     () => true,
     () => false,
   );
 
+  const items = mounted && isChristmasSeason() ? seasonThemes : themes;
+  const current = christmas ? 'christmas' : (theme ?? 'system');
+
+  function select(value: string) {
+    setChristmas(value === 'christmas');
+    if (value !== 'christmas') setTheme(value);
+  }
+
   return (
     <Select.Root
-      items={themes}
-      value={mounted ? (theme ?? 'system') : 'system'}
-      onValueChange={(value) => setTheme(value as string)}
+      items={items}
+      value={mounted ? current : 'system'}
+      onValueChange={(value) => select(value as string)}
     >
       <Select.Trigger
         aria-label="Theme"
@@ -63,7 +76,7 @@ export function ThemeSelect({ className }: { className?: string }) {
           alignItemWithTrigger={false}
         >
           <Select.Popup className="bg-fd-popover min-w-32 origin-(--transform-origin) rounded-md border p-1 text-sm text-fd-popover-foreground shadow-lg outline-hidden transition-[scale,opacity] duration-100 data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0 motion-reduce:transition-none">
-            {themes.map(({ value, label }) => (
+            {items.map(({ value, label }) => (
               <Select.Item
                 key={value}
                 value={value}
