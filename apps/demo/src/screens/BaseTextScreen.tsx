@@ -85,7 +85,7 @@ export function BaseTextScreen() {
   return (
     <DemoScreen
       title="BaseText"
-      description="Typography base: font size, line height and weight from a token, color from the theme. Title and Text are built on it."
+      description="Typography base: font, size, line height and weight from a token, color from the theme. Title and Text are built on it."
     >
       <Playground
         controls={

@@ -1,4 +1,4 @@
-import type { ColorValue, FontWeight } from 'nitro-ui-renderer';
+import type { ColorValue, FontAsset, FontWeight } from 'nitro-ui-renderer';
 
 /**
  * Shelfmark's copy of the kit theme. It keeps the exports and keys of the kit theme, with the
@@ -215,6 +215,11 @@ export const coverColorNames: readonly BookColorName[] = [
 /** The other tokens are constants: the same in light and dark. */
 
 export interface TypographyStyle {
+  /**
+   * A font file, imported from a `.ttf` or an `.otf`. The file sets the weight: `fontWeight` is then
+   * not used. Default: the system font.
+   */
+  font?: FontAsset;
   fontSize: number;
   lineHeight: number;
   fontWeight: FontWeight;

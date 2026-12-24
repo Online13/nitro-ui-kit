@@ -38,7 +38,7 @@
       "name": "base-text",
       "type": "component",
       "title": "BaseText",
-      "description": "Typography base: font size, line height, weight and color from the theme tokens.",
+      "description": "Typography base: font, size, line height, weight and color from the theme tokens.",
       "files": [
         {
           "path": "components/base-text.tsx",
