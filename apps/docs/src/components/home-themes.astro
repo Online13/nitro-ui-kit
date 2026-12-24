@@ -1,6 +1,7 @@
 ---
 import '@/styles/home-themes.css';
 import { Code } from 'astro:components';
+import { ChristmasLights } from '@/components/christmas-lights';
 import Screens from '@/components/home-theme-screens.astro';
 import { previewVariables } from '@/components/preview/variables';
 import {
@@ -115,6 +116,7 @@ const css = [
 
       <div class="home-window home-theme-code">
         <div class="home-window-bar">
+          <ChristmasLights client:load />
           src/theme/theme.ts
           {homeThemes.map((theme) => (
             <span data-code={theme.id}>{theme.note}</span>

@@ -1,0 +1,149 @@
+---
+/*
+ * The snow of the hero in the Christmas theme: see src/styles/christmas.css. A decoration, behind the
+ * text, that catches no click. It does not fall with reduced motion, nor while it is out of the
+ * window. Without the theme the canvas is not displayed, so nothing is drawn: the snow starts when
+ * the reader picks the theme. The flakes move away from the pointer.
+ */
+---
+
+<canvas class="christmas-snow" aria-hidden="true"></canvas>
+
+<script>
+  interface Flake {
+    /** Position, as a part of the width and of the height. */
+    x: number;
+    y: number;
+    radius: number;
+    /** Pixels per second. */
+    speed: number;
+    /** Where the flake is in its sway. */
+    phase: number;
+    /** Where the pointer pushed it, in pixels, and how fast it still goes there. */
+    pushX: number;
+    pushY: number;
+    pushSpeedX: number;
+    pushSpeedY: number;
+  }
+
+  /** One flake for this many square pixels. */
+  const area = 9000;
+  /** How far the pointer is felt, in pixels. */
+  const reach = 90;
+
+  function snow(canvas: HTMLCanvasElement) {
+    const context = canvas.getContext('2d');
+    if (!context) return;
+    let flakes: Flake[] = [];
+    let width = 0;
+    let height = 0;
+    let frame = 0;
+    let last = 0;
+
+    // The wind of the pointer: a flake takes a part of its speed, more when it is near.
+    function blow(event: PointerEvent) {
+      const box = canvas.getBoundingClientRect();
+      const x = event.clientX - box.left;
+      const y = event.clientY - box.top;
+      if (y > height + reach) return;
+      for (const flake of flakes) {
+        const dx = flake.x * width + flake.pushX - x;
+        const dy = flake.y * height + flake.pushY - y;
+        const distance = Math.hypot(dx, dy) || 1;
+        if (distance > reach) continue;
+        const force = (1 - distance / reach) * 60;
+        flake.pushSpeedX += (dx / distance) * force + event.movementX * 2;
+        flake.pushSpeedY += (dy / distance) * force + event.movementY * 2;
+      }
+    }
+
+    const resize = new ResizeObserver(() => {
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      const ratio = Math.min(devicePixelRatio, 2);
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      context.scale(ratio, ratio);
+      const count = Math.min(160, Math.round((width * height) / area));
+      flakes = Array.from({ length: count }, (_, index) => {
+        // The larger flakes are nearer: they fall faster.
+        const depth = Math.random();
+        return (
+          flakes[index] ?? {
+            x: Math.random(),
+            y: Math.random(),
+            radius: 1 + depth * 2,
+            speed: 18 + depth * 34,
+            phase: Math.random() * Math.PI * 2,
+            pushX: 0,
+            pushY: 0,
+            pushSpeedX: 0,
+            pushSpeedY: 0,
+          }
+        );
+      });
+    });
+
+    function draw(now: number) {
+      if (!context) return;
+      // After a pause, the snow goes on from where it was.
+      const seconds = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      context.clearRect(0, 0, width, height);
+      context.fillStyle = '#ffffff';
+      for (const flake of flakes) {
+        flake.y += (flake.speed * seconds) / height;
+        if (flake.y * height > height + flake.radius) {
+          flake.y = -flake.radius / height;
+          flake.x = Math.random();
+        }
+        // The push slows down, then the flake drifts back to its own path.
+        flake.pushX += flake.pushSpeedX * seconds;
+        flake.pushY += flake.pushSpeedY * seconds;
+        const slow = Math.exp(-3 * seconds);
+        flake.pushSpeedX *= slow;
+        flake.pushSpeedY *= slow;
+        const back = Math.exp(-0.6 * seconds);
+        flake.pushX *= back;
+        flake.pushY *= back;
+        const sway = Math.sin(now / 1800 + flake.phase) * 10;
+        context.globalAlpha = 0.15 + flake.radius * 0.15;
+        context.beginPath();
+        context.arc(
+          flake.x * width + sway + flake.pushX,
+          flake.y * height + flake.pushY,
+          flake.radius,
+          0,
+          Math.PI * 2,
+        );
+        context.fill();
+      }
+      frame = requestAnimationFrame(draw);
+    }
+
+    const visible = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      if (entry.isIntersecting) frame = requestAnimationFrame(draw);
+    });
+
+    resize.observe(canvas);
+    visible.observe(canvas);
+    window.addEventListener('pointermove', blow, { passive: true });
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        cancelAnimationFrame(frame);
+        resize.disconnect();
+        visible.disconnect();
+        window.removeEventListener('pointermove', blow);
+      },
+      { once: true },
+    );
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    const canvas = document.querySelector<HTMLCanvasElement>('.christmas-snow');
+    if (!canvas) return;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) snow(canvas);
+  });
+</script>
