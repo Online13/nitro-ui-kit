@@ -2,14 +2,19 @@ import { useSyncExternalStore } from 'react';
 
 /**
  * The Christmas theme (src/styles/christmas.css). It goes over the light or the dark theme, so it
- * is stored apart from them: a reader gets their own theme back when they leave it, or in January.
+ * is stored apart from them: a reader gets their own theme back in January.
+ *
+ * In November the reader can pick it. In December everyone has it, until they pick another theme.
  */
 
-/** The key of the browser storage that says the reader picked Christmas. */
+/** The key of the browser storage: `on` when the reader picked Christmas, `off` when they left it. */
 export const christmasKey = 'christmas';
 
 /** The months that offer it, from 0: November and December. */
 export const christmasMonths = [10, 11];
+
+/** The month where it is on by default: December. */
+export const christmasDefaultMonth = 11;
 
 function subscribe(onChange: () => void) {
   const observer = new MutationObserver(onChange);
@@ -37,6 +42,9 @@ export function isChristmasSeason() {
 export function setChristmas(on: boolean) {
   try {
     if (on) localStorage.setItem(christmasKey, 'on');
+    else if (new Date().getMonth() === christmasDefaultMonth)
+      localStorage.setItem(christmasKey, 'off');
+    // Another theme picked in November does not say no to December.
     else localStorage.removeItem(christmasKey);
   } catch {
     // Without storage, the choice lasts until the next page.

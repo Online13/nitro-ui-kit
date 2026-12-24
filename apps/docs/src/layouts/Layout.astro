@@ -2,7 +2,11 @@
 import { ClientRouter } from 'astro:transitions';
 import { Font } from 'astro:assets';
 import Seo from '@/components/seo.astro';
-import { christmasKey, christmasMonths } from '@/lib/season';
+import {
+  christmasDefaultMonth,
+  christmasKey,
+  christmasMonths,
+} from '@/lib/season';
 import type { PageSeo } from '@/lib/seo';
 import '@/styles/global.css';
 
@@ -34,20 +38,25 @@ const webAnalyticsToken = 'a50eeec709ce4ede939df6f369656ece';
       media="(prefers-color-scheme: dark)"
       content="#0c0c0c"
     />
-    <script is:inline define:vars={{ christmasKey, christmasMonths }}>
-      // The Christmas theme, when the reader picked it and its season is on (src/lib/season.ts). The
+    <script
+      is:inline
+      define:vars={{ christmasKey, christmasMonths, christmasDefaultMonth }}
+    >
+      // The Christmas theme, on by default in December and picked in November (src/lib/season.ts). The
       // site is static: the date is the one of the reader. It runs before the first paint, after
       // each change of page, which takes the attributes of <html> away, and when another tab
       // changes the choice.
       const setSeason = () => {
-        let on = false;
+        const month = new Date().getMonth();
+        let on = month === christmasDefaultMonth;
         try {
-          // Out of its season the choice is dropped: the theme does not come back by itself.
-          if (!christmasMonths.includes(new Date().getMonth()))
+          // Out of its season the choice is dropped: the next season starts anew.
+          if (!christmasMonths.includes(month))
             localStorage.removeItem(christmasKey);
-          on = localStorage.getItem(christmasKey) !== null;
+          const choice = localStorage.getItem(christmasKey);
+          if (choice) on = choice === 'on';
         } catch {
-          // No storage: no choice to read.
+          // No storage: no choice to read, the default stays.
         }
         if (on) document.documentElement.dataset.season = 'christmas';
         else delete document.documentElement.dataset.season;
