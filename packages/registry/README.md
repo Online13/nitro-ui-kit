@@ -4,7 +4,7 @@ Components and a theme for [NitroUI](https://nitro-ui.com) apps. You don't insta
 
 [Documentation](https://nitro-ui-kit.dev/docs) · [Components](https://nitro-ui-kit.dev/docs/components) · [GitHub](https://github.com/Online13/nitro-ui-kit)
 
-> nitro-ui-kit is in alpha, like NitroUI. Commands, the registry format and the components can change in breaking ways between releases. Version `0.7.x` targets NitroUI `0.7`.
+> nitro-ui-kit is in alpha, like NitroUI. Commands, the registry format and the components can change in breaking ways between releases. Version `0.8.x` targets NitroUI `0.8`.
 
 ## Quick start
 
