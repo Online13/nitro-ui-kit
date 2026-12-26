@@ -1,6 +1,6 @@
 {
   "name": "nitro-ui-layer",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "description": "A native layer system for NitroUI apps: content drawn above the whole app",
   "license": "MIT",
   "type": "module",
@@ -29,12 +29,12 @@
   },
   "dependencies": {
     "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
-    "nitro-ui-renderer": "0.7.0",
+    "nitro-ui-renderer": "0.8.0",
     "react": "19.3.0"
   },
   "devDependencies": {
     "@types/react": "19.3.0",
-    "nitro-ui-cli": "0.7.0",
+    "nitro-ui-cli": "0.8.0",
     "typescript": "7.0.2"
   }
 }
