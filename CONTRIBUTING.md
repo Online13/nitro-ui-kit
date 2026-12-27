@@ -54,17 +54,23 @@ bun test                  # run the tests, see Tests below
 
 ## Tests
 
-The tests are those of the CLI, in `packages/registry/test`. They start the CLI on Node, as users run it, so Node 22 or later must be on the `PATH`. The components and the two apps have no automated tests: they are checked by the type-check and on devices.
+`bun test` runs two groups of tests:
 
-A component is finished when it has its screen in `apps/demo` and that screen was checked on iOS and on Android, in light and in dark. [apps/demo/AGENTS.md](apps/demo/AGENTS.md#add-the-screen-of-a-new-component) says how to add the screen. From Linux or Windows, iOS builds run on Limrun: see [apps/demo/README.md](apps/demo/README.md#on-ios-without-a-mac).
+- **The CLI**, in `packages/registry/test`. They start the CLI on Node, as users run it, so Node 22 or later must be on the `PATH`.
+- **The components**, in `packages/kit/tests`. They need no device: see [Tests of the components](#tests-of-the-components).
+
+The two apps have no automated tests: they are checked by the type-check and on devices.
+
+A component is finished when it has its unit tests, if it has logic, and its screen in `apps/demo`, and when that screen was checked on iOS and on Android, in light and in dark. [apps/demo/AGENTS.md](apps/demo/AGENTS.md#add-the-screen-of-a-new-component) says how to add the screen. From Linux or Windows, iOS builds run on Limrun: see [apps/demo/README.md](apps/demo/README.md#on-ios-without-a-mac).
 
 ```bash
 bun test                               # every test, from the repository root
 bun test packages/registry/test/init.test.ts   # one file
+bun test packages/kit/tests             # the tests of the components
 bun test -t "default folders"           # the tests whose name matches
 ```
 
-`dist.test.ts` runs `npm pack`, which builds the CLI first: it is the slow one.
+The tests of the components take about 30 seconds: they wait for the real animations. `dist.test.ts` runs `npm pack`, which builds the CLI first.
 
 Before a pull request, run the three checks of the CI:
 
@@ -73,6 +79,27 @@ bun run typecheck
 bun run format:check
 bun test
 ```
+
+### Tests of the components
+
+They run with [nitro-ui-testing-library](https://github.com/callstack/nitro-ui-testing-library). Run them from the repository root: the `bunfig.toml` there loads `packages/kit/tests/setup.ts`, which replaces the native code. Without it, the tests fail with `Nitro Modules must be installed`.
+
+A test is at the place of its source: `packages/kit/components/radio.tsx` is tested by `packages/kit/tests/components/radio.test.tsx`. `blocks/` and `hooks/` work the same way.
+
+A new component that has logic comes with its unit tests, and a bug fix with a test that fails without it, when the bug can be seen without a device. To write them:
+
+- **Test what the props promise**: what `onChange` receives, what `disabled` stops, what is shown for a `value`. Not the colors and the sizes, nor how the component is written.
+- **Start from a state where a wrong component gives another result.** To test that a press removes one item of a list, start from two items: with one, a component that clears the list passes too.
+- **`onPress` runs about 300 ms after a tap**, once the press animation is over. Use `waitFor` for what must happen, and `tapAndWait` for what must not.
+- **Check that the test can fail**: break the component, and see the test fail.
+
+| File                           | Role                                                                                                                                  |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `helpers.ts`                   | `tapAndWait`, `drag`, `tapBackdrop`, and what finds or sizes a view.                                                                  |
+| `__mocks__/fake-pressable.tsx` | Replaces `nitro-ui-pressable`: a tap is a press. `nextGesture('long')` or `nextGesture('cancel')` makes the next one end another way. |
+| `__mocks__/fake-layer-host.ts` | Replaces the native host of `nitro-ui-layer`. The rest of that package is the real one.                                               |
+
+The tests have no layout engine, no keyboard and no real finger. The snap points of a `BottomSheet`, the delay of a long press, a press cancelled by a scroll and the animations are checked on a device, in `apps/demo`.
 
 ## Conventions
 
