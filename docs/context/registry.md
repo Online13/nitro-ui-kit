@@ -70,15 +70,18 @@ Built item (`r/button.json`):
 }
 ```
 
-| Field                  | Required | Meaning                                                                                                                        |
-| ---------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `name`                 | yes      | Item id, kebab-case. Used in `nitro-ui-kit add <name>`.                                                                        |
-| `type`                 | yes      | `component`, `hook` or `theme`.                                                                                                |
-| `title`                | yes      | Display name.                                                                                                                  |
-| `description`          | yes      | One-line summary.                                                                                                              |
-| `files[]`              | yes      | `path`, and `type` (`component`, `hook` or `theme`), which picks the target folder from the config. Built items add `content`. |
-| `dependencies`         | no       | npm packages, with an optional version: exact, `^` `~` `x` range or tag (`name@1.0.2`, `name@^1.2.0`, `name@latest`).          |
-| `registryDependencies` | no       | Other items: a bare name (same registry) or a URL to a built item.                                                             |
+| Field                  | Required | Meaning                                                                                                                                                                                            |
+| ---------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`                 | yes      | Item id, kebab-case. Used in `nitro-ui-kit add <name>`.                                                                                                                                            |
+| `type`                 | yes      | `component`, `hook` or `theme`.                                                                                                                                                                    |
+| `title`                | yes      | Display name.                                                                                                                                                                                      |
+| `description`          | yes      | One-line summary.                                                                                                                                                                                  |
+| `files[]`              | yes      | `path`, and `type` (`component`, `hook` or `theme`), which picks the target folder from the config. Built items add `content`.                                                                     |
+| `dependencies`         | no       | npm packages, with an optional version: exact, `^` `~` `x` range or tag (`name@1.0.2`, `name@^1.2.0`, `name@latest`).                                                                              |
+| `peerDependencies`     | no       | npm packages the app must have, each with the semver range that works: `{ "nitro-ui-renderer": "0.8.x" }`. Never installed, see [Check the versions of the app](#2-check-the-versions-of-the-app). |
+| `registryDependencies` | no       | Other items: a bare name (same registry) or a URL to a built item.                                                                                                                                 |
+
+The index also accepts `peerDependencies`, for all its items: the build copies them into each built item, since `add` fetches an item alone. The range of an item wins over the one of the index. The kit sets the NitroUI version it targets there, once.
 
 A file `path` starts with the folder of its type (`components/`, `hooks/` or `theme/`), uses `/` separators (no `\`), and must not be absolute or contain `..`, an empty segment or a `.` segment. A registry can then never write outside the target folders.
 
@@ -87,7 +90,7 @@ A file `path` starts with the folder of its type (`components/`, `hooks/` or `th
 The kit theme holds the tokens every component reads. It is a registry item like the others, with three differences:
 
 - Its item `type` and file `type` are `theme`, so its files go to their own target folder, `folders.theme` in the config.
-- Its name is `theme`, and its files live in `packages/kit/theme/`. Components import it with the `@kit/theme/<file>` prefix (see [Rewrite imports](#4-rewrite-imports)).
+- Its name is `theme`, and its files live in `packages/kit/theme/`. Components import it with the `@kit/theme/<file>` prefix (see [Rewrite imports](#5-rewrite-imports)).
 - `nitro-ui-kit init` always adds it. A theme file that already exists with other content asks before it is overwritten; `init --yes` keeps it, and lists it as kept. `nitro-ui-kit add theme` replaces it, like any item named on the command line.
 - Components do not list it in `registryDependencies`, so adding a component never asks to overwrite a theme the app has customized. The build step accepts `@kit/theme/*` imports without that entry.
 
@@ -177,13 +180,21 @@ There is no import alias. NitroUI does not document support for TypeScript path 
 3. Resolve each `registryDependencies` entry the same way, with one difference: a bare name points to the registry of the item that declares it (the folder of that item's URL), not to the configured registry. A third-party item can then depend on items of its own registry.
 4. Repeat for every dependency. A set of visited URLs removes duplicates and stops on cycles. The build step rejects cycles in the kit's own registry.
 
-### 2. Name the registries
+### 2. Check the versions of the app
+
+The registry serves the last version of the kit, whatever the version of the CLI: an app on an older NitroUI would get code made for another one. So `add` compares the `peerDependencies` of every resolved item with the `dependencies` and `devDependencies` of the app's `package.json`. When a package of the app has no version in common with the range of an item, `add` stops, before any write, with both versions and the items. `--dry-run`, `--diff` and `init` make the same check; `init` has then written the config, as when the theme cannot be fetched.
+
+A package the app does not list, a version that is not a semver range (`latest`, `workspace:*`) and an item without `peerDependencies` stop nothing. The CLI versions before this check ignore the field.
+
+There is no registry per NitroUI version: the kit is in alpha, and only the last version is maintained.
+
+### 3. Name the registries
 
 The registry of an item is the folder of its URL. Each resolved item gets the name of its registry: none for the registry of the config, else its key in `registries`.
 
 A registry that is in neither gets a name. `add` proposes the `name` of its catalog, in kebab-case, else a name from its host, and asks. A name that another registry has is refused, and `add` proposes the next free one (`acme-2`). With `--yes`, or without a terminal, the proposed name is taken, and a name that is taken stops the command with nothing written. The new names are written in `registries` before the files.
 
-### 3. Write files
+### 4. Write files
 
 - Each file goes to `folders[file.type]`, keeping the path that follows the type folder. `components/button.tsx` goes to `src/components/ui/button.tsx`. A file of a named registry goes to the subfolder of that name: `src/components/ui/acme/button.tsx`.
 - A **requested item** is an item named on the command line, by name or URL. A **dependency item** is resolved only because a requested item lists it in `registryDependencies`, directly or through other items. An item both named and depended on is requested. `init` adds the theme as a requested item.
@@ -194,7 +205,7 @@ A registry that is in neither gets a name. `add` proposes the `name` of its cata
 - Files of a dependency item: an existing file is kept as it is, whatever its content, with no question, also with `--yes` and without a terminal. Code copied into the app belongs to the app: after the app runs its formatter, the copied files differ from the registry, and adding `chip` must not offer to overwrite `pressable`. The output lists the kept files and says once how to update one: `nitro-ui-kit add <item>`, which makes it a requested item. A file that does not exist is written.
 - Checks before any write, for every file that will be written: two files with the same target path, also when they differ only by case, stop the command; so does a target whose folder is a file, or a target that is a folder. A kept file is not written, so it does not fail these checks, except a target path claimed by a kept file and by a file that will be written.
 
-### 4. Rewrite imports
+### 5. Rewrite imports
 
 Registry sources import other registry files through a fixed prefix: `@kit/<type folder>/<file>`, without extension. The type folders are `components` (file type `component`), `hooks` (`hook`) and `theme` (`theme`). For example:
 
@@ -208,10 +219,10 @@ import { sizes } from '@kit/theme/theme';
 - Other specifiers (`react`, `nitro-ui-core`, npm packages) stay as they are.
 - Third-party registries use the same prefix, also to import a file of an item of another registry that they list by URL, such as a kit component. The target is in the folder of the registry that holds the file: the item itself, then the items it lists in `registryDependencies`, in that order. A specifier none of them holds, such as the theme, points to the folders of the default registry.
 
-### 5. Install npm dependencies
+### 6. Install npm dependencies
 
 1. Collect the `dependencies` of every resolved item into one list.
-2. Drop packages already listed in the app's `package.json` (`dependencies` or `devDependencies`), so `add` never changes a version the app chose.
+2. Drop packages already listed in the app's `package.json` (`dependencies` or `devDependencies`), so `add` never changes a version the app chose. When that version does not match the one of the item, `add` warns and goes on: items name an exact version, and a patch apart usually works.
 3. Detect the package manager from the nearest lockfile, searching from the app root up to the filesystem root (monorepos keep the lockfile at the root): `bun.lock` or `bun.lockb` uses `bun add`, `pnpm-lock.yaml` uses `pnpm add`, `yarn.lock` uses `yarn add`, `package-lock.json` uses `npm install`. With no lockfile, use `npm install`.
 4. Install the remaining packages in one command.
 
@@ -219,7 +230,7 @@ import { sizes } from '@kit/theme/theme';
 
 `add --dry-run` and `add --diff` say what `add` would do, and write nothing: no file, no config, no install, no question. `--yes` changes nothing to them. `init` refuses them.
 
-1. Resolve the items as `add` does.
+1. Resolve the items and check the versions of the app as `add` does.
 2. Name the registries as `add` does, without asking: a registry that has no name gets the name the question would propose (the next free one when it is taken). The output says so, and the config is not written.
 3. Decide what `add` would do with each file, with the same function as the write step, so the two never disagree. The checks that stop `add` before a write (same path, blocked target) stop the dry run. Each file is:
    - new: the file does not exist, `add` would write it;

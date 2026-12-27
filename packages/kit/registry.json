@@ -1,6 +1,10 @@
 {
   "name": "nitro-ui-kit",
   "homepage": "https://nitro-ui-kit.dev",
+  "peerDependencies": {
+    "nitro-ui-core": "0.8.x",
+    "nitro-ui-renderer": "0.8.x"
+  },
   "items": [
     {
       "name": "theme",
