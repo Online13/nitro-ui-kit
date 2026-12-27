@@ -50,6 +50,7 @@ bun run typecheck         # type-check every workspace
 bun run format            # format with Prettier
 bun run format:check      # check formatting without writing
 bun test                  # run the tests, see Tests below
+bun run demo e2e          # run the e2e tests on a device, see End-to-end tests below
 ```
 
 ## Tests
@@ -59,7 +60,7 @@ bun test                  # run the tests, see Tests below
 - **The CLI**, in `packages/registry/test`. They start the CLI on Node, as users run it, so Node 22 or later must be on the `PATH`.
 - **The components**, in `packages/kit/tests`. They need no device: see [Tests of the components](#tests-of-the-components).
 
-The two apps have no automated tests: they are checked by the type-check and on devices.
+The [end-to-end tests](#end-to-end-tests) are apart: they drive `apps/demo` on a device, and `bun test` does not run them. `apps/example` has no automated tests: it is checked by the type-check and on devices.
 
 A component is finished when it has its unit tests, if it has logic, and its screen in `apps/demo`, and when that screen was checked on iOS and on Android, in light and in dark. [apps/demo/AGENTS.md](apps/demo/AGENTS.md#add-the-screen-of-a-new-component) says how to add the screen. From Linux or Windows, iOS builds run on Limrun: see [apps/demo/README.md](apps/demo/README.md#on-ios-without-a-mac).
 
@@ -100,6 +101,26 @@ A new component that has logic comes with its unit tests, and a bug fix with a t
 | `__mocks__/fake-layer-host.ts` | Replaces the native host of `nitro-ui-layer`. The rest of that package is the real one.                                               |
 
 The tests have no layout engine, no keyboard and no real finger. The snap points of a `BottomSheet`, the delay of a long press, a press cancelled by a scroll and the animations are checked on a device, in `apps/demo`.
+
+### End-to-end tests
+
+They are in `apps/demo/tests`, and run with [e2e](https://github.com/e2e-inc/e2e). They check what only a device can show: the gestures, the keyboard, the navigation. They have exact steps only, so they need no AI model. They run on Android for now.
+
+Run them by hand before a change of a component is merged. The CI does not run them.
+
+1. Build the demo app and install it on the device: see [apps/demo/README.md](apps/demo/README.md#on-android-without-the-android-sdk). A phone needs `--abi arm64-v8a`. **The tests drive the installed app, not the source**: after a change, build and install it again.
+2. Connect the phone by USB, with USB debugging on, and unlock it.
+3. From the repository root, with the name of the phone:
+
+```bash
+bun run demo e2e --device 'Pixel 2 XL'                  # every test, about 5 minutes
+bun run demo e2e --device 'Pixel 2 XL' select           # one file
+bun run demo e2e --device 'Pixel 2 XL' --grep keyboard  # the tests whose name matches
+```
+
+Always pass `--device`: without it, and with no phone connected, e2e starts an Android emulator of your computer. When a test fails, its steps and a screenshot are in `apps/demo/.e2e/results`.
+
+[apps/demo/AGENTS.md](apps/demo/AGENTS.md#add-an-end-to-end-test) says how to add a test.
 
 ## Conventions
 

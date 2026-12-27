@@ -30,6 +30,7 @@ The code follows the conventions of [Shelfmark](../example), in `apps/example`:
 | `src/components`         | Parts of the screens, see [The parts of a screen](#the-parts-of-a-screen).                                                       |
 | `src/hooks/usePressLog`  | What the last press of an example did, for its result line.                                                                      |
 | `src/utils`              | `toOptions`: the options of a `ChipGroup` or a `SegmentedControl` from a list of values.                                         |
+| `tests`                  | The end-to-end tests, see [Add an end-to-end test](#add-an-end-to-end-test).                                                     |
 | `src/assets`             | Icons (an SF Symbol on iOS, a bundled SVG on Android) and images, with their `SOURCES.md`.                                       |
 
 Imports are relative. Every style value comes from the theme tokens (`spacing`, `radius`, `sizes`, `useTheme()`), never a written color.
@@ -79,3 +80,17 @@ When a component is added to `packages/kit/registry.json`:
 4. Register the screen in `src/routes/Routes.tsx`, and add it to its section in `src/features/catalog/utils/catalog.ts`, in the order of the docs sidebar.
 5. Write the unit tests of the component, if it has logic, in `packages/kit/tests`: see [CONTRIBUTING.md](../../CONTRIBUTING.md#tests-of-the-components). Then run `bun run typecheck`, `bun run format:check` and `bun test` from the repository root.
 6. Open the screen on iOS and on Android, in light and in dark, and press everything. The unit tests replace the native code, so they do not show the layout, the gestures, the keyboard and the animations: look at these first. The component is finished when this check is done on both platforms.
+
+## Add an end-to-end test
+
+[CONTRIBUTING.md](../../CONTRIBUTING.md#end-to-end-tests) says how to run the tests. `tests/screens.e2e.ts` opens every screen of the catalog, so a new component is in it with no change. Write another test only for what the unit tests cannot see: a gesture, the keyboard, the layout, the native code.
+
+A test is in `tests/<component>.e2e.ts`, and starts with `openScreen(app, screen, '<Component>')` of `tests/helpers.ts`. What to know to write it:
+
+- **Find the elements by their text.** NitroUI has no `testID`. A string matches the whole text, a regular expression a part of it. Two matches are an error: use a text that is there once, or `.first()`.
+- **Check the result line of the example**, which says what the component did.
+- **Only what is on the screen is found.** Use `screen.scrollUntilVisible`, also for a field that the keyboard would cover.
+- **A field with text is found by its value**, with `getByRole('textbox', value)`: Android 11 no longer gives its placeholder.
+- **A gesture that must start a press is slow.** In a scroll view, `onPressIn` waits about 0.1 second: a faster swipe presses nothing, so it cancels nothing.
+- **Close the keyboard with the app**, for example with `blur()`: `device.dismissKeyboard()` failed on a Pixel 2 XL.
+- **Check that the test can fail**, as for a unit test: make it press another element, and see it fail.
