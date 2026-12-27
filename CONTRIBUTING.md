@@ -222,3 +222,5 @@ Three packages are published to npm, by the [Publish workflow](.github/workflows
 - The CLI: see [packages/registry/CONTRIBUTING.md](packages/registry/CONTRIBUTING.md#release).
 - `nitro-ui-pressable`: the workflow runs `bun run typecheck` in `packages/pressable`, then `npm publish`. The package ships `nitrogen/generated`, which is committed: regenerate it (`bun run demo nitro-ui prepare`) before you set the version when the spec changed. The kit `Pressable` installs a fixed version, the `nitro-ui-pressable@<version>` of its item in `packages/kit/registry.json`: update it in the same pull request.
 - `nitro-ui-layer`: as `nitro-ui-pressable`, from `packages/layer`. The kit items built on it install a fixed version of it too: update it in the same pull request.
+
+The registry goes online after the packages it installs: the [Deploy docs workflow](.github/workflows/deploy-docs.yml) waits up to 10 minutes for every exact version in the `dependencies` of `packages/kit/registry.json` to be on npm. If one is missing, it fails, names it, and leaves the online registry as it is: publish the version, then run the workflow again.
