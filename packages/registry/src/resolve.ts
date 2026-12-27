@@ -20,7 +20,7 @@ export interface ResolvedItem {
 
 export type Fetch = (
   url: string,
-  init?: { signal?: AbortSignal },
+  init?: { signal?: AbortSignal; headers?: Record<string, string> },
 ) => Promise<Response>;
 
 /** Time allowed to fetch one item, body included. A stalled registry must not hang `add`. */

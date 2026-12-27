@@ -32,6 +32,7 @@
     "prepack": "bun run build",
     "start": "node src/index.ts",
     "registry:build": "node src/build-registry.ts",
+    "check-published": "node src/check-published.ts",
     "test": "bun test",
     "typecheck": "bun check"
   },

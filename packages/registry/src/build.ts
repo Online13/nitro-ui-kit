@@ -128,7 +128,7 @@ export function buildRegistry({
   return built;
 }
 
-function readJson(path: string): unknown {
+export function readJson(path: string): unknown {
   let text: string;
   try {
     text = readFileSync(path, 'utf8');

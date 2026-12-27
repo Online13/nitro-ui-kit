@@ -42,6 +42,10 @@ jobs:
 
       - run: bun install --frozen-lockfile
 
+      # publish.yml starts on the same push: the versions the registry installs may not be on npm yet.
+      - name: Wait for the npm packages of the registry
+        run: bun run --cwd packages/registry check-published
+
       # Builds the registry and the site, then runs `wrangler deploy`.
       - run: bun run docs deploy
         env:
