@@ -4,7 +4,7 @@
 
 nitro-ui-kit is a component kit for [NitroUI](https://nitro-ui.com) apps, distributed the way shadcn/ui is: a CLI copies component source code into the app, and the app owns that code from then on.
 
-> nitro-ui-kit is in alpha, like NitroUI itself. The CLI, the registry item format and the components can change in breaking ways between releases. The kit targets the NitroUI version pinned in `apps/example` (currently `0.7.0`).
+> nitro-ui-kit is in alpha, like NitroUI itself. The CLI, the registry item format and the components can change in breaking ways between releases. The kit targets the NitroUI version pinned in `apps/example` (currently `0.8.0`).
 
 ## Principles
 
@@ -22,7 +22,7 @@ The kit is copied into the app, not published as an npm package:
 
 Only the CLI (`packages/registry`) is published to npm, as `nitro-ui-kit`. Registry items are served as JSON.
 
-The CLI version follows NitroUI: major and minor match the NitroUI version the kit targets (`0.7.x` for NitroUI `0.7`). Patch releases are the kit's own.
+The CLI version follows NitroUI: major and minor match the NitroUI version the kit targets (`0.8.x` for NitroUI `0.8`). Patch releases are the kit's own.
 
 ## Repository layout
 
