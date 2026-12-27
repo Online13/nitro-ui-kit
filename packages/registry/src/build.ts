@@ -279,6 +279,7 @@ export function toBuiltItem(
     description: item.description,
     files,
     ...(item.dependencies && { dependencies: item.dependencies }),
+    ...(item.peerDependencies && { peerDependencies: item.peerDependencies }),
     ...(item.registryDependencies && {
       registryDependencies: item.registryDependencies,
     }),

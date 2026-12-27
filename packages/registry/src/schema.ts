@@ -1,3 +1,4 @@
+import semver from 'semver';
 import { z } from 'zod';
 import { CliError } from './errors.ts';
 
@@ -26,6 +27,26 @@ export const CATALOG_NAME = 'index';
  */
 const NPM_DEPENDENCY =
   /^(?:@[a-z0-9~][a-z0-9-._~]*\/)?[a-z0-9~][a-z0-9-._~]*(?:@[A-Za-z0-9.^~*+_-]+)?$/;
+
+/** npm package name, without a version. */
+const NPM_NAME = /^(?:@[a-z0-9~][a-z0-9-._~]*\/)?[a-z0-9~][a-z0-9-._~]*$/;
+
+/**
+ * Packages the app must have, each with the semver range of the versions that work.
+ * They are compared with the `package.json` of the app, never installed, so any
+ * semver range is accepted.
+ */
+const peerDependencies = z
+  .record(
+    z.string().regex(NPM_NAME, 'Must be an npm package name'),
+    z
+      .string()
+      .refine(
+        (range) => range.trim() !== '' && semver.validRange(range) !== null,
+        'Must be a semver range (0.8.x, ^1.2.0, >=19)',
+      ),
+  )
+  .optional();
 
 const itemName = z.string().regex(KEBAB_CASE, 'Must be kebab-case');
 const fileType = z.enum(FILE_TYPES);
@@ -108,6 +129,7 @@ const itemFields = {
         ),
     )
     .optional(),
+  peerDependencies,
   registryDependencies: z.array(registryDependency).optional(),
 };
 
@@ -127,6 +149,8 @@ export const builtItemSchema = z.object({
 const sourceIndexShape = z.object({
   name: z.string().min(1),
   homepage: z.string().optional(),
+  /** Of every item, see `parseSourceIndex`. */
+  peerDependencies,
   items: z.array(z.unknown()),
 });
 
@@ -181,11 +205,17 @@ export function parseSourceItem(data: unknown, source: string): SourceItem {
   return result.data;
 }
 
-/** Validates a source index (`registry.json`) and each of its items. `source` is its path. */
+/**
+ * Validates a source index (`registry.json`) and each of its items. `source` is its
+ * path. The `peerDependencies` of the index are copied into each item: an item is
+ * fetched alone, so it carries them. The range of an item wins over the one of the
+ * index.
+ */
 export function parseSourceIndex(data: unknown, source: string): SourceIndex {
   const result = sourceIndexShape.safeParse(data);
   if (!result.success) throw invalid(`registry index ${source}`, result.error);
-  const items = result.data.items.map((item, index) => {
+  const { peerDependencies: shared, ...registry } = result.data;
+  const items = registry.items.map((item, index) => {
     const name =
       typeof item === 'object' &&
       item !== null &&
@@ -193,7 +223,12 @@ export function parseSourceIndex(data: unknown, source: string): SourceIndex {
       typeof item.name === 'string'
         ? `"${item.name}"`
         : `items[${index}]`;
-    return parseSourceItem(item, `${name} in ${source}`);
+    const parsed = parseSourceItem(item, `${name} in ${source}`);
+    if (!shared) return parsed;
+    return {
+      ...parsed,
+      peerDependencies: { ...shared, ...parsed.peerDependencies },
+    };
   });
-  return { ...result.data, items };
+  return { ...registry, items };
 }

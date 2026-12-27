@@ -44,19 +44,23 @@ export function missingDependencies(
   return missing;
 }
 
-function declaredPackages(cwd: string): Set<string> {
+/** The packages the `package.json` of the app lists (`dependencies`, then `devDependencies`), with their versions. */
+export function declaredPackages(cwd: string): Map<string, string> {
   let manifest: Record<string, unknown>;
   try {
     manifest = JSON.parse(readFileSync(join(cwd, 'package.json'), 'utf8'));
   } catch {
-    return new Set();
+    return new Map();
   }
-  return new Set(
-    ['dependencies', 'devDependencies'].flatMap((field) => {
-      const value = manifest[field];
-      return value && typeof value === 'object' ? Object.keys(value) : [];
-    }),
-  );
+  const declared = new Map<string, string>();
+  for (const field of ['dependencies', 'devDependencies']) {
+    const value = manifest[field];
+    if (!value || typeof value !== 'object') continue;
+    for (const [name, version] of Object.entries(value)) {
+      if (!declared.has(name)) declared.set(name, String(version));
+    }
+  }
+  return declared;
 }
 
 /**
