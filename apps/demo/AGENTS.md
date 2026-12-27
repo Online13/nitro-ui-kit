@@ -77,5 +77,5 @@ When a component is added to `packages/kit/registry.json`:
 2. Add a route to `src/routes/route-names.ts`, under the section of the component in the docs sidebar (`apps/docs/content/docs/(components)/components/meta.json`).
 3. Write `src/screens/<Component>Screen.tsx`, as [The structure of a screen](#the-structure-of-a-screen) says. Read the component source first: show no prop it does not have.
 4. Register the screen in `src/routes/Routes.tsx`, and add it to its section in `src/features/catalog/utils/catalog.ts`, in the order of the docs sidebar.
-5. Run `bun run typecheck` and `bun run format:check` from the repository root.
-6. Open the screen on iOS and on Android, in light and in dark, and press everything. The component is finished when this check is done on both platforms.
+5. Write the unit tests of the component, if it has logic, in `packages/kit/tests`: see [CONTRIBUTING.md](../../CONTRIBUTING.md#tests-of-the-components). Then run `bun run typecheck`, `bun run format:check` and `bun test` from the repository root.
+6. Open the screen on iOS and on Android, in light and in dark, and press everything. The unit tests replace the native code, so they do not show the layout, the gestures, the keyboard and the animations: look at these first. The component is finished when this check is done on both platforms.
