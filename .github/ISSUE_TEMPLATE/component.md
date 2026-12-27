@@ -24,6 +24,7 @@ Part of #6.
 ```ts
 interface NameProps {
   // One line per prop. Defaults in comments: `// default: 'primary'`.
+  // The names follow docs/context/components.md.
 }
 ```
 

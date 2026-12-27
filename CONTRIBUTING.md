@@ -79,6 +79,7 @@ bun test
 - Use Bun for everything: `bun install`, `bun run`, `bunx`.
 - Root scripts call workspaces with `bun run --cwd <path>`, not `bun --filter`. `--filter` breaks interactive terminal output.
 - Format with Prettier before committing: `bun run format`. The style is semicolons and single quotes.
+- The props and the names of a component follow [docs/context/components.md](docs/context/components.md).
 - Code, comments, docs, issues and pull requests are in English.
 
 ## Commit convention
