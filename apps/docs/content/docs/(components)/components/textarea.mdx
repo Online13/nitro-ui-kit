@@ -246,16 +246,18 @@ With `minRows` and `maxRows` set to the same value, the field keeps its height a
 
 ## Props
 
-| Prop           | Type                     | Default    | Description                                                                                                         |
-| -------------- | ------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------- |
-| `value`        | `string`                 | Required   | The text. The field shows it.                                                                                       |
-| `onChangeText` | `(text: string) => void` | Required   | Called with the new text on each edit.                                                                              |
-| `placeholder`  | `string`                 | None       | Shown while the field is empty.                                                                                     |
-| `invalid`      | `boolean`                | `false`    | The error look. The message goes in a `FieldError`.                                                                 |
-| `variant`      | `'filled' \| 'outline'`  | `'filled'` | The look of the field. See the table above.                                                                         |
-| `minRows`      | `number`                 | `3`        | Lines the field shows when it is empty or short.                                                                    |
-| `maxRows`      | `number`                 | None       | Lines after which the field stops growing and its text scrolls. Below `minRows`, it is `minRows`. None: no limit.   |
-| `ref`          | `Ref<TextareaRef>`       | None       | `focus()` gives the focus to the field and opens the keyboard. `blur()` takes it away. The same type as `InputRef`. |
+| Prop           | Type                     | Default    | Description                                                                                                                                       |
+| -------------- | ------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`        | `string`                 | Required   | The text. The field shows it.                                                                                                                     |
+| `onChangeText` | `(text: string) => void` | Required   | Called with the new text on each edit.                                                                                                            |
+| `placeholder`  | `string`                 | None       | Shown while the field is empty.                                                                                                                   |
+| `invalid`      | `boolean`                | `false`    | The error look. The message goes in a `FieldError`.                                                                                               |
+| `variant`      | `'filled' \| 'outline'`  | `'filled'` | The look of the field. See the table above.                                                                                                       |
+| `minRows`      | `number`                 | `3`        | Lines the field shows when it is empty or short.                                                                                                  |
+| `maxRows`      | `number`                 | None       | Lines after which the field stops growing and its text scrolls. Below `minRows`, it is `minRows`. None: no limit.                                 |
+| `disabled`     | `boolean`                | `false`    | Dims the field to `opacity.disabled`. It does not edit, and its text does not scroll.                                                             |
+| `layout`       | `ViewProps['layout']`    | None       | Merged into the layout of the field.                                                                                                              |
+| `ref`          | `Ref<TextareaRef>`       | None       | `focus()` gives the focus to the field and opens the keyboard, except when it is `disabled`. `blur()` takes it away. The same type as `InputRef`. |
 
 ## Related
 

@@ -48,7 +48,7 @@ export function TextareaScreen() {
   const [variant, setVariant] = useState<TextareaVariant>('filled');
   const [minRows, setMinRows] = useState<MinRows>('3');
   const [maxRows, setMaxRows] = useState<MaxRows>('5');
-  const [flags, setFlags] = useState({ invalid: false });
+  const [flags, setFlags] = useState({ invalid: false, disabled: false });
   const [value, setValue] = useState('');
   const [growing, setGrowing] = useState(longText);
   const [bounded, setBounded] = useState(longText);
@@ -57,6 +57,7 @@ export function TextareaScreen() {
   const [comment, setComment] = useState('Too short');
   const [note, setNote] = useState('');
   const [focused, setFocused] = useState('');
+  const [half, setHalf] = useState('');
   const field = useRef<TextareaRef>(null);
   const focus = usePressLog();
 
@@ -100,7 +101,7 @@ export function TextareaScreen() {
                 onChange={setMaxRows}
               />
             </Control>
-            <Control label="invalid: the error look.">
+            <Control label="invalid: the error look. disabled: dimmed, does not edit.">
               <FlagChips flags={flags} onChange={setFlags} />
             </Control>
           </>
@@ -114,6 +115,7 @@ export function TextareaScreen() {
           value={value}
           onChangeText={setValue}
           invalid={flags.invalid}
+          disabled={flags.disabled}
         />
       </Playground>
 
@@ -200,6 +202,21 @@ export function TextareaScreen() {
             </FieldDescription>
             <FieldError>{noteError}</FieldError>
           </Field>
+        </Preview>
+      </Section>
+
+      <Section
+        title="Layout"
+        description="layout: merged into the layout of the field, here width: '60%'."
+      >
+        <Preview>
+          <Textarea
+            minRows={2}
+            placeholder="A short note"
+            value={half}
+            onChangeText={setHalf}
+            layout={{ width: '60%' }}
+          />
         </Preview>
       </Section>
 

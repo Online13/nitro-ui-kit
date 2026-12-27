@@ -108,6 +108,15 @@ export function AvatarScreen() {
           </Item>
         </ItemGroup>
       </Section>
+
+      <Section
+        title="Layout"
+        description="layout: merged into the layout of the circle, here alignSelf: 'flex-end'."
+      >
+        <Preview>
+          <Avatar source={maya} layout={{ alignSelf: 'flex-end' }} />
+        </Preview>
+      </Section>
     </DemoScreen>
   );
 }

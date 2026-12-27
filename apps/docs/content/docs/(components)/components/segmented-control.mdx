@@ -26,7 +26,7 @@ The track stretches to the width of its parent. The segments share that width eq
 
 Pressing a segment calls `onChange` with its value. Pressing the selected segment does nothing. The selection changes without animation: the pill does not slide.
 
-A label stays on one line: a label too long for its segment is truncated. The control has no disabled state.
+A label stays on one line: a label too long for its segment is truncated.
 
 The track is 52 points high (`sizes.hitTarget` plus a `spacing.xs` inset on each side), as a `large` `Button`. Its corners and those of the pill come from `radius.control`.
 
@@ -202,6 +202,7 @@ export function Library() {
 | `options`  | `readonly SegmentedControlOption<T>[]` | None    | The segments, in order. Each option is `{ value: T; label: string }`.  |
 | `value`    | `T`                                    | None    | The value of the selected segment.                                     |
 | `onChange` | `(value: T) => void`                   | None    | Called with the value of the pressed segment, when it is not selected. |
+| `disabled` | `boolean`                              | `false` | Dims the control to `opacity.disabled`, and it takes no press.         |
 | `layout`   | `ViewProps['layout']`                  | None    | Merged over the track layout: its keys win.                            |
 
 ## Related

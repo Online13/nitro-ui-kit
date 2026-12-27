@@ -1,6 +1,6 @@
 import { expect } from 'e2e';
 import { test } from '@e2e-dev/mobile';
-import { openScreen } from './helpers';
+import { openScreen, scrollAboveKeyboard } from './helpers';
 
 test('a press on the field opens the keyboard, which types in it', async ({
   app,
@@ -38,12 +38,12 @@ test('focus() opens the keyboard, and blur() closes it', async ({
 
 test('an edit that the app rejects does not stay in the field', async ({
   app,
+  device,
   screen,
 }) => {
   await openScreen(app, screen, 'Input');
   const empty = screen.getByPlaceholder('Year');
-  // To a section further down, so the field is high enough to stay above the keyboard.
-  await screen.scrollUntilVisible(screen.getByText('Focus'));
+  await scrollAboveKeyboard(device, screen, empty);
   // Once it has text, Android no longer gives the placeholder: the field is found by its value.
   const field = (value: string) => screen.getByDisplayValue(value);
 

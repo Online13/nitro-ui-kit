@@ -389,11 +389,12 @@ Give the icon the color of the text next to it: `theme.onMuted` next to `seconda
 
 ## Props
 
-| Prop     | Type         | Default                   | Description                               |
-| -------- | ------------ | ------------------------- | ----------------------------------------- |
-| `source` | `IconSource` | Required                  | The image, or `{ sfSymbol }` on iOS.      |
-| `size`   | `number`     | `sizes.icon` (24)         | Width and height, in points.              |
-| `color`  | `ColorValue` | `text` color of the theme | Tint of every visible pixel of the image. |
+| Prop     | Type                  | Default                   | Description                               |
+| -------- | --------------------- | ------------------------- | ----------------------------------------- |
+| `source` | `IconSource`          | Required                  | The image, or `{ sfSymbol }` on iOS.      |
+| `size`   | `number`              | `sizes.icon` (24)         | Width and height, in points.              |
+| `color`  | `ColorValue`          | `text` color of the theme | Tint of every visible pixel of the image. |
+| `layout` | `ViewProps['layout']` | None                      | Merged into the layout of the image.      |
 
 ## Related
 

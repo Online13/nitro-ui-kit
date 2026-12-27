@@ -6,6 +6,7 @@ import {
 import { DemoScreen } from '../components/organisms/DemoScreen';
 import { Playground } from '../components/organisms/Playground';
 import { Control } from '../components/molecules/Control';
+import { FlagChips } from '../components/molecules/FlagChips';
 import { Preview } from '../components/molecules/Preview';
 import { Section } from '../components/molecules/Section';
 
@@ -38,11 +39,12 @@ const views: readonly SegmentedControlOption<ViewMode>[] = [
   { value: 'grid', label: 'Grid' },
 ];
 
-/** The SegmentedControl screen: two, three and four options, a long label, and the layout prop. */
+/** The SegmentedControl screen: two, three and four options, disabled, a long label, and the layout prop. */
 export function SegmentedControlScreen() {
   const [count, setCount] = useState<Count>('3');
   const [period, setPeriod] = useState<Period>('day');
   const [sort, setSort] = useState<Sort>('relevance');
+  const [flags, setFlags] = useState({ disabled: false });
   const [view, setView] = useState<ViewMode>('list');
 
   const shown = periods.slice(0, Number(count));
@@ -56,23 +58,33 @@ export function SegmentedControlScreen() {
         align="stretch"
         result={`Selected: ${period}`}
         controls={
-          <Control label="Number of options">
-            <SegmentedControl
-              options={counts}
-              value={count}
-              onChange={(next) => {
-                setCount(next);
-                // The selected option stays one of the options shown.
-                const kept = periods.slice(0, Number(next));
-                if (!kept.some((option) => option.value === period)) {
-                  setPeriod('day');
-                }
-              }}
-            />
-          </Control>
+          <>
+            <Control label="Number of options">
+              <SegmentedControl
+                options={counts}
+                value={count}
+                onChange={(next) => {
+                  setCount(next);
+                  // The selected option stays one of the options shown.
+                  const kept = periods.slice(0, Number(next));
+                  if (!kept.some((option) => option.value === period)) {
+                    setPeriod('day');
+                  }
+                }}
+              />
+            </Control>
+            <Control label="disabled: dimmed, takes no press">
+              <FlagChips flags={flags} onChange={setFlags} />
+            </Control>
+          </>
         }
       >
-        <SegmentedControl options={shown} value={period} onChange={setPeriod} />
+        <SegmentedControl
+          options={shown}
+          value={period}
+          onChange={setPeriod}
+          disabled={flags.disabled}
+        />
       </Playground>
 
       <Section title="Edge cases">

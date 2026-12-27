@@ -6,15 +6,20 @@ import {
   type Ref,
 } from 'react';
 import { Platform } from 'nitro-ui-core';
-import { TextInput, View, type TextInputRef } from 'nitro-ui-renderer';
-import { radius, sizes, spacing, useTheme } from '../theme/theme';
+import {
+  TextInput,
+  View,
+  type TextInputRef,
+  type ViewProps,
+} from 'nitro-ui-renderer';
+import { opacity, radius, sizes, spacing, useTheme } from '../theme/theme';
 
 export type TextareaVariant = 'filled' | 'outline';
 
 /** The same handle as `InputRef`: a ref of one type fits the other. */
 export interface TextareaRef {
   blur: () => void;
-  /** Gives the focus to the field and opens the keyboard. */
+  /** Gives the focus to the field and opens the keyboard. Does nothing on a disabled field. */
   focus: () => void;
 }
 
@@ -38,6 +43,10 @@ export interface TextareaProps {
    * its text with no limit.
    */
   maxRows?: number;
+  /** Dimmed. The field does not edit, and its text does not scroll. Default: false. */
+  disabled?: boolean;
+  /** Merged into the layout of the field. */
+  layout?: ViewProps['layout'];
 }
 
 /**
@@ -80,6 +89,8 @@ export function Textarea({
   variant = 'filled',
   minRows = 3,
   maxRows,
+  disabled = false,
+  layout,
 }: TextareaProps) {
   const theme = useTheme();
   const field = useRef<TextInputRef>(null);
@@ -98,9 +109,11 @@ export function Textarea({
     ref,
     () => ({
       blur: () => void field.current?.blur(),
-      focus: () => void field.current?.focus(),
+      focus: () => {
+        if (!disabled) field.current?.focus();
+      },
     }),
-    [],
+    [disabled],
   );
 
   useLayoutEffect(() => {
@@ -113,17 +126,25 @@ export function Textarea({
     eventText.current = value;
   }, [value, changeCount]);
 
+  // The field is disabled while the user types: the keyboard closes.
+  useLayoutEffect(() => {
+    if (disabled && field.current?.isFocused) field.current.blur();
+  }, [disabled]);
+
   const outline = variant === 'outline';
   const minHeight = rowsHeight(minRows);
   const maxHeight =
     maxRows === undefined ? undefined : rowsHeight(Math.max(maxRows, minRows));
 
   return (
+    // `TextInput` has no read-only prop: the box takes no touch, so the field gets no focus.
     <View
+      isUserInteractionEnabled={!disabled}
       layout={{
         flexDirection: 'column',
         // Always a border, so the content does not move when `invalid` changes.
         borderWidth: sizes.hairline,
+        ...layout,
       }}
       style={{
         background: outline ? theme.surface : theme.muted,
@@ -134,6 +155,7 @@ export function Textarea({
             : theme.muted,
         cornerRadius: radius.control(inputHeight),
         cornerCurve: 'continuous',
+        opacity: disabled ? opacity.disabled : 1,
       }}
     >
       <TextInput

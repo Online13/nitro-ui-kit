@@ -229,8 +229,8 @@ export function SelectTrigger({
             : theme.muted,
         cornerRadius: radius.control(fieldHeight),
         cornerCurve: 'continuous',
-        opacity: disabled ? opacity.disabled : 1,
         ...style,
+        opacity: disabled ? opacity.disabled : (style?.opacity ?? 1),
       }}
     >
       {/* `Pressable` keeps its view for itself: this one covers it, border included, and is measured. */}
@@ -385,12 +385,12 @@ export function SelectItem({
           ...layout,
         }}
         style={{
-          background: pressed ? theme.muted : undefined,
           // The corners of a `MenuItem`, parallel to those of the panel.
           cornerRadius: radius.sm - spacing.xs,
           cornerCurve: 'continuous',
-          opacity: disabled ? opacity.disabled : 1,
           ...style,
+          background: pressed ? theme.muted : style?.background,
+          opacity: disabled ? opacity.disabled : (style?.opacity ?? 1),
         }}
       >
         {children}

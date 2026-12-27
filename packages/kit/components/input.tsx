@@ -12,7 +12,7 @@ import {
   type TextInputRef,
   type ViewProps,
 } from 'nitro-ui-renderer';
-import { radius, sizes, spacing, useTheme } from '@kit/theme/theme';
+import { opacity, radius, sizes, spacing, useTheme } from '@kit/theme/theme';
 import { Pressable } from '@kit/components/pressable';
 import { Text } from '@kit/components/text';
 
@@ -20,7 +20,7 @@ export type InputVariant = 'filled' | 'outline';
 
 export interface InputRef {
   blur: () => void;
-  /** Gives the focus to the field and opens the keyboard. Does nothing on a press-only field. */
+  /** Gives the focus to the field and opens the keyboard. Does nothing on a press-only or a disabled field. */
   focus: () => void;
 }
 
@@ -36,6 +36,10 @@ export interface InputBaseProps {
    * `border`. The error look draws a `destructive` border in both.
    */
   variant?: InputVariant;
+  /** Dimmed. The field does not edit, and takes no press. Default: false. */
+  disabled?: boolean;
+  /** Merged into the layout of the field row. */
+  layout?: ViewProps['layout'];
 }
 
 /** Editable field: the default. */
@@ -73,6 +77,8 @@ export function Input({
   invalid = false,
   leading,
   variant = 'filled',
+  disabled = false,
+  layout,
 }: InputProps) {
   const theme = useTheme();
   const field = useRef<TextInputRef>(null);
@@ -91,9 +97,11 @@ export function Input({
     ref,
     () => ({
       blur: () => void field.current?.blur(),
-      focus: () => void field.current?.focus(),
+      focus: () => {
+        if (!disabled) field.current?.focus();
+      },
     }),
-    [],
+    [disabled],
   );
 
   useLayoutEffect(() => {
@@ -107,6 +115,11 @@ export function Input({
     eventText.current = value;
   }, [value, changeCount]);
 
+  // The field is disabled while the user types: the keyboard closes.
+  useLayoutEffect(() => {
+    if (disabled && field.current?.isFocused) field.current.blur();
+  }, [disabled]);
+
   const outline = variant === 'outline';
 
   const rowLayout: ViewProps['layout'] = {
@@ -117,6 +130,7 @@ export function Input({
     paddingHorizontal: spacing.md,
     // Always a border, so the content does not move when `invalid` changes.
     borderWidth: sizes.hairline,
+    ...layout,
   };
   const rowStyle: ViewProps['style'] = {
     background: outline ? theme.surface : theme.muted,
@@ -127,10 +141,16 @@ export function Input({
         : theme.muted,
     cornerRadius: radius.control(fieldHeight),
     cornerCurve: 'continuous',
+    opacity: disabled ? opacity.disabled : 1,
   };
 
   return onPress !== undefined ? (
-    <Pressable onPress={onPress} layout={rowLayout} style={rowStyle}>
+    <Pressable
+      onPress={onPress}
+      disabled={disabled}
+      layout={rowLayout}
+      style={rowStyle}
+    >
       {leading}
       {/* Same size as the native field text (17). The placeholder is in the secondary color. */}
       <Text
@@ -143,7 +163,12 @@ export function Input({
       </Text>
     </Pressable>
   ) : (
-    <View layout={rowLayout} style={rowStyle}>
+    // `TextInput` has no read-only prop: the row takes no touch, so the field gets no focus.
+    <View
+      isUserInteractionEnabled={!disabled}
+      layout={rowLayout}
+      style={rowStyle}
+    >
       {leading}
       <TextInput
         ref={field}

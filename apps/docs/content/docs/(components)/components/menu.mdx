@@ -592,13 +592,14 @@ The props of NitroUI `View`, for the panel. It adds none. `layout` and `style` a
 
 ### MenuItem
 
-| Prop          | Type                  | Default | Description                                                 |
-| ------------- | --------------------- | ------- | ----------------------------------------------------------- |
-| `children`    | `ReactNode`           | None    | `MenuItemText` and `MenuItemIcon`, in any order.            |
-| `onPress`     | `() => void`          | None    | Called once the menu has left the screen.                   |
-| `destructive` | `boolean`             | `false` | Text and icon in the `destructive` color.                   |
-| `disabled`    | `boolean`             | `false` | Dims the item to `opacity.disabled`, and it takes no press. |
-| `layout`      | `ViewProps['layout']` | None    | Merged into the row layout.                                 |
+The props of NitroUI `View`, for the row, and:
+
+| Prop          | Type         | Default | Description                                                 |
+| ------------- | ------------ | ------- | ----------------------------------------------------------- |
+| `children`    | `ReactNode`  | None    | `MenuItemText` and `MenuItemIcon`, in any order.            |
+| `onPress`     | `() => void` | None    | Called once the menu has left the screen.                   |
+| `destructive` | `boolean`    | `false` | Text and icon in the `destructive` color.                   |
+| `disabled`    | `boolean`    | `false` | Dims the item to `opacity.disabled`, and it takes no press. |
 
 ### MenuItemText
 
