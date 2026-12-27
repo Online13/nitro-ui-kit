@@ -59,6 +59,7 @@ interface NameProps {
 ## Acceptance criteria
 
 - [ ] `bun run typecheck` passes in `packages/kit`.
+- [ ] The component has its unit tests in `packages/kit/tests`, if it has logic.
 - [ ] The component has an entry in `packages/kit/registry.json`.
 - [ ] Every style value comes from the theme tokens.
 - [ ] The component has its screen in `apps/demo`, with each variant, size and state.

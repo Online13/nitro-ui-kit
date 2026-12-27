@@ -18,7 +18,7 @@ import { toOptions } from '../utils/options';
 
 const variantOptions = toOptions<InputVariant>(['filled', 'outline']);
 
-/** The Input screen: both variants, invalid with a FieldError, the leading slot, a press-only field and the ref. */
+/** The Input screen: both variants, invalid with a FieldError, a rejected edit, the leading slot, a press-only field and the ref. */
 export function InputScreen() {
   const theme = useTheme();
   const [variant, setVariant] = useState<InputVariant>('filled');
@@ -30,6 +30,7 @@ export function InputScreen() {
   const [value, setValue] = useState('');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('not an email');
+  const [year, setYear] = useState('');
   const [focused, setFocused] = useState('');
   const [locked, setLocked] = useState(false);
   const [zip, setZip] = useState('');
@@ -102,6 +103,21 @@ export function InputScreen() {
             />
             <FieldError>{emailError}</FieldError>
           </Field>
+        </Preview>
+      </Section>
+
+      <Section
+        title="Rejected edit"
+        description="The screen takes digits only. When it keeps its value, the field puts the previous text back."
+      >
+        <Preview result={`Year: "${year}"`}>
+          <Input
+            placeholder="Year"
+            value={year}
+            onChangeText={(text) => {
+              if (/^\d*$/.test(text)) setYear(text);
+            }}
+          />
         </Preview>
       </Section>
 
