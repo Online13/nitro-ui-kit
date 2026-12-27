@@ -50,7 +50,8 @@ bun run typecheck         # type-check every workspace
 bun run format            # format with Prettier
 bun run format:check      # check formatting without writing
 bun test                  # run the tests, see Tests below
-bun run demo e2e          # run the e2e tests on a device, see End-to-end tests below
+bun run demo e2e:android  # run the e2e tests on a phone, see End-to-end tests below
+bun run demo e2e:ios      # run them on simulators of Limrun, which uses credits
 ```
 
 ## Tests
@@ -104,21 +105,33 @@ The tests have no layout engine, no keyboard and no real finger. The snap points
 
 ### End-to-end tests
 
-They are in `apps/demo/tests`, and run with [e2e](https://github.com/e2e-inc/e2e). They check what only a device can show: the gestures, the keyboard, the navigation. They have exact steps only, so they need no AI model. They run on Android for now.
+They are in `apps/demo/tests`, and run with [e2e](https://github.com/e2e-inc/e2e). They check what only a device can show: the gestures, the keyboard, the navigation. They have exact steps only, so they need no AI model.
 
-Run them by hand before a change of a component is merged. The CI does not run them.
+Run them by hand, on both platforms, before a change of a component is merged. The CI does not run them. **They drive the app that was built, not the source**: after a change, build it again.
 
-1. Build the demo app and install it on the device: see [apps/demo/README.md](apps/demo/README.md#on-android-without-the-android-sdk). A phone needs `--abi arm64-v8a`. **The tests drive the installed app, not the source**: after a change, build and install it again.
-2. Connect the phone by USB, with USB debugging on, and unlock it.
+On Android, on a phone connected by USB:
+
+1. Build the demo app and install it on the phone: see [apps/demo/README.md](apps/demo/README.md#on-android-without-the-android-sdk). A phone needs `--abi arm64-v8a`.
+2. Turn on USB debugging, unlock the phone, and do not use it during the run.
 3. From the repository root, with the name of the phone:
 
 ```bash
-bun run demo e2e --device 'Pixel 2 XL'                  # every test, about 5 minutes
-bun run demo e2e --device 'Pixel 2 XL' select           # one file
-bun run demo e2e --device 'Pixel 2 XL' --grep keyboard  # the tests whose name matches
+bun run demo e2e:android --device 'Pixel 2 XL'                  # every test, about 3 minutes
+bun run demo e2e:android --device 'Pixel 2 XL' select           # one file
+bun run demo e2e:android --device 'Pixel 2 XL' --grep keyboard  # the tests whose name matches
 ```
 
-Always pass `--device`: without it, and with no phone connected, e2e starts an Android emulator of your computer. When a test fails, its steps and a screenshot are in `apps/demo/.e2e/results`.
+Always pass `--device`: without it, and with no phone connected, e2e starts an Android emulator of your computer.
+
+On iOS, on two simulators of [Limrun](https://limrun.com), created for the run and deleted at its end, also when a test fails:
+
+1. Write the API key in `apps/demo/.env`, which git ignores: `LIMRUN_API_KEY=<your API key>`.
+2. Build the demo app and put it in `apps/demo/build/NitroUI.app`: see [apps/demo/README.md](apps/demo/README.md#the-ios-app-for-the-end-to-end-tests).
+3. From the repository root: `bun run demo e2e:ios`, with the same file names and `--grep`. For one file, add `--workers 1`: one simulator is enough.
+
+When a test fails, its steps and a screenshot are in `apps/demo/.e2e/android/results` or `apps/demo/.e2e/ios/results`. The two commands can run at the same time.
+
+While you work on a component, run its file only. Run every test before the merge.
 
 [apps/demo/AGENTS.md](apps/demo/AGENTS.md#add-an-end-to-end-test) says how to add a test.
 

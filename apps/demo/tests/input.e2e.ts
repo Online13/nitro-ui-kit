@@ -45,7 +45,7 @@ test('an edit that the app rejects does not stay in the field', async ({
   // To a section further down, so the field is high enough to stay above the keyboard.
   await screen.scrollUntilVisible(screen.getByText('Focus'));
   // Once it has text, Android no longer gives the placeholder: the field is found by its value.
-  const field = (value: string) => screen.getByRole('textbox', value);
+  const field = (value: string) => screen.getByDisplayValue(value);
 
   await empty.pressSequentially('1883');
   await expect(field('1883')).toBeVisible();
