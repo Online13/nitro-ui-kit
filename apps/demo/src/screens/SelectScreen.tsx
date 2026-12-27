@@ -215,6 +215,46 @@ function CustomItems({ container }: { container: Container }) {
   );
 }
 
+/** A `style` on the parts: the pressed and the disabled looks still show. */
+function StyledParts() {
+  const theme = useTheme();
+  const [genre, setGenre] = useState<string | null>(null);
+  return (
+    <Preview result={`Chosen: ${genre ?? 'nothing'}`}>
+      <Select value={genre} onChange={setGenre}>
+        <SelectTrigger>
+          <SelectValue placeholder="Items with a background">
+            {genre ?? undefined}
+          </SelectValue>
+          <SelectChevron />
+        </SelectTrigger>
+        <SelectMenu>
+          {genres.map((name) => (
+            <SelectItem
+              key={name}
+              value={name}
+              disabled={name === 'Poetry'}
+              style={{ background: theme.background, opacity: 1 }}
+            >
+              <SelectItemText>{name}</SelectItemText>
+              <SelectItemCheck />
+            </SelectItem>
+          ))}
+        </SelectMenu>
+      </Select>
+      <Select value={genre} onChange={setGenre}>
+        <SelectTrigger disabled style={{ opacity: 1 }}>
+          <SelectValue placeholder="Disabled, with style.opacity" />
+          <SelectChevron />
+        </SelectTrigger>
+        <SelectMenu>
+          <Items values={genres} />
+        </SelectMenu>
+      </Select>
+    </Preview>
+  );
+}
+
 function LongList({ container }: { container: Container }) {
   const [chapter, setChapter] = useState<string | null>(null);
   return (
@@ -518,6 +558,12 @@ export function SelectScreen() {
             </View>
           </Preview>
         </Control>
+      </Section>
+      <Section
+        title="Style"
+        description="A style on SelectItem or SelectTrigger keeps the pressed and the disabled looks."
+      >
+        <StyledParts />
       </Section>
     </DemoScreen>
   );

@@ -157,6 +157,7 @@ export function ItemGroup({
       style={{
         borderColor: theme.border,
         cornerRadius: radius.md,
+        cornerCurve: 'continuous',
         ...style,
       }}
     >
