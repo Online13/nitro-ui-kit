@@ -7,6 +7,8 @@
     "start": "nitro-ui start",
     "ios": "nitro-ui ios",
     "android": "nitro-ui android",
+    "e2e:android": "e2e run --target android --output .e2e/android",
+    "e2e:ios": "bun --env-file=.env run e2e run --target ios --output .e2e/ios --workers 2",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -19,7 +21,11 @@
     "react": "19.3.0"
   },
   "devDependencies": {
+    "@e2e-dev/limrun": "0.2.9",
+    "@e2e-dev/mobile": "0.13.1",
+    "@limrun/api": "0.81.0",
     "@types/react": "19.3.0",
+    "e2e": "0.26.1",
     "typescript": "7.0.2"
   }
 }

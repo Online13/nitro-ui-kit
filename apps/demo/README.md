@@ -53,6 +53,23 @@ npx -y lim xcode build . \
   --ignore '^apps/demo/android/' --ignore '^apps/example/android/' --ignore '^apps/docs/' --ignore '^docs/'
 ```
 
+### The iOS app for the end-to-end tests
+
+The [end-to-end tests](../../CONTRIBUTING.md#end-to-end-tests) install the app from `apps/demo/build/NitroUI.app`. No simulator is needed for the build. Create an Xcode sandbox, run the two commands above with `--id <xcode ID>`, then pack the app, download it and delete the sandbox:
+
+```bash
+npx -y lim xcode create --inactivity-timeout 20m
+```
+
+```bash
+npx -y lim xcode run --id <xcode ID> \
+  --ignore '^apps/demo/android/' --ignore '^apps/example/android/' --ignore '^apps/docs/' --ignore '^docs/' \
+  -- 'tar -czf NitroUI.app.tgz -C .limbuild-sandbox/derived-data/Build/Products/Release-iphonesimulator NitroUI.app'
+npx -y lim xcode pull-file NitroUI.app.tgz /tmp/NitroUI.app.tgz --id <xcode ID>
+mkdir -p apps/demo/build && tar -xzf /tmp/NitroUI.app.tgz -C apps/demo/build
+npx -y lim xcode delete <xcode ID>
+```
+
 ### On Android without the Android SDK
 
 Limrun also has Android emulators and Gradle sandboxes. From the repository root, create both, install the dependencies and build a Release APK in the sandbox with the NitroUI CLI, then install it on the emulator:

@@ -16,3 +16,5 @@ packages/pressable/nitrogen/
 packages/layer/nitrogen/
 # Pressable bench results, written by its runners
 apps/demo/scripts/pressable-bench/results/
+# Results of the e2e tests
+apps/demo/.e2e/
