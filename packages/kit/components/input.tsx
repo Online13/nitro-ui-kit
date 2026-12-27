@@ -18,21 +18,16 @@ import { Text } from '@kit/components/text';
 
 export type InputVariant = 'filled' | 'outline';
 
-export interface InputHandle {
+export interface InputRef {
   blur: () => void;
   /** Gives the focus to the field and opens the keyboard. Does nothing on a press-only field. */
   focus: () => void;
 }
 
 export interface InputBaseProps {
-  ref?: Ref<InputHandle>;
+  ref?: Ref<InputRef>;
   placeholder?: string;
-  /** Shown under the field, and switches the field to its error look. */
-  error?: string;
-  /**
-   * Switches the field to its error look with no message: for a field whose message is written
-   * elsewhere, as in a `FieldError`. Default: false.
-   */
+  /** Switches the field to its error look. The message goes in a `FieldError`. Default: false. */
   invalid?: boolean;
   /** Content before the text, in the field row: an `Icon`, a `Text`. Default: none. */
   leading?: ReactNode;
@@ -65,7 +60,8 @@ export type InputProps = InputBaseProps &
 const fieldHeight = sizes.hitTarget + spacing.xs; // 48
 
 /**
- * Text field with a placeholder, an error message and an optional leading slot. No label.
+ * Text field with a placeholder and an optional leading slot. No label and no error message: put it
+ * in a `Field` for them.
  * With `onPress`, the field does not edit: it opens something else, for example a search screen.
  */
 export function Input({
@@ -74,7 +70,6 @@ export function Input({
   onChangeText,
   onPress,
   placeholder,
-  error,
   invalid = false,
   leading,
   variant = 'filled',
@@ -112,8 +107,6 @@ export function Input({
     eventText.current = value;
   }, [value, changeCount]);
 
-  const hasMessage = error !== undefined && error !== '';
-  const hasError = invalid || hasMessage;
   const outline = variant === 'outline';
 
   const rowLayout: ViewProps['layout'] = {
@@ -122,12 +115,12 @@ export function Input({
     gap: spacing.sm,
     height: fieldHeight,
     paddingHorizontal: spacing.md,
-    // Always a border, so the content does not move when an error shows.
+    // Always a border, so the content does not move when `invalid` changes.
     borderWidth: sizes.hairline,
   };
   const rowStyle: ViewProps['style'] = {
     background: outline ? theme.surface : theme.muted,
-    borderColor: hasError
+    borderColor: invalid
       ? theme.destructive
       : outline
         ? theme.border
@@ -136,47 +129,34 @@ export function Input({
     cornerCurve: 'continuous',
   };
 
-  return (
-    <View layout={{ gap: spacing.xs }}>
-      {onPress !== undefined ? (
-        <Pressable onPress={onPress} layout={rowLayout} style={rowStyle}>
-          {leading}
-          {/* Same size as the native field text (17). The placeholder is in the secondary color. */}
-          <Text
-            color={value ? 'primary' : 'secondary'}
-            numberOfLines={1}
-            iosRenderer="core-text"
-            layout={{ flex: 1 }}
-          >
-            {value || placeholder || ''}
-          </Text>
-        </Pressable>
-      ) : (
-        <View layout={rowLayout} style={rowStyle}>
-          {leading}
-          <TextInput
-            ref={field}
-            defaultValue={initialValue.current}
-            placeholder={placeholder}
-            onTextChanged={(change) => {
-              eventText.current = change.text;
-              // Always set here: the editable field is drawn when `onPress` is not.
-              onChangeText?.(change.text);
-              countChange();
-            }}
-            layout={{ flex: 1, height: '100%' }}
-          />
-        </View>
-      )}
-      {hasMessage && (
-        <Text
-          variant="caption"
-          color="destructive"
-          layout={{ paddingHorizontal: spacing.md }}
-        >
-          {error}
-        </Text>
-      )}
+  return onPress !== undefined ? (
+    <Pressable onPress={onPress} layout={rowLayout} style={rowStyle}>
+      {leading}
+      {/* Same size as the native field text (17). The placeholder is in the secondary color. */}
+      <Text
+        color={value ? 'primary' : 'secondary'}
+        numberOfLines={1}
+        iosRenderer="core-text"
+        layout={{ flex: 1 }}
+      >
+        {value || placeholder || ''}
+      </Text>
+    </Pressable>
+  ) : (
+    <View layout={rowLayout} style={rowStyle}>
+      {leading}
+      <TextInput
+        ref={field}
+        defaultValue={initialValue.current}
+        placeholder={placeholder}
+        onTextChanged={(change) => {
+          eventText.current = change.text;
+          // Always set here: the editable field is drawn when `onPress` is not.
+          onChangeText?.(change.text);
+          countChange();
+        }}
+        layout={{ flex: 1, height: '100%' }}
+      />
     </View>
   );
 }

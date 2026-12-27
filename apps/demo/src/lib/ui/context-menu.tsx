@@ -52,7 +52,7 @@ export interface ContextMenuTriggerProps extends Omit<
    */
   preview?: boolean | ReactNode;
   /** Called when the menu opens. The place for a haptic feedback. */
-  onOpen?: () => void;
+  onShow?: () => void;
 }
 
 /** The props of the panel, those of `MenuContent`. */
@@ -61,7 +61,7 @@ export type ContextMenuContentProps = MenuContentProps;
 /** The latest props of the trigger. The content reads them when the menu opens. */
 type TriggerSource = Pick<
   ContextMenuTriggerProps,
-  'children' | 'layout' | 'style' | 'preview' | 'onOpen'
+  'children' | 'layout' | 'style' | 'preview' | 'onShow'
 >;
 
 const ContextMenuContext = createContext<
@@ -101,14 +101,14 @@ export function ContextMenu({ children }: ContextMenuProps) {
 /** The view around the element that opens the menu. The menu is placed next to it. */
 export function ContextMenuTrigger({
   preview = true,
-  onOpen,
+  onShow,
   children,
   ...props
 }: ContextMenuTriggerProps) {
   const source = useTriggerSource('ContextMenuTrigger');
   const { layout, style } = props;
   useLayoutEffect(() => {
-    source.current = { children, layout, style, preview, onOpen };
+    source.current = { children, layout, style, preview, onShow };
   });
   return <MenuTrigger {...props}>{children}</MenuTrigger>;
 }
@@ -121,12 +121,12 @@ export function ContextMenuTrigger({
 export function ContextMenuContent(props: ContextMenuContentProps) {
   const source = useTriggerSource('ContextMenuContent');
   const reportOpen = () => {
-    const onOpen = source.current?.onOpen;
+    const onShow = source.current?.onShow;
     // This runs during a React commit. The app's code runs after it.
-    if (onOpen !== undefined) queueMicrotask(onOpen);
+    if (onShow !== undefined) queueMicrotask(onShow);
   };
   return (
-    <MenuLayer onOpen={reportOpen}>
+    <MenuLayer onShow={reportOpen}>
       <Backdrop />
       <PreviewAndPanel {...props} />
     </MenuLayer>

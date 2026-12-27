@@ -7,14 +7,14 @@ import {
 } from '@kit/theme/theme';
 import { BaseText, type BaseTextProps } from '@kit/components/base-text';
 
-export type AvatarSize = 'normal' | 'large';
+export type AvatarSize = 'medium' | 'large';
 
 export interface AvatarProps {
   /** Picture: a native image or an `ImageLoader`, as NitroUI `Image` takes. No source: the fallback shows. */
   source?: ImageProps['image'];
   /** Text on the `muted` circle when there is no source, for example initials. */
   fallback?: string;
-  /** Default: 'normal'. */
+  /** Default: 'medium'. */
   size?: AvatarSize;
 }
 
@@ -27,7 +27,7 @@ const sizeStyles: Record<
     weight: BaseTextProps['weight'];
   }
 > = {
-  normal: {
+  medium: {
     diameter: sizes.hitTarget, // 44
     token: 'bodyStrong',
     weight: 'semibold',
@@ -43,7 +43,7 @@ const sizeStyles: Record<
  * Round picture of a person. Without `source`, it shows `fallback` centered on a `muted` circle.
  * NitroUI `Image` has no load events: pass `source` once the picture is loaded.
  */
-export function Avatar({ source, fallback, size = 'normal' }: AvatarProps) {
+export function Avatar({ source, fallback, size = 'medium' }: AvatarProps) {
   const theme = useTheme();
   const { diameter, token, weight } = sizeStyles[size];
   return (

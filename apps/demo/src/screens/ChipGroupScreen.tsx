@@ -31,13 +31,13 @@ const languages: readonly ChipOption<Language>[] = [
 ];
 
 const variantOptions = toOptions<ChipVariant>(['outline', 'filled']);
-const sizeOptions = toOptions<ChipSize>(['normal', 'big']);
+const sizeOptions = toOptions<ChipSize>(['medium', 'large']);
 
 /** The ChipGroup screen: a required choice, deselectable, and the variant and size of the chips. */
 export function ChipGroupScreen() {
   const [genre, setGenre] = useState<Genre | null>('all');
   const [variant, setVariant] = useState<ChipVariant>('outline');
-  const [size, setSize] = useState<ChipSize>('normal');
+  const [size, setSize] = useState<ChipSize>('medium');
   const [flags, setFlags] = useState({ deselectable: false });
   const [language, setLanguage] = useState<Language>('english');
 

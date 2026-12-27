@@ -45,7 +45,7 @@ function BooksTab() {
         <Button onPress={() => tabSnackbar.show(data)}>
           <ButtonText>Show above the bar</ButtonText>
         </Button>
-        <Button variant="contained" onPress={() => snackbar.show(data)}>
+        <Button variant="outline" onPress={() => snackbar.show(data)}>
           <ButtonText>Show with no offset</ButtonText>
         </Button>
       </Preview>

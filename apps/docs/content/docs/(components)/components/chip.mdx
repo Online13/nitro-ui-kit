@@ -64,8 +64,8 @@ For a single choice among several chips, use [ChipGroup](/docs/components/chip-g
 
 | `size`   | Vertical padding  | Height |
 | -------- | ----------------- | ------ |
-| `normal` | `spacing.sm` (8)  | 40     |
-| `big`    | `spacing.md` (12) | 48     |
+| `medium` | `spacing.sm` (8)  | 40     |
+| `large`  | `spacing.md` (12) | 48     |
 
 The height is the `bodyStrong` line (22), the padding and the `sizes.hairline` border. The horizontal padding is `spacing.lg`. Corners are `radius.control(height)`, with the `continuous` curve: 12 in the kit theme. Return `height / 2` from `radius.control` in your theme to make every chip a pill. See [Radius](/docs/foundations/radius).
 
@@ -242,7 +242,7 @@ export function BookTags({ tags }: { tags: string[] }) {
 
 `onRemove` adds a close icon after the label. Here, each active filter of a search is a chip that removes its filter.
 
-The close icon is 16 points (`sizes.icon - spacing.sm`), in the label color. Its press area is a square as high as the inside of the chip, 38 points for `normal` and 46 for `big`: it replaces the vertical and trailing padding, so the chip keeps its height. The default icon is the `xmark` SF Symbol on iOS. The kit ships no image, so on Android, pass `removeIcon`: without it, the chip shows no close icon, and warns once in development builds.
+The close icon is 16 points (`sizes.icon - spacing.sm`), in the label color. Its press area is a square as high as the inside of the chip, 38 points for `medium` and 46 for `large`: it replaces the vertical and trailing padding, so the chip keeps its height. The default icon is the `xmark` SF Symbol on iOS. The kit ships no image, so on Android, pass `removeIcon`: without it, the chip shows no close icon, and warns once in development builds.
 
 <PhonePreview>
   <div className="kit-app-bar">
@@ -344,9 +344,9 @@ function ActiveFilters({
 
 `icons.close` is an `IconSource` picked per platform. See [Icon](/docs/components/icon#usage).
 
-### Filled look and big size
+### Filled look and large size
 
-`variant="filled"` gives the chip a `surface` background, and `size="big"` makes it 48 points high. Here, the subjects of a book, each a chip that opens the books of its subject.
+`variant="filled"` gives the chip a `surface` background, and `size="large"` makes it 48 points high. Here, the subjects of a book, each a chip that opens the books of its subject.
 
 <PhonePreview>
   <div className="kit-app-bar">
@@ -371,7 +371,7 @@ function ActiveFilters({
         <span
           className="kit-chip"
           data-variant="filled"
-          data-size="big"
+          data-size="large"
           data-pressable
         >
           <span className="kit-type-body-strong">Science fiction</span>
@@ -379,7 +379,7 @@ function ActiveFilters({
         <span
           className="kit-chip"
           data-variant="filled"
-          data-size="big"
+          data-size="large"
           data-pressable
         >
           <span className="kit-type-body-strong">Desert</span>
@@ -387,7 +387,7 @@ function ActiveFilters({
         <span
           className="kit-chip"
           data-variant="filled"
-          data-size="big"
+          data-size="large"
           data-pressable
         >
           <span className="kit-type-body-strong">Politics</span>
@@ -395,7 +395,7 @@ function ActiveFilters({
         <span
           className="kit-chip"
           data-variant="filled"
-          data-size="big"
+          data-size="large"
           data-pressable
         >
           <span className="kit-type-body-strong">Ecology</span>
@@ -424,7 +424,7 @@ function Subjects({
             key={subject}
             label={subject}
             variant="filled"
-            size="big"
+            size="large"
             onPress={() => onOpen(subject)}
           />
         ))}
@@ -444,7 +444,7 @@ function Subjects({
 | `onRemove`   | `() => void`            | None                     | Set: a close icon shows after the label, in its own press area, and pressing it calls `onRemove`.                               |
 | `removeIcon` | `IconSource`            | `xmark` SF Symbol on iOS | The close icon. On Android there is no default: without it, the chip shows no close icon.                                       |
 | `variant`    | `'outline' \| 'filled'` | `'outline'`              | Look when not selected. `outline`: no background. `filled`: `surface` background.                                               |
-| `size`       | `'normal' \| 'big'`     | `'normal'`               | `normal`: 40 points high. `big`: 48 points high.                                                                                |
+| `size`       | `'medium' \| 'large'`   | `'medium'`               | `medium`: 40 points high. `large`: 48 points high.                                                                              |
 
 The types of `variant` and `size` are exported as `ChipVariant` and `ChipSize`.
 

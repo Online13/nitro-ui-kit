@@ -42,8 +42,8 @@ export function LoadMoreFooter({
       }}
     >
       <Button
-        variant="contained"
-        size="big"
+        variant="outline"
+        size="large"
         disabled={loadingMore}
         onPress={onLoadMore}
       >

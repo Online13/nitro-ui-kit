@@ -128,7 +128,7 @@ export function SnackbarScreen() {
             <ButtonText>Show a snackbar</ButtonText>
           </Button>
           <Button
-            variant="contained"
+            variant="outline"
             onPress={() => {
               if (last.current !== undefined) snackbar.close(last.current);
             }}
@@ -169,7 +169,7 @@ export function SnackbarScreen() {
         )}
         <Result>{`Books on the shelf: ${books.length}`}</Result>
         <Row>
-          <Button variant="contained" onPress={shelf.restoreAll}>
+          <Button variant="outline" onPress={shelf.restoreAll}>
             <ButtonText>Put all the books back</ButtonText>
           </Button>
         </Row>
@@ -181,7 +181,7 @@ export function SnackbarScreen() {
       >
         <Preview align="center" result={`Books on the shelf: ${books.length}`}>
           <Button
-            variant="contained"
+            variant="outline"
             disabled={books.length === 0}
             onPress={() => {
               const book = books[0];
@@ -197,7 +197,7 @@ export function SnackbarScreen() {
             <ButtonText>Remove the first book</ButtonText>
           </Button>
           <Button
-            variant="contained"
+            variant="outline"
             onPress={() =>
               appSnackbar.show(
                 { type: 'offline' },
@@ -216,7 +216,7 @@ export function SnackbarScreen() {
       >
         <Preview align="center">
           <Button
-            variant="contained"
+            variant="outline"
             onPress={() => {
               snackbar.show({ message: 'First: it leaves after one second' });
               setTimeout(() => snackbar.show({ message: 'Second' }), 1000);
@@ -233,7 +233,7 @@ export function SnackbarScreen() {
       >
         <Preview>
           <Button
-            variant="contained"
+            variant="outline"
             onPress={() =>
               snackbar.show({ message: 'Note saved' }, { duration: 8000 })
             }
@@ -249,11 +249,11 @@ export function SnackbarScreen() {
         description="A snackbar is above what is open when it comes."
       >
         <Preview align="center">
-          <Button variant="contained" onPress={() => dialog.current?.open()}>
+          <Button variant="outline" onPress={() => dialog.current?.open()}>
             <ButtonText>Open a dialog</ButtonText>
           </Button>
           <Button
-            variant="contained"
+            variant="outline"
             onPress={() => {
               snackbar.show({ message: 'Under the dialog' });
               // Once the snackbar is on the screen: in the same press, the dialog would open first.
@@ -290,7 +290,7 @@ export function SnackbarScreen() {
       >
         <Preview align="center">
           <Button
-            variant="contained"
+            variant="outline"
             onPress={() => navigation.push(routes.SNACKBAR_TABS)}
           >
             <ButtonText>Open the tabs</ButtonText>
@@ -302,7 +302,7 @@ export function SnackbarScreen() {
         <Control label="A long message wraps beside its action">
           <Preview align="center" result={longAction.result}>
             <Button
-              variant="contained"
+              variant="outline"
               onPress={() =>
                 snackbar.show({
                   message:
@@ -320,7 +320,7 @@ export function SnackbarScreen() {
         </Control>
         <Control label="The screen stays usable while a snackbar is shown">
           <Preview align="center" result={behind.result}>
-            <Button variant="contained" onPress={behind.press('The button')}>
+            <Button variant="outline" onPress={behind.press('The button')}>
               <ButtonText>Press me</ButtonText>
             </Button>
           </Preview>
@@ -331,7 +331,7 @@ export function SnackbarScreen() {
             result={`Books on the shelf: ${books.length}`}
           >
             <Button
-              variant="contained"
+              variant="outline"
               disabled={books.length === 0}
               onPress={() => {
                 const book = books[0];

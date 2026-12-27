@@ -354,7 +354,7 @@ function BookRow({ book }: { book: Book }) {
 
 Give `preview` a node to show it in place of the copy, for example a larger picture. It is in the middle of the element, moved to stay on the screen, and draws its own background and corners. The element stays visible under the dimmed screen.
 
-The kit has no haptics. `onOpen` is the place to call the package of your app.
+The kit has no haptics. `onShow` is the place to call the package of your app.
 
 <PhonePreview>
   <div className="kit-app-bar">
@@ -401,7 +401,7 @@ The kit has no haptics. `onOpen` is the place to call the package of your app.
 </PhonePreview>
 
 ```tsx
-<ContextMenuTrigger preview={<LargeCover book={book} />} onOpen={vibrate}>
+<ContextMenuTrigger preview={<LargeCover book={book} />} onShow={vibrate}>
   {(open) => (
     <Pressable onPress={openBook} onLongPress={open}>
       <Cover book={book} />
@@ -492,7 +492,7 @@ The props of NitroUI `View`, and:
 | ---------- | --------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `children` | `(open: () => void) => ReactNode` | None    | Renders the element that opens the menu. Call `open` from its long press.                                                                                    |
 | `preview`  | `boolean \| ReactNode`            | `true`  | `true`: a copy of the element is shown above the backdrop. A node is shown in its place instead. `false`: nothing is lifted, and the screen is still dimmed. |
-| `onOpen`   | `() => void`                      | None    | Called when the menu opens.                                                                                                                                  |
+| `onShow`   | `() => void`                      | None    | Called when the menu opens.                                                                                                                                  |
 
 `style.background`, `style.cornerRadius`, `style.maskedCorners` and `style.cornerCurve` are also those of the copy. Their defaults there are `background` and `radius.md`, with the `continuous` curve.
 

@@ -218,7 +218,7 @@ export function AuthorProfileScreen({
               paddingTop: spacing.sm,
             }}
           >
-            <Button variant="contained" size="big" onPress={loadMore}>
+            <Button variant="outline" size="large" onPress={loadMore}>
               <ButtonText>Load more</ButtonText>
             </Button>
           </View>

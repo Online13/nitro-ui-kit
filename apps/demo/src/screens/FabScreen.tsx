@@ -29,10 +29,10 @@ const colorOptions = toOptions(colors);
 /** Height of the frames: the views a Fab is placed in. */
 const FRAME_HEIGHT = sizes.hitTarget * 3;
 
-/** The `offset` of the playground, in points: the bottom safe area of a phone without a button. */
+/** The `insetBottom` of the playground, in points: the bottom safe area of a phone without a button. */
 const OFFSET = 34;
 
-/** Height of the bar under the content, in the example of `offset`. */
+/** Height of the bar under the content, in the example of `insetBottom`. */
 const BAR_HEIGHT = sizes.hitTarget;
 
 /** Puts a Fab in the flow of its parent, so several are side by side in a row. */
@@ -42,7 +42,7 @@ const inFlow: FabProps['layout'] = {
   bottom: 0,
 };
 
-/** The Fab screen: the parts, each color, disabled, offset, the place, and one over the screen. */
+/** The Fab screen: the parts, each color, disabled, insetBottom, the place, and one over the screen. */
 export function FabScreen() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
@@ -51,7 +51,7 @@ export function FabScreen() {
     FabIcon: true,
     FabText: false,
     disabled: false,
-    offset: false,
+    insetBottom: false,
   });
   const playground = usePressLog();
   const colored = usePressLog();
@@ -78,7 +78,7 @@ export function FabScreen() {
                   onChange={setColor}
                 />
               </Control>
-              <Control label={`Parts, disabled, and offset={${OFFSET}}`}>
+              <Control label={`Parts, disabled, and insetBottom={${OFFSET}}`}>
                 <FlagChips flags={flags} onChange={setFlags} />
               </Control>
             </>
@@ -87,7 +87,7 @@ export function FabScreen() {
           <Fab
             color={color}
             disabled={flags.disabled}
-            offset={flags.offset ? OFFSET : 0}
+            insetBottom={flags.insetBottom ? OFFSET : 0}
             onPress={playground.press('Fab')}
           >
             {flags.FabIcon && <FabIcon source={icons.plus} />}
@@ -97,7 +97,7 @@ export function FabScreen() {
 
         <Section
           title="On this screen"
-          description="Written after the content, with offset set to the bottom safe area. Scroll: the content goes under the button, and the button stays in place."
+          description="Written after the content, with insetBottom set to the bottom safe area. Scroll: the content goes under the button, and the button stays in place."
         >
           <Result>{screen.result}</Result>
         </Section>
@@ -169,7 +169,7 @@ export function FabScreen() {
           title="Layout"
           description="At the bottom right of the view that contains it, unless layout gives another edge."
         >
-          <Control label={`offset={${BAR_HEIGHT}}, the height of the bar`}>
+          <Control label={`insetBottom={${BAR_HEIGHT}}, the height of the bar`}>
             <Preview flush height={FRAME_HEIGHT}>
               <View
                 layout={{
@@ -185,7 +185,10 @@ export function FabScreen() {
               >
                 <Text variant="caption">A bar of the app</Text>
               </View>
-              <Fab offset={BAR_HEIGHT} onPress={placed.press('offset')}>
+              <Fab
+                insetBottom={BAR_HEIGHT}
+                onPress={placed.press('insetBottom')}
+              >
                 <FabIcon source={icons.plus} />
               </Fab>
             </Preview>
@@ -228,7 +231,7 @@ export function FabScreen() {
         <View layout={{ height: sizes.hitTarget }} />
       </DemoScreen>
 
-      <Fab offset={insets.bottom} onPress={screen.press('Add a book')}>
+      <Fab insetBottom={insets.bottom} onPress={screen.press('Add a book')}>
         <FabIcon source={icons.plus} />
         <FabText>Add a book</FabText>
       </Fab>

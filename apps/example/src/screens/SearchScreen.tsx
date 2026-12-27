@@ -12,7 +12,7 @@ import {
   StateViewTitle,
 } from '../lib/ui/state-view';
 import { Icon } from '../lib/ui/icon';
-import type { InputHandle } from '../lib/ui/input';
+import type { InputRef } from '../lib/ui/input';
 import { icons } from '../assets/icons';
 import { sizes, spacing, useTheme } from '../lib/theme/theme';
 import { AuthorSection } from '../features/search/components/AuthorSection';
@@ -84,7 +84,7 @@ export function SearchScreen({
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const rootNavigation = useRootNavigation();
-  const inputRef = useRef<InputHandle>(null);
+  const inputRef = useRef<InputRef>(null);
   const [query, setQuery] = useState('');
   const filters = useSearchFilters();
   const text = useDebouncedValue(query, SEARCH_DEBOUNCE_MS).trim();

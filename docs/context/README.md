@@ -36,10 +36,11 @@ The CLI version follows NitroUI: major and minor match the NitroUI version the k
 
 ## Context files
 
-| File                       | Content                                                                                    |
-| -------------------------- | ------------------------------------------------------------------------------------------ |
-| [registry.md](registry.md) | Registries, registry item format, CLI usage.                                               |
-| [feature.md](feature.md)   | Feature scope: registry and CLI, components, demo app, example app, docs site, later work. |
+| File                           | Content                                                                                    |
+| ------------------------------ | ------------------------------------------------------------------------------------------ |
+| [registry.md](registry.md)     | Registries, registry item format, CLI usage.                                               |
+| [components.md](components.md) | Conventions of the components: names, props, callbacks, layers.                            |
+| [feature.md](feature.md)       | Feature scope: registry and CLI, components, demo app, example app, docs site, later work. |
 
 ## Tracking
 

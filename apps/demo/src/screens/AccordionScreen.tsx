@@ -65,7 +65,7 @@ function Counter() {
     <View layout={{ gap: spacing.sm, alignItems: 'flex-start' }}>
       <Text variant="secondary">{`Pressed ${count} times since this section was opened.`}</Text>
       <Button
-        variant="contained"
+        variant="outline"
         size="small"
         onPress={() => setCount((current) => current + 1)}
       >

@@ -58,7 +58,7 @@ export function OnboardingScreen({
         }}
       >
         <Button
-          size="big"
+          size="large"
           onPress={() => {
             onboardingStore.setDone();
             replaceWithTabs(navigation);

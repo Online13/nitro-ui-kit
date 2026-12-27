@@ -161,7 +161,7 @@ The bar keeps the one or two main actions. The others go in a menu behind a "mor
         </svg>
       </span>
     </span>
-    <div className="kit-app-bar-action">
+    <div className="kit-app-bar-actions">
       <span className="kit-icon-button">
         <span className="kit-icon">
           <svg viewBox="0 0 24 24">
@@ -218,7 +218,7 @@ The bar keeps the one or two main actions. The others go in a menu behind a "mor
       <span className="kit-button">
         <span>Read</span>
       </span>
-      <span className="kit-button" data-variant="contained">
+      <span className="kit-button" data-variant="outline">
         <span>Sample</span>
       </span>
     </div>
@@ -235,7 +235,7 @@ The bar keeps the one or two main actions. The others go in a menu behind a "mor
 ```tsx
 <AppBar insetTop={insets.top}>
   <AppBarBackButton icon={icons.back} />
-  <AppBarAction>
+  <AppBarActions>
     <IconButton icon={icons.bookmark} onPress={save} />
     <Menu>
       <MenuTrigger>
@@ -257,7 +257,7 @@ The bar keeps the one or two main actions. The others go in a menu behind a "mor
         </MenuItem>
       </MenuContent>
     </Menu>
-  </AppBarAction>
+  </AppBarActions>
 </AppBar>
 ```
 
@@ -618,7 +618,7 @@ It has no props.
 
 - [ContextMenu](/docs/components/context-menu): the same menu, opened by a long press on an element.
 - [IconButton](/docs/components/icon-button): the "more" button that opens a menu.
-- [AppBar](/docs/components/app-bar): a menu in `AppBarAction`.
+- [AppBar](/docs/components/app-bar): a menu in `AppBarActions`.
 - [Item](/docs/components/item): a menu in `ItemActions`.
 - [Dialog](/docs/components/dialog): what an item can open, or a panel with a menu in it.
 - [Divider](/docs/components/divider): the line of `MenuSeparator`.

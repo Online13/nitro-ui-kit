@@ -29,7 +29,7 @@ description: The top bar of a screen, with a back button, a title and actions.
           <span className="kit-app-bar-title kit-type-heading" data-centered>
             Middlemarch
           </span>
-          <div className="kit-app-bar-action" data-callout-part="4">
+          <div className="kit-app-bar-actions" data-callout-part="4">
             <span className="kit-icon-button">
               <span className="kit-icon">
                 <svg viewBox="0 0 24 24">
@@ -46,7 +46,7 @@ description: The top bar of a screen, with a back button, a title and actions.
           >
             Library
           </span>
-          <div className="kit-app-bar-action">
+          <div className="kit-app-bar-actions">
             <span className="kit-icon-button" data-demo-press="2">
               <span className="kit-icon">
                 <svg viewBox="0 0 24 24">
@@ -68,7 +68,7 @@ description: The top bar of a screen, with a back button, a title and actions.
         <span className="kit-callout-label">AppBarTitle</span>
       </span>
       <span className="kit-callout" data-callout="4" data-side="end">
-        <span className="kit-callout-label">AppBarAction</span>
+        <span className="kit-callout-label">AppBarActions</span>
       </span>
     </div>
   </div>
@@ -78,9 +78,9 @@ description: The top bar of a screen, with a back button, a title and actions.
 
 - `AppBarBackButton`: an `IconButton` that goes back in the navigation stack.
 - `AppBarTitle`: a `Title` that fills the space between the back button and the actions. One line by default.
-- `AppBarAction`: a row of actions, usually `IconButton`s. It has no gap: set `layout.gap` for more than one action.
+- `AppBarActions`: a row of actions, usually `IconButton`s. It has no gap: set `layout.gap` for more than one action.
 
-Each part takes the props of the component it wraps (`View`, `IconButton`, `Title`). `AppBar`, `AppBarTitle` and `AppBarAction` merge `layout` and `style` over their defaults. `AppBarBackButton` takes the `IconButton` props (`color`, `background`, `disabled`): it has no `layout` and no `style`.
+Each part takes the props of the component it wraps (`View`, `IconButton`, `Title`). `AppBar`, `AppBarTitle` and `AppBarActions` merge `layout` and `style` over their defaults. `AppBarBackButton` takes the `IconButton` props (`color`, `background`, `disabled`): it has no `layout` and no `style`.
 
 ## Installation
 
@@ -97,7 +97,7 @@ It also installs the npm packages `nitro-ui-core` and `nitro-ui-navigation`, whe
 ```tsx
 import {
   AppBar,
-  AppBarAction,
+  AppBarActions,
   AppBarBackButton,
   AppBarTitle,
 } from '../components/ui/app-bar';
@@ -109,9 +109,9 @@ function LibraryBar({ onReload }: { onReload: () => void }) {
   return (
     <AppBar insetTop={insets.top}>
       <AppBarTitle size="medium">Library</AppBarTitle>
-      <AppBarAction>
+      <AppBarActions>
         <IconButton icon={icons.refresh} onPress={onReload} />
-      </AppBarAction>
+      </AppBarActions>
     </AppBar>
   );
 }
@@ -131,10 +131,10 @@ function LibraryBar({ onReload }: { onReload: () => void }) {
   <AppBarTitle size="medium" numberOfLines={2}>
     Edit profile
   </AppBarTitle>
-  <AppBarAction layout={{ gap: spacing.sm }}>
+  <AppBarActions layout={{ gap: spacing.sm }}>
     <IconButton icon={icons.add} onPress={add} />
     <IconButton icon={icons.share} onPress={share} />
-  </AppBarAction>
+  </AppBarActions>
 </AppBar>
 ```
 
@@ -224,7 +224,7 @@ Its default icon is the `chevron.backward` SF Symbol on iOS. The kit ships no im
     <span className="kit-app-bar-title kit-type-heading" data-centered>
       Details
     </span>
-    <div className="kit-app-bar-action">
+    <div className="kit-app-bar-actions">
       <span className="kit-icon-button">
         <span className="kit-icon">
           <svg viewBox="0 0 24 24">
@@ -257,15 +257,15 @@ Its default icon is the `chevron.backward` SF Symbol on iOS. The kit ships no im
 <AppBar insetTop={insets.top}>
   <AppBarBackButton icon={icons.back} />
   <AppBarTitle centered>Details</AppBarTitle>
-  <AppBarAction>
+  <AppBarActions>
     <IconButton icon={icons.share} onPress={share} />
-  </AppBarAction>
+  </AppBarActions>
 </AppBar>
 ```
 
 ### Bar with actions
 
-`AppBarAction` holds the actions at the end of the bar, usually `IconButton`s. It has no gap: set `layout.gap` for more than one action.
+`AppBarActions` holds the actions at the end of the bar, usually `IconButton`s. It has no gap: set `layout.gap` for more than one action.
 
 <PhonePreview>
   <div className="kit-app-bar">
@@ -277,7 +277,7 @@ Its default icon is the `chevron.backward` SF Symbol on iOS. The kit ships no im
       </span>
     </span>
     <span className="kit-app-bar-title kit-type-heading">Summer reads</span>
-    <div className="kit-app-bar-action" data-gap="sm">
+    <div className="kit-app-bar-actions" data-gap="sm">
       <span className="kit-icon-button">
         <span className="kit-icon">
           <svg viewBox="0 0 24 24">
@@ -344,10 +344,10 @@ Its default icon is the `chevron.backward` SF Symbol on iOS. The kit ships no im
 <AppBar insetTop={insets.top}>
   <AppBarBackButton icon={icons.back} />
   <AppBarTitle>Summer reads</AppBarTitle>
-  <AppBarAction layout={{ gap: spacing.sm }}>
+  <AppBarActions layout={{ gap: spacing.sm }}>
     <IconButton icon={icons.add} onPress={addBook} />
     <IconButton icon={icons.share} onPress={shareList} />
-  </AppBarAction>
+  </AppBarActions>
 </AppBar>
 ```
 
@@ -360,7 +360,7 @@ The inset is inside the bar: a background on the bar also fills the area under t
 <PhonePreview>
   <div className="kit-app-bar" data-background="surface" data-inset-top>
     <span className="kit-app-bar-title kit-type-title">Library</span>
-    <div className="kit-app-bar-action">
+    <div className="kit-app-bar-actions">
       <span className="kit-icon-button">
         <span className="kit-icon">
           <svg viewBox="0 0 24 24">
@@ -424,9 +424,9 @@ function LibraryBar({ onAdd }: { onAdd: () => void }) {
   return (
     <AppBar insetTop={insets.top} style={{ background: theme.surface }}>
       <AppBarTitle size="medium">Library</AppBarTitle>
-      <AppBarAction>
+      <AppBarActions>
         <IconButton icon={icons.add} onPress={onAdd} />
-      </AppBarAction>
+      </AppBarActions>
     </AppBar>
   );
 }
@@ -461,7 +461,7 @@ The props of `Title`, and:
 
 `size` defaults to `'small'`, as in `Title`, and `numberOfLines` to `1`. The title fills the free space (`flex: 1`).
 
-### AppBarAction
+### AppBarActions
 
 The props of NitroUI `View`. It adds none.
 

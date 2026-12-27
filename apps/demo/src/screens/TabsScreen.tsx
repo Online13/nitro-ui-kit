@@ -38,7 +38,7 @@ function CounterPanel() {
     <View layout={{ gap: spacing.sm, alignItems: 'flex-start' }}>
       <Text variant="secondary">{`Pressed ${count} times since this panel was mounted.`}</Text>
       <Button
-        variant="contained"
+        variant="outline"
         size="small"
         onPress={() => setCount((current) => current + 1)}
       >

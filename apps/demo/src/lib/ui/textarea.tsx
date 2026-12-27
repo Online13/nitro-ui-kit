@@ -8,28 +8,22 @@ import {
 import { Platform } from 'nitro-ui-core';
 import { TextInput, View, type TextInputRef } from 'nitro-ui-renderer';
 import { radius, sizes, spacing, useTheme } from '../theme/theme';
-import { Text } from './text';
 
 export type TextareaVariant = 'filled' | 'outline';
 
-/** The same handle as `InputHandle`: a ref of one type fits the other. */
-export interface TextareaHandle {
+/** The same handle as `InputRef`: a ref of one type fits the other. */
+export interface TextareaRef {
   blur: () => void;
   /** Gives the focus to the field and opens the keyboard. */
   focus: () => void;
 }
 
 export interface TextareaProps {
-  ref?: Ref<TextareaHandle>;
+  ref?: Ref<TextareaRef>;
   value: string;
   onChangeText: (text: string) => void;
   placeholder?: string;
-  /** Shown under the field, and switches the field to its error look. */
-  error?: string;
-  /**
-   * Switches the field to its error look with no message: for a field whose message is written
-   * elsewhere, as in a `FieldError`. Default: false.
-   */
+  /** Switches the field to its error look. The message goes in a `FieldError`. Default: false. */
   invalid?: boolean;
   /**
    * Default: 'filled' (`muted` fill and border). 'outline': `surface` fill, hairline border in
@@ -74,15 +68,14 @@ function rowsHeight(rows: number): number {
 
 /**
  * Text field of several lines, for a comment, a note or a message. It grows with its text from
- * `minRows` to `maxRows`, then scrolls inside. A placeholder and an error message, as `Input`.
- * No label: put it in a `Field` for one.
+ * `minRows` to `maxRows`, then scrolls inside. A placeholder, as `Input`. No label and no
+ * error message: put it in a `Field` for them.
  */
 export function Textarea({
   ref,
   value,
   onChangeText,
   placeholder,
-  error,
   invalid = false,
   variant = 'filled',
   minRows = 3,
@@ -120,62 +113,49 @@ export function Textarea({
     eventText.current = value;
   }, [value, changeCount]);
 
-  const hasMessage = error !== undefined && error !== '';
-  const hasError = invalid || hasMessage;
   const outline = variant === 'outline';
   const minHeight = rowsHeight(minRows);
   const maxHeight =
     maxRows === undefined ? undefined : rowsHeight(Math.max(maxRows, minRows));
 
   return (
-    <View layout={{ gap: spacing.xs }}>
-      <View
+    <View
+      layout={{
+        flexDirection: 'column',
+        // Always a border, so the content does not move when `invalid` changes.
+        borderWidth: sizes.hairline,
+      }}
+      style={{
+        background: outline ? theme.surface : theme.muted,
+        borderColor: invalid
+          ? theme.destructive
+          : outline
+            ? theme.border
+            : theme.muted,
+        cornerRadius: radius.control(inputHeight),
+        cornerCurve: 'continuous',
+      }}
+    >
+      <TextInput
+        ref={field}
+        multiline
+        defaultValue={initialValue.current}
+        placeholder={placeholder}
+        onTextChanged={(change) => {
+          eventText.current = change.text;
+          onChangeText(change.text);
+          countChange();
+        }}
+        // `height: undefined` clears the 120 pt height NitroUI gives a multiline TextInput: the
+        // native measure of the text then sets the height, between `minHeight` and `maxHeight`.
+        // The padding is inside the native field, so the text scrolls under it.
         layout={{
-          flexDirection: 'column',
-          // Always a border, so the content does not move when an error shows.
-          borderWidth: sizes.hairline,
+          height: undefined,
+          minHeight,
+          maxHeight,
+          padding: fieldPadding,
         }}
-        style={{
-          background: outline ? theme.surface : theme.muted,
-          borderColor: hasError
-            ? theme.destructive
-            : outline
-              ? theme.border
-              : theme.muted,
-          cornerRadius: radius.control(inputHeight),
-          cornerCurve: 'continuous',
-        }}
-      >
-        <TextInput
-          ref={field}
-          multiline
-          defaultValue={initialValue.current}
-          placeholder={placeholder}
-          onTextChanged={(change) => {
-            eventText.current = change.text;
-            onChangeText(change.text);
-            countChange();
-          }}
-          // `height: undefined` clears the 120 pt height NitroUI gives a multiline TextInput: the
-          // native measure of the text then sets the height, between `minHeight` and `maxHeight`.
-          // The padding is inside the native field, so the text scrolls under it.
-          layout={{
-            height: undefined,
-            minHeight,
-            maxHeight,
-            padding: fieldPadding,
-          }}
-        />
-      </View>
-      {hasMessage && (
-        <Text
-          variant="caption"
-          color="destructive"
-          layout={{ paddingHorizontal: spacing.md }}
-        >
-          {error}
-        </Text>
-      )}
+      />
     </View>
   );
 }

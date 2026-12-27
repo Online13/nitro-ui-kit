@@ -237,7 +237,7 @@ Ask before an action that can't be undone. The title asks the question, the desc
   <div className="kit-body" data-safe-area="bottom">
     <span
       className="kit-button"
-      data-variant="contained"
+      data-variant="outline"
       data-color="destructive"
     >
       <span>Remove all the books</span>
@@ -267,7 +267,7 @@ function RemoveAllButton({ onRemove }: { onRemove: () => void }) {
   return (
     <>
       <Button
-        variant="contained"
+        variant="outline"
         color="destructive"
         onPress={() => dialog.current?.open()}
       >
@@ -441,7 +441,7 @@ With `backBehavior="block"`, a press beside the panel and the back action do not
         These notes were changed on two devices. The other copy is deleted.
       </span>
       <div className="kit-dialog-actions">
-        <span className="kit-button" data-variant="contained">
+        <span className="kit-button" data-variant="outline">
           <span>Other device</span>
         </span>
         <span className="kit-button">
@@ -461,7 +461,7 @@ With `backBehavior="block"`, a press beside the panel and the back action do not
       These notes were changed on two devices. The other copy is deleted.
     </DialogDescription>
     <DialogActions>
-      <Button variant="contained" onPress={() => keep('remote')}>
+      <Button variant="outline" onPress={() => keep('remote')}>
         <ButtonText>Other device</ButtonText>
       </Button>
       <Button onPress={() => keep('local')}>
@@ -487,7 +487,7 @@ A [Menu](/docs/components/menu) in a dialog opens above it, for a choice that do
       Robert Louis Stevenson, 1883
     </span>
     <div className="kit-row">
-      <span className="kit-button" data-variant="contained">
+      <span className="kit-button" data-variant="outline">
         <span>Move the book</span>
       </span>
     </div>
@@ -500,7 +500,7 @@ A [Menu](/docs/components/menu) in a dialog opens above it, for a choice that do
       </span>
       <div className="kit-row">
         <div className="kit-menu-anchor">
-          <span className="kit-button" data-variant="contained">
+          <span className="kit-button" data-variant="outline">
             <span>Shelf: Reading</span>
           </span>
           <div className="kit-menu">
@@ -540,7 +540,7 @@ function MoveForm({ book }: { book: Book }) {
       <Menu>
         <MenuTrigger layout={{ alignSelf: 'flex-start' }}>
           {(open) => (
-            <Button variant="contained" onPress={open}>
+            <Button variant="outline" onPress={open}>
               <ButtonText>{`Shelf: ${shelf}`}</ButtonText>
             </Button>
           )}

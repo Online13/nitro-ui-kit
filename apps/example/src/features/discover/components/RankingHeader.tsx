@@ -1,7 +1,7 @@
 import { Button, ButtonText } from '../../../lib/ui/button';
 import {
   SectionHeader,
-  SectionHeaderAction,
+  SectionHeaderActions,
   SectionHeaderContent,
   SectionHeaderDescription,
   SectionHeaderTitle,
@@ -35,11 +35,11 @@ export function RankingHeader({
           {description}
         </SectionHeaderDescription>
       </SectionHeaderContent>
-      <SectionHeaderAction style={{ translateY: linkOffset }}>
+      <SectionHeaderActions style={{ translateY: linkOffset }}>
         <Button variant="link" color="accent" onPress={onSeeAll}>
           <ButtonText>See all</ButtonText>
         </Button>
-      </SectionHeaderAction>
+      </SectionHeaderActions>
     </SectionHeader>
   );
 }

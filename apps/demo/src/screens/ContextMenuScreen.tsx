@@ -133,7 +133,7 @@ function CoverMenu({
   ...props
 }: { log: PressLog; name: string } & Pick<
   ContextMenuTriggerProps,
-  'preview' | 'onOpen'
+  'preview' | 'onShow'
 >) {
   return (
     <ContextMenu>
@@ -230,7 +230,7 @@ function PlacementScreen({ onClose }: { onClose: () => void }) {
           gap: spacing.sm,
         }}
       >
-        <Button variant="contained" size="small" onPress={onClose}>
+        <Button variant="outline" size="small" onPress={onClose}>
           <ButtonText>Close</ButtonText>
         </Button>
         <Result>{log.result}</Result>
@@ -292,7 +292,7 @@ function ListScreen({ onClose }: { onClose: () => void }) {
         style={{ background: theme.background }}
       >
         <Result>{log.result}</Result>
-        <Button variant="contained" size="small" onPress={onClose}>
+        <Button variant="outline" size="small" onPress={onClose}>
           <ButtonText>Close</ButtonText>
         </Button>
       </View>
@@ -371,13 +371,13 @@ export function ContextMenuScreen() {
 
       <Section
         title="Press and long press"
-        description="A tap calls the onPress of the element. A hold only opens the menu, and calls onOpen."
+        description="A tap calls the onPress of the element. A hold only opens the menu, and calls onShow."
       >
-        <Preview align="center" result={`${own.result} onOpen: ${openCount}.`}>
+        <Preview align="center" result={`${own.result} onShow: ${openCount}.`}>
           <CoverMenu
             log={own}
             name="Cover"
-            onOpen={() => setOpenCount((count) => count + 1)}
+            onShow={() => setOpenCount((count) => count + 1)}
           />
         </Preview>
       </Section>
@@ -399,10 +399,10 @@ export function ContextMenuScreen() {
         description="Under the element, or above it when there is no room. When there is none on both sides, the preview moves."
       >
         <Preview align="center">
-          <Button variant="contained" onPress={() => placement.current?.open()}>
+          <Button variant="outline" onPress={() => placement.current?.open()}>
             <ButtonText>Open the nine places</ButtonText>
           </Button>
-          <Button variant="contained" onPress={() => fullList.current?.open()}>
+          <Button variant="outline" onPress={() => fullList.current?.open()}>
             <ButtonText>Open the full screen list</ButtonText>
           </Button>
           <Layer ref={placement}>

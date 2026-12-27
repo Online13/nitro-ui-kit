@@ -4,7 +4,7 @@ import { Layer, type LayerRef } from 'nitro-ui-layer';
 import { useNavigation } from 'nitro-ui-navigation';
 import {
   AppBar,
-  AppBarAction,
+  AppBarActions,
   AppBarBackButton,
   AppBarTitle,
 } from '../lib/ui/app-bar';
@@ -133,7 +133,7 @@ function PlacementScreen({ onClose }: { onClose: () => void }) {
           gap: spacing.sm,
         }}
       >
-        <Button variant="contained" size="small" onPress={onClose}>
+        <Button variant="outline" size="small" onPress={onClose}>
           <ButtonText>Close</ButtonText>
         </Button>
         <Result>{log.result}</Result>
@@ -263,7 +263,7 @@ export function MenuScreen() {
         description="Under its trigger, or above it when there is no room. Aligned with the side of the trigger that fits, inside the safe area."
       >
         <Preview align="center">
-          <Button variant="contained" onPress={() => placement.current?.open()}>
+          <Button variant="outline" onPress={() => placement.current?.open()}>
             <ButtonText>Open the nine places</ButtonText>
           </Button>
           <Layer ref={placement}>
@@ -280,12 +280,12 @@ export function MenuScreen() {
               onPress={bar.press('Back button')}
             />
             <AppBarTitle>Treasure Island</AppBarTitle>
-            <AppBarAction>
+            <AppBarActions>
               <IconButton icon={icons.heart} onPress={bar.press('Favorite')} />
               <MoreMenu>
                 <EditItems log={bar} name="Treasure Island" />
               </MoreMenu>
-            </AppBarAction>
+            </AppBarActions>
           </AppBar>
         </Preview>
       </Section>
@@ -383,7 +383,7 @@ export function MenuScreen() {
             <Menu>
               <MenuTrigger>
                 {(open) => (
-                  <Button variant="contained" onPress={open}>
+                  <Button variant="outline" onPress={open}>
                     <ButtonText>Wide menu</ButtonText>
                   </Button>
                 )}

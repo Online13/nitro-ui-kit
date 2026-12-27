@@ -6,7 +6,7 @@ import { Pressable } from '@kit/components/pressable';
 import { Text } from '@kit/components/text';
 
 export type ChipVariant = 'outline' | 'filled';
-export type ChipSize = 'normal' | 'big';
+export type ChipSize = 'medium' | 'large';
 
 export interface ChipProps {
   label: string;
@@ -26,14 +26,14 @@ export interface ChipProps {
    * The selected look is the same for both. Default: 'outline'.
    */
   variant?: ChipVariant;
-  /** 'normal': 40 pt high. 'big': 48 pt high. Default: 'normal'. */
+  /** 'medium': 40 pt high. 'large': 48 pt high. Default: 'medium'. */
   size?: ChipSize;
 }
 
 /** Vertical padding of each size. The chip height is the label line, this padding and the border. */
 const paddingVertical: Record<ChipSize, number> = {
-  normal: spacing.sm, // 40 pt high
-  big: spacing.md, // 48 pt high
+  medium: spacing.sm, // 40 pt high
+  large: spacing.md, // 48 pt high
 };
 
 /** Close icon size: the `Button` `small` icon. */
@@ -55,7 +55,7 @@ export function Chip({
   onRemove,
   removeIcon,
   variant = 'outline',
-  size = 'normal',
+  size = 'medium',
 }: ChipProps) {
   const theme = useTheme();
   const height =

@@ -1002,8 +1002,8 @@
 /* ---------- IconButton ---------- */
 
 /*
- * `IconButton`: a `kit-icon` centered in a square. `data-size` (`normal` by default, `small`,
- * `big`) sets the square and the icon size. `data-background` with a theme color name draws the
+ * `IconButton`: a `kit-icon` centered in a square. `data-size` (`medium` by default, `small`,
+ * `large`) sets the square and the icon size. `data-background` with a theme color name draws the
  * round background, `data-disabled` the disabled opacity.
  */
 .kit-icon-button {
@@ -1029,7 +1029,7 @@
   width: calc(var(--kit-size-icon) - var(--kit-spacing-sm));
   height: calc(var(--kit-size-icon) - var(--kit-spacing-sm));
 }
-.kit-icon-button[data-size='big'] {
+.kit-icon-button[data-size='large'] {
   width: calc(var(--kit-size-hit-target) + var(--kit-spacing-sm));
   height: calc(var(--kit-size-hit-target) + var(--kit-spacing-sm));
 }
@@ -1303,9 +1303,9 @@
 /* ---------- Button ---------- */
 
 /*
- * `Button`: `data-variant` (`fill` by default, `contained`, `ghost`, `link`), `data-color`
- * (`primary` by default, `secondary`, `destructive`, `accent`), `data-size` (`normal` by default,
- * `small`, `big`) and `data-disabled`. The label is a plain `span`. Icons are `kit-icon`, in the
+ * `Button`: `data-variant` (`filled` by default, `outline`, `ghost`, `link`), `data-color`
+ * (`primary` by default, `secondary`, `destructive`, `accent`), `data-size` (`medium` by default,
+ * `small`, `large`) and `data-disabled`. The label is a plain `span`. Icons are `kit-icon`, in the
  * content color and the icon size of the button size. `ButtonSpinner` is a `kit-spinner`. Corners are `radius.control(height)`, which the kit returns as one value for every height.
  */
 .kit-button {
@@ -1348,7 +1348,7 @@
   --kit-button-on: var(--kit-color-on-accent);
 }
 
-.kit-button[data-variant='contained'] {
+.kit-button[data-variant='outline'] {
   border: var(--kit-size-hairline) solid var(--kit-button-main);
   background: none;
   color: var(--kit-button-main);
@@ -1363,7 +1363,7 @@
   height: calc(var(--kit-size-hit-target) - var(--kit-spacing-md));
   padding: 0 var(--kit-spacing-md);
 }
-.kit-button[data-size='big'] {
+.kit-button[data-size='large'] {
   --kit-button-icon: var(--kit-size-icon);
   height: calc(var(--kit-size-hit-target) + var(--kit-spacing-sm));
   padding: 0 var(--kit-spacing-xl);
@@ -2041,7 +2041,7 @@
 /*
  * `AppBar` and its parts. The bar has no gap: the title starts at the edge of the back button.
  * `kit-app-bar-title` takes the `kit-type-*` class of its `Title` size, and `data-centered`.
- * `kit-app-bar-action` has no gap by default, `data-gap="sm"` for `layout={{ gap: spacing.sm }}`.
+ * `kit-app-bar-actions` has no gap by default, `data-gap="sm"` for `layout={{ gap: spacing.sm }}`.
  * The back button and the actions are `kit-icon-button`. `data-background="surface"` stands for
  * `style={{ background: theme.surface }}`.
  */
@@ -2068,12 +2068,12 @@
   text-align: center;
 }
 
-.kit-app-bar-action {
+.kit-app-bar-actions {
   display: flex;
   flex: none;
   align-items: center;
 }
-.kit-app-bar-action[data-gap='sm'] {
+.kit-app-bar-actions[data-gap='sm'] {
   gap: var(--kit-spacing-sm);
 }
 
@@ -2273,7 +2273,7 @@
 /*
  * Unselected: no background, `border` border, `primary` label. `data-variant="filled"`: the
  * `surface` background when not selected. `data-selected`: the selected look, the same for both
- * variants. `data-size="big"`: the `spacing.md` vertical padding, 48 high. Corners are
+ * variants. `data-size="large"`: the `spacing.md` vertical padding, 48 high. Corners are
  * `radius.control(height)`, which the kit returns as one value for every height.
  */
 .kit-chip {
@@ -2290,7 +2290,7 @@
   background: var(--kit-color-surface);
 }
 
-.kit-chip[data-size='big'] {
+.kit-chip[data-size='large'] {
   padding: var(--kit-spacing-md) var(--kit-spacing-lg);
 }
 
@@ -2316,7 +2316,7 @@
   transition: transform calc(var(--kit-motion-press) * 1s) ease-out;
 }
 
-.kit-chip[data-size='big'] .kit-chip-remove {
+.kit-chip[data-size='large'] .kit-chip-remove {
   --kit-chip-remove-size: calc(
     var(--kit-type-body-strong-line) + var(--kit-spacing-md) * 2
   );
@@ -2702,7 +2702,7 @@
 /* ---------- Input ---------- */
 
 /*
- * The field, then the error message under it. On `kit-input`: `data-variant="outline"` for the
+ * The field. An error message is a `kit-field-error`, in a `kit-field`. On `kit-input`: `data-variant="outline"` for the
  * outline look, `data-error` for the error look. The field row holds the `leading` content (a
  * `kit-icon` or a text `span`), then the text. Corners are `radius.control(48)`, which the kit
  * returns as one value for every height.
@@ -2762,11 +2762,6 @@
 
 .kit-input[data-error] .kit-input-field {
   border-color: var(--kit-color-destructive);
-}
-
-.kit-input-error {
-  padding: 0 var(--kit-spacing-md);
-  color: var(--kit-color-destructive);
 }
 
 /* A `Text` of the app under the field, as `layout={{ paddingHorizontal: spacing.md }}`. */
@@ -2836,15 +2831,8 @@
   content: '';
 }
 
-.kit-input-demo .kit-input-error {
-  visibility: hidden;
-}
-
 .kit-input-demo .kit-input-field {
   animation: kit-input-demo-border var(--kit-input-demo-loop) step-end infinite;
-}
-.kit-input-demo .kit-input-error {
-  animation: kit-input-demo-error var(--kit-input-demo-loop) step-end infinite;
 }
 .kit-input-demo-placeholder {
   animation: kit-input-demo-placeholder var(--kit-input-demo-loop) step-end
@@ -2949,19 +2937,6 @@
   }
 }
 
-@keyframes kit-input-demo-error {
-  0% {
-    visibility: hidden;
-  }
-  35% {
-    visibility: visible;
-  }
-  55%,
-  100% {
-    visibility: hidden;
-  }
-}
-
 /* Blinks before and after the typing, and stays on while the letters come. */
 @keyframes kit-input-demo-caret {
   0% {
@@ -3036,7 +3011,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .kit-input-demo .kit-input-field,
-  .kit-input-demo .kit-input-error,
   .kit-input-demo-placeholder,
   .kit-input-demo-typed,
   .kit-input-demo-typed > span,
@@ -3111,7 +3085,7 @@
   min-width: 0;
 }
 
-.kit-section-header-action {
+.kit-section-header-actions {
   display: flex;
   flex: none;
   align-items: center;
@@ -4974,7 +4948,7 @@
 /* ---------- Textarea ---------- */
 
 /*
- * The field, then the error message under it, with the classes of Input: on `kit-textarea`,
+ * The field, with the classes of Input: on `kit-textarea`,
  * `data-variant="outline"` for the outline look and `data-error` for the error look. The text is
  * one `p` per paragraph, which wraps. `--kit-textarea-line` is the native line height, about 20
  * points (the `LINE_HEIGHT_IOS` and `LINE_HEIGHT_ANDROID` constants of the component).

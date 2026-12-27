@@ -66,7 +66,7 @@ description: Label, help text and error message around a form control.
 - `FieldDescription`: `Text` `caption`, in the `secondary` color. It wraps.
 - `FieldError`: `Text` `caption`, in the `destructive` color. It wraps.
 
-The three text parts have a `spacing.md` horizontal padding, as the error message of an `Input`, so they line up with the text of the field.
+The three text parts have a `spacing.md` horizontal padding, that of an `Input`, so they line up with the text of the field.
 
 The parts are drawn in the order the app writes them. `Field` does not reorder them, and does not hide a `FieldDescription` when a `FieldError` is there: the app decides what shows. A text part with no text draws nothing, and takes no gap.
 
@@ -101,7 +101,7 @@ A label, a control and a help text:
 </Field>
 ```
 
-The app decides what shows. Here the error replaces the description. The `Input` takes `invalid`, which draws its `destructive` border with no message, so the message shows once, in the `FieldError`:
+The app decides what shows. Here the error replaces the description. The `Input` takes `invalid`, which draws its `destructive` border, and the message is in the `FieldError`:
 
 ```tsx
 <Field>
@@ -114,8 +114,6 @@ The app decides what shows. Here the error replaces the description. The `Input`
   )}
 </Field>
 ```
-
-Pass `invalid`, not `error`, to an `Input` in a `Field` with a `FieldError`: `error` draws its own message under the field, and the message would show twice.
 
 The order is free, and the control can be any control. Here a description under the label, then a `SegmentedControl`:
 
@@ -367,7 +365,7 @@ The text parts take the props of the kit `Text`, without the prop that sets thei
 
 ## Related
 
-- [Input](/docs/components/input): `invalid` draws the error border without a message.
+- [Input](/docs/components/input): `invalid` draws the error border.
 - [SegmentedControl](/docs/components/segmented-control)
 - [ChipGroup](/docs/components/chip-group)
 - [Text](/docs/components/text)
