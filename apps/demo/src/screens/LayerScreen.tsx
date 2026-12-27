@@ -236,7 +236,7 @@ function StackedLayer({ level }: { level: number }) {
       <View layout={{ paddingTop: level * spacing.xxl }}>
         <Panel title={`Layer ${level}`}>
           {level < 3 && (
-            <Button variant="contained" onPress={() => next.current?.open()}>
+            <Button variant="outline" onPress={() => next.current?.open()}>
               <ButtonText>{`Open layer ${level + 1}`}</ButtonText>
             </Button>
           )}
@@ -345,7 +345,7 @@ export function LayerScreen() {
         description="The children stay in the React tree of the screen: they read and set its state."
       >
         <Preview align="center" result={`Count on the screen: ${count}`}>
-          <Button variant="contained" onPress={() => counter.current?.open()}>
+          <Button variant="outline" onPress={() => counter.current?.open()}>
             <ButtonText>Open the counter</ButtonText>
           </Button>
           <Layer ref={counter}>
@@ -367,7 +367,7 @@ export function LayerScreen() {
         description="A layer with no Backdrop: the screen scrolls and its buttons work beside the message. The message keeps its own touches."
       >
         <Preview align="center" result={behind.result}>
-          <Button variant="contained" onPress={() => toast.current?.open()}>
+          <Button variant="outline" onPress={() => toast.current?.open()}>
             <ButtonText>Show a message</ButtonText>
           </Button>
           <Button variant="ghost" onPress={behind.press('Button behind')}>
@@ -447,7 +447,7 @@ export function LayerScreen() {
         description="The last layer opened is above, and takes the back action first."
       >
         <Preview align="center">
-          <Button variant="contained" onPress={() => stacked.current?.open()}>
+          <Button variant="outline" onPress={() => stacked.current?.open()}>
             <ButtonText>Open layer 1</ButtonText>
           </Button>
           <Layer ref={stacked}>
@@ -462,7 +462,7 @@ export function LayerScreen() {
         description="useLayerExit(): the layer waits for the panel to slide out, then calls onDismiss."
       >
         <Preview align="center" result={exitEvent}>
-          <Button variant="contained" onPress={() => sliding.current?.open()}>
+          <Button variant="outline" onPress={() => sliding.current?.open()}>
             <ButtonText>Open from the bottom</ButtonText>
           </Button>
           <Layer
@@ -485,7 +485,7 @@ export function LayerScreen() {
         description="useSafeAreaInsets and useKeyboardInset give the insets of the layer."
       >
         <Preview align="center" result={`Name: ${name === '' ? 'none' : name}`}>
-          <Button variant="contained" onPress={() => form.current?.open()}>
+          <Button variant="outline" onPress={() => form.current?.open()}>
             <ButtonText>Open a form</ButtonText>
           </Button>
           <Layer ref={form}>

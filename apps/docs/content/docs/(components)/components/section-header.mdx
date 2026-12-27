@@ -28,7 +28,7 @@ description: The header of a content section, with a title, an optional descript
               By number of editions
             </span>
           </div>
-          <div className="kit-section-header-action" data-callout-part="5">
+          <div className="kit-section-header-actions" data-callout-part="5">
             <span
               className="kit-button"
               data-variant="link"
@@ -61,7 +61,7 @@ description: The header of a content section, with a title, an optional descript
         <span className="kit-callout-label">SectionHeaderDescription</span>
       </span>
       <span className="kit-callout" data-callout="5" data-side="end">
-        <span className="kit-callout-label">SectionHeaderAction</span>
+        <span className="kit-callout-label">SectionHeaderActions</span>
       </span>
     </div>
   </div>
@@ -71,7 +71,7 @@ description: The header of a content section, with a title, an optional descript
 
 - `SectionHeader`: a row that holds the content, then the action, with a `spacing.md` gap. It has no padding: the screen sets it.
 - `SectionHeaderContent`: a column that fills the row, with a `spacing.xxs` gap. It holds `SectionHeaderTitle` (`Title` `small`) and `SectionHeaderDescription` (`Text` `caption`).
-- `SectionHeaderAction`: the trailing slot, for a `Button`. It sits at the bottom of the row, so the action lines up with the description, or with the title when there is no description.
+- `SectionHeaderActions`: the trailing slot, for a `Button`. It sits at the bottom of the row, so the action lines up with the description, or with the title when there is no description.
 
 A long title or description wraps: it does not push the action out of the row. The header has no pressed, disabled or selected state of its own.
 
@@ -90,7 +90,7 @@ Also copies: `title`, `text`, `base-text`.
 ```tsx
 import {
   SectionHeader,
-  SectionHeaderAction,
+  SectionHeaderActions,
   SectionHeaderContent,
   SectionHeaderDescription,
   SectionHeaderTitle,
@@ -105,11 +105,11 @@ A header with a description and an action:
     <SectionHeaderTitle>Most published</SectionHeaderTitle>
     <SectionHeaderDescription>By number of editions</SectionHeaderDescription>
   </SectionHeaderContent>
-  <SectionHeaderAction>
+  <SectionHeaderActions>
     <Button variant="link" color="accent" onPress={openMostPublished}>
       <ButtonText>See all</ButtonText>
     </Button>
-  </SectionHeaderAction>
+  </SectionHeaderActions>
 </SectionHeader>
 ```
 
@@ -141,7 +141,7 @@ On a home screen, each section shows a few entries of a longer list. The header 
           By number of editions
         </span>
       </div>
-      <div className="kit-section-header-action">
+      <div className="kit-section-header-actions">
         <span className="kit-button" data-variant="link" data-color="accent">
           <span>See all</span>
         </span>
@@ -243,11 +243,11 @@ function MostPublished({ books, onSeeAll }: MostPublishedProps) {
             By number of editions
           </SectionHeaderDescription>
         </SectionHeaderContent>
-        <SectionHeaderAction>
+        <SectionHeaderActions>
           <Button variant="link" color="accent" onPress={onSeeAll}>
             <ButtonText>See all</ButtonText>
           </Button>
-        </SectionHeaderAction>
+        </SectionHeaderActions>
       </SectionHeader>
       <BookCarousel books={books} />
     </View>
@@ -325,13 +325,13 @@ function BookSections({ book }: { book: Book }) {
 
 ## Props
 
-`SectionHeader`, `SectionHeaderContent` and `SectionHeaderAction` take the NitroUI `ViewProps`. Their `layout` is merged over the defaults: its keys win.
+`SectionHeader`, `SectionHeaderContent` and `SectionHeaderActions` take the NitroUI `ViewProps`. Their `layout` is merged over the defaults: its keys win.
 
 | Part                   | Default layout                                            |
 | ---------------------- | --------------------------------------------------------- |
 | `SectionHeader`        | A row, `alignItems: 'flex-end'`, with a `spacing.md` gap. |
 | `SectionHeaderContent` | A column, `flex: 1`, with a `spacing.xxs` gap.            |
-| `SectionHeaderAction`  | A row, `alignItems: 'center'`.                            |
+| `SectionHeaderActions` | A row, `alignItems: 'center'`.                            |
 
 The text parts take the props of the component they wrap, without the prop that sets their look.
 

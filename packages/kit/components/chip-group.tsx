@@ -8,7 +8,7 @@ interface ChipGroupBaseProps<T extends string> {
   options: readonly ChipOption<T>[];
   /** `variant` of every chip. Default: the `Chip` default, 'outline'. */
   variant?: ChipVariant;
-  /** `size` of every chip. Default: the `Chip` default, 'normal'. */
+  /** `size` of every chip. Default: the `Chip` default, 'medium'. */
   size?: ChipSize;
 }
 

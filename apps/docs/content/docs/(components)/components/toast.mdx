@@ -150,7 +150,7 @@ The result of the action is not on the screen, so a toast says it. The message i
     </div>
   </div>
   <div className="kit-body">
-    <span className="kit-button" data-variant="contained">
+    <span className="kit-button" data-variant="outline">
       <span>Copy the link</span>
     </span>
   </div>
@@ -161,7 +161,7 @@ The result of the action is not on the screen, so a toast says it. The message i
 
 ```tsx
 <Button
-  variant="contained"
+  variant="outline"
   onPress={() => {
     copyLink(list);
     toast.show({ message: 'Link copied' });

@@ -106,7 +106,7 @@ function MoveForm({
       <Menu>
         <MenuTrigger layout={{ alignSelf: 'flex-start' }}>
           {(open) => (
-            <Button variant="contained" onPress={open}>
+            <Button variant="outline" onPress={open}>
               <ButtonText>{`Shelf: ${value}`}</ButtonText>
             </Button>
           )}
@@ -248,7 +248,7 @@ export function DialogScreen() {
       >
         <Preview align="center" result={deleted}>
           <Button
-            variant="contained"
+            variant="outline"
             color="destructive"
             onPress={() => confirmation.current?.open()}
           >
@@ -291,7 +291,7 @@ export function DialogScreen() {
         description="The dialog stays above the keyboard. The form holds its state and closes the dialog with useDialog(): a name that was not saved is lost."
       >
         <Preview align="center" result={`List: ${name}`}>
-          <Button variant="contained" onPress={() => form.current?.open()}>
+          <Button variant="outline" onPress={() => form.current?.open()}>
             <ButtonText>Rename the list</ButtonText>
           </Button>
           <Dialog ref={form}>
@@ -309,7 +309,7 @@ export function DialogScreen() {
       >
         <Control label="A choice to make in the dialog">
           <Preview align="center" result={`On the shelf: ${shelf}`}>
-            <Button variant="contained" onPress={() => move.current?.open()}>
+            <Button variant="outline" onPress={() => move.current?.open()}>
               <ButtonText>Move the book</ButtonText>
             </Button>
             <Dialog ref={move}>
@@ -322,7 +322,7 @@ export function DialogScreen() {
         </Control>
         <Control label="More actions, and one that opens a second dialog">
           <Preview align="center" result={listEvent}>
-            <Button variant="contained" onPress={() => list.current?.open()}>
+            <Button variant="outline" onPress={() => list.current?.open()}>
               <ButtonText>Show the list</ButtonText>
             </Button>
             <Dialog ref={list}>
@@ -401,7 +401,7 @@ export function DialogScreen() {
         description='backBehavior="block": only the buttons close it.'
       >
         <Preview align="center" result={answer}>
-          <Button variant="contained" onPress={() => required.current?.open()}>
+          <Button variant="outline" onPress={() => required.current?.open()}>
             <ButtonText>Open</ButtonText>
           </Button>
           <Dialog ref={required} backBehavior="block">
@@ -413,7 +413,7 @@ export function DialogScreen() {
               </DialogDescription>
               <DialogActions>
                 <Button
-                  variant="contained"
+                  variant="outline"
                   onPress={() => {
                     setAnswer('Kept: the other device.');
                     required.current?.close();
@@ -441,7 +441,7 @@ export function DialogScreen() {
       >
         <Control label="style on DialogContent, and DialogBackdrop transparent">
           <Preview align="center">
-            <Button variant="contained" onPress={() => styled.current?.open()}>
+            <Button variant="outline" onPress={() => styled.current?.open()}>
               <ButtonText>Open with a style</ButtonText>
             </Button>
             <Dialog ref={styled}>
@@ -466,7 +466,7 @@ export function DialogScreen() {
         </Control>
         <Control label="layout={{ padding: 0 }}: a picture up to the edges">
           <Preview align="center">
-            <Button variant="contained" onPress={() => picture.current?.open()}>
+            <Button variant="outline" onPress={() => picture.current?.open()}>
               <ButtonText>Open with a picture</ButtonText>
             </Button>
             <Dialog ref={picture}>
@@ -494,7 +494,7 @@ export function DialogScreen() {
         </Control>
         <Control label="A view of your own in place of DialogContent, and DialogBackdrop color">
           <Preview align="center">
-            <Button variant="contained" onPress={() => own.current?.open()}>
+            <Button variant="outline" onPress={() => own.current?.open()}>
               <ButtonText>Open your own view</ButtonText>
             </Button>
             <Dialog ref={own}>
@@ -520,7 +520,7 @@ export function DialogScreen() {
       <Section title="Edge cases">
         <Control label="Content taller than the screen: it scrolls, the actions at its end">
           <Preview align="center">
-            <Button variant="contained" onPress={() => long.current?.open()}>
+            <Button variant="outline" onPress={() => long.current?.open()}>
               <ButtonText>Open the terms</ButtonText>
             </Button>
             <Dialog ref={long}>
@@ -543,7 +543,7 @@ export function DialogScreen() {
         </Control>
         <Control label="Labels too long for one row: DialogActions wraps">
           <Preview align="center">
-            <Button variant="contained" onPress={() => labels.current?.open()}>
+            <Button variant="outline" onPress={() => labels.current?.open()}>
               <ButtonText>Open with long labels</ButtonText>
             </Button>
             <Dialog ref={labels}>
@@ -569,7 +569,7 @@ export function DialogScreen() {
         </Control>
         <Control label="layout={{ maxWidth: 264 }} on DialogContent: a narrower panel">
           <Preview align="center">
-            <Button variant="contained" onPress={() => narrow.current?.open()}>
+            <Button variant="outline" onPress={() => narrow.current?.open()}>
               <ButtonText>Open a narrow dialog</ButtonText>
             </Button>
             <Dialog ref={narrow}>
@@ -587,7 +587,7 @@ export function DialogScreen() {
         </Control>
         <Control label="A dialog opened from another one">
           <Preview align="center">
-            <Button variant="contained" onPress={() => first.current?.open()}>
+            <Button variant="outline" onPress={() => first.current?.open()}>
               <ButtonText>Open two dialogs</ButtonText>
             </Button>
             <Dialog ref={first}>

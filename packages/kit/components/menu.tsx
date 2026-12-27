@@ -111,7 +111,7 @@ export interface MenuLayerProps {
   /** A `Backdrop`, then a `MenuPanel`. */
   children: ReactNode;
   /** Called when the menu opens. */
-  onOpen?: () => void;
+  onShow?: () => void;
 }
 
 export interface MenuPanelProps extends MenuContentProps {
@@ -209,7 +209,7 @@ export function MenuContent(props: MenuContentProps) {
  * The layer that `open` opens. With `MenuPanel`, it makes another kind of menu: `MenuContent` is the
  * two with a transparent backdrop.
  */
-export function MenuLayer({ children, onOpen }: MenuLayerProps) {
+export function MenuLayer({ children, onShow }: MenuLayerProps) {
   const { layer, chosen } = useMenu('MenuLayer');
   const runChosen = () => {
     const onPress = chosen.current;
@@ -218,7 +218,7 @@ export function MenuLayer({ children, onOpen }: MenuLayerProps) {
     if (onPress !== undefined) queueMicrotask(onPress);
   };
   return (
-    <Layer ref={layer} onShow={onOpen} onDismiss={runChosen}>
+    <Layer ref={layer} onShow={onShow} onDismiss={runChosen}>
       {children}
     </Layer>
   );

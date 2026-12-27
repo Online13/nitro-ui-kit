@@ -24,7 +24,7 @@ export function SectionMessage({ message, onRetry }: SectionMessageProps) {
       </StateViewDescription>
       {onRetry !== undefined && (
         <StateViewActions layout={{ marginTop: spacing.md }}>
-          <Button variant="contained" size="small" onPress={onRetry}>
+          <Button variant="outline" size="small" onPress={onRetry}>
             <ButtonText>Try again</ButtonText>
           </Button>
         </StateViewActions>

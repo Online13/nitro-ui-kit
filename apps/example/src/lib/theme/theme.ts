@@ -271,7 +271,7 @@ export const sizes = {
   icon: 24,
   /** Borders and separators. */
   hairline: 1,
-  /** Diameter of a `large` Avatar. A `normal` Avatar uses `hitTarget`. */
+  /** Diameter of a `large` Avatar. A `medium` Avatar uses `hitTarget`. */
   avatar: 96,
   /** Shelfmark: icon inside a line of text, the star of a rating. */
   iconInline: 14,

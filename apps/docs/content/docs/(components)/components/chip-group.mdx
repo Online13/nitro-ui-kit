@@ -102,7 +102,7 @@ A group above a list picks how the list is sorted. The group is not `deselectabl
 <PhonePreview>
   <div className="kit-app-bar">
     <span className="kit-app-bar-title kit-type-title">Library</span>
-    <div className="kit-app-bar-action">
+    <div className="kit-app-bar-actions">
       <span className="kit-icon-button">
         <span className="kit-icon">
           <svg viewBox="0 0 24 24">
@@ -303,7 +303,7 @@ function DiscoverHeader() {
 
 ### Optional filter
 
-With `deselectable`, the user can clear the choice by pressing the selected chip again. Here, a filter sheet: a book can match any subject, or one. The Language group keeps an "All" chip, so it is not `deselectable`. Both groups pass `variant="filled"` and `size="big"` to their chips.
+With `deselectable`, the user can clear the choice by pressing the selected chip again. Here, a filter sheet: a book can match any subject, or one. The Language group keeps an "All" chip, so it is not `deselectable`. Both groups pass `variant="filled"` and `size="large"` to their chips.
 
 <PhonePreview view="bottom">
   <div className="kit-body" data-safe-area="bottom" data-gap="lg">
@@ -314,7 +314,7 @@ With `deselectable`, the user can clear the choice by pressing the selected chip
         <span
           className="kit-chip"
           data-variant="filled"
-          data-size="big"
+          data-size="large"
           data-selected
           data-pressable
         >
@@ -323,7 +323,7 @@ With `deselectable`, the user can clear the choice by pressing the selected chip
         <span
           className="kit-chip"
           data-variant="filled"
-          data-size="big"
+          data-size="large"
           data-pressable
         >
           <span className="kit-type-body-strong">History</span>
@@ -331,7 +331,7 @@ With `deselectable`, the user can clear the choice by pressing the selected chip
         <span
           className="kit-chip"
           data-variant="filled"
-          data-size="big"
+          data-size="large"
           data-pressable
         >
           <span className="kit-type-body-strong">Poetry</span>
@@ -339,7 +339,7 @@ With `deselectable`, the user can clear the choice by pressing the selected chip
         <span
           className="kit-chip"
           data-variant="filled"
-          data-size="big"
+          data-size="large"
           data-pressable
         >
           <span className="kit-type-body-strong">Travel</span>
@@ -352,7 +352,7 @@ With `deselectable`, the user can clear the choice by pressing the selected chip
         <span
           className="kit-chip"
           data-variant="filled"
-          data-size="big"
+          data-size="large"
           data-selected
         >
           <span className="kit-type-body-strong">All</span>
@@ -360,7 +360,7 @@ With `deselectable`, the user can clear the choice by pressing the selected chip
         <span
           className="kit-chip"
           data-variant="filled"
-          data-size="big"
+          data-size="large"
           data-pressable
         >
           <span className="kit-type-body-strong">French</span>
@@ -368,14 +368,14 @@ With `deselectable`, the user can clear the choice by pressing the selected chip
         <span
           className="kit-chip"
           data-variant="filled"
-          data-size="big"
+          data-size="large"
           data-pressable
         >
           <span className="kit-type-body-strong">English</span>
         </span>
       </div>
     </div>
-    <span className="kit-button" data-size="big">
+    <span className="kit-button" data-size="large">
       <span>Show results</span>
     </span>
   </div>
@@ -411,7 +411,7 @@ function Filters() {
           onChange={setSubject}
           deselectable
           variant="filled"
-          size="big"
+          size="large"
         />
       </View>
       <View layout={{ gap: spacing.sm }}>
@@ -421,7 +421,7 @@ function Filters() {
           value={language}
           onChange={setLanguage}
           variant="filled"
-          size="big"
+          size="large"
         />
       </View>
     </View>
@@ -442,7 +442,7 @@ function Filters() {
 | `onChange`     | `(value: T) => void`, or `(value: T \| null) => void` with `deselectable` | Required                        | Called with the value of the pressed chip. With `deselectable`, called with `null` when the selected chip is pressed. Without it, not called for the selected chip. |
 | `deselectable` | `boolean`                                                                 | `false`                         | Pressing the selected chip clears the choice.                                                                                                                       |
 | `variant`      | `ChipVariant`                                                             | `'outline'`, the `Chip` default | `variant` of every chip: `'outline'` or `'filled'`.                                                                                                                 |
-| `size`         | `ChipSize`                                                                | `'normal'`, the `Chip` default  | `size` of every chip: `'normal'` or `'big'`.                                                                                                                        |
+| `size`         | `ChipSize`                                                                | `'medium'`, the `Chip` default  | `size` of every chip: `'medium'` or `'large'`.                                                                                                                      |
 
 ## Related
 

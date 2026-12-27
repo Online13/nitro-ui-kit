@@ -30,7 +30,7 @@
 | `Item`       | `Pressable` + `Text`                            | Composable list row: media, title, description, actions.    |
 | `Skeleton`   | `View` + animations                             | Loading placeholder.                                        |
 | `AppBar`     | `View` + `Title` + `IconButton`                 | Top bar with title and actions.                             |
-| `Input`      | `TextInput`                                     | Text field with placeholder, error state.                   |
+| `Input`      | `TextInput`                                     | Text field with placeholder, `invalid` look.                |
 
 Each component ships with a page in `apps/docs` and a screen in `apps/demo`. A component is finished when that screen was checked on iOS and on Android.
 

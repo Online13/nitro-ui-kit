@@ -12,7 +12,7 @@ import {
 } from '../lib/ui/item';
 import {
   SectionHeader,
-  SectionHeaderAction,
+  SectionHeaderActions,
   SectionHeaderContent,
   SectionHeaderDescription,
   SectionHeaderTitle,
@@ -54,7 +54,7 @@ export function SectionHeaderScreen() {
         result={action === 'none' ? undefined : playground.result}
         controls={
           <>
-            <Control label="SectionHeaderAction">
+            <Control label="SectionHeaderActions">
               <ChipGroup
                 options={actions}
                 value={action}
@@ -81,19 +81,19 @@ export function SectionHeaderScreen() {
             )}
           </SectionHeaderContent>
           {action === 'link' && (
-            <SectionHeaderAction>
+            <SectionHeaderActions>
               <Button variant="link" onPress={playground.press('See all')}>
                 <ButtonText>See all</ButtonText>
               </Button>
-            </SectionHeaderAction>
+            </SectionHeaderActions>
           )}
           {action === 'icon' && (
-            <SectionHeaderAction>
+            <SectionHeaderActions>
               <IconButton
                 icon={icons.search}
                 onPress={playground.press('Search')}
               />
-            </SectionHeaderAction>
+            </SectionHeaderActions>
           )}
         </SectionHeader>
       </Playground>
@@ -111,11 +111,11 @@ export function SectionHeaderScreen() {
                   Books with the most editions
                 </SectionHeaderDescription>
               </SectionHeaderContent>
-              <SectionHeaderAction>
+              <SectionHeaderActions>
                 <Button variant="link" onPress={seeAll.press('See all')}>
                   <ButtonText>See all</ButtonText>
                 </Button>
-              </SectionHeaderAction>
+              </SectionHeaderActions>
             </SectionHeader>
             <ItemGroup>
               <Item>

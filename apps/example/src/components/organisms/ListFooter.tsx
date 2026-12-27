@@ -40,7 +40,7 @@ export function ListFooter({
       <Text variant="secondary" textAlign="center">
         Couldn't load more books.
       </Text>
-      <Button variant="contained" size="small" onPress={onRetry}>
+      <Button variant="outline" size="small" onPress={onRetry}>
         <ButtonText>Try again</ButtonText>
       </Button>
     </View>

@@ -4,7 +4,7 @@ import type { IconSource } from '../theme/types';
 import { Icon } from './icon';
 import { Pressable, type PressableProps } from './pressable';
 
-export type IconButtonSize = 'small' | 'normal' | 'big';
+export type IconButtonSize = 'small' | 'medium' | 'large';
 
 export interface IconButtonProps extends Pick<
   PressableProps,
@@ -18,8 +18,8 @@ export interface IconButtonProps extends Pick<
   background?: ColorValue;
   /**
    * Square and icon size, the same values as `Button`: `small` 32 pt square with a 16 pt icon,
-   * `normal` 44 pt with 24 pt, `big` 52 pt with 24 pt. The square is also the press area.
-   * Default: 'normal'.
+   * `medium` 44 pt with 24 pt, `large` 52 pt with 24 pt. The square is also the press area.
+   * Default: 'medium'.
    */
   size?: IconButtonSize;
   /** Opacity `opacity.disabled`, and no press handling. Default: false. */
@@ -34,11 +34,11 @@ const sizeStyles: Record<IconButtonSize, { square: number; icon: number }> = {
     square: sizes.hitTarget - spacing.md, // 32
     icon: sizes.icon - spacing.sm, // 16
   },
-  normal: {
+  medium: {
     square: sizes.hitTarget, // 44
     icon: sizes.icon, // 24
   },
-  big: {
+  large: {
     square: sizes.hitTarget + spacing.sm, // 52
     icon: sizes.icon, // 24
   },
@@ -50,7 +50,7 @@ export function IconButton({
   onPress,
   color,
   background,
-  size = 'normal',
+  size = 'medium',
   disabled = false,
   pressScale,
   pressOpacity,

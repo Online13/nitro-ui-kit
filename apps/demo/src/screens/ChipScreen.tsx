@@ -14,14 +14,14 @@ import { icons } from '../assets/icons';
 import { toOptions } from '../utils/options';
 
 const variantOptions = toOptions<ChipVariant>(['outline', 'filled']);
-const sizeOptions = toOptions<ChipSize>(['normal', 'big']);
+const sizeOptions = toOptions<ChipSize>(['medium', 'large']);
 const genres = ['Fiction', 'Poetry', 'History', 'Science'];
 const tags = ['Fiction', 'Poetry', 'History'];
 
 /** The Chip screen: both variants and sizes, selected, a chip without onPress, and onRemove. */
 export function ChipScreen() {
   const [variant, setVariant] = useState<ChipVariant>('outline');
-  const [size, setSize] = useState<ChipSize>('normal');
+  const [size, setSize] = useState<ChipSize>('medium');
   const [flags, setFlags] = useState({
     selected: false,
     onPress: true,

@@ -113,7 +113,7 @@ function ScrollingRows({ rows }: { rows: readonly string[] }) {
 function CloseButton({ label = 'Close' }: { label?: string }) {
   const { close } = useBottomSheet();
   return (
-    <Button variant="contained" onPress={close}>
+    <Button variant="outline" onPress={close}>
       <ButtonText>{label}</ButtonText>
     </Button>
   );
@@ -197,7 +197,7 @@ function KeyboardCase({
   const sheet = useRef<BottomSheetRef>(null);
   return (
     <>
-      <Button variant="contained" onPress={() => sheet.current?.open()}>
+      <Button variant="outline" onPress={() => sheet.current?.open()}>
         <ButtonText>{`Rename, ${behavior}`}</ButtonText>
       </Button>
       <BottomSheet ref={sheet}>
@@ -222,11 +222,11 @@ function GrowingList() {
     <SheetBody>
       <Title>{`${count} books`}</Title>
       <Row>
-        <Button variant="contained" onPress={() => setCount(count + 1)}>
+        <Button variant="outline" onPress={() => setCount(count + 1)}>
           <ButtonText>Add a book</ButtonText>
         </Button>
         <Button
-          variant="contained"
+          variant="outline"
           disabled={count === 0}
           onPress={() => setCount(count - 1)}
         >
@@ -351,7 +351,7 @@ export function BottomSheetScreen() {
       >
         <Control label="snapPoints not set: the height of the content">
           <Preview align="center" result={action}>
-            <Button variant="contained" onPress={() => actions.current?.open()}>
+            <Button variant="outline" onPress={() => actions.current?.open()}>
               <ButtonText>Open the actions</ButtonText>
             </Button>
             <BottomSheet ref={actions}>
@@ -377,7 +377,7 @@ export function BottomSheetScreen() {
         </Control>
         <Control label="snapPoints={['30%', '60%', '90%']}, and onIndexChange">
           <Preview align="center" result={settled}>
-            <Button variant="contained" onPress={() => three.current?.open()}>
+            <Button variant="outline" onPress={() => three.current?.open()}>
               <ButtonText>Open three heights</ButtonText>
             </Button>
             <BottomSheet ref={three}>
@@ -398,7 +398,7 @@ export function BottomSheetScreen() {
         <Control label="index={index} and onIndexChange={setIndex}: the buttons and the drag set the same value">
           <Preview align="center" result={`index: ${index}`}>
             <Button
-              variant="contained"
+              variant="outline"
               onPress={() => controlled.current?.open()}
             >
               <ButtonText>Open with an index</ButtonText>
@@ -417,7 +417,7 @@ export function BottomSheetScreen() {
                     {threeHeights.map((height, next) => (
                       <Button
                         key={height}
-                        variant="contained"
+                        variant="outline"
                         onPress={() => setIndex(next)}
                       >
                         <ButtonText>{`Go to ${next}`}</ButtonText>
@@ -431,7 +431,7 @@ export function BottomSheetScreen() {
         </Control>
         <Control label="snapPoints={['content', '90%']}">
           <Preview align="center">
-            <Button variant="contained" onPress={() => mixed.current?.open()}>
+            <Button variant="outline" onPress={() => mixed.current?.open()}>
               <ButtonText>Open content and 90%</ButtonText>
             </Button>
             <BottomSheet ref={mixed}>
@@ -450,7 +450,7 @@ export function BottomSheetScreen() {
         description="The title is a child of BottomSheet: it stays in place. The button is in BottomSheetFloating: it moves with the panel."
       >
         <Preview align="center" result={shelf}>
-          <Button variant="contained" onPress={() => outside.current?.open()}>
+          <Button variant="outline" onPress={() => outside.current?.open()}>
             <ButtonText>Choose a shelf</ButtonText>
           </Button>
           <BottomSheet ref={outside}>
@@ -482,10 +482,10 @@ export function BottomSheetScreen() {
         description="No BottomSheetBackdrop: this screen scrolls and its buttons work while the sheet is open."
       >
         <Preview align="center" result={`Pressed ${presses} times`}>
-          <Button variant="contained" onPress={() => behind.current?.open()}>
+          <Button variant="outline" onPress={() => behind.current?.open()}>
             <ButtonText>Open the places</ButtonText>
           </Button>
-          <Button variant="contained" onPress={() => setPresses(presses + 1)}>
+          <Button variant="outline" onPress={() => setPresses(presses + 1)}>
             <ButtonText>Press behind the sheet</ButtonText>
           </Button>
           <BottomSheet ref={behind} backBehavior="block">
@@ -524,7 +524,7 @@ export function BottomSheetScreen() {
         description="detached: the panel floats above the bottom edge, with its four corners rounded."
       >
         <Preview align="center">
-          <Button variant="contained" onPress={() => detached.current?.open()}>
+          <Button variant="outline" onPress={() => detached.current?.open()}>
             <ButtonText>Open a detached sheet</ButtonText>
           </Button>
           <BottomSheet ref={detached}>
@@ -548,7 +548,7 @@ export function BottomSheetScreen() {
         description='backBehavior="block": only the buttons close it. A drag down slows down, and the sheet goes back.'
       >
         <Preview align="center" result={answer}>
-          <Button variant="contained" onPress={() => required.current?.open()}>
+          <Button variant="outline" onPress={() => required.current?.open()}>
             <ButtonText>Ask the question</ButtonText>
           </Button>
           <BottomSheet ref={required} backBehavior="block">
@@ -561,7 +561,7 @@ export function BottomSheetScreen() {
                   {['This device', 'Other device'].map((label) => (
                     <Button
                       key={label}
-                      variant="contained"
+                      variant="outline"
                       onPress={() => {
                         setAnswer(`Kept: ${label}.`);
                         required.current?.close();
@@ -583,7 +583,7 @@ export function BottomSheetScreen() {
       >
         <Control label="snapPoints not set: the sheet stops at the top safe area">
           <Preview align="center">
-            <Button variant="contained" onPress={() => long.current?.open()}>
+            <Button variant="outline" onPress={() => long.current?.open()}>
               <ButtonText>Open the terms</ButtonText>
             </Button>
             <BottomSheet ref={long}>
@@ -616,10 +616,7 @@ export function BottomSheetScreen() {
         </Control>
         <Control label="snapPoints={['30%', '60%', '90%']}">
           <Preview align="center">
-            <Button
-              variant="contained"
-              onPress={() => longThree.current?.open()}
-            >
+            <Button variant="outline" onPress={() => longThree.current?.open()}>
               <ButtonText>Open a long list</ButtonText>
             </Button>
             <BottomSheet ref={longThree}>
@@ -652,7 +649,7 @@ export function BottomSheetScreen() {
       <Section title="Edge cases">
         <Control label="Content that changes its height while the sheet is open">
           <Preview align="center">
-            <Button variant="contained" onPress={() => growing.current?.open()}>
+            <Button variant="outline" onPress={() => growing.current?.open()}>
               <ButtonText>Open a growing list</ButtonText>
             </Button>
             <BottomSheet ref={growing}>
@@ -667,7 +664,7 @@ export function BottomSheetScreen() {
         </Control>
         <Control label="layout and style on BottomSheetContent, and BottomSheetBackdrop color">
           <Preview align="center">
-            <Button variant="contained" onPress={() => styled.current?.open()}>
+            <Button variant="outline" onPress={() => styled.current?.open()}>
               <ButtonText>Open with a style</ButtonText>
             </Button>
             <BottomSheet ref={styled}>
@@ -695,7 +692,7 @@ export function BottomSheetScreen() {
         <Control label="close() after 3 seconds: hold the handle until then">
           <Preview align="center">
             <Button
-              variant="contained"
+              variant="outline"
               onPress={() => {
                 timed.current?.open();
                 setTimeout(() => timed.current?.close(), closeDelay);
@@ -716,10 +713,7 @@ export function BottomSheetScreen() {
         </Control>
         <Control label="open() during the exit">
           <Preview align="center">
-            <Button
-              variant="contained"
-              onPress={() => reopened.current?.open()}
-            >
+            <Button variant="outline" onPress={() => reopened.current?.open()}>
               <ButtonText>Open and reopen</ButtonText>
             </Button>
             <BottomSheet ref={reopened}>
@@ -730,7 +724,7 @@ export function BottomSheetScreen() {
                 <SheetBody>
                   <Title>It comes back from where it is</Title>
                   <Button
-                    variant="contained"
+                    variant="outline"
                     onPress={() => {
                       reopened.current?.close();
                       setTimeout(() => reopened.current?.open(), reopenDelay);
@@ -745,7 +739,7 @@ export function BottomSheetScreen() {
         </Control>
         <Control label="A second sheet and a dialog, opened from a sheet">
           <Preview align="center">
-            <Button variant="contained" onPress={() => first.current?.open()}>
+            <Button variant="outline" onPress={() => first.current?.open()}>
               <ButtonText>Open two sheets</ButtonText>
             </Button>
             <BottomSheet ref={first}>
@@ -756,13 +750,13 @@ export function BottomSheetScreen() {
                   <Title>Filters</Title>
                   <Divider />
                   <Button
-                    variant="contained"
+                    variant="outline"
                     onPress={() => second.current?.open()}
                   >
                     <ButtonText>Sort by</ButtonText>
                   </Button>
                   <Button
-                    variant="contained"
+                    variant="outline"
                     onPress={() => dialog.current?.open()}
                   >
                     <ButtonText>Reset the filters</ButtonText>

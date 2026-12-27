@@ -259,7 +259,7 @@ function PlacementScreen({ onClose }: { onClose: () => void }) {
           alignItems: 'center',
         }}
       >
-        <Button variant="contained" size="small" onPress={onClose}>
+        <Button variant="outline" size="small" onPress={onClose}>
           <ButtonText>Close</ButtonText>
         </Button>
       </View>
@@ -476,7 +476,7 @@ export function SelectScreen() {
         description="The menu is as wide as the field. It opens under it, or above it when there is more room there."
       >
         <Preview align="center">
-          <Button variant="contained" onPress={() => placement.current?.open()}>
+          <Button variant="outline" onPress={() => placement.current?.open()}>
             <ButtonText>Open the three places</ButtonText>
           </Button>
           <Layer ref={placement}>

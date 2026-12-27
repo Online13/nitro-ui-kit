@@ -104,7 +104,7 @@ export const colorTokens: ColorToken[] = [
     light: 'gray[900]',
     dark: 'white',
     usedBy:
-      '`Button` `color="primary"`: `fill` background, `contained` border and content, `ghost` and `link` content. `Fab` `color="primary"` background. Checked `Checkbox` box. Selected `Radio` border and dot. `Switch` track when on. `Slider` fill and thumb ring. `TabsList` line under the selected tab. `SelectItemCheck`.',
+      '`Button` `color="primary"`: `filled` background, `outline` border and content, `ghost` and `link` content. `Fab` `color="primary"` background. Checked `Checkbox` box. Selected `Radio` border and dot. `Switch` track when on. `Slider` fill and thumb ring. `TabsList` line under the selected tab. `SelectItemCheck`.',
   },
   {
     name: 'onPrimary',
@@ -112,7 +112,7 @@ export const colorTokens: ColorToken[] = [
     light: 'white',
     dark: 'black',
     usedBy:
-      '`Button` `fill` `primary` content. `Fab` `primary` content. `BaseText` `onPrimary` color. `Checkbox` check mark. `Switch` thumb. `Slider` thumb.',
+      '`Button` `filled` `primary` content. `Fab` `primary` content. `BaseText` `onPrimary` color. `Checkbox` check mark. `Switch` thumb. `Slider` thumb.',
   },
   {
     name: 'secondary',
@@ -120,14 +120,14 @@ export const colorTokens: ColorToken[] = [
     light: 'gray[700]',
     dark: 'gray[400]',
     usedBy:
-      '`Button` `color="secondary"`: `fill` background, `contained` border and content, `ghost` and `link` content. `Fab` `color="secondary"` background.',
+      '`Button` `color="secondary"`: `filled` background, `outline` border and content, `ghost` and `link` content. `Fab` `color="secondary"` background.',
   },
   {
     name: 'onSecondary',
     role: 'Text and icons on `secondary`.',
     light: 'white',
     dark: 'black',
-    usedBy: '`Button` `fill` `secondary` content. `Fab` `secondary` content.',
+    usedBy: '`Button` `filled` `secondary` content. `Fab` `secondary` content.',
   },
   {
     name: 'muted',
@@ -151,7 +151,7 @@ export const colorTokens: ColorToken[] = [
     light: 'blue[500]',
     dark: 'blue[400]',
     usedBy:
-      '`BaseText` `accent` color. `Button` `color="accent"`: `fill` background, `contained` border and content, `ghost` and `link` content. `Fab` `color="accent"` background.',
+      '`BaseText` `accent` color. `Button` `color="accent"`: `filled` background, `outline` border and content, `ghost` and `link` content. `Fab` `color="accent"` background.',
   },
   {
     name: 'onAccent',
@@ -159,7 +159,7 @@ export const colorTokens: ColorToken[] = [
     light: 'white',
     dark: 'white',
     usedBy:
-      '`BaseText` `onAccent` color. `Button` `fill` `accent` content. `Fab` `accent` content.',
+      '`BaseText` `onAccent` color. `Button` `filled` `accent` content. `Fab` `accent` content.',
   },
   {
     name: 'destructive',
@@ -167,7 +167,7 @@ export const colorTokens: ColorToken[] = [
     light: 'red[500]',
     dark: 'red[400]',
     usedBy:
-      '`Button` `color="destructive"`: `fill` background, `contained` border and content, `ghost` and `link` content. `Fab` `color="destructive"` background. `Input` and `Textarea` error border and message. `Checkbox` border with `invalid`. `BaseText` `destructive` color: `FieldError`. `SelectTrigger` border with `invalid`.',
+      '`Button` `color="destructive"`: `filled` background, `outline` border and content, `ghost` and `link` content. `Fab` `color="destructive"` background. `Input` and `Textarea` border with `invalid`. `Checkbox` border with `invalid`. `BaseText` `destructive` color: `FieldError`. `SelectTrigger` border with `invalid`.',
   },
   {
     name: 'onDestructive',
@@ -175,7 +175,7 @@ export const colorTokens: ColorToken[] = [
     light: 'white',
     dark: 'white',
     usedBy:
-      '`Button` `fill` `destructive` content. `Fab` `destructive` content.',
+      '`Button` `filled` `destructive` content. `Fab` `destructive` content.',
   },
 ];
 

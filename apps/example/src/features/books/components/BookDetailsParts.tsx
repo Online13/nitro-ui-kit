@@ -30,7 +30,7 @@ import {
 import type { ReactNode } from 'react';
 import type { BookEdition } from '../types';
 
-/** Height of a `big` Chip: the label line, its padding and its border. */
+/** Height of a `large` Chip: the label line, its padding and its border. */
 const chipHeight =
   typography.bodyStrong.lineHeight + 2 * spacing.md + 2 * sizes.hairline;
 
@@ -214,7 +214,7 @@ export function SectionError({
       </StateViewDescription>
       <StateViewActions layout={{ marginTop: spacing.md }}>
         <Button
-          variant="contained"
+          variant="outline"
           color="secondary"
           size="small"
           onPress={onRetry}

@@ -19,22 +19,22 @@ import { Icon } from './icon';
 import { Pressable } from './pressable';
 import { Spinner } from './spinner';
 
-export type ButtonVariant = 'fill' | 'contained' | 'ghost' | 'link';
+export type ButtonVariant = 'filled' | 'outline' | 'ghost' | 'link';
 export type ButtonColor = 'primary' | 'secondary' | 'destructive' | 'accent';
-export type ButtonSize = 'small' | 'normal' | 'big';
+export type ButtonSize = 'small' | 'medium' | 'large';
 
 export interface ButtonProps {
   /** `ButtonText`, `ButtonIcon` and `ButtonSpinner`, in any order. */
   children: ReactNode;
   onPress: () => void;
   /**
-   * Default: 'fill'. 'link' has no background, no border, no horizontal padding and no fixed
+   * Default: 'filled'. 'link' has no background, no border, no horizontal padding and no fixed
    * height, only a minimum height of `sizes.hitTarget`, so its content lines up with other content.
    */
   variant?: ButtonVariant;
   /** Default: 'primary'. */
   color?: ButtonColor;
-  /** Default: 'normal'. With 'link', only sets the icon and spinner size. */
+  /** Default: 'medium'. With 'link', only sets the icon and spinner size. */
   size?: ButtonSize;
   /** Default: false. */
   disabled?: boolean;
@@ -66,12 +66,12 @@ const sizeStyles: Record<
     paddingHorizontal: spacing.md,
     icon: sizes.icon - spacing.sm, // 16
   },
-  normal: {
+  medium: {
     height: sizes.hitTarget, // 44
     paddingHorizontal: spacing.lg,
     icon: sizes.icon - spacing.xs, // 20
   },
-  big: {
+  large: {
     height: sizes.hitTarget + spacing.sm, // 52
     paddingHorizontal: spacing.xl,
     icon: sizes.icon, // 24
@@ -107,15 +107,15 @@ function useButton(part: string): ButtonContextValue {
 export function Button({
   children,
   onPress,
-  variant = 'fill',
+  variant = 'filled',
   color = 'primary',
-  size = 'normal',
+  size = 'medium',
   disabled = false,
   layout,
 }: ButtonProps) {
   const theme = useTheme();
   const main = theme[themeColors[color].main];
-  const content = variant === 'fill' ? theme[themeColors[color].on] : main;
+  const content = variant === 'filled' ? theme[themeColors[color].on] : main;
   const sizeStyle = sizeStyles[size];
   const link = variant === 'link';
   const context = useMemo(() => ({ content, size }), [content, size]);
@@ -134,12 +134,12 @@ export function Button({
           height: link ? undefined : sizeStyle.height,
           minHeight: link ? sizes.hitTarget : undefined,
           paddingHorizontal: link ? 0 : sizeStyle.paddingHorizontal,
-          borderWidth: variant === 'contained' ? sizes.hairline : undefined,
+          borderWidth: variant === 'outline' ? sizes.hairline : undefined,
           ...layout,
         }}
         style={{
-          background: variant === 'fill' ? main : undefined,
-          borderColor: variant === 'contained' ? main : undefined,
+          background: variant === 'filled' ? main : undefined,
+          borderColor: variant === 'outline' ? main : undefined,
           cornerRadius: link ? undefined : radius.control(sizeStyle.height),
           cornerCurve: 'continuous',
           opacity: disabled ? opacity.disabled : 1,

@@ -20,7 +20,7 @@ import { Specimens } from '../components/atoms/Specimens';
 import maya from '../assets/images/maya.png';
 import { toOptions } from '../utils/options';
 
-const sizeOptions = toOptions<AvatarSize>(['normal', 'large']);
+const sizeOptions = toOptions<AvatarSize>(['medium', 'large']);
 
 /** What the Avatar draws, from the props that are set. */
 function shown(source: boolean, fallback: boolean): string {
@@ -66,17 +66,17 @@ export function AvatarScreen() {
 
       <Section
         title="Sizes"
-        description="normal (the default) and large, with a picture and with the fallback."
+        description="medium (the default) and large, with a picture and with the fallback."
       >
         <Preview>
           <Specimens>
-            <Specimen label="normal">
+            <Specimen label="medium">
               <Avatar source={maya} />
             </Specimen>
             <Specimen label="large">
               <Avatar source={maya} size="large" />
             </Specimen>
-            <Specimen label="normal">
+            <Specimen label="medium">
               <Avatar fallback="MA" />
             </Specimen>
             <Specimen label="large">

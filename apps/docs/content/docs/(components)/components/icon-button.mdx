@@ -54,8 +54,8 @@ description: A tappable icon in a square of three sizes, with an optional round 
 | `size`   | Square                              | Icon size                      |
 | -------- | ----------------------------------- | ------------------------------ |
 | `small`  | `sizes.hitTarget - spacing.md` (32) | `sizes.icon - spacing.sm` (16) |
-| `normal` | `sizes.hitTarget` (44)              | `sizes.icon` (24)              |
-| `big`    | `sizes.hitTarget + spacing.sm` (52) | `sizes.icon` (24)              |
+| `medium` | `sizes.hitTarget` (44)              | `sizes.icon` (24)              |
+| `large`  | `sizes.hitTarget + spacing.sm` (52) | `sizes.icon` (24)              |
 
 Without `background`, only the icon shows. With `background`, the square becomes a circle (`radius.full` of the square) in that color.
 
@@ -108,7 +108,7 @@ With a `background`, pass a `color` that reads on it: the icon keeps the theme `
 
 ### Action in a bar
 
-Without `background`, only the icon shows: it fits in a bar, next to the title or the back button. `AppBarAction` holds the actions of an `AppBar`.
+Without `background`, only the icon shows: it fits in a bar, next to the title or the back button. `AppBarActions` holds the actions of an `AppBar`.
 
 <PhonePreview>
   <div className="kit-app-bar">
@@ -119,7 +119,7 @@ Without `background`, only the icon shows: it fits in a bar, next to the title o
         </svg>
       </span>
     </span>
-    <div className="kit-app-bar-action">
+    <div className="kit-app-bar-actions">
       <span className="kit-icon-button">
         <span className="kit-icon">
           <svg viewBox="0 0 24 24">
@@ -147,7 +147,7 @@ Without `background`, only the icon shows: it fits in a bar, next to the title o
       <span className="kit-button">
         <span>Read</span>
       </span>
-      <span className="kit-button" data-variant="contained">
+      <span className="kit-button" data-variant="outline">
         <span>Sample</span>
       </span>
     </div>
@@ -164,10 +164,10 @@ Without `background`, only the icon shows: it fits in a bar, next to the title o
 ```tsx
 <AppBar insetTop={insets.top}>
   <AppBarBackButton icon={icons.back} />
-  <AppBarAction>
+  <AppBarActions>
     <IconButton icon={icons.bookmark} onPress={save} />
     <IconButton icon={icons.share} onPress={share} />
-  </AppBarAction>
+  </AppBarActions>
 </AppBar>
 ```
 
@@ -370,7 +370,7 @@ function FavoriteCover({
 
 ### Big size
 
-`size="big"` makes a 52 point square, as high as a `big` `Button`, with a 24 point icon. Here, the play button of a player stands out between the previous and next buttons.
+`size="large"` makes a 52 point square, as high as a `large` `Button`, with a 24 point icon. Here, the play button of a player stands out between the previous and next buttons.
 
 <PhonePreview view="bottom">
   <div className="kit-body" data-safe-area="bottom" data-gap="lg">
@@ -391,7 +391,7 @@ function FavoriteCover({
         </span>
         <span
           className="kit-icon-button"
-          data-size="big"
+          data-size="large"
           data-background="primary"
         >
           <span className="kit-icon" data-color="onPrimary">
@@ -425,7 +425,7 @@ function FavoriteCover({
   <IconButton
     icon={playing ? icons.pause : icons.play}
     onPress={togglePlay}
-    size="big"
+    size="large"
     color={theme.onPrimary}
     background={theme.primary}
   />
@@ -493,17 +493,17 @@ function FavoriteCover({
 
 ## Props
 
-| Prop           | Type                           | Default                                    | Description                                                                               |
-| -------------- | ------------------------------ | ------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| `icon`         | `IconSource`                   | Required                                   | The icon, drawn at the icon size of `size`.                                               |
-| `onPress`      | `() => void`                   | Required                                   | Called when the finger lifts.                                                             |
-| `color`        | `ColorValue`                   | `text` color of the theme (`Icon` default) | Icon color.                                                                               |
-| `background`   | `ColorValue`                   | None                                       | Color of a round background. Without it, the button has no background.                    |
-| `size`         | `'small' \| 'normal' \| 'big'` | `'normal'`                                 | Square and icon size: 32 and 16, 44 and 24, 52 and 24. The square is also the press area. |
-| `disabled`     | `boolean`                      | `false`                                    | Opacity `opacity.disabled` (0.4), and no press handling.                                  |
-| `pressScale`   | `number`                       | `motion.pressScale` (`0.95`)               | Scale while pressed. `1` turns the scale off.                                             |
-| `pressOpacity` | `number`                       | `1`                                        | Opacity while pressed, as a factor of the button opacity.                                 |
-| `layout`       | `ViewProps['layout']`          | None                                       | Merged into the button layout, for example to place it with `position: 'absolute'`.       |
+| Prop           | Type                             | Default                                    | Description                                                                               |
+| -------------- | -------------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `icon`         | `IconSource`                     | Required                                   | The icon, drawn at the icon size of `size`.                                               |
+| `onPress`      | `() => void`                     | Required                                   | Called when the finger lifts.                                                             |
+| `color`        | `ColorValue`                     | `text` color of the theme (`Icon` default) | Icon color.                                                                               |
+| `background`   | `ColorValue`                     | None                                       | Color of a round background. Without it, the button has no background.                    |
+| `size`         | `'small' \| 'medium' \| 'large'` | `'medium'`                                 | Square and icon size: 32 and 16, 44 and 24, 52 and 24. The square is also the press area. |
+| `disabled`     | `boolean`                        | `false`                                    | Opacity `opacity.disabled` (0.4), and no press handling.                                  |
+| `pressScale`   | `number`                         | `motion.pressScale` (`0.95`)               | Scale while pressed. `1` turns the scale off.                                             |
+| `pressOpacity` | `number`                         | `1`                                        | Opacity while pressed, as a factor of the button opacity.                                 |
+| `layout`       | `ViewProps['layout']`            | None                                       | Merged into the button layout, for example to place it with `position: 'absolute'`.       |
 
 The type of `size` is exported as `IconButtonSize`. `AppBarBackButton` is built from the props of `IconButton`, so it also takes `size` and `layout`.
 

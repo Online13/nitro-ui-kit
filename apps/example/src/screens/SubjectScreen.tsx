@@ -142,7 +142,7 @@ export function SubjectScreen({
               paddingTop: spacing.lg,
             }}
           >
-            <Button variant="contained" size="big" onPress={loadMore}>
+            <Button variant="outline" size="large" onPress={loadMore}>
               {item.data.loadingMore ? (
                 <ButtonSpinner />
               ) : (

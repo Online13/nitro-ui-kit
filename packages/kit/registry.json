@@ -173,7 +173,7 @@
       "name": "input",
       "type": "component",
       "title": "Input",
-      "description": "Text field with a placeholder and an error message.",
+      "description": "Text field with a placeholder and an optional leading slot.",
       "files": [
         {
           "path": "components/input.tsx",
@@ -187,7 +187,7 @@
       "name": "textarea",
       "type": "component",
       "title": "Textarea",
-      "description": "Text field of several lines that grows with its text, with a placeholder and an error message.",
+      "description": "Text field of several lines that grows with its text, with a placeholder.",
       "files": [
         {
           "path": "components/textarea.tsx",
@@ -195,7 +195,7 @@
         }
       ],
       "dependencies": ["nitro-ui-core@0.8.0"],
-      "registryDependencies": ["text"]
+      "registryDependencies": []
     },
     {
       "name": "app-bar",
@@ -243,7 +243,7 @@
       "name": "section-header",
       "type": "component",
       "title": "SectionHeader",
-      "description": "Section title with an optional description and a trailing action. Composed of SectionHeaderContent, SectionHeaderTitle, SectionHeaderDescription and SectionHeaderAction.",
+      "description": "Section title with an optional description and a trailing action. Composed of SectionHeaderContent, SectionHeaderTitle, SectionHeaderDescription and SectionHeaderActions.",
       "files": [
         {
           "path": "components/section-header.tsx",

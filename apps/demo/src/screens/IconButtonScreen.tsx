@@ -19,7 +19,7 @@ import { icons } from '../assets/icons';
 import { motion, useTheme } from '../lib/theme/theme';
 import { toOptions } from '../utils/options';
 
-const sizes: readonly IconButtonSize[] = ['small', 'normal', 'big'];
+const sizes: readonly IconButtonSize[] = ['small', 'medium', 'large'];
 const sizeOptions = toOptions(sizes);
 
 type IconColor = 'text' | 'accent' | 'destructive';
@@ -49,7 +49,7 @@ const feedbackProps: Record<
 /** The IconButton screen: each size, the background, the icon color, the press props and disabled. */
 export function IconButtonScreen() {
   const theme = useTheme();
-  const [size, setSize] = useState<IconButtonSize>('normal');
+  const [size, setSize] = useState<IconButtonSize>('medium');
   const [color, setColor] = useState<IconColor>('text');
   const [feedback, setFeedback] = useState<Feedback>('scale');
   const [flags, setFlags] = useState({ background: true, disabled: false });
@@ -107,7 +107,7 @@ export function IconButtonScreen() {
 
       <Section
         title="Sizes"
-        description="The square is 32, 44 and 52 points. normal is the default."
+        description="The square is 32, 44 and 52 points. medium is the default."
       >
         <Preview result={sized.result}>
           <Specimens>

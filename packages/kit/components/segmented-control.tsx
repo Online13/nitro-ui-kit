@@ -22,7 +22,7 @@ export interface SegmentedControlProps<T extends string> {
 const segmentHeight = sizes.hitTarget; // 44
 /** Inset of the segments in the track. */
 const trackInset = spacing.xs;
-/** Height of the track, as a `big` Button. */
+/** Height of the track, as a `large` Button. */
 const trackHeight = segmentHeight + trackInset * 2; // 52
 
 /**

@@ -6,8 +6,9 @@ import {
   useSafeAreaInsets,
   View,
 } from 'nitro-ui-renderer';
-import { AppBar, AppBarAction, AppBarTitle } from '../lib/ui/app-bar';
+import { AppBar, AppBarActions, AppBarTitle } from '../lib/ui/app-bar';
 import { ChipGroup, type ChipOption } from '../lib/ui/chip-group';
+import { Field, FieldError } from '../lib/ui/field';
 import { IconButton } from '../lib/ui/icon-button';
 import { Input } from '../lib/ui/input';
 import { SegmentedControl } from '../lib/ui/segmented-control';
@@ -99,9 +100,9 @@ export function FiltersScreen({
         layout={{ paddingLeft: spacing.screen, paddingRight: spacing.md }}
       >
         <AppBarTitle size="medium">Filters and sort</AppBarTitle>
-        <AppBarAction>
+        <AppBarActions>
           <IconButton icon={icons.close} onPress={() => navigation.goBack()} />
-        </AppBarAction>
+        </AppBarActions>
       </AppBar>
 
       <ScrollView
@@ -132,7 +133,7 @@ export function FiltersScreen({
               onChange={(subject) => update({ subject })}
               deselectable
               variant="filled"
-              size="big"
+              size="large"
             />
           </FilterSection>
 
@@ -151,7 +152,7 @@ export function FiltersScreen({
               }
               deselectable
               variant="filled"
-              size="big"
+              size="large"
             />
           </FilterSection>
 
@@ -163,8 +164,7 @@ export function FiltersScreen({
                 gap: spacing.md,
               }}
             >
-              {/* The kit Input has no layout prop: the wrapper gives each field half the row. */}
-              <View layout={{ flex: 1 }}>
+              <Field layout={{ flex: 1 }}>
                 <Input
                   variant="outline"
                   leading={<Text color="secondary">From</Text>}
@@ -174,10 +174,11 @@ export function FiltersScreen({
                   onChangeText={(text) => {
                     if (isYearInput(text)) setFromText(text);
                   }}
-                  error={showErrors ? errors.from : undefined}
+                  invalid={showErrors && errors.from !== undefined}
                 />
-              </View>
-              <View layout={{ flex: 1 }}>
+                <FieldError>{showErrors ? errors.from : undefined}</FieldError>
+              </Field>
+              <Field layout={{ flex: 1 }}>
                 <Input
                   variant="outline"
                   leading={<Text color="secondary">To</Text>}
@@ -186,9 +187,10 @@ export function FiltersScreen({
                   onChangeText={(text) => {
                     if (isYearInput(text)) setToText(text);
                   }}
-                  error={showErrors ? errors.to : undefined}
+                  invalid={showErrors && errors.to !== undefined}
                 />
-              </View>
+                <FieldError>{showErrors ? errors.to : undefined}</FieldError>
+              </Field>
             </View>
           </FilterSection>
         </ScrollViewContent>

@@ -65,7 +65,7 @@ export interface Snackbar<T> {
 }
 
 /** The data of the default `snackbar`. */
-export interface DefaultSnackbarData {
+export interface SnackbarData {
   message: string;
   /** A press on it calls `onPress`, then closes the snackbar. */
   action?: { label: string; onPress: () => void };
@@ -142,14 +142,14 @@ export function createSnackbar<T>({
  * The default snackbar: a message and an optional action, on the `primary` color.
  * `<snackbar.Host />` draws it.
  */
-export const snackbar = createSnackbar<DefaultSnackbarData>({
+export const snackbar = createSnackbar<SnackbarData>({
   component: DefaultSnackbar,
 });
 
 function DefaultSnackbar({
   data: { message, action },
   close,
-}: SnackbarComponentProps<DefaultSnackbarData>) {
+}: SnackbarComponentProps<SnackbarData>) {
   const theme = useTheme();
   // The action runs once, also when it is pressed again while the snackbar leaves.
   const isDone = useRef(false);
