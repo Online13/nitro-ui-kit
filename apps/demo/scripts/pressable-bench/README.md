@@ -88,7 +88,7 @@ Each press callback prints a short line at the moment it runs, before the code o
 
 - `t` is `performance.now()` in ms, with microseconds. It is monotonic: Android `CLOCK_BOOTTIME`, iOS `CLOCK_MONOTONIC_RAW`, counted from the start of the JavaScript runtime. It is the time the callback started.
 - `wall` is `performance.timeOrigin + t`: ms since the Unix epoch, from the wall clock read once at the start of the runtime, then the monotonic clock.
-- The kit-level `out` has no `cancelled`: the kit does not receive it. On native, the `detector:onPressOut` line just before it carries it. On js, the `state` of the recognizer line does (`Ended` or `Cancelled` on Android; `onTap` means a completed press on iOS).
+- The kit-level `out` has no `cancelled`: the kit does not receive it. On native, the `detector:onPressOut` line just before it carries it. On js, the `state` of the recognizer line does (`Ended` or `Cancelled` on Android, where a finger that moved away also ends with `Ended`, since NitroUI 0.8.0; `onTap` means a completed press on iOS).
 - `in` is the moment the pressed look starts. To measure finger down to press-in directly, join the `in` line to the device's own finger-down timestamp on the same clock. The `delayOutside` and `delayInScroll` results measure it without a device timestamp, from the hold duration (see [How each value is measured](#how-each-value-is-measured)).
 - Printing these lines is a call from JavaScript to the native log. It is not counted in `calls`: that count comes from counters, not from the log.
 
