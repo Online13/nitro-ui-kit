@@ -414,7 +414,7 @@
   margin-top: var(--kit-spacing-xxl);
 }
 /* The link is centered on the line of the description. */
-.home-theme-ranking .kit-section-header-action {
+.home-theme-ranking .kit-section-header-actions {
   translate: 0
     calc((var(--kit-size-hit-target) - var(--kit-type-caption-line)) / 2);
 }

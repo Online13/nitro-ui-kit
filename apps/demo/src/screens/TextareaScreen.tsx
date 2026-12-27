@@ -9,7 +9,7 @@ import {
 import { SegmentedControl } from '../lib/ui/segmented-control';
 import {
   Textarea,
-  type TextareaHandle,
+  type TextareaRef,
   type TextareaVariant,
 } from '../lib/ui/textarea';
 import { DemoScreen } from '../components/organisms/DemoScreen';
@@ -48,7 +48,7 @@ export function TextareaScreen() {
   const [variant, setVariant] = useState<TextareaVariant>('filled');
   const [minRows, setMinRows] = useState<MinRows>('3');
   const [maxRows, setMaxRows] = useState<MaxRows>('5');
-  const [flags, setFlags] = useState({ error: false, invalid: false });
+  const [flags, setFlags] = useState({ invalid: false, disabled: false });
   const [value, setValue] = useState('');
   const [growing, setGrowing] = useState(longText);
   const [bounded, setBounded] = useState(longText);
@@ -57,7 +57,8 @@ export function TextareaScreen() {
   const [comment, setComment] = useState('Too short');
   const [note, setNote] = useState('');
   const [focused, setFocused] = useState('');
-  const field = useRef<TextareaHandle>(null);
+  const [half, setHalf] = useState('');
+  const field = useRef<TextareaRef>(null);
   const focus = usePressLog();
 
   const reviewError =
@@ -100,7 +101,7 @@ export function TextareaScreen() {
                 onChange={setMaxRows}
               />
             </Control>
-            <Control label="error: a message under the field. invalid: the error look with no message.">
+            <Control label="invalid: the error look. disabled: dimmed, does not edit.">
               <FlagChips flags={flags} onChange={setFlags} />
             </Control>
           </>
@@ -113,8 +114,8 @@ export function TextareaScreen() {
           placeholder="Write a note"
           value={value}
           onChangeText={setValue}
-          error={flags.error ? 'This is the error message.' : undefined}
           invalid={flags.invalid}
+          disabled={flags.disabled}
         />
       </Playground>
 
@@ -152,19 +153,22 @@ export function TextareaScreen() {
 
       <Section
         title="Error state"
-        description="error shows a message and a destructive border. invalid shows the border only."
+        description="invalid draws a destructive border. The message goes in a FieldError."
       >
-        <Control label="error, set by the screen: at least 20 characters">
+        <Control label="invalid and a FieldError, set by the screen: at least 20 characters">
           <Preview>
-            <Textarea
-              placeholder="Your review"
-              value={review}
-              onChangeText={setReview}
-              error={reviewError}
-            />
+            <Field>
+              <Textarea
+                placeholder="Your review"
+                value={review}
+                onChangeText={setReview}
+                invalid={reviewError !== undefined}
+              />
+              <FieldError>{reviewError}</FieldError>
+            </Field>
           </Preview>
         </Control>
-        <Control label='invalid, and error="Write at least 20 characters."'>
+        <Control label="invalid, in both variants">
           <Preview>
             <Textarea
               variant="outline"
@@ -172,11 +176,7 @@ export function TextareaScreen() {
               onChangeText={setComment}
               invalid
             />
-            <Textarea
-              value={comment}
-              onChangeText={setComment}
-              error="Write at least 20 characters."
-            />
+            <Textarea value={comment} onChangeText={setComment} invalid />
           </Preview>
         </Control>
       </Section>
@@ -205,6 +205,21 @@ export function TextareaScreen() {
         </Preview>
       </Section>
 
+      <Section
+        title="Layout"
+        description="layout: merged into the layout of the field, here width: '60%'."
+      >
+        <Preview>
+          <Textarea
+            minRows={2}
+            placeholder="A short note"
+            value={half}
+            onChangeText={setHalf}
+            layout={{ width: '60%' }}
+          />
+        </Preview>
+      </Section>
+
       <Section title="Focus" description="ref: focus() and blur().">
         <Preview result={`${focus.result} Value: "${focused}"`}>
           <Textarea
@@ -216,7 +231,7 @@ export function TextareaScreen() {
           />
           <Row>
             <Button
-              variant="contained"
+              variant="outline"
               size="small"
               onPress={() => {
                 field.current?.focus();
@@ -226,7 +241,7 @@ export function TextareaScreen() {
               <ButtonText>focus()</ButtonText>
             </Button>
             <Button
-              variant="contained"
+              variant="outline"
               size="small"
               onPress={() => {
                 field.current?.blur();

@@ -4,7 +4,7 @@ import { spacing } from '../../lib/theme/theme';
 import { Text } from '../../lib/ui/text';
 
 export interface SpecimenProps {
-  /** The state the component is in, in a few words: `disabled`, `size="big"`. */
+  /** The state the component is in, in a few words: `disabled`, `size="large"`. */
   label: string;
   /** The component, in that state. */
   children: ReactNode;

@@ -26,7 +26,7 @@ export interface FabProps {
   /** As in `Button`. Default: 'primary'. */
   color?: ButtonColor;
   /** Points added under the button, for the bottom safe area or a tab bar. Default: 0. */
-  offset?: number;
+  insetBottom?: number;
   /** Dimmed, and takes no press. Default: false. */
   disabled?: boolean;
   /**
@@ -66,13 +66,13 @@ function useFab(part: string): ColorValue {
 /**
  * Button that floats at the bottom right of the view that contains it, for the main action of a
  * screen. Write it after the content, so it is above it. It does not read safe areas: the screen
- * passes the bottom inset in `offset`, for example `useSafeAreaInsets().bottom`.
+ * passes the bottom inset in `insetBottom`, for example `useSafeAreaInsets().bottom`.
  */
 export function Fab({
   children,
   onPress,
   color = 'primary',
-  offset = 0,
+  insetBottom = 0,
   disabled = false,
   layout,
 }: FabProps) {
@@ -87,7 +87,9 @@ export function Fab({
           // An edge given in `layout` replaces the opposite one: with both, the button would stretch.
           right: layout?.left === undefined ? spacing.screen : undefined,
           bottom:
-            layout?.top === undefined ? spacing.screen + offset : undefined,
+            layout?.top === undefined
+              ? spacing.screen + insetBottom
+              : undefined,
           flexDirection: 'row',
           alignItems: 'center',
           justifyContent: 'center',

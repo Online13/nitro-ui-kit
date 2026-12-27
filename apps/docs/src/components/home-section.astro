@@ -1,4 +1,5 @@
 ---
+import { ChristmasDecor } from '@/components/christmas-decor';
 import HomeFigure from '@/components/home-figure.astro';
 
 /*
@@ -6,6 +7,12 @@ import HomeFigure from '@/components/home-figure.astro';
  * docs, and a figure. The figure repeats the sentence, so a screen reader skips it. The slot is a
  * note under the link.
  */
+const decors = {
+  stack: 'santa',
+  registry: 'gifts',
+  agent: 'snowman',
+} as const;
+
 interface Props {
   figure: 'stack' | 'registry' | 'agent';
   label: string;
@@ -36,6 +43,7 @@ const { figure, label, title, text, points, link } = Astro.props;
     </div>
     <div class="home-figure" aria-hidden="true">
       <HomeFigure name={figure} />
+      <ChristmasDecor name={decors[figure]} />
     </div>
   </div>
 </section>

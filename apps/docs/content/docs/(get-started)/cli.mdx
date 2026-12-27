@@ -58,7 +58,7 @@ nitro-ui-kit init asks questions, but this is not a terminal. Run nitro-ui-kit i
 
 After the config, `init` adds the `theme` item from the registry of the config: `theme.ts` and `types.ts`, in the theme folder. Components read the theme but don't list it as a dependency, so adding a component never writes the theme.
 
-`init` writes the config before it fetches the theme. If the fetch fails, the config stays: correct the registry, then run `init` again.
+`init` writes the config before it fetches the theme. If the fetch fails, the config stays: correct the registry, then run `init` again. The config also stays when the app has a [version of NitroUI](#versions-of-the-app) the theme is not made for.
 
 When a theme file already exists with other content, `init` asks before it overwrites it. The default is No.
 
@@ -243,6 +243,23 @@ An item of another registry can depend on items of the same registry by name. Th
 
 `add` fetches and checks every item before it writes a file. A network error or an invalid item stops the command, and no file changes. So does a registry that gives no answer for 30 seconds.
 
+### Versions of the app
+
+The registry has one version of each item, the last one. The kit items are made for one version of NitroUI, now 0.8. When the `package.json` of the app lists another one, `add` stops before it writes or installs anything:
+
+```txt
+These items are not made for the versions of this app:
+- nitro-ui-core: the app has 0.7.0, https://nitro-ui-kit.dev/r needs 0.8.x (button, pressable, icon, spinner)
+- nitro-ui-renderer: the app has 0.7.0, https://nitro-ui-kit.dev/r needs 0.8.x (button, pressable, icon, spinner)
+No item was added. Upgrade these packages in the app, then run the command again.
+```
+
+Upgrade NitroUI in the app, then run `add` again. The components you already copied stay as they are: [`diff`](#diff) lists the ones that differ from the registry.
+
+`init` makes the same check when it adds the theme. An item of another registry is checked when its registry gives [`peerDependencies`](/docs/registry/registry-json#peerdependencies).
+
+`add` checks only what it can read: a package your `package.json` doesn't list, or lists with a tag such as `latest`, doesn't stop it. The check is not in version 0.8.0 of the CLI and before: use `nitro-ui-kit@latest`.
+
 ### Imports
 
 Kit sources import each other with `@kit/` paths, such as `@kit/components/pressable` and `@kit/theme/theme`. `add` rewrites them to paths relative to the file it writes, from the folders of the config:
@@ -287,7 +304,7 @@ To see what would change in a file before you overwrite it, run `add` with [`--d
 
 Some items need npm packages. `AppBar` needs `nitro-ui-navigation`, for example. After it writes the files, `add` installs the packages the items list, in one command.
 
-- A package that the app's `package.json` already lists, in `dependencies` or `devDependencies`, is not installed. `add` never changes a version your app chose.
+- A package that the app's `package.json` already lists, in `dependencies` or `devDependencies`, is not installed. `add` never changes a version your app chose. When it is not the version the item uses, `add` says so and goes on.
 - The package manager comes from the nearest lockfile, in the app root or a parent folder, so a monorepo works:
 
 | Lockfile                    | Command       |
@@ -298,7 +315,7 @@ Some items need npm packages. `AppBar` needs `nitro-ui-navigation`, for example.
 | `package-lock.json` or none | `npm install` |
 
 ```txt
-◇  Installing dependencies: bun add nitro-ui-navigation@0.7.0
+◇  Installing dependencies: bun add nitro-ui-navigation@0.8.0
 ```
 
 If the install fails, the files stay written. `add` prints the command that failed, and you can run the install yourself.
@@ -344,8 +361,8 @@ Then it lists the npm packages `add` would install, with the command:
 │    src/components/ui/pressable.tsx (pressable)
 │  To update one, add its item by name: nitro-ui-kit add <item>
 │
-●  add would install nitro-ui-navigation@0.7.0:
-│    bun add nitro-ui-navigation@0.7.0
+●  add would install nitro-ui-navigation@0.8.0:
+│    bun add nitro-ui-navigation@0.8.0
 │
 └  Nothing was written.
 ```
@@ -362,9 +379,9 @@ npx nitro-ui-kit add chip app-bar --diff
 │  @@ -33,7 +33,7 @@
 │   /** Vertical padding of each size. The chip height is the label line, this padding and the border. */
 │   const paddingVertical: Record<ChipSize, number> = {
-│     normal: spacing.sm, // 40 pt high
-│  -  big: spacing.lg, // 56 pt high
-│  +  big: spacing.md, // 48 pt high
+│     medium: spacing.sm, // 40 pt high
+│  -  large: spacing.lg, // 56 pt high
+│  +  large: spacing.md, // 48 pt high
 │   };
 │
 │   /** Close icon size: the `Button` `small` icon. */
@@ -428,7 +445,7 @@ With `--json`, `info` prints JSON and nothing else on stdout. A script or a codi
 
 ```json
 {
-  "version": "0.7.0",
+  "version": "0.8.0",
   "config": {
     "registry": "https://nitro-ui-kit.dev/r",
     "folders": {

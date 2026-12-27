@@ -6,7 +6,7 @@
 - Build step that turns `packages/kit/registry.json` into built items in `apps/docs/public/r/`.
 - `init`: write `nitro-ui-kit.config.json` in the app (registry URL, target folders). See [Config file](registry.md#config-file). It ends with a block of instructions for coding agents in `AGENTS.md`. See [CLI usage](registry.md#cli-usage).
 - `add <name>`: copy an item and its item dependencies from the default registry. See [How `add` works](registry.md#how-add-works).
-- `add <url>`: copy an item from a third-party registry. The first time, the app gives that registry a name, written in `registries` of the config, and its files go to a subfolder of that name. See [Name the registries](registry.md#2-name-the-registries).
+- `add <url>`: copy an item from a third-party registry. The first time, the app gives that registry a name, written in `registries` of the config, and its files go to a subfolder of that name. See [Name the registries](registry.md#3-name-the-registries).
 - `add <owner>/<repo>/<name>`: copy an item from a public GitHub repository, with no build step. See [GitHub repositories](registry.md#github-repositories).
 - `add <registry>/<name>`: copy an item of a named registry.
 - The build writes the catalog of the registry, `index.json`, and lets a file import a file of an item of another registry.
@@ -30,7 +30,7 @@
 | `Item`       | `Pressable` + `Text`                            | Composable list row: media, title, description, actions.    |
 | `Skeleton`   | `View` + animations                             | Loading placeholder.                                        |
 | `AppBar`     | `View` + `Title` + `IconButton`                 | Top bar with title and actions.                             |
-| `Input`      | `TextInput`                                     | Text field with placeholder, error state.                   |
+| `Input`      | `TextInput`                                     | Text field with placeholder, `invalid` look.                |
 
 Each component ships with a page in `apps/docs` and a screen in `apps/demo`. A component is finished when that screen was checked on iOS and on Android.
 

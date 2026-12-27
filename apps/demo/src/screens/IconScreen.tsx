@@ -85,6 +85,15 @@ export function IconScreen() {
           </Specimens>
         </Preview>
       </Section>
+
+      <Section
+        title="Layout"
+        description="layout: merged into the layout of the image, here alignSelf: 'flex-end'."
+      >
+        <Preview>
+          <Icon source={icons.star} layout={{ alignSelf: 'flex-end' }} />
+        </Preview>
+      </Section>
     </DemoScreen>
   );
 }

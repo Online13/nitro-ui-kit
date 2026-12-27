@@ -20,8 +20,8 @@
   border-radius: 0;
 }
 
-/* Dusk: an outline is lost on the gradient, so `contained` gets the veil. */
-[data-theme='dusk'] .kit-button[data-variant='contained'] {
+/* Dusk: an outline is lost on the gradient, so `outline` gets the veil. */
+[data-theme='dusk'] .kit-button[data-variant='outline'] {
   border-color: transparent;
   background: var(--kit-color-surface);
 }
@@ -65,7 +65,7 @@
   border-bottom: 5px solid var(--edge);
 }
 [data-theme='play']
-  .kit-button:is([data-variant='contained'], [data-variant='ghost']) {
+  .kit-button:is([data-variant='outline'], [data-variant='ghost']) {
   --edge: var(--kit-color-border);
 
   border-color: var(--kit-color-border);

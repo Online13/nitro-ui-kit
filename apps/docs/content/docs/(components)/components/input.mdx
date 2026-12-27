@@ -1,6 +1,6 @@
 ---
 title: Input
-description: Text field with a placeholder, an error message and an optional leading slot. No label.
+description: Text field with a placeholder and an optional leading slot. No label.
 ---
 
 <PhonePreview frame="none">
@@ -28,9 +28,6 @@ description: Text field with a placeholder, an error message and an optional lea
           </span>
         </span>
       </div>
-      <span className="kit-input-error kit-type-caption">
-        Enter a valid email
-      </span>
       <span className="kit-touch" aria-hidden />
     </div>
   </div>
@@ -50,22 +47,26 @@ Also copies: `pressable`, `text`, `base-text`.
 import { Input } from '../components/ui/input';
 ```
 
-The app owns the text: it passes `value` and updates it in `onChangeText`. A non-empty `error` shows the message under the field and gives the field a `destructive` border. `invalid` gives the field the `destructive` border alone, with no message: for a field whose message is written elsewhere, as in a [Field](/docs/components/field).
+The app owns the text: it passes `value` and updates it in `onChangeText`. `invalid` gives the field a `destructive` border. The message goes under it, in the `FieldError` of a [Field](/docs/components/field).
 
 ```tsx
 import { useState } from 'react';
+import { Field, FieldError } from '../components/ui/field';
 import { Input } from '../components/ui/input';
 
 export function EmailField() {
   const [email, setEmail] = useState('');
   const invalid = email !== '' && !email.includes('@');
   return (
-    <Input
-      value={email}
-      onChangeText={setEmail}
-      placeholder="Email"
-      error={invalid ? 'Enter a valid email' : undefined}
-    />
+    <Field>
+      <Input
+        value={email}
+        onChangeText={setEmail}
+        placeholder="Email"
+        invalid={invalid}
+      />
+      {invalid && <FieldError>Enter a valid email</FieldError>}
+    </Field>
   );
 }
 ```
@@ -180,7 +181,7 @@ function NewListForm({ onCreate }: { onCreate: (name: string) => void }) {
 
 ### Field with an error
 
-Check the text as it changes, and pass the message in `error`. The field gets a `destructive` border, and the message shows under it. Pass `undefined` while the text is valid or empty.
+Check the text as it changes. While it is not valid, `invalid` gives the field a `destructive` border, and a `FieldError` shows the message under it.
 
 <PhonePreview>
   <div className="kit-app-bar">
@@ -200,11 +201,13 @@ Check the text as it changes, and pass the message in `error`. The field gets a 
         Your goal shows on the Today screen.
       </span>
     </div>
-    <div className="kit-input" data-error>
-      <div className="kit-input-field">
-        <span className="kit-type-body">twelve</span>
+    <div className="kit-field">
+      <div className="kit-input" data-error>
+        <div className="kit-input-field">
+          <span className="kit-type-body">twelve</span>
+        </div>
       </div>
-      <span className="kit-input-error kit-type-caption">
+      <span className="kit-field-error kit-type-caption">
         Enter a number of books
       </span>
     </div>
@@ -219,14 +222,18 @@ function GoalForm({ onSave }: { onSave: (books: number) => void }) {
   const [goal, setGoal] = useState('');
   const books = Number(goal);
   const valid = Number.isInteger(books) && books > 0;
+  const showError = goal !== '' && !valid;
   return (
     <View layout={{ gap: spacing.lg }}>
-      <Input
-        value={goal}
-        onChangeText={setGoal}
-        placeholder="Number of books"
-        error={goal !== '' && !valid ? 'Enter a number of books' : undefined}
-      />
+      <Field>
+        <Input
+          value={goal}
+          onChangeText={setGoal}
+          placeholder="Number of books"
+          invalid={showError}
+        />
+        {showError && <FieldError>Enter a number of books</FieldError>}
+      </Field>
       <Button onPress={() => onSave(books)} disabled={!valid}>
         <ButtonText>Save goal</ButtonText>
       </Button>
@@ -328,7 +335,7 @@ function SearchField() {
         </div>
       </div>
     </div>
-    <span className="kit-button" data-size="big">
+    <span className="kit-button" data-size="large">
       <span>Show results</span>
     </span>
   </div>
@@ -425,7 +432,7 @@ function DiscoverHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
 
 ### Focus and blur with `ref`
 
-`ref` gives an `InputHandle`. `focus()` gives the focus to the field and opens the keyboard. `blur()` removes the focus. Here, the search screen gives the focus to the field when it opens, so the user can type at once. Pressing Search removes the focus, then runs the search.
+`ref` gives an `InputRef`. `focus()` gives the focus to the field and opens the keyboard. `blur()` removes the focus. Here, the search screen gives the focus to the field when it opens, so the user can type at once. Pressing Search removes the focus, then runs the search.
 
 <PhonePreview>
   <div className="kit-app-bar">
@@ -464,7 +471,7 @@ function DiscoverHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
 import { useEffect, useRef, useState } from 'react';
 import { View } from 'nitro-ui-renderer';
 import { Button, ButtonText } from '../components/ui/button';
-import { Input, type InputHandle } from '../components/ui/input';
+import { Input, type InputRef } from '../components/ui/input';
 import { spacing } from '../theme/theme';
 
 export function SearchForm({
@@ -472,7 +479,7 @@ export function SearchForm({
 }: {
   onSearch: (query: string) => void;
 }) {
-  const field = useRef<InputHandle>(null);
+  const field = useRef<InputRef>(null);
   const [query, setQuery] = useState('');
   useEffect(() => {
     field.current?.focus();
@@ -501,19 +508,20 @@ export function SearchForm({
 
 `InputProps` is `InputBaseProps & (InputEditableProps | InputPressableProps)`. An editable field, the default, needs `value` and `onChangeText`. A press-only field needs `onPress`, and takes no `onChangeText`.
 
-| Prop           | Type                     | Default                    | Description                                                                                                          |
-| -------------- | ------------------------ | -------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `value`        | `string`                 | Required without `onPress` | The text of the field. With `onPress`, the text shown in place of the placeholder.                                   |
-| `onChangeText` | `(text: string) => void` | Required without `onPress` | Called with the new text on each change.                                                                             |
-| `onPress`      | `() => void`             | None                       | Set: the field does not edit. It shows `value` or the placeholder, and a press calls `onPress`.                      |
-| `placeholder`  | `string`                 | None                       | Shown when the field is empty.                                                                                       |
-| `error`        | `string`                 | None                       | Shown under the field in `caption` `destructive`, with a `destructive` border on the field. `''` counts as no error. |
-| `invalid`      | `boolean`                | `false`                    | Gives the field its `destructive` border, with no message. In a `Field`, write the message in a `FieldError`.        |
-| `leading`      | `ReactNode`              | None                       | Content before the text, in the field row: an `Icon`, a `Text`.                                                      |
-| `variant`      | `'filled' \| 'outline'`  | `'filled'`                 | `filled`: `muted` fill and border. `outline`: `surface` fill, `border` border.                                       |
-| `ref`          | `Ref<InputHandle>`       | None                       | Gives `blur()` and `focus()`.                                                                                        |
+| Prop           | Type                     | Default                    | Description                                                                                     |
+| -------------- | ------------------------ | -------------------------- | ----------------------------------------------------------------------------------------------- |
+| `value`        | `string`                 | Required without `onPress` | The text of the field. With `onPress`, the text shown in place of the placeholder.              |
+| `onChangeText` | `(text: string) => void` | Required without `onPress` | Called with the new text on each change.                                                        |
+| `onPress`      | `() => void`             | None                       | Set: the field does not edit. It shows `value` or the placeholder, and a press calls `onPress`. |
+| `placeholder`  | `string`                 | None                       | Shown when the field is empty.                                                                  |
+| `invalid`      | `boolean`                | `false`                    | Gives the field its `destructive` border. The message goes in a `FieldError`.                   |
+| `leading`      | `ReactNode`              | None                       | Content before the text, in the field row: an `Icon`, a `Text`.                                 |
+| `variant`      | `'filled' \| 'outline'`  | `'filled'`                 | `filled`: `muted` fill and border. `outline`: `surface` fill, `border` border.                  |
+| `disabled`     | `boolean`                | `false`                    | Dims the field to `opacity.disabled`. It does not edit, and takes no press.                     |
+| `layout`       | `ViewProps['layout']`    | None                       | Merged into the layout of the field row.                                                        |
+| `ref`          | `Ref<InputRef>`          | None                       | Gives `blur()` and `focus()`.                                                                   |
 
-`InputHandle` is `{ blur: () => void; focus: () => void }`. `blur()` removes the focus from the field. `focus()` gives the focus to the field and opens the keyboard. Both do nothing on a press-only field.
+`InputRef` is `{ blur: () => void; focus: () => void }`. `blur()` removes the focus from the field. `focus()` gives the focus to the field and opens the keyboard. Both do nothing on a press-only field, and `focus()` does nothing on a disabled one. A field that becomes `disabled` loses the focus.
 
 ## Related
 

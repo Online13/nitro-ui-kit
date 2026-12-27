@@ -27,8 +27,8 @@ import { spacing } from '../lib/theme/theme';
 import { toOptions } from '../utils/options';
 
 const variants: readonly ButtonVariant[] = [
-  'fill',
-  'contained',
+  'filled',
+  'outline',
   'ghost',
   'link',
 ];
@@ -38,7 +38,7 @@ const colors: readonly ButtonColor[] = [
   'destructive',
   'accent',
 ];
-const sizes: readonly ButtonSize[] = ['small', 'normal', 'big'];
+const sizes: readonly ButtonSize[] = ['small', 'medium', 'large'];
 
 const variantOptions = toOptions(variants);
 const colorOptions = toOptions(colors);
@@ -49,9 +49,9 @@ const LOADING_SECONDS = 2;
 
 /** The Button screen: each variant, color and size, ButtonIcon, ButtonSpinner, disabled and the layout prop. */
 export function ButtonScreen() {
-  const [variant, setVariant] = useState<ButtonVariant>('fill');
+  const [variant, setVariant] = useState<ButtonVariant>('filled');
   const [color, setColor] = useState<ButtonColor>('primary');
-  const [size, setSize] = useState<ButtonSize>('normal');
+  const [size, setSize] = useState<ButtonSize>('medium');
   const [flags, setFlags] = useState({
     ButtonIcon: true,
     ButtonSpinner: false,
@@ -171,7 +171,7 @@ export function ButtonScreen() {
         </Preview>
       </Section>
 
-      <Section title="Sizes" description="normal is the default.">
+      <Section title="Sizes" description="medium is the default.">
         <Preview result={sized.result}>
           <Specimens>
             {sizes.map((name) => (
@@ -195,7 +195,7 @@ export function ButtonScreen() {
               <ButtonIcon source={icons.heart} />
               <ButtonText>Save</ButtonText>
             </Button>
-            <Button variant="contained" onPress={content.press('Icon last')}>
+            <Button variant="outline" onPress={content.press('Icon last')}>
               <ButtonText>Next</ButtonText>
               <ButtonIcon source={icons.chevronForward} />
             </Button>
@@ -208,7 +208,7 @@ export function ButtonScreen() {
               <Button
                 key={name}
                 size={name}
-                variant="contained"
+                variant="outline"
                 onPress={content.press(`Spinner ${name}`)}
               >
                 <ButtonSpinner />
@@ -250,6 +250,16 @@ export function ButtonScreen() {
             <ButtonText>Full width</ButtonText>
           </Button>
         </Preview>
+        <Control label="A long label stays on one line, and is cut">
+          <Preview align="start" result={stretch.result}>
+            <Button
+              layout={{ width: 200 }}
+              onPress={stretch.press('Long label')}
+            >
+              <ButtonText>Add this book to my favorites</ButtonText>
+            </Button>
+          </Preview>
+        </Control>
       </Section>
     </DemoScreen>
   );

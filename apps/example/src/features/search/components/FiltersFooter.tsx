@@ -30,13 +30,13 @@ export function FiltersFooter({
     >
       <Button
         variant="ghost"
-        size="big"
+        size="large"
         onPress={onReset}
         layout={{ paddingHorizontal: spacing.lg }}
       >
         <ButtonText>Reset</ButtonText>
       </Button>
-      <Button size="big" onPress={onApply} layout={{ flex: 1 }}>
+      <Button size="large" onPress={onApply} layout={{ flex: 1 }}>
         <ButtonText>Show results</ButtonText>
       </Button>
     </View>

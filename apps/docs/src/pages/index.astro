@@ -1,6 +1,7 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import { Home } from '@/components/home';
+import { ChristmasDecor } from '@/components/christmas-decor';
 import HomeBand from '@/components/home-band.astro';
 import HomeHero from '@/components/home-hero.astro';
 import HomeSection from '@/components/home-section.astro';
@@ -60,7 +61,8 @@ import { appName, docsRoute, githubUrl } from '@/lib/shared';
       link={{ text: 'Set up your agent', href: `${docsRoute}/agent` }}
     />
 
-    <footer class="border-t border-fd-border">
+    <footer class="relative border-t border-fd-border">
+      <ChristmasDecor name="trees" />
       <div class="home-container flex flex-col gap-4 py-8 text-base text-fd-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <p>
           {appName} is an independent project. It is not affiliated with

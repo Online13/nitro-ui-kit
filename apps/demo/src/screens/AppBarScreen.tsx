@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
   AppBar,
-  AppBarAction,
+  AppBarActions,
   AppBarBackButton,
   AppBarTitle,
 } from '../lib/ui/app-bar';
@@ -29,7 +29,7 @@ export function AppBarScreen() {
   const theme = useTheme();
   const [flags, setFlags] = useState({
     AppBarBackButton: true,
-    AppBarAction: true,
+    AppBarActions: true,
     centered: false,
     insetTop: false,
   });
@@ -78,8 +78,8 @@ export function AppBarScreen() {
           <AppBarTitle size={size} centered={flags.centered}>
             Title
           </AppBarTitle>
-          {flags.AppBarAction ? (
-            <AppBarAction>
+          {flags.AppBarActions ? (
+            <AppBarActions>
               <IconButton
                 icon={icons.search}
                 onPress={playground.press('Search')}
@@ -88,12 +88,12 @@ export function AppBarScreen() {
                 icon={icons.heart}
                 onPress={playground.press('Favorite')}
               />
-            </AppBarAction>
+            </AppBarActions>
           ) : (
             flags.centered &&
             flags.AppBarBackButton && (
               // As wide as the back button, so the title is in the middle of the bar.
-              <AppBarAction layout={{ width: sizes.hitTarget }} />
+              <AppBarActions layout={{ width: sizes.hitTarget }} />
             )
           )}
         </AppBar>
@@ -110,12 +110,12 @@ export function AppBarScreen() {
               <AppBarTitle>
                 A title far too long to fit in the bar of the screen
               </AppBarTitle>
-              <AppBarAction>
+              <AppBarActions>
                 <IconButton
                   icon={icons.heart}
                   onPress={long.press('Favorite')}
                 />
-              </AppBarAction>
+              </AppBarActions>
             </AppBar>
           </Preview>
         </Control>

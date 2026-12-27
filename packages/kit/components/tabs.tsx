@@ -34,6 +34,8 @@ export interface TabsTriggerProps {
   children: string;
   /** Dimmed, and takes no press. Default: false. */
   disabled?: boolean;
+  /** Merged into the layout of the tab. */
+  layout?: ViewProps['layout'];
 }
 
 export interface TabsContentProps extends ViewProps {
@@ -160,6 +162,7 @@ export function TabsTrigger({
   value,
   children,
   disabled = false,
+  layout,
 }: TabsTriggerProps) {
   const tabs = useTabs('TabsTrigger');
   const selected = tabs.value === value;
@@ -177,6 +180,7 @@ export function TabsTrigger({
         alignItems: 'center',
         justifyContent: 'center',
         paddingHorizontal: spacing.sm,
+        ...layout,
       }}
       style={{ opacity: disabled ? opacity.disabled : 1 }}
     >

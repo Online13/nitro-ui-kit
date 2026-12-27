@@ -53,7 +53,7 @@ export interface MenuTriggerProps extends Omit<ViewProps, 'children'> {
 /** The props of the panel. `layout.width` changes its width. The menu sets its position. */
 export type MenuContentProps = ViewProps;
 
-export interface MenuItemProps {
+export interface MenuItemProps extends ViewProps {
   /** `MenuItemText` and `MenuItemIcon`, in any order. */
   children: ReactNode;
   /** Called once the menu has left the screen, so it can open a dialog or leave the screen. */
@@ -62,8 +62,6 @@ export interface MenuItemProps {
   destructive?: boolean;
   /** Dimmed, and takes no press. Default: false. */
   disabled?: boolean;
-  /** Merged into the row layout. */
-  layout?: ViewProps['layout'];
 }
 
 export type MenuItemTextProps = DistributiveOmit<
@@ -111,7 +109,7 @@ export interface MenuLayerProps {
   /** A `Backdrop`, then a `MenuPanel`. */
   children: ReactNode;
   /** Called when the menu opens. */
-  onOpen?: () => void;
+  onShow?: () => void;
 }
 
 export interface MenuPanelProps extends MenuContentProps {
@@ -209,7 +207,7 @@ export function MenuContent(props: MenuContentProps) {
  * The layer that `open` opens. With `MenuPanel`, it makes another kind of menu: `MenuContent` is the
  * two with a transparent backdrop.
  */
-export function MenuLayer({ children, onOpen }: MenuLayerProps) {
+export function MenuLayer({ children, onShow }: MenuLayerProps) {
   const { layer, chosen } = useMenu('MenuLayer');
   const runChosen = () => {
     const onPress = chosen.current;
@@ -218,7 +216,7 @@ export function MenuLayer({ children, onOpen }: MenuLayerProps) {
     if (onPress !== undefined) queueMicrotask(onPress);
   };
   return (
-    <Layer ref={layer} onShow={onOpen} onDismiss={runChosen}>
+    <Layer ref={layer} onShow={onShow} onDismiss={runChosen}>
       {children}
     </Layer>
   );
@@ -373,6 +371,8 @@ export function MenuItem({
   destructive = false,
   disabled = false,
   layout,
+  style,
+  ...props
 }: MenuItemProps) {
   const theme = useTheme();
   const { chosen } = useMenu('MenuItem');
@@ -387,6 +387,7 @@ export function MenuItem({
   return (
     <MenuItemContext value={destructive}>
       <Pressable
+        {...props}
         onPress={choose}
         onPressedChange={setPressed}
         pressScale={1}
@@ -401,11 +402,12 @@ export function MenuItem({
           ...layout,
         }}
         style={{
-          background: pressed ? theme.muted : undefined,
           // The corners of the panel, less its padding, so the two curves are parallel.
           cornerRadius: radius.sm - spacing.xs,
           cornerCurve: 'continuous',
-          opacity: disabled ? opacity.disabled : 1,
+          ...style,
+          background: pressed ? theme.muted : style?.background,
+          opacity: disabled ? opacity.disabled : (style?.opacity ?? 1),
         }}
       >
         {children}

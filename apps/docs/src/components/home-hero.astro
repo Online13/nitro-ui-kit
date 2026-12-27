@@ -1,5 +1,6 @@
 ---
 import NitroUILogo from '@/assets/nitroui-logo.svg';
+import ChristmasSnow from '@/components/christmas-snow.astro';
 import { previewVariables, type Scheme } from '@/components/preview/variables';
 import { componentDemo } from '@/lib/component-demos';
 import { source } from '@/lib/source';
@@ -70,39 +71,43 @@ const style = { light: variables('light'), dark: variables('dark') };
 ---
 
 <div>
-  <section class="home-container home-hero">
-    <h1 class="home-hero-title">
-      Building blocks
-      <br />
-      for <NitroUILogo class="home-hero-logo" role="img" aria-label="NitroUI" />
-    </h1>
-    <div class="home-hero-intro">
-      <p>
-        {titles.size} components and a theme, on iOS and Android. A CLI copies
-        their source into your app, and the code is yours to change.
-      </p>
-      <div class="home-hero-actions">
-        <div class="home-command">
-          <span aria-hidden="true">$</span>
-          <code>{command}</code>
-          <button
-            type="button"
-            data-copy={command}
-            aria-label={`Copy ${command}`}
+  <div class="home-hero-area">
+    <ChristmasSnow />
+    <section class="home-container home-hero">
+      <h1 class="home-hero-title">
+        Building blocks
+        <br />
+        for{' '}
+        <NitroUILogo class="home-hero-logo" role="img" aria-label="NitroUI" />
+      </h1>
+      <div class="home-hero-intro">
+        <p>
+          {titles.size} components and a theme, on iOS and Android. A CLI copies
+          their source into your app, and the code is yours to change.
+        </p>
+        <div class="home-hero-actions">
+          <div class="home-command">
+            <span aria-hidden="true">$</span>
+            <code>{command}</code>
+            <button
+              type="button"
+              data-copy={command}
+              aria-label={`Copy ${command}`}
+            >
+              Copy
+            </button>
+          </div>
+          <a
+            class="home-action"
+            data-variant="primary"
+            href={`${docsRoute}/getting-started`}
           >
-            Copy
-          </button>
+            Getting started
+          </a>
         </div>
-        <a
-          class="home-action"
-          data-variant="primary"
-          href={`${docsRoute}/getting-started`}
-        >
-          Getting started
-        </a>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   {/* A decoration: the components are in the navigation of the docs, for a screen reader and the keyboard. */}
   <div class="home-wall" aria-hidden="true">

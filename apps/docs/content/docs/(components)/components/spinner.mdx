@@ -150,10 +150,11 @@ function BookScreen({ workId }: { workId: string }) {
 
 ## Props
 
-| Prop    | Type         | Default      | Description                                                    |
-| ------- | ------------ | ------------ | -------------------------------------------------------------- |
-| `size`  | `number`     | `sizes.icon` | Width and height, in points. The stroke is an eighth of it.    |
-| `color` | `ColorValue` | Theme `text` | Color of the arc. Pass a theme color, such as `theme.onMuted`. |
+| Prop     | Type                  | Default      | Description                                                    |
+| -------- | --------------------- | ------------ | -------------------------------------------------------------- |
+| `size`   | `number`              | `sizes.icon` | Width and height, in points. The stroke is an eighth of it.    |
+| `color`  | `ColorValue`          | Theme `text` | Color of the arc. Pass a theme color, such as `theme.onMuted`. |
+| `layout` | `ViewProps['layout']` | None         | Merged into the layout of the ring.                            |
 
 ## Related
 

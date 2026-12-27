@@ -15,7 +15,7 @@ export type SectionHeaderDescriptionProps = DistributiveOmit<
   'variant'
 >;
 
-export type SectionHeaderActionProps = ViewProps;
+export type SectionHeaderActionsProps = ViewProps;
 
 /** Header of a content section: content, then the action. No padding: the screen sets it. */
 export function SectionHeader({ layout, ...props }: SectionHeaderProps) {
@@ -54,10 +54,10 @@ export function SectionHeaderDescription(props: SectionHeaderDescriptionProps) {
 }
 
 /** Trailing slot, aligned with the last text line. */
-export function SectionHeaderAction({
+export function SectionHeaderActions({
   layout,
   ...props
-}: SectionHeaderActionProps) {
+}: SectionHeaderActionsProps) {
   return (
     <View
       {...props}

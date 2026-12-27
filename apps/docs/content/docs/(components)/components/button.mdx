@@ -29,11 +29,7 @@ description: An action button in four variants, four colors and three sizes, bui
         >
           <span data-callout-part="4">Share</span>
         </span>
-        <span
-          className="kit-button"
-          data-variant="contained"
-          data-demo-press="2"
-        >
+        <span className="kit-button" data-variant="outline" data-demo-press="2">
           <span>Sample</span>
         </span>
         <span className="kit-touch" aria-hidden />
@@ -58,20 +54,20 @@ description: An action button in four variants, four colors and three sizes, bui
 
 `variant` sets the style. `color` picks the theme colors: `primary`, `secondary`, `destructive` or `accent`, and their `on` pair (`onPrimary`, `onSecondary`, `onDestructive`, `onAccent`).
 
-| `variant`   | Background | Border                       | Text, icons and spinner  |
-| ----------- | ---------- | ---------------------------- | ------------------------ |
-| `fill`      | `color`    | None                         | The `on` pair of `color` |
-| `contained` | None       | `sizes.hairline`, in `color` | `color`                  |
-| `ghost`     | None       | None                         | `color`                  |
-| `link`      | None       | None                         | `color`                  |
+| `variant` | Background | Border                       | Text, icons and spinner  |
+| --------- | ---------- | ---------------------------- | ------------------------ |
+| `filled`  | `color`    | None                         | The `on` pair of `color` |
+| `outline` | None       | `sizes.hairline`, in `color` | `color`                  |
+| `ghost`   | None       | None                         | `color`                  |
+| `link`    | None       | None                         | `color`                  |
 
 `size` sets a fixed height, the horizontal padding and the icon size:
 
 | `size`   | Height                              | Horizontal padding | Icon size                      |
 | -------- | ----------------------------------- | ------------------ | ------------------------------ |
 | `small`  | `sizes.hitTarget - spacing.md` (32) | `spacing.md` (12)  | `sizes.icon - spacing.sm` (16) |
-| `normal` | `sizes.hitTarget` (44)              | `spacing.lg` (16)  | `sizes.icon - spacing.xs` (20) |
-| `big`    | `sizes.hitTarget + spacing.sm` (52) | `spacing.xl` (24)  | `sizes.icon` (24)              |
+| `medium` | `sizes.hitTarget` (44)              | `spacing.lg` (16)  | `sizes.icon - spacing.xs` (20) |
+| `large`  | `sizes.hitTarget + spacing.sm` (52) | `spacing.xl` (24)  | `sizes.icon` (24)              |
 
 `link` has no fixed height and no horizontal padding, so its content lines up with the content around it. It keeps a minimum height of `sizes.hitTarget` (44), so it stays easy to tap. With `link`, `size` sets only the icon and spinner size.
 
@@ -104,7 +100,7 @@ import {
   <ButtonText>Add</ButtonText>
 </Button>
 
-<Button variant="contained" color="secondary" size="small" onPress={cancel}>
+<Button variant="outline" color="secondary" size="small" onPress={cancel}>
   <ButtonText>Cancel</ButtonText>
 </Button>
 
@@ -125,7 +121,7 @@ import {
 
 ### Primary and secondary action
 
-A `fill` button for the action you expect, and a `ghost` button next to it for the other choice. The `ghost` button has no background, so the `fill` button stands out.
+A `filled` button for the action you expect, and a `ghost` button next to it for the other choice. The `ghost` button has no background, so the `filled` button stands out.
 
 <PhonePreview>
   <div className="kit-app-bar">
@@ -286,7 +282,7 @@ function ReminderCard({
           </span>
           <span>Add</span>
         </span>
-        <span className="kit-button" data-variant="contained">
+        <span className="kit-button" data-variant="outline">
           <span className="kit-icon">
             <svg viewBox="0 0 24 24">
               <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
@@ -335,7 +331,7 @@ function ReminderCard({
     <ButtonIcon source={icons.add} />
     <ButtonText>Add</ButtonText>
   </Button>
-  <Button variant="contained" onPress={share}>
+  <Button variant="outline" onPress={share}>
     <ButtonIcon source={icons.share} />
     <ButtonText>Share</ButtonText>
   </Button>
@@ -543,7 +539,7 @@ function AddButton({ onAdd }: { onAdd: () => Promise<void> }) {
 
 ### Sizes
 
-`small` fits in a list row, next to text. `big` suits the main action at the bottom of a screen.
+`small` fits in a list row, next to text. `large` suits the main action at the bottom of a screen.
 
 <PhonePreview view="bottom">
   <div className="kit-body" data-gap="lg">
@@ -569,11 +565,7 @@ function AddButton({ onAdd }: { onAdd: () => Promise<void> }) {
           </span>
         </div>
         <div className="kit-item-actions">
-          <span
-            className="kit-button"
-            data-variant="contained"
-            data-size="small"
-          >
+          <span className="kit-button" data-variant="outline" data-size="small">
             <span>Follow</span>
           </span>
         </div>
@@ -593,11 +585,7 @@ function AddButton({ onAdd }: { onAdd: () => Promise<void> }) {
           </span>
         </div>
         <div className="kit-item-actions">
-          <span
-            className="kit-button"
-            data-variant="contained"
-            data-size="small"
-          >
+          <span className="kit-button" data-variant="outline" data-size="small">
             <span>Follow</span>
           </span>
         </div>
@@ -617,11 +605,7 @@ function AddButton({ onAdd }: { onAdd: () => Promise<void> }) {
           </span>
         </div>
         <div className="kit-item-actions">
-          <span
-            className="kit-button"
-            data-variant="contained"
-            data-size="small"
-          >
+          <span className="kit-button" data-variant="outline" data-size="small">
             <span>Follow</span>
           </span>
         </div>
@@ -629,7 +613,7 @@ function AddButton({ onAdd }: { onAdd: () => Promise<void> }) {
     </div>
   </div>
   <div className="kit-body" data-safe-area="bottom">
-    <span className="kit-button" data-size="big">
+    <span className="kit-button" data-size="large">
       <span>Continue</span>
     </span>
   </div>
@@ -645,7 +629,7 @@ function AddButton({ onAdd }: { onAdd: () => Promise<void> }) {
     <ItemDescription>6 books</ItemDescription>
   </ItemContent>
   <ItemActions>
-    <Button variant="contained" size="small" onPress={follow}>
+    <Button variant="outline" size="small" onPress={follow}>
       <ButtonText>Follow</ButtonText>
     </Button>
   </ItemActions>
@@ -654,7 +638,7 @@ function AddButton({ onAdd }: { onAdd: () => Promise<void> }) {
 <View
   layout={{ paddingHorizontal: spacing.screen, paddingBottom: insets.bottom }}
 >
-  <Button size="big" onPress={next}>
+  <Button size="large" onPress={next}>
     <ButtonText>Continue</ButtonText>
   </Button>
 </View>
@@ -713,13 +697,13 @@ function AddButton({ onAdd }: { onAdd: () => Promise<void> }) {
     <div className="kit-row">
       <span
         className="kit-button"
-        data-variant="contained"
-        data-size="big"
+        data-variant="outline"
+        data-size="large"
         data-flex
       >
         <span>Sample</span>
       </span>
-      <span className="kit-button" data-size="big" data-flex>
+      <span className="kit-button" data-size="large" data-flex>
         <span>Borrow</span>
       </span>
     </div>
@@ -736,14 +720,14 @@ function AddButton({ onAdd }: { onAdd: () => Promise<void> }) {
   }}
 >
   <Button
-    variant="contained"
-    size="big"
+    variant="outline"
+    size="large"
     onPress={readSample}
     layout={{ flex: 1 }}
   >
     <ButtonText>Sample</ButtonText>
   </Button>
-  <Button size="big" onPress={borrow} layout={{ flex: 1 }}>
+  <Button size="large" onPress={borrow} layout={{ flex: 1 }}>
     <ButtonText>Borrow</ButtonText>
   </Button>
 </View>
@@ -757,15 +741,15 @@ function AddButton({ onAdd }: { onAdd: () => Promise<void> }) {
 | ---------- | ------------------------------------------------------- | ----------- | -------------------------------------------------------------------------------------- |
 | `children` | `ReactNode`                                             | Required    | `ButtonText`, `ButtonIcon` and `ButtonSpinner`, in any order.                          |
 | `onPress`  | `() => void`                                            | Required    | Called when the finger lifts.                                                          |
-| `variant`  | `'fill' \| 'contained' \| 'ghost' \| 'link'`            | `'fill'`    | The style. See the table above.                                                        |
+| `variant`  | `'filled' \| 'outline' \| 'ghost' \| 'link'`            | `'filled'`  | The style. See the table above.                                                        |
 | `color`    | `'primary' \| 'secondary' \| 'destructive' \| 'accent'` | `'primary'` | The theme colors.                                                                      |
-| `size`     | `'small' \| 'normal' \| 'big'`                          | `'normal'`  | Height, horizontal padding and icon size. With `link`, only the icon and spinner size. |
+| `size`     | `'small' \| 'medium' \| 'large'`                        | `'medium'`  | Height, horizontal padding and icon size. With `link`, only the icon and spinner size. |
 | `disabled` | `boolean`                                               | `false`     | Opacity `opacity.disabled` (0.4), and no press handling.                               |
 | `layout`   | `ViewProps['layout']`                                   | None        | Merged into the button layout.                                                         |
 
 ### ButtonText
 
-The label, with the `bodyStrong` font, size and line height, semibold, in the content color. When `bodyStrong` has [a font of yours](/docs/foundations/typography#use-your-own-font), the file sets the weight. It is a NitroUI `Text`: it takes the NitroUI `Text` props, except `color`, `fontSize`, `fontWeight`, `lineHeight` and `font`, which come from the button.
+The label, with the `bodyStrong` font, size and line height, semibold, in the content color. When `bodyStrong` has [a font of yours](/docs/foundations/typography#use-your-own-font), the file sets the weight. It is a NitroUI `Text`: it takes the NitroUI `Text` props, except `color`, `fontSize`, `fontWeight`, `lineHeight` and `font`, which come from the button. `numberOfLines` is 1 by default.
 
 | Prop       | Type     | Default  | Description |
 | ---------- | -------- | -------- | ----------- |

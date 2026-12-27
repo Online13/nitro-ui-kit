@@ -38,7 +38,7 @@ function CounterPanel() {
     <View layout={{ gap: spacing.sm, alignItems: 'flex-start' }}>
       <Text variant="secondary">{`Pressed ${count} times since this panel was mounted.`}</Text>
       <Button
-        variant="contained"
+        variant="outline"
         size="small"
         onPress={() => setCount((current) => current + 1)}
       >
@@ -218,6 +218,18 @@ export function TabsScreen() {
                 <TabsTrigger value="short">Short</TabsTrigger>
                 <TabsTrigger value="long">
                   A label much too long for its tab
+                </TabsTrigger>
+                <TabsTrigger value="end">End</TabsTrigger>
+              </TabsList>
+            </Tabs>
+          </Preview>
+        </Control>
+        <Control label="layout of a TabsTrigger, here height: 60 on the first one">
+          <Preview>
+            <Tabs value={long} onChange={setLong}>
+              <TabsList layout={{ alignItems: 'flex-end' }}>
+                <TabsTrigger value="short" layout={{ height: 60 }}>
+                  Short
                 </TabsTrigger>
                 <TabsTrigger value="end">End</TabsTrigger>
               </TabsList>

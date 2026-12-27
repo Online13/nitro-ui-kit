@@ -82,12 +82,12 @@ import { Fab, FabIcon, FabText } from '../components/ui/fab';
 
 `FabIcon` and `FabText` throw an error outside a `Fab`.
 
-`Fab` does not read the safe area: give it the bottom inset in `offset`, which is added under the button.
+`Fab` does not read the safe area: give it the bottom inset in `insetBottom`, which is added under the button.
 
 ```tsx
 const insets = useSafeAreaInsets();
 
-<Fab onPress={addBook} offset={insets.bottom}>
+<Fab onPress={addBook} insetBottom={insets.bottom}>
   <FabIcon source={icons.plus} />
   <FabText>Add a book</FabText>
 </Fab>;
@@ -212,7 +212,7 @@ function Library({ books, onAdd }: { books: Book[]; onAdd: () => void }) {
           </ItemGroup>
         </ScrollViewContent>
       </ScrollView>
-      <Fab onPress={onAdd} offset={insets.bottom}>
+      <Fab onPress={onAdd} insetBottom={insets.bottom}>
         <FabIcon source={icons.plus} />
       </Fab>
     </View>
@@ -266,7 +266,7 @@ function Library({ books, onAdd }: { books: Book[]; onAdd: () => void }) {
 </PhonePreview>
 
 ```tsx
-<Fab color="accent" onPress={createList} offset={insets.bottom}>
+<Fab color="accent" onPress={createList} insetBottom={insets.bottom}>
   <FabIcon source={icons.plus} />
   <FabText>New list</FabText>
 </Fab>
@@ -274,7 +274,7 @@ function Library({ books, onAdd }: { books: Book[]; onAdd: () => void }) {
 
 ### Above a tab bar
 
-`offset` also takes the height of a bar under the button. In a screen of `createBottomTabNavigator`, from `nitro-ui-navigation`, the bottom inset is enough: on iOS it holds the tab bar, and on Android the screen ends above the bar. For a bar of your own, drawn over the content, pass its height.
+`insetBottom` also takes the height of a bar under the button. In a screen of `createBottomTabNavigator`, from `nitro-ui-navigation`, the bottom inset is enough: on iOS it holds the tab bar, and on Android the screen ends above the bar. For a bar of your own, drawn over the content, pass its height.
 
 <PhonePreview view="bottom">
   <div className="kit-body">
@@ -371,7 +371,7 @@ function DiscoverTab() {
   return (
     <View layout={{ flex: 1 }}>
       <BookList />
-      <Fab onPress={addBook} offset={insets.bottom}>
+      <Fab onPress={addBook} insetBottom={insets.bottom}>
         <FabIcon source={icons.plus} />
       </Fab>
     </View>
@@ -383,14 +383,14 @@ function DiscoverTab() {
 
 ### Fab
 
-| Prop       | Type                                                    | Default     | Description                                                           |
-| ---------- | ------------------------------------------------------- | ----------- | --------------------------------------------------------------------- |
-| `children` | `ReactNode`                                             | Required    | `FabIcon` and `FabText`, in any order.                                |
-| `onPress`  | `() => void`                                            | Required    | Called after a press, once the press animation has ended.             |
-| `color`    | `'primary' \| 'secondary' \| 'destructive' \| 'accent'` | `'primary'` | Theme colors, as in `Button`.                                         |
-| `offset`   | `number`                                                | `0`         | Points added under the button, for the bottom safe area or a tab bar. |
-| `disabled` | `boolean`                                               | `false`     | Opacity `opacity.disabled`, and no press handling.                    |
-| `layout`   | `ViewProps['layout']`                                   | None        | Merged into the button layout, for example to place it on the left.   |
+| Prop          | Type                                                    | Default     | Description                                                           |
+| ------------- | ------------------------------------------------------- | ----------- | --------------------------------------------------------------------- |
+| `children`    | `ReactNode`                                             | Required    | `FabIcon` and `FabText`, in any order.                                |
+| `onPress`     | `() => void`                                            | Required    | Called after a press, once the press animation has ended.             |
+| `color`       | `'primary' \| 'secondary' \| 'destructive' \| 'accent'` | `'primary'` | Theme colors, as in `Button`.                                         |
+| `insetBottom` | `number`                                                | `0`         | Points added under the button, for the bottom safe area or a tab bar. |
+| `disabled`    | `boolean`                                               | `false`     | Opacity `opacity.disabled`, and no press handling.                    |
+| `layout`      | `ViewProps['layout']`                                   | None        | Merged into the button layout, for example to place it on the left.   |
 
 ### FabIcon
 

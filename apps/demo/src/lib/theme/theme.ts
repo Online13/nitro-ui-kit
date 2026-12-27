@@ -207,7 +207,7 @@ export const sizes = {
   icon: 24,
   /** Borders and separators. */
   hairline: 1,
-  /** Diameter of a `large` Avatar. A `normal` Avatar uses `hitTarget`. */
+  /** Diameter of a `large` Avatar. A `medium` Avatar uses `hitTarget`. */
   avatar: 96,
 };
 

@@ -16,7 +16,8 @@ import {
   type ViewSpec,
 } from 'nitro-ui-renderer';
 import { motion } from '../lib/theme/theme';
-// Bench: the only change to the old kit Pressable is the `count` calls, marked `Bench:`.
+// Bench: the changes to the old kit Pressable are the `count` calls, marked `Bench:`, and the cancel
+// of a press whose finger moves on Android, which NitroUI did itself before 0.8.0.
 import { count } from './instrument';
 
 /**
@@ -25,6 +26,9 @@ import { count } from './instrument';
  * the delay UIKit applies to touches inside a scroll view.
  */
 const IOS_PRESS_DELAY = 0.15;
+
+/** Android: points a finger can move from where it went down before the press is cancelled. */
+const ANDROID_ALLOWABLE_MOVEMENT = 10;
 
 /** iOS: seconds between two checks that the finger of a held press is still down. */
 const IOS_HOLD_CHECK = 0.05;
@@ -275,10 +279,18 @@ abstract class PressRecognizer {
  * A view with recognizers also observes the touches of its children, and nothing makes one
  * recognizer win over another: on one touch, the recognizer of a `Pressable` begins, then the one
  * of a `Pressable` inside it. So the inner one tells the outer one to give up the press.
+ *
+ * Its `allowableMovement` only counts until it begins, here on touch down. So this class follows
+ * the finger, and cancels the press when it moves away.
  */
 class AndroidPressRecognizer extends PressRecognizer {
-  /** A `Pressable` inside this one took the press of the current touch. */
+  /**
+   * The press of the current touch is over before the finger lifts: a `Pressable` inside this one
+   * took it, or the finger moved away.
+   */
   private givenUp: boolean;
+  /** Where the finger went down, in the coordinates of the view. */
+  private start: { x: number; y: number };
   /**
    * The pressed look of a touch that just went down, not shown yet. It waits for the end of the
    * touch event, when every `Pressable` inside has had the touch: a look that starts and is
@@ -290,6 +302,7 @@ class AndroidPressRecognizer extends PressRecognizer {
   public constructor(private handlers: HandlersRef) {
     super(handlers);
     this.givenUp = false;
+    this.start = { x: 0, y: 0 };
     this.waiting = undefined;
     this.press = new LongPressGestureRecognizer();
     count('hybrid:LongPressGestureRecognizer'); // Bench:
@@ -299,10 +312,12 @@ class AndroidPressRecognizer extends PressRecognizer {
   }
 
   public setup() {
-    this.press.onLongPress = ({ state }, view) => {
+    this.press.onLongPress = (recognizer, view) => {
+      const { state } = recognizer;
       count(`recognizer:onLongPress:${GestureRecognizerState[state]}`); // Bench:
       if (state === GestureRecognizerState.Began) {
         this.givenUp = false;
+        this.start = recognizer.location(view);
         this.handlers.current.outer?.giveUp();
         this.dropWaiting();
         this.waiting = setTimeout(() => {
@@ -310,14 +325,24 @@ class AndroidPressRecognizer extends PressRecognizer {
           this.feedback.pressIn(view);
         }, 0);
       } else if (this.givenUp) return;
-      else if (state === GestureRecognizerState.Ended) {
+      else if (state === GestureRecognizerState.Changed) {
+        const { x, y } = recognizer.location(view);
+        const moved = Math.hypot(x - this.start.x, y - this.start.y);
+        if (moved <= ANDROID_ALLOWABLE_MOVEMENT) return;
+        this.givenUp = true;
+        this.cancel();
+      } else if (state === GestureRecognizerState.Ended) {
         // The press ended in the event that began it: the look still shows before `onPress`.
         if (this.dropWaiting()) this.feedback.pressIn(view);
         this.feedback.pressOut(true);
       } else if (state === GestureRecognizerState.Cancelled) {
-        if (!this.dropWaiting()) this.feedback.pressOut(false);
+        this.cancel();
       }
     };
+  }
+
+  private cancel() {
+    if (!this.dropWaiting()) this.feedback.pressOut(false);
   }
 
   private dropWaiting(): boolean {
@@ -329,7 +354,7 @@ class AndroidPressRecognizer extends PressRecognizer {
 
   public giveUp() {
     this.givenUp = true;
-    if (!this.dropWaiting()) this.feedback.pressOut(false);
+    this.cancel();
     this.handlers.current.outer?.giveUp();
   }
 

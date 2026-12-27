@@ -13,6 +13,8 @@ import {
   ViewOptionsPopover,
 } from 'fumadocs-ui/layouts/notebook/page';
 import type { GetLayoutTabsOptions } from 'fumadocs-ui/layouts/shared';
+import { ChristmasDecor } from '@/components/christmas-decor';
+import { ChristmasHeaderLights } from '@/components/christmas-lights';
 import { Provider, type ProviderProps } from '@/components/provider';
 import { baseOptions } from '@/lib/layout.shared';
 import { withStatusTags } from '@/lib/status';
@@ -81,6 +83,7 @@ export function Docs({
         // The logo and the search sit in a full-width header, not in the sidebar.
         nav={{ ...base.nav, mode: 'top' }}
       >
+        <ChristmasHeaderLights />
         <DocsPage toc={toc}>
           <DocsTitle>{title}</DocsTitle>
           <DocsDescription>
@@ -94,6 +97,7 @@ export function Docs({
             />
           </div>
           {children}
+          <ChristmasDecor name="gifts" />
         </DocsPage>
       </DocsLayout>
     </Provider>

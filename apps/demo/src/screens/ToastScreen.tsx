@@ -84,7 +84,7 @@ export function ToastScreen() {
             <ButtonText>Show a toast</ButtonText>
           </Button>
           <Button
-            variant="contained"
+            variant="outline"
             onPress={() => {
               if (last.current !== undefined) toast.close(last.current);
             }}
@@ -100,7 +100,7 @@ export function ToastScreen() {
       >
         <Preview align="center" result={upload}>
           <Button
-            variant="contained"
+            variant="outline"
             onPress={() =>
               appToast.show({ type: 'favorite', title: 'Treasure Island' })
             }
@@ -108,7 +108,7 @@ export function ToastScreen() {
             <ButtonText>Add to favorites</ButtonText>
           </Button>
           <Button
-            variant="contained"
+            variant="outline"
             onPress={() =>
               appToast.show({
                 type: 'message',
@@ -120,7 +120,7 @@ export function ToastScreen() {
             <ButtonText>Receive a message</ButtonText>
           </Button>
           <Button
-            variant="contained"
+            variant="outline"
             onPress={() => {
               setUpload('Sending.');
               appToast.show(
@@ -144,7 +144,7 @@ export function ToastScreen() {
       >
         <Preview align="center">
           <Button
-            variant="contained"
+            variant="outline"
             onPress={() => {
               toast.show({ message: 'First: the oldest, it leaves' });
               toast.show({ message: 'Second' });
@@ -162,7 +162,7 @@ export function ToastScreen() {
         description="show() needs no hook and no component: here, a function that saves for one second."
       >
         <Preview align="center">
-          <Button variant="contained" onPress={saveBook}>
+          <Button variant="outline" onPress={saveBook}>
             <ButtonText>Save the book</ButtonText>
           </Button>
         </Preview>
@@ -173,7 +173,7 @@ export function ToastScreen() {
         description="The toasts are above what is open when they come."
       >
         <Preview align="center">
-          <Button variant="contained" onPress={() => dialog.current?.open()}>
+          <Button variant="outline" onPress={() => dialog.current?.open()}>
             <ButtonText>Open a dialog</ButtonText>
           </Button>
           <Dialog ref={dialog}>
@@ -200,7 +200,7 @@ export function ToastScreen() {
         <Control label="A long message wraps">
           <Preview align="center">
             <Button
-              variant="contained"
+              variant="outline"
               onPress={() =>
                 toast.show({
                   message:
@@ -214,7 +214,7 @@ export function ToastScreen() {
         </Control>
         <Control label="The screen stays usable while a toast is shown">
           <Preview align="center" result={behind.result}>
-            <Button variant="contained" onPress={behind.press('The button')}>
+            <Button variant="outline" onPress={behind.press('The button')}>
               <ButtonText>Press me</ButtonText>
             </Button>
           </Preview>
@@ -222,7 +222,7 @@ export function ToastScreen() {
         <Control label="The toast stays when the screen is left">
           <Preview align="center">
             <Button
-              variant="contained"
+              variant="outline"
               onPress={() => {
                 toast.show({ message: 'Still here, on Home' });
                 navigation.goBack();

@@ -1,12 +1,20 @@
 import { Platform } from 'nitro-ui-core';
-import { radius, sizes, spacing, typography, useTheme } from '@kit/theme/theme';
+import type { ViewProps } from 'nitro-ui-renderer';
+import {
+  opacity,
+  radius,
+  sizes,
+  spacing,
+  typography,
+  useTheme,
+} from '@kit/theme/theme';
 import type { IconSource } from '@kit/theme/types';
 import { Icon } from '@kit/components/icon';
 import { Pressable } from '@kit/components/pressable';
 import { Text } from '@kit/components/text';
 
 export type ChipVariant = 'outline' | 'filled';
-export type ChipSize = 'normal' | 'big';
+export type ChipSize = 'medium' | 'large';
 
 export interface ChipProps {
   label: string;
@@ -26,14 +34,18 @@ export interface ChipProps {
    * The selected look is the same for both. Default: 'outline'.
    */
   variant?: ChipVariant;
-  /** 'normal': 40 pt high. 'big': 48 pt high. Default: 'normal'. */
+  /** 'medium': 40 pt high. 'large': 48 pt high. Default: 'medium'. */
   size?: ChipSize;
+  /** Dimmed, and takes no press, on the label and on the close icon. Default: false. */
+  disabled?: boolean;
+  /** Merged into the layout of the chip. */
+  layout?: ViewProps['layout'];
 }
 
 /** Vertical padding of each size. The chip height is the label line, this padding and the border. */
 const paddingVertical: Record<ChipSize, number> = {
-  normal: spacing.sm, // 40 pt high
-  big: spacing.md, // 48 pt high
+  medium: spacing.sm, // 40 pt high
+  large: spacing.md, // 48 pt high
 };
 
 /** Close icon size: the `Button` `small` icon. */
@@ -55,7 +67,9 @@ export function Chip({
   onRemove,
   removeIcon,
   variant = 'outline',
-  size = 'normal',
+  size = 'medium',
+  disabled = false,
+  layout,
 }: ChipProps) {
   const theme = useTheme();
   const height =
@@ -84,9 +98,9 @@ export function Chip({
   return (
     <Pressable
       onPress={onPress}
-      disabled={onPress === undefined}
-      layout={
-        icon !== undefined
+      disabled={disabled || onPress === undefined}
+      layout={{
+        ...(icon !== undefined
           ? {
               flexDirection: 'row',
               alignItems: 'center',
@@ -98,8 +112,9 @@ export function Chip({
               paddingHorizontal: spacing.lg,
               paddingVertical: paddingVertical[size],
               borderWidth: sizes.hairline,
-            }
-      }
+            }),
+        ...layout,
+      }}
       style={{
         background: selected
           ? theme.text
@@ -109,6 +124,7 @@ export function Chip({
         borderColor: selected ? theme.text : theme.border,
         cornerRadius: radius.control(height),
         cornerCurve: 'continuous',
+        opacity: disabled ? opacity.disabled : 1,
       }}
     >
       <Text variant="strong" color={selected ? 'inverse' : 'primary'}>
@@ -117,6 +133,7 @@ export function Chip({
       {icon !== undefined && (
         <Pressable
           onPress={onRemove}
+          disabled={disabled}
           layout={{
             width: innerHeight,
             height: innerHeight,

@@ -13,7 +13,7 @@ export interface FavoriteButtonProps {
   book: Book;
   /** `plain`: the heart alone. `overlay`: the heart on a `surface` circle, over a cover. Default: 'plain'. */
   variant?: 'plain' | 'overlay';
-  /** Default: 'normal' for `plain`, 'small' for `overlay`. */
+  /** Default: 'medium' for `plain`, 'small' for `overlay`. */
   size?: IconButtonSize;
   /** Merged into the button layout, for example to place it. */
   layout?: ViewProps['layout'];
@@ -38,7 +38,7 @@ export function FavoriteButton({
       onPress={toggle}
       color={theme.text}
       background={overlay ? theme.surface : undefined}
-      size={size ?? (overlay ? 'small' : 'normal')}
+      size={size ?? (overlay ? 'small' : 'medium')}
       pressScale={HEART_PRESS_SCALE}
       layout={layout}
     />

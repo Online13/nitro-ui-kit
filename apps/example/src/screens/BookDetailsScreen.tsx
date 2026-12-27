@@ -10,7 +10,7 @@ import { FavoriteButton } from '../services/favorites/components/FavoriteButton'
 import { NetworkError } from '../components/organisms/NetworkError';
 import { RatingLine } from '../components/molecules/RatingLine';
 import { Shelf } from '../components/atoms/Shelf';
-import { AppBar, AppBarAction, AppBarBackButton } from '../lib/ui/app-bar';
+import { AppBar, AppBarActions, AppBarBackButton } from '../lib/ui/app-bar';
 import { Button, ButtonIcon, ButtonText } from '../lib/ui/button';
 import { Chip } from '../lib/ui/chip';
 import {
@@ -75,9 +75,9 @@ export function BookDetailsScreen({
     <View layout={{ flex: 1 }} style={{ background: theme.background }}>
       <AppBar insetTop={insets.top}>
         <AppBarBackButton icon={icons.back} />
-        <AppBarAction>
+        <AppBarActions>
           <FavoriteButton book={book} />
-        </AppBarAction>
+        </AppBarActions>
       </AppBar>
       {notFound ? (
         <StateView layout={{ paddingBottom: insets.bottom }}>
@@ -282,7 +282,7 @@ function WorkSections({
                 key={subject}
                 label={subject}
                 variant="filled"
-                size="big"
+                size="large"
                 onPress={() =>
                   navigation.push(routes.SUBJECT, {
                     label: subject,

@@ -67,7 +67,7 @@ export function SliderScreen() {
                 {presets.map((preset) => (
                   <Button
                     key={preset}
-                    variant="contained"
+                    variant="outline"
                     size="small"
                     onPress={() => setValue(preset)}
                   >

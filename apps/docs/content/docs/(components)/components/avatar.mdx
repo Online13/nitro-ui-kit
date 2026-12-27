@@ -21,7 +21,7 @@ With `source`, the picture fills the circle, cropped to cover it. Without `sourc
 
 | `size`   | Diameter               | Fallback text                     |
 | -------- | ---------------------- | --------------------------------- |
-| `normal` | `sizes.hitTarget` (44) | `typography.bodyStrong`, semibold |
+| `medium` | `sizes.hitTarget` (44) | `typography.bodyStrong`, semibold |
 | `large`  | `sizes.avatar` (96)    | `typography.title`                |
 
 The NitroUI `Image` has no load events, so the avatar cannot switch to the fallback when a picture fails to load. Pass `source` once the picture is loaded.
@@ -189,7 +189,8 @@ function ProfileHeader({ member, onFollow }: ProfileHeaderProps) {
 | ---------- | --------------------- | ---------- | -------------------------------------------------------------------------------- |
 | `source`   | `ImageProps['image']` | None       | The picture: a native image or an `ImageLoader`. Without it, the fallback shows. |
 | `fallback` | `string`              | None       | Text on the `muted` circle when there is no `source`, for example initials.      |
-| `size`     | `'normal' \| 'large'` | `'normal'` | Diameter and fallback text size.                                                 |
+| `size`     | `'medium' \| 'large'` | `'medium'` | Diameter and fallback text size.                                                 |
+| `layout`   | `ViewProps['layout']` | None       | Merged into the layout of the circle.                                            |
 
 ## Related
 

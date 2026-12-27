@@ -3,6 +3,7 @@ import {
   AnimationCurve,
   View,
   type ColorValue,
+  type ViewProps,
   type ViewRef,
 } from 'nitro-ui-renderer';
 import { motion, radius, sizes, useTheme } from '@kit/theme/theme';
@@ -15,6 +16,8 @@ export interface SpinnerProps {
   size?: number;
   /** Color of the arc. Default: theme `text`. */
   color?: ColorValue;
+  /** Merged into the layout of the ring. */
+  layout?: ViewProps['layout'];
 }
 
 /**
@@ -23,7 +26,7 @@ export interface SpinnerProps {
  * The arc is drawn with views, a ring clipped to its left half: the kit ships no image. It
  * stands in for the native activity indicator, which NitroUI does not have yet.
  */
-export function Spinner({ size = sizes.icon, color }: SpinnerProps) {
+export function Spinner({ size = sizes.icon, color, layout }: SpinnerProps) {
   const theme = useTheme();
   const arc = useRef<ViewRef>(null);
 
@@ -48,7 +51,7 @@ export function Spinner({ size = sizes.icon, color }: SpinnerProps) {
   }, []);
 
   return (
-    <View ref={arc} layout={{ width: size, height: size }}>
+    <View ref={arc} layout={{ width: size, height: size, ...layout }}>
       <View layout={{ width: size / 2, height: size, overflow: 'hidden' }}>
         <View
           layout={{

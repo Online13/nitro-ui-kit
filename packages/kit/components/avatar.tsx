@@ -1,4 +1,9 @@
-import { Image, View, type ImageProps } from 'nitro-ui-renderer';
+import {
+  Image,
+  View,
+  type ImageProps,
+  type ViewProps,
+} from 'nitro-ui-renderer';
 import {
   radius,
   sizes,
@@ -7,15 +12,17 @@ import {
 } from '@kit/theme/theme';
 import { BaseText, type BaseTextProps } from '@kit/components/base-text';
 
-export type AvatarSize = 'normal' | 'large';
+export type AvatarSize = 'medium' | 'large';
 
 export interface AvatarProps {
   /** Picture: a native image or an `ImageLoader`, as NitroUI `Image` takes. No source: the fallback shows. */
   source?: ImageProps['image'];
   /** Text on the `muted` circle when there is no source, for example initials. */
   fallback?: string;
-  /** Default: 'normal'. */
+  /** Default: 'medium'. */
   size?: AvatarSize;
+  /** Merged into the layout of the circle. */
+  layout?: ViewProps['layout'];
 }
 
 /** Diameter and fallback text of each size. */
@@ -27,7 +34,7 @@ const sizeStyles: Record<
     weight: BaseTextProps['weight'];
   }
 > = {
-  normal: {
+  medium: {
     diameter: sizes.hitTarget, // 44
     token: 'bodyStrong',
     weight: 'semibold',
@@ -43,7 +50,12 @@ const sizeStyles: Record<
  * Round picture of a person. Without `source`, it shows `fallback` centered on a `muted` circle.
  * NitroUI `Image` has no load events: pass `source` once the picture is loaded.
  */
-export function Avatar({ source, fallback, size = 'normal' }: AvatarProps) {
+export function Avatar({
+  source,
+  fallback,
+  size = 'medium',
+  layout,
+}: AvatarProps) {
   const theme = useTheme();
   const { diameter, token, weight } = sizeStyles[size];
   return (
@@ -54,6 +66,7 @@ export function Avatar({ source, fallback, size = 'normal' }: AvatarProps) {
         width: diameter,
         height: diameter,
         overflow: 'hidden',
+        ...layout,
       }}
       style={{ background: theme.muted, cornerRadius: radius.full(diameter) }}
     >

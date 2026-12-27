@@ -1,6 +1,10 @@
 {
   "name": "nitro-ui-kit",
   "homepage": "https://nitro-ui-kit.dev",
+  "peerDependencies": {
+    "nitro-ui-core": "0.8.x",
+    "nitro-ui-renderer": "0.8.x"
+  },
   "items": [
     {
       "name": "theme",
@@ -31,7 +35,7 @@
           "type": "component"
         }
       ],
-      "dependencies": ["nitro-ui-pressable@0.7.0"],
+      "dependencies": ["nitro-ui-pressable@0.8.0"],
       "registryDependencies": []
     },
     {
@@ -138,7 +142,7 @@
           "type": "component"
         }
       ],
-      "dependencies": ["nitro-ui-core@0.7.0"],
+      "dependencies": ["nitro-ui-core@0.8.0"],
       "registryDependencies": ["pressable", "text", "icon"]
     },
     {
@@ -173,7 +177,7 @@
       "name": "input",
       "type": "component",
       "title": "Input",
-      "description": "Text field with a placeholder and an error message.",
+      "description": "Text field with a placeholder and an optional leading slot.",
       "files": [
         {
           "path": "components/input.tsx",
@@ -187,15 +191,15 @@
       "name": "textarea",
       "type": "component",
       "title": "Textarea",
-      "description": "Text field of several lines that grows with its text, with a placeholder and an error message.",
+      "description": "Text field of several lines that grows with its text, with a placeholder.",
       "files": [
         {
           "path": "components/textarea.tsx",
           "type": "component"
         }
       ],
-      "dependencies": ["nitro-ui-core@0.7.0"],
-      "registryDependencies": ["text"]
+      "dependencies": ["nitro-ui-core@0.8.0"],
+      "registryDependencies": []
     },
     {
       "name": "app-bar",
@@ -208,7 +212,7 @@
           "type": "component"
         }
       ],
-      "dependencies": ["nitro-ui-core@0.7.0", "nitro-ui-navigation@0.7.0"],
+      "dependencies": ["nitro-ui-core@0.8.0", "nitro-ui-navigation@0.8.0"],
       "registryDependencies": ["title", "icon-button"]
     },
     {
@@ -243,7 +247,7 @@
       "name": "section-header",
       "type": "component",
       "title": "SectionHeader",
-      "description": "Section title with an optional description and a trailing action. Composed of SectionHeaderContent, SectionHeaderTitle, SectionHeaderDescription and SectionHeaderAction.",
+      "description": "Section title with an optional description and a trailing action. Composed of SectionHeaderContent, SectionHeaderTitle, SectionHeaderDescription and SectionHeaderActions.",
       "files": [
         {
           "path": "components/section-header.tsx",
@@ -404,7 +408,7 @@
           "type": "component"
         }
       ],
-      "dependencies": ["nitro-ui-layer@0.7.1"],
+      "dependencies": ["nitro-ui-layer@0.8.0"],
       "registryDependencies": ["bottom-sheet", "menu", "pressable", "text"]
     },
     {
@@ -450,7 +454,7 @@
       "title": "Toast",
       "description": "A short message above the app, that leaves by itself. createToast makes toasts drawn by a component of the app.",
       "files": [{ "path": "components/toast.tsx", "type": "component" }],
-      "dependencies": ["nitro-ui-layer@0.7.1"],
+      "dependencies": ["nitro-ui-layer@0.8.0"],
       "registryDependencies": ["text", "use-messages"]
     },
     {
@@ -459,7 +463,7 @@
       "title": "Snackbar",
       "description": "A short message at the bottom of the screen, with an action on what just happened. createSnackbar makes snackbars drawn by a component of the app.",
       "files": [{ "path": "components/snackbar.tsx", "type": "component" }],
-      "dependencies": ["nitro-ui-layer@0.7.1"],
+      "dependencies": ["nitro-ui-layer@0.8.0"],
       "registryDependencies": ["button", "text", "use-messages"]
     },
     {
@@ -473,7 +477,7 @@
           "type": "component"
         }
       ],
-      "dependencies": ["nitro-ui-layer@0.7.1"],
+      "dependencies": ["nitro-ui-layer@0.8.0"],
       "registryDependencies": ["title", "text"]
     },
     {
@@ -487,7 +491,7 @@
           "type": "component"
         }
       ],
-      "dependencies": ["nitro-ui-layer@0.7.1"],
+      "dependencies": ["nitro-ui-layer@0.8.0"],
       "registryDependencies": ["pressable", "text", "icon", "divider"]
     },
     {
@@ -501,7 +505,7 @@
           "type": "component"
         }
       ],
-      "dependencies": ["nitro-ui-layer@0.7.1"],
+      "dependencies": ["nitro-ui-layer@0.8.0"],
       "registryDependencies": ["menu"]
     },
     {
@@ -515,7 +519,7 @@
           "type": "component"
         }
       ],
-      "dependencies": ["nitro-ui-layer@0.7.1"],
+      "dependencies": ["nitro-ui-layer@0.8.0"],
       "registryDependencies": []
     }
   ]

@@ -5,13 +5,13 @@ import { spacing, useTheme } from '../../../lib/theme/theme';
 import { Chip } from '../../../lib/ui/chip';
 import { Icon } from '../../../lib/ui/icon';
 import { IconButton } from '../../../lib/ui/icon-button';
-import { Input, type InputHandle } from '../../../lib/ui/input';
+import { Input, type InputRef } from '../../../lib/ui/input';
 import { activeFilters } from '../utils/filters';
 import type { SearchFilters } from '../../../types/search';
 
 export interface SearchHeaderProps {
   /** The field's handle: `focus()`, `blur()`. */
-  inputRef?: Ref<InputHandle>;
+  inputRef?: Ref<InputRef>;
   query: string;
   onChangeQuery: (text: string) => void;
   /** The applied filters: one removable chip per active filter (subject, language, years). */
@@ -67,7 +67,7 @@ export function SearchHeader({
         <IconButton
           icon={icons.sliders}
           onPress={onPressFilters}
-          size="big"
+          size="large"
           color={theme.onPrimary}
           background={theme.primary}
         />

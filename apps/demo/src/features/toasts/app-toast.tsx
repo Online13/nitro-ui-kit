@@ -115,7 +115,7 @@ function UploadToast({
       <Text variant="secondary" layout={{ flexShrink: 1 }}>
         {`Sending ${fileName}`}
       </Text>
-      <Button size="small" variant="contained" onPress={onCancel}>
+      <Button size="small" variant="outline" onPress={onCancel}>
         <ButtonText>Cancel</ButtonText>
       </Button>
     </View>

@@ -26,7 +26,7 @@ export type AppBarTitleProps = TitleProps & {
   centered?: boolean;
 };
 
-export type AppBarActionProps = ViewProps;
+export type AppBarActionsProps = ViewProps;
 
 let warnedMissingIcon = false;
 
@@ -104,7 +104,7 @@ export function AppBarTitle({
 }
 
 /** Row of actions. */
-export function AppBarAction({ layout, ...props }: AppBarActionProps) {
+export function AppBarActions({ layout, ...props }: AppBarActionsProps) {
   return (
     <View
       {...props}

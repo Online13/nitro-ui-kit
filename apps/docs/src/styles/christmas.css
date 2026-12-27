@@ -1,0 +1,282 @@
+/*
+ * The Christmas theme of the site, which the reader picks in the theme select in November and December
+ * (src/lib/season.ts). It goes over the light or the dark theme. On the landing page, red takes the
+ * place of the orange, and pine green the place of the black grounds. The docs keep their colors, and
+ * get decorations. Every rule is under `[data-season='christmas']`, and no `--kit-*` color changes.
+ */
+:root {
+  --christmas-red: #c8102e;
+  --christmas-pine: #14432f;
+}
+
+/* Only the landing page changes color: the docs keep theirs. */
+html[data-season='christmas'] #nd-home-layout {
+  --color-site-accent: #b80f2a;
+  --color-fd-ring: #b80f2a;
+}
+
+/* The figures and the editor are dark in both schemes, as in home-light.css. */
+html[data-season='christmas'].dark #nd-home-layout,
+html[data-season='christmas']:not(.dark)
+  #nd-home-layout
+  :is(.home-figure, .home-theme-code) {
+  --color-site-accent: #ff6b6b;
+  --color-fd-ring: #ff6b6b;
+}
+
+html[data-season='christmas']:not(.dark) .home-registry-arrow {
+  stroke: var(--christmas-red);
+}
+
+/* ---------- The hat of the mark (src/components/logo.tsx) ---------- */
+
+.logo-hat {
+  display: none;
+}
+
+html[data-season='christmas'] .logo-hat {
+  display: inline;
+}
+
+/* ---------- The snow of the hero (src/components/christmas-snow.astro) ---------- */
+
+.home-hero-area {
+  position: relative;
+  isolation: isolate;
+}
+
+.christmas-snow {
+  display: none;
+}
+
+html[data-season='christmas'] .christmas-snow {
+  position: absolute;
+  /* From the top of the window, under the header, to the wall. */
+  inset: -4rem 0 auto;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: calc(100% + 4rem);
+  pointer-events: none;
+}
+
+/* The flakes are drawn white: in light, they would not show on the white of the page. */
+html[data-season='christmas']:not(.dark) .christmas-snow {
+  filter: brightness(0.72);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-season='christmas'] .christmas-snow {
+    display: none;
+  }
+}
+
+/* ---------- The wall ---------- */
+
+html[data-season='christmas'] .home-brick[data-ground='dark'] {
+  background: var(--christmas-pine);
+}
+
+html[data-season='christmas'] .home-brick[data-ground='orange'] {
+  background: var(--christmas-red);
+  color: #ffffff;
+}
+
+/* The snow on top of a brick. The drawing repeats, from another place on each brick of three. */
+html[data-season='christmas'] .home-brick::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='16' preserveAspectRatio='none' viewBox='0 0 360 16'%3E%3Cpath fill='%23fff' d='M0 0h360v7c-9 5-19 6-30 3-12-4-20-3-31 1-14 5-27 4-39-1-11-4-21-3-32 0-15 5-27 5-40 0-12-4-23-3-34 2-13 5-25 4-37-1-12-4-22-3-33 1-14 4-26 3-38-2-13-4-26-7-46-3z'/%3E%3C/svg%3E")
+    0 0 / 360px 16px repeat-x;
+  /* On a light brick, the edge of the snow is a shadow. */
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.16));
+  pointer-events: none;
+}
+
+html[data-season='christmas'] .home-brick:nth-child(3n)::before {
+  background-position-x: 130px;
+}
+
+html[data-season='christmas'] .home-brick:nth-child(3n + 1)::before {
+  background-position-x: 245px;
+}
+
+html[data-season='christmas'] .home-brick-name {
+  top: 1.25rem;
+}
+
+/* ---------- The band ---------- */
+
+/* Green in both schemes: it stands out on the white page and on the black one. */
+html[data-season='christmas'] .home-band {
+  --color-fd-background: var(--christmas-pine);
+  --color-fd-foreground: #ffffff;
+  --color-fd-muted-foreground: #c4d6cc;
+  --color-fd-primary: #ffffff;
+  --color-fd-primary-foreground: #0c0c0c;
+  --color-fd-ring: #ffffff;
+  --color-site-accent: #ff9a9a;
+}
+
+html[data-season='christmas'] .home-band .home-action svg {
+  fill: var(--christmas-red);
+}
+
+/* ---------- The drawings (src/components/christmas-decor.tsx) ---------- */
+
+.christmas-decor,
+.christmas-sky {
+  display: none;
+}
+
+html[data-season='christmas'] .christmas-decor {
+  display: block;
+  /* A part can leave the box while it moves: see christmas-play.css. */
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* On the top edge of a figure: Santa sits on it, with his boots in front. */
+html[data-season='christmas'] .home-section .home-figure {
+  position: relative;
+}
+
+html[data-season='christmas'] .home-figure > .christmas-decor {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 100%;
+  z-index: 1;
+}
+
+html[data-season='christmas'] .christmas-decor[data-decor='santa'] {
+  /* The boots are the last quarter of the drawing. */
+  width: 72px;
+  margin-bottom: -19.2px;
+}
+
+@media (min-width: 1024px) {
+  html[data-season='christmas'] .christmas-decor[data-decor='santa'] {
+    width: 96px;
+    margin-bottom: -25.6px;
+  }
+}
+
+html[data-season='christmas'] .home-figure > [data-decor='gifts'] {
+  width: 104px;
+}
+
+html[data-season='christmas'] .christmas-decor[data-decor='snowman'] {
+  width: 76px;
+}
+
+/* The sleigh crosses the page over the band, from one side to the other. */
+html[data-season='christmas'] .home-band {
+  position: relative;
+}
+
+html[data-season='christmas'] .christmas-sky {
+  position: absolute;
+  inset: auto 0 100%;
+  display: block;
+  overflow: hidden;
+  /* Room for the jump of the reindeer. */
+  padding-top: 2rem;
+  pointer-events: none;
+}
+
+html[data-season='christmas'] .christmas-sky > .christmas-decor {
+  width: 300px;
+  margin-block: 0.5rem;
+  margin-inline-start: 62%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-season='christmas'] .christmas-sky > .christmas-decor {
+    margin-inline-start: 0;
+    animation: christmas-sleigh 24s linear infinite;
+  }
+}
+
+@keyframes christmas-sleigh {
+  from {
+    transform: translateX(-300px);
+  }
+  25% {
+    transform: translateX(calc(25vw - 225px)) translateY(-5px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateX(calc(50vw - 150px));
+  }
+  75% {
+    transform: translateX(calc(75vw - 75px)) translateY(-5px) rotate(-1.5deg);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+/* The trees stand on the line of the footer. */
+html[data-season='christmas'] .christmas-decor[data-decor='trees'] {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 100%;
+  width: 130px;
+}
+
+/* ---------- The string of lights ---------- */
+
+/*
+ * Under the header of the docs, and under the bar of the editor of the Theming section. This one is
+ * there from the first paint. The one of christmas-lights.tsx, whose bulbs move, takes its place.
+ */
+html[data-season='christmas']
+  :is(#nd-subnav, .home-theme-code .home-window-bar):not(
+    :has(.christmas-lights)
+  )::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='20'%3E%3Cpath d='M0 0q40 14 80 0q40 14 80 0' fill='none' stroke='%23808080' stroke-width='1.2'/%3E%3Cg stroke='%23606060' stroke-width='.5'%3E%3Cellipse cx='16' cy='9' rx='3' ry='4.2' fill='%23c8102e'/%3E%3Cellipse cx='40' cy='12' rx='3' ry='4.2' fill='%23f2b632'/%3E%3Cellipse cx='64' cy='9' rx='3' ry='4.2' fill='%231f9a5d'/%3E%3Cellipse cx='96' cy='9' rx='3' ry='4.2' fill='%23f2b632'/%3E%3Cellipse cx='120' cy='12' rx='3' ry='4.2' fill='%23c8102e'/%3E%3Cellipse cx='144' cy='9' rx='3' ry='4.2' fill='%231f9a5d'/%3E%3C/g%3E%3C/svg%3E")
+    0 0 / 160px 20px repeat-x;
+  pointer-events: none;
+}
+
+html[data-season='christmas'] .home-theme-code .home-window-bar {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- The docs ---------- */
+
+/* The decorations in characters of global.css: a tree for the mark, and balls on the rules. */
+@media (min-width: 768px) {
+  html[data-season='christmas'] #nd-page > h1::before {
+    content: '   *   ' / '';
+    top: -0.6em;
+  }
+
+  html[data-season='christmas'] #nd-page > h1::after {
+    content: '  /o\\  \A /_*_\\ \A/__o__\\\A  [_]  ' / '';
+    top: 0.55em;
+  }
+}
+
+html[data-season='christmas'] #nd-sidebar p::after {
+  content: ' --o--*--o--*--o--*--o--*--o--*--o--*--o--*--o--*--o--*--o--*--o--' /
+    '';
+}
+
+html[data-season='christmas'] .docs-rule::after {
+  content: '--o--*--o--*--o--*--o--*--o--*--o--*--o--*--o--*--o--*--o--*--o--*--o--*--o--*--o--*--o--*--o--*--o--*--o--*--o--*--o--*--o--*--o--*--o--*--o--*--o--*--o--*--' /
+    '';
+}
+
+/* Gifts, at the end of a page. */
+html[data-season='christmas'] #nd-page > .christmas-decor {
+  width: 104px;
+  margin-inline: auto;
+}

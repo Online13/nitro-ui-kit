@@ -27,11 +27,12 @@ File paths in `registry.json` are relative to the folder of `registry.json`.
 }
 ```
 
-| Field      | Required | Value                                                                                               |
-| ---------- | -------- | --------------------------------------------------------------------------------------------------- |
-| `name`     | yes      | The name of the registry. `add` proposes it, in kebab-case, as the name of your registry in an app. |
-| `homepage` | no       | The URL of its site.                                                                                |
-| `items`    | yes      | The items. See [Item](#item).                                                                       |
+| Field              | Required | Value                                                                                               |
+| ------------------ | -------- | --------------------------------------------------------------------------------------------------- |
+| `name`             | yes      | The name of the registry. `add` proposes it, in kebab-case, as the name of your registry in an app. |
+| `homepage`         | no       | The URL of its site.                                                                                |
+| `peerDependencies` | no       | The versions all the items need. See [`peerDependencies`](#peerdependencies).                       |
+| `items`            | yes      | The items. See [Item](#item).                                                                       |
 
 ## Item
 
@@ -55,6 +56,7 @@ File paths in `registry.json` are relative to the folder of `registry.json`.
 | `description`          | yes      | A one-line summary. Not empty.                                                                             |
 | `files`                | yes      | At least one file: `path` and `type`. See [Files](#files).                                                 |
 | `dependencies`         | no       | npm packages the item needs. See [`dependencies`](#dependencies).                                          |
+| `peerDependencies`     | no       | npm packages the app must have, with the versions that work. See [`peerDependencies`](#peerdependencies).  |
 | `registryDependencies` | no       | Items this item is built on, copied with it. See [`registryDependencies`](#registrydependencies).          |
 
 Two items can't have the same name.
@@ -97,7 +99,7 @@ When `add` copies several items, two files that go to the same path in the app s
 The npm packages the item needs. `add` installs the ones the app's `package.json` doesn't list yet. See [npm dependencies](/docs/cli#npm-dependencies).
 
 ```json
-"dependencies": ["nitro-ui-navigation@0.7.0"]
+"dependencies": ["nitro-ui-navigation@0.8.0"]
 ```
 
 An entry is a package name with an optional version after `@`:
@@ -105,13 +107,35 @@ An entry is a package name with an optional version after `@`:
 | Form          | Example                     |
 | ------------- | --------------------------- |
 | No version    | `nitro-ui-navigation`       |
-| Exact version | `nitro-ui-navigation@0.7.0` |
+| Exact version | `nitro-ui-navigation@0.8.0` |
 | `^` range     | `some-package@^1.2.0`       |
 | `~` range     | `some-package@~1.2`         |
 | `x` range     | `some-package@1.x`          |
 | Tag           | `some-package@latest`       |
 
 Scoped packages work: `@scope/package@1.0.0`. Comparison ranges (`>=1.0.0`), `||`, aliases and URLs are rejected.
+
+## `peerDependencies`
+
+The npm packages the app must already have, each with the range of versions the item works with. `add` never installs them: it stops when the app has another version. See [Versions of the app](/docs/cli#versions-of-the-app).
+
+```json
+"peerDependencies": { "nitro-ui-renderer": "0.8.x" }
+```
+
+A range is any [semver range](https://github.com/npm/node-semver#ranges): `0.8.x`, `^1.2.0`, `>=19`.
+
+When all your items need the same versions, write them once, in the index. The build copies them into each item:
+
+```json title="registry.json"
+{
+  "name": "my-registry",
+  "peerDependencies": { "nitro-ui-renderer": "0.8.x" },
+  "items": []
+}
+```
+
+An item can have its own `peerDependencies` too. For the same package, the range of the item is used.
 
 ## `registryDependencies`
 

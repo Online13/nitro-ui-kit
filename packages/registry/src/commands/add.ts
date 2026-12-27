@@ -1,5 +1,6 @@
 import { intro, log, outro, spinner } from '@clack/prompts';
 import type { CommandContext } from '../cli.ts';
+import { checkPeerDependencies, keptVersions } from '../compatibility.ts';
 import {
   CONFIG_FILE,
   readConfig,
@@ -40,7 +41,8 @@ export async function add(context: CommandContext): Promise<void> {
  * Adds items to the app: resolves them and their dependencies, names the
  * registries the config does not know yet, writes their files with relative
  * imports, then installs their npm dependencies. Used by `add`, and by `init` for
- * the theme.
+ * the theme. Stops before it writes anything when the app has a version of a
+ * package that the items do not support.
  *
  * With `keepExisting`, the named items are written like dependency items: a file
  * that already exists is kept as it is, also with `--yes`. `keepExisting` is the
@@ -79,6 +81,8 @@ export async function addItems(
       .join(', ')}`,
   );
 
+  checkPeerDependencies(fetched, cwd);
+
   const named = await nameRegistries(fetched, config, {
     yes,
     prompter,
@@ -112,11 +116,13 @@ export async function addItems(
   const planned = planFiles(resolved, config.folders);
   if (dryRun) {
     logDryRun(decideFiles(planned, cwd), { diff: Boolean(diff) });
+    logKeptVersions(resolved, cwd);
     logPlannedInstall(resolved, cwd);
     return;
   }
   const result = await writeFiles(planned, { cwd, yes, prompter });
   logWriteResult(result, keepExisting ?? 'added as dependencies');
+  logKeptVersions(resolved, cwd);
   await installDependencies(resolved, cwd);
 }
 
@@ -189,6 +195,16 @@ function plannedInstall(resolved: ResolvedItem[], cwd: string) {
     command,
     shown: [command.command, ...command.args].join(' '),
   };
+}
+
+function logKeptVersions(resolved: ResolvedItem[], cwd: string) {
+  const versions = keptVersions(resolved, cwd);
+  if (versions.length === 0) return;
+  log.warn(
+    `The app has another version of these packages, add keeps it:\n${versions
+      .map((line) => `  ${line}`)
+      .join('\n')}`,
+  );
 }
 
 function logPlannedInstall(resolved: ResolvedItem[], cwd: string) {

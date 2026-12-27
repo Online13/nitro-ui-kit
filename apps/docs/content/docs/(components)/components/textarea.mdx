@@ -1,6 +1,6 @@
 ---
 title: Textarea
-description: Text field of several lines that grows with its text, with a placeholder and an error message. No label.
+description: Text field of several lines that grows with its text, with a placeholder. No label.
 ---
 
 <PhonePreview frame="none">
@@ -34,8 +34,6 @@ description: Text field of several lines that grows with its text, with a placeh
 ```npm
 npx nitro-ui-kit add textarea
 ```
-
-Also copies: `text`, `base-text`.
 
 ## Usage
 
@@ -75,7 +73,7 @@ A line is about 20 points high: NitroUI `TextInput` has no font prop, so the fie
 
 The field has `spacing.md` of padding on every side, inside the native field: the text scrolls under it. The text and placeholder colors are the platform defaults.
 
-`variant`, `error` and `invalid` work as in `Input`. A non-empty `error` shows the message under the field and gives the field a `destructive` border. `invalid` gives the field the `destructive` border alone, with no message: for a field whose message is written elsewhere, as in a [Field](/docs/components/field).
+`variant` and `invalid` work as in `Input`. `invalid` gives the field a `destructive` border. The message goes under it, in the `FieldError` of a [Field](/docs/components/field).
 
 | `variant` | Fill      | Border without an error       |
 | --------- | --------- | ----------------------------- |
@@ -84,10 +82,10 @@ The field has `spacing.md` of padding on every side, inside the native field: th
 
 The corners are those of an `Input`: `radius.control(48)`, with the `continuous` curve, 12 in the kit theme. The field has no focused look: NitroUI `TextInput` has no focus event.
 
-`ref` gives a `TextareaHandle`, with `focus()` and `blur()`, the same handle as the `InputHandle` of `Input`.
+`ref` gives a `TextareaRef`, with `focus()` and `blur()`, the same type as the `InputRef` of `Input`.
 
 ```tsx
-const note = useRef<TextareaHandle>(null);
+const note = useRef<TextareaRef>(null);
 
 <Textarea ref={note} value={text} onChangeText={setText} />
 <Button onPress={() => note.current?.focus()}>
@@ -165,7 +163,7 @@ export function NoteField() {
 
 ### Message with an error
 
-The screen checks the text and passes the message to `error`: it shows under the field, and the border turns `destructive`.
+The screen checks the text. While it is too short, `invalid` turns the border `destructive`, and a `FieldError` shows the message under the field.
 
 <PhonePreview>
   <div className="kit-app-bar">
@@ -179,11 +177,13 @@ The screen checks the text and passes the message to `error`: it shows under the
     <span className="kit-app-bar-title kit-type-heading">Report a problem</span>
   </div>
   <div className="kit-body" data-gap="lg">
-    <div className="kit-input kit-textarea" data-error>
-      <div className="kit-input-field">
-        <p>The cover is wrong.</p>
+    <div className="kit-field">
+      <div className="kit-input kit-textarea" data-error>
+        <div className="kit-input-field">
+          <p>The cover is wrong.</p>
+        </div>
       </div>
-      <span className="kit-input-error kit-type-caption">
+      <span className="kit-field-error kit-type-caption">
         Write at least 30 characters.
       </span>
     </div>
@@ -199,12 +199,15 @@ export function ReportForm({ onSend }: { onSend: (text: string) => void }) {
   const tooShort = text.length > 0 && text.length < 30;
   return (
     <View layout={{ gap: spacing.lg }}>
-      <Textarea
-        value={text}
-        onChangeText={setText}
-        placeholder="What is wrong?"
-        error={tooShort ? 'Write at least 30 characters.' : undefined}
-      />
+      <Field>
+        <Textarea
+          value={text}
+          onChangeText={setText}
+          placeholder="What is wrong?"
+          invalid={tooShort}
+        />
+        {tooShort && <FieldError>Write at least 30 characters.</FieldError>}
+      </Field>
       <Button disabled={text.length < 30} onPress={() => onSend(text)}>
         <ButtonText>Send</ButtonText>
       </Button>
@@ -243,17 +246,18 @@ With `minRows` and `maxRows` set to the same value, the field keeps its height a
 
 ## Props
 
-| Prop           | Type                     | Default    | Description                                                                                                              |
-| -------------- | ------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `value`        | `string`                 | Required   | The text. The field shows it.                                                                                            |
-| `onChangeText` | `(text: string) => void` | Required   | Called with the new text on each edit.                                                                                   |
-| `placeholder`  | `string`                 | None       | Shown while the field is empty.                                                                                          |
-| `error`        | `string`                 | None       | Shown under the field, and switches the field to its error look. An empty string shows nothing.                          |
-| `invalid`      | `boolean`                | `false`    | The error look with no message.                                                                                          |
-| `variant`      | `'filled' \| 'outline'`  | `'filled'` | The look of the field. See the table above.                                                                              |
-| `minRows`      | `number`                 | `3`        | Lines the field shows when it is empty or short.                                                                         |
-| `maxRows`      | `number`                 | None       | Lines after which the field stops growing and its text scrolls. Below `minRows`, it is `minRows`. None: no limit.        |
-| `ref`          | `Ref<TextareaHandle>`    | None       | `focus()` gives the focus to the field and opens the keyboard. `blur()` takes it away. The same handle as `InputHandle`. |
+| Prop           | Type                     | Default    | Description                                                                                                                                       |
+| -------------- | ------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`        | `string`                 | Required   | The text. The field shows it.                                                                                                                     |
+| `onChangeText` | `(text: string) => void` | Required   | Called with the new text on each edit.                                                                                                            |
+| `placeholder`  | `string`                 | None       | Shown while the field is empty.                                                                                                                   |
+| `invalid`      | `boolean`                | `false`    | The error look. The message goes in a `FieldError`.                                                                                               |
+| `variant`      | `'filled' \| 'outline'`  | `'filled'` | The look of the field. See the table above.                                                                                                       |
+| `minRows`      | `number`                 | `3`        | Lines the field shows when it is empty or short.                                                                                                  |
+| `maxRows`      | `number`                 | None       | Lines after which the field stops growing and its text scrolls. Below `minRows`, it is `minRows`. None: no limit.                                 |
+| `disabled`     | `boolean`                | `false`    | Dims the field to `opacity.disabled`. It does not edit, and its text does not scroll.                                                             |
+| `layout`       | `ViewProps['layout']`    | None       | Merged into the layout of the field.                                                                                                              |
+| `ref`          | `Ref<TextareaRef>`       | None       | `focus()` gives the focus to the field and opens the keyboard, except when it is `disabled`. `blur()` takes it away. The same type as `InputRef`. |
 
 ## Related
 
