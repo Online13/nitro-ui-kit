@@ -250,6 +250,16 @@ export function ButtonScreen() {
             <ButtonText>Full width</ButtonText>
           </Button>
         </Preview>
+        <Control label="A long label stays on one line, and is cut">
+          <Preview align="start" result={stretch.result}>
+            <Button
+              layout={{ width: 200 }}
+              onPress={stretch.press('Long label')}
+            >
+              <ButtonText>Add this book to my favorites</ButtonText>
+            </Button>
+          </Preview>
+        </Control>
       </Section>
     </DemoScreen>
   );

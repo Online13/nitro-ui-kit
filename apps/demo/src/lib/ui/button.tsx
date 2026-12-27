@@ -152,7 +152,7 @@ export function Button({
 }
 
 /**
- * Label of a Button: `bodyStrong` size, semibold, in the content color.
+ * Label of a Button: `bodyStrong` size, semibold, in the content color. On one line by default.
  * Built on NitroUI `Text`, because the kit `Text` colors are theme names that cannot express
  * every content color (`onSecondary`, `onDestructive`, `secondary`, `destructive`).
  */
@@ -161,6 +161,7 @@ export function ButtonText(props: ButtonTextProps) {
   const style = typography.bodyStrong;
   return (
     <NativeText
+      numberOfLines={1}
       {...props}
       fontSize={style.fontSize}
       lineHeight={style.lineHeight}

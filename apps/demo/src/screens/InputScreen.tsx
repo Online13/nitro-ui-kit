@@ -25,11 +25,14 @@ export function InputScreen() {
   const [flags, setFlags] = useState({
     leading: false,
     invalid: false,
+    disabled: false,
   });
   const [value, setValue] = useState('');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('not an email');
   const [focused, setFocused] = useState('');
+  const [locked, setLocked] = useState(false);
+  const [zip, setZip] = useState('');
   const field = useRef<InputRef>(null);
   const open = usePressLog();
   const focus = usePressLog();
@@ -58,7 +61,7 @@ export function InputScreen() {
                 onChange={setVariant}
               />
             </Control>
-            <Control label="leading: an Icon before the text. invalid: the error look.">
+            <Control label="leading: an Icon before the text. invalid: the error look. disabled: dimmed, does not edit.">
               <FlagChips flags={flags} onChange={setFlags} />
             </Control>
           </>
@@ -71,6 +74,7 @@ export function InputScreen() {
           onChangeText={setValue}
           leading={flags.leading ? search : undefined}
           invalid={flags.invalid}
+          disabled={flags.disabled}
         />
       </Playground>
 
@@ -116,16 +120,39 @@ export function InputScreen() {
             value="Treasure Island"
             onPress={open.press('Field with a value')}
           />
+          <Input
+            value="disabled"
+            onPress={open.press('Disabled field')}
+            disabled
+          />
         </Preview>
       </Section>
 
-      <Section title="Focus" description="ref: focus() and blur().">
+      <Section
+        title="Layout"
+        description="layout: merged into the layout of the field row, here width: 160."
+      >
+        <Preview align="start">
+          <Input
+            placeholder="Zip code"
+            value={zip}
+            onChangeText={setZip}
+            layout={{ width: 160 }}
+          />
+        </Preview>
+      </Section>
+
+      <Section
+        title="Focus"
+        description="ref: focus() and blur(). On a disabled field, focus() does nothing. A field that becomes disabled loses the focus."
+      >
         <Preview result={`${focus.result} Value: "${focused}"`}>
           <Input
             ref={field}
             placeholder="Focused from the buttons"
             value={focused}
             onChangeText={setFocused}
+            disabled={locked}
           />
           <Row>
             <Button
@@ -147,6 +174,13 @@ export function InputScreen() {
               }}
             >
               <ButtonText>blur()</ButtonText>
+            </Button>
+            <Button
+              variant="outline"
+              size="small"
+              onPress={() => setLocked((current) => !current)}
+            >
+              <ButtonText>{locked ? 'Enable' : 'Disable'}</ButtonText>
             </Button>
           </Row>
         </Preview>

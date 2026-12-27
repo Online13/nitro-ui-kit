@@ -1,5 +1,5 @@
 import { View, type ViewProps } from 'nitro-ui-renderer';
-import { radius, sizes, spacing, useTheme } from '../theme/theme';
+import { opacity, radius, sizes, spacing, useTheme } from '../theme/theme';
 import { Pressable } from './pressable';
 import { Text } from './text';
 
@@ -14,6 +14,8 @@ export interface SegmentedControlProps<T extends string> {
   /** Value of the selected segment. */
   value: T;
   onChange: (value: T) => void;
+  /** Dimmed, and takes no press. Default: false. */
+  disabled?: boolean;
   /** Merged into the track layout. */
   layout?: ViewProps['layout'];
 }
@@ -33,6 +35,7 @@ export function SegmentedControl<T extends string>({
   options,
   value,
   onChange,
+  disabled = false,
   layout,
 }: SegmentedControlProps<T>) {
   const theme = useTheme();
@@ -43,6 +46,7 @@ export function SegmentedControl<T extends string>({
         background: theme.muted,
         cornerRadius: radius.control(trackHeight),
         cornerCurve: 'continuous',
+        opacity: disabled ? opacity.disabled : 1,
       }}
     >
       {options.map((option) => {
@@ -52,7 +56,7 @@ export function SegmentedControl<T extends string>({
             key={option.value}
             // The selected segment has no onPress: pressing it again does nothing.
             onPress={selected ? undefined : () => onChange(option.value)}
-            disabled={selected}
+            disabled={disabled || selected}
             layout={{
               // flex: 1 gives every segment the same width, whatever its label.
               flex: 1,

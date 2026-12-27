@@ -291,11 +291,12 @@ The props of NitroUI `View`. It adds none. Its `layout` is merged over the row o
 
 ### TabsTrigger
 
-| Prop       | Type      | Default | Description                                                                     |
-| ---------- | --------- | ------- | ------------------------------------------------------------------------------- |
-| `value`    | `string`  | None    | The value this tab selects. The `TabsContent` with the same value is its panel. |
-| `children` | `string`  | None    | The label, on one line.                                                         |
-| `disabled` | `boolean` | `false` | Dims the tab to `opacity.disabled`, and it takes no press.                      |
+| Prop       | Type                  | Default | Description                                                                                                          |
+| ---------- | --------------------- | ------- | -------------------------------------------------------------------------------------------------------------------- |
+| `value`    | `string`              | None    | The value this tab selects. The `TabsContent` with the same value is its panel.                                      |
+| `children` | `string`              | None    | The label, on one line.                                                                                              |
+| `disabled` | `boolean`             | `false` | Dims the tab to `opacity.disabled`, and it takes no press.                                                           |
+| `layout`   | `ViewProps['layout']` | None    | Merged into the layout of the tab. Keep its width: the line under the selected tab counts on tabs of the same width. |
 
 ### TabsContent
 

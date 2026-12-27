@@ -445,6 +445,8 @@ function Subjects({
 | `removeIcon` | `IconSource`            | `xmark` SF Symbol on iOS | The close icon. On Android there is no default: without it, the chip shows no close icon.                                       |
 | `variant`    | `'outline' \| 'filled'` | `'outline'`              | Look when not selected. `outline`: no background. `filled`: `surface` background.                                               |
 | `size`       | `'medium' \| 'large'`   | `'medium'`               | `medium`: 40 points high. `large`: 48 points high.                                                                              |
+| `disabled`   | `boolean`               | `false`                  | Dims the chip to `opacity.disabled`. The label and the close icon take no press.                                                |
+| `layout`     | `ViewProps['layout']`   | None                     | Merged into the layout of the chip.                                                                                             |
 
 The types of `variant` and `size` are exported as `ChipVariant` and `ChipSize`.
 

@@ -26,6 +26,7 @@ export function ChipScreen() {
     selected: false,
     onPress: true,
     onRemove: false,
+    disabled: false,
   });
   const playground = usePressLog();
   const [chosen, setChosen] = useState<readonly string[]>(['Poetry']);
@@ -65,7 +66,7 @@ export function ChipScreen() {
                 onChange={setSize}
               />
             </Control>
-            <Control label="selected, and the two press areas: onRemove adds the close icon">
+            <Control label="selected, the two press areas (onRemove adds the close icon), and disabled">
               <FlagChips flags={flags} onChange={setFlags} />
             </Control>
           </>
@@ -76,6 +77,7 @@ export function ChipScreen() {
           variant={variant}
           size={size}
           selected={flags.selected}
+          disabled={flags.disabled}
           onPress={flags.onPress ? playground.press('Label') : undefined}
           removeIcon={icons.close}
           onRemove={flags.onRemove ? playground.press('Close icon') : undefined}
@@ -84,7 +86,7 @@ export function ChipScreen() {
 
       <Section
         title="States"
-        description="Both variants, then selected. Without onPress, they take no press."
+        description="Both variants, then selected, then disabled. Without onPress, they take no press."
       >
         <Preview>
           <Row>
@@ -94,6 +96,10 @@ export function ChipScreen() {
           <Row>
             <Chip label="outline selected" selected />
             <Chip label="filled selected" variant="filled" selected />
+          </Row>
+          <Row>
+            <Chip label="disabled" disabled />
+            <Chip label="disabled selected" selected disabled />
           </Row>
         </Preview>
       </Section>
@@ -148,6 +154,15 @@ export function ChipScreen() {
               <ButtonText>Put them back</ButtonText>
             </Button>
           )}
+        </Preview>
+      </Section>
+
+      <Section
+        title="Layout"
+        description="layout: merged into the layout of the chip, here alignSelf: 'flex-end'."
+      >
+        <Preview>
+          <Chip label="At the end" layout={{ alignSelf: 'flex-end' }} />
         </Preview>
       </Section>
     </DemoScreen>

@@ -517,9 +517,11 @@ export function SearchForm({
 | `invalid`      | `boolean`                | `false`                    | Gives the field its `destructive` border. The message goes in a `FieldError`.                   |
 | `leading`      | `ReactNode`              | None                       | Content before the text, in the field row: an `Icon`, a `Text`.                                 |
 | `variant`      | `'filled' \| 'outline'`  | `'filled'`                 | `filled`: `muted` fill and border. `outline`: `surface` fill, `border` border.                  |
+| `disabled`     | `boolean`                | `false`                    | Dims the field to `opacity.disabled`. It does not edit, and takes no press.                     |
+| `layout`       | `ViewProps['layout']`    | None                       | Merged into the layout of the field row.                                                        |
 | `ref`          | `Ref<InputRef>`          | None                       | Gives `blur()` and `focus()`.                                                                   |
 
-`InputRef` is `{ blur: () => void; focus: () => void }`. `blur()` removes the focus from the field. `focus()` gives the focus to the field and opens the keyboard. Both do nothing on a press-only field.
+`InputRef` is `{ blur: () => void; focus: () => void }`. `blur()` removes the focus from the field. `focus()` gives the focus to the field and opens the keyboard. Both do nothing on a press-only field, and `focus()` does nothing on a disabled one. A field that becomes `disabled` loses the focus.
 
 ## Related
 

@@ -176,6 +176,7 @@ function RenameForm({
 
 /** The Menu screen: the parts, a menu that scrolls, the placement, and the dialogs an item opens. */
 export function MenuScreen() {
+  const theme = useTheme();
   const navigation = useNavigation();
   const [flags, setFlags] = useState({
     MenuItemIcon: true,
@@ -398,6 +399,34 @@ export function MenuScreen() {
                 <MenuItem onPress={edges.press('Trailing icon')}>
                   <MenuItemText>Icon at the end</MenuItemText>
                   <MenuItemIcon source={icons.chevronForward} />
+                </MenuItem>
+              </MenuContent>
+            </Menu>
+          </Preview>
+        </Control>
+        <Control label="MenuItem with a style: background, then opacity on a disabled one. Pressed and disabled still show.">
+          <Preview align="center" result={edges.result}>
+            <Menu>
+              <MenuTrigger>
+                {(open) => (
+                  <Button variant="outline" onPress={open}>
+                    <ButtonText>Styled items</ButtonText>
+                  </Button>
+                )}
+              </MenuTrigger>
+              <MenuContent>
+                <MenuItem
+                  style={{ background: theme.background }}
+                  onPress={edges.press('Styled item')}
+                >
+                  <MenuItemText>With a background</MenuItemText>
+                </MenuItem>
+                <MenuItem
+                  disabled
+                  style={{ opacity: 1 }}
+                  onPress={edges.press('Disabled item')}
+                >
+                  <MenuItemText>Disabled</MenuItemText>
                 </MenuItem>
               </MenuContent>
             </Menu>

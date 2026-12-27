@@ -1,5 +1,13 @@
 import { Platform } from 'nitro-ui-core';
-import { radius, sizes, spacing, typography, useTheme } from '../theme/theme';
+import type { ViewProps } from 'nitro-ui-renderer';
+import {
+  opacity,
+  radius,
+  sizes,
+  spacing,
+  typography,
+  useTheme,
+} from '../theme/theme';
 import type { IconSource } from '../theme/types';
 import { Icon } from './icon';
 import { Pressable } from './pressable';
@@ -28,6 +36,10 @@ export interface ChipProps {
   variant?: ChipVariant;
   /** 'medium': 40 pt high. 'large': 48 pt high. Default: 'medium'. */
   size?: ChipSize;
+  /** Dimmed, and takes no press, on the label and on the close icon. Default: false. */
+  disabled?: boolean;
+  /** Merged into the layout of the chip. */
+  layout?: ViewProps['layout'];
 }
 
 /** Vertical padding of each size. The chip height is the label line, this padding and the border. */
@@ -56,6 +68,8 @@ export function Chip({
   removeIcon,
   variant = 'outline',
   size = 'medium',
+  disabled = false,
+  layout,
 }: ChipProps) {
   const theme = useTheme();
   const height =
@@ -84,9 +98,9 @@ export function Chip({
   return (
     <Pressable
       onPress={onPress}
-      disabled={onPress === undefined}
-      layout={
-        icon !== undefined
+      disabled={disabled || onPress === undefined}
+      layout={{
+        ...(icon !== undefined
           ? {
               flexDirection: 'row',
               alignItems: 'center',
@@ -98,8 +112,9 @@ export function Chip({
               paddingHorizontal: spacing.lg,
               paddingVertical: paddingVertical[size],
               borderWidth: sizes.hairline,
-            }
-      }
+            }),
+        ...layout,
+      }}
       style={{
         background: selected
           ? theme.text
@@ -109,6 +124,7 @@ export function Chip({
         borderColor: selected ? theme.text : theme.border,
         cornerRadius: radius.control(height),
         cornerCurve: 'continuous',
+        opacity: disabled ? opacity.disabled : 1,
       }}
     >
       <Text variant="strong" color={selected ? 'inverse' : 'primary'}>
@@ -117,6 +133,7 @@ export function Chip({
       {icon !== undefined && (
         <Pressable
           onPress={onRemove}
+          disabled={disabled}
           layout={{
             width: innerHeight,
             height: innerHeight,

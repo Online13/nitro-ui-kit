@@ -115,6 +115,15 @@ export function SpinnerScreen() {
           </Button>
         </Preview>
       </Section>
+
+      <Section
+        title="Layout"
+        description="layout: merged into the layout of the ring, here alignSelf: 'flex-end'."
+      >
+        <Preview>
+          <Spinner layout={{ alignSelf: 'flex-end' }} />
+        </Preview>
+      </Section>
     </DemoScreen>
   );
 }

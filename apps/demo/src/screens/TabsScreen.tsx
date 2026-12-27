@@ -224,6 +224,18 @@ export function TabsScreen() {
             </Tabs>
           </Preview>
         </Control>
+        <Control label="layout of a TabsTrigger, here height: 60 on the first one">
+          <Preview>
+            <Tabs value={long} onChange={setLong}>
+              <TabsList layout={{ alignItems: 'flex-end' }}>
+                <TabsTrigger value="short" layout={{ height: 60 }}>
+                  Short
+                </TabsTrigger>
+                <TabsTrigger value="end">End</TabsTrigger>
+              </TabsList>
+            </Tabs>
+          </Preview>
+        </Control>
       </Section>
     </DemoScreen>
   );
