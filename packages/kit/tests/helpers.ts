@@ -66,9 +66,10 @@ export function setSize(
 
 /**
  * Presses an element at `x`, in the view the recognizer asks the location in. Like `drag`, it goes to
- * the nearest view that takes it, and does nothing when no view does.
+ * the nearest view that takes it, and does nothing when no view does. With 0 `touches`, it is a
+ * screen reader that activates the view.
  */
-export async function tapAt(element: Element, x: number) {
+export async function tapAt(element: Element, x: number, touches = 1) {
   for (
     let target: Element | null = element;
     target !== null;
@@ -81,7 +82,10 @@ export async function tapAt(element: Element, x: number) {
     );
     if (tap === undefined) continue;
     const view = target.refValue as ViewRef;
-    tap.location = () => ({ x, y: 0 });
+    Object.assign(tap, {
+      numberOfTouches: touches,
+      location: () => ({ x, y: 0 }),
+    });
     await act(() => tap.onTap?.(tap, view));
     return;
   }

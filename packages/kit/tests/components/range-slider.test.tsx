@@ -514,6 +514,15 @@ test('a press that does not change the values calls nothing', async () => {
   expect(onChangeEnd).not.toHaveBeenCalled();
 });
 
+test('a screen reader that activates the RangeSlider does not change the values', async () => {
+  const onChange = mock();
+  await renderRangeSlider({ value: [20, 75], max: 100, onChange });
+
+  await tapAt(screen.root!, 50, 0);
+
+  expect(onChange).not.toHaveBeenCalled();
+});
+
 test('a disabled RangeSlider takes no press', async () => {
   const onChange = mock();
   const value: [number, number] = [25, 75];

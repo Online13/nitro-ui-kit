@@ -633,6 +633,8 @@ function createTapRecognizer(
 ): TapGestureRecognizer {
   const tap = new TapGestureRecognizer();
   tap.onTap = (recognizer) => {
+    // On Android, TalkBack activates the view with no finger, and the location is its center.
+    if (recognizer.numberOfTouches === 0) return;
     const { value, onChange, onChangeEnd, min, max, step } = handlers.current;
     const width = rail.current?.getFrame().width ?? 0;
     if (rail.current === null || width <= 0) return;

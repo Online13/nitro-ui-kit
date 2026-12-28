@@ -399,6 +399,15 @@ test('a press that does not change the value calls nothing', async () => {
   expect(onChangeEnd).not.toHaveBeenCalled();
 });
 
+test('a screen reader that activates the Slider does not change the value', async () => {
+  const onChange = mock();
+  await renderSlider({ value: 25, max: 100, onChange });
+
+  await tapAt(screen.root!, 50, 0);
+
+  expect(onChange).not.toHaveBeenCalled();
+});
+
 test('a disabled Slider takes no press', async () => {
   const onChange = mock();
   await renderSlider({ value: 25, max: 100, disabled: true, onChange });
