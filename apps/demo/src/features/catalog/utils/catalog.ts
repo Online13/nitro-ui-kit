@@ -112,6 +112,11 @@ export const catalog: readonly CatalogSection[] = [
         title: 'Slider',
         description: 'Number in a range, by dragging a thumb',
       },
+      {
+        route: routes.RANGE_SLIDER,
+        title: 'RangeSlider',
+        description: 'Low and high value, by dragging two thumbs',
+      },
     ],
   },
   {

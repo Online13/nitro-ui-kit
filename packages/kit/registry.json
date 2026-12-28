@@ -398,6 +398,20 @@
       "registryDependencies": ["text"]
     },
     {
+      "name": "range-slider",
+      "type": "component",
+      "title": "RangeSlider",
+      "description": "Picks a low and a high value by dragging two thumbs along a rail. Composed of RangeSliderTrack, RangeSliderRange, RangeSliderSteps and RangeSliderThumb.",
+      "files": [
+        {
+          "path": "components/range-slider.tsx",
+          "type": "component"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": ["text"]
+    },
+    {
       "name": "select",
       "type": "component",
       "title": "Select",
