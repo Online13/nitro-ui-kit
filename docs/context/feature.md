@@ -19,7 +19,7 @@
 | Component    | Built on                                        | Purpose                                                     |
 | ------------ | ----------------------------------------------- | ----------------------------------------------------------- |
 | `Pressable`  | `View` + press gesture recognizers + animations | Base for anything tappable: press feedback, disabled state. |
-| `BaseText`   | `Text`                                          | Typography base: font size, line height, weight, color.     |
+| `BaseText`   | `Text`                                          | Typography base: font, size, line height, weight, color.    |
 | `Title`      | `BaseText`                                      | Headings.                                                   |
 | `Text`       | `BaseText`                                      | Body text.                                                  |
 | `Icon`       | `Image`                                         | Icon from an image, or an SF Symbol on iOS.                 |

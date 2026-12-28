@@ -23,11 +23,11 @@ export type BaseTextProps = DistributiveOmit<
   NativeTextProps,
   'color' | 'fontSize' | 'fontWeight' | 'lineHeight' | 'font'
 > & {
-  /** Typography variant: sets `fontSize`, `lineHeight` and `fontWeight`. */
+  /** Typography variant: sets `font`, `fontSize`, `lineHeight` and `fontWeight`. */
   token: TypographyVariant;
   /** Theme color of the text. Default: 'primary'. */
   color?: TextColor;
-  /** Overrides the variant's `fontWeight`. */
+  /** Overrides the variant's `fontWeight`. No effect when the variant has a `font`. */
   weight?: NativeTextProps['fontWeight'];
 };
 
@@ -41,7 +41,7 @@ const themeColors: Record<TextColor, keyof ThemeColors> = {
   destructive: 'destructive',
 };
 
-/** Typography base: font size, line height, weight and color from the theme tokens. */
+/** Typography base: font, font size, line height, weight and color from the theme tokens. */
 export function BaseText({
   token,
   color = 'primary',
@@ -53,6 +53,7 @@ export function BaseText({
   return (
     <NativeText
       {...props}
+      font={style.font}
       fontSize={style.fontSize}
       lineHeight={style.lineHeight}
       fontWeight={weight ?? style.fontWeight}

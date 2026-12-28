@@ -1,6 +1,7 @@
 import {
   useColorScheme,
   type ColorValue,
+  type FontAsset,
   type FontWeight,
 } from 'nitro-ui-renderer';
 
@@ -144,6 +145,11 @@ export function useTheme(): Theme {
 /** The other tokens are constants: the same in light and dark. */
 
 export interface TypographyStyle {
+  /**
+   * A font file, imported from a `.ttf` or an `.otf`. The file sets the weight: `fontWeight` is then
+   * not used. Default: the system font.
+   */
+  font?: FontAsset;
   fontSize: number;
   lineHeight: number;
   fontWeight: FontWeight;

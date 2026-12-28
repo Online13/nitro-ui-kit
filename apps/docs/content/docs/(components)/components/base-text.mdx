@@ -42,7 +42,7 @@ Also copies: no other kit item.
 import { BaseText } from '../components/ui/base-text';
 ```
 
-`BaseText` wraps the NitroUI `Text`. `token` picks a [typography](/docs/foundations/typography) variant, which sets the font size, line height and weight. `weight` overrides the weight of the variant. The other `Text` props pass through.
+`BaseText` wraps the NitroUI `Text`. `token` picks a [typography](/docs/foundations/typography) variant, which sets the font, size, line height and weight. `weight` overrides the weight of the variant, except when the variant has [a font of yours](/docs/foundations/typography#use-your-own-font): the file sets the weight. The other `Text` props pass through.
 
 ```tsx
 <BaseText token="body">Hello</BaseText>
@@ -272,11 +272,11 @@ function Stat({ value, label }: { value: string; label: string }) {
 
 `BaseText` takes every NitroUI `Text` prop (`numberOfLines`, `textAlign`, `ellipsizeMode`, `layout`) except `color`, `fontSize`, `fontWeight`, `lineHeight` and `font`, which come from the tokens. And these:
 
-| Prop     | Type                                                                                              | Default     | Description                                                 |
-| -------- | ------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------- |
-| `token`  | `'largeTitle' \| 'title' \| 'heading' \| 'body' \| 'bodyStrong' \| 'secondary' \| 'caption'`      |             | Required. Typography variant: size, line height and weight. |
-| `color`  | `'primary' \| 'secondary' \| 'accent' \| 'onAccent' \| 'onPrimary' \| 'inverse' \| 'destructive'` | `'primary'` | Theme color of the text.                                    |
-| `weight` | `'regular' \| 'medium' \| 'semibold' \| 'bold'`                                                   |             | Overrides the weight of the variant.                        |
+| Prop     | Type                                                                                              | Default     | Description                                                                   |
+| -------- | ------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------- |
+| `token`  | `'largeTitle' \| 'title' \| 'heading' \| 'body' \| 'bodyStrong' \| 'secondary' \| 'caption'`      |             | Required. Typography variant: font, size, line height and weight.             |
+| `color`  | `'primary' \| 'secondary' \| 'accent' \| 'onAccent' \| 'onPrimary' \| 'inverse' \| 'destructive'` | `'primary'` | Theme color of the text.                                                      |
+| `weight` | `'regular' \| 'medium' \| 'semibold' \| 'bold'`                                                   |             | Overrides the weight of the variant. No effect when the variant has a `font`. |
 
 The `token` type is `TypographyVariant` of the theme. The `color` type is exported as `TextColor`.
 

@@ -3,14 +3,15 @@ title: Typography
 description: The type scale every text component reads.
 ---
 
-`typography` sets the size, line height and weight of text. Each variant is a `TypographyStyle`, and the same in light and dark. Text color comes from the [colors](/docs/foundations/colors), not from here.
+`typography` sets the font, size, line height and weight of text. Each variant is a `TypographyStyle`, and the same in light and dark. Text color comes from the [colors](/docs/foundations/colors), not from here.
 
 <TypographyScale />
 
-The samples use the system font of this browser. In the app, NitroUI draws them with the system font of the device.
+The samples use the system font of this browser. In the app, NitroUI draws them with the system font of the device, or with [yours](#use-your-own-font).
 
 ```ts title="src/theme/theme.ts"
 interface TypographyStyle {
+  font?: FontAsset;
   fontSize: number;
   lineHeight: number;
   fontWeight: FontWeight;
@@ -52,6 +53,7 @@ To use a variant on a NitroUI `Text`, spread its values:
 const style = typography.heading;
 
 <Text
+  font={style.font}
   fontSize={style.fontSize}
   lineHeight={style.lineHeight}
   fontWeight={style.fontWeight}
@@ -59,6 +61,34 @@ const style = typography.heading;
   Settings
 </Text>;
 ```
+
+## Use your own font
+
+`font` is optional: without it, a variant is in the system font. To use yours, add the `.ttf` or `.otf` files to the app, for example in `src/assets/fonts`, and import them in the theme:
+
+```ts title="src/theme/theme.ts"
+import display from '../assets/fonts/CormorantGaramond-Bold.ttf';
+import text from '../assets/fonts/EBGaramond-Medium.ttf';
+import strong from '../assets/fonts/EBGaramond-Bold.ttf';
+
+export const typography: Record<TypographyVariant, TypographyStyle> = {
+  title: { font: display, fontSize: 32, lineHeight: 36, fontWeight: 'bold' },
+  body: { font: text, fontSize: 18, lineHeight: 24, fontWeight: 'medium' },
+  bodyStrong: {
+    font: strong,
+    fontSize: 18,
+    lineHeight: 23,
+    fontWeight: 'bold',
+  },
+  // The other variants.
+};
+```
+
+Then rebuild the app: the build puts the fonts in it.
+
+- **A file is one weight.** With a `font`, `fontWeight` and the `weight` prop of `BaseText`, `Text` and `Title` have no effect. Choose the weight with the variant, and give `bodyStrong` a bold file: the labels of `Button` and `Fab` use it too.
+- **The text typed in an `Input` or a `Textarea`, and its placeholder, stay in the system font.** NitroUI `TextInput` has no font prop.
+- **If your `theme.ts` has no `font` in `TypographyStyle`**, it is older than this key. Add `font?: FontAsset`, with the `FontAsset` type of `nitro-ui-renderer`, before you update `BaseText` or `Button`.
 
 ## Used by
 
