@@ -4782,15 +4782,32 @@
 }
 
 /*
- * Top preview of the Slider page: one Slider, 280 wide, at 0.3. A `kit-touch` presses the thumb
- * and drags it to 0.8, lifts, then presses it again and drags it back to 0.3. The thumb and the
- * fill follow the finger, with no animation of their own, as in the component during a drag. The
- * indicator points are known from the box: the thumb center at a value is half a thumb plus the
- * value times the width less a thumb.
+ * `SliderSteps`: equal cells, wider than the rail by half a cell at each end, so that their
+ * centers are the steps. `--kit-slider-steps` is their number.
+ */
+.kit-slider-steps {
+  --kit-slider-steps-cell: calc(
+    (100% - var(--kit-size-icon)) / (var(--kit-slider-steps) - 1)
+  );
+  display: flex;
+  margin: 0 calc(var(--kit-size-icon) / 2 - var(--kit-slider-steps-cell) / 2);
+}
+
+.kit-slider-steps > span {
+  flex: 1;
+  text-align: center;
+}
+
+/*
+ * Top preview of the Slider page: one Slider with five steps, 280 wide, on the second one. A
+ * `kit-touch` presses the thumb and drags it to the fourth step, lifts, then presses it again and
+ * drags it back. As in the component with `step`, the thumb and the fill slide to the next step, in
+ * `motion.press` (0.15, 2.5% of the loop), when the finger is halfway to it. The indicator points are known from
+ * the box: the thumb center at a value is half a thumb plus the value times the width less a thumb.
  *
  * The loop lasts 6 seconds. In seconds: the indicator fades in under the thumb (0.24 to 0.48),
- * glides onto it (to 0.96), presses (1.14), drags to 0.8 (1.2 to 2.4), lifts (2.46 to 2.58),
- * presses again (2.94), drags back to 0.3 (3 to 4.2), lifts (4.26 to 4.38), and glides aside and
+ * glides onto it (to 0.96), presses (1.14), drags to 0.75 (1.2 to 2.4), lifts (2.46 to 2.58),
+ * presses again (2.94), drags back to 0.25 (3 to 4.2), lifts (4.26 to 4.38), and glides aside and
  * fades out (4.5 to 5.1).
  */
 .kit-slider-demo {
@@ -4800,7 +4817,7 @@
 }
 
 .kit-slider-demo .kit-slider {
-  --kit-slider-value: 0.3;
+  --kit-slider-value: 0.25;
 }
 
 .kit-slider-demo .kit-slider-fill {
@@ -4817,35 +4834,57 @@
 
 @keyframes kit-slider-demo-fill {
   0%,
-  20% {
-    width: 30%;
-    animation-timing-function: ease-in-out;
+  26.9% {
+    width: 25%;
+    animation-timing-function: ease-out;
   }
-  40%,
-  50% {
-    width: 80%;
-    animation-timing-function: ease-in-out;
+  29.4%,
+  33.1% {
+    width: 50%;
+    animation-timing-function: ease-out;
   }
-  70%,
+  35.6%,
+  56.9% {
+    width: 75%;
+    animation-timing-function: ease-out;
+  }
+  59.4%,
+  63.1% {
+    width: 50%;
+    animation-timing-function: ease-out;
+  }
+  65.6%,
   100% {
-    width: 30%;
+    width: 25%;
+    animation-timing-function: ease-out;
   }
 }
 
 @keyframes kit-slider-demo-thumb {
   0%,
-  20% {
-    left: calc(0.3 * (100% - var(--kit-slider-demo-thumb)));
-    animation-timing-function: ease-in-out;
+  26.9% {
+    left: calc(0.25 * (100% - var(--kit-slider-demo-thumb)));
+    animation-timing-function: ease-out;
   }
-  40%,
-  50% {
-    left: calc(0.8 * (100% - var(--kit-slider-demo-thumb)));
-    animation-timing-function: ease-in-out;
+  29.4%,
+  33.1% {
+    left: calc(0.5 * (100% - var(--kit-slider-demo-thumb)));
+    animation-timing-function: ease-out;
   }
-  70%,
+  35.6%,
+  56.9% {
+    left: calc(0.75 * (100% - var(--kit-slider-demo-thumb)));
+    animation-timing-function: ease-out;
+  }
+  59.4%,
+  63.1% {
+    left: calc(0.5 * (100% - var(--kit-slider-demo-thumb)));
+    animation-timing-function: ease-out;
+  }
+  65.6%,
   100% {
-    left: calc(0.3 * (100% - var(--kit-slider-demo-thumb)));
+    left: calc(0.25 * (100% - var(--kit-slider-demo-thumb)));
+    animation-timing-function: ease-out;
   }
 }
 
@@ -4853,59 +4892,59 @@
   0%,
   4% {
     left: calc(
-      var(--kit-slider-demo-thumb) / 2 + 0.3 *
+      var(--kit-slider-demo-thumb) / 2 + 0.25 *
         (100% - var(--kit-slider-demo-thumb)) + 16px
     );
-    top: calc(50% + 24px);
+    top: calc(var(--kit-size-hit-target) / 2 + 24px);
     opacity: 0;
     animation-timing-function: ease-out;
   }
   8% {
     left: calc(
-      var(--kit-slider-demo-thumb) / 2 + 0.3 *
+      var(--kit-slider-demo-thumb) / 2 + 0.25 *
         (100% - var(--kit-slider-demo-thumb)) + 16px
     );
-    top: calc(50% + 24px);
+    top: calc(var(--kit-size-hit-target) / 2 + 24px);
     opacity: 1;
     animation-timing-function: ease-in-out;
   }
   16%,
   20% {
     left: calc(
-      var(--kit-slider-demo-thumb) / 2 + 0.3 *
+      var(--kit-slider-demo-thumb) / 2 + 0.25 *
         (100% - var(--kit-slider-demo-thumb))
     );
-    top: 50%;
+    top: calc(var(--kit-size-hit-target) / 2);
     opacity: 1;
     animation-timing-function: ease-in-out;
   }
   40%,
   50% {
     left: calc(
-      var(--kit-slider-demo-thumb) / 2 + 0.8 *
+      var(--kit-slider-demo-thumb) / 2 + 0.75 *
         (100% - var(--kit-slider-demo-thumb))
     );
-    top: 50%;
+    top: calc(var(--kit-size-hit-target) / 2);
     opacity: 1;
     animation-timing-function: ease-in-out;
   }
   70%,
   75% {
     left: calc(
-      var(--kit-slider-demo-thumb) / 2 + 0.3 *
+      var(--kit-slider-demo-thumb) / 2 + 0.25 *
         (100% - var(--kit-slider-demo-thumb))
     );
-    top: 50%;
+    top: calc(var(--kit-size-hit-target) / 2);
     opacity: 1;
     animation-timing-function: ease-in;
   }
   85%,
   100% {
     left: calc(
-      var(--kit-slider-demo-thumb) / 2 + 0.3 *
+      var(--kit-slider-demo-thumb) / 2 + 0.25 *
         (100% - var(--kit-slider-demo-thumb)) - 12px
     );
-    top: calc(50% + 24px);
+    top: calc(var(--kit-size-hit-target) / 2 + 24px);
     opacity: 0;
   }
 }
@@ -4938,9 +4977,92 @@
   }
 }
 
+/*
+ * Callouts. The indicator drags the thumb along the rail, so the lines stay on the edges of its
+ * path: the rail is named at its right end and the range at its left end, which the indicator does
+ * not reach. The callout of the thumb ends on the top of its ring and follows it, on the loop of
+ * the drag.
+ */
+.kit-slider-callouts {
+  --kit-slider-callouts-rail: calc(var(--kit-size-hit-target) / 2);
+}
+
+.kit-slider-callouts > [data-callout='1'] {
+  --kit-callout-x: calc(var(--kit-spacing-sm) * -1);
+  --kit-callout-y: 0px;
+}
+
+.kit-slider-callouts > [data-callout='2'] {
+  --kit-callout-x: calc(100% - var(--kit-size-icon) / 2);
+  --kit-callout-y: var(--kit-slider-callouts-rail);
+}
+
+.kit-slider-callouts > [data-callout='3'] {
+  --kit-callout-x: calc(var(--kit-size-icon) / 2);
+  --kit-callout-y: var(--kit-slider-callouts-rail);
+}
+
+.kit-slider-callouts > [data-callout='4'] {
+  --kit-callout-x: calc(
+    var(--kit-size-icon) / 2 + 0.25 * (100% - var(--kit-size-icon))
+  );
+  --kit-callout-y: calc(
+    var(--kit-slider-callouts-rail) - var(--kit-size-icon) / 2
+  );
+}
+
+.kit-slider-callouts > [data-callout='5'] {
+  --kit-callout-x: 0px;
+  --kit-callout-y: calc(
+    var(--kit-size-hit-target) + var(--kit-type-caption-line) / 2
+  );
+}
+
+@container kit-callouts (width >= 44rem) {
+  .kit-slider-callouts > [data-callout='4'] {
+    animation: kit-slider-callouts-thumb 6s infinite;
+  }
+}
+
+/* Narrow preview: the marker of the thumb moves up, to stay apart from the one of the rail. */
+@container kit-callouts (width < 44rem) {
+  .kit-slider-callouts > [data-callout='4'] {
+    --kit-callout-y: var(--kit-spacing-xs);
+  }
+}
+
+@keyframes kit-slider-callouts-thumb {
+  0%,
+  26.9% {
+    left: calc(var(--kit-size-icon) / 2 + 0.25 * (100% - var(--kit-size-icon)));
+    animation-timing-function: ease-out;
+  }
+  29.4%,
+  33.1% {
+    left: calc(var(--kit-size-icon) / 2 + 0.5 * (100% - var(--kit-size-icon)));
+    animation-timing-function: ease-out;
+  }
+  35.6%,
+  56.9% {
+    left: calc(var(--kit-size-icon) / 2 + 0.75 * (100% - var(--kit-size-icon)));
+    animation-timing-function: ease-out;
+  }
+  59.4%,
+  63.1% {
+    left: calc(var(--kit-size-icon) / 2 + 0.5 * (100% - var(--kit-size-icon)));
+    animation-timing-function: ease-out;
+  }
+  65.6%,
+  100% {
+    left: calc(var(--kit-size-icon) / 2 + 0.25 * (100% - var(--kit-size-icon)));
+    animation-timing-function: ease-out;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .kit-slider-demo .kit-slider-fill,
-  .kit-slider-demo .kit-slider-thumb {
+  .kit-slider-demo .kit-slider-thumb,
+  .kit-slider-callouts > [data-callout='4'] {
     animation: none;
   }
 }

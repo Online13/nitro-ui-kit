@@ -1,35 +1,80 @@
 ---
 title: Slider
-description: Picks a number in a range by dragging a thumb along a rail.
+description: Picks a number in a range, or a choice in a list, by dragging a thumb along a rail.
 ---
 
 <PhonePreview frame="none">
-  <div className="kit-body" data-align="center">
-    <div className="kit-touch-area kit-slider-demo">
-      <span className="kit-slider">
-        <span className="kit-slider-rail">
-          <span className="kit-slider-fill" />
+  <div className="kit-callouts">
+    <div
+      className="kit-callouts-figure kit-slider-callouts"
+      data-markers="sides"
+    >
+      <div
+        className="kit-touch-area kit-slider-demo"
+        data-callout-part="1"
+        data-callout-container="root"
+      >
+        <span className="kit-slider">
+          <span className="kit-slider-rail" data-callout-part="2">
+            <span className="kit-slider-fill" data-callout-part="3" />
+          </span>
+          <span className="kit-slider-thumb" data-callout-part="4" />
         </span>
-        <span className="kit-slider-thumb" />
+        <span
+          className="kit-slider-steps kit-type-caption"
+          style={{ '--kit-slider-steps': 5 }}
+          data-text-color="secondary"
+          data-callout-part="5"
+        >
+          <span>0</span>
+          <span>25</span>
+          <span>50</span>
+          <span>75</span>
+          <span>100</span>
+        </span>
+        <span className="kit-touch" aria-hidden="true" />
+      </div>
+      <span className="kit-callout" data-callout="1" data-side="start">
+        <span className="kit-callout-label">Slider</span>
       </span>
-      <span className="kit-touch" aria-hidden="true" />
+      <span className="kit-callout" data-callout="2" data-side="end">
+        <span className="kit-callout-label">SliderTrack</span>
+      </span>
+      <span className="kit-callout" data-callout="3" data-side="start">
+        <span className="kit-callout-label">SliderRange</span>
+      </span>
+      <span className="kit-callout" data-callout="4" data-side="end">
+        <span className="kit-callout-label">SliderThumb</span>
+      </span>
+      <span className="kit-callout" data-callout="5" data-side="start">
+        <span className="kit-callout-label">SliderSteps</span>
+      </span>
     </div>
   </div>
 </PhonePreview>
 
-The Slider is the control alone, without a label: a `Field` or the row around it gives the label, and the app shows the value where it needs it.
+`Slider` is built from parts, like `Item`:
 
-The rail is `border`, and its part up to the thumb is `primary`. The thumb is an `onPrimary` circle with a `primary` ring, so it reads on the screen background in both schemes. In dark mode, `primary` is white and `onPrimary` is black: a black thumb with a white ring, on a white filled part.
+- `Slider`: holds the value and takes the drag. Without children, it draws its parts in their default look: the rail and the thumb, and the steps with `options`.
+- `SliderTrack`: the rail, in `border`.
+- `SliderRange`: the part of the rail before the thumb, in `primary`. It goes inside `SliderTrack`.
+- `SliderThumb`: the thumb, an `onPrimary` circle with a `primary` ring, so it reads on the screen background in both schemes. In dark mode, `primary` is white and `onPrimary` is black: a black thumb with a white ring.
+- `SliderSteps`: the steps, at equal distances along the rail.
 
-The Slider is controlled: it draws `value`, and a drag calls `onChange` each time the value changes, then `onChangeEnd` once with the last value when the finger lifts. The drag moves the value by the distance the finger travels along the rail, from where the thumb was: the thumb does not jump to the finger. A press on the rail does nothing. With `step`, the values are `min`, `min + step`, `min + 2 * step` and so on, up to `max`; without it, any value in the range.
+The values are one of two kinds, never both:
 
-When `value` changes outside a drag, for example when the app resets it, the thumb and the filled part slide to it in `motion.press` seconds. During a drag they follow the finger, and the first render does not animate.
+- **A range of numbers**, with `min`, `max` and `step`. With `step`, the values are `min`, `min + step`, `min + 2 * step` and so on, up to `max`; without it, any value in the range.
+- **A list of choices**, with `options`. Each choice has a `value`, which `value` and `onChange` use, and a `label`, the element its step shows. The choices are at equal distances, whatever their values.
+
+The Slider is controlled: it draws `value`, and a drag calls `onChange` each time the value changes, then `onChangeEnd` once with the last value when the finger lifts. The drag moves the value by the distance the finger travels along the rail, from where the thumb was: the thumb does not jump to the finger. A press on the rail does nothing.
+
+When `value` changes outside a drag, for example when the app resets it, the thumb and the range slide to it in `motion.press` seconds. During a free drag they follow the finger. With `step` or `options`, they slide to each step the finger reaches, in the same time; steps closer than half a thumb follow the finger instead. The first render does not animate.
 
 The drag begins only when the finger moves more sideways than up or down. A drag that starts up or down is left to the scroll view around the Slider, so the screen scrolls.
 
-The area that takes the drag is `sizes.hitTarget` (44 points) high and as wide as its parent. The rail is `spacing.xs` (4 points) high, with round ends, and runs between the centers of the thumb at `min` and at `max`. The thumb is `sizes.icon` (24 points), with a `spacing.xxs` ring.
+The rail is `spacing.xs` (4 points) high, with round ends, in an area `sizes.hitTarget` (44 points) high. It runs between the centers of the thumb at both ends, so it depends on the size of the thumb: set that size with `thumbSize` on `Slider`, `sizes.icon` (24 points) by default. The steps add their height to the Slider, and the drag can start on them too.
 
-Without `onChange`, the Slider only shows the value and takes no drag. `disabled` dims it to `opacity.disabled`, and it takes no drag either.
+Without `onChange`, the Slider only shows the value and takes no drag. `disabled` dims it to `opacity.disabled`, and it takes no drag either. The Slider draws no title: a `Field` or the row around it gives one, and the app shows the value where it needs it.
 
 ## Installation
 
@@ -37,10 +82,18 @@ Without `onChange`, the Slider only shows the value and takes no drag. `disabled
 npx nitro-ui-kit add slider
 ```
 
+Also copies: `text`, `base-text`.
+
 ## Usage
 
 ```tsx
-import { Slider } from '../components/ui/slider';
+import {
+  Slider,
+  SliderRange,
+  SliderSteps,
+  SliderThumb,
+  SliderTrack,
+} from '../components/ui/slider';
 ```
 
 Keep the value in a state and update it in `onChange`. Without `min` and `max`, the range is 0 to 1.
@@ -68,6 +121,51 @@ Use `onChangeEnd` for work that should run once per drag, such as saving the val
   max={28}
   step={1}
 />
+```
+
+Give the choices in `options` when they are not a range of numbers. `onChange` gives the `value` of the choice. Declare the list outside the component, so it is the same at each render.
+
+```tsx
+const textSizes = [
+  { value: 'small', label: <Text variant="caption">A</Text> },
+  { value: 'medium', label: <Text>A</Text> },
+  { value: 'large', label: <Title size="medium">A</Title> },
+];
+
+<Slider options={textSizes} value={size} onChange={setSize} />;
+```
+
+### Parts
+
+Write the parts to restyle them, move them or leave one out. They take the props of a `View`. Put `SliderSteps` before `SliderTrack` to show the steps above the rail, and `SliderThumb` last, so it is drawn over the others.
+
+```tsx
+<Slider options={textSizes} value={size} onChange={setSize}>
+  <SliderTrack layout={{ height: spacing.sm }}>
+    <SliderRange style={{ background: theme.accent }} />
+  </SliderTrack>
+  <SliderSteps
+    renderItem={({ label, selected }) => (
+      <View style={{ opacity: selected ? 1 : opacity.disabled }}>{label}</View>
+    )}
+  />
+  <SliderThumb style={{ borderColor: theme.accent }} />
+</Slider>
+```
+
+On a range, `count` sets the number of steps drawn, and `step` the values of the drag. Set both, so that the thumb stops on the steps. Without `step`, they are marks along a free range.
+
+```tsx
+<Slider value={volume} onChange={setVolume} min={0} max={100} step={50}>
+  <SliderTrack>
+    <SliderRange />
+  </SliderTrack>
+  <SliderSteps
+    count={3}
+    renderItem={({ value }) => <Text>{`${value}%`}</Text>}
+  />
+  <SliderThumb />
+</Slider>
 ```
 
 ## Use cases
@@ -227,16 +325,44 @@ A filter takes its limits in steps, so the values stay round: whole pages by fif
 
 ## Props
 
-| Prop          | Type                      | Default | Description                                                                                  |
-| ------------- | ------------------------- | ------- | -------------------------------------------------------------------------------------------- |
-| `value`       | `number`                  | None    | The value shown. Drawn between `min` and `max`.                                              |
-| `onChange`    | `(value: number) => void` | None    | Called during a drag, each time the value changes. Not set: the Slider only shows `value`.   |
-| `onChangeEnd` | `(value: number) => void` | None    | Called once when a drag ends, with the last value.                                           |
-| `min`         | `number`                  | `0`     | The value at the left end.                                                                   |
-| `max`         | `number`                  | `1`     | The value at the right end.                                                                  |
-| `step`        | `number`                  | None    | The values are `min`, `min + step`, `min + 2 * step`... up to `max`. Not set: any value.     |
-| `disabled`    | `boolean`                 | `false` | Dims the Slider to `opacity.disabled`, and it takes no drag.                                 |
-| `layout`      | `ViewProps['layout']`     | None    | Merged over the layout of the area that takes the drag: its keys win. `flex: 1` fills a row. |
+### Slider
+
+| Prop          | Type                  | Default      | Description                                                                                                               |
+| ------------- | --------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| `value`       | `number`, or `T`      | None         | The value shown, drawn between `min` and `max`. With `options`, the `value` of the selected choice.                       |
+| `onChange`    | `(value) => void`     | None         | Called during a drag, each time the value changes. Not set: the Slider only shows `value`.                                |
+| `onChangeEnd` | `(value) => void`     | None         | Called once when a drag ends, with the last value.                                                                        |
+| `min`         | `number`              | `0`          | The value at the left end. Not with `options`.                                                                            |
+| `max`         | `number`              | `1`          | The value at the right end. Not with `options`.                                                                           |
+| `step`        | `number`              | None         | The values are `min`, `min + step`, `min + 2 * step`... up to `max`. Not set: any value. Not with `options`.              |
+| `options`     | `SliderOption<T>[]`   | None         | The choices, `{ value: T; label: ReactNode }`, where `T` is a string or a number. A string `label` is drawn as a caption. |
+| `children`    | `ReactNode`           | Default look | The parts.                                                                                                                |
+| `thumbSize`   | `number`              | `sizes.icon` | Width and height of the thumb.                                                                                            |
+| `disabled`    | `boolean`             | `false`      | Dims the Slider to `opacity.disabled`, and it takes no drag.                                                              |
+| `layout`      | `ViewProps['layout']` | None         | Merged over the layout of the area that takes the drag: its keys win. `flex: 1` fills a row.                              |
+
+### SliderTrack, SliderRange, SliderThumb
+
+They take the props of a `View`, merged over their own. The Slider sets the place of `SliderRange`, and the place and the size of `SliderThumb`.
+
+### SliderSteps
+
+It takes the props of a `View` too.
+
+| Prop         | Type                              | Default     | Description                                                                  |
+| ------------ | --------------------------------- | ----------- | ---------------------------------------------------------------------------- |
+| `count`      | `number`                          | `2`         | The number of steps on a range, at equal distances. Not used with `options`. |
+| `renderItem` | `(step: SliderStep) => ReactNode` | The `label` | Draws one step, centered on its place.                                       |
+
+`renderItem` gets a `SliderStep`:
+
+| Key        | Type               | Description                                                        |
+| ---------- | ------------------ | ------------------------------------------------------------------ |
+| `value`    | `string \| number` | The `value` of the choice, or the number at this place of a range. |
+| `label`    | `ReactNode`        | The `label` of the choice, or the number as a caption.             |
+| `index`    | `number`           | The place of the step, from 0.                                     |
+| `reached`  | `boolean`          | The thumb is on this step or after it.                             |
+| `selected` | `boolean`          | The thumb is on this step.                                         |
 
 ## Related
 
