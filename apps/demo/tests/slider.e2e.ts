@@ -23,7 +23,7 @@ test('a sideways drag moves the thumb to another step', async ({
   await expect(screen.getByText('Speed: 2')).toBeVisible();
 });
 
-test('a drag up from a Slider scrolls the screen and keeps the value', async ({
+test('an up or down drag from a Slider scrolls the screen and keeps the value', async ({
   app,
   device,
   screen,
@@ -37,14 +37,18 @@ test('a drag up from a Slider scrolls the screen and keeps the value', async ({
   const step = (await screen.getByText('1x').first().boundingBox())!;
   const x = step.x + step.width / 2;
   const y = step.y + step.height / 2;
+  // Towards the middle of the screen, so that the result line stays on it.
+  const distance = before.y > height / 2 ? -height / 5 : height / 5;
   await screen.swipe({
     from: { x, y },
-    to: { x, y: y - height / 5 },
-    duration: 500,
+    to: { x, y: y + distance },
+    duration: 1000,
   });
 
-  // The same text, higher.
+  // The same text, at another height: the screen scrolled, and the value did not change.
   await expect
-    .poll(async () => (await result.boundingBox())?.y ?? before.y)
-    .toBeLessThan(before.y - height / 10);
+    .poll(async () =>
+      Math.abs(((await result.boundingBox())?.y ?? before.y) - before.y),
+    )
+    .toBeGreaterThan(height / 10);
 });
