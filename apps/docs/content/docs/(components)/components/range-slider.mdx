@@ -1,6 +1,6 @@
 ---
 title: RangeSlider
-description: Picks a low and a high value by dragging two thumbs along a rail.
+description: Picks a low and a high value by dragging two thumbs along a rail, or by a press on it.
 status: new
 ---
 
@@ -79,15 +79,17 @@ The values are of one of two kinds, never both:
 
 The RangeSlider is controlled: it draws `value`, and a drag calls `onChange` each time a value changes, then `onChangeEnd` once with the last values when the finger lifts. Both get the two values, the low one first.
 
-A drag moves the thumb that is the nearest to the finger when it begins, and keeps it until the finger lifts. The thumb moves by the distance the finger travels along the rail: it does not jump to the finger. A press on the rail does nothing.
+A drag moves the thumb that is the nearest to the finger when it begins, and keeps it until the finger lifts. The thumb moves by the distance the finger travels along the rail: it does not jump to the finger.
 
-The thumbs do not cross: the one that is dragged stops at the other. They can be at the same place, unless `minDistance` keeps them apart. The direction of the drag then chooses the thumb: to the left the low one, to the right the high one. `minDistance` limits the drags only: two closer values set by the app are drawn as they are.
+A press on the rail moves the nearest thumb to where the finger pressed, or to the nearest step with `step` or `options`. A press on the label of a step goes to that step. At the same distance from both thumbs, the low one moves. The thumb slides there, and `onChange` then `onChangeEnd` are called once each when the finger lifts. A press that does not change the values calls neither.
+
+The thumbs do not cross: the one that is dragged stops at the other. They can be at the same place, unless `minDistance` keeps them apart. The direction of the drag, or the side of the press, then chooses the thumb: to the left the low one, to the right the high one. `minDistance` limits the drags and the presses only: two closer values set by the app are drawn as they are.
 
 When `value` changes outside a drag, for example when the app resets it, the thumbs and the filled part slide to it in `motion.press` seconds. During a free drag they follow the finger. With `step` or `options`, they slide to each step the finger reaches, in the same time; steps closer than half a thumb follow the finger instead. The first render does not animate.
 
 The drag begins only when the finger moves more sideways than up or down. A drag that starts up or down is left to the scroll view around the RangeSlider, so the screen scrolls.
 
-The rail is `spacing.xs` (4 points) high, with round ends, in an area `sizes.hitTarget` (44 points) high. It runs between the centers of a thumb at both ends, so it depends on the size of the thumbs: set that size with `thumbSize` on `RangeSlider`, `sizes.icon` (24 points) by default. The steps add their height to the RangeSlider, and the drag can start on them too.
+The rail is `spacing.xs` (4 points) high, with round ends, in an area `sizes.hitTarget` (44 points) high. It runs between the centers of a thumb at both ends, so it depends on the size of the thumbs: set that size with `thumbSize` on `RangeSlider`, `sizes.icon` (24 points) by default. The steps add their height to the RangeSlider, and a drag or a press can start on them too.
 
 Without `onChange`, the RangeSlider only shows the values and takes no drag. `disabled` dims it to `opacity.disabled`, and it takes no drag either. It draws no title: a `Field` or the row around it gives one, and the app shows the values where it needs them.
 
