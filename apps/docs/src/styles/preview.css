@@ -4858,16 +4858,19 @@
 }
 
 /*
- * The demo of a screen: a Slider 280 wide, at 0.25. A `kit-touch` presses the thumb and drags it to
- * 0.75, lifts, then presses it again and drags it back. On the free Slider, the thumb and the fill
- * follow the finger. On the one with steps, they slide to the next step, in `motion.press` (0.15,
- * 2.5% of the loop), when the finger is halfway to it. The indicator points are known from the box:
- * the thumb center at a value is half a thumb plus the value times the width less a thumb.
+ * The demo of a screen: a Slider 280 wide, at 0.25, that a `kit-touch` drags to 0.75 and back. The
+ * indicator points are known from the box: the thumb center at a value is half a thumb plus the
+ * value times the width less a thumb. The loop lasts 6 seconds.
  *
- * The loop lasts 6 seconds. In seconds: the indicator fades in under the thumb (0.24 to 0.48),
- * glides onto it (to 0.96), presses (1.14), drags to 0.75 (1.2 to 2.4), lifts (2.46 to 2.58),
- * presses again (2.94), drags back to 0.25 (3 to 4.2), lifts (4.26 to 4.38), and glides aside and
- * fades out (4.5 to 5.1).
+ * With steps, one drag goes from step to step and stops at each one, so the values the Slider can
+ * take are seen. The thumb stays on its step until the finger is halfway to the next one, then
+ * slides there in `motion.press` (0.15, 2.5% of the loop). In seconds: the finger presses (0.9),
+ * goes to 0.5 (0.96 to 1.56), to 0.75 (1.98 to 2.58), back to 0.5 (3 to 3.6) and to 0.25 (4.02 to
+ * 4.62), and lifts (4.68).
+ *
+ * On the free Slider, the thumb and the fill follow the finger, in two drags. In seconds: the
+ * finger presses (1.14), drags to 0.75 (1.2 to 2.4), lifts (2.46 to 2.58), presses again (2.94),
+ * drags back to 0.25 (3 to 4.2) and lifts (4.26 to 4.38).
  */
 .kit-slider-demo {
   --kit-slider-demo-loop: 6s;
@@ -4893,26 +4896,26 @@
 
 @keyframes kit-slider-demo-fill {
   0%,
-  26.9% {
+  21% {
     width: 25%;
     animation-timing-function: ease-out;
   }
-  29.4%,
-  33.1% {
+  23.5%,
+  38% {
     width: 50%;
     animation-timing-function: ease-out;
   }
-  35.6%,
-  56.9% {
+  40.5%,
+  55% {
     width: 75%;
     animation-timing-function: ease-out;
   }
-  59.4%,
-  63.1% {
+  57.5%,
+  72% {
     width: 50%;
     animation-timing-function: ease-out;
   }
-  65.6%,
+  74.5%,
   100% {
     width: 25%;
     animation-timing-function: ease-out;
@@ -4921,28 +4924,129 @@
 
 @keyframes kit-slider-demo-thumb {
   0%,
-  26.9% {
+  21% {
     left: calc(0.25 * (100% - var(--kit-slider-demo-thumb)));
     animation-timing-function: ease-out;
   }
-  29.4%,
-  33.1% {
+  23.5%,
+  38% {
     left: calc(0.5 * (100% - var(--kit-slider-demo-thumb)));
     animation-timing-function: ease-out;
   }
-  35.6%,
-  56.9% {
+  40.5%,
+  55% {
     left: calc(0.75 * (100% - var(--kit-slider-demo-thumb)));
     animation-timing-function: ease-out;
   }
-  59.4%,
-  63.1% {
+  57.5%,
+  72% {
     left: calc(0.5 * (100% - var(--kit-slider-demo-thumb)));
     animation-timing-function: ease-out;
   }
-  65.6%,
+  74.5%,
   100% {
     left: calc(0.25 * (100% - var(--kit-slider-demo-thumb)));
+    animation-timing-function: ease-out;
+  }
+}
+
+@keyframes kit-slider-demo-touch {
+  0%,
+  2% {
+    left: calc(
+      var(--kit-slider-demo-thumb) / 2 + 0.25 *
+        (100% - var(--kit-slider-demo-thumb)) + 16px
+    );
+    top: calc(var(--kit-size-hit-target) / 2 + 24px);
+    opacity: 0;
+    animation-timing-function: ease-in-out;
+  }
+  5% {
+    left: calc(
+      var(--kit-slider-demo-thumb) / 2 + 0.25 *
+        (100% - var(--kit-slider-demo-thumb)) + 16px
+    );
+    top: calc(var(--kit-size-hit-target) / 2 + 24px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  12%,
+  16% {
+    left: calc(
+      var(--kit-slider-demo-thumb) / 2 + 0.25 *
+        (100% - var(--kit-slider-demo-thumb))
+    );
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  26%,
+  33% {
+    left: calc(
+      var(--kit-slider-demo-thumb) / 2 + 0.5 *
+        (100% - var(--kit-slider-demo-thumb))
+    );
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  43%,
+  50% {
+    left: calc(
+      var(--kit-slider-demo-thumb) / 2 + 0.75 *
+        (100% - var(--kit-slider-demo-thumb))
+    );
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  60%,
+  67% {
+    left: calc(
+      var(--kit-slider-demo-thumb) / 2 + 0.5 *
+        (100% - var(--kit-slider-demo-thumb))
+    );
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  77%,
+  80% {
+    left: calc(
+      var(--kit-slider-demo-thumb) / 2 + 0.25 *
+        (100% - var(--kit-slider-demo-thumb))
+    );
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  88%,
+  100% {
+    left: calc(
+      var(--kit-slider-demo-thumb) / 2 + 0.25 *
+        (100% - var(--kit-slider-demo-thumb)) - 12px
+    );
+    top: calc(var(--kit-size-hit-target) / 2 + 24px);
+    opacity: 0;
+    animation-timing-function: ease-in-out;
+  }
+}
+
+/* Down from 15% to 78%: one drag, that goes to 0.75 and back. */
+@keyframes kit-slider-demo-touch-press {
+  0%,
+  13% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  15%,
+  78% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  80%,
+  100% {
+    scale: 1;
     animation-timing-function: ease-out;
   }
 }
@@ -4953,6 +5057,9 @@
 }
 [data-demo='free'] .kit-slider-demo .kit-slider-thumb {
   animation-name: kit-slider-demo-thumb-free;
+}
+[data-demo='free'] .kit-slider-demo > .kit-touch {
+  animation-name: kit-slider-demo-touch-free, kit-slider-demo-touch-press-free;
 }
 
 @keyframes kit-slider-demo-fill-free {
@@ -4989,7 +5096,7 @@
   }
 }
 
-@keyframes kit-slider-demo-touch {
+@keyframes kit-slider-demo-touch-free {
   0%,
   4% {
     left: calc(
@@ -5051,7 +5158,7 @@
 }
 
 /* Down from 19% to 41% and from 49% to 71%: the finger holds the thumb during each drag. */
-@keyframes kit-slider-demo-touch-press {
+@keyframes kit-slider-demo-touch-press-free {
   0%,
   17% {
     scale: 1;
@@ -5155,26 +5262,26 @@
 
 @keyframes kit-slider-callouts-thumb {
   0%,
-  26.9% {
+  21% {
     left: calc(var(--kit-size-icon) / 2 + 0.25 * (100% - var(--kit-size-icon)));
     animation-timing-function: ease-out;
   }
-  29.4%,
-  33.1% {
+  23.5%,
+  38% {
     left: calc(var(--kit-size-icon) / 2 + 0.5 * (100% - var(--kit-size-icon)));
     animation-timing-function: ease-out;
   }
-  35.6%,
-  56.9% {
+  40.5%,
+  55% {
     left: calc(var(--kit-size-icon) / 2 + 0.75 * (100% - var(--kit-size-icon)));
     animation-timing-function: ease-out;
   }
-  59.4%,
-  63.1% {
+  57.5%,
+  72% {
     left: calc(var(--kit-size-icon) / 2 + 0.5 * (100% - var(--kit-size-icon)));
     animation-timing-function: ease-out;
   }
-  65.6%,
+  74.5%,
   100% {
     left: calc(var(--kit-size-icon) / 2 + 0.25 * (100% - var(--kit-size-icon)));
     animation-timing-function: ease-out;
@@ -5222,10 +5329,12 @@
 }
 
 /*
- * Top preview of the RangeSlider page: a free RangeSlider 280 wide, from 0.2 to 0.7, with marks. A
- * `kit-touch` drags the low thumb to 0.4, the high one to 0.9 and back, then the low one back. The
- * thumbs and the ends of the filled part follow the finger. The indicator points are known from the
- * box: the thumb center at a value is half a thumb plus the value times the width less a thumb.
+ * Top preview of the RangeSlider page: a RangeSlider 280 wide, with a step of 0.2, from 0.2 to 0.6.
+ * A `kit-touch` drags the low thumb to 0.4, the high one to 0.8 and back, then the low one back. A
+ * thumb stays on its step until the finger is halfway to the next one, then slides there in
+ * `motion.press` (0.15, 1.5% of the loop), with its end of the filled part. The indicator points are
+ * known from the box: the thumb center at a value is half a thumb plus the value times the width
+ * less a thumb.
  *
  * The loop lasts 10 seconds, so 1% is 0.1 second.
  */
@@ -5236,7 +5345,7 @@
 
 .kit-range-slider-demo .kit-range-slider {
   --kit-range-slider-low: 0.2;
-  --kit-range-slider-high: 0.7;
+  --kit-range-slider-high: 0.6;
 }
 
 .kit-range-slider-demo .kit-slider-fill {
@@ -5264,73 +5373,73 @@
 /* The two thumbs, and the ends of the filled part. */
 @keyframes kit-range-slider-demo-low {
   0%,
-  14% {
+  20% {
     left: calc(0.2 * (100% - var(--kit-size-icon)));
-    animation-timing-function: ease-in-out;
+    animation-timing-function: ease-out;
   }
-  26%,
-  85% {
+  21.5%,
+  90% {
     left: calc(0.4 * (100% - var(--kit-size-icon)));
-    animation-timing-function: ease-in-out;
+    animation-timing-function: ease-out;
   }
-  95%,
+  91.5%,
   100% {
     left: calc(0.2 * (100% - var(--kit-size-icon)));
-    animation-timing-function: ease-in-out;
+    animation-timing-function: ease-out;
   }
 }
 
 @keyframes kit-range-slider-demo-high {
   0%,
-  42% {
-    left: calc(0.7 * (100% - var(--kit-size-icon)));
-    animation-timing-function: ease-in-out;
+  48% {
+    left: calc(0.6 * (100% - var(--kit-size-icon)));
+    animation-timing-function: ease-out;
   }
-  54%,
-  60% {
-    left: calc(0.9 * (100% - var(--kit-size-icon)));
-    animation-timing-function: ease-in-out;
+  49.5%,
+  66% {
+    left: calc(0.8 * (100% - var(--kit-size-icon)));
+    animation-timing-function: ease-out;
   }
-  72%,
+  67.5%,
   100% {
-    left: calc(0.7 * (100% - var(--kit-size-icon)));
-    animation-timing-function: ease-in-out;
+    left: calc(0.6 * (100% - var(--kit-size-icon)));
+    animation-timing-function: ease-out;
   }
 }
 
 @keyframes kit-range-slider-demo-fill-low {
   0%,
-  14% {
+  20% {
     left: 20%;
-    animation-timing-function: ease-in-out;
+    animation-timing-function: ease-out;
   }
-  26%,
-  85% {
+  21.5%,
+  90% {
     left: 40%;
-    animation-timing-function: ease-in-out;
+    animation-timing-function: ease-out;
   }
-  95%,
+  91.5%,
   100% {
     left: 20%;
-    animation-timing-function: ease-in-out;
+    animation-timing-function: ease-out;
   }
 }
 
 @keyframes kit-range-slider-demo-fill-high {
   0%,
-  42% {
-    right: 30%;
-    animation-timing-function: ease-in-out;
+  48% {
+    right: 40%;
+    animation-timing-function: ease-out;
   }
-  54%,
-  60% {
-    right: 10%;
-    animation-timing-function: ease-in-out;
+  49.5%,
+  66% {
+    right: 20%;
+    animation-timing-function: ease-out;
   }
-  72%,
+  67.5%,
   100% {
-    right: 30%;
-    animation-timing-function: ease-in-out;
+    right: 40%;
+    animation-timing-function: ease-out;
   }
 }
 
@@ -5368,21 +5477,21 @@
   }
   38%,
   42% {
-    left: calc(var(--kit-size-icon) / 2 + 0.7 * (100% - var(--kit-size-icon)));
+    left: calc(var(--kit-size-icon) / 2 + 0.6 * (100% - var(--kit-size-icon)));
     top: calc(var(--kit-size-hit-target) / 2);
     opacity: 1;
     animation-timing-function: ease-in-out;
   }
   54%,
   60% {
-    left: calc(var(--kit-size-icon) / 2 + 0.9 * (100% - var(--kit-size-icon)));
+    left: calc(var(--kit-size-icon) / 2 + 0.8 * (100% - var(--kit-size-icon)));
     top: calc(var(--kit-size-hit-target) / 2);
     opacity: 1;
     animation-timing-function: ease-in-out;
   }
   72%,
   74% {
-    left: calc(var(--kit-size-icon) / 2 + 0.7 * (100% - var(--kit-size-icon)));
+    left: calc(var(--kit-size-icon) / 2 + 0.6 * (100% - var(--kit-size-icon)));
     top: calc(var(--kit-size-hit-target) / 2);
     opacity: 1;
     animation-timing-function: ease-in-out;
@@ -5459,8 +5568,8 @@
 }
 
 /*
- * Callouts. The indicator stays between 0.2 and 0.4, and between 0.7 and 0.9, except when it goes
- * from one thumb to the other. The rail is named at its right end, and the filled part at 0.55,
+ * Callouts. The indicator stays between 0.2 and 0.4, and between 0.6 and 0.8, except when it goes
+ * from one thumb to the other. The rail is named at its right end, and the filled part at 0.5,
  * between the two. A thumb is on each side of the filled part: the line of its callout passes behind
  * the component, and only its dot is over it. The callout of the thumb ends on the top of the high
  * one and follows it, on the loop of the drag.
@@ -5481,14 +5590,14 @@
 
 .kit-range-slider-callouts > [data-callout='3'] {
   --kit-callout-x: calc(
-    var(--kit-size-icon) / 2 + 0.55 * (100% - var(--kit-size-icon))
+    var(--kit-size-icon) / 2 + 0.5 * (100% - var(--kit-size-icon))
   );
   --kit-callout-y: var(--kit-range-slider-callouts-rail);
 }
 
 .kit-range-slider-callouts > [data-callout='4'] {
   --kit-callout-x: calc(
-    var(--kit-size-icon) / 2 + 0.7 * (100% - var(--kit-size-icon))
+    var(--kit-size-icon) / 2 + 0.6 * (100% - var(--kit-size-icon))
   );
   --kit-callout-y: calc(
     var(--kit-range-slider-callouts-rail) - var(--kit-size-icon) / 2
@@ -5525,19 +5634,19 @@
 
 @keyframes kit-range-slider-callouts-thumb {
   0%,
-  42% {
-    left: calc(var(--kit-size-icon) / 2 + 0.7 * (100% - var(--kit-size-icon)));
-    animation-timing-function: ease-in-out;
+  48% {
+    left: calc(var(--kit-size-icon) / 2 + 0.6 * (100% - var(--kit-size-icon)));
+    animation-timing-function: ease-out;
   }
-  54%,
-  60% {
-    left: calc(var(--kit-size-icon) / 2 + 0.9 * (100% - var(--kit-size-icon)));
-    animation-timing-function: ease-in-out;
+  49.5%,
+  66% {
+    left: calc(var(--kit-size-icon) / 2 + 0.8 * (100% - var(--kit-size-icon)));
+    animation-timing-function: ease-out;
   }
-  72%,
+  67.5%,
   100% {
-    left: calc(var(--kit-size-icon) / 2 + 0.7 * (100% - var(--kit-size-icon)));
-    animation-timing-function: ease-in-out;
+    left: calc(var(--kit-size-icon) / 2 + 0.6 * (100% - var(--kit-size-icon)));
+    animation-timing-function: ease-out;
   }
 }
 
