@@ -1,6 +1,6 @@
 import { expect, type Screen } from 'e2e';
 import { test } from '@e2e-dev/mobile';
-import { openScreen } from './helpers';
+import { openScreen, pressAt } from './helpers';
 
 /** Drags from one step of the list of sizes to another one. */
 async function dragStep(screen: Screen, from: string, to: string) {
@@ -69,4 +69,18 @@ test('an up or down drag from a RangeSlider scrolls the screen and keeps the val
       Math.abs(((await result.boundingBox())?.y ?? before.y) - before.y),
     )
     .toBeGreaterThan(height / 10);
+});
+
+test('a press on the label of a step moves the nearest thumb to it', async ({
+  app,
+  screen,
+}) => {
+  await openScreen(app, screen, 'RangeSlider');
+  await screen.scrollUntilVisible(screen.getByText('Sizes: s to l'));
+
+  await pressAt(screen, screen.getByText('XL').first());
+  await expect(screen.getByText('Sizes: s to xl')).toBeVisible();
+
+  await pressAt(screen, screen.getByText('XS').first());
+  await expect(screen.getByText('Sizes: xs to xl')).toBeVisible();
 });

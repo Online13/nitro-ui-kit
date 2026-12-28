@@ -82,7 +82,7 @@ export function RangeSliderScreen() {
   return (
     <DemoScreen
       title="RangeSlider"
-      description="Picks a low and a high value by dragging two thumbs along a rail. A sideways drag moves the nearest thumb, an up or down drag scrolls the screen."
+      description="Picks a low and a high value by dragging two thumbs along a rail. A sideways drag moves the nearest thumb, a press on the rail or on a step moves it there, an up or down drag scrolls the screen."
     >
       <Playground
         align="stretch"
@@ -151,7 +151,7 @@ export function RangeSliderScreen() {
 
       <Section
         title="Same place"
-        description="The direction of the drag chooses the thumb: to the left the low one, to the right the high one."
+        description="The direction of the drag, or the side of the press, chooses the thumb: to the left the low one, to the right the high one."
       >
         <Control label="both at 50">
           <Preview result={`Same: ${format(same)}`}>
