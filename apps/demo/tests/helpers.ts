@@ -9,6 +9,15 @@ export async function openScreen(app: App, screen: Screen, title: string) {
   await row.tap();
 }
 
+/**
+ * Presses the center of `target` with a finger. On Android, `tap()` activates the view that takes the
+ * press, with no place: not enough for a view that reads where the finger is.
+ */
+export async function pressAt(screen: Screen, target: Locator) {
+  const box = (await target.boundingBox())!;
+  await screen.tapAt({ x: box.x + box.width / 2, y: box.y + box.height / 2 });
+}
+
 /** Scrolls until `target` is in the top part of the screen, so the keyboard does not cover it. */
 export async function scrollAboveKeyboard(
   device: Device,

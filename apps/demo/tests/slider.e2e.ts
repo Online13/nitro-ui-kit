@@ -1,6 +1,6 @@
 import { expect } from 'e2e';
 import { test } from '@e2e-dev/mobile';
-import { openScreen } from './helpers';
+import { openScreen, pressAt } from './helpers';
 
 test('a sideways drag moves the thumb to another step', async ({
   app,
@@ -60,6 +60,6 @@ test('a press on the label of a step moves the thumb to it', async ({
   await openScreen(app, screen, 'Slider');
   await screen.scrollUntilVisible(screen.getByText('Speed: 1'));
 
-  await screen.getByText('3x').first().tap();
+  await pressAt(screen, screen.getByText('3x').first());
   await expect(screen.getByText('Speed: 3')).toBeVisible();
 });
