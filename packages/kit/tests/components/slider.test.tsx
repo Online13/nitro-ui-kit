@@ -12,7 +12,7 @@ import { expect, mock, test } from 'bun:test';
 import type { ViewRef } from 'nitro-ui-renderer';
 import { render, screen } from 'nitro-ui-testing-library';
 import { useState } from 'react';
-import { childAt, drag, setSize } from '../helpers';
+import { childAt, drag, setSize, tapAt } from '../helpers';
 
 /** Renders a slider whose thumb travels 100 points, so 10 points are 10% of the rail. */
 async function renderSlider(props: SliderProps) {
@@ -335,4 +335,75 @@ test('the types refuse options together with min, max or step', () => {
     // @ts-expect-error
     <Slider {...props} step={1} />,
   ]);
+});
+
+test('a press moves the thumb to where the finger pressed', async () => {
+  const onChange = mock();
+  const onChangeEnd = mock();
+  await renderSlider({ value: 25, max: 100, onChange, onChangeEnd });
+
+  await tapAt(screen.root!, 75);
+
+  expect(onChange.mock.calls).toEqual([[75]]);
+  expect(onChangeEnd.mock.calls).toEqual([[75]]);
+});
+
+test('a press goes to the nearest step', async () => {
+  const onChange = mock();
+  await renderSlider({ value: 0, max: 100, step: 25, onChange });
+
+  await tapAt(screen.root!, 60);
+  await tapAt(screen.root!, 65);
+
+  expect(onChange.mock.calls).toEqual([[50], [75]]);
+});
+
+test('a press on the label of a choice gives its value', async () => {
+  const onChange = mock();
+  await render(
+    <Slider
+      value="a"
+      options={[
+        { value: 'a', label: 'A' },
+        { value: 'b', label: 'B' },
+        { value: 'c', label: 'C' },
+      ]}
+      onChange={onChange}
+    />,
+  );
+  setSize(childAt(childAt(screen.root, 0), 0), { width: 100, height: 4 });
+
+  await tapAt(screen.getByText('B'), 52);
+
+  expect(onChange.mock.calls).toEqual([['b']]);
+});
+
+test('a press beside the rail gives min or max', async () => {
+  const onChange = mock();
+  await renderSlider({ value: 50, max: 100, onChange });
+
+  await tapAt(screen.root!, -8);
+  await tapAt(screen.root!, 108);
+
+  expect(onChange.mock.calls).toEqual([[0], [100]]);
+});
+
+test('a press that does not change the value calls nothing', async () => {
+  const onChange = mock();
+  const onChangeEnd = mock();
+  await renderSlider({ value: 50, max: 100, step: 25, onChange, onChangeEnd });
+
+  await tapAt(screen.root!, 55);
+
+  expect(onChange).not.toHaveBeenCalled();
+  expect(onChangeEnd).not.toHaveBeenCalled();
+});
+
+test('a disabled Slider takes no press', async () => {
+  const onChange = mock();
+  await renderSlider({ value: 25, max: 100, disabled: true, onChange });
+
+  await tapAt(screen.root!, 75);
+
+  expect(onChange).not.toHaveBeenCalled();
 });

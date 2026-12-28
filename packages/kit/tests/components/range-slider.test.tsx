@@ -12,7 +12,7 @@ import { expect, mock, test } from 'bun:test';
 import type { ViewRef } from 'nitro-ui-renderer';
 import { render, screen } from 'nitro-ui-testing-library';
 import { useState } from 'react';
-import { childAt, drag, setSize, type Element } from '../helpers';
+import { childAt, drag, setSize, tapAt, type Element } from '../helpers';
 
 /** Renders a range slider whose thumbs travel 100 points, so 10 points are 10% of the rail. */
 async function renderRangeSlider(props: RangeSliderProps) {
@@ -445,4 +445,81 @@ test('the types refuse options together with min, max or step', () => {
     // @ts-expect-error
     <RangeSlider {...props} step={1} />,
   ]);
+});
+
+test('a press moves the nearest thumb to where the finger pressed', async () => {
+  const onChange = mock();
+  const onChangeEnd = mock();
+  const value: [number, number] = [25, 75];
+  await renderRangeSlider({ value, max: 100, onChange, onChangeEnd });
+
+  await tapAt(screen.root!, 40);
+  await tapAt(screen.root!, 60);
+  await tapAt(screen.root!, 5);
+  // At the same distance from both, the low one.
+  await tapAt(screen.root!, 50);
+
+  const expected = [[[40, 75]], [[25, 60]], [[5, 75]], [[50, 75]]];
+  expect(onChange.mock.calls).toEqual(expected);
+  expect(onChangeEnd.mock.calls).toEqual(expected);
+});
+
+test('with both thumbs at the same place, the side of the press chooses the thumb', async () => {
+  const onChange = mock();
+  await renderRangeSlider({ value: [50, 50], max: 100, onChange });
+
+  await tapAt(screen.root!, 20);
+  await tapAt(screen.root!, 80);
+
+  expect(onChange.mock.calls).toEqual([[[20, 50]], [[50, 80]]]);
+});
+
+test('a press on the label of a choice gives its value', async () => {
+  const onChange = mock();
+  await render(
+    <RangeSlider value={['s', 'xl']} options={sizes} onChange={onChange} />,
+  );
+  setSize(rail(), { width: 100, height: 4 });
+
+  await tapAt(screen.getByText('M'), 52);
+
+  expect(onChange.mock.calls).toEqual([[['m', 'xl']]]);
+});
+
+test('a press keeps minDistance between the values', async () => {
+  const onChange = mock();
+  const props = { max: 100, step: 5, minDistance: 30, onChange };
+  await renderRangeSlider({ value: [20, 60], ...props });
+  await tapAt(screen.root!, 38);
+  expect(onChange.mock.calls).toEqual([[[30, 60]]]);
+
+  // No room: the values are already closer than that, at the end of the rail.
+  onChange.mockClear();
+  await renderRangeSlider({ value: [0, 10], ...props });
+  await tapAt(screen.root!, 2);
+  await renderRangeSlider({ value: [-10, 10], ...props });
+  await tapAt(screen.root!, 2);
+  expect(onChange).not.toHaveBeenCalled();
+});
+
+test('a press that does not change the values calls nothing', async () => {
+  const onChange = mock();
+  const onChangeEnd = mock();
+  const value: [number, number] = [25, 75];
+  await renderRangeSlider({ value, max: 100, step: 25, onChange, onChangeEnd });
+
+  await tapAt(screen.root!, 30);
+
+  expect(onChange).not.toHaveBeenCalled();
+  expect(onChangeEnd).not.toHaveBeenCalled();
+});
+
+test('a disabled RangeSlider takes no press', async () => {
+  const onChange = mock();
+  const value: [number, number] = [25, 75];
+  await renderRangeSlider({ value, max: 100, disabled: true, onChange });
+
+  await tapAt(screen.root!, 50);
+
+  expect(onChange).not.toHaveBeenCalled();
 });

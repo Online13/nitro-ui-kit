@@ -13,8 +13,10 @@ import {
   AnimationCurve,
   GestureRecognizerState,
   PanGestureRecognizer,
+  TapGestureRecognizer,
   View,
   type Animator,
+  type GestureRecognizer,
   type ViewProps,
   type ViewRef,
   type ViewSpec,
@@ -156,7 +158,7 @@ const railHeight = spacing.xs; // 4
 const thumbBorder = spacing.xxs; // 2
 
 /**
- * Picks a value by dragging a thumb along a rail: a number between `min` and `max`, or one of the
+ * Picks a value by dragging a thumb along a rail, or by a press on it: a number between `min` and `max`, or one of the
  * choices of `options`.
  *
  * It is built from parts: `SliderTrack`, `SliderRange`, `SliderSteps` and `SliderThumb`. Without
@@ -164,7 +166,10 @@ const thumbBorder = spacing.xxs; // 2
  *
  * Controlled: it draws `value`. A drag calls `onChange` each time the value changes, and the thumb
  * follows when the app sets `value`. A drag that starts mostly vertical is left to the scroll view
- * around the Slider. A press on the rail does not move the thumb.
+ * around the Slider.
+ *
+ * A press on the rail or on the label of a step moves the thumb there, to the nearest step when there
+ * are steps.
  *
  * The thumb and the range are placed by layout, in percent of the rail, so they follow the width
  * of the Slider. During a drag, the Slider moves them with a translation, through their refs, and
@@ -222,18 +227,22 @@ export function Slider<T extends string | number>(props: SliderProps<T>) {
    */
   const sent = useRef<number | undefined>(undefined);
 
-  // The recognizer is created in the same effect that disposes it, as in `Pressable`.
-  const [recognizers, setRecognizers] = useState<PanGestureRecognizer[]>([]);
+  // The recognizers are created in the same effect that disposes them, as in `Pressable`.
+  const [recognizers, setRecognizers] = useState<GestureRecognizer[]>([]);
   useLayoutEffect(() => {
     const pan = createDragRecognizer(handlers, rail, sent, setDragPlace);
-    setRecognizers([pan]);
-    return () => pan.dispose();
+    const tap = createTapRecognizer(handlers, rail, sent);
+    setRecognizers([pan, tap]);
+    return () => {
+      pan.dispose();
+      tap.dispose();
+    };
   }, []);
 
-  // Without `onChange`, the Slider takes no drag, and is not dimmed.
+  // Without `onChange`, the Slider takes no drag and no press, and is not dimmed.
   const draggable = !disabled && onChange !== undefined;
   useLayoutEffect(() => {
-    for (const pan of recognizers) pan.isEnabled = draggable;
+    for (const recognizer of recognizers) recognizer.isEnabled = draggable;
   }, [recognizers, draggable]);
 
   const dragging = draggable && dragPlace !== undefined;
@@ -610,6 +619,32 @@ function createDragRecognizer(
   };
 
   return pan;
+}
+
+/**
+ * The tap of a press: the value goes to where the finger pressed along the rail. The steps are
+ * placed along the rail too, so a press on a label gives its step. A press that does not change the
+ * value calls nothing.
+ */
+function createTapRecognizer(
+  handlers: RefObject<DragHandlers>,
+  rail: RefObject<ViewRef | null>,
+  sent: RefObject<number | undefined>,
+): TapGestureRecognizer {
+  const tap = new TapGestureRecognizer();
+  tap.onTap = (recognizer) => {
+    const { value, onChange, onChangeEnd, min, max, step } = handlers.current;
+    const width = rail.current?.getFrame().width ?? 0;
+    if (rail.current === null || width <= 0) return;
+    const { x } = recognizer.location(rail.current);
+    const next = toValue(x / width, min, max, step);
+    if (next === value) return;
+    // Not a value of a drag: the thumb is not there yet, and slides.
+    sent.current = undefined;
+    onChange?.(next);
+    onChangeEnd?.(next);
+  };
+  return tap;
 }
 
 /** Whether the finger moved more sideways than up or down. */

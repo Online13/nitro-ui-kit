@@ -13,8 +13,10 @@ import {
   AnimationCurve,
   GestureRecognizerState,
   PanGestureRecognizer,
+  TapGestureRecognizer,
   View,
   type Animator,
+  type GestureRecognizer,
   type ViewProps,
   type ViewRef,
   type ViewSpec,
@@ -194,8 +196,10 @@ const thumbBorder = spacing.xxs; // 2
  * Controlled: it draws `value`. A drag moves the thumb that is the nearest to the finger when it
  * begins, and calls `onChange` each time its value changes. The thumbs do not cross. When they are at
  * the same place, a drag to the left moves the low one, and a drag to the right the high one. A drag
- * that starts mostly vertical is left to the scroll view around the RangeSlider. A press on the rail
- * does not move a thumb.
+ * that starts mostly vertical is left to the scroll view around the RangeSlider.
+ *
+ * A press on the rail or on the label of a step moves the nearest thumb there, to the nearest step
+ * when there are steps.
  *
  * The thumbs and the filled part are placed by layout, in percent of the rail, so they follow the
  * width of the RangeSlider. During a drag, the RangeSlider moves them with a translation, through
@@ -256,18 +260,22 @@ export function RangeSlider<T extends string | number>(
    */
   const sent = useRef<Pair | undefined>(undefined);
 
-  // The recognizer is created in the same effect that disposes it, as in `Pressable`.
-  const [recognizers, setRecognizers] = useState<PanGestureRecognizer[]>([]);
+  // The recognizers are created in the same effect that disposes them, as in `Pressable`.
+  const [recognizers, setRecognizers] = useState<GestureRecognizer[]>([]);
   useLayoutEffect(() => {
     const pan = createDragRecognizer(handlers, rail, sent, setDragPlaces);
-    setRecognizers([pan]);
-    return () => pan.dispose();
+    const tap = createTapRecognizer(handlers, rail, sent);
+    setRecognizers([pan, tap]);
+    return () => {
+      pan.dispose();
+      tap.dispose();
+    };
   }, []);
 
-  // Without `onChange`, the RangeSlider takes no drag, and is not dimmed.
+  // Without `onChange`, the RangeSlider takes no drag and no press, and is not dimmed.
   const draggable = !disabled && onChange !== undefined;
   useLayoutEffect(() => {
-    for (const pan of recognizers) pan.isEnabled = draggable;
+    for (const recognizer of recognizers) recognizer.isEnabled = draggable;
   }, [recognizers, draggable]);
 
   const dragging = draggable && dragPlaces !== undefined;
@@ -738,7 +746,13 @@ function createDragRecognizer(
         if (x === 0) return;
         drag.bound = x < 0 ? 'low' : 'high';
       }
-      const next = moveThumb(drag, (x - drag.x) / drag.width, handlers.current);
+      const start = drag.places[drag.bound === 'low' ? 0 : 1];
+      const next = moveThumb(
+        drag.bound,
+        drag.value,
+        start + (x - drag.x) / drag.width,
+        handlers.current,
+      );
       if (next[0] === drag.value[0] && next[1] === drag.value[1]) return;
       drag.value = next;
       sent.current = next;
@@ -755,6 +769,39 @@ function createDragRecognizer(
   };
 
   return pan;
+}
+
+/**
+ * The tap of a press: the nearest thumb goes to where the finger pressed along the rail, and the low
+ * one at the same distance. The steps are placed along the rail too, so a press on a label gives its
+ * step. A press that does not change the values calls nothing.
+ */
+function createTapRecognizer(
+  handlers: RefObject<DragHandlers>,
+  rail: RefObject<ViewRef | null>,
+  sent: RefObject<Pair | undefined>,
+): TapGestureRecognizer {
+  const tap = new TapGestureRecognizer();
+  tap.onTap = (recognizer) => {
+    const { value, onChange, onChangeEnd, min, max } = handlers.current;
+    const width = rail.current?.getFrame().width ?? 0;
+    if (rail.current === null || width <= 0) return;
+    const { x } = recognizer.location(rail.current);
+    const places = toFractions(value, min, max);
+    const bound =
+      nearestThumb(x, places, width) ??
+      (x < places[0] * width ? 'low' : 'high');
+    const drawn = toDrawn(value, min, max);
+    const next = moveThumb(bound, drawn, x / width, handlers.current);
+    // `drawn` itself: there is no room for `minDistance`.
+    if (next === drawn) return;
+    if (next[0] === value[0] && next[1] === value[1]) return;
+    // Not the values of a drag: the thumb is not there yet, and slides.
+    sent.current = undefined;
+    onChange?.([...next]);
+    onChangeEnd?.([...next]);
+  };
+  return tap;
 }
 
 /** Whether the finger moved more sideways than up or down. */
@@ -776,36 +823,36 @@ function nearestThumb(x: number, [low, high]: Pair, width: number) {
 }
 
 /**
- * The values once the thumb of the drag has moved by `moved`, a part of the rail. It stops at
+ * The values once the thumb `bound` has moved to `place`, from 0 to 1 on the rail. It stops at
  * `minDistance` of the other one, on the last step that respects it. When there is no room for that
  * distance, the values do not change.
  */
 function moveThumb(
-  { bound, places, value }: Drag,
-  moved: number,
+  bound: 'low' | 'high',
+  value: Pair,
+  place: number,
   { min, max, step, minDistance }: DragHandlers,
 ): Pair {
   const distance = Math.max(minDistance, 0);
   const [low, high] = value;
+  const wanted = toValue(place, min, max, step);
   let next: Pair;
   if (bound === 'low') {
-    const place = toValue(places[0] + moved, min, max, step);
     const limit = high - distance;
     next = [
-      place > limit
+      wanted > limit
         ? Math.max(toStep(limit, min, step, Math.floor), min)
-        : place,
+        : wanted,
       high,
     ];
   } else {
-    const place = toValue(places[1] + moved, min, max, step);
     const limit = low + distance;
     const end = toValue(1, min, max, step);
     next = [
       low,
-      place < limit
+      wanted < limit
         ? Math.min(toStep(limit, min, step, Math.ceil), end)
-        : place,
+        : wanted,
     ];
   }
   const isTooClose = next[1] - next[0] < distance - tolerance * (max - min);

@@ -1,6 +1,7 @@
 import {
   GestureRecognizerState,
   PanGestureRecognizer,
+  TapGestureRecognizer,
   type ViewRef,
 } from 'nitro-ui-renderer';
 import { act, screen, userEvent } from 'nitro-ui-testing-library';
@@ -61,6 +62,29 @@ export function setSize(
 ) {
   const view = element.refValue as ViewRef;
   view.getFrame = () => ({ x: 0, y: 0, ...size });
+}
+
+/**
+ * Presses an element at `x`, in the view the recognizer asks the location in. Like `drag`, it goes to
+ * the nearest view that takes it, and does nothing when no view does.
+ */
+export async function tapAt(element: Element, x: number) {
+  for (
+    let target: Element | null = element;
+    target !== null;
+    target = target.parent
+  ) {
+    const recognizers = (target.props.gestureRecognizers ?? []) as object[];
+    const tap = recognizers.find(
+      (recognizer): recognizer is TapGestureRecognizer =>
+        recognizer instanceof TapGestureRecognizer && recognizer.isEnabled,
+    );
+    if (tap === undefined) continue;
+    const view = target.refValue as ViewRef;
+    tap.location = () => ({ x, y: 0 });
+    await act(() => tap.onTap?.(tap, view));
+    return;
+  }
 }
 
 /**

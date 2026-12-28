@@ -71,7 +71,7 @@ export function SliderScreen() {
   return (
     <DemoScreen
       title="Slider"
-      description="Picks a number in a range, or a choice in a list, by dragging a thumb along a rail. A sideways drag moves the thumb, an up or down drag scrolls the screen."
+      description="Picks a number in a range, or a choice in a list, by dragging a thumb along a rail. A sideways drag moves the thumb, a press on the rail or on a step moves it there, an up or down drag scrolls the screen."
     >
       <Playground
         align="stretch"

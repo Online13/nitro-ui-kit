@@ -387,7 +387,7 @@
       "name": "slider",
       "type": "component",
       "title": "Slider",
-      "description": "Picks a number in a range, or a choice in a list, by dragging a thumb along a rail. Composed of SliderTrack, SliderRange, SliderSteps and SliderThumb.",
+      "description": "Picks a number in a range, or a choice in a list, by dragging a thumb along a rail, or by a press on it. Composed of SliderTrack, SliderRange, SliderSteps and SliderThumb.",
       "files": [
         {
           "path": "components/slider.tsx",
@@ -401,7 +401,7 @@
       "name": "range-slider",
       "type": "component",
       "title": "RangeSlider",
-      "description": "Picks a low and a high value by dragging two thumbs along a rail. Composed of RangeSliderTrack, RangeSliderRange, RangeSliderSteps and RangeSliderThumb.",
+      "description": "Picks a low and a high value by dragging two thumbs along a rail, or by a press on it. Composed of RangeSliderTrack, RangeSliderRange, RangeSliderSteps and RangeSliderThumb.",
       "files": [
         {
           "path": "components/range-slider.tsx",
