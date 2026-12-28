@@ -1,0 +1,413 @@
+---
+title: RangeSlider
+description: Picks a low and a high value by dragging two thumbs along a rail.
+status: new
+---
+
+<PhonePreview frame="none">
+  <div className="kit-callouts">
+    <div
+      className="kit-callouts-figure kit-range-slider-callouts"
+      data-markers="sides"
+    >
+      <div
+        className="kit-touch-area kit-range-slider-demo"
+        data-callout-part="1"
+        data-callout-container="root"
+      >
+        <span className="kit-slider kit-range-slider">
+          <span className="kit-slider-rail" data-callout-part="2">
+            <span className="kit-slider-fill" data-callout-part="3" />
+          </span>
+          <span
+            className="kit-slider-thumb"
+            data-bound="low"
+            data-callout-part="4"
+          />
+          <span
+            className="kit-slider-thumb"
+            data-bound="high"
+            data-callout-part="4"
+          />
+        </span>
+        <span
+          className="kit-slider-steps kit-type-caption"
+          style={{ '--kit-slider-steps': 6 }}
+          data-text-color="secondary"
+          data-callout-part="5"
+        >
+          <span>0</span>
+          <span>20</span>
+          <span>40</span>
+          <span>60</span>
+          <span>80</span>
+          <span>100</span>
+        </span>
+        <span className="kit-touch" aria-hidden="true" />
+      </div>
+      <span className="kit-callout" data-callout="1" data-side="start">
+        <span className="kit-callout-label">RangeSlider</span>
+      </span>
+      <span className="kit-callout" data-callout="2" data-side="end">
+        <span className="kit-callout-label">RangeSliderTrack</span>
+      </span>
+      <span className="kit-callout" data-callout="3" data-side="start">
+        <span className="kit-callout-label">RangeSliderRange</span>
+      </span>
+      <span className="kit-callout" data-callout="4" data-side="end">
+        <span className="kit-callout-label">RangeSliderThumb</span>
+      </span>
+      <span className="kit-callout" data-callout="5" data-side="start">
+        <span className="kit-callout-label">RangeSliderSteps</span>
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+`RangeSlider` is built from parts, like [Slider](/docs/components/slider):
+
+- `RangeSlider`: holds the two values and takes the drag. Without children, it draws its parts in their default look: the rail, the filled part and the two thumbs, and the steps with `options`.
+- `RangeSliderTrack`: the rail, in `border`.
+- `RangeSliderRange`: the part of the rail between the thumbs, in `primary`. It goes inside `RangeSliderTrack`.
+- `RangeSliderThumb`: one thumb, an `onPrimary` circle with a `primary` ring. `bound` says which value it moves, `low` or `high`.
+- `RangeSliderSteps`: the steps, at equal distances along the rail.
+
+The values are of one of two kinds, never both:
+
+- **A range of numbers**, with `min`, `max` and `step`. With `step`, the values are `min`, `min + step`, `min + 2 * step` and so on, up to `max`; without it, any value in the range.
+- **A list of choices**, with `options`. Each choice has a `value`, which `value` and `onChange` use, and a `label`, the element its step shows. The choices are at equal distances, whatever their values.
+
+The RangeSlider is controlled: it draws `value`, and a drag calls `onChange` each time a value changes, then `onChangeEnd` once with the last values when the finger lifts. Both get the two values, the low one first.
+
+A drag moves the thumb that is the nearest to the finger when it begins, and keeps it until the finger lifts. The thumb moves by the distance the finger travels along the rail: it does not jump to the finger. A press on the rail does nothing.
+
+The thumbs do not cross: the one that is dragged stops at the other. They can be at the same place, unless `minDistance` keeps them apart. The direction of the drag then chooses the thumb: to the left the low one, to the right the high one. `minDistance` limits the drags only: two closer values set by the app are drawn as they are.
+
+When `value` changes outside a drag, for example when the app resets it, the thumbs and the filled part slide to it in `motion.press` seconds. During a free drag they follow the finger. With `step` or `options`, they slide to each step the finger reaches, in the same time; steps closer than half a thumb follow the finger instead. The first render does not animate.
+
+The drag begins only when the finger moves more sideways than up or down. A drag that starts up or down is left to the scroll view around the RangeSlider, so the screen scrolls.
+
+The rail is `spacing.xs` (4 points) high, with round ends, in an area `sizes.hitTarget` (44 points) high. It runs between the centers of a thumb at both ends, so it depends on the size of the thumbs: set that size with `thumbSize` on `RangeSlider`, `sizes.icon` (24 points) by default. The steps add their height to the RangeSlider, and the drag can start on them too.
+
+Without `onChange`, the RangeSlider only shows the values and takes no drag. `disabled` dims it to `opacity.disabled`, and it takes no drag either. It draws no title: a `Field` or the row around it gives one, and the app shows the values where it needs them.
+
+## Installation
+
+```npm
+npx nitro-ui-kit add range-slider
+```
+
+Also copies: `text`, `base-text`.
+
+## Usage
+
+```tsx
+import {
+  RangeSlider,
+  RangeSliderRange,
+  RangeSliderSteps,
+  RangeSliderThumb,
+  RangeSliderTrack,
+} from '../components/ui/range-slider';
+```
+
+Keep the two values in a state and update it in `onChange`. Without `min` and `max`, the range is 0 to 1.
+
+```tsx
+const [price, setPrice] = useState<[number, number]>([20, 80]);
+
+<RangeSlider min={0} max={100} value={price} onChange={setPrice} />;
+```
+
+Use `onChangeEnd` for work that should run once per drag, such as a search. `onChange` still updates the state during the drag, so the thumb follows the finger.
+
+```tsx
+<RangeSlider
+  min={0}
+  max={500}
+  step={10}
+  value={price}
+  onChange={setPrice}
+  onChangeEnd={search}
+/>
+```
+
+Set `minDistance` to keep the two values apart. With `step`, the thumb stops on the last step that respects it.
+
+```tsx
+<RangeSlider
+  min={0}
+  max={500}
+  minDistance={50}
+  value={price}
+  onChange={setPrice}
+/>
+```
+
+### Steps
+
+Give the choices in `options` when they are not a range of numbers: each one is a step, shown under the rail, and the thumbs stop only on them. `onChange` gives the `value` of the two choices. Declare the list outside the component, so it is the same at each render. Here `minDistance` is a number of choices.
+
+```tsx
+const sizes = [
+  { value: 'xs', label: 'XS' },
+  { value: 's', label: 'S' },
+  { value: 'm', label: 'M' },
+  { value: 'l', label: 'L' },
+  { value: 'xl', label: 'XL' },
+];
+
+const [size, setSize] = useState<[string, string]>(['s', 'l']);
+
+<RangeSlider options={sizes} value={size} onChange={setSize} />;
+```
+
+On a range, `count` sets the number of steps drawn, and `step` the values of the drag. Set both, so that the thumbs stop on the steps. Without `step`, they are marks along a free range.
+
+```tsx
+<RangeSlider min={0} max={100} step={25} value={level} onChange={setLevel}>
+  <RangeSliderTrack>
+    <RangeSliderRange />
+  </RangeSliderTrack>
+  <RangeSliderSteps count={5} />
+  <RangeSliderThumb bound="low" />
+  <RangeSliderThumb bound="high" />
+</RangeSlider>
+```
+
+### Parts
+
+Write the parts to restyle them, move them or leave one out. They take the props of a `View`. Put `RangeSliderSteps` before `RangeSliderTrack` to show the steps above the rail, and the thumbs last, so they are drawn over the others.
+
+```tsx
+<RangeSlider options={sizes} value={size} onChange={setSize}>
+  <RangeSliderTrack layout={{ height: spacing.sm }}>
+    <RangeSliderRange style={{ background: theme.accent }} />
+  </RangeSliderTrack>
+  <RangeSliderSteps
+    renderItem={({ label, inRange }) => (
+      <View style={{ opacity: inRange ? 1 : opacity.disabled }}>{label}</View>
+    )}
+  />
+  <RangeSliderThumb bound="low" style={{ borderColor: theme.accent }} />
+  <RangeSliderThumb bound="high" style={{ borderColor: theme.accent }} />
+</RangeSlider>
+```
+
+## Use cases
+
+### Search filters
+
+A `Field` gives each RangeSlider a label, and its description shows the two values during the drag. The search runs once, when the drag ends.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Filters</span>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-field">
+      <span
+        className="kit-field-label kit-type-secondary"
+        data-text-color="primary"
+      >
+        Price
+      </span>
+      <span
+        className="kit-slider kit-range-slider"
+        style={{
+          '--kit-range-slider-low': 0.2,
+          '--kit-range-slider-high': 0.6,
+        }}
+      >
+        <span className="kit-slider-rail">
+          <span className="kit-slider-fill" />
+        </span>
+        <span className="kit-slider-thumb" data-bound="low" />
+        <span className="kit-slider-thumb" data-bound="high" />
+      </span>
+      <span
+        className="kit-field-description kit-type-caption"
+        data-text-color="secondary"
+      >
+        $10 to $30
+      </span>
+    </div>
+    <div className="kit-field">
+      <span
+        className="kit-field-label kit-type-secondary"
+        data-text-color="primary"
+      >
+        Length
+      </span>
+      <span
+        className="kit-slider kit-range-slider"
+        style={{
+          '--kit-range-slider-low': 0.2,
+          '--kit-range-slider-high': 0.7,
+        }}
+      >
+        <span className="kit-slider-rail">
+          <span className="kit-slider-fill" />
+        </span>
+        <span className="kit-slider-thumb" data-bound="low" />
+        <span className="kit-slider-thumb" data-bound="high" />
+      </span>
+      <span
+        className="kit-field-description kit-type-caption"
+        data-text-color="secondary"
+      >
+        200 to 700 pages
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<Field>
+  <FieldLabel>Price</FieldLabel>
+  <RangeSlider
+    min={0}
+    max={50}
+    step={5}
+    minDistance={5}
+    value={price}
+    onChange={setPrice}
+    onChangeEnd={search}
+  />
+  <FieldDescription>{`$${price[0]} to $${price[1]}`}</FieldDescription>
+</Field>
+<Field>
+  <FieldLabel>Length</FieldLabel>
+  <RangeSlider
+    min={0}
+    max={1000}
+    step={50}
+    value={pages}
+    onChange={setPages}
+    onChangeEnd={search}
+  />
+  <FieldDescription>{`${pages[0]} to ${pages[1]} pages`}</FieldDescription>
+</Field>
+```
+
+### Sizes of a list
+
+The sizes have an order but are not numbers: `options` puts them at equal distances, and the thumbs stop only on them. The ones between the two thumbs stand out with `renderItem`.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">T-shirts</span>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-field">
+      <span
+        className="kit-field-label kit-type-secondary"
+        data-text-color="primary"
+      >
+        Sizes
+      </span>
+      <div>
+        <span
+          className="kit-slider kit-range-slider"
+          style={{
+            '--kit-range-slider-low': 0.25,
+            '--kit-range-slider-high': 0.75,
+          }}
+        >
+          <span className="kit-slider-rail">
+            <span className="kit-slider-fill" />
+          </span>
+          <span className="kit-slider-thumb" data-bound="low" />
+          <span className="kit-slider-thumb" data-bound="high" />
+        </span>
+        <span
+          className="kit-slider-steps kit-type-caption"
+          style={{ '--kit-slider-steps': 5 }}
+          data-text-color="secondary"
+        >
+          <span>XS</span>
+          <span data-text-color="accent">S</span>
+          <span data-text-color="accent">M</span>
+          <span data-text-color="accent">L</span>
+          <span>XL</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+<Field>
+  <FieldLabel>Sizes</FieldLabel>
+  <RangeSlider options={sizes} value={size} onChange={setSize}>
+    <RangeSliderTrack>
+      <RangeSliderRange />
+    </RangeSliderTrack>
+    <RangeSliderSteps
+      renderItem={({ value, inRange }) => (
+        <Text variant="caption" color={inRange ? 'accent' : 'secondary'}>
+          {String(value).toUpperCase()}
+        </Text>
+      )}
+    />
+    <RangeSliderThumb bound="low" />
+    <RangeSliderThumb bound="high" />
+  </RangeSlider>
+</Field>
+```
+
+## Props
+
+### RangeSlider
+
+| Prop          | Type                                              | Default      | Description                                                                                                                          |
+| ------------- | ------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `value`       | `readonly [number, number]`, or `readonly [T, T]` | None         | The low and the high value, drawn between `min` and `max`. With `options`, the `value` of the two choices, in the order of the list. |
+| `onChange`    | `(value) => void`                                 | None         | Called during a drag, each time a value changes, with both. Not set: the RangeSlider only shows `value`.                             |
+| `onChangeEnd` | `(value) => void`                                 | None         | Called once when a drag ends, with the last values.                                                                                  |
+| `min`         | `number`                                          | `0`          | The value at the left end. Not with `options`.                                                                                       |
+| `max`         | `number`                                          | `1`          | The value at the right end. Not with `options`.                                                                                      |
+| `step`        | `number`                                          | None         | The values are `min`, `min + step`, `min + 2 * step`... up to `max`. Not set: any value. Not with `options`.                         |
+| `options`     | `RangeSliderOption<T>[]`                          | None         | The choices, `{ value: T; label: ReactNode }`, where `T` is a string or a number. A string `label` is drawn as a caption.            |
+| `minDistance` | `number`                                          | `0`          | The smallest distance a drag leaves between the two values: in the unit of `value`, or in number of choices with `options`.          |
+| `children`    | `ReactNode`                                       | Default look | The parts.                                                                                                                           |
+| `thumbSize`   | `number`                                          | `sizes.icon` | Width and height of the thumbs.                                                                                                      |
+| `disabled`    | `boolean`                                         | `false`      | Dims the RangeSlider to `opacity.disabled`, and it takes no drag.                                                                    |
+| `layout`      | `ViewProps['layout']`                             | None         | Merged over the layout of the area that takes the drag: its keys win. `flex: 1` fills a row.                                         |
+
+### RangeSliderTrack, RangeSliderRange
+
+They take the props of a `View`, merged over their own. The RangeSlider sets the place of `RangeSliderRange`.
+
+### RangeSliderThumb
+
+It takes the props of a `View` too. The RangeSlider sets its place and its size.
+
+| Prop    | Type              | Default  | Description                 |
+| ------- | ----------------- | -------- | --------------------------- |
+| `bound` | `'low' \| 'high'` | Required | The value this thumb moves. |
+
+### RangeSliderSteps
+
+It takes the props of a `View` too.
+
+| Prop         | Type                                   | Default     | Description                                                                  |
+| ------------ | -------------------------------------- | ----------- | ---------------------------------------------------------------------------- |
+| `count`      | `number`                               | `2`         | The number of steps on a range, at equal distances. Not used with `options`. |
+| `renderItem` | `(step: RangeSliderStep) => ReactNode` | The `label` | Draws one step, centered on its place.                                       |
+
+`renderItem` gets a `RangeSliderStep`:
+
+| Key        | Type               | Description                                                        |
+| ---------- | ------------------ | ------------------------------------------------------------------ |
+| `value`    | `string \| number` | The `value` of the choice, or the number at this place of a range. |
+| `label`    | `ReactNode`        | The `label` of the choice, or the number as a caption.             |
+| `index`    | `number`           | The place of the step, from 0.                                     |
+| `inRange`  | `boolean`          | The step is between the two thumbs, or under one.                  |
+| `selected` | `boolean`          | A thumb is on this step.                                           |
+
+## Related
+
+- [Slider](/docs/components/slider)
+- [Field](/docs/components/field)
+- [ChipGroup](/docs/components/chip-group)

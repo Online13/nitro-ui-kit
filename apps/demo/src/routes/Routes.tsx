@@ -28,6 +28,7 @@ import { SegmentedControlScreen } from '../screens/SegmentedControlScreen';
 import { SelectScreen } from '../screens/SelectScreen';
 import { SkeletonScreen } from '../screens/SkeletonScreen';
 import { SliderScreen } from '../screens/SliderScreen';
+import { RangeSliderScreen } from '../screens/RangeSliderScreen';
 import { SnackbarScreen } from '../screens/SnackbarScreen';
 import { SnackbarTabsScreen } from '../screens/SnackbarTabsScreen';
 import { SpinnerScreen } from '../screens/SpinnerScreen';
@@ -79,6 +80,10 @@ export function Routes() {
         <Stack.Screen name={routes.RADIO} component={RadioScreen} />
         <Stack.Screen name={routes.SELECT} component={SelectScreen} />
         <Stack.Screen name={routes.SLIDER} component={SliderScreen} />
+        <Stack.Screen
+          name={routes.RANGE_SLIDER}
+          component={RangeSliderScreen}
+        />
         {/* Display */}
         <Stack.Screen name={routes.ICON} component={IconScreen} />
         <Stack.Screen name={routes.AVATAR} component={AvatarScreen} />

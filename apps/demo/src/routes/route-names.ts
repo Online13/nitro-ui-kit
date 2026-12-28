@@ -27,6 +27,7 @@ export const routes = {
   RADIO: 'Radio',
   SELECT: 'Select',
   SLIDER: 'Slider',
+  RANGE_SLIDER: 'RangeSlider',
   // Display
   ICON: 'Icon',
   AVATAR: 'Avatar',

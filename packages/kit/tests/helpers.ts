@@ -66,11 +66,12 @@ export function setSize(
 /**
  * Drags an element with one finger, through each of the `positions`, in points from where the
  * finger went down. Like a tap, it goes to the nearest view that takes it, and does nothing when no
- * view does.
+ * view does. `start` is where the finger goes down, in the view the recognizer asks the location in.
  */
 export async function drag(
   element: Element,
   positions: { x?: number; y?: number }[],
+  start = 0,
 ) {
   let target: Element | null = element;
   let pan: PanGestureRecognizer | undefined;
@@ -88,7 +89,11 @@ export async function drag(
   const view = target.refValue as ViewRef;
   const move = (state: GestureRecognizerState, { x = 0, y = 0 }) =>
     act(() => {
-      Object.assign(recognizer, { state, translation: () => ({ x, y }) });
+      Object.assign(recognizer, {
+        state,
+        translation: () => ({ x, y }),
+        location: () => ({ x: start + x, y }),
+      });
       recognizer.onPan?.(recognizer, view);
     });
 

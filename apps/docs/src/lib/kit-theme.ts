@@ -96,7 +96,7 @@ export const colorTokens: ColorToken[] = [
     light: 'gray[200]',
     dark: 'gray[800]',
     usedBy:
-      'Unselected `Chip` border. `Input` and `Textarea` `variant="outline"` border without an error. `ItemGroup` border and separators. `Divider`. Unchecked `Checkbox` border without `invalid`. Unselected `Radio` border. `Switch` track when off. `Slider` rail. `TabsList` hairline. `Accordion` separators. `SelectTrigger` `variant="outline"` border without `invalid`.',
+      'Unselected `Chip` border. `Input` and `Textarea` `variant="outline"` border without an error. `ItemGroup` border and separators. `Divider`. Unchecked `Checkbox` border without `invalid`. Unselected `Radio` border. `Switch` track when off. `Slider` and `RangeSlider` rail. `TabsList` hairline. `Accordion` separators. `SelectTrigger` `variant="outline"` border without `invalid`.',
   },
   {
     name: 'primary',
@@ -104,7 +104,7 @@ export const colorTokens: ColorToken[] = [
     light: 'gray[900]',
     dark: 'white',
     usedBy:
-      '`Button` `color="primary"`: `filled` background, `outline` border and content, `ghost` and `link` content. `Fab` `color="primary"` background. Checked `Checkbox` box. Selected `Radio` border and dot. `Switch` track when on. `Slider` fill and thumb ring. `TabsList` line under the selected tab. `SelectItemCheck`.',
+      '`Button` `color="primary"`: `filled` background, `outline` border and content, `ghost` and `link` content. `Fab` `color="primary"` background. Checked `Checkbox` box. Selected `Radio` border and dot. `Switch` track when on. `Slider` and `RangeSlider` fill and thumb ring. `TabsList` line under the selected tab. `SelectItemCheck`.',
   },
   {
     name: 'onPrimary',
@@ -112,7 +112,7 @@ export const colorTokens: ColorToken[] = [
     light: 'white',
     dark: 'black',
     usedBy:
-      '`Button` `filled` `primary` content. `Fab` `primary` content. `BaseText` `onPrimary` color. `Checkbox` check mark. `Switch` thumb. `Slider` thumb.',
+      '`Button` `filled` `primary` content. `Fab` `primary` content. `BaseText` `onPrimary` color. `Checkbox` check mark. `Switch` thumb. `Slider` and `RangeSlider` thumbs.',
   },
   {
     name: 'secondary',
@@ -276,8 +276,8 @@ export const sizes = {
 
 export const opacity = {
   /**
-   * Disabled controls: Button, IconButton, Fab, Checkbox, Radio, Select, Switch, Slider, TabsTrigger,
-   * AccordionTrigger.
+   * Disabled controls: Button, IconButton, Fab, Checkbox, Radio, Select, Switch, Slider, RangeSlider,
+   * TabsTrigger, AccordionTrigger.
    */
   disabled: 0.4,
 };
