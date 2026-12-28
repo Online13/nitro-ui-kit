@@ -236,3 +236,34 @@ The kit components read the theme of the app through `@kit/theme/theme`. Compone
 Name it `theme` if apps set your registry as the `registry` of their config: `nitro-ui-kit init` adds the item named `theme` from that registry. See [Use the registry in an app](/docs/registry/build-and-hosting#use-the-registry-in-an-app).
 
 The kit theme is in [`packages/kit/theme`](https://github.com/Online13/nitro-ui-kit/tree/main/packages/kit/theme). Its tokens are described in [Foundations](/docs/foundations).
+
+### Use the tokens of the kit
+
+Read only the tokens that the kit theme has. An app can add its own to its `theme.ts`, such as a `success` color. A component of your registry that reads `theme.success` works in that app, and does not compile in an app without this color. Neither the build nor `add` reports it: they check that the theme file exists, not what is in it.
+
+To find the tokens your app added, compare its theme with the one of the kit. This command writes nothing, and reads the registry of the config, which is the kit unless you changed it:
+
+```npm
+npx nitro-ui-kit add theme --diff
+```
+
+When a component needs a color the kit theme does not have, use a kit color by default, and take the color in a prop:
+
+```tsx title="components/quantity.tsx"
+import { View, type ColorValue } from 'nitro-ui-renderer';
+import { useTheme } from '@kit/theme/theme';
+
+export interface QuantityProps {
+  /** Background color. Default: theme `accent`. */
+  background?: ColorValue;
+}
+
+export function Quantity({ background }: QuantityProps) {
+  const theme = useTheme();
+  return <View style={{ background: background ?? theme.accent }} />;
+}
+```
+
+An app that has the color passes it: `<Quantity background={theme.success} />`.
+
+To be sure that a component works in another app, [test the registry in a new app](/docs/registry/github#test-before-you-push).

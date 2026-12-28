@@ -21,7 +21,35 @@ Put `registry.json` at the root of the repository, next to the folders of the fi
 
 `registry.json` has the same format as for a hosted registry. See [`registry.json`](/docs/registry/registry-json). The repository needs nothing else.
 
-Commit and push. The registry is ready.
+[Test the registry](#test-before-you-push), then commit and push. The registry is ready.
+
+## Test before you push
+
+The CLI reads a GitHub registry from GitHub only. To try yours before you push it, build it and serve it from your computer, as a [hosted registry](/docs/registry/build-and-hosting). The items are the same.
+
+1. In a clone of the [nitro-ui-kit repository](https://github.com/Online13/nitro-ui-kit), after `bun install`, build the registry into a folder outside of it, so that the built files are not in your commits. The build also checks `registry.json` and the imports:
+
+   ```bash
+   bun run registry:build --index ../ui/registry.json --out ../ui-build/r
+   ```
+
+2. Serve the folder that holds `r`, `ui-build` here, with any static file server, for example on `http://localhost:3000`.
+
+3. Create a new NitroUI app, and run `nitro-ui-kit init` in it. Do not use the app the components come from: its theme and its kit components can have changes that the other apps do not have.
+
+4. In the new app, add an item by its URL:
+
+   ```npm
+   npx nitro-ui-kit add http://localhost:3000/r/elapsed-time.json
+   ```
+
+5. Run the type-check of the new app:
+
+   ```npm
+   npx tsc --noEmit
+   ```
+
+An error in a file of your registry is an error every app would get. The most common one is a token that only your app has: see [Use the tokens of the kit](/docs/registry/registry-json#use-the-tokens-of-the-kit).
 
 ## Add an item
 
