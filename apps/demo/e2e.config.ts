@@ -26,4 +26,9 @@ export default {
     },
   ],
   workers: 1,
+  // A read of the screen of a Limrun simulator can take more than 5 seconds, the default time of an
+  // `expect`. The three times are only limits: a test that passes does not wait for them.
+  timeout: 300_000,
+  actionTimeout: 90_000,
+  assertionTimeout: 20_000,
 } satisfies E2EConfig;
