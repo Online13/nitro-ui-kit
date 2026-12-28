@@ -1,13 +1,14 @@
 import { expect } from 'e2e';
 import { test } from '@e2e-dev/mobile';
-import { openScreen, pressAt } from './helpers';
+import { openScreen, pressAt, scrollToTop } from './helpers';
 
 test('a sideways drag moves the thumb to another step', async ({
   app,
+  device,
   screen,
 }) => {
   await openScreen(app, screen, 'Slider');
-  await screen.scrollUntilVisible(screen.getByText('Speed: 1'));
+  await scrollToTop(device, screen, screen.getByText('Speed: 1'));
 
   // The drag can start on the steps, which have a text to find them by. The first ones: the next
   // example has the same steps.
@@ -30,7 +31,7 @@ test('an up or down drag from a Slider scrolls the screen and keeps the value', 
 }) => {
   await openScreen(app, screen, 'Slider');
   const result = screen.getByText('Speed: 1');
-  await screen.scrollUntilVisible(result);
+  await scrollToTop(device, screen, result);
   const before = (await result.boundingBox())!;
   const { height } = await device.viewport();
 
@@ -55,10 +56,11 @@ test('an up or down drag from a Slider scrolls the screen and keeps the value', 
 
 test('a press on the label of a step moves the thumb to it', async ({
   app,
+  device,
   screen,
 }) => {
   await openScreen(app, screen, 'Slider');
-  await screen.scrollUntilVisible(screen.getByText('Speed: 1'));
+  await scrollToTop(device, screen, screen.getByText('Speed: 1'));
 
   await pressAt(screen, screen.getByText('3x').first());
   await expect(screen.getByText('Speed: 3')).toBeVisible();

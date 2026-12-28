@@ -1,6 +1,6 @@
 import { expect } from 'e2e';
 import { test } from '@e2e-dev/mobile';
-import { openScreen, scrollAboveKeyboard } from './helpers';
+import { openScreen, scrollToTop } from './helpers';
 
 test('a press on the field opens the keyboard, which types in it', async ({
   app,
@@ -30,8 +30,9 @@ test('focus() opens the keyboard, and blur() closes it', async ({
   await screen.getByText('focus()').tap();
   await expect.poll(() => device.isKeyboardShown()).toBe(true);
 
-  // The keyboard can cover the button.
-  await screen.scrollUntilVisible(blur);
+  // The keyboard can cover the button. The scroll must not close it: that is for blur().
+  await scrollToTop(device, screen, blur);
+  expect(await device.isKeyboardShown()).toBe(true);
   await blur.tap();
   await expect.poll(() => device.isKeyboardShown()).toBe(false);
 });
@@ -43,7 +44,7 @@ test('an edit that the app rejects does not stay in the field', async ({
 }) => {
   await openScreen(app, screen, 'Input');
   const empty = screen.getByPlaceholder('Year');
-  await scrollAboveKeyboard(device, screen, empty);
+  await scrollToTop(device, screen, empty);
   // Once it has text, Android no longer gives the placeholder: the field is found by its value.
   const field = (value: string) => screen.getByDisplayValue(value);
 

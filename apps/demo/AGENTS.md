@@ -89,7 +89,7 @@ A test is in `tests/<component>.e2e.ts`, and starts with `openScreen(app, screen
 
 - **Find the elements by their text.** NitroUI has no `testID`. A string matches the whole text, a regular expression a part of it. Two matches are an error: use a text that is there once, or `.first()`.
 - **Check the result line of the example**, which says what the component did.
-- **Only what is on the screen is found.** Use `screen.scrollUntilVisible`, also for a field that the keyboard would cover.
+- **Only what is on the screen is found.** Use `screen.scrollUntilVisible` to find an element. Before a test reads its place, presses it, or types in it, use `scrollToTop(device, screen, target)` of `tests/helpers.ts` instead: `scrollUntilVisible` can stop with the element at the bottom edge, still moving, or behind the keyboard, which made tests fail on iOS now and then.
 - **A field with text is found by its value**, with `getByDisplayValue(value)`: Android 11 no longer gives its placeholder, and iOS gives it no name.
 - **A distance is a part of the screen**, from `device.viewport()`: Android counts in pixels, and iOS in points.
 - **A gesture that must start a press is slow.** In a scroll view, `onPressIn` waits about 0.1 second on Android, and 0.15 on iOS: a faster swipe presses nothing, so it cancels nothing.

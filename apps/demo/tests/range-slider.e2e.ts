@@ -1,6 +1,6 @@
 import { expect, type Screen } from 'e2e';
 import { test } from '@e2e-dev/mobile';
-import { openScreen, pressAt } from './helpers';
+import { openScreen, pressAt, scrollToTop } from './helpers';
 
 /** Drags from one step of the list of sizes to another one. */
 async function dragStep(screen: Screen, from: string, to: string) {
@@ -18,10 +18,11 @@ async function dragStep(screen: Screen, from: string, to: string) {
 
 test('a sideways drag moves the nearest thumb, and the thumbs do not cross', async ({
   app,
+  device,
   screen,
 }) => {
   await openScreen(app, screen, 'RangeSlider');
-  await screen.scrollUntilVisible(screen.getByText('Sizes: s to l'));
+  await scrollToTop(device, screen, screen.getByText('Sizes: s to l'));
 
   await dragStep(screen, 'S', 'XS');
   await expect(screen.getByText('Sizes: xs to l')).toBeVisible();
@@ -48,7 +49,7 @@ test('an up or down drag from a RangeSlider scrolls the screen and keeps the val
 }) => {
   await openScreen(app, screen, 'RangeSlider');
   const result = screen.getByText('Sizes: s to l');
-  await screen.scrollUntilVisible(result);
+  await scrollToTop(device, screen, result);
   const before = (await result.boundingBox())!;
   const { height } = await device.viewport();
 
@@ -73,10 +74,11 @@ test('an up or down drag from a RangeSlider scrolls the screen and keeps the val
 
 test('a press on the label of a step moves the nearest thumb to it', async ({
   app,
+  device,
   screen,
 }) => {
   await openScreen(app, screen, 'RangeSlider');
-  await screen.scrollUntilVisible(screen.getByText('Sizes: s to l'));
+  await scrollToTop(device, screen, screen.getByText('Sizes: s to l'));
 
   await pressAt(screen, screen.getByText('XL').first());
   await expect(screen.getByText('Sizes: s to xl')).toBeVisible();
