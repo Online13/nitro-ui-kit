@@ -4799,11 +4799,70 @@
 }
 
 /*
- * Top preview of the Slider page: one Slider with five steps, 280 wide, on the second one. A
- * `kit-touch` presses the thumb and drags it to the fourth step, lifts, then presses it again and
- * drags it back. As in the component with `step`, the thumb and the fill slide to the next step, in
- * `motion.press` (0.15, 2.5% of the loop), when the finger is halfway to it. The indicator points are known from
- * the box: the thumb center at a value is half a thumb plus the value times the width less a thumb.
+ * Top preview of the Slider page: two screens, a free Slider then one with steps. Each plays its
+ * demo, then both scroll to the left and the other one comes in from the right, with no end. The
+ * screens share one grid cell. One that has left on the left goes back to the right while it is out
+ * of sight, so the scroll never turns back. The loop is two demos: a screen is in place during its
+ * own, and scrolls in the last 0.6 seconds, when the indicator is gone.
+ */
+.kit-slider-screens {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-self: stretch;
+  overflow-x: clip;
+}
+
+.kit-slider-screens > * {
+  grid-area: 1 / 1;
+  animation: kit-slider-screens-free 12s infinite;
+}
+
+.kit-slider-screens > :last-child {
+  animation-name: kit-slider-screens-steps;
+}
+
+@keyframes kit-slider-screens-free {
+  0%,
+  45% {
+    translate: 0;
+    animation-timing-function: ease-in-out;
+  }
+  50% {
+    translate: -100%;
+    animation-timing-function: step-start;
+  }
+  51%,
+  95% {
+    translate: 100%;
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    translate: 0;
+  }
+}
+
+@keyframes kit-slider-screens-steps {
+  0%,
+  45% {
+    translate: 100%;
+    animation-timing-function: ease-in-out;
+  }
+  50%,
+  95% {
+    translate: 0;
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    translate: -100%;
+  }
+}
+
+/*
+ * The demo of a screen: a Slider 280 wide, at 0.25. A `kit-touch` presses the thumb and drags it to
+ * 0.75, lifts, then presses it again and drags it back. On the free Slider, the thumb and the fill
+ * follow the finger. On the one with steps, they slide to the next step, in `motion.press` (0.15,
+ * 2.5% of the loop), when the finger is halfway to it. The indicator points are known from the box:
+ * the thumb center at a value is half a thumb plus the value times the width less a thumb.
  *
  * The loop lasts 6 seconds. In seconds: the indicator fades in under the thumb (0.24 to 0.48),
  * glides onto it (to 0.96), presses (1.14), drags to 0.75 (1.2 to 2.4), lifts (2.46 to 2.58),
@@ -4885,6 +4944,48 @@
   100% {
     left: calc(0.25 * (100% - var(--kit-slider-demo-thumb)));
     animation-timing-function: ease-out;
+  }
+}
+
+/* The free Slider. */
+[data-demo='free'] .kit-slider-demo .kit-slider-fill {
+  animation-name: kit-slider-demo-fill-free;
+}
+[data-demo='free'] .kit-slider-demo .kit-slider-thumb {
+  animation-name: kit-slider-demo-thumb-free;
+}
+
+@keyframes kit-slider-demo-fill-free {
+  0%,
+  20% {
+    width: 25%;
+    animation-timing-function: ease-in-out;
+  }
+  40%,
+  50% {
+    width: 75%;
+    animation-timing-function: ease-in-out;
+  }
+  70%,
+  100% {
+    width: 25%;
+  }
+}
+
+@keyframes kit-slider-demo-thumb-free {
+  0%,
+  20% {
+    left: calc(0.25 * (100% - var(--kit-slider-demo-thumb)));
+    animation-timing-function: ease-in-out;
+  }
+  40%,
+  50% {
+    left: calc(0.75 * (100% - var(--kit-slider-demo-thumb)));
+    animation-timing-function: ease-in-out;
+  }
+  70%,
+  100% {
+    left: calc(0.25 * (100% - var(--kit-slider-demo-thumb)));
   }
 }
 
@@ -5022,12 +5123,33 @@
   .kit-slider-callouts > [data-callout='4'] {
     animation: kit-slider-callouts-thumb 6s infinite;
   }
+
+  .kit-slider-callouts[data-demo='free'] > [data-callout='4'] {
+    animation-name: kit-slider-callouts-thumb-free;
+  }
 }
 
 /* Narrow preview: the marker of the thumb moves up, to stay apart from the one of the rail. */
 @container kit-callouts (width < 44rem) {
   .kit-slider-callouts > [data-callout='4'] {
     --kit-callout-y: var(--kit-spacing-xs);
+  }
+}
+
+@keyframes kit-slider-callouts-thumb-free {
+  0%,
+  20% {
+    left: calc(var(--kit-size-icon) / 2 + 0.25 * (100% - var(--kit-size-icon)));
+    animation-timing-function: ease-in-out;
+  }
+  40%,
+  50% {
+    left: calc(var(--kit-size-icon) / 2 + 0.75 * (100% - var(--kit-size-icon)));
+    animation-timing-function: ease-in-out;
+  }
+  70%,
+  100% {
+    left: calc(var(--kit-size-icon) / 2 + 0.25 * (100% - var(--kit-size-icon)));
   }
 }
 
@@ -5062,8 +5184,14 @@
 @media (prefers-reduced-motion: reduce) {
   .kit-slider-demo .kit-slider-fill,
   .kit-slider-demo .kit-slider-thumb,
-  .kit-slider-callouts > [data-callout='4'] {
+  .kit-slider-callouts > [data-callout='4'],
+  .kit-slider-screens > * {
     animation: none;
+  }
+
+  /* With no scroll, one screen above the other. */
+  .kit-slider-screens > * {
+    grid-area: auto;
   }
 }
 

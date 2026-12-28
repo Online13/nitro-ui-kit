@@ -32,6 +32,6 @@ export function componentDemo(name: string): string {
         '',
       )
       // A container query box has no width of its own: the figure in it sets the size here.
-      .replace('class="kit-callouts"', '')
+      .replaceAll('class="kit-callouts"', '')
   );
 }

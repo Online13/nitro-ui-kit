@@ -4,51 +4,87 @@ description: Picks a number in a range, or a choice in a list, by dragging a thu
 ---
 
 <PhonePreview frame="none">
-  <div className="kit-callouts">
-    <div
-      className="kit-callouts-figure kit-slider-callouts"
-      data-markers="sides"
-    >
+  <div className="kit-slider-screens">
+    <div className="kit-callouts">
       <div
-        className="kit-touch-area kit-slider-demo"
-        data-callout-part="1"
-        data-callout-container="root"
+        className="kit-callouts-figure kit-slider-callouts"
+        data-markers="sides"
+        data-demo="free"
       >
-        <span className="kit-slider">
-          <span className="kit-slider-rail" data-callout-part="2">
-            <span className="kit-slider-fill" data-callout-part="3" />
-          </span>
-          <span className="kit-slider-thumb" data-callout-part="4" />
-        </span>
-        <span
-          className="kit-slider-steps kit-type-caption"
-          style={{ '--kit-slider-steps': 5 }}
-          data-text-color="secondary"
-          data-callout-part="5"
+        <div
+          className="kit-touch-area kit-slider-demo"
+          data-callout-part="1"
+          data-callout-container="root"
         >
-          <span>0</span>
-          <span>25</span>
-          <span>50</span>
-          <span>75</span>
-          <span>100</span>
+          <span className="kit-slider">
+            <span className="kit-slider-rail" data-callout-part="2">
+              <span className="kit-slider-fill" data-callout-part="3" />
+            </span>
+            <span className="kit-slider-thumb" data-callout-part="4" />
+          </span>
+          <span className="kit-touch" aria-hidden="true" />
+        </div>
+        <span className="kit-callout" data-callout="1" data-side="start">
+          <span className="kit-callout-label">Slider</span>
         </span>
-        <span className="kit-touch" aria-hidden="true" />
+        <span className="kit-callout" data-callout="2" data-side="end">
+          <span className="kit-callout-label">SliderTrack</span>
+        </span>
+        <span className="kit-callout" data-callout="3" data-side="start">
+          <span className="kit-callout-label">SliderRange</span>
+        </span>
+        <span className="kit-callout" data-callout="4" data-side="end">
+          <span className="kit-callout-label">SliderThumb</span>
+        </span>
       </div>
-      <span className="kit-callout" data-callout="1" data-side="start">
-        <span className="kit-callout-label">Slider</span>
-      </span>
-      <span className="kit-callout" data-callout="2" data-side="end">
-        <span className="kit-callout-label">SliderTrack</span>
-      </span>
-      <span className="kit-callout" data-callout="3" data-side="start">
-        <span className="kit-callout-label">SliderRange</span>
-      </span>
-      <span className="kit-callout" data-callout="4" data-side="end">
-        <span className="kit-callout-label">SliderThumb</span>
-      </span>
-      <span className="kit-callout" data-callout="5" data-side="start">
-        <span className="kit-callout-label">SliderSteps</span>
-      </span>
+    </div>
+    <div className="kit-callouts">
+      <div
+        className="kit-callouts-figure kit-slider-callouts"
+        data-markers="sides"
+        data-demo="steps"
+      >
+        <div
+          className="kit-touch-area kit-slider-demo"
+          data-callout-part="1"
+          data-callout-container="root"
+        >
+          <span className="kit-slider">
+            <span className="kit-slider-rail" data-callout-part="2">
+              <span className="kit-slider-fill" data-callout-part="3" />
+            </span>
+            <span className="kit-slider-thumb" data-callout-part="4" />
+          </span>
+          <span
+            className="kit-slider-steps kit-type-caption"
+            style={{ '--kit-slider-steps': 5 }}
+            data-text-color="secondary"
+            data-callout-part="5"
+          >
+            <span>0</span>
+            <span>25</span>
+            <span>50</span>
+            <span>75</span>
+            <span>100</span>
+          </span>
+          <span className="kit-touch" aria-hidden="true" />
+        </div>
+        <span className="kit-callout" data-callout="1" data-side="start">
+          <span className="kit-callout-label">Slider</span>
+        </span>
+        <span className="kit-callout" data-callout="2" data-side="end">
+          <span className="kit-callout-label">SliderTrack</span>
+        </span>
+        <span className="kit-callout" data-callout="3" data-side="start">
+          <span className="kit-callout-label">SliderRange</span>
+        </span>
+        <span className="kit-callout" data-callout="4" data-side="end">
+          <span className="kit-callout-label">SliderThumb</span>
+        </span>
+        <span className="kit-callout" data-callout="5" data-side="start">
+          <span className="kit-callout-label">SliderSteps</span>
+        </span>
+      </div>
     </div>
   </div>
 </PhonePreview>
@@ -123,7 +159,9 @@ Use `onChangeEnd` for work that should run once per drag, such as saving the val
 />
 ```
 
-Give the choices in `options` when they are not a range of numbers. `onChange` gives the `value` of the choice. Declare the list outside the component, so it is the same at each render.
+### Steps
+
+Give the choices in `options` when they are not a range of numbers: each one is a step, shown under the rail, and the thumb stops only on them. `onChange` gives the `value` of the choice. Declare the list outside the component, so it is the same at each render.
 
 ```tsx
 const textSizes = [
@@ -133,6 +171,21 @@ const textSizes = [
 ];
 
 <Slider options={textSizes} value={size} onChange={setSize} />;
+```
+
+On a range, `count` sets the number of steps drawn, and `step` the values of the drag. Set both, so that the thumb stops on the steps. Without `step`, they are marks along a free range.
+
+```tsx
+<Slider value={volume} onChange={setVolume} min={0} max={100} step={50}>
+  <SliderTrack>
+    <SliderRange />
+  </SliderTrack>
+  <SliderSteps
+    count={3}
+    renderItem={({ value }) => <Text>{`${value}%`}</Text>}
+  />
+  <SliderThumb />
+</Slider>
 ```
 
 ### Parts
@@ -150,21 +203,6 @@ Write the parts to restyle them, move them or leave one out. They take the props
     )}
   />
   <SliderThumb style={{ borderColor: theme.accent }} />
-</Slider>
-```
-
-On a range, `count` sets the number of steps drawn, and `step` the values of the drag. Set both, so that the thumb stops on the steps. Without `step`, they are marks along a free range.
-
-```tsx
-<Slider value={volume} onChange={setVolume} min={0} max={100} step={50}>
-  <SliderTrack>
-    <SliderRange />
-  </SliderTrack>
-  <SliderSteps
-    count={3}
-    renderItem={({ value }) => <Text>{`${value}%`}</Text>}
-  />
-  <SliderThumb />
 </Slider>
 ```
 
@@ -321,6 +359,72 @@ A filter takes its limits in steps, so the values stay round: whole pages by fif
   />
   <FieldDescription>{`${minRating} stars or more`}</FieldDescription>
 </Field>
+```
+
+### Playback speed
+
+A few speeds that are not at regular values: `options` puts them at equal distances, and the thumb stops only on them. The current one stands out with `renderItem`.
+
+<PhonePreview>
+  <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Audiobook</span>
+  </div>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-field">
+      <span
+        className="kit-field-label kit-type-secondary"
+        data-text-color="primary"
+      >
+        Playback speed
+      </span>
+      <div>
+        <span className="kit-slider" style={{ '--kit-slider-value': 0.5 }}>
+          <span className="kit-slider-rail">
+            <span className="kit-slider-fill" />
+          </span>
+          <span className="kit-slider-thumb" />
+        </span>
+        <span
+          className="kit-slider-steps kit-type-caption"
+          style={{ '--kit-slider-steps': 5 }}
+          data-text-color="secondary"
+        >
+          <span>0.5x</span>
+          <span>1x</span>
+          <span data-text-color="accent">1.5x</span>
+          <span>2x</span>
+          <span>3x</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+const speeds = [
+  { value: 0.5, label: '0.5x' },
+  { value: 1, label: '1x' },
+  { value: 1.5, label: '1.5x' },
+  { value: 2, label: '2x' },
+  { value: 3, label: '3x' },
+];
+
+<Field>
+  <FieldLabel>Playback speed</FieldLabel>
+  <Slider options={speeds} value={speed} onChange={setSpeed}>
+    <SliderTrack>
+      <SliderRange />
+    </SliderTrack>
+    <SliderSteps
+      renderItem={({ value, selected }) => (
+        <Text variant="caption" color={selected ? 'accent' : 'secondary'}>
+          {`${value}x`}
+        </Text>
+      )}
+    />
+    <SliderThumb />
+  </Slider>
+</Field>;
 ```
 
 ## Props
