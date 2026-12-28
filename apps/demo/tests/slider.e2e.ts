@@ -52,3 +52,14 @@ test('an up or down drag from a Slider scrolls the screen and keeps the value', 
     )
     .toBeGreaterThan(height / 10);
 });
+
+test('a press on the label of a step moves the thumb to it', async ({
+  app,
+  screen,
+}) => {
+  await openScreen(app, screen, 'Slider');
+  await screen.scrollUntilVisible(screen.getByText('Speed: 1'));
+
+  await screen.getByText('3x').first().tap();
+  await expect(screen.getByText('Speed: 3')).toBeVisible();
+});

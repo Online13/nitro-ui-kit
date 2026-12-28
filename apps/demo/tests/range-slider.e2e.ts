@@ -70,3 +70,17 @@ test('an up or down drag from a RangeSlider scrolls the screen and keeps the val
     )
     .toBeGreaterThan(height / 10);
 });
+
+test('a press on the label of a step moves the nearest thumb to it', async ({
+  app,
+  screen,
+}) => {
+  await openScreen(app, screen, 'RangeSlider');
+  await screen.scrollUntilVisible(screen.getByText('Sizes: s to l'));
+
+  await screen.getByText('XL').first().tap();
+  await expect(screen.getByText('Sizes: s to xl')).toBeVisible();
+
+  await screen.getByText('XS').first().tap();
+  await expect(screen.getByText('Sizes: xs to xl')).toBeVisible();
+});
