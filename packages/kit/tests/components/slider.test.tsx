@@ -1,13 +1,33 @@
-import { Slider, type SliderProps } from '@kit/components/slider';
+import {
+  Slider,
+  SliderRange,
+  SliderSteps,
+  SliderThumb,
+  SliderTrack,
+  type SliderProps,
+  type SliderStep,
+} from '@kit/components/slider';
+import { Text } from '@kit/components/text';
 import { expect, mock, test } from 'bun:test';
+import type { ViewRef } from 'nitro-ui-renderer';
 import { render, screen } from 'nitro-ui-testing-library';
+import { useState } from 'react';
 import { childAt, drag, setSize } from '../helpers';
 
 /** Renders a slider whose thumb travels 100 points, so 10 points are 10% of the rail. */
 async function renderSlider(props: SliderProps) {
   await render(<Slider {...props} />);
-  setSize(childAt(screen.root, 0), { width: 100, height: 4 });
+  setSize(rail(), { width: 100, height: 4 });
 }
+
+/** The rail of a slider whose first part is the `SliderTrack`. */
+const rail = () => childAt(childAt(screen.root, 0), 0);
+
+const textSizes = [
+  { value: 's', label: 'Small' },
+  { value: 'm', label: 'Medium' },
+  { value: 'l', label: 'Large' },
+];
 
 test('a drag moves the value by the distance of the finger', async () => {
   const onChange = mock();
@@ -94,4 +114,225 @@ test('without onChange, the slider takes no drag', async () => {
   await drag(screen.root!, [{ x: 50 }]);
 
   expect(onChangeEnd).not.toHaveBeenCalled();
+});
+
+test('with options, a drag gives the value of the choices it reaches', async () => {
+  const onChange = mock();
+  const onChangeEnd = mock();
+  await renderSlider({
+    options: textSizes,
+    value: 's',
+    onChange,
+    onChangeEnd,
+  });
+
+  // The choices are at 0, 50 and 100.
+  await drag(screen.root!, [{ x: 20 }, { x: 45 }, { x: 90 }]);
+
+  expect(onChange.mock.calls).toEqual([['m'], ['l']]);
+  expect(onChangeEnd.mock.calls).toEqual([['l']]);
+});
+
+test('options at irregular values are at equal distances', async () => {
+  const onChange = mock();
+  const options = [13, 17, 24].map((value) => ({ value, label: value }));
+  await renderSlider({ options, value: 13, onChange });
+
+  await drag(screen.root!, [{ x: 50 }, { x: 100 }]);
+
+  expect(onChange.mock.calls).toEqual([[17], [24]]);
+});
+
+test('without children, options show their labels and a range shows none', async () => {
+  await render(<Slider options={textSizes} value="m" />);
+  for (const { label } of textSizes) {
+    expect(screen.queryByText(label)).not.toBeNull();
+  }
+
+  await render(<Slider min={0} max={100} value={0} />);
+  expect(screen.queryByText('0')).toBeNull();
+});
+
+test('a step is reached up to the thumb, and selected under it', async () => {
+  const steps: SliderStep[] = [];
+  await render(
+    <Slider options={textSizes} value="m">
+      <SliderSteps
+        renderItem={(step) => {
+          steps[step.index] = step;
+          return null;
+        }}
+      />
+    </Slider>,
+  );
+
+  expect(
+    steps.map(({ value, reached, selected }) => [value, reached, selected]),
+  ).toEqual([
+    ['s', true, false],
+    ['m', true, true],
+    ['l', false, false],
+  ]);
+});
+
+test('count puts marks at equal distances on a range', async () => {
+  await render(
+    <Slider value={0} min={0} max={100}>
+      <SliderSteps
+        count={5}
+        renderItem={({ value }) => <Text>{`${value}%`}</Text>}
+      />
+    </Slider>,
+  );
+
+  for (const label of ['0%', '25%', '50%', '75%', '100%']) {
+    expect(screen.queryByText(label)).not.toBeNull();
+  }
+});
+
+test('a change renders only the steps that become or stop being reached or selected', async () => {
+  const options = Array.from({ length: 20 }, (_, value) => ({
+    value,
+    label: String(value),
+  }));
+  const rendered: number[] = [];
+  const renderItem = ({ index }: SliderStep) => {
+    rendered.push(index);
+    return null;
+  };
+  const slider = (value: number) => (
+    <Slider options={options} value={value}>
+      <SliderSteps renderItem={renderItem} />
+    </Slider>
+  );
+  await render(slider(5));
+  rendered.length = 0;
+
+  await screen.rerender(slider(6));
+
+  expect([...new Set(rendered)].sort()).toEqual([5, 6]);
+});
+
+test('without SliderSteps, SliderRange and SliderThumb, a drag still moves the value', async () => {
+  const onChange = mock();
+  await renderSlider({
+    value: 0,
+    max: 100,
+    onChange,
+    children: <SliderTrack />,
+  });
+
+  await drag(screen.root!, [{ x: 30 }]);
+
+  expect(onChange.mock.calls).toEqual([[30]]);
+});
+
+/** Makes the translation of the thumb and the animations of the rail work. */
+function trackSlides() {
+  setSize(rail(), { width: 100, height: 4 });
+  const thumb = childAt(childAt(screen.root, 1), 0).refValue as ViewRef;
+  const at = { x: 0, y: 0, z: 0 };
+  Object.defineProperty(thumb, 'translation', { get: () => ({ ...at }) });
+  thumb.setTranslation = (x) => void (at.x = x);
+  /** Where each slide starts and ends, as translations. */
+  const slides: [number, number][] = [];
+  const view = rail().refValue as ViewRef;
+  const animate = view.animate.bind(view);
+  view.animate = (duration, curve, changes) => {
+    const from = at.x;
+    changes();
+    slides.push([from, at.x]);
+    return animate(duration, curve, () => {});
+  };
+  return { at, slides };
+}
+
+test('a value set by the app slides, also back to the value of the last drag', async () => {
+  const slider = (value: number) => (
+    <Slider value={value} max={100} onChange={() => {}} />
+  );
+  await render(slider(0));
+  const { slides } = trackSlides();
+
+  await drag(screen.root!, [{ x: 50 }]);
+  await screen.rerender(slider(50));
+  // The value of the drag, set late: no slide.
+  expect(slides).toEqual([]);
+
+  await screen.rerender(slider(0));
+  await screen.rerender(slider(50));
+  expect(slides).toEqual([
+    [50, 0],
+    [-50, 0],
+  ]);
+});
+
+function StatefulSlider({ step }: { step?: number }) {
+  const [value, setValue] = useState(0);
+  return <Slider value={value} max={100} step={step} onChange={setValue} />;
+}
+
+test('a drag slides to each step', async () => {
+  await render(<StatefulSlider step={50} />);
+  const { slides } = trackSlides();
+
+  await drag(screen.root!, [{ x: 30 }, { x: 40 }, { x: 80 }]);
+
+  expect(slides).toEqual([
+    [0, 50],
+    [50, 100],
+  ]);
+});
+
+test('a slide that is interrupted goes on from where the thumb is', async () => {
+  const slider = (value: number) => (
+    <Slider value={value} max={100} step={50} onChange={() => {}} />
+  );
+  await render(slider(0));
+  const { at, slides } = trackSlides();
+
+  await screen.rerender(slider(50));
+  // The layout is at 50, and the thumb is stopped 20 points before it.
+  at.x = -20;
+  await screen.rerender(slider(100));
+
+  expect(slides).toEqual([
+    [-50, 0],
+    [-70, 0],
+  ]);
+});
+
+test('a free drag and close steps follow the finger, with no slide', async () => {
+  for (const step of [undefined, 5]) {
+    await render(<StatefulSlider step={step} />);
+    const { slides } = trackSlides();
+
+    await drag(screen.root!, [{ x: 30 }, { x: 80 }]);
+
+    expect(slides).toEqual([]);
+  }
+});
+
+test('a part outside a Slider says so', async () => {
+  for (const part of [
+    <SliderTrack />,
+    <SliderRange />,
+    <SliderSteps />,
+    <SliderThumb />,
+  ]) {
+    await expect(render(part)).rejects.toThrow('must be inside a Slider');
+  }
+});
+
+test('the types refuse options together with min, max or step', () => {
+  const props = { options: textSizes, value: 's' };
+  // Never rendered: `bun run typecheck` reads these lines.
+  void (() => [
+    // @ts-expect-error
+    <Slider {...props} min={0} />,
+    // @ts-expect-error
+    <Slider {...props} max={1} />,
+    // @ts-expect-error
+    <Slider {...props} step={1} />,
+  ]);
 });

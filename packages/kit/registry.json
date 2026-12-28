@@ -387,7 +387,7 @@
       "name": "slider",
       "type": "component",
       "title": "Slider",
-      "description": "Picks a number in a range by dragging a thumb along a rail.",
+      "description": "Picks a number in a range, or a choice in a list, by dragging a thumb along a rail. Composed of SliderTrack, SliderRange, SliderSteps and SliderThumb.",
       "files": [
         {
           "path": "components/slider.tsx",
@@ -395,7 +395,7 @@
         }
       ],
       "dependencies": [],
-      "registryDependencies": []
+      "registryDependencies": ["text"]
     },
     {
       "name": "select",
