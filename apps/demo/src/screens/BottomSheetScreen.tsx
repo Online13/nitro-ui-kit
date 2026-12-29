@@ -11,7 +11,10 @@ import {
   BottomSheetContent,
   BottomSheetFloating,
   BottomSheetHandle,
+  BottomSheetPage,
+  BottomSheetStack,
   useBottomSheet,
+  useBottomSheetStack,
   type BottomSheetContentProps,
   type BottomSheetRef,
 } from '../lib/ui/bottom-sheet';
@@ -28,7 +31,14 @@ import { Divider } from '../lib/ui/divider';
 import { Field, FieldLabel } from '../lib/ui/field';
 import { IconButton } from '../lib/ui/icon-button';
 import { Input } from '../lib/ui/input';
-import { Item, ItemContent, ItemDescription, ItemTitle } from '../lib/ui/item';
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemTitle,
+} from '../lib/ui/item';
+import { Radio } from '../lib/ui/radio';
 import { SegmentedControl } from '../lib/ui/segmented-control';
 import { Text } from '../lib/ui/text';
 import { Title } from '../lib/ui/title';
@@ -52,6 +62,7 @@ type Heights = (typeof heightOptions)[number]['value'];
 const threeHeights = ['30%', '60%', '90%'];
 const placeHeights = [120, '45%', '90%'];
 const contentOrTall = ['content', '90%'];
+const halfOrTall = ['50%', '90%'];
 
 const keyboardBehaviors = ['interactive', 'extend', 'none'] as const;
 
@@ -240,6 +251,122 @@ function GrowingList() {
   );
 }
 
+/** The title of a page, and a button that goes back: they fade with the page. */
+function PageHeader({ title }: { title: string }) {
+  const { pop } = useBottomSheetStack();
+  return (
+    <View
+      layout={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: spacing.sm,
+        paddingHorizontal: spacing.screen,
+        paddingBottom: spacing.sm,
+      }}
+    >
+      <Button variant="outline" size="small" onPress={pop}>
+        <ButtonText>Back</ButtonText>
+      </Button>
+      <Title>{title}</Title>
+    </View>
+  );
+}
+
+/** A page with an input: the keyboard opens in a stack. */
+function RenamePage({
+  title,
+  onRename,
+}: {
+  title: string;
+  onRename: (title: string) => void;
+}) {
+  const { pop } = useBottomSheetStack();
+  const [value, setValue] = useState(title);
+  return (
+    <>
+      <PageHeader title="Rename" />
+      <SheetBody>
+        <Field>
+          <FieldLabel>Title</FieldLabel>
+          <Input placeholder="Title" value={value} onChangeText={setValue} />
+        </Field>
+        <Button
+          disabled={value.trim() === ''}
+          onPress={() => {
+            onRename(value.trim());
+            pop();
+          }}
+        >
+          <ButtonText>Save the title</ButtonText>
+        </Button>
+      </SheetBody>
+    </>
+  );
+}
+
+/**
+ * The first step: its choice is its own state, kept while the next page is shown. It also gives
+ * it to the screen, for the next step.
+ */
+function ShelfStep({ onChoose }: { onChoose: (shelf: string) => void }) {
+  const [chosen, setChosen] = useState<string>();
+  return (
+    <View layout={{ paddingBottom: spacing.lg }}>
+      {shelves.map((label) => (
+        <Item
+          key={label}
+          onPress={() => {
+            setChosen(label);
+            onChoose(label);
+          }}
+        >
+          <ItemContent>
+            <ItemTitle>{label}</ItemTitle>
+          </ItemContent>
+          <ItemActions>
+            <Radio selected={chosen === label} />
+          </ItemActions>
+        </Item>
+      ))}
+    </View>
+  );
+}
+
+/** Above the stack: it stays in place while the pages fade. */
+function StepTitle() {
+  const { page } = useBottomSheetStack();
+  return (
+    <View
+      layout={{ paddingHorizontal: spacing.screen, paddingBottom: spacing.sm }}
+    >
+      <Title>{page === 'shelf' ? 'Step 1 of 2' : 'Step 2 of 2'}</Title>
+    </View>
+  );
+}
+
+/** In `BottomSheetFloating`: they move with the panel, and stay in place while the pages fade. */
+function StepActions({ canGoOn }: { canGoOn: boolean }) {
+  const { page, canGoBack, push, pop } = useBottomSheetStack();
+  return (
+    <View layout={{ flexDirection: 'row', gap: spacing.sm }}>
+      {canGoBack && (
+        <Button size="small" onPress={pop}>
+          <ButtonText>Previous step</ButtonText>
+        </Button>
+      )}
+      {page === 'shelf' && (
+        <Button
+          size="small"
+          disabled={!canGoOn}
+          onPress={() => push('confirm')}
+        >
+          <ButtonText>Next step</ButtonText>
+        </Button>
+      )}
+    </View>
+  );
+}
+
 /** The BottomSheet screen: heights, the parts, views outside the panel, the app behind, the keyboard and edge cases. */
 export function BottomSheetScreen() {
   const theme = useTheme();
@@ -260,6 +387,10 @@ export function BottomSheetScreen() {
   const [presses, setPresses] = useState(0);
   const [answer, setAnswer] = useState('Nothing answered yet.');
   const [name, setName] = useState('Summer reading');
+  const [book, setBook] = useState('Treasure Island');
+  const [bookAction, setBookAction] = useState('Nothing chosen yet.');
+  const [stepShelf, setStepShelf] = useState<string>();
+  const [moved, setMoved] = useState('Not moved yet.');
 
   const playground = useRef<BottomSheetRef>(null);
   const actions = useRef<BottomSheetRef>(null);
@@ -279,6 +410,8 @@ export function BottomSheetScreen() {
   const first = useRef<BottomSheetRef>(null);
   const second = useRef<BottomSheetRef>(null);
   const dialog = useRef<DialogRef>(null);
+  const options = useRef<BottomSheetRef>(null);
+  const steps = useRef<BottomSheetRef>(null);
 
   return (
     <DemoScreen
@@ -439,6 +572,142 @@ export function BottomSheetScreen() {
               <BottomSheetContent snapPoints={contentOrTall}>
                 <BottomSheetHandle />
                 <GrowingList />
+              </BottomSheetContent>
+            </BottomSheet>
+          </Preview>
+        </Control>
+      </Section>
+
+      <Section
+        title="Pages"
+        description="BottomSheetStack: a press goes to another page, in the same sheet. The content fades, and the height of the sheet moves to the one of the new page."
+      >
+        <Control label="sheet.current?.push(name) from the first page, pop() of useBottomSheetStack from the others. Details has snapPoints={['50%', '90%']}">
+          <Preview align="center" result={`${book}. ${bookAction}`}>
+            <Button variant="outline" onPress={() => options.current?.open()}>
+              <ButtonText>Open the book options</ButtonText>
+            </Button>
+            <BottomSheet ref={options}>
+              <BottomSheetBackdrop />
+              <BottomSheetContent>
+                <BottomSheetHandle />
+                <BottomSheetStack initialPage="options">
+                  <BottomSheetPage name="options">
+                    <View
+                      layout={{
+                        paddingHorizontal: spacing.screen,
+                        paddingBottom: spacing.sm,
+                      }}
+                    >
+                      <Title>{book}</Title>
+                    </View>
+                    {[
+                      { page: 'move', label: 'Move to a shelf' },
+                      { page: 'rename', label: 'Rename the book' },
+                      { page: 'details', label: 'Read the details' },
+                    ].map(({ page, label }) => (
+                      <Item
+                        key={page}
+                        onPress={() => options.current?.push(page)}
+                      >
+                        <ItemContent>
+                          <ItemTitle>{label}</ItemTitle>
+                        </ItemContent>
+                      </Item>
+                    ))}
+                    <View layout={{ height: spacing.lg }} />
+                  </BottomSheetPage>
+                  <BottomSheetPage name="move">
+                    <PageHeader title="Move to" />
+                    {shelves.map((label) => (
+                      <Item
+                        key={label}
+                        onPress={() => {
+                          setBookAction(`Moved to ${label}.`);
+                          options.current?.close();
+                        }}
+                      >
+                        <ItemContent>
+                          <ItemTitle>{label}</ItemTitle>
+                        </ItemContent>
+                      </Item>
+                    ))}
+                    <View layout={{ height: spacing.lg }} />
+                  </BottomSheetPage>
+                  <BottomSheetPage name="rename">
+                    <RenamePage
+                      title={book}
+                      onRename={(title) => {
+                        setBook(title);
+                        setBookAction('Renamed.');
+                      }}
+                    />
+                  </BottomSheetPage>
+                  <BottomSheetPage name="details" snapPoints={halfOrTall}>
+                    <PageHeader title="Details" />
+                    <ScrollView
+                      layout={{ flex: 0, flexShrink: 1 }}
+                      contentInsetAdjustmentBehavior="never"
+                    >
+                      <ScrollViewContent
+                        layout={{
+                          gap: spacing.md,
+                          paddingHorizontal: spacing.screen,
+                          paddingBottom: spacing.lg,
+                        }}
+                      >
+                        {terms.map((term) => (
+                          <Text key={term} variant="secondary">
+                            {term}
+                          </Text>
+                        ))}
+                      </ScrollViewContent>
+                    </ScrollView>
+                  </BottomSheetPage>
+                </BottomSheetStack>
+              </BottomSheetContent>
+            </BottomSheet>
+          </Preview>
+        </Control>
+        <Control label="detached, the actions in BottomSheetFloating and a title above BottomSheetStack: they stay in place while the pages fade">
+          <Preview align="center" result={moved}>
+            <Button
+              variant="outline"
+              onPress={() => {
+                setStepShelf(undefined);
+                steps.current?.open();
+              }}
+            >
+              <ButtonText>Move in two steps</ButtonText>
+            </Button>
+            <BottomSheet ref={steps}>
+              <BottomSheetBackdrop />
+              <BottomSheetFloating>
+                <StepActions canGoOn={stepShelf !== undefined} />
+              </BottomSheetFloating>
+              <BottomSheetContent detached>
+                <BottomSheetHandle />
+                <StepTitle />
+                <BottomSheetStack initialPage="shelf">
+                  <BottomSheetPage name="shelf">
+                    <ShelfStep onChoose={setStepShelf} />
+                  </BottomSheetPage>
+                  <BottomSheetPage name="confirm">
+                    <SheetBody>
+                      <Text variant="secondary">
+                        {`Treasure Island goes to ${stepShelf ?? 'no shelf'}.`}
+                      </Text>
+                      <Button
+                        onPress={() => {
+                          setMoved(`Moved to ${stepShelf}.`);
+                          steps.current?.close();
+                        }}
+                      >
+                        <ButtonText>Move the book</ButtonText>
+                      </Button>
+                    </SheetBody>
+                  </BottomSheetPage>
+                </BottomSheetStack>
               </BottomSheetContent>
             </BottomSheet>
           </Preview>
