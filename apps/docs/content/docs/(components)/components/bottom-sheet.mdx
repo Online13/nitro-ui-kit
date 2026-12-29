@@ -81,6 +81,7 @@ description: A panel that slides up from the bottom of the screen, above the who
 - `BottomSheetContent`: the panel, on `surface` with `radius.lg` corners. Its children are in a column, with no padding and no gap: an `Item` goes from edge to edge. It leaves room for the bottom safe area, and never goes above the top one.
 - `BottomSheetHandle`: the bar, in an area 24 points high (`spacing.xl`) that takes the drag. Its children, a title for example, are in this area too.
 - `BottomSheetFloating`: just above the panel, and moves with it. Its children are at the end side.
+- `BottomSheetStack` and `BottomSheetPage`: pages in the same sheet. A press goes to the next page, and the height of the sheet moves to the one of the new page. See [Pages](#pages).
 
 Any other child of `BottomSheet` is placed on the backdrop and does not move.
 
@@ -125,6 +126,8 @@ import {
   BottomSheetContent,
   BottomSheetFloating,
   BottomSheetHandle,
+  BottomSheetPage,
+  BottomSheetStack,
   type BottomSheetRef,
 } from '../components/ui/bottom-sheet';
 ```
@@ -219,6 +222,54 @@ The `layout` makes it as tall as its content, and shorter when the sheet has les
 
 When the keyboard closes, the sheet goes back to its place.
 
+### Pages
+
+A sheet can hold several pages, as a stack. A press goes to the next page inside the same sheet, instead of opening another sheet: the content fades from one page to the other, and the height of the sheet moves to the height of the new page, taller or shorter. Write a `BottomSheetStack` in `BottomSheetContent`, after the `BottomSheetHandle`, with one `BottomSheetPage` per page:
+
+```tsx
+<BottomSheet ref={sheet}>
+  <BottomSheetBackdrop />
+  <BottomSheetContent>
+    <BottomSheetHandle />
+    <BottomSheetStack initialPage="options">
+      <BottomSheetPage name="options">
+        <Options />
+      </BottomSheetPage>
+      <BottomSheetPage name="move">
+        <MoveTo />
+      </BottomSheetPage>
+    </BottomSheetStack>
+  </BottomSheetContent>
+</BottomSheet>
+```
+
+A component inside the sheet goes to another page with `useBottomSheetStack()`, and the ref with `sheet.current?.push('move')` and `sheet.current?.pop()`:
+
+```tsx
+import { useBottomSheetStack } from '../components/ui/bottom-sheet';
+
+function Options() {
+  const { push } = useBottomSheetStack();
+  return (
+    <Item onPress={() => push('move')}>
+      <ItemContent>
+        <ItemTitle>Move to…</ItemTitle>
+      </ItemContent>
+    </Item>
+  );
+}
+```
+
+`useBottomSheetStack()` works in any component inside the `BottomSheet`, in a page or not: in `BottomSheetFloating`, or above the stack in `BottomSheetContent`. What is outside the stack stays in place while the pages fade. What is written in a page, a title or a back button for example, fades with it.
+
+- **Height**: a page has the snap points of `BottomSheetContent`, so the height of its content by default. A page with `snapPoints` has its own, with its `index` and its `onIndexChange`. A page taller than the screen stops at the maximum height of the sheet: put its content in a `ScrollView`, as in [Long content](#long-content).
+- **Snap points**: a drag moves between those of the current page, and `keyboardBehavior="extend"` goes to its highest one. `push` opens a page at its `index`, 0 by default. `pop` goes back to the snap point where the page was left. A change of page does not call `onIndexChange`.
+- **Back action**: it goes back one page, and closes the sheet from the first one. With `backBehavior="block"`, it still goes back one page, but does not close the sheet. A drag down and a press on the backdrop close the whole sheet, from any page.
+- **State**: the pages under the current one stay mounted, hidden, and keep their state. A page that is popped is unmounted. When the sheet closes, everything is lost: it opens again on `initialPage`.
+- **Animation**: the two pages fade and the height moves together, in `motion.sheet` seconds. A `push` or a `pop` during a change ends the fade at once, and the next one starts from the current height of the sheet.
+
+`push` and `pop` do nothing while the sheet is closed. `push` throws an error for a name that no `BottomSheetPage` has.
+
 ### Change the look
 
 `BottomSheetContent` takes a `style` and a `layout`, merged over its own. The padding and the gaps of `layout` are those of the content. The sheet sets the height.
@@ -297,6 +348,216 @@ The sheet takes the height it needs and no more. Each row does its action and cl
     ))}
   </BottomSheetContent>
 </BottomSheet>
+```
+
+### Options on pages
+
+An action that needs a choice opens its own page, in the same sheet. The content fades, and the sheet grows to the height of the new page. `Back` returns to the first page.
+
+<PhonePreview view="bottom">
+  <div className="kit-fill" />
+  <div className="kit-bottom-sheet-layer kit-bottom-sheet-pages-demo">
+    <div className="kit-bottom-sheet" data-safe-area="bottom">
+      <div className="kit-bottom-sheet-handle" />
+      <div className="kit-bottom-sheet-page" data-demo-page="options">
+        <div className="kit-bottom-sheet-page-header">
+          <span className="kit-type-heading">Treasure Island</span>
+        </div>
+        <div className="kit-item" data-pressable data-demo-press="push">
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Move to a shelf</span>
+          </div>
+        </div>
+        <div className="kit-item" data-pressable>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Share</span>
+          </div>
+        </div>
+      </div>
+      <div className="kit-bottom-sheet-page" data-demo-page="move">
+        <div className="kit-bottom-sheet-page-header">
+          <span
+            className="kit-button"
+            data-variant="outline"
+            data-size="small"
+            data-demo-press="pop"
+          >
+            <span>Back</span>
+          </span>
+          <span className="kit-type-heading">Move to</span>
+        </div>
+        <div className="kit-item" data-pressable>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Reading</span>
+          </div>
+        </div>
+        <div className="kit-item" data-pressable>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Want to read</span>
+          </div>
+        </div>
+        <div className="kit-item" data-pressable>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Finished</span>
+          </div>
+        </div>
+        <div className="kit-item" data-pressable>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Lent</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span className="kit-touch" aria-hidden="true" />
+  </div>
+</PhonePreview>
+
+```tsx
+const shelves = ['Reading', 'Want to read', 'Finished', 'Lent'];
+
+function PageHeader({ title }: { title: string }) {
+  const { pop } = useBottomSheetStack();
+  return (
+    <View
+      layout={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: spacing.sm,
+        paddingHorizontal: spacing.screen,
+        paddingBottom: spacing.sm,
+      }}
+    >
+      <Button variant="outline" size="small" onPress={pop}>
+        <ButtonText>Back</ButtonText>
+      </Button>
+      <Title>{title}</Title>
+    </View>
+  );
+}
+
+<BottomSheet ref={sheet}>
+  <BottomSheetBackdrop />
+  <BottomSheetContent>
+    <BottomSheetHandle />
+    <BottomSheetStack initialPage="options">
+      <BottomSheetPage name="options">
+        <View
+          layout={{
+            paddingHorizontal: spacing.screen,
+            paddingBottom: spacing.sm,
+          }}
+        >
+          <Title>{book.title}</Title>
+        </View>
+        <Item onPress={() => sheet.current?.push('move')}>
+          <ItemContent>
+            <ItemTitle>Move to a shelf</ItemTitle>
+          </ItemContent>
+        </Item>
+        <Item onPress={() => share(book)}>
+          <ItemContent>
+            <ItemTitle>Share</ItemTitle>
+          </ItemContent>
+        </Item>
+        <View layout={{ height: spacing.lg }} />
+      </BottomSheetPage>
+      <BottomSheetPage name="move">
+        <PageHeader title="Move to" />
+        {shelves.map((shelf) => (
+          <Item
+            key={shelf}
+            onPress={() => {
+              moveBook(book, shelf);
+              sheet.current?.close();
+            }}
+          >
+            <ItemContent>
+              <ItemTitle>{shelf}</ItemTitle>
+            </ItemContent>
+          </Item>
+        ))}
+        <View layout={{ height: spacing.lg }} />
+      </BottomSheetPage>
+    </BottomSheetStack>
+  </BottomSheetContent>
+</BottomSheet>;
+```
+
+### Steps
+
+Move a book in two steps, in one sheet. The actions are in `BottomSheetFloating`: they stay above the panel while the pages fade, and its height changes.
+
+<PhonePreview view="bottom">
+  <div className="kit-fill" />
+  <div className="kit-bottom-sheet-layer">
+    <div className="kit-bottom-sheet-floating">
+      <span className="kit-button" data-size="small">
+        <span>Next step</span>
+      </span>
+    </div>
+    <div className="kit-bottom-sheet" data-safe-area="bottom">
+      <div className="kit-bottom-sheet-handle" />
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-heading">Step 1 of 2</span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Reading</span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Want to read</span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Finished</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</PhonePreview>
+
+```tsx
+function StepActions() {
+  const { page, canGoBack, push, pop } = useBottomSheetStack();
+  return (
+    <View layout={{ flexDirection: 'row', gap: spacing.sm }}>
+      {canGoBack && (
+        <Button size="small" onPress={pop}>
+          <ButtonText>Previous step</ButtonText>
+        </Button>
+      )}
+      {page === 'shelf' && (
+        <Button size="small" onPress={() => push('confirm')}>
+          <ButtonText>Next step</ButtonText>
+        </Button>
+      )}
+    </View>
+  );
+}
+
+<BottomSheet ref={sheet}>
+  <BottomSheetBackdrop />
+  <BottomSheetFloating>
+    <StepActions />
+  </BottomSheetFloating>
+  <BottomSheetContent>
+    <BottomSheetHandle />
+    <StepTitle />
+    <BottomSheetStack initialPage="shelf">
+      <BottomSheetPage name="shelf">
+        <Shelves />
+      </BottomSheetPage>
+      <BottomSheetPage name="confirm">
+        <ConfirmMove />
+      </BottomSheetPage>
+    </BottomSheetStack>
+  </BottomSheetContent>
+</BottomSheet>;
 ```
 
 ### Views outside the panel
@@ -661,7 +922,7 @@ With `detached`, the panel floats above the bottom edge, with a `spacing.sm` mar
 
 | Prop           | Type                  | Default   | Description                                                                                                        |
 | -------------- | --------------------- | --------- | ------------------------------------------------------------------------------------------------------------------ |
-| `ref`          | `Ref<BottomSheetRef>` | None      | `open()` and `close()`.                                                                                            |
+| `ref`          | `Ref<BottomSheetRef>` | None      | `open()` and `close()`, and `push(name)` and `pop()` of the `BottomSheetStack`.                                    |
 | `children`     | `ReactNode`           | Required  | A `BottomSheetBackdrop`, then a `BottomSheetContent`, and any view beside them. Mounted while the sheet is open.   |
 | `backBehavior` | `'close' \| 'block'`  | `'close'` | `'close'`: a drag down, a press on the backdrop and the back action close the sheet. `'block'`: none of them does. |
 | `onShow`       | `() => void`          | None      | Called once the sheet is open.                                                                                     |
@@ -691,7 +952,34 @@ Its `style` is merged over `background: theme.surface`, `cornerRadius: radius.lg
 
 `BottomSheetFloating` takes the NitroUI `ViewProps`. Its `layout` is merged over `alignItems: 'flex-end'`, `paddingHorizontal: spacing.screen` and `paddingBottom: spacing.md`. It is drawn with the panel: its children get the React context of the `BottomSheet`, not the one of a provider written inside it.
 
+`BottomSheetStack`:
+
+| Prop          | Type        | Default  | Description                          |
+| ------------- | ----------- | -------- | ------------------------------------ |
+| `initialPage` | `string`    | Required | The page shown when the sheet opens. |
+| `children`    | `ReactNode` | Required | `BottomSheetPage`s.                  |
+
+`BottomSheetPage` takes the NitroUI `ViewProps`, and:
+
+| Prop            | Type                            | Default  | Description                                                                                                                                      |
+| --------------- | ------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `name`          | `string`                        | Required | The name `push` takes.                                                                                                                           |
+| `snapPoints`    | `readonly (number \| string)[]` | None     | As those of `BottomSheetContent`, for this page. Without it, the page uses the snap points, `index` and `onIndexChange` of `BottomSheetContent`. |
+| `index`         | `number`                        | `0`      | The snap point the page opens at.                                                                                                                |
+| `onIndexChange` | `(index: number) => void`       | None     | Called when the sheet settles on another snap point of this page. Not on a change of page.                                                       |
+
+Its children are in a column, with no padding. Its `layout` is merged over `flexGrow: 1`, `flexShrink: 1` and `minHeight: 0`: it fills the height the sheet gives it.
+
 `useBottomSheet()` returns `{ isOpen, close }` in a component inside the sheet.
+
+`useBottomSheetStack()` returns, in a component inside the sheet:
+
+| Key         | Type                     | Description                                        |
+| ----------- | ------------------------ | -------------------------------------------------- |
+| `page`      | `string`                 | The name of the current page.                      |
+| `push`      | `(name: string) => void` | Goes to the page `name`.                           |
+| `pop`       | `() => void`             | Goes back one page. Does nothing on the first one. |
+| `canGoBack` | `boolean`                | Whether there is a page to go back to.             |
 
 ## Related
 
