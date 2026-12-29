@@ -62,6 +62,7 @@ Every component has a page with its props and examples, under [Components](https
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `nitro-ui-kit init`          | Writes `nitro-ui-kit.config.json`, adds the kit theme and the instructions for coding agents in `AGENTS.md`.                                     |
 | `nitro-ui-kit add <item...>` | Adds items by name, by `<registry>/<name>`, by URL or by `<owner>/<repo>/<name>` (a public GitHub repository), with the items they are built on. |
+| `nitro-ui-kit add`           | Lists the components and hooks of the registry of the config, marks the installed ones, and adds the ones you check.                             |
 | `nitro-ui-kit info`          | Lists the registries of the app, their items and which are installed.                                                                            |
 | `nitro-ui-kit diff`          | Lists the installed items that differ from their registry, and the installed items built on them.                                                |
 
