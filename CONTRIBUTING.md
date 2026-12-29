@@ -30,7 +30,7 @@ bun install
 | `apps/demo`          | NitroUI app with one screen per component, where each component is checked on iOS and Android. See [apps/demo/AGENTS.md](apps/demo/AGENTS.md). |
 | `apps/example`       | Shelfmark, an example NitroUI app built with the kit. See [apps/example/AGENTS.md](apps/example/AGENTS.md).                                    |
 | `packages/registry`  | The `nitro-ui-kit` CLI, published to npm. See its [CONTRIBUTING.md](packages/registry/CONTRIBUTING.md).                                        |
-| `packages/kit`       | Default registry content: `components/`, `hooks/`, `theme/`, `skills/`.                                                                        |
+| `packages/kit`       | Default registry content: `components/`, `hooks/`, `theme/`.                                                                                   |
 | `packages/pressable` | `nitro-ui-pressable`, the native press detection the kit `Pressable` is built on. See its [README](packages/pressable/README.md).              |
 | `packages/layer`     | `nitro-ui-layer`, native layers above the app, for the components that open above the content. See its [README](packages/layer/README.md).     |
 

@@ -61,7 +61,10 @@ Each component ships with a page in `apps/docs` and a screen in `apps/demo`. A c
 - Component page template: preview, install command, usage, props, related.
 - Visual style of its own, distinct from [nitro-ui.com](https://nitro-ui.com): neutral grays on a dark canvas in both color schemes, over a fixed picture that changes with the scheme (day in light, night in dark), one sans family for text and headings (Geist), mono for code and labels (Geist Mono), small radii, hairline borders.
 
+## Agent skills
+
+The kit ships none. Agents were tested without a skill on two tasks, and the `AGENTS.md` block and the docs were enough: see [#277](https://github.com/Online13/nitro-ui-kit/issues/277). A skill is written only for a task that agents fail without it, once the docs are right.
+
 ## Later (not in scope yet)
 
-- **Skills (`packages/kit/skills/`):** agent skills shipped with the kit. Scope to be decided.
 - **GitHub registries:** a branch, a tag or a commit, and private repositories. See [GitHub repositories](registry.md#github-repositories).
