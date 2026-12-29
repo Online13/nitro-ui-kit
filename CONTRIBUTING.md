@@ -97,7 +97,7 @@ A new component that has logic comes with its unit tests, and a bug fix with a t
 
 | File                           | Role                                                                                                                                  |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `helpers.ts`                   | `tapAndWait`, `drag`, `tapBackdrop`, and what finds or sizes a view.                                                                  |
+| `helpers.ts`                   | `tapAndWait`, `drag`, `tapBackdrop`, `pressBack`, and what finds or sizes a view.                                                     |
 | `__mocks__/fake-pressable.tsx` | Replaces `nitro-ui-pressable`: a tap is a press. `nextGesture('long')` or `nextGesture('cancel')` makes the next one end another way. |
 | `__mocks__/fake-layer-host.ts` | Replaces the native host of `nitro-ui-layer`. The rest of that package is the real one.                                               |
 

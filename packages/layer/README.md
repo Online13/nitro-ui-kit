@@ -88,16 +88,17 @@ A backdrop is not shown with `backBehavior="ignore"`, and a warning says so in d
 
 For the components inside a layer, the children of the backdrop included:
 
-| Hook             | Returns                | Description                                                                                            |
-| ---------------- | ---------------------- | ------------------------------------------------------------------------------------------------------ |
-| `useLayer()`     | `{ isOpen, close }`    | Whether the layer is open, and a way to close it.                                                      |
-| `useLayerExit()` | `{ isOpen, onExited }` | The layer waits for `onExited` before it removes its children. For a component that animates its exit. |
+| Hook                   | Returns                | Description                                                                                                                                                                         |
+| ---------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `useLayer()`           | `{ isOpen, close }`    | Whether the layer is open, and a way to close it.                                                                                                                                   |
+| `useLayerExit()`       | `{ isOpen, onExited }` | The layer waits for `onExited` before it removes its children. For a component that animates its exit.                                                                              |
+| `useLayerBack(onBack)` |                        | The layer calls `onBack` first on the back action. When it returns `true`, the layer does nothing more. For a component that handles the back action, a stack of pages for example. |
 
 ## Behavior
 
 - **Closing.** `isOpen` becomes `false` and the children stay on screen. The components that called `useLayerExit()` play their exit, then call `onExited`. Once all of them did, the layer removes its children and calls `onDismiss`. A component unmounted meanwhile is not waited for. A component that never calls `onExited` keeps the layer on screen.
 - **Opening again during the exit.** `isOpen` becomes `true` again, with no new `onShow`: each `onShow` is followed by one `onDismiss`.
-- **Back action.** The back button on Android, and the VoiceOver escape gesture on iOS. `backBehavior` is about this action. It also changes the backdrop: a press on it does nothing with `'block'`, and it is not shown with `'ignore'`. A layer that is closing no longer takes it.
+- **Back action.** The back button on Android, and the VoiceOver escape gesture on iOS. `backBehavior` is about this action. It also changes the backdrop: a press on it does nothing with `'block'`, and it is not shown with `'ignore'`. A layer that is closing no longer takes it. With `'close'` and `'block'`, the components that called `useLayerBack(onBack)` are asked first, the last one mounted first: the first `onBack` that returns `true` handles the action. With `'ignore'`, they are not asked.
 - **Touches.** A press on an empty area of the content goes to the backdrop, or to what is behind the layer when there is none. The empty areas are those where nothing is drawn and nothing handles the touch: a view that only places others is one.
 - **Touches in progress.** When a layer gets a `Backdrop`, the touches in progress behind it are cancelled, in the app and in the layers under it: a scroll stops, and a press ends as a cancelled one. The finger does nothing more until it lifts, so lifting it does not press the backdrop. A layer without a `Backdrop` cancels nothing.
 - **Screen readers.** VoiceOver and TalkBack do not reach what is behind a layer that has a backdrop.

@@ -170,6 +170,24 @@ function CloseButton() {
 }
 ```
 
+### Handle the back action
+
+A component inside the layer can take the back action first, with `useLayerBack(onBack)`: a stack of pages goes back one page, for example. `onBack` returns `true` when it handled the action: the layer then does nothing. When it returns `false`, the layer does what its `backBehavior` says.
+
+```tsx
+function Steps() {
+  const [step, setStep] = useState(0);
+  useLayerBack(() => {
+    if (step === 0) return false;
+    setStep(step - 1);
+    return true;
+  });
+  return <Step index={step} onNext={() => setStep(step + 1)} />;
+}
+```
+
+It works with `backBehavior` `'close'` and `'block'`. With `'ignore'`, the back action goes to what is behind the layer, and `onBack` is not called. When several components use it, the last one mounted is called first.
+
 ### State of the children
 
 The children are mounted while the layer is open. When it closes, they stay on screen for the exit animations, then they are unmounted: their state is lost, and starts again at the next `open()`. Keep a value that must stay in the component that renders `Layer`:
@@ -521,7 +539,15 @@ function Message({ text, onUndo }: { text: string; onUndo: () => void }) {
 | `isOpen`   | `boolean`    | The exit starts when it becomes `false`.                                               |
 | `onExited` | `() => void` | Call it at the end of the exit. The layer waits for it before it removes its children. |
 
-Both hooks work in the children of a `Backdrop` too. Outside a `Layer`, they throw an error.
+### useLayerBack
+
+`useLayerBack(onBack)`, in a component inside the layer:
+
+| Argument | Type            | Description                                                                                     |
+| -------- | --------------- | ----------------------------------------------------------------------------------------------- |
+| `onBack` | `() => boolean` | Called first on the back action. Return `true` when it handled it: the layer does nothing more. |
+
+The three hooks work in the children of a `Backdrop` too. Outside a `Layer`, they throw an error.
 
 ## Related
 

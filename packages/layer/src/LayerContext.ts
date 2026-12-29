@@ -4,6 +4,7 @@ import {
   useContext,
   useLayoutEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 import type { LayerExits } from './LayerExits';
@@ -18,6 +19,8 @@ export interface LayerContextValue {
   backBehavior: LayerBackBehavior;
   /** Tells the layer that it has a backdrop. Returns the function that removes it. */
   addBackdrop: () => () => void;
+  /** Asks `onBack` first on the back action. Returns the function that removes it. */
+  addBackHandler: (onBack: () => boolean) => () => void;
 }
 
 export const LayerContext = createContext<LayerContextValue | undefined>(
@@ -28,7 +31,7 @@ export function useLayerContext(): LayerContextValue {
   const context = useContext(LayerContext);
   if (context === undefined) {
     throw new Error(
-      'Backdrop, useLayer and useLayerExit must be used inside a <Layer>.',
+      'Backdrop, useLayer, useLayerExit and useLayerBack must be used inside a <Layer>.',
     );
   }
   return context;
@@ -56,4 +59,25 @@ export function useLayerExit(): { isOpen: boolean; onExited: () => void } {
     [exits, component, closeCount],
   );
   return useMemo(() => ({ isOpen, onExited }), [isOpen, onExited]);
+}
+
+/**
+ * For a component that handles the back action itself, a stack of pages for example. On the back
+ * action, the layer calls `onBack` first: when it returns `true`, the action is handled, and the
+ * layer does nothing. When it returns `false`, the layer does what its `backBehavior` says.
+ *
+ * It works with `backBehavior` `'close'` and `'block'`. With `'ignore'`, the back action goes to
+ * what is behind the layer, and `onBack` is not called. When several components use it, the last
+ * one mounted is called first.
+ */
+export function useLayerBack(onBack: () => boolean): void {
+  const { addBackHandler } = useLayerContext();
+  const latest = useRef(onBack);
+  useLayoutEffect(() => {
+    latest.current = onBack;
+  });
+  useLayoutEffect(
+    () => addBackHandler(() => latest.current()),
+    [addBackHandler],
+  );
 }
