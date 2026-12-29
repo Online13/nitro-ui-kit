@@ -422,7 +422,7 @@
           "type": "component"
         }
       ],
-      "dependencies": ["nitro-ui-layer@0.8.0"],
+      "dependencies": ["nitro-ui-layer@0.8.1"],
       "registryDependencies": ["bottom-sheet", "menu", "pressable", "text"]
     },
     {
@@ -468,7 +468,7 @@
       "title": "Toast",
       "description": "A short message above the app, that leaves by itself. createToast makes toasts drawn by a component of the app.",
       "files": [{ "path": "components/toast.tsx", "type": "component" }],
-      "dependencies": ["nitro-ui-layer@0.8.0"],
+      "dependencies": ["nitro-ui-layer@0.8.1"],
       "registryDependencies": ["text", "use-messages"]
     },
     {
@@ -477,7 +477,7 @@
       "title": "Snackbar",
       "description": "A short message at the bottom of the screen, with an action on what just happened. createSnackbar makes snackbars drawn by a component of the app.",
       "files": [{ "path": "components/snackbar.tsx", "type": "component" }],
-      "dependencies": ["nitro-ui-layer@0.8.0"],
+      "dependencies": ["nitro-ui-layer@0.8.1"],
       "registryDependencies": ["button", "text", "use-messages"]
     },
     {
@@ -491,7 +491,7 @@
           "type": "component"
         }
       ],
-      "dependencies": ["nitro-ui-layer@0.8.0"],
+      "dependencies": ["nitro-ui-layer@0.8.1"],
       "registryDependencies": ["title", "text"]
     },
     {
@@ -505,7 +505,7 @@
           "type": "component"
         }
       ],
-      "dependencies": ["nitro-ui-layer@0.8.0"],
+      "dependencies": ["nitro-ui-layer@0.8.1"],
       "registryDependencies": ["pressable", "text", "icon", "divider"]
     },
     {
@@ -519,7 +519,7 @@
           "type": "component"
         }
       ],
-      "dependencies": ["nitro-ui-layer@0.8.0"],
+      "dependencies": ["nitro-ui-layer@0.8.1"],
       "registryDependencies": ["menu"]
     },
     {
@@ -533,7 +533,7 @@
           "type": "component"
         }
       ],
-      "dependencies": ["nitro-ui-layer@0.8.0"],
+      "dependencies": ["nitro-ui-layer@0.8.1"],
       "registryDependencies": []
     }
   ]
