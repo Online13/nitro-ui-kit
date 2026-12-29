@@ -5,21 +5,26 @@ description: Why the kit copies source code into your app, and what that changes
 
 ## You own the code
 
-`nitro-ui-kit add` doesn't add a dependency to your app. It writes TypeScript files into a folder you choose at `nitro-ui-kit init`, `src/components/ui` by default (see [Configuration](/docs/configuration)):
+`nitro-ui-kit add` doesn't hide the components in a dependency of your app. It writes TypeScript files into a folder you choose at `nitro-ui-kit init`, `src/components/ui` by default (see [Configuration](/docs/configuration)):
 
 ```npm
 npx nitro-ui-kit add button
 ```
 
-This writes `src/components/ui/button.tsx`, and the files of the kit items `Button` is built on, such as `pressable.tsx`. There is no runtime npm package to depend on or upgrade. When you need a new variant or a different press feedback, you edit `button.tsx` the way you edit the rest of your app.
+This writes `src/components/ui/button.tsx`, and the files of the kit items `Button` is built on, such as `pressable.tsx`. The components have no npm package of their own to depend on or upgrade: only the native code some of them need [comes from one](#built-for-nitroui). When you need a new variant or a different press feedback, you edit `button.tsx` the way you edit the rest of your app.
 
 The kit can change without breaking you. A breaking change in the kit reaches your app only if you run `nitro-ui-kit add` again for that component: adding a component built on it keeps the files you already have. When you add a component again, `add` asks before it overwrites its existing files, unless you pass `--yes`. The [CLI](/docs/cli#existing-files) page lists every case.
 
 ## Built for NitroUI
 
-Every component is TypeScript and React built on NitroUI primitives: `View`, `Text`, `TextInput`, `Image`, gesture recognizers and animations. The files of the kit hold no native code. A component can depend on an npm package that has native code: the package is in the `dependencies` of its registry item, and `nitro-ui-kit add` installs it. `AppBar` depends on `nitro-ui-navigation`, which `nitro-ui-kit add app-bar` installs with it.
+Every component is TypeScript and React built on NitroUI primitives: `View`, `Text`, `TextInput`, `Image`, gesture recognizers and animations. The files copied into your app hold no native code.
 
-When a component needs something NitroUI does not expose, it does not have to wait for NitroUI if a package provides it.
+Some components need more than NitroUI exposes. For them, we wrote two npm packages with native code, in Swift and Kotlin:
+
+- [`nitro-ui-pressable`](/docs/components/pressable) detects the presses. `Pressable` is built on it, and so is every component built on `Pressable`, such as `Button`, `Item` and `Switch`.
+- [`nitro-ui-layer`](/docs/components/layer) shows content above the whole app. `Dialog`, `Menu`, `ContextMenu`, `BottomSheet`, `Select`, `Toast` and `Snackbar` are built on it.
+
+A component can also depend on a package that is not ours: `AppBar` depends on `nitro-ui-navigation`. In both cases, `nitro-ui-kit add` installs the packages with the component. After a package with native code is installed, build the app again. You own the files of the component, and the native code stays in its package, which you upgrade like any other.
 
 The files use relative imports. The CLI rewrites the kit's internal imports to paths relative to where it writes each file, so the code works in any NitroUI app without a path alias.
 
