@@ -1,5 +1,11 @@
-import { confirm, isCancel, text } from '@clack/prompts';
+import { confirm, isCancel, multiselect, text } from '@clack/prompts';
 import { CliError } from './errors.ts';
+
+/** A choice of `Prompter.multiselect`. */
+export interface Choice {
+  value: string;
+  label: string;
+}
 
 /** The questions a command can ask. Tests replace it with scripted answers. */
 export interface Prompter {
@@ -14,6 +20,11 @@ export interface Prompter {
     message: string;
     initialValue?: boolean;
   }): Promise<boolean>;
+  /** A list to check, where at least one choice must be checked. Returns the checked values. */
+  multiselect(options: {
+    message: string;
+    choices: Choice[];
+  }): Promise<string[]>;
 }
 
 function answered<T>(value: T | symbol): T {
@@ -36,5 +47,11 @@ export const terminalPrompter: Prompter = {
   },
   async confirm({ message, initialValue }) {
     return answered<boolean>(await confirm({ message, initialValue }));
+  },
+  // `a` checks every choice, or unchecks them all when all are checked.
+  async multiselect({ message, choices }) {
+    return answered<string[]>(
+      await multiselect({ message, options: choices, required: true }),
+    );
   },
 };

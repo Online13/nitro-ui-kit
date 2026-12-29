@@ -16,8 +16,13 @@ import {
   runInstall,
 } from '../install.ts';
 import { lineDiff } from '../compare.ts';
+import { readRegistry } from './info.ts';
 import { nameRegistries } from '../registries.ts';
-import { resolveItems, type ResolvedItem } from '../resolve.ts';
+import {
+  FETCH_TIMEOUT_MS,
+  resolveItems,
+  type ResolvedItem,
+} from '../resolve.ts';
 import {
   decideFiles,
   planFiles,
@@ -29,12 +34,53 @@ import {
 export async function add(context: CommandContext): Promise<void> {
   const option = context.diff ? ' --diff' : context.dryRun ? ' --dry-run' : '';
   intro(`nitro-ui-kit add${option}`);
-  if (context.args.length === 0) {
+  const pick = context.args.length === 0;
+  if (pick && (context.yes || !context.prompter.interactive)) {
     throw new CliError('Name at least one item: nitro-ui-kit add <item...>');
   }
   const config = readConfig(context.cwd);
-  await addItems(context.args, config, context);
+  const names = pick ? await pickItems(config, context) : context.args;
+  await addItems(names, config, context);
   outro(option ? 'Nothing was written.' : 'Done.');
+}
+
+/** The types of the items `add` lists when no item is named. */
+const PICKED_TYPES = new Set(['component', 'hook']);
+
+/**
+ * Lists the components and the hooks of the registry of the config, marks the
+ * installed ones, and returns the names the user checks.
+ */
+async function pickItems(
+  config: Config,
+  { cwd, fetch, prompter }: CommandContext,
+): Promise<string[]> {
+  const progress = spinner();
+  progress.start('Reading the catalog of the registry');
+  const registry = await readRegistry(
+    null,
+    config.registry,
+    config.folders,
+    cwd,
+    fetch,
+    FETCH_TIMEOUT_MS,
+  );
+  if ('error' in registry) {
+    progress.error('Could not read the catalog of the registry');
+    throw new CliError(registry.error);
+  }
+  const items = registry.items.filter((item) => PICKED_TYPES.has(item.type));
+  progress.stop(`Read the catalog of ${registry.url}`);
+  if (items.length === 0) {
+    throw new CliError(`${registry.url} has no component or hook.`);
+  }
+  return prompter.multiselect({
+    message: 'Which items do you want to add? Press a to check them all.',
+    choices: items.map(({ name, installed }) => ({
+      value: name,
+      label: installed ? `${name} (installed)` : name,
+    })),
+  });
 }
 
 /**

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join, normalize } from 'node:path';
 import { buildRegistry } from '../src/build.ts';
 import { CONFIG_FILE } from '../src/config.ts';
-import type { Prompter } from '../src/prompts.ts';
+import type { Choice, Prompter } from '../src/prompts.ts';
 
 export const ENTRY = join(import.meta.dir, '..', 'src', 'index.ts');
 export const FIXTURES = join(import.meta.dir, 'fixtures');
@@ -45,13 +45,15 @@ export function runCli(
 
 /**
  * A prompter that gives `answers` in order and records the questions. A text
- * answer of `undefined` keeps the initial value.
+ * answer of `undefined` keeps the initial value. A multiselect answer is the
+ * array of the checked values; the choices it was given are in `choices`.
  */
 export function scriptedPrompter(
-  answers: (string | boolean | undefined)[],
-): Prompter & { asked: string[] } {
+  answers: (string | boolean | string[] | undefined)[],
+): Prompter & { asked: string[]; choices: Choice[][] } {
   const queue = [...answers];
   const asked: string[] = [];
+  const choices: Choice[][] = [];
   const next = (message: string) => {
     asked.push(message);
     if (queue.length === 0) throw new Error(`Unexpected prompt: ${message}`);
@@ -60,6 +62,7 @@ export function scriptedPrompter(
   return {
     interactive: true,
     asked,
+    choices,
     async text({ message, initialValue, validate }) {
       const answer = next(message);
       const value = typeof answer === 'string' ? answer : initialValue;
@@ -72,6 +75,17 @@ export function scriptedPrompter(
       if (typeof answer !== 'boolean') {
         throw new Error(`Expected a yes/no answer for: ${message}`);
       }
+      return answer;
+    },
+    async multiselect({ message, choices: given }) {
+      choices.push(given);
+      const answer = next(message);
+      if (!Array.isArray(answer) || answer.length === 0) {
+        throw new Error(`Expected checked values for: ${message}`);
+      }
+      const values = given.map(({ value }) => value);
+      const unknown = answer.find((value) => !values.includes(value));
+      if (unknown) throw new Error(`"${unknown}" is not a choice: ${message}`);
       return answer;
     },
   };
