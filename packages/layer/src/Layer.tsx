@@ -151,8 +151,18 @@ function ShownLayer({
   // The children are mounted once the host is on screen: their first render has the size and the
   // safe areas of the screen, and their enter animations run in a view that is in a window.
   const [isAttached, setIsAttached] = useState(false);
+  const [backHandlers] = useState(() => new Set<() => boolean>());
+  const behavior = useRef(backBehavior);
   useLayoutEffect(() => {
-    host.onBack = close;
+    behavior.current = backBehavior;
+  });
+  useLayoutEffect(() => {
+    // The last handler added is asked first. The native host calls this one with `'block'` too.
+    host.onBack = () => {
+      const handlers = [...backHandlers].reverse();
+      if (handlers.some((handler) => handler())) return;
+      if (behavior.current === 'close') close();
+    };
     host.show();
     setIsAttached(true);
     return () => {
@@ -183,9 +193,35 @@ function ShownLayer({
     };
   }, [isOpen, closeCount, exits, onExited]);
 
+  const addBackHandler = useCallback(
+    (handler: () => boolean) => {
+      backHandlers.add(handler);
+      return () => {
+        backHandlers.delete(handler);
+      };
+    },
+    [backHandlers],
+  );
+
   const context = useMemo(
-    () => ({ isOpen, close, closeCount, exits, backBehavior, addBackdrop }),
-    [isOpen, close, closeCount, exits, backBehavior, addBackdrop],
+    () => ({
+      isOpen,
+      close,
+      closeCount,
+      exits,
+      backBehavior,
+      addBackdrop,
+      addBackHandler,
+    }),
+    [
+      isOpen,
+      close,
+      closeCount,
+      exits,
+      backBehavior,
+      addBackdrop,
+      addBackHandler,
+    ],
   );
 
   return (
@@ -193,8 +229,16 @@ function ShownLayer({
       <ViewControllerContext value={host.viewController}>
         <NativeLayerHost
           host={host}
-          // A layer that is closing no longer takes the back action.
-          backBehavior={isOpen ? backBehavior : 'ignore'}
+          // A layer that is closing no longer takes the back action. With `'block'`, the native host
+          // calls `onBack` too: a handler of `useLayerBack` can take the action, and the layer does
+          // nothing else.
+          backBehavior={
+            !isOpen
+              ? 'ignore'
+              : backBehavior === 'block'
+                ? 'close'
+                : backBehavior
+          }
           passThrough={backdropCount === 0}
           layout={{ position: 'absolute', top: 0, left: 0, ...size }}
         >
