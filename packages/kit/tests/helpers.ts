@@ -42,6 +42,22 @@ export async function tapBackdrop() {
   await userEvent.tap(childAt(host ?? null, 0));
 }
 
+/**
+ * The back action, as the native host sends it: to the last layer that does not ignore it, and only
+ * with `'close'`. A layer with `backBehavior` `'block'` gives its host `'close'` too.
+ */
+export async function pressBack() {
+  const hosts: Element[] = [];
+  find(screen.container, (element) => {
+    if (element.type === 'LayerHost') hosts.push(element);
+    return false;
+  });
+  const target = hosts.findLast((host) => host.props.backBehavior !== 'ignore');
+  if (target?.props.backBehavior !== 'close') return;
+  const host = target.props.host as { onBack?: () => void };
+  await act(() => host.onBack?.());
+}
+
 function find(
   element: Element,
   matches: (element: Element) => boolean,

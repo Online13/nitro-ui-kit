@@ -1,13 +1,18 @@
 import {
+  Activity,
+  Children,
   createContext,
   Fragment,
+  isValidElement,
   use,
   useId,
+  useImperativeHandle,
   useLayoutEffect,
   useMemo,
   useRef,
   useState,
   useSyncExternalStore,
+  type ReactElement,
   type ReactNode,
   type Ref,
   type RefObject,
@@ -30,6 +35,7 @@ import {
   Backdrop,
   Layer,
   useLayer,
+  useLayerBack,
   useLayerExit,
   type BackdropProps,
   type LayerRef,
@@ -37,11 +43,17 @@ import {
 import { motion, radius, sizes, spacing, useTheme } from '@kit/theme/theme';
 import type { DistributiveOmit } from '@kit/theme/types';
 
-/** `open()` and `close()`. */
-export type BottomSheetRef = LayerRef;
+/** `open()` and `close()`, and the `push()` and `pop()` of a `BottomSheetStack`. */
+export interface BottomSheetRef extends LayerRef {
+  /** Goes to the page `name` of the `BottomSheetStack`. Does nothing while the sheet is closed. */
+  push: (name: string) => void;
+  /** Goes back one page. Does nothing on the first page, and while the sheet is closed. */
+  pop: () => void;
+}
 
 export interface BottomSheetProps {
-  ref?: Ref<BottomSheetRef>;
+  /** A `Ref<LayerRef>` works too, for code that only opens and closes the sheet. */
+  ref?: Ref<BottomSheetRef> | Ref<LayerRef>;
   /**
    * A `BottomSheetBackdrop`, then a `BottomSheetContent`, and any view beside them. Mounted while
    * the sheet is open: the state inside is lost when it closes.
@@ -93,6 +105,40 @@ export interface BottomSheetContentProps extends ViewProps {
 /** Its children, a title for example, are under the bar, in the area that takes the drag. */
 export type BottomSheetHandleProps = ViewProps;
 
+export interface BottomSheetStackProps {
+  /** The page shown when the sheet opens. */
+  initialPage: string;
+  /** `BottomSheetPage`s. */
+  children: ReactNode;
+}
+
+/** `layout` is merged over the one of the page, which fills the height the sheet gives it. */
+export interface BottomSheetPageProps extends ViewProps {
+  /** The name `push` takes. */
+  name: string;
+  /**
+   * As those of `BottomSheetContent`, for this page. Without `snapPoints`, the page uses the three
+   * props of `BottomSheetContent`, so the height of its content by default.
+   */
+  snapPoints?: readonly (number | string)[];
+  /** The snap point the page opens at, and goes to when it changes. Default: 0. */
+  index?: number;
+  /** Called when the sheet settles on another snap point of this page. Not on a change of page. */
+  onIndexChange?: (index: number) => void;
+}
+
+/** What `useBottomSheetStack` gives. */
+export interface BottomSheetStackValue {
+  /** The name of the current page. */
+  page: string;
+  /** Goes to the page `name`. */
+  push: (name: string) => void;
+  /** Goes back one page. Does nothing on the first one. */
+  pop: () => void;
+  /** Whether there is a page to go back to. */
+  canGoBack: boolean;
+}
+
 const contentOnly: readonly (number | string)[] = ['content'];
 /** The default color of `Backdrop`: black at 40%. */
 const defaultDimColor = 0x00000066;
@@ -126,6 +172,68 @@ interface Sheet {
   /** What a drag of the handle does. Set by `BottomSheetContent`. */
   drag: RefObject<SheetDrag | undefined>;
   floating: FloatingViews;
+  /** The pages of the `BottomSheetStack`. Set by it. */
+  pages: StackPages;
+  /** What `BottomSheetContent` does before a change of page. Set by it. */
+  panel: RefObject<SheetPanel | undefined>;
+  /** The heights of the pages. Set by `BottomSheetStack`. */
+  pageViews: RefObject<PageViews | undefined>;
+  /** The stack of the open sheet, for the `ref`. */
+  navigation: RefObject<StackNavigation | undefined>;
+}
+
+interface SheetPanel {
+  /**
+   * Stops the sheet where it is, before a change of page: the next page starts from there.
+   * Returns the snap point the page is left at.
+   */
+  leave: () => number;
+}
+
+interface PageViews {
+  /** The height of the page of this key, from its last layout. */
+  heightOf: (key: number) => number | undefined;
+}
+
+/** One page in the stack. */
+interface PageEntry {
+  key: number;
+  /** The name of the page. `undefined` for the first one, the `initialPage` of the stack. */
+  name?: string;
+  /** The snap point the page was left at, for `pop`. */
+  index?: number;
+}
+
+interface StackState {
+  /** The pages, the current one last. The first one is the `initialPage`. */
+  entries: readonly PageEntry[];
+  /** The page that fades out: the previous one after a `push`, the popped one after a `pop`. */
+  leaving?: { entry: PageEntry; height?: number };
+  /** How many times the page changed. Each change starts a fade. */
+  change: number;
+}
+
+interface StackNavigation {
+  push: (name: string) => void;
+  /** Returns whether it went back. */
+  pop: () => boolean;
+}
+
+interface Stack {
+  state: StackState;
+  value: BottomSheetStackValue;
+  /** Removes the page that faded out, once the fade of the change `change` is over. */
+  endFade: (change: number) => void;
+}
+
+const StackContext = createContext<Stack | undefined>(undefined);
+
+function useStack(part: string): Stack {
+  const stack = use(StackContext);
+  if (stack === undefined) {
+    throw new Error(`${part} must be inside a BottomSheet.`);
+  }
+  return stack;
 }
 
 /** The steps of a drag. `moved` is the distance of the finger, positive towards the bottom. */
@@ -154,25 +262,155 @@ function useSheet(part: string): Sheet {
  * placed on the backdrop and does not move.
  */
 export function BottomSheet({
+  ref,
   backBehavior = 'close',
   children,
   ...props
 }: BottomSheetProps) {
+  const layer = useRef<LayerRef>(null);
   const dim = useRef<ViewRef>(null);
   const drag = useRef<SheetDrag>(undefined);
+  const panel = useRef<SheetPanel>(undefined);
+  const pageViews = useRef<PageViews>(undefined);
+  const navigation = useRef<StackNavigation>(undefined);
   const [floating] = useState(createFloatingViews);
+  const [pages] = useState(createStackPages);
   const canClose = backBehavior === 'close';
   const sheet = useMemo(
-    () => ({ canClose, dim, drag, floating }),
-    [canClose, floating],
+    () => ({
+      canClose,
+      dim,
+      drag,
+      floating,
+      pages,
+      panel,
+      pageViews,
+      navigation,
+    }),
+    [canClose, floating, pages],
+  );
+  useImperativeHandle(
+    ref as Ref<BottomSheetRef> | undefined,
+    (): BottomSheetRef => ({
+      open: () => layer.current?.open(),
+      close: () => layer.current?.close(),
+      push: (name) => navigation.current?.push(name),
+      pop: () => {
+        navigation.current?.pop();
+      },
+    }),
+    [],
   );
   return (
     <SheetContext value={sheet}>
-      <Layer {...props} backBehavior={backBehavior}>
-        {children}
+      <Layer {...props} ref={layer} backBehavior={backBehavior}>
+        <SheetStack>{children}</SheetStack>
       </Layer>
     </SheetContext>
   );
+}
+
+const firstPage: StackState = { entries: [{ key: 0 }], change: 0 };
+
+/**
+ * The stack of pages of the open sheet. It is inside the layer: its state is lost when the sheet
+ * closes. Without a `BottomSheetStack`, it stays on its first page.
+ */
+function SheetStack({ children }: { children: ReactNode }) {
+  const sheet = useSheet('BottomSheet');
+  const { isOpen } = useLayer();
+  const { initialPage } = useSyncExternalStore(
+    sheet.pages.subscribe,
+    sheet.pages.get,
+  );
+  const [state, setState] = useState(firstPage);
+  // `push` and `pop` read the state of the last call, which may not be rendered yet.
+  const latest = useRef({ state, isOpen });
+  useLayoutEffect(() => {
+    latest.current.isOpen = isOpen;
+  });
+
+  const [actions] = useState(() => {
+    let nextKey = 1;
+    const update = (next: StackState) => {
+      latest.current.state = next;
+      setState(next);
+    };
+    /** The page that fades out, with the height it has now. */
+    const leave = (entry: PageEntry) => ({
+      entry,
+      height: sheet.pageViews.current?.heightOf(entry.key),
+    });
+    return {
+      push: (name: string) => {
+        const { state: current, isOpen: open } = latest.current;
+        if (!open) return;
+        if (!sheet.pages.get().pages.has(name)) {
+          throw new Error(
+            `BottomSheetStack: there is no BottomSheetPage named '${name}'.`,
+          );
+        }
+        const top = current.entries.at(-1)!;
+        const index = sheet.panel.current?.leave();
+        update({
+          entries: [
+            ...current.entries.slice(0, -1),
+            { ...top, index },
+            { key: nextKey++, name },
+          ],
+          leaving: leave(top),
+          change: current.change + 1,
+        });
+      },
+      pop: () => {
+        const { state: current, isOpen: open } = latest.current;
+        if (!open || current.entries.length < 2) return false;
+        const top = current.entries.at(-1)!;
+        sheet.panel.current?.leave();
+        update({
+          entries: current.entries.slice(0, -1),
+          leaving: leave(top),
+          change: current.change + 1,
+        });
+        return true;
+      },
+      endFade: (change: number) => {
+        const current = latest.current.state;
+        if (current.change !== change || current.leaving === undefined) return;
+        update({ ...current, leaving: undefined });
+      },
+    };
+  });
+
+  useLayoutEffect(() => {
+    sheet.navigation.current = actions;
+    return () => {
+      sheet.navigation.current = undefined;
+    };
+  }, [sheet.navigation, actions]);
+
+  // The back action goes back one page. On the first page, the sheet does what `backBehavior` says.
+  useLayerBack(actions.pop);
+
+  const top = state.entries.at(-1)!;
+  const page = top.name ?? initialPage ?? '';
+  const canGoBack = state.entries.length > 1;
+  const stack = useMemo(
+    () => ({
+      state,
+      endFade: actions.endFade,
+      value: {
+        page,
+        canGoBack,
+        push: actions.push,
+        pop: () => {
+          actions.pop();
+        },
+      },
+    }),
+    [state, page, canGoBack, actions],
+  );
+  return <StackContext value={stack}>{children}</StackContext>;
 }
 
 /**
@@ -249,6 +487,8 @@ interface SheetSize {
   isDragging: boolean;
   /** False in the first render, which reads the height of the content. */
   isMeasured: boolean;
+  /** The key of the page the sheet is laid out for. */
+  page: number;
 }
 
 /** What changes while the sheet moves, with no render. */
@@ -272,6 +512,8 @@ interface SheetMovement {
   contentHeight: number;
   /** Where the sheet goes back when the keyboard closes. */
   indexBeforeKeyboard?: number;
+  /** The visible height when the page was left: the next page starts its move from there. */
+  leftFrom?: number;
 }
 
 /**
@@ -286,9 +528,9 @@ interface SheetMovement {
  */
 export function BottomSheetContent({
   children,
-  snapPoints = contentOnly,
-  index = 0,
-  onIndexChange,
+  snapPoints: contentSnapPoints = contentOnly,
+  index: contentIndex = 0,
+  onIndexChange: contentOnIndexChange,
   detached = false,
   keyboardBehavior = 'interactive',
   layout = {},
@@ -301,7 +543,15 @@ export function BottomSheetContent({
   const keyboardInset = useKeyboardInset();
   const { close } = useLayer();
   const { isOpen, onExited } = useLayerExit();
-  const { canClose, dim, drag, floating } = useSheet('BottomSheetContent');
+  const sheet = useSheet('BottomSheetContent');
+  const { canClose, dim, drag, floating } = sheet;
+  const stack = useStack('BottomSheetContent');
+  const pages = useSyncExternalStore(sheet.pages.subscribe, sheet.pages.get);
+  const top = stack.state.entries.at(-1)!;
+  // The props of the page shown, when it has `snapPoints`.
+  const fromContent = { snapPoints: contentSnapPoints, index: contentIndex };
+  const pageSnap = readPageSnap(pages, top, fromContent);
+  const { snapPoints, index } = pageSnap;
 
   /** Holds the floating views and the panel: the only view that moves. */
   const group = useRef<ViewRef>(null);
@@ -317,6 +567,7 @@ export function BottomSheetContent({
     room: 0,
     isDragging: false,
     isMeasured: false,
+    page: top.key,
   }));
   const [movement] = useState<SheetMovement>(() => ({
     phase: 'moving',
@@ -324,6 +575,31 @@ export function BottomSheetContent({
     contentHeight: 0,
   }));
   const [animation] = useState(createAnimation);
+
+  const isExtended = keyboardBehavior === 'extend' && keyboardInset > 0;
+  if (top.key !== size.page) {
+    // Another page: the panel keeps the height it has, and moves after the commit, as for a snap
+    // point. `leave()` stopped it and read where it was.
+    const from = movement.leftFrom;
+    movement.leftFrom = undefined;
+    const start = toIndex(top.index ?? index);
+    const next = isExtended ? lastIndex : start;
+    movement.indexBeforeKeyboard = isExtended ? start : undefined;
+    // A change of page does not call `onIndexChange`.
+    movement.settledIndex = next;
+    movement.drag = undefined;
+    if (from !== undefined) {
+      movement.phase = 'moving';
+      movement.next = { from };
+    }
+    setSize({
+      index: next,
+      room: Math.max(from ?? 0, 0),
+      isDragging: false,
+      isMeasured: size.isMeasured,
+      page: top.key,
+    });
+  }
 
   const hidden = detached ? 0 : hiddenHeight;
   const raise = keyboardBehavior === 'none' ? 0 : keyboardInset;
@@ -384,15 +660,19 @@ export function BottomSheetContent({
   };
 
   // The timer of an animation calls this one, after the render that started it.
-  const settled = useRef(onIndexChange);
+  const settled = useRef(contentOnIndexChange);
   useLayoutEffect(() => {
-    settled.current = onIndexChange;
+    const { name } = pageSnap;
+    settled.current =
+      name === undefined
+        ? contentOnIndexChange
+        : (next) => sheet.pages.onIndexChange(name)?.(next);
   });
 
   const settle = (next: number) => {
     movement.phase = 'rest';
     // The next commit gives the panel its height at rest, and removes the translation.
-    setSize({ index: next, room: 0, isDragging: false, isMeasured: true });
+    setSize({ ...size, index: next, room: 0, isDragging: false });
     if (next === movement.settledIndex) return;
     movement.settledIndex = next;
     settled.current?.(next);
@@ -412,6 +692,7 @@ export function BottomSheetContent({
       room: Math.max(from, 0),
       isDragging: false,
       isMeasured: true,
+      page: size.page,
     });
   };
 
@@ -477,25 +758,33 @@ export function BottomSheetContent({
       moveTo(size.index);
       return;
     }
-    // First render: the panel has the height of its content, and is not on the screen yet.
+    // First render: the panel has the height of its content, and is not on the screen yet. The
+    // `BottomSheetStack` gave its pages after that render: the first one may have its snap points.
+    const first = readPageSnap(sheet.pages.get(), top, fromContent);
+    const firstIndex = Math.max(
+      0,
+      Math.min(first.index, first.snapPoints.length - 1),
+    );
+    movement.settledIndex = firstIndex;
     movement.contentHeight = readFrame()?.natural ?? 0;
     movement.next = { from: 'closed' };
     view.setTranslation(0, windowHeight, 0);
     if (dim.current) dim.current.opacity = 0;
-    setSize({ ...size, isMeasured: true });
+    setSize({ ...size, index: firstIndex, isMeasured: true });
     // Only when the sheet opens or closes: the other values are those of that render.
   }, [isOpen, onExited]);
 
-  const shownIndex = useRef(index);
+  // A change of `index` on the same page. A change of page sets the index itself.
+  const shownIndex = useRef({ page: top.key, index });
   useLayoutEffect(() => {
-    if (shownIndex.current === index) return;
-    shownIndex.current = index;
-    if (!isOpen || toIndex(index) === size.index) return;
+    const before = shownIndex.current;
+    shownIndex.current = { page: top.key, index };
+    if (before.page !== top.key || before.index === index) return;
+    if (!isOpen || !size.isMeasured || toIndex(index) === size.index) return;
     movement.indexBeforeKeyboard = undefined;
     moveTo(index);
-  }, [index]);
+  }, [index, top.key]);
 
-  const isExtended = keyboardBehavior === 'extend' && keyboardInset > 0;
   useLayoutEffect(() => {
     if (!isOpen) return;
     const before = movement.indexBeforeKeyboard;
@@ -579,6 +868,25 @@ export function BottomSheetContent({
       },
     };
   });
+
+  useLayoutEffect(() => {
+    sheet.panel.current = {
+      leave: () => {
+        animation.stop();
+        const frame = readFrame();
+        if (frame !== undefined && group.current !== null) {
+          movement.leftFrom = frame.visible - group.current.translation.y;
+        }
+        return movement.indexBeforeKeyboard ?? size.index;
+      },
+    };
+  });
+  useLayoutEffect(
+    () => () => {
+      sheet.panel.current = undefined;
+    },
+    [sheet.panel],
+  );
 
   useLayoutEffect(() => animation.stop, [animation]);
 
@@ -713,6 +1021,144 @@ export function BottomSheetHandle({
   );
 }
 
+/** The layout of the current page: it fills the height the sheet gives it. */
+const pageLayout = { flexGrow: 1, flexShrink: 1, minHeight: 0 } as const;
+
+/**
+ * Pages in the same sheet, as a stack. `push` goes to another page, `pop` back: the content fades
+ * from one page to the other, and the height of the sheet moves to the one of the new page. Write
+ * it in `BottomSheetContent`, after the `BottomSheetHandle`: what is outside the stack stays in
+ * place.
+ *
+ * The pages under the current one stay mounted, hidden, and keep their state. A page that is
+ * popped is unmounted. When the sheet closes, it opens again on `initialPage`.
+ */
+export function BottomSheetStack({
+  initialPage,
+  children,
+}: BottomSheetStackProps) {
+  const sheet = useSheet('BottomSheetStack');
+  const { state, endFade } = useStack('BottomSheetStack');
+
+  const elements = new Map<string, ReactElement<BottomSheetPageProps>>();
+  Children.forEach(children, (child) => {
+    if (
+      isValidElement<BottomSheetPageProps>(child) &&
+      child.type === BottomSheetPage
+    ) {
+      elements.set(child.props.name, child);
+    }
+  });
+  const pageProps = [...elements.values()].map((element) => element.props);
+  // `BottomSheetContent` reads the snap points of the pages.
+  useLayoutEffect(() => {
+    sheet.pages.set(initialPage, pageProps);
+  });
+  useLayoutEffect(() => () => sheet.pages.set(undefined, []), [sheet.pages]);
+
+  const views = useRef(new Map<number, ViewRef>());
+  useLayoutEffect(() => {
+    sheet.pageViews.current = {
+      heightOf: (key) => views.current.get(key)?.getFrame().height,
+    };
+    return () => {
+      sheet.pageViews.current = undefined;
+    };
+  }, [sheet.pageViews]);
+
+  const top = state.entries.at(-1)!;
+  const { leaving, change } = state;
+  const [fade] = useState(createAnimation);
+  useLayoutEffect(() => {
+    if (leaving === undefined) return;
+    // A fade that is running ends at once: the next one starts from the page it was going to.
+    fade.stop();
+    const entering = views.current.get(top.key);
+    const left = views.current.get(leaving.entry.key);
+    if (entering === undefined) return;
+    entering.opacity = 0;
+    if (left !== undefined) left.opacity = 1;
+    fade.run(
+      entering,
+      () => {
+        entering.opacity = 1;
+        if (left !== undefined) left.opacity = 0;
+      },
+      () => endFade(change),
+    );
+  }, [change]);
+  useLayoutEffect(() => fade.stop, [fade]);
+
+  const isPopped =
+    leaving !== undefined &&
+    !state.entries.some((entry) => entry.key === leaving.entry.key);
+  const mounted = isPopped ? [...state.entries, leaving.entry] : state.entries;
+
+  return (
+    // As tall as the current page. The page that fades out is above it, with the height it had.
+    <View layout={pageLayout}>
+      {mounted.map((entry) => {
+        const name = entry.name ?? initialPage;
+        const page = elements.get(name);
+        if (page === undefined) {
+          throw new Error(
+            `BottomSheetStack: there is no BottomSheetPage named '${name}'.`,
+          );
+        }
+        const isLeaving = entry.key === leaving?.entry.key;
+        const isShown = isLeaving || entry.key === top.key;
+        return (
+          <Activity key={entry.key} mode={isShown ? 'visible' : 'hidden'}>
+            <View
+              ref={(view) => {
+                if (view === null) views.current.delete(entry.key);
+                else views.current.set(entry.key, view);
+              }}
+              layout={
+                isLeaving
+                  ? {
+                      position: 'absolute',
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      height: leaving.height,
+                    }
+                  : pageLayout
+              }
+            >
+              {page}
+            </View>
+          </Activity>
+        );
+      })}
+    </View>
+  );
+}
+
+/**
+ * One page of a `BottomSheetStack`. Its children are in a column, with no padding. Long content
+ * goes in a `ScrollView`: a page taller than the screen stops at the maximum height of the sheet.
+ */
+export function BottomSheetPage({
+  name: _name,
+  snapPoints: _snapPoints,
+  index: _index,
+  onIndexChange: _onIndexChange,
+  layout,
+  ...props
+}: BottomSheetPageProps) {
+  return <View {...props} layout={{ ...pageLayout, ...layout }} />;
+}
+
+/**
+ * The stack of the sheet around the component: the current page, and a way to go to another one.
+ * For any component inside the `BottomSheet`, in a page or not: the children of
+ * `BottomSheetFloating` too.
+ */
+export function useBottomSheetStack(): BottomSheetStackValue {
+  return useStack('useBottomSheetStack').value;
+}
+
 /**
  * The pan of the handle. It begins only when the finger moves more up or down than sideways.
  *
@@ -790,6 +1236,101 @@ function toPoints(snapPoint: number | string, windowHeight: number) {
     );
   }
   return (percentage / 100) * windowHeight;
+}
+
+/** The snap points and the index of a page, without what is not compared. */
+interface PageSnapPoints {
+  snapPoints?: readonly (number | string)[];
+  index?: number;
+}
+
+interface StackPagesSnapshot {
+  initialPage?: string;
+  pages: ReadonlyMap<string, PageSnapPoints>;
+}
+
+/** The pages of the `BottomSheetStack`, for the parts outside it. */
+interface StackPages {
+  get: () => StackPagesSnapshot;
+  /** Tells the subscribers when the names, the snap points or an index changed. */
+  set: (
+    initialPage: string | undefined,
+    pages: readonly BottomSheetPageProps[],
+  ) => void;
+  /** The `onIndexChange` of the last render of a page. */
+  onIndexChange: (name: string) => ((index: number) => void) | undefined;
+  subscribe: (onChange: () => void) => () => void;
+}
+
+function createStackPages(): StackPages {
+  let snapshot: StackPagesSnapshot = { pages: new Map() };
+  let callbacks = new Map<string, (index: number) => void>();
+  const listeners = new Set<() => void>();
+  return {
+    get: () => snapshot,
+    set: (initialPage, pages) => {
+      callbacks = new Map();
+      const next = new Map<string, PageSnapPoints>();
+      for (const { name, snapPoints, index, onIndexChange } of pages) {
+        next.set(name, { snapPoints, index });
+        if (onIndexChange !== undefined) callbacks.set(name, onIndexChange);
+      }
+      if (
+        initialPage === snapshot.initialPage &&
+        isSamePages(next, snapshot.pages)
+      ) {
+        return;
+      }
+      snapshot = { initialPage, pages: next };
+      for (const listener of listeners) listener();
+    },
+    onIndexChange: (name) => callbacks.get(name),
+    subscribe: (onChange) => {
+      listeners.add(onChange);
+      return () => listeners.delete(onChange);
+    },
+  };
+}
+
+function isSamePages(
+  pages: ReadonlyMap<string, PageSnapPoints>,
+  others: ReadonlyMap<string, PageSnapPoints>,
+) {
+  if (pages.size !== others.size) return false;
+  for (const [name, page] of pages) {
+    const other = others.get(name);
+    if (other === undefined || other.index !== page.index) return false;
+    const [points = [], otherPoints = []] = [page.snapPoints, other.snapPoints];
+    if ((page.snapPoints === undefined) !== (other.snapPoints === undefined)) {
+      return false;
+    }
+    if (
+      points.length !== otherPoints.length ||
+      points.some((point, at) => point !== otherPoints[at])
+    ) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * The snap points of the page shown, and the snap point it opens at. Those of the page, with its
+ * `name`, when it has `snapPoints`. Otherwise those of `BottomSheetContent`.
+ */
+function readPageSnap(
+  pages: StackPagesSnapshot,
+  entry: PageEntry,
+  content: { snapPoints: readonly (number | string)[]; index: number },
+): {
+  name?: string;
+  snapPoints: readonly (number | string)[];
+  index: number;
+} {
+  const name = entry.name ?? pages.initialPage;
+  const page = name === undefined ? undefined : pages.pages.get(name);
+  if (page?.snapPoints === undefined) return content;
+  return { name, snapPoints: page.snapPoints, index: page.index ?? 0 };
 }
 
 /** The height of the layer, which covers the whole window. It changes when the device rotates. */
