@@ -263,80 +263,106 @@ Without `background`, only the icon shows: it fits in a bar, next to the title o
 `size="small"` makes a 32 point circle with a 16 point icon, and `layout` places it over another view. Here, a heart on each cover of a favorites grid removes the book from the favorites. The press area is the 32 point square.
 
 <PhonePreview>
-  <div className="kit-body" data-gap="lg">
+  <div className="kit-row kit-icon-button-favorites-bar" data-justify="between">
     <span className="kit-type-large-title">Favorites</span>
-    <div className="kit-icon-button-covers">
-      <div className="kit-stack" data-gap="xs">
-        <div className="kit-icon-button-cover">
-          <img
-            className="kit-picture"
-            src="/covers/treasure-island.jpg"
-            alt=""
-          />
-          <span
-            className="kit-icon-button"
-            data-size="small"
-            data-background="surface"
-          >
-            <span className="kit-icon">
-              <svg viewBox="0 0 24 24">
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-              </svg>
-            </span>
+    <span className="kit-icon-button">
+      <span className="kit-icon" data-color="onMuted">
+        <svg viewBox="0 0 24 24">
+          <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+        </svg>
+      </span>
+    </span>
+  </div>
+  <div className="kit-icon-button-favorites">
+    <div className="kit-icon-button-favorite">
+      <div className="kit-icon-button-cover">
+        <img className="kit-picture" src="/covers/treasure-island.jpg" alt="" />
+        <span
+          className="kit-icon-button"
+          data-size="small"
+          data-background="surface"
+        >
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
           </span>
-        </div>
-        <div className="kit-stack" data-gap="xxs">
-          <span className="kit-type-body-strong">Treasure Island</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Robert Louis Stevenson
-          </span>
-        </div>
+        </span>
       </div>
-      <div className="kit-stack" data-gap="xs">
-        <div className="kit-icon-button-cover">
-          <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
-          <span
-            className="kit-icon-button"
-            data-size="small"
-            data-background="surface"
-          >
-            <span className="kit-icon">
-              <svg viewBox="0 0 24 24">
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-              </svg>
-            </span>
-          </span>
-        </div>
-        <div className="kit-stack" data-gap="xxs">
-          <span className="kit-type-body-strong">The Jungle Book</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Rudyard Kipling
-          </span>
-        </div>
-      </div>
-      <div className="kit-stack" data-gap="xs">
-        <div className="kit-icon-button-cover">
-          <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
-          <span
-            className="kit-icon-button"
-            data-size="small"
-            data-background="surface"
-          >
-            <span className="kit-icon">
-              <svg viewBox="0 0 24 24">
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-              </svg>
-            </span>
-          </span>
-        </div>
-        <div className="kit-stack" data-gap="xxs">
-          <span className="kit-type-body-strong">The Secret Garden</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Frances Hodgson Burnett
-          </span>
-        </div>
+      <div className="kit-icon-button-favorite-text">
+        <span className="kit-type-body-strong">Treasure Island</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          R. L. Stevenson
+        </span>
       </div>
     </div>
+    <div className="kit-icon-button-favorite">
+      <div className="kit-icon-button-cover">
+        <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
+        <span
+          className="kit-icon-button"
+          data-size="small"
+          data-background="surface"
+        >
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </span>
+        </span>
+      </div>
+      <div className="kit-icon-button-favorite-text">
+        <span className="kit-type-body-strong">The Jungle Book</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Rudyard Kipling
+        </span>
+      </div>
+    </div>
+    <div className="kit-icon-button-favorite">
+      <div className="kit-icon-button-cover">
+        <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
+        <span
+          className="kit-icon-button"
+          data-size="small"
+          data-background="surface"
+        >
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </span>
+        </span>
+      </div>
+      <div className="kit-icon-button-favorite-text">
+        <span className="kit-type-body-strong">The Secret Garden</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          F. H. Burnett
+        </span>
+      </div>
+    </div>
+    <div className="kit-icon-button-favorite">
+      <div className="kit-icon-button-cover">
+        <img className="kit-picture" src="/covers/peter-rabbit.jpg" alt="" />
+        <span
+          className="kit-icon-button"
+          data-size="small"
+          data-background="surface"
+        >
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </span>
+        </span>
+      </div>
+      <div className="kit-icon-button-favorite-text">
+        <span className="kit-type-body-strong">Peter Rabbit</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Beatrix Potter
+        </span>
+      </div>
+    </div>
+    <span className="kit-touch" aria-hidden />
   </div>
 </PhonePreview>
 

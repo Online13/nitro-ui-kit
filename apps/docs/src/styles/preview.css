@@ -1415,13 +1415,176 @@
 }
 
 /*
- * Covers in a grid of three columns. Each cover has an `IconButton` laid over its bottom-end
- * corner, as `layout={{ position: 'absolute', right: spacing.sm, bottom: spacing.sm }}`.
+ * The "Small button over a cover" screen: a favorites grid of two columns, under its title. Each
+ * cover has an `IconButton` laid over its bottom-end corner, as `layout={{ position: 'absolute',
+ * right: spacing.sm, bottom: spacing.sm }}`.
+ *
+ * A `kit-touch` presses the heart of the first book, which leaves the favorites: the second book
+ * takes its place, and the next one comes in the second column. Four books take turns, so the
+ * grid never starts again. A turn lasts 2.5 seconds. In seconds: the indicator fades in (0.2 to
+ * 0.45), presses (0.7) and releases (0.95), the book fades out (to 1.2), the second one slides
+ * (1.15 to 1.5) and the next one fades in (1.5 to 1.8). The books share one set of keyframes of
+ * four turns, moved by `animation-delay`: a book comes in during its first turn, slides in the
+ * second and leaves in the third. With reduced motion, the first two books stay still.
  */
-.kit-icon-button-covers {
+.kit-icon-button-favorites-bar {
+  /* The icon, not its press area, ends on the edge of the grid. */
+  padding: 0 calc(var(--kit-spacing-xl) - 10px) 0 var(--kit-spacing-xl);
+}
+
+.kit-icon-button-favorites {
+  --kit-icon-button-favorites-turn: 2.5s;
+  /* The width of a column. */
+  --kit-icon-button-favorites-column: calc((100% - var(--kit-spacing-xl)) / 2);
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  margin: var(--kit-spacing-lg) var(--kit-spacing-xl) 0;
+}
+
+/* The books share one cell: `translate` puts them in the second column. */
+.kit-icon-button-favorite {
+  display: flex;
+  flex-direction: column;
+  grid-area: 1 / 1;
   gap: var(--kit-spacing-md);
+  width: var(--kit-icon-button-favorites-column);
+  opacity: 0;
+  animation: kit-icon-button-favorite
+    calc(var(--kit-icon-button-favorites-turn) * 4) infinite;
+}
+.kit-icon-button-favorite .kit-icon-button {
+  animation: kit-icon-button-favorite-press
+    calc(var(--kit-icon-button-favorites-turn) * 4) infinite;
+}
+.kit-icon-button-favorite:nth-child(1) {
+  opacity: 1;
+}
+.kit-icon-button-favorite:nth-child(1),
+.kit-icon-button-favorite:nth-child(1) .kit-icon-button {
+  animation-delay: calc(var(--kit-icon-button-favorites-turn) * -2);
+}
+.kit-icon-button-favorite:nth-child(2) {
+  opacity: 1;
+  translate: calc(100% + var(--kit-spacing-xl));
+}
+.kit-icon-button-favorite:nth-child(2),
+.kit-icon-button-favorite:nth-child(2) .kit-icon-button {
+  animation-delay: calc(var(--kit-icon-button-favorites-turn) * -1);
+}
+.kit-icon-button-favorite:nth-child(4),
+.kit-icon-button-favorite:nth-child(4) .kit-icon-button {
+  animation-delay: calc(var(--kit-icon-button-favorites-turn) * -3);
+}
+
+.kit-icon-button-favorite-text {
+  display: flex;
+  flex-direction: column;
+}
+/* `numberOfLines={1}`. */
+.kit-icon-button-favorite-text > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The middle of the heart: `spacing.sm` and half of the small square (32) from the corner. */
+.kit-icon-button-favorites > .kit-touch {
+  --kit-icon-button-favorites-heart: calc(
+    var(--kit-spacing-sm) +
+      (var(--kit-size-hit-target) - var(--kit-spacing-md)) / 2
+  );
+  top: calc(
+    (393px - var(--kit-spacing-xl) * 3) / 2 * 1.5 -
+      var(--kit-icon-button-favorites-heart)
+  );
+  left: calc(
+    var(--kit-icon-button-favorites-column) -
+      var(--kit-icon-button-favorites-heart)
+  );
+  animation: kit-icon-button-favorites-touch
+    var(--kit-icon-button-favorites-turn) infinite;
+}
+
+@keyframes kit-icon-button-favorite {
+  0%,
+  15% {
+    opacity: 0;
+    scale: 0.95;
+    translate: calc(100% + var(--kit-spacing-xl));
+    animation-timing-function: ease-out;
+  }
+  18%,
+  36.5% {
+    opacity: 1;
+    scale: 1;
+    translate: calc(100% + var(--kit-spacing-xl));
+    animation-timing-function: ease-in-out;
+  }
+  40%,
+  59.5% {
+    opacity: 1;
+    scale: 1;
+    translate: 0;
+    animation-timing-function: ease-out;
+  }
+  62%,
+  100% {
+    opacity: 0;
+    scale: 0.95;
+    translate: 0;
+  }
+}
+
+/* A press takes `motion.press` (0.15, 1.5% of the four turns). */
+@keyframes kit-icon-button-favorite-press {
+  0%,
+  57% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  58.5%,
+  59.5% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  61%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-icon-button-favorites-touch {
+  0%,
+  8% {
+    opacity: 0;
+    scale: 1;
+  }
+  18%,
+  28% {
+    opacity: 1;
+    scale: 1;
+  }
+  34%,
+  38% {
+    opacity: 1;
+    scale: 0.85;
+  }
+  44% {
+    opacity: 1;
+    scale: 1;
+  }
+  54%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-icon-button-favorite,
+  .kit-icon-button-favorite .kit-icon-button {
+    animation: none;
+  }
 }
 
 .kit-icon-button-cover {
