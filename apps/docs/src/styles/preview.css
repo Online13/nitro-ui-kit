@@ -2067,6 +2067,224 @@
 }
 
 /*
+ * The "Button with an icon" screen: the page of an album, with a cover of `public/albums` next to
+ * its title, `layout={{ width: 120, height: 120 }}`. The numbers of the songs share one width.
+ */
+.kit-button-album-cover {
+  flex: none;
+  width: 120px;
+  height: 120px;
+  border-radius: var(--kit-radius-md);
+}
+
+.kit-button-album-number {
+  width: var(--kit-spacing-lg);
+}
+
+/*
+ * The "Destructive action" screen: a list of 12 books, as covers in three columns, and over it the
+ * confirmation that deletes the list. A `kit-touch` presses the delete button of the app bar, which
+ * opens the confirmation, then the `destructive` button, which closes it and deletes the list. The
+ * first point is measured from the top of the screen, the second from the bottom, through the
+ * `Cancel` button under it.
+ *
+ * The loop lasts 4.5 seconds. In seconds: the indicator fades in on the app bar (0.18 to 0.36),
+ * presses (0.54) and releases (0.72). The confirmation opens (0.9): the backdrop fades in 0.2 and
+ * the panel slides in 0.3, ease-out. The indicator glides onto the button (1.26 to 1.8), presses
+ * (2.79) and releases (2.97), then the confirmation closes (3.15 to 3.45). The list fades out (3.6
+ * to 3.83), and fades in again for the next loop (4.28 to 4.5). With reduced motion, the
+ * confirmation stays open.
+ */
+.kit-button-delete-demo {
+  --kit-button-delete-loop: 4.5s;
+  --kit-button-delete-bar: calc(
+    59px + var(--kit-status-gap) + var(--kit-size-hit-target) / 2
+  );
+  --kit-button-delete-action: calc(
+    100% - 34px - var(--kit-spacing-lg) - var(--kit-size-hit-target) * 1.5 -
+      var(--kit-spacing-xs)
+  );
+}
+
+.kit-button-delete-covers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--kit-spacing-md);
+}
+.kit-button-delete-covers > .kit-picture {
+  height: auto;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--kit-radius-sm);
+}
+
+.kit-button-delete-panel {
+  position: relative;
+}
+
+.kit-button-delete-screen {
+  animation: kit-button-delete-list var(--kit-button-delete-loop) infinite;
+}
+.kit-button-delete-demo [data-demo-press='1'] {
+  animation: kit-button-delete-press-1 var(--kit-button-delete-loop) infinite;
+}
+.kit-button-delete-demo [data-demo-press='2'] {
+  animation: kit-button-delete-press-2 var(--kit-button-delete-loop) infinite;
+}
+.kit-button-delete-demo .kit-layer-backdrop {
+  animation: kit-button-delete-fade var(--kit-button-delete-loop) infinite;
+}
+.kit-button-delete-panel {
+  animation: kit-button-delete-slide var(--kit-button-delete-loop) infinite;
+}
+.kit-button-delete-demo > .kit-touch {
+  animation: kit-button-delete-touch var(--kit-button-delete-loop) infinite;
+}
+
+@keyframes kit-button-delete-list {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  85%,
+  95% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-button-delete-press-1 {
+  0%,
+  9% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  12%,
+  16% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  19%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-button-delete-press-2 {
+  0%,
+  59% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  62%,
+  66% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  69%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-button-delete-fade {
+  0%,
+  20% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  24.5%,
+  70% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  74.5%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-button-delete-slide {
+  0%,
+  20% {
+    translate: 0 100%;
+    animation-timing-function: ease-out;
+  }
+  26.7%,
+  70% {
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  76.7%,
+  100% {
+    translate: 0 100%;
+  }
+}
+
+@keyframes kit-button-delete-touch {
+  0%,
+  4% {
+    left: calc(100% - var(--kit-spacing-md) - var(--kit-size-hit-target) / 2);
+    top: var(--kit-button-delete-bar);
+    opacity: 0;
+    scale: 1;
+  }
+  8%,
+  9% {
+    left: calc(100% - var(--kit-spacing-md) - var(--kit-size-hit-target) / 2);
+    top: var(--kit-button-delete-bar);
+    opacity: 1;
+    scale: 1;
+  }
+  12%,
+  16% {
+    left: calc(100% - var(--kit-spacing-md) - var(--kit-size-hit-target) / 2);
+    top: var(--kit-button-delete-bar);
+    opacity: 1;
+    scale: 0.85;
+  }
+  19%,
+  28% {
+    left: calc(100% - var(--kit-spacing-md) - var(--kit-size-hit-target) / 2);
+    top: var(--kit-button-delete-bar);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  40%,
+  59% {
+    left: 72%;
+    top: var(--kit-button-delete-action);
+    opacity: 1;
+    scale: 1;
+  }
+  62%,
+  66% {
+    left: 72%;
+    top: var(--kit-button-delete-action);
+    opacity: 1;
+    scale: 0.85;
+  }
+  70%,
+  100% {
+    left: 72%;
+    top: var(--kit-button-delete-action);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-button-delete-screen,
+  .kit-button-delete-panel,
+  .kit-button-delete-demo [data-demo-press],
+  .kit-button-delete-demo .kit-layer-backdrop {
+    animation: none;
+  }
+}
+
+/*
  * The "Link" screen: a course, with a link to its teacher under the title and a link at the end
  * of the header of the reviews. The links have the only accent color of the screen.
  *
