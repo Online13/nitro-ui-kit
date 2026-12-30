@@ -5031,6 +5031,749 @@
   }
 }
 
+/*
+ * The use cases of the Chip page. In each one, a `kit-touch` plays a loop, and its app reacts.
+ * The indicator touches the chips at their bottom right corner, so their labels stay readable.
+ * What a press does shows once the press animation is over, as `onPress`. With reduced motion,
+ * each preview shows the first frame of its loop.
+ *
+ * "Toggle filter": a recipe app, with dishes of `public/recipes`. The loop lasts 4.8 seconds.
+ * "Veggie" stays on. The indicator presses "Under 30 min" (0.77 to 1.01), selected from 1.15,
+ * then again (3.07 to 3.31), cleared at 3.46. The grid has nine dishes, the last three under the
+ * fold. When the filter is on, the slow ones (`data-demo-to="out"`) go, and the others move to
+ * the place `data-demo-to` names, from 1 to 6.
+ */
+.kit-chip-recipes {
+  --kit-chip-recipes-loop: 4.8s;
+}
+
+.kit-chip-recipes-tapped {
+  display: flex;
+}
+.kit-chip-recipes-tapped > .kit-chip {
+  animation:
+    kit-chip-recipes-press var(--kit-chip-recipes-loop) infinite,
+    kit-chip-recipes-selected var(--kit-chip-recipes-loop) step-end infinite;
+}
+.kit-chip-recipes-tapped > .kit-touch {
+  z-index: 1;
+  animation: kit-chip-recipes-touch var(--kit-chip-recipes-loop) infinite;
+}
+
+/* Two rows: the third one is under the fold. */
+.kit-chip-recipes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--kit-spacing-md) var(--kit-spacing-sm);
+  height: 252px;
+  overflow: hidden;
+}
+
+.kit-chip-recipe {
+  --kit-chip-recipe-column: 0;
+  --kit-chip-recipe-row: -1;
+  display: flex;
+  flex-direction: column;
+  height: 120px;
+  animation: kit-chip-recipes-move var(--kit-chip-recipes-loop) infinite;
+}
+.kit-chip-recipe > .kit-picture {
+  flex: 1;
+  min-height: 0;
+  margin-bottom: var(--kit-spacing-xs);
+  border-radius: var(--kit-radius-sm);
+}
+.kit-chip-recipe[data-demo-to='1'] {
+  --kit-chip-recipe-column: -1;
+  --kit-chip-recipe-row: 0;
+}
+.kit-chip-recipe[data-demo-to='2'] {
+  --kit-chip-recipe-column: 1;
+}
+.kit-chip-recipe[data-demo-to='out'] {
+  animation-name: kit-chip-recipes-out;
+}
+
+@keyframes kit-chip-recipes-press {
+  0%,
+  16% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  19.125%,
+  21% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  24.125%,
+  64% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  67.125%,
+  69% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  72.125%,
+  100% {
+    scale: 1;
+  }
+}
+
+/* The selected look of `.kit-chip[data-selected]`. */
+@keyframes kit-chip-recipes-selected {
+  0% {
+    border-color: var(--kit-color-border);
+    background-color: transparent;
+    color: var(--kit-color-text);
+  }
+  24% {
+    border-color: var(--kit-color-text);
+    background-color: var(--kit-color-text);
+    color: var(--kit-color-background);
+  }
+  72%,
+  100% {
+    border-color: var(--kit-color-border);
+    background-color: transparent;
+    color: var(--kit-color-text);
+  }
+}
+
+@keyframes kit-chip-recipes-move {
+  0%,
+  24% {
+    translate: 0 0;
+    animation-timing-function: ease-in-out;
+  }
+  31%,
+  72% {
+    translate: calc(
+        var(--kit-chip-recipe-column) * (100% + var(--kit-spacing-sm))
+      )
+      calc(var(--kit-chip-recipe-row) * (100% + var(--kit-spacing-md)));
+    animation-timing-function: ease-in-out;
+  }
+  79%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes kit-chip-recipes-out {
+  0%,
+  24% {
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  27%,
+  76% {
+    opacity: 0;
+    scale: 0.9;
+    animation-timing-function: ease-out;
+  }
+  80%,
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes kit-chip-recipes-touch {
+  0%,
+  3% {
+    left: calc(100% + 24px);
+    top: calc(100% + 40px);
+    opacity: 0;
+    scale: 1;
+  }
+  7% {
+    left: calc(100% + 24px);
+    top: calc(100% + 40px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  15% {
+    left: calc(100% - 6px);
+    top: calc(100% - 4px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  18%,
+  21% {
+    left: calc(100% - 6px);
+    top: calc(100% - 4px);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  24%,
+  27% {
+    left: calc(100% - 6px);
+    top: calc(100% - 4px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  36%,
+  54% {
+    left: calc(100% + 24px);
+    top: calc(100% + 40px);
+    opacity: 0;
+    scale: 1;
+  }
+  57% {
+    left: calc(100% + 24px);
+    top: calc(100% + 40px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  63% {
+    left: calc(100% - 6px);
+    top: calc(100% - 4px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  66%,
+  69% {
+    left: calc(100% - 6px);
+    top: calc(100% - 4px);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  72%,
+  75% {
+    left: calc(100% - 6px);
+    top: calc(100% - 4px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  84%,
+  100% {
+    left: calc(100% + 24px);
+    top: calc(100% + 40px);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
+ * "Read-only tags": a pet adoption app, with two pets of `public/pets`, a page each. The tags take
+ * no press: the indicator swipes the picture to the next pet, which has other tags, then back. The
+ * loop lasts 5 seconds: the swipes run from 1.2 to 1.6 and from 3.6 to 4. The page follows the
+ * finger over 200 points, then settles.
+ */
+.kit-chip-pets {
+  --kit-chip-pets-loop: 5s;
+  overflow: hidden;
+}
+
+.kit-chip-pets-pages {
+  display: flex;
+  width: 200%;
+  animation: kit-chip-pets-swipe var(--kit-chip-pets-loop) infinite;
+}
+.kit-chip-pets-pages > .kit-body {
+  flex: 1;
+}
+.kit-chip-pets-pages .kit-picture {
+  height: 176px;
+  border-radius: var(--kit-radius-lg);
+}
+
+.kit-chip-pets > .kit-touch {
+  top: 150px;
+  animation: kit-chip-pets-touch var(--kit-chip-pets-loop) infinite;
+}
+
+@keyframes kit-chip-pets-swipe {
+  0%,
+  24% {
+    translate: 0 0;
+    animation-timing-function: ease-in-out;
+  }
+  32% {
+    translate: -200px 0;
+    animation-timing-function: ease-out;
+  }
+  38%,
+  72% {
+    translate: -50% 0;
+    animation-timing-function: ease-in-out;
+  }
+  80% {
+    translate: calc(-50% + 200px) 0;
+    animation-timing-function: ease-out;
+  }
+  86%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes kit-chip-pets-touch {
+  0%,
+  16% {
+    left: 300px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  21% {
+    left: 300px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  24% {
+    left: 300px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-in-out;
+  }
+  32% {
+    left: 100px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  37%,
+  64% {
+    left: 100px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  69% {
+    left: 100px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  72% {
+    left: 100px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-in-out;
+  }
+  80% {
+    left: 300px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  85%,
+  100% {
+    left: 300px;
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
+ * "Remove action": the search of a second-hand app, with cameras of `public/cameras`. The loop
+ * lasts 4.4 seconds. The indicator presses the close icon of "Under $100" (0.97 to 1.19). At
+ * 1.32, the chip goes at once, as the kit has no animation for it, "Nearby" takes its place, and
+ * a camera over $100 (`data-demo-result="in"`) comes first in the results. At 3.87 the filter is
+ * back, for the next loop.
+ */
+.kit-chip-search {
+  --kit-chip-search-loop: 4.4s;
+}
+
+.kit-chip-search-filters {
+  display: flex;
+}
+
+/* The place of the chip and of the gap after it, which the removed chip frees. */
+.kit-chip-search-removed {
+  display: flex;
+  max-width: 100%;
+  padding-right: var(--kit-spacing-sm);
+  animation: kit-chip-search-place var(--kit-chip-search-loop) step-end infinite;
+}
+.kit-chip-search-removed > .kit-chip {
+  position: relative;
+  animation: kit-chip-search-chip var(--kit-chip-search-loop) step-end infinite;
+}
+.kit-chip-search-removed [data-demo-press] {
+  animation: kit-chip-search-press var(--kit-chip-search-loop) infinite;
+}
+/* On the close icon. In the chip, whose width stays, and shown after the chip goes. */
+.kit-chip-search-removed .kit-touch {
+  z-index: 1;
+  visibility: visible;
+  animation: kit-chip-search-touch var(--kit-chip-search-loop) infinite;
+}
+
+/* Three results: the first one of the four waits above the list, until the filter is removed. */
+.kit-chip-search-results {
+  height: 240px;
+  overflow: hidden;
+}
+.kit-chip-search-results > .kit-item {
+  height: 80px;
+  translate: 0 -100%;
+  animation: kit-chip-search-results var(--kit-chip-search-loop) infinite;
+}
+.kit-chip-search-results .kit-item-media {
+  width: 56px;
+  height: 56px;
+}
+.kit-chip-search-results > [data-demo-result='in'] {
+  opacity: 0;
+  animation-name: kit-chip-search-results, kit-chip-search-in;
+}
+
+@keyframes kit-chip-search-place {
+  0% {
+    max-width: 100%;
+    padding-right: var(--kit-spacing-sm);
+  }
+  30% {
+    max-width: 0;
+    padding-right: 0;
+  }
+  88%,
+  100% {
+    max-width: 100%;
+    padding-right: var(--kit-spacing-sm);
+  }
+}
+
+@keyframes kit-chip-search-chip {
+  0% {
+    visibility: visible;
+  }
+  30% {
+    visibility: hidden;
+  }
+  88%,
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-chip-search-press {
+  0%,
+  22% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  25.41%,
+  27% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  30%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-chip-search-results {
+  0%,
+  30% {
+    translate: 0 -100%;
+    animation-timing-function: ease-in-out;
+  }
+  37%,
+  88% {
+    translate: 0 0;
+    animation-timing-function: ease-in-out;
+  }
+  95%,
+  100% {
+    translate: 0 -100%;
+  }
+}
+
+@keyframes kit-chip-search-in {
+  0%,
+  31% {
+    opacity: 0;
+  }
+  38%,
+  88% {
+    opacity: 1;
+  }
+  93%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-chip-search-touch {
+  0%,
+  6% {
+    left: calc(100% + 30px);
+    top: calc(100% + 48px);
+    opacity: 0;
+    scale: 1;
+  }
+  11% {
+    left: calc(100% + 30px);
+    top: calc(100% + 48px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  20% {
+    left: calc(100% - 15px);
+    top: calc(100% - 13px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  24%,
+  27% {
+    left: calc(100% - 15px);
+    top: calc(100% - 13px);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  30% {
+    left: calc(100% - 15px);
+    top: calc(100% - 13px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in;
+  }
+  37%,
+  100% {
+    left: calc(100% + 30px);
+    top: calc(100% + 48px);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
+ * "Filled look and large size": the page of a book. The loop lasts 5 seconds. The indicator
+ * presses "Adventure" (0.8 to 1.05): at 1.2, the books of the subject slide over the page, as a
+ * native stack pushes a screen. It presses the back button (3.4 to 3.65), and the page of the
+ * book is back at 4.15.
+ */
+.kit-chip-subjects {
+  --kit-chip-subjects-loop: 5s;
+  height: 100%;
+  overflow: hidden;
+}
+
+.kit-chip-subjects-cover {
+  flex: none;
+  width: 84px;
+  height: 120px;
+  overflow: hidden;
+  border-radius: var(--kit-radius-sm);
+}
+
+.kit-chip-subjects-tapped {
+  display: flex;
+}
+.kit-chip-subjects-tapped > .kit-chip {
+  animation: kit-chip-subjects-press var(--kit-chip-subjects-loop) infinite;
+}
+.kit-chip-subjects-tapped > .kit-touch {
+  z-index: 1;
+  animation: kit-chip-subjects-touch var(--kit-chip-subjects-loop) infinite;
+}
+
+.kit-chip-subjects-book {
+  animation: kit-chip-subjects-under var(--kit-chip-subjects-loop) infinite;
+}
+
+.kit-chip-subjects-list {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: var(--kit-color-background);
+  translate: 100% 0;
+  animation: kit-chip-subjects-push var(--kit-chip-subjects-loop) infinite;
+}
+.kit-chip-subjects-list [data-demo-press] {
+  animation: kit-chip-subjects-back var(--kit-chip-subjects-loop) infinite;
+}
+.kit-chip-subjects-list .kit-touch {
+  animation: kit-chip-subjects-back-touch var(--kit-chip-subjects-loop) infinite;
+}
+
+.kit-chip-subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--kit-spacing-sm);
+  padding: var(--kit-spacing-sm) var(--kit-spacing-screen);
+}
+.kit-chip-subjects-grid > .kit-picture {
+  height: 146px;
+  border-radius: var(--kit-radius-sm);
+}
+
+@keyframes kit-chip-subjects-press {
+  0%,
+  16% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  19%,
+  21% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  24%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-chip-subjects-back {
+  0%,
+  68% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  71%,
+  73% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  76%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-chip-subjects-push {
+  0%,
+  24% {
+    translate: 100% 0;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  32%,
+  76% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  83%,
+  100% {
+    translate: 100% 0;
+  }
+}
+
+@keyframes kit-chip-subjects-under {
+  0%,
+  24% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  32%,
+  76% {
+    translate: -30% 0;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  83%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes kit-chip-subjects-touch {
+  0%,
+  3% {
+    left: calc(100% + 24px);
+    top: calc(100% + 40px);
+    opacity: 0;
+    scale: 1;
+  }
+  7% {
+    left: calc(100% + 24px);
+    top: calc(100% + 40px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  15% {
+    left: calc(100% - 6px);
+    top: calc(100% - 4px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  18%,
+  21% {
+    left: calc(100% - 6px);
+    top: calc(100% - 4px);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  25%,
+  100% {
+    left: calc(100% - 6px);
+    top: calc(100% - 4px);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/* The middle of the back button: the padding of the bar, then half the button. */
+@keyframes kit-chip-subjects-back-touch {
+  0%,
+  54% {
+    left: 72px;
+    top: 84px;
+    opacity: 0;
+    scale: 1;
+  }
+  59% {
+    left: 72px;
+    top: 84px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  67% {
+    left: calc(var(--kit-spacing-md) + var(--kit-size-hit-target) / 2);
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  70%,
+  73% {
+    left: calc(var(--kit-spacing-md) + var(--kit-size-hit-target) / 2);
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  77%,
+  100% {
+    left: calc(var(--kit-spacing-md) + var(--kit-size-hit-target) / 2);
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-chip-recipes *,
+  .kit-chip-pets *,
+  .kit-chip-search *,
+  .kit-chip-subjects * {
+    animation: none;
+  }
+}
+
 /* ---------- ChipGroup ---------- */
 
 /*
