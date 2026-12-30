@@ -111,53 +111,56 @@ With a `background`, pass a `color` that reads on it: the icon keeps the theme `
 Without `background`, only the icon shows: it fits in a bar, next to the title or the back button. `AppBarActions` holds the actions of an `AppBar`.
 
 <PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-icon-button">
-      <span className="kit-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
-        </svg>
-      </span>
-    </span>
-    <div className="kit-app-bar-actions">
+  <div className="kit-touch-area kit-icon-button-trail">
+    <div className="kit-app-bar">
       <span className="kit-icon-button">
         <span className="kit-icon">
           <svg viewBox="0 0 24 24">
-            <path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15-5-2.18L7 18V5h10v13z" />
+            <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
           </svg>
         </span>
       </span>
-      <span className="kit-icon-button">
-        <span className="kit-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
-          </svg>
+      <div className="kit-app-bar-actions">
+        <span className="kit-icon-button" data-demo-press="1">
+          <span className="kit-icon" data-demo-state="unsaved">
+            <svg viewBox="0 0 24 24">
+              <path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15-5-2.18L7 18V5h10v13z" />
+            </svg>
+          </span>
+          <span
+            className="kit-icon"
+            data-color="accent"
+            data-demo-state="saved"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z" />
+            </svg>
+          </span>
         </span>
-      </span>
+        <span className="kit-icon-button">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
+            </svg>
+          </span>
+        </span>
+      </div>
     </div>
-  </div>
-  <div className="kit-body" data-gap="xl">
-    <div className="kit-stack" data-gap="xs">
-      <span className="kit-type-large-title">Jane Eyre</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Charlotte Brontë, 1847
-      </span>
+    <div className="kit-body">
+      <div className="kit-icon-button-trail-picture">
+        <img className="kit-picture" src="/trails/mirror-lake.svg" alt="" />
+        <span className="kit-icon-button-trail-saved kit-type-secondary">
+          Saved to Weekend hikes
+        </span>
+      </div>
+      <div className="kit-stack" data-gap="xs">
+        <span className="kit-type-title">Mirror Lake Loop</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          8.4 km · 320 m climb · 2 h 45 min
+        </span>
+      </div>
     </div>
-    <div className="kit-row">
-      <span className="kit-button">
-        <span>Read</span>
-      </span>
-      <span className="kit-button" data-variant="outline">
-        <span>Sample</span>
-      </span>
-    </div>
-    <div className="kit-stack" data-gap="xs">
-      <span className="kit-type-heading">About</span>
-      <span>
-        An orphan becomes the governess of Thornfield Hall, and falls in love
-        with its master, Mr. Rochester, who hides a secret in the house.
-      </span>
-    </div>
+    <span className="kit-touch" aria-hidden="true" />
   </div>
 </PhonePreview>
 
@@ -165,7 +168,11 @@ Without `background`, only the icon shows: it fits in a bar, next to the title o
 <AppBar insetTop={insets.top}>
   <AppBarBackButton icon={icons.back} />
   <AppBarActions>
-    <IconButton icon={icons.bookmark} onPress={save} />
+    <IconButton
+      icon={saved ? icons.bookmarkFill : icons.bookmark}
+      onPress={toggleSaved}
+      color={saved ? theme.accent : theme.text}
+    />
     <IconButton icon={icons.share} onPress={share} />
   </AppBarActions>
 </AppBar>

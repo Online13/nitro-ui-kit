@@ -802,104 +802,116 @@ function SendButton({ amount, onSend, onDone }: SendButtonProps) {
 `small` fits in a list row, next to text. `large` suits the main action at the bottom of a screen.
 
 <PhonePreview view="bottom">
-  <div className="kit-body" data-gap="lg">
-    <div className="kit-stack" data-gap="xs">
-      <span className="kit-type-title">Follow authors</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Their new books show up in your feed.
+  <div className="kit-touch-area kit-button-market">
+    <div className="kit-body" data-gap="lg">
+      <div className="kit-surface kit-button-market-box" data-padding="lg">
+        <div className="kit-stack kit-grow" data-gap="md">
+          <div className="kit-stack" data-gap="xxs">
+            <span className="kit-type-heading">Market box</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              5 vegetables, $18
+            </span>
+          </div>
+          <span className="kit-button" data-self="start" data-demo-press="1">
+            <span>Add the box</span>
+          </span>
+        </div>
+        <img src="/groceries/market-box.webp" alt="" />
+      </div>
+      <div className="kit-item-group">
+        <div className="kit-item">
+          <div className="kit-item-media" data-variant="image">
+            <img
+              className="kit-picture"
+              src="/groceries/strawberries.webp"
+              alt=""
+            />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Strawberries</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              $4.50
+            </span>
+          </div>
+          <div className="kit-item-actions">
+            <span className="kit-button" data-size="small" data-demo-press="2">
+              <span>Add</span>
+            </span>
+          </div>
+        </div>
+        <div className="kit-item">
+          <div className="kit-item-media" data-variant="image">
+            <img className="kit-picture" src="/groceries/lemons.webp" alt="" />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Lemons</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              $2.80
+            </span>
+          </div>
+          <div className="kit-item-actions">
+            <span className="kit-button" data-size="small">
+              <span>Add</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div className="kit-body" data-safe-area="bottom">
+      <span className="kit-button" data-size="large" data-demo-press="3">
+        <span>Checkout</span>
       </span>
     </div>
-    <div className="kit-item-group">
-      <div className="kit-item">
-        <div className="kit-item-media" data-variant="icon">
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-            </svg>
-          </span>
-        </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Jane Austen</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            6 books
-          </span>
-        </div>
-        <div className="kit-item-actions">
-          <span className="kit-button" data-variant="outline" data-size="small">
-            <span>Follow</span>
-          </span>
-        </div>
-      </div>
-      <div className="kit-item">
-        <div className="kit-item-media" data-variant="icon">
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-            </svg>
-          </span>
-        </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Charles Dickens</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            15 books
-          </span>
-        </div>
-        <div className="kit-item-actions">
-          <span className="kit-button" data-variant="outline" data-size="small">
-            <span>Follow</span>
-          </span>
-        </div>
-      </div>
-      <div className="kit-item">
-        <div className="kit-item-media" data-variant="icon">
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-            </svg>
-          </span>
-        </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Mary Shelley</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            7 books
-          </span>
-        </div>
-        <div className="kit-item-actions">
-          <span className="kit-button" data-variant="outline" data-size="small">
-            <span>Follow</span>
-          </span>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div className="kit-body" data-safe-area="bottom">
-    <span className="kit-button" data-size="large">
-      <span>Continue</span>
-    </span>
+    <span className="kit-touch" aria-hidden />
   </div>
 </PhonePreview>
 
 ```tsx
+<View
+  layout={{
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    padding: spacing.lg,
+  }}
+  style={{ background: theme.surface, cornerRadius: radius.md }}
+>
+  <View layout={{ flex: 1, alignItems: 'flex-start', gap: spacing.md }}>
+    <View layout={{ gap: spacing.xxs }}>
+      <Title>Market box</Title>
+      <Text variant="secondary">5 vegetables, $18</Text>
+    </View>
+    <Button onPress={addBox}>
+      <ButtonText>Add the box</ButtonText>
+    </Button>
+  </View>
+  <Image image={marketBox} layout={{ width: 116, height: 108 }} />
+</View>
+
 <Item>
-  <ItemMedia variant="icon">
-    <Icon source={icons.person} />
+  <ItemMedia variant="image">
+    <Image image={strawberries} layout={{ width: '100%', height: '100%' }} />
   </ItemMedia>
   <ItemContent>
-    <ItemTitle>Jane Austen</ItemTitle>
-    <ItemDescription>6 books</ItemDescription>
+    <ItemTitle>Strawberries</ItemTitle>
+    <ItemDescription>$4.50</ItemDescription>
   </ItemContent>
   <ItemActions>
-    <Button variant="outline" size="small" onPress={follow}>
-      <ButtonText>Follow</ButtonText>
+    <Button size="small" onPress={add}>
+      <ButtonText>Add</ButtonText>
     </Button>
   </ItemActions>
 </Item>
 
 <View
-  layout={{ paddingHorizontal: spacing.screen, paddingBottom: insets.bottom }}
+  layout={{
+    paddingTop: spacing.md,
+    paddingHorizontal: spacing.screen,
+    paddingBottom: insets.bottom,
+  }}
 >
-  <Button size="large" onPress={next}>
-    <ButtonText>Continue</ButtonText>
+  <Button size="large" onPress={checkout}>
+    <ButtonText>Checkout</ButtonText>
   </Button>
 </View>
 ```
@@ -909,63 +921,91 @@ function SendButton({ amount, onSend, onDone }: SendButtonProps) {
 `layout` is merged into the button layout. With `layout={{ flex: 1 }}`, a button takes the free width of its row, and two buttons share it in equal parts.
 
 <PhonePreview view="bottom">
-  <div className="kit-body" data-gap="xl">
-    <div className="kit-row">
-      <span className="kit-chip">Classic</span>
-      <span className="kit-chip">Adventure</span>
-      <span className="kit-chip">Sea</span>
+  <div className="kit-body kit-button-run" data-gap="xl">
+    <div className="kit-stack" data-gap="xs">
+      <div className="kit-row" data-justify="between">
+        <span className="kit-type-body-strong">Morning run</span>
+        <span className="kit-type-secondary kit-button-run-swap">
+          <span data-text-color="accent" data-demo-state="running">
+            Running
+          </span>
+          <span data-text-color="secondary" data-demo-state="paused">
+            Paused
+          </span>
+        </span>
+      </div>
+      <span className="kit-type-large-title">5.24 km</span>
     </div>
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-heading">Details</span>
-      <div className="kit-item-group">
-        <div className="kit-item">
-          <div className="kit-item-content">
-            <span data-text-color="secondary">Author</span>
-          </div>
-          <div className="kit-item-actions">
-            <span>Herman Melville</span>
-          </div>
-        </div>
-        <div className="kit-item">
-          <div className="kit-item-content">
-            <span data-text-color="secondary">Pages</span>
-          </div>
-          <div className="kit-item-actions">
-            <span>635</span>
-          </div>
-        </div>
-        <div className="kit-item">
-          <div className="kit-item-content">
-            <span data-text-color="secondary">Published</span>
-          </div>
-          <div className="kit-item-actions">
-            <span>1851</span>
-          </div>
-        </div>
-        <div className="kit-item">
-          <div className="kit-item-content">
-            <span data-text-color="secondary">Language</span>
-          </div>
-          <div className="kit-item-actions">
-            <span>English</span>
-          </div>
-        </div>
+    <div className="kit-button-run-chart" aria-hidden>
+      <span style={{ height: '52%' }} />
+      <span style={{ height: '58%' }} />
+      <span style={{ height: '55%' }} />
+      <span style={{ height: '66%' }} />
+      <span style={{ height: '72%' }} />
+      <span style={{ height: '64%' }} />
+      <span style={{ height: '78%' }} />
+      <span style={{ height: '84%' }} />
+      <span style={{ height: '76%' }} />
+      <span style={{ height: '88%' }} />
+      <span style={{ height: '96%' }} />
+      <span style={{ height: '82%' }} />
+      <span style={{ height: '90%' }} />
+      <span style={{ height: '74%' }} />
+      <span style={{ height: '68%' }} />
+      <span style={{ height: '80%' }} />
+    </div>
+    <div className="kit-row" data-justify="between">
+      <div className="kit-stack" data-gap="xxs">
+        <span className="kit-type-heading">5:12 /km</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Pace
+        </span>
+      </div>
+      <div className="kit-stack" data-gap="xxs">
+        <span className="kit-type-heading">148 bpm</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Heart rate
+        </span>
+      </div>
+      <div className="kit-stack" data-gap="xxs">
+        <span className="kit-type-heading">64 m</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Climb
+        </span>
       </div>
     </div>
   </div>
   <div className="kit-body" data-safe-area="bottom">
-    <div className="kit-row">
-      <span
-        className="kit-button"
-        data-variant="outline"
-        data-size="large"
-        data-flex
-      >
-        <span>Sample</span>
-      </span>
-      <span className="kit-button" data-size="large" data-flex>
-        <span>Borrow</span>
-      </span>
+    <div className="kit-touch-area kit-button-run-swap">
+      <div className="kit-row" data-demo-state="running">
+        <span
+          className="kit-button"
+          data-size="large"
+          data-flex
+          data-demo-press="1"
+        >
+          <span>Pause</span>
+        </span>
+      </div>
+      <div className="kit-row" data-demo-state="paused">
+        <span
+          className="kit-button"
+          data-variant="outline"
+          data-size="large"
+          data-flex
+        >
+          <span>Finish</span>
+        </span>
+        <span
+          className="kit-button"
+          data-size="large"
+          data-flex
+          data-demo-press="2"
+        >
+          <span>Resume</span>
+        </span>
+      </div>
+      <span className="kit-touch" aria-hidden />
     </div>
   </div>
 </PhonePreview>
@@ -979,17 +1019,25 @@ function SendButton({ amount, onSend, onDone }: SendButtonProps) {
     paddingBottom: insets.bottom,
   }}
 >
-  <Button
-    variant="outline"
-    size="large"
-    onPress={readSample}
-    layout={{ flex: 1 }}
-  >
-    <ButtonText>Sample</ButtonText>
-  </Button>
-  <Button size="large" onPress={borrow} layout={{ flex: 1 }}>
-    <ButtonText>Borrow</ButtonText>
-  </Button>
+  {paused ? (
+    <>
+      <Button
+        variant="outline"
+        size="large"
+        onPress={finish}
+        layout={{ flex: 1 }}
+      >
+        <ButtonText>Finish</ButtonText>
+      </Button>
+      <Button size="large" onPress={resume} layout={{ flex: 1 }}>
+        <ButtonText>Resume</ButtonText>
+      </Button>
+    </>
+  ) : (
+    <Button size="large" onPress={pause} layout={{ flex: 1 }}>
+      <ButtonText>Pause</ButtonText>
+    </Button>
+  )}
 </View>
 ```
 
