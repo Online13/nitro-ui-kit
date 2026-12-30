@@ -33182,7 +33182,8 @@
     scale: 1;
   }
 }
-keyframes kit-bottom-sheet-cone-scoop {
+
+@keyframes kit-bottom-sheet-cone-scoop {
   0%,
   37.963% {
     opacity: 0;
