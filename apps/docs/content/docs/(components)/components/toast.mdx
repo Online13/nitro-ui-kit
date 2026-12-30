@@ -124,38 +124,55 @@ Each `createToast()` has its own `Host` and its own list. Two of them show their
 The result of the action is not on the screen, so a toast says it. The message is a few words, in the past.
 
 <PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Summer reading</span>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/treasure-island.jpg" alt="" />
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">Treasure Island</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Robert Louis Stevenson
+  <div className="kit-touch-area kit-message-loop kit-toast-camp">
+    <div className="kit-app-bar">
+      <span className="kit-icon-button">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+          </svg>
+        </span>
+      </span>
+      <span className="kit-app-bar-title kit-type-body-strong" data-centered>
+        Packing list
       </span>
     </div>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">The Jungle Book</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Rudyard Kipling
+    <div className="kit-body">
+      <div className="kit-toast-picture">
+        <img className="kit-picture" src="/campsite/lake.svg" alt="" />
+      </div>
+      <div className="kit-row" data-justify="between">
+        <div className="kit-stack" data-gap="xxs">
+          <span className="kit-type-heading">Weekend at the lake</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            9 of 14 things packed
+          </span>
+        </div>
+        <div className="kit-toast-camp-people">
+          <span className="kit-avatar">
+            <img className="kit-picture" src="/avatars/nora.svg" alt="" />
+          </span>
+          <span className="kit-avatar">
+            <img className="kit-picture" src="/avatars/sam.svg" alt="" />
+          </span>
+          <span className="kit-avatar">
+            <img className="kit-picture" src="/avatars/tom.svg" alt="" />
+          </span>
+        </div>
+      </div>
+      <span className="kit-button" data-variant="outline" data-demo-press>
+        <span>Copy the link</span>
       </span>
     </div>
-  </div>
-  <div className="kit-body">
-    <span className="kit-button" data-variant="outline">
-      <span>Copy the link</span>
-    </span>
-  </div>
-  <div className="kit-toast-layer">
-    <span className="kit-toast">Link copied</span>
+    <span className="kit-touch" aria-hidden="true" />
+    <div
+      className="kit-toast-layer"
+      style={{ top: 'calc(-59px - var(--kit-status-gap))' }}
+    >
+      <div className="kit-message" style={{ '--in': 1.65, '--out': 4.65 }}>
+        <span className="kit-toast">Link copied</span>
+      </div>
+    </div>
   </div>
 </PhonePreview>
 
@@ -176,33 +193,104 @@ The result of the action is not on the screen, so a toast says it. The message i
 `show()` needs no hook, so the function that does the work can say that it is finished, on any screen the user is then.
 
 <PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Explore</span>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
+  <div className="kit-touch-area kit-message-loop kit-toast-screens kit-toast-offline">
+    <div className="kit-toast-screen" data-screen="explore">
+      <div className="kit-app-bar">
+        <span className="kit-app-bar-title kit-type-title" data-centered>
+          Explore
+        </span>
+      </div>
+      <div className="kit-toast-offline-books">
+        <div data-demo-press="cover">
+          <div className="kit-toast-picture">
+            <img
+              className="kit-picture"
+              src="/covers/treasure-island.jpg"
+              alt=""
+            />
+          </div>
+          <div className="kit-stack" data-gap="xxs">
+            <span className="kit-type-body-strong">Treasure Island</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              R. L. Stevenson
+            </span>
+          </div>
+        </div>
+        <div>
+          <div className="kit-toast-picture">
+            <img
+              className="kit-picture"
+              src="/covers/wizard-of-oz.jpg"
+              alt=""
+            />
+          </div>
+          <div className="kit-stack" data-gap="xxs">
+            <span className="kit-type-body-strong">The Wizard of Oz</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              L. Frank Baum
+            </span>
+          </div>
+        </div>
+        <div>
+          <div className="kit-toast-picture">
+            <img className="kit-picture" src="/covers/tom-sawyer.jpg" alt="" />
+          </div>
+          <div className="kit-stack" data-gap="xxs">
+            <span className="kit-type-body-strong">Tom Sawyer</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Mark Twain
+            </span>
+          </div>
+        </div>
+      </div>
     </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">The Secret Garden</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Frances Hodgson Burnett
-      </span>
+    <div className="kit-toast-screen" data-screen="book">
+      <div className="kit-app-bar">
+        <span className="kit-icon-button" data-demo-press="back">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+            </svg>
+          </span>
+        </span>
+      </div>
+      <div className="kit-body" data-align="center">
+        <div className="kit-toast-picture">
+          <img
+            className="kit-picture"
+            src="/covers/treasure-island.jpg"
+            alt=""
+          />
+        </div>
+        <div className="kit-stack" data-gap="xxs" data-align="center">
+          <span className="kit-type-title">Treasure Island</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Robert Louis Stevenson
+          </span>
+        </div>
+        <div className="kit-toast-offline-swap" data-demo-press="download">
+          <span className="kit-button" data-demo-state="idle">
+            <span>Download</span>
+          </span>
+          <span className="kit-button" data-demo-state="loading">
+            <span
+              className="kit-spinner"
+              data-size="16"
+              style={{ color: 'inherit' }}
+            />
+            <span>Downloading</span>
+          </span>
+        </div>
+      </div>
     </div>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
+    <span className="kit-touch" aria-hidden="true" />
+    <div className="kit-toast-layer">
+      <div className="kit-message" style={{ '--in': 5.4, '--out': 8.4 }}>
+        <span className="kit-toast">
+          Treasure Island is ready to read offline
+        </span>
+      </div>
     </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">The Jungle Book</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Rudyard Kipling
-      </span>
-    </div>
-  </div>
-  <div className="kit-toast-layer">
-    <span className="kit-toast">Treasure Island is ready to read offline</span>
   </div>
 </PhonePreview>
 
@@ -219,46 +307,56 @@ export async function downloadBook(book: Book) {
 A toast of your own can show anything. Here, the `message` type of an app shows who writes.
 
 <PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Favorites</span>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/treasure-island.jpg" alt="" />
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">Treasure Island</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Robert Louis Stevenson
-      </span>
-    </div>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">The Secret Garden</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Frances Hodgson Burnett
-      </span>
-    </div>
-  </div>
-  <div className="kit-toast-layer">
-    <div className="kit-toast-message">
-      <span className="kit-avatar">A</span>
-      <div className="kit-item-content">
-        <span className="kit-type-body-strong">Ada</span>
-        <span className="kit-type-secondary" data-text-color="secondary">
-          The last chapter is the best one.
+  <div className="kit-touch-area kit-message-loop kit-toast-screens kit-toast-reader">
+    <div className="kit-toast-screen">
+      <div className="kit-app-bar">
+        <span className="kit-icon-button">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+            </svg>
+          </span>
+        </span>
+        <span className="kit-app-bar-title kit-type-body-strong" data-centered>
+          Treasure Island
+        </span>
+      </div>
+      <div className="kit-body kit-toast-reader-page" data-gap="lg">
+        <div className="kit-toast-picture">
+          <img className="kit-picture" src="/treasure-map/map.svg" alt="" />
+        </div>
+        <span className="kit-type-title">The Fall of a Chieftain</span>
+        <span className="kit-type-body">
+          There never was such an overturn in this world. Each of these six men
+          was as though he had been struck. But with Silver the blow passed
+          almost instantly. Every thought of his soul had been set full-stretch,
+          like a racer, on that money; well, he was brought up, in a single
+          second, dead; and he kept his head, found his temper, and changed his
+          plan before the others had had time to realize the disappointment.
         </span>
       </div>
     </div>
+    <div className="kit-toast-layer">
+      <div className="kit-message" style={{ '--in': 2.1, '--out': 4.8 }}>
+        <div className="kit-toast-message">
+          <span className="kit-avatar">
+            <img className="kit-picture" src="/avatars/maya.svg" alt="" />
+          </span>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Maya</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              The last chapter is the best one.
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span className="kit-touch" aria-hidden="true" />
   </div>
 </PhonePreview>
 
 ```tsx
-function MessageToast({ from, text }: { from: string; text: string }) {
+function MessageToast({ from, text }: { from: Person; text: string }) {
   const theme = useTheme();
   return (
     <View
@@ -275,9 +373,9 @@ function MessageToast({ from, text }: { from: string; text: string }) {
         cornerRadius: radius.lg,
       }}
     >
-      <Avatar fallback={from.slice(0, 1)} />
+      <Avatar source={from.portrait} />
       <View layout={{ flexShrink: 1 }}>
-        <Text variant="strong">{from}</Text>
+        <Text variant="strong">{from.name}</Text>
         <Text variant="secondary">{text}</Text>
       </View>
     </View>

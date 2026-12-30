@@ -20499,6 +20499,616 @@
   }
 }
 
+/*
+ * The use cases. `kit-message` shows and hides the toasts, on the loop of each screen: see Messages.
+ * With reduced motion, each screen stands still with its toast shown.
+ */
+.kit-toast-layer > .kit-message {
+  --slide: calc(var(--kit-spacing-xl) * -1);
+}
+.kit-message > .kit-toast {
+  display: block;
+}
+/* The Dynamic Island is over the toasts that slide under it. */
+.kit-toast-camp,
+.kit-toast-screens {
+  isolation: isolate;
+}
+.kit-screen:has(.kit-toast-camp, .kit-toast-screens) .kit-status {
+  z-index: 1;
+}
+/* As wide as the back button: the title is in the middle of the screen. */
+.kit-toast-camp > .kit-app-bar::after,
+.kit-toast-reader .kit-app-bar::after {
+  width: var(--kit-size-hit-target);
+  content: '';
+}
+/* A screen from the top of the phone, under the status bar, which stays over it. */
+.kit-toast-screens {
+  position: relative;
+  flex: none;
+  height: calc(367px + 59px + var(--kit-status-gap));
+  margin-top: calc(-59px - var(--kit-status-gap));
+  overflow: hidden;
+}
+.kit-toast-screen {
+  position: absolute;
+  inset: 0;
+  padding-top: calc(59px + var(--kit-status-gap));
+  background: var(--kit-color-background);
+}
+/* The site rounds the images of a page and gives them a margin: the box does it here. */
+.kit-toast-picture {
+  overflow: hidden;
+  border-radius: var(--kit-radius-md);
+}
+.kit-toast-picture > .kit-picture {
+  margin: 0;
+  border-radius: 0;
+}
+
+/*
+ * "Confirm what was done": the packing list of a weekend, shared with friends.
+ *
+ * The loop lasts 6 seconds. In seconds: the indicator shows beside the button (0.3 to 0.6), glides
+ * onto it, beside the label (to 1.2), presses (1.26), releases (1.5) and fades out (1.8 to 2.1). The
+ * toast comes when the press animation ends (1.65) and leaves after its 3 seconds (4.65).
+ */
+.kit-toast-camp {
+  --kit-message-loop: 6;
+  height: 100%;
+}
+.kit-toast-camp > .kit-body {
+  gap: var(--kit-spacing-lg);
+}
+.kit-toast-camp .kit-toast-picture {
+  height: 168px;
+}
+.kit-toast-camp-people {
+  display: flex;
+}
+.kit-toast-camp-people > .kit-avatar {
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--kit-color-background);
+}
+.kit-toast-camp-people > .kit-avatar + .kit-avatar {
+  margin-left: calc(var(--kit-spacing-sm) * -1);
+}
+.kit-toast-camp [data-demo-press] {
+  animation: kit-toast-camp-press 6s infinite;
+}
+.kit-toast-camp > .kit-touch {
+  animation: kit-toast-camp-touch 6s infinite;
+}
+@keyframes kit-toast-camp-press {
+  0%,
+  21% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  23.5%,
+  25% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  27.5%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-toast-camp-touch {
+  0%,
+  5% {
+    left: 88%;
+    top: 352px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    left: 88%;
+    top: 352px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  20%,
+  21% {
+    left: 76%;
+    top: 326px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  23.5%,
+  25% {
+    left: 76%;
+    top: 326px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  27.5%,
+  30% {
+    left: 76%;
+    top: 326px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in;
+  }
+  35%,
+  100% {
+    left: 76%;
+    top: 326px;
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
+ * "Say that a task is finished": a book is downloaded, and the toast comes on another screen.
+ *
+ * The loop lasts 9 seconds. In seconds: the indicator taps the cover (0.9 to 1.1) and the page of the
+ * book is pushed (1.25 to 1.65). It taps Download (2.6 to 2.8), and the button loads from 2.95. It
+ * taps back (3.9 to 4.1), and the page slides out (4.25 to 4.65). The file is saved a little later:
+ * the toast comes at 5.4 and leaves after its 3 seconds, at 8.4.
+ */
+.kit-toast-offline {
+  --kit-message-loop: 9;
+}
+.kit-toast-offline [data-screen='book'] {
+  box-shadow: 0 0 24px var(--kit-palette-black-alpha-20);
+  translate: 108% 0;
+  animation: kit-toast-offline-book 9s infinite;
+}
+.kit-toast-offline [data-screen='explore'] {
+  animation: kit-toast-offline-explore 9s infinite;
+}
+.kit-toast-offline-books {
+  display: flex;
+  gap: var(--kit-spacing-lg);
+  padding: var(--kit-spacing-md) var(--kit-spacing-screen);
+}
+.kit-toast-offline-books > div {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--kit-spacing-md);
+  width: 156px;
+}
+.kit-toast-offline-books .kit-toast-picture {
+  height: 234px;
+}
+.kit-toast-offline [data-screen='book'] .kit-body {
+  gap: var(--kit-spacing-lg);
+  padding-top: 0;
+}
+.kit-toast-offline [data-screen='book'] .kit-toast-picture {
+  width: 122px;
+  height: 183px;
+}
+/* The two states of the button, one over the other. */
+.kit-toast-offline-swap {
+  display: grid;
+  align-self: stretch;
+}
+.kit-toast-offline-swap > * {
+  grid-area: 1 / 1;
+}
+.kit-toast-offline [data-demo-press='cover'] {
+  animation: kit-toast-offline-press-cover 9s infinite;
+}
+.kit-toast-offline [data-demo-press='download'] {
+  animation: kit-toast-offline-press-download 9s infinite;
+}
+.kit-toast-offline [data-demo-press='back'] {
+  animation: kit-toast-offline-press-back 9s infinite;
+}
+.kit-toast-offline [data-demo-state='idle'] {
+  animation: kit-toast-offline-idle 9s step-end infinite;
+}
+.kit-toast-offline [data-demo-state='loading'] {
+  opacity: 0;
+  animation: kit-toast-offline-loading 9s step-end infinite;
+}
+.kit-toast-offline > .kit-touch {
+  animation: kit-toast-offline-touch 9s infinite;
+}
+@keyframes kit-toast-offline-press-cover {
+  0%,
+  10% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  11.67%,
+  12.22% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  13.89%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-toast-offline-press-download {
+  0%,
+  28.89% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  30.56%,
+  31.11% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  32.78%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-toast-offline-press-back {
+  0%,
+  43.33% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  45%,
+  45.56% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  47.22%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-toast-offline-book {
+  0%,
+  13.89% {
+    translate: 108% 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  18.33%,
+  47.22% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  51.67%,
+  100% {
+    translate: 108% 0;
+  }
+}
+@keyframes kit-toast-offline-explore {
+  0%,
+  13.89% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  18.33%,
+  47.22% {
+    translate: -30% 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  51.67%,
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes kit-toast-offline-idle {
+  0% {
+    opacity: 1;
+  }
+  32.78% {
+    opacity: 0;
+  }
+  53.33%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes kit-toast-offline-loading {
+  0% {
+    opacity: 0;
+  }
+  32.78% {
+    opacity: var(--kit-opacity-disabled);
+  }
+  53.33%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes kit-toast-offline-touch {
+  0%,
+  1.67% {
+    left: 200px;
+    top: 330px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  4.44% {
+    left: 200px;
+    top: 330px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  10% {
+    left: 128px;
+    top: 300px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  11.67%,
+  12.22% {
+    left: 128px;
+    top: 300px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  13.89%,
+  18.89% {
+    left: 128px;
+    top: 300px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  26.67%,
+  28.89% {
+    left: 78%;
+    top: 398px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  30.56%,
+  31.11% {
+    left: 78%;
+    top: 398px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  32.78%,
+  35.56% {
+    left: 78%;
+    top: 398px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  42.78%,
+  43.33% {
+    left: 38px;
+    top: 97px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  45%,
+  45.56% {
+    left: 38px;
+    top: 97px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  47.22% {
+    left: 38px;
+    top: 97px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in;
+  }
+  50.56%,
+  100% {
+    left: 38px;
+    top: 97px;
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
+ * "A message with a picture": a book is read while a friend writes.
+ *
+ * The loop lasts 8 seconds. In seconds: the indicator drags the page up (0.8 to 1.5), and the message
+ * comes (2.1). It is read, then the indicator swipes it towards the top (4.6 to 4.8), beside the name:
+ * the toast follows it, and leaves from there. The indicator drags the page back down (6.3 to 7).
+ */
+.kit-toast-reader {
+  --kit-message-loop: 8;
+  --kit-toast-reader-scroll: -96px;
+  --kit-toast-reader-swipe: -44px;
+}
+.kit-toast-reader .kit-app-bar {
+  position: relative;
+  z-index: 1;
+  background: var(--kit-color-background);
+}
+/* The bar and the status bar over the page that scrolls. */
+.kit-toast-reader .kit-app-bar::before {
+  position: absolute;
+  inset: calc(-59px - var(--kit-status-gap)) 0 100%;
+  background: var(--kit-color-background);
+  content: '';
+}
+.kit-toast-reader .kit-toast-layer {
+  z-index: 1;
+}
+.kit-toast-reader .kit-toast-picture {
+  height: 176px;
+}
+.kit-toast-reader-page {
+  animation: kit-toast-reader-scroll 8s infinite;
+}
+.kit-toast-reader .kit-toast-message {
+  animation: kit-toast-reader-swipe 8s infinite;
+}
+.kit-toast-reader .kit-toast-message .kit-picture {
+  margin: 0;
+}
+.kit-toast-reader > .kit-touch {
+  z-index: 2;
+  animation: kit-toast-reader-touch 8s infinite;
+}
+@keyframes kit-toast-reader-scroll {
+  0%,
+  10% {
+    translate: 0 0;
+    animation-timing-function: ease-in-out;
+  }
+  18.75%,
+  78.75% {
+    translate: 0 var(--kit-toast-reader-scroll);
+    animation-timing-function: ease-in-out;
+  }
+  87.5%,
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes kit-toast-reader-swipe {
+  0%,
+  57.5% {
+    translate: 0 0;
+    animation-timing-function: ease-in;
+  }
+  60%,
+  65% {
+    translate: 0 var(--kit-toast-reader-swipe);
+    animation-timing-function: step-end;
+  }
+  66.25%,
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes kit-toast-reader-touch {
+  0%,
+  3.75% {
+    left: 88%;
+    top: 262px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  7.5% {
+    left: 88%;
+    top: 262px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  9.38%,
+  10% {
+    left: 88%;
+    top: 262px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-in-out;
+  }
+  18.75% {
+    left: 88%;
+    top: 166px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  22.5% {
+    left: 88%;
+    top: 166px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  48.75% {
+    left: calc(50% + 52px);
+    top: 88px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  53.75% {
+    left: calc(50% + 52px);
+    top: 88px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  55.62%,
+  57.5% {
+    left: calc(50% + 52px);
+    top: 88px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-in;
+  }
+  60% {
+    left: calc(50% + 52px);
+    top: calc(88px + var(--kit-toast-reader-swipe));
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  63.12% {
+    left: calc(50% + 52px);
+    top: calc(88px + var(--kit-toast-reader-swipe) - 12px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  71.25% {
+    left: 88%;
+    top: 166px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  75% {
+    left: 88%;
+    top: 166px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  77.5%,
+  78.75% {
+    left: 88%;
+    top: 166px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-in-out;
+  }
+  87.5% {
+    left: 88%;
+    top: 262px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  91.25%,
+  100% {
+    left: 88%;
+    top: 262px;
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-toast-camp *,
+  .kit-toast-offline *,
+  .kit-toast-reader * {
+    animation: none !important;
+  }
+}
+
 /* ---------- Snackbar ---------- */
 
 /*
