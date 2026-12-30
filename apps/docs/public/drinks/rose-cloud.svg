@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9aa8" />
+      <stop offset="1" stop-color="#e8536f" />
+    </linearGradient>
+  </defs>
+  <path fill="#f7b3b8" d="M0 0h400v400H0z" /><circle cx="200" cy="170" r="142" fill="#fbcfcd" />
+  <path fill="#d9707f" d="M0 318h400v82H0z" /><ellipse cx="206" cy="350" rx="96" ry="13" fill="#bd5669" />
+  <path fill="#fff" fill-opacity=".75" d="M194 224h12v108h-12zM150 344q0-14 50-16 50 2 50 16z" />
+  <path fill="#fff" fill-opacity=".6" d="M96 116h208q-4 114-104 114T96 116z" />
+  <path fill="url(#d)" d="M103 140h194q-10 82-97 82t-97-82z" />
+  <path fill="#fff4ee" d="M103 146q-6-22 18-24 10-20 34-12 18-20 42-4 24-14 40 6 26-6 34 14 26 0 26 20-97 24-194 0z" />
+  <path fill="#e2566f" d="M176 112q20-22 44-2-4 22-22 24-18-2-22-22z" /><path fill="#b93a58" d="M188 112q10-10 22 0-4 12-12 12-8-2-10-12z" />
+  <path fill="#4c9c70" d="M0 0q-20-26 0-58 20 32 0 58z" transform="translate(228 120) rotate(62) scale(0.7)" />
+  <path fill="#fff" fill-opacity=".55" d="M118 158q8 34 34 48l-4 5q-30-16-38-50z" />
+</svg>
