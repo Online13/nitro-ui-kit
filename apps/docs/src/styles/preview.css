@@ -18367,6 +18367,63 @@
   }
 }
 
+/* ---------- Messages ---------- */
+
+/*
+ * How a `Toast` and a `Snackbar` come and leave in a use case. `kit-message-loop` is on a box around
+ * the screen, with its length in seconds in `--kit-message-loop`, a number: it counts them in
+ * `--kit-message-time`. In it, a `kit-message` comes at `--in` and leaves at `--out`, two times of
+ * the loop. It slides by `--slide`, negative from above, and fades, in `motion.press`, ease-out. The
+ * box around a message is where it is on the screen (`kit-toast-layer`, `kit-snackbar-layer`).
+ *
+ * The indicator and the screen have their own keyframes, as long as the loop. With reduced motion,
+ * the message stays.
+ */
+@property --kit-message-time {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes kit-message-time {
+  to {
+    --kit-message-time: var(--kit-message-loop);
+  }
+}
+
+.kit-message-loop {
+  animation: kit-message-time calc(var(--kit-message-loop) * 1s) linear infinite;
+}
+
+.kit-message {
+  --came: clamp(
+    0,
+    (var(--kit-message-time) - var(--in)) / var(--kit-motion-press),
+    1
+  );
+  --left: clamp(
+    0,
+    (var(--kit-message-time) - var(--out)) / var(--kit-motion-press),
+    1
+  );
+  --shown: calc(
+    var(--came) * (2 - var(--came)) * (1 - var(--left) * (2 - var(--left)))
+  );
+  max-width: 100%;
+  opacity: var(--shown);
+  translate: 0 calc((1 - var(--shown)) * var(--slide));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-message-loop {
+    animation: none;
+  }
+  .kit-message {
+    opacity: 1;
+    translate: none;
+  }
+}
+
 /* ---------- Toast ---------- */
 
 /*
