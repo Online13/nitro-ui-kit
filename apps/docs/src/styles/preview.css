@@ -1972,7 +1972,8 @@
  *
  * The loop lasts 4 seconds. The indicator presses Pause (0.7 to 0.95), alone in its row. Once the
  * press animation is over, as `onPress` (1.1), Finish and Resume share the row. It presses Resume
- * (2.5 to 2.75), and Pause is back at 2.9. With reduced motion, the run is paused.
+ * (2.5 to 2.75), and Pause is back at 2.9. With reduced motion, the run is paused. It
+ * presses beside the labels, so they stay readable.
  */
 .kit-button-run-swap {
   --kit-button-run-loop: 4s;
@@ -2091,34 +2092,34 @@
 @keyframes kit-button-run-touch {
   0%,
   3% {
-    left: calc(50% + 40px);
+    left: calc(50% + 90px);
     top: calc(50% + 24px);
     opacity: 0;
     animation-timing-function: ease-out;
   }
   8% {
-    left: calc(50% + 40px);
+    left: calc(50% + 90px);
     top: calc(50% + 24px);
     opacity: 1;
     animation-timing-function: ease-in-out;
   }
   16%,
   40% {
-    left: 50%;
+    left: calc(50% + 58px);
     top: 50%;
     opacity: 1;
     animation-timing-function: ease-in-out;
   }
   55%,
   76% {
-    left: 75%;
+    left: calc(75% + 58px);
     top: 50%;
     opacity: 1;
     animation-timing-function: ease-in;
   }
   85%,
   100% {
-    left: calc(75% + 10px);
+    left: calc(75% + 68px);
     top: calc(50% + 14px);
     opacity: 0;
   }
