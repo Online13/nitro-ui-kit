@@ -223,52 +223,126 @@ function Library({ books, onAdd }: { books: Book[]; onAdd: () => void }) {
 
 `FabText` says what the button does, when the icon alone is not enough. It is one line: keep it to two or three words.
 
-<PhonePreview view="bottom">
-  <div className="kit-body" data-safe-area="bottom">
-    <span className="kit-type-heading">Reading lists</span>
-    <div className="kit-item-group">
-      <div className="kit-item">
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Summer reads</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            12 books
-          </span>
+<PhonePreview view="bottom" align="start">
+  <div className="kit-body kit-fab-plants">
+    <div className="kit-row" data-justify="between">
+      <span className="kit-type-title">My plants</span>
+      <span
+        className="kit-fab-plants-count kit-type-secondary"
+        data-text-color="secondary"
+      >
+        <span data-demo-state="before">4 plants</span>
+        <span data-demo-state="after">5 plants</span>
+      </span>
+    </div>
+    <div className="kit-fab-plants-columns">
+      <div
+        className="kit-stack kit-fab-plants-column"
+        data-gap="lg"
+        data-demo-column
+      >
+        <div
+          className="kit-stack kit-fab-plants-card"
+          data-gap="sm"
+          data-demo-new
+        >
+          <img
+            className="kit-fab-plants-picture"
+            data-plant="fern"
+            src="/plants/fern.svg"
+            alt=""
+          />
+          <div className="kit-stack" data-gap="xxs">
+            <span className="kit-type-body-strong">Boston fern</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Water today
+            </span>
+          </div>
+        </div>
+        <div className="kit-stack kit-fab-plants-card" data-gap="sm">
+          <img
+            className="kit-fab-plants-picture"
+            data-plant="monstera"
+            src="/plants/monstera.svg"
+            alt=""
+          />
+          <div className="kit-stack" data-gap="xxs">
+            <span className="kit-type-body-strong">Monstera</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Water tomorrow
+            </span>
+          </div>
+        </div>
+        <div className="kit-stack kit-fab-plants-card" data-gap="sm">
+          <img
+            className="kit-fab-plants-picture"
+            data-plant="pothos"
+            src="/plants/pothos.svg"
+            alt=""
+          />
+          <div className="kit-stack" data-gap="xxs">
+            <span className="kit-type-body-strong">Golden pothos</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Water in 4 days
+            </span>
+          </div>
         </div>
       </div>
-      <div className="kit-item">
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Sea stories</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            8 books
-          </span>
+      <div className="kit-stack kit-fab-plants-column" data-gap="lg">
+        <div className="kit-stack kit-fab-plants-card" data-gap="sm">
+          <img
+            className="kit-fab-plants-picture"
+            data-plant="snake-plant"
+            src="/plants/snake-plant.svg"
+            alt=""
+          />
+          <div className="kit-stack" data-gap="xxs">
+            <span className="kit-type-body-strong">Snake plant</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Water in 9 days
+            </span>
+          </div>
         </div>
-      </div>
-      <div className="kit-item">
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">For the children</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            15 books
-          </span>
+        <div className="kit-stack kit-fab-plants-card" data-gap="sm">
+          <img
+            className="kit-fab-plants-picture"
+            data-plant="cactus"
+            src="/plants/cactus.svg"
+            alt=""
+          />
+          <div className="kit-stack" data-gap="xxs">
+            <span className="kit-type-body-strong">Cactus</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Water in 2 weeks
+            </span>
+          </div>
         </div>
       </div>
     </div>
-    <div className="kit-fab-room" />
   </div>
-  <span className="kit-fab" data-placed="safe-area" data-color="accent">
+  <span
+    className="kit-fab kit-fab-plants-button"
+    data-placed="safe-area"
+    data-color="accent"
+  >
     <span className="kit-icon">
       <svg viewBox="0 0 24 24">
         <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
       </svg>
     </span>
-    <span>New list</span>
+    <span>Add plant</span>
   </span>
+  <span className="kit-touch kit-fab-plants-touch" aria-hidden="true" />
 </PhonePreview>
 
 ```tsx
-<Fab color="accent" onPress={createList} insetBottom={insets.bottom}>
-  <FabIcon source={icons.plus} />
-  <FabText>New list</FabText>
-</Fab>
+<View layout={{ flex: 1 }}>
+  <PlantGrid plants={plants} />
+  <Fab color="accent" onPress={addPlant} insetBottom={insets.bottom}>
+    <FabIcon source={icons.plus} />
+    <FabText>Add plant</FabText>
+  </Fab>
+</View>
 ```
 
 ### Above a tab bar
