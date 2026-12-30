@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 146" width="29" height="146">
+<defs><linearGradient id="r"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".22" stop-color="#fff" stop-opacity=".2"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient></defs>
+<path d="M0 146V18Q14.5 11 29 18V146Z" fill="#3f5a4c"/>
+<g fill="#e9dcb8"><rect y="24" width="29" height="1.5"/><rect y="27.5" width="29" height=".8"/><rect y="119" width="29" height="1.5"/></g>
+<text transform="translate(14.5 73.5) rotate(90)" text-anchor="middle" dominant-baseline="central" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="12.8" fill="#e9dcb8">Frankenstein</text>
+<path d="M0 146V18Q14.5 11 29 18V146Z" fill="url(#r)"/>
+<g transform="translate(5.5 128)" fill="#e9dcb8"><path transform="scale(.42)" d="M12 2l3 6.6 7.2.8-5.4 4.8 1.6 7L12 17.6 5.600 21.200l1.600-7L1.800 9.400l7.200-.8z"/><text x="11.5" y="9" font-family="system-ui, sans-serif" font-weight="700" font-size="11">3</text></g>
+</svg>
