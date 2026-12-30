@@ -95,81 +95,172 @@ A `Pressable` inside another one takes the press, for example an `IconButton` in
 
 Wrap a whole card in a `Pressable` to open what it shows. The card and everything in it scale together while pressed.
 
-<PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Reading now</span>
+<PhonePreview view="full">
+  <div className="kit-pressable-feed-bar">
+    <span className="kit-pressable-feed-logo" role="img" aria-label="folio" />
+    <span className="kit-icon-button kit-pressable-feed-bell">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z" />
+        </svg>
+      </span>
+    </span>
   </div>
-  <div className="kit-body" data-gap="xl">
-    <div
-      className="kit-pressable kit-surface kit-row"
-      data-padding="lg"
-      data-gap="lg"
-    >
+  <div className="kit-pressable-feed-tabs">
+    <span className="kit-type-body-strong" data-selected>
+      All
+    </span>
+    <span className="kit-type-body-strong">Notes</span>
+    <span className="kit-type-body-strong">Covers</span>
+    <span className="kit-type-body-strong">Lists</span>
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z" />
+        </svg>
+      </span>
+    </span>
+  </div>
+  <div className="kit-pressable-feed">
+    <div className="kit-stack">
+      <div className="kit-touch-area kit-pressable-feed-demo">
+        <div
+          className="kit-pressable kit-surface kit-stack kit-pressable-post"
+          data-gap="md"
+        >
+          <div className="kit-row">
+            <img
+              className="kit-pressable-post-face"
+              src="/avatars/maya.svg"
+              alt=""
+            />
+            <span className="kit-type-body-strong">Maya</span>
+          </div>
+          <span className="kit-type-secondary">
+            Finished it on the night train. I missed my stop, and I regret
+            nothing.
+          </span>
+          <span className="kit-type-caption" data-text-color="secondary">
+            4 replies · 31 likes
+          </span>
+        </div>
+        <span className="kit-touch" aria-hidden />
+      </div>
       <img
-        className="kit-pressable-cover"
-        data-size="small"
+        className="kit-pressable kit-pressable-feed-picture"
+        src="/covers/hound-of-the-baskervilles.jpg"
+        alt=""
+      />
+      <img
+        className="kit-pressable kit-pressable-feed-picture"
+        src="/covers/tom-sawyer.jpg"
+        alt=""
+      />
+    </div>
+    <div className="kit-stack">
+      <img
+        className="kit-pressable kit-pressable-feed-picture"
+        data-scrolled
+        src="/covers/wizard-of-oz.jpg"
+        alt=""
+      />
+      <div
+        className="kit-pressable kit-surface kit-stack kit-pressable-post"
+        data-gap="md"
+      >
+        <div className="kit-row">
+          <img
+            className="kit-pressable-post-face"
+            src="/avatars/sam.svg"
+            alt=""
+          />
+          <span className="kit-type-body-strong">Sam</span>
+        </div>
+        <span className="kit-type-secondary">
+          One chapter before bed, I said. That was three hours ago.
+        </span>
+        <span className="kit-type-caption" data-text-color="secondary">
+          12 replies · 86 likes
+        </span>
+      </div>
+      <img
+        className="kit-pressable kit-pressable-feed-picture"
         src="/covers/treasure-island.jpg"
         alt=""
       />
-      <div className="kit-stack kit-grow" data-gap="xxs">
-        <span className="kit-type-body-strong">Treasure Island</span>
-        <span className="kit-type-secondary" data-text-color="secondary">
-          Robert Louis Stevenson
-        </span>
-        <span className="kit-type-caption" data-text-color="secondary">
-          Chapter 12 of 34
-        </span>
-      </div>
+      <img
+        className="kit-pressable kit-pressable-feed-picture"
+        src="/covers/dracula.jpg"
+        alt=""
+      />
     </div>
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-heading">Up next</span>
-      <div className="kit-item-group">
-        <div className="kit-item">
-          <div className="kit-item-media" data-variant="image">
-            <img
-              className="kit-pressable-cover"
-              data-size="fill"
-              src="/covers/anne-of-green-gables.jpg"
-              alt=""
-            />
-          </div>
-          <div className="kit-item-content">
-            <span className="kit-type-body-strong">Anne of Green Gables</span>
-            <span className="kit-type-secondary" data-text-color="secondary">
-              L. M. Montgomery
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
+  </div>
+  <div className="kit-pressable-feed-nav">
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 5.69l5 4.5V18h-2v-6H9v6H7v-7.81l5-4.5M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z" />
+        </svg>
+      </span>
+    </span>
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+        </svg>
+      </span>
+    </span>
+    <span className="kit-icon-button" data-background="primary">
+      <span className="kit-icon" data-color="onPrimary">
+        <svg viewBox="0 0 24 24">
+          <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+        </svg>
+      </span>
+    </span>
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z" />
+        </svg>
+      </span>
+    </span>
+    <span className="kit-icon-button">
+      <img className="kit-pressable-post-face" src="/avatars/nora.svg" alt="" />
+    </span>
   </div>
 </PhonePreview>
 
 ```tsx
-function ContinueCard({ onOpen }: { onOpen: () => void }) {
+interface PostCardProps {
+  post: Post;
+  onOpen: () => void;
+}
+
+function PostCard({ post, onOpen }: PostCardProps) {
   const theme = useTheme();
   return (
     <Pressable
       onPress={onOpen}
-      layout={{
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: spacing.lg,
-        padding: spacing.lg,
-      }}
-      style={{ background: theme.surface, cornerRadius: radius.md }}
+      layout={{ gap: spacing.md, padding: spacing.md }}
+      style={{ background: theme.surface, cornerRadius: radius.lg }}
     >
-      <Image
-        image={covers.middlemarch}
-        resizeMode="cover"
-        layout={{ width: 56, height: 56 }}
-        style={{ cornerRadius: radius.sm }}
-      />
-      <View layout={{ flex: 1, gap: spacing.xxs }}>
-        <Text variant="strong">Treasure Island</Text>
-        <Text variant="secondary">Robert Louis Stevenson</Text>
-        <Text variant="caption">Chapter 12 of 34</Text>
+      <View
+        layout={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}
+      >
+        <Image
+          image={post.author.picture}
+          resizeMode="cover"
+          layout={{ width: 32, height: 32 }}
+          style={{ cornerRadius: radius.full(32) }}
+        />
+        <Text variant="strong">{post.author.name}</Text>
       </View>
+      <Text variant="secondary" color="primary">
+        {post.text}
+      </Text>
+      <Text variant="caption">
+        {`${post.replies} replies · ${post.likes} likes`}
+      </Text>
     </Pressable>
   );
 }
