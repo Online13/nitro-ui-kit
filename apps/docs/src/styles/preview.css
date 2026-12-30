@@ -8341,6 +8341,189 @@
 }
 
 /*
+ * The "Message over the screen" screen: the end of a reading list, which runs behind the message.
+ * A `kit-touch` removes the second book: its row closes, and the message shows. Then it presses
+ * Undo: the message goes, and the row is back. The message has no enter and no exit animation, as
+ * in the code of the page.
+ *
+ * The loop lasts 4 seconds. In seconds: the indicator fades in on the bin (0.2 to 0.4), presses
+ * (0.6) and releases (0.8). `onPress` comes after the press animation (0.96): the message shows
+ * and the row closes (to 1.16). The indicator glides onto Undo (1.6 to 2.2), presses (2.6) and
+ * releases (2.8). The message goes (2.96), the row opens (to 3.16) and the indicator fades out
+ * (3 to 3.2). With reduced motion, the message stays over the list without the book.
+ */
+.kit-layer-undo-demo {
+  --kit-layer-undo-loop: 4s;
+  --kit-layer-undo-title: 56px;
+  /* An `Item`: the image and its padding. */
+  --kit-layer-undo-row: calc(
+    var(--kit-size-hit-target) +
+      (var(--kit-spacing-md) + var(--kit-spacing-xxs)) * 2
+  );
+  height: 100%;
+  overflow: hidden;
+}
+
+.kit-layer-undo-title {
+  display: flex;
+  align-items: center;
+  height: var(--kit-layer-undo-title);
+  padding: 0 var(--kit-spacing-lg);
+}
+
+.kit-layer-undo-demo > .kit-layer-undo-row {
+  animation: kit-layer-undo-row var(--kit-layer-undo-loop) infinite;
+}
+.kit-layer-undo-demo > .kit-layer {
+  animation: kit-layer-undo-show var(--kit-layer-undo-loop) step-end infinite;
+}
+.kit-layer-undo-demo [data-demo-press='1'] {
+  animation: kit-layer-undo-press-1 var(--kit-layer-undo-loop) infinite;
+}
+.kit-layer-undo-demo [data-demo-press='2'] {
+  animation: kit-layer-undo-press-2 var(--kit-layer-undo-loop) infinite;
+}
+.kit-layer-undo-demo > .kit-touch {
+  animation:
+    kit-layer-undo-touch var(--kit-layer-undo-loop) infinite,
+    kit-layer-undo-touch-press var(--kit-layer-undo-loop) infinite;
+}
+
+/* The text of the row is gone before the next row comes over it. */
+@keyframes kit-layer-undo-row {
+  0%,
+  24% {
+    margin-bottom: 0;
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  25.5% {
+    opacity: 0;
+  }
+  29%,
+  74% {
+    margin-bottom: calc(var(--kit-layer-undo-row) * -1);
+    animation-timing-function: ease-out;
+  }
+  76% {
+    opacity: 0;
+  }
+  79%,
+  100% {
+    margin-bottom: 0;
+    opacity: 1;
+  }
+}
+
+/* With `step-end`: no fade. */
+@keyframes kit-layer-undo-show {
+  0% {
+    opacity: 0;
+  }
+  24% {
+    opacity: 1;
+  }
+  74%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-layer-undo-press-1 {
+  0%,
+  15% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  18.75%,
+  20% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  23.75%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-layer-undo-press-2 {
+  0%,
+  65% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  68.75%,
+  70% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  73.75%,
+  100% {
+    scale: 1;
+  }
+}
+
+/* From the middle of the bin of the second row to the middle of Undo. */
+@keyframes kit-layer-undo-touch {
+  0%,
+  5% {
+    left: calc(100% - var(--kit-spacing-lg) - var(--kit-size-hit-target) / 2);
+    top: calc(var(--kit-layer-undo-title) + var(--kit-layer-undo-row) * 1.5);
+    opacity: 0;
+  }
+  10%,
+  40% {
+    left: calc(100% - var(--kit-spacing-lg) - var(--kit-size-hit-target) / 2);
+    top: calc(var(--kit-layer-undo-title) + var(--kit-layer-undo-row) * 1.5);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  55%,
+  75% {
+    left: calc(100% - 62px);
+    top: calc(100% - 78px);
+    opacity: 1;
+  }
+  80%,
+  100% {
+    left: calc(100% - 62px);
+    top: calc(100% - 78px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-layer-undo-touch-press {
+  0%,
+  15%,
+  65% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  18.75%,
+  20%,
+  68.75%,
+  70% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  23.75%,
+  73.75%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-layer-undo-demo > .kit-layer,
+  .kit-layer-undo-demo [data-demo-press] {
+    animation: none;
+  }
+  .kit-layer-undo-demo > .kit-layer-undo-row {
+    display: none;
+  }
+}
+
+/*
  * "How it works" of the Layer page: a phone opens a bottom sheet, then turns to an isometric view
  * where its planes come apart, each with a title, a description and a "JS" or "Native" tag. From
  * the back: the app, the `Layer`, the `Backdrop` and the content. The `Layer` is the native part:
