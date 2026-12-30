@@ -1864,6 +1864,293 @@
 }
 
 /*
+ * The "Round background" screen: a recording in an app about birds. The picture of the bird fills
+ * the top, under a sheet with the player: the round button, the bars of the recording, the time.
+ *
+ * A `kit-touch` presses play, low on the button so that the icon stays readable. The icon changes
+ * on the release, when `onPress` runs, the bars fill and the time runs, until it presses again.
+ *
+ * The loop lasts 5 seconds. In seconds: the indicator fades in (0.2 to 0.4), presses (0.6) and
+ * releases (0.8), and stays near. The recording, 5 seconds long, plays from 0.8 to 3.4. It presses
+ * (3.2) and releases (3.4) again, fades out (3.6 to 3.8), and the recording goes back to its start
+ * (4.3 to 4.6). A press scales in `motion.press` (0.15, 3% of the loop).
+ */
+.kit-icon-button-bird-picture {
+  overflow: hidden;
+}
+/* The site rounds the images of a page: this one runs past the edges of the view. */
+.kit-icon-button-bird-picture > .kit-picture {
+  border-radius: 0;
+}
+
+/* Over the lower edge of the picture: `radius.lg` on the top corners. */
+.kit-icon-button-bird-sheet {
+  position: relative;
+  margin-top: calc(var(--kit-radius-lg) * -1);
+  padding-top: var(--kit-spacing-xl);
+  border-radius: var(--kit-radius-lg) var(--kit-radius-lg) 0 0;
+  background: var(--kit-color-background);
+}
+
+.kit-icon-button-bird-player {
+  --kit-icon-button-bird-loop: 5s;
+  display: flex;
+  align-items: center;
+  gap: var(--kit-spacing-md);
+  padding: var(--kit-spacing-md);
+  border-radius: var(--kit-radius-lg);
+  background: var(--kit-color-surface);
+}
+
+.kit-icon-button-bird-wave {
+  display: grid;
+  flex: 1;
+}
+
+.kit-icon-button-bird-bars {
+  display: flex;
+  grid-area: 1 / 1;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--kit-size-hit-target);
+}
+.kit-icon-button-bird-bars > span {
+  width: 4px;
+  border-radius: 2px;
+  background: var(--kit-color-border);
+}
+.kit-icon-button-bird-bars[data-played] {
+  clip-path: inset(0 100% 0 0);
+  animation: kit-icon-button-bird-played var(--kit-icon-button-bird-loop)
+    infinite;
+}
+.kit-icon-button-bird-bars[data-played] > span {
+  background: var(--kit-color-primary);
+}
+
+/* The three times share one place, and one shows at a time. */
+.kit-icon-button-bird-time {
+  display: grid;
+  font-variant-numeric: tabular-nums;
+}
+.kit-icon-button-bird-time > span {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.kit-icon-button-bird-time > [data-demo-time='0'] {
+  visibility: visible;
+  animation: kit-icon-button-bird-time-0 var(--kit-icon-button-bird-loop)
+    step-end infinite;
+}
+.kit-icon-button-bird-time > [data-demo-time='1'] {
+  animation: kit-icon-button-bird-time-1 var(--kit-icon-button-bird-loop)
+    step-end infinite;
+}
+.kit-icon-button-bird-time > [data-demo-time='2'] {
+  animation: kit-icon-button-bird-time-2 var(--kit-icon-button-bird-loop)
+    step-end infinite;
+}
+
+.kit-icon-button-bird-player [data-demo-press] {
+  display: inline-grid;
+  place-items: center;
+  animation: kit-icon-button-bird-press var(--kit-icon-button-bird-loop)
+    infinite;
+}
+.kit-icon-button-bird-player [data-demo-state] {
+  grid-area: 1 / 1;
+}
+.kit-icon-button-bird-player [data-demo-state='paused'] {
+  animation: kit-icon-button-bird-paused var(--kit-icon-button-bird-loop)
+    step-end infinite;
+}
+.kit-icon-button-bird-player [data-demo-state='playing'] {
+  visibility: hidden;
+  animation: kit-icon-button-bird-playing var(--kit-icon-button-bird-loop)
+    step-end infinite;
+}
+
+.kit-icon-button-bird-player > .kit-touch {
+  animation: kit-icon-button-bird-touch var(--kit-icon-button-bird-loop)
+    infinite;
+}
+
+@keyframes kit-icon-button-bird-press {
+  0%,
+  12% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  15%,
+  16% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  19%,
+  64% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  67%,
+  68% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  71%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-icon-button-bird-paused {
+  0% {
+    visibility: visible;
+  }
+  16% {
+    visibility: hidden;
+  }
+  68%,
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-icon-button-bird-playing {
+  0% {
+    visibility: hidden;
+  }
+  16% {
+    visibility: visible;
+  }
+  68%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+/* 2.6 of the 5 seconds of the recording: 52%. */
+@keyframes kit-icon-button-bird-played {
+  0%,
+  16% {
+    clip-path: inset(0 100% 0 0);
+    animation-timing-function: linear;
+  }
+  68%,
+  86% {
+    clip-path: inset(0 48% 0 0);
+    animation-timing-function: ease-in-out;
+  }
+  92%,
+  100% {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes kit-icon-button-bird-time-0 {
+  0% {
+    visibility: visible;
+  }
+  36% {
+    visibility: hidden;
+  }
+  89%,
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-icon-button-bird-time-1 {
+  0% {
+    visibility: hidden;
+  }
+  36% {
+    visibility: visible;
+  }
+  56%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-icon-button-bird-time-2 {
+  0% {
+    visibility: hidden;
+  }
+  56% {
+    visibility: visible;
+  }
+  89%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+/* The button starts at the padding of the player: its center is half a `sizes.hitTarget` after. */
+@keyframes kit-icon-button-bird-touch {
+  0%,
+  4% {
+    left: calc(var(--kit-spacing-md) + var(--kit-size-hit-target) / 2 + 8px);
+    top: calc(50% + 14px);
+    opacity: 0;
+    scale: 1;
+  }
+  8%,
+  10% {
+    opacity: 1;
+    scale: 1;
+  }
+  12%,
+  16% {
+    scale: 0.85;
+  }
+  18%,
+  22% {
+    left: calc(var(--kit-spacing-md) + var(--kit-size-hit-target) / 2 + 8px);
+    top: calc(50% + 14px);
+    opacity: 1;
+    scale: 1;
+  }
+  28%,
+  54% {
+    left: calc(var(--kit-spacing-md) + var(--kit-size-hit-target) / 2 + 14px);
+    top: calc(50% + 30px);
+    opacity: 0.6;
+    scale: 1;
+  }
+  60%,
+  62% {
+    left: calc(var(--kit-spacing-md) + var(--kit-size-hit-target) / 2 + 8px);
+    top: calc(50% + 14px);
+    opacity: 1;
+    scale: 1;
+  }
+  64%,
+  68% {
+    scale: 0.85;
+  }
+  70%,
+  72% {
+    opacity: 1;
+    scale: 1;
+  }
+  76%,
+  100% {
+    left: calc(var(--kit-spacing-md) + var(--kit-size-hit-target) / 2 + 8px);
+    top: calc(50% + 14px);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-icon-button-bird-player :is([data-demo-press], [data-demo-state]),
+  .kit-icon-button-bird-bars[data-played],
+  .kit-icon-button-bird-time > [data-demo-time] {
+    animation: none;
+  }
+}
+
+/*
  * The "Disabled state" screen: the end of a chapter, and the bar that changes chapter. On the
  * first chapter, the previous button is disabled. A `kit-touch` presses it twice, and nothing
  * moves. It then presses next, which opens chapter 2 and enables the previous button, and presses
