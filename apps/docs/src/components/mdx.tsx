@@ -8,6 +8,7 @@ import {
 import { FileTree } from '@/components/file-tree';
 import { LayerPlanes } from '@/components/preview/layer-planes';
 import { PhonePreview } from '@/components/preview/phone-preview';
+import { TypedText } from '@/components/preview/typed-text';
 import { TaskGrid } from '@/components/task-grid';
 import { ColorTokens, PaletteGrid } from '@/components/theme/color-tokens';
 import {
@@ -28,6 +29,7 @@ export function getMDXComponents(components?: MDXComponents) {
     TaskGrid,
     PhonePreview,
     LayerPlanes,
+    TypedText,
     PaletteGrid,
     ColorTokens,
     TypographyScale,
