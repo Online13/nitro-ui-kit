@@ -13165,6 +13165,645 @@
   }
 }
 
+/*
+ * The use cases of the RangeSlider page. The finger is the one of `kit-slider-drag`, and what a
+ * value changes on the screen reads the same variables. `kit-range-slider-number` prints a number
+ * from a variable: each page sets it in `counter-reset`.
+ */
+.kit-range-slider-number {
+  font-variant-numeric: tabular-nums;
+}
+.kit-range-slider-number::before {
+  counter-reset: kit-range-slider-number var(--kit-range-slider-number);
+  content: counter(kit-range-slider-number);
+}
+
+/*
+ * Search filters: unusual places to sleep in, above the two filters. The finger drags the high price
+ * from $240 to $120, then the low number of guests from 1 to 3, and brings both back. The texts
+ * follow the finger, and the search runs when it lifts: the stays that do not match (`data-out`, the
+ * filter that removes them) go, and the others close the row.
+ *
+ * The loop lasts 8 seconds, so 1% is 0.08 second. In seconds: the first drag (0.72 to 1.6), its
+ * search (1.72), the second drag (2.64 to 3.44), its search (3.6), then the way back from 4.96.
+ * With reduced motion, nothing is filtered yet.
+ */
+@property --kit-range-slider-stays-price {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --kit-range-slider-stays-guests {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --kit-range-slider-stays-price-hold {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --kit-range-slider-stays-guests-hold {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --kit-range-slider-stays-price-search {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --kit-range-slider-stays-guests-search {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.kit-range-slider-stays {
+  --kit-range-slider-stays-loop: 8s;
+  --kit-range-slider-stays-price: 0.8;
+  animation:
+    kit-range-slider-stays-price var(--kit-range-slider-stays-loop) infinite,
+    kit-range-slider-stays-guests var(--kit-range-slider-stays-loop) infinite,
+    kit-range-slider-stays-price-hold var(--kit-range-slider-stays-loop)
+      infinite,
+    kit-range-slider-stays-guests-hold var(--kit-range-slider-stays-loop)
+      infinite,
+    kit-range-slider-stays-price-search var(--kit-range-slider-stays-loop)
+      infinite,
+    kit-range-slider-stays-guests-search var(--kit-range-slider-stays-loop)
+      infinite;
+}
+
+.kit-range-slider-stays [data-demo-drag='price'] {
+  --kit-slider-finger: var(--kit-range-slider-stays-price);
+  --kit-slider-hold: var(--kit-range-slider-stays-price-hold);
+}
+.kit-range-slider-stays [data-demo-drag='price'] .kit-range-slider {
+  --kit-range-slider-low: calc(50 / 300);
+  --kit-range-slider-high: var(--kit-range-slider-stays-price);
+}
+/* From 1 to 8 guests, a step of 1: 7 intervals. */
+.kit-range-slider-stays [data-demo-drag='guests'] {
+  --kit-slider-intervals: 7;
+  --kit-slider-finger: calc(var(--kit-range-slider-stays-guests) / 7);
+  --kit-slider-hold: var(--kit-range-slider-stays-guests-hold);
+  --kit-range-slider-stays-guests-low: var(--kit-slider-value);
+}
+.kit-range-slider-stays [data-demo-drag='guests'] .kit-range-slider {
+  --kit-range-slider-low: var(--kit-range-slider-stays-guests-low);
+  --kit-range-slider-high: calc(5 / 7);
+}
+
+.kit-range-slider-stays [data-number='price'] {
+  --kit-range-slider-number: calc(
+    round(var(--kit-range-slider-stays-price) * 30, 1) * 10
+  );
+}
+.kit-range-slider-stays [data-number='guests'] {
+  --kit-range-slider-number: calc(
+    1 + round(var(--kit-range-slider-stays-guests), 1)
+  );
+}
+.kit-range-slider-stays [data-number='stays'] {
+  --kit-range-slider-number: calc(
+    6 - 2 * round(var(--kit-range-slider-stays-price-search), 1) -
+      round(var(--kit-range-slider-stays-guests-search), 1)
+  );
+}
+
+.kit-range-slider-stays-title {
+  display: block;
+  padding: var(--kit-spacing-md) var(--kit-spacing-screen);
+}
+
+/* The stays run past the screen edge. */
+.kit-range-slider-stays-list {
+  display: flex;
+  padding-left: var(--kit-spacing-screen);
+}
+
+/* `--kit-range-slider-in`: 1 in the list, 0 out of it, when it takes no place. */
+.kit-range-slider-stay {
+  --kit-range-slider-in: 1;
+  flex: none;
+  width: calc(var(--kit-range-slider-in) * (140px + var(--kit-spacing-md)));
+  opacity: var(--kit-range-slider-in);
+}
+.kit-range-slider-stay[data-out='price'] {
+  --kit-range-slider-in: calc(1 - var(--kit-range-slider-stays-price-search));
+}
+.kit-range-slider-stay[data-out='guests'] {
+  --kit-range-slider-in: calc(1 - var(--kit-range-slider-stays-guests-search));
+}
+.kit-range-slider-stay > div {
+  display: flex;
+  flex-direction: column;
+  width: 140px;
+  scale: calc(0.8 + 0.2 * var(--kit-range-slider-in));
+  transform-origin: 0 50%;
+}
+.kit-range-slider-stay .kit-picture {
+  height: 88px;
+  margin-bottom: var(--kit-spacing-xs);
+  border-radius: var(--kit-radius-sm);
+}
+
+@keyframes kit-range-slider-stays-price {
+  0%,
+  9% {
+    --kit-range-slider-stays-price: 0.8;
+    animation-timing-function: ease-in-out;
+  }
+  20%,
+  79% {
+    --kit-range-slider-stays-price: 0.4;
+    animation-timing-function: ease-in-out;
+  }
+  90%,
+  100% {
+    --kit-range-slider-stays-price: 0.8;
+  }
+}
+
+@keyframes kit-range-slider-stays-guests {
+  0%,
+  33% {
+    --kit-range-slider-stays-guests: 0;
+    animation-timing-function: ease-in-out;
+  }
+  43%,
+  62% {
+    --kit-range-slider-stays-guests: 2;
+    animation-timing-function: ease-in-out;
+  }
+  72%,
+  100% {
+    --kit-range-slider-stays-guests: 0;
+  }
+}
+
+@keyframes kit-range-slider-stays-price-hold {
+  0%,
+  2% {
+    --kit-range-slider-stays-price-hold: 0;
+    animation-timing-function: ease-out;
+  }
+  6% {
+    --kit-range-slider-stays-price-hold: 0.5;
+    animation-timing-function: ease-out;
+  }
+  8%,
+  20.5% {
+    --kit-range-slider-stays-price-hold: 1;
+    animation-timing-function: ease-out;
+  }
+  22.5% {
+    --kit-range-slider-stays-price-hold: 0.5;
+    animation-timing-function: ease-out;
+  }
+  25%,
+  72% {
+    --kit-range-slider-stays-price-hold: 0;
+    animation-timing-function: ease-out;
+  }
+  76% {
+    --kit-range-slider-stays-price-hold: 0.5;
+    animation-timing-function: ease-out;
+  }
+  78%,
+  90.5% {
+    --kit-range-slider-stays-price-hold: 1;
+    animation-timing-function: ease-out;
+  }
+  92.5% {
+    --kit-range-slider-stays-price-hold: 0.5;
+    animation-timing-function: ease-out;
+  }
+  95%,
+  100% {
+    --kit-range-slider-stays-price-hold: 0;
+  }
+}
+
+@keyframes kit-range-slider-stays-guests-hold {
+  0%,
+  26% {
+    --kit-range-slider-stays-guests-hold: 0;
+    animation-timing-function: ease-out;
+  }
+  30% {
+    --kit-range-slider-stays-guests-hold: 0.5;
+    animation-timing-function: ease-out;
+  }
+  32%,
+  44% {
+    --kit-range-slider-stays-guests-hold: 1;
+    animation-timing-function: ease-out;
+  }
+  46% {
+    --kit-range-slider-stays-guests-hold: 0.5;
+    animation-timing-function: ease-out;
+  }
+  48.5%,
+  55% {
+    --kit-range-slider-stays-guests-hold: 0;
+    animation-timing-function: ease-out;
+  }
+  59% {
+    --kit-range-slider-stays-guests-hold: 0.5;
+    animation-timing-function: ease-out;
+  }
+  61%,
+  72.5% {
+    --kit-range-slider-stays-guests-hold: 1;
+    animation-timing-function: ease-out;
+  }
+  74.5% {
+    --kit-range-slider-stays-guests-hold: 0.5;
+    animation-timing-function: ease-out;
+  }
+  77%,
+  100% {
+    --kit-range-slider-stays-guests-hold: 0;
+  }
+}
+
+@keyframes kit-range-slider-stays-price-search {
+  0%,
+  21.5% {
+    --kit-range-slider-stays-price-search: 0;
+    animation-timing-function: ease-in-out;
+  }
+  26%,
+  91.5% {
+    --kit-range-slider-stays-price-search: 1;
+    animation-timing-function: ease-in-out;
+  }
+  96%,
+  100% {
+    --kit-range-slider-stays-price-search: 0;
+  }
+}
+
+@keyframes kit-range-slider-stays-guests-search {
+  0%,
+  45% {
+    --kit-range-slider-stays-guests-search: 0;
+    animation-timing-function: ease-in-out;
+  }
+  49.5%,
+  73.5% {
+    --kit-range-slider-stays-guests-search: 1;
+    animation-timing-function: ease-in-out;
+  }
+  78%,
+  100% {
+    --kit-range-slider-stays-guests-search: 0;
+  }
+}
+
+/*
+ * Sizes of a list: second-hand T-shirts on a rail, one of each. The finger drags the high size from L
+ * to XL, then the low one from S to L, and two presses on the slider bring them back: the nearest
+ * thumb slides under the finger. There is no search here: at each step, the T-shirts that do not fit
+ * leave the rail, and the others slide along it and sway.
+ *
+ * `low`, `high` and `finger` are places from 0 (XS) to 4 (XL). `s`, `m` and `xl` are 1 when the
+ * T-shirts of that size are off the rail. The loop lasts 7 seconds, so 1% is 0.07 second. In
+ * seconds: the two drags (0.63 to 1.12, 2.1 to 3), the two presses (4.7 and 5.6). With reduced
+ * motion, the sizes stay from S to L.
+ */
+@property --kit-range-slider-rack-low {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --kit-range-slider-rack-high {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --kit-range-slider-rack-finger {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --kit-range-slider-rack-hold {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --kit-range-slider-rack-s {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --kit-range-slider-rack-m {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --kit-range-slider-rack-xl {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.kit-range-slider-rack {
+  --kit-range-slider-rack-loop: 7s;
+  --kit-range-slider-rack-low: 1;
+  --kit-range-slider-rack-high: 3;
+  --kit-range-slider-rack-xl: 1;
+  animation:
+    kit-range-slider-rack-low var(--kit-range-slider-rack-loop) infinite,
+    kit-range-slider-rack-high var(--kit-range-slider-rack-loop) infinite,
+    kit-range-slider-rack-finger var(--kit-range-slider-rack-loop) infinite,
+    kit-range-slider-rack-hold var(--kit-range-slider-rack-loop) infinite,
+    kit-range-slider-rack-s var(--kit-range-slider-rack-loop) infinite,
+    kit-range-slider-rack-m var(--kit-range-slider-rack-loop) infinite,
+    kit-range-slider-rack-xl var(--kit-range-slider-rack-loop) infinite;
+}
+
+/* The same slide from step to step as `kit-slider-drag[data-stepped]`, for each thumb. */
+.kit-range-slider-rack [data-demo-drag='sizes'] {
+  --kit-slider-finger: calc(var(--kit-range-slider-rack-finger) / 4);
+  --kit-slider-hold: var(--kit-range-slider-rack-hold);
+  --kit-range-slider-rack-low-step: calc(
+    round(down, var(--kit-range-slider-rack-low), 1) +
+      clamp(0, (mod(var(--kit-range-slider-rack-low), 1) - 0.3) / 0.4, 1)
+  );
+  --kit-range-slider-rack-high-step: calc(
+    round(down, var(--kit-range-slider-rack-high), 1) +
+      clamp(0, (mod(var(--kit-range-slider-rack-high), 1) - 0.3) / 0.4, 1)
+  );
+}
+.kit-range-slider-rack .kit-range-slider {
+  --kit-range-slider-low: calc(var(--kit-range-slider-rack-low-step) / 4);
+  --kit-range-slider-high: calc(var(--kit-range-slider-rack-high-step) / 4);
+}
+
+/* `inRange`: `--i` is the place of the size. */
+.kit-range-slider-rack .kit-slider-steps > span {
+  color: color-mix(
+    in srgb,
+    var(--kit-color-accent)
+      calc(
+        clamp(0, var(--i) - var(--kit-range-slider-rack-low-step) + 1, 1) *
+          clamp(0, var(--kit-range-slider-rack-high-step) - var(--i) + 1, 1) *
+          100%
+      ),
+    var(--kit-color-on-muted)
+  );
+}
+
+/* A clothes rail, as wide as the screen. The hooks go over it. */
+.kit-range-slider-rail {
+  position: relative;
+  display: flex;
+  height: 220px;
+  padding: var(--kit-spacing-lg) 0 0 var(--kit-spacing-sm);
+  background: var(--kit-color-muted);
+}
+.kit-range-slider-rail::before {
+  position: absolute;
+  top: calc(var(--kit-spacing-lg) + 4px);
+  right: 0;
+  left: 0;
+  height: 5px;
+  background: var(--kit-color-on-muted);
+  content: '';
+}
+
+.kit-range-slider-tee {
+  --kit-range-slider-in: 1;
+  position: relative;
+  flex: none;
+  width: calc(var(--kit-range-slider-in) * (124px + var(--kit-spacing-xs)));
+  opacity: var(--kit-range-slider-in);
+}
+.kit-range-slider-tee[data-size='S'] {
+  --kit-range-slider-in: calc(1 - var(--kit-range-slider-rack-s));
+}
+.kit-range-slider-tee[data-size='M'] {
+  --kit-range-slider-in: calc(1 - var(--kit-range-slider-rack-m));
+}
+.kit-range-slider-tee[data-size='XL'] {
+  --kit-range-slider-in: calc(1 - var(--kit-range-slider-rack-xl));
+}
+.kit-range-slider-tee > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--kit-spacing-xs);
+  width: 124px;
+  translate: 0 calc((1 - var(--kit-range-slider-in)) * 24px);
+}
+/* Around the hook. Each change goes from 0 to 1, so the T-shirts sway in the middle of it. */
+.kit-range-slider-tee img {
+  width: 124px;
+  margin: 0;
+  border-radius: 0;
+  rotate: calc(
+    (
+        var(--kit-range-slider-rack-s) * (1 - var(--kit-range-slider-rack-s)) +
+          var(--kit-range-slider-rack-m) *
+          (1 - var(--kit-range-slider-rack-m)) +
+          var(--kit-range-slider-rack-xl) *
+          (1 - var(--kit-range-slider-rack-xl))
+      ) *
+      24deg
+  );
+  transform-origin: 50% 6px;
+}
+
+@keyframes kit-range-slider-rack-low {
+  0%,
+  30% {
+    --kit-range-slider-rack-low: 1;
+    animation-timing-function: ease-in-out;
+  }
+  43%,
+  67.5% {
+    --kit-range-slider-rack-low: 3;
+    animation-timing-function: ease-out;
+  }
+  69.5%,
+  100% {
+    --kit-range-slider-rack-low: 1;
+  }
+}
+
+@keyframes kit-range-slider-rack-high {
+  0%,
+  9% {
+    --kit-range-slider-rack-high: 3;
+    animation-timing-function: ease-in-out;
+  }
+  16%,
+  80.5% {
+    --kit-range-slider-rack-high: 4;
+    animation-timing-function: ease-out;
+  }
+  82.5%,
+  100% {
+    --kit-range-slider-rack-high: 3;
+  }
+}
+
+@keyframes kit-range-slider-rack-finger {
+  0%,
+  9% {
+    --kit-range-slider-rack-finger: 3;
+    animation-timing-function: ease-in-out;
+  }
+  16%,
+  19% {
+    --kit-range-slider-rack-finger: 4;
+    animation-timing-function: ease-in-out;
+  }
+  27%,
+  30% {
+    --kit-range-slider-rack-finger: 1;
+    animation-timing-function: ease-in-out;
+  }
+  43%,
+  50% {
+    --kit-range-slider-rack-finger: 3;
+    animation-timing-function: step-start;
+  }
+  50.1%,
+  71% {
+    --kit-range-slider-rack-finger: 1;
+    animation-timing-function: ease-in-out;
+  }
+  78%,
+  100% {
+    --kit-range-slider-rack-finger: 3;
+  }
+}
+
+@keyframes kit-range-slider-rack-hold {
+  0%,
+  3% {
+    --kit-range-slider-rack-hold: 0;
+    animation-timing-function: ease-out;
+  }
+  6% {
+    --kit-range-slider-rack-hold: 0.5;
+    animation-timing-function: ease-out;
+  }
+  8%,
+  17% {
+    --kit-range-slider-rack-hold: 1;
+    animation-timing-function: ease-out;
+  }
+  19%,
+  26.5% {
+    --kit-range-slider-rack-hold: 0.5;
+    animation-timing-function: ease-out;
+  }
+  28.5%,
+  44.5% {
+    --kit-range-slider-rack-hold: 1;
+    animation-timing-function: ease-out;
+  }
+  46.5% {
+    --kit-range-slider-rack-hold: 0.5;
+    animation-timing-function: ease-out;
+  }
+  49.5%,
+  61% {
+    --kit-range-slider-rack-hold: 0;
+    animation-timing-function: ease-out;
+  }
+  64%,
+  65% {
+    --kit-range-slider-rack-hold: 0.5;
+    animation-timing-function: ease-out;
+  }
+  66.5%,
+  68% {
+    --kit-range-slider-rack-hold: 1;
+    animation-timing-function: ease-out;
+  }
+  70%,
+  77.5% {
+    --kit-range-slider-rack-hold: 0.5;
+    animation-timing-function: ease-out;
+  }
+  79%,
+  81% {
+    --kit-range-slider-rack-hold: 1;
+    animation-timing-function: ease-out;
+  }
+  83% {
+    --kit-range-slider-rack-hold: 0.5;
+    animation-timing-function: ease-out;
+  }
+  86%,
+  100% {
+    --kit-range-slider-rack-hold: 0;
+  }
+}
+
+@keyframes kit-range-slider-rack-s {
+  0%,
+  34% {
+    --kit-range-slider-rack-s: 0;
+    animation-timing-function: ease-in-out;
+  }
+  39%,
+  68% {
+    --kit-range-slider-rack-s: 1;
+    animation-timing-function: ease-in-out;
+  }
+  74%,
+  100% {
+    --kit-range-slider-rack-s: 0;
+  }
+}
+
+@keyframes kit-range-slider-rack-m {
+  0%,
+  38.5% {
+    --kit-range-slider-rack-m: 0;
+    animation-timing-function: ease-in-out;
+  }
+  43.5%,
+  68% {
+    --kit-range-slider-rack-m: 1;
+    animation-timing-function: ease-in-out;
+  }
+  74%,
+  100% {
+    --kit-range-slider-rack-m: 0;
+  }
+}
+
+@keyframes kit-range-slider-rack-xl {
+  0%,
+  12% {
+    --kit-range-slider-rack-xl: 1;
+    animation-timing-function: ease-in-out;
+  }
+  17%,
+  81% {
+    --kit-range-slider-rack-xl: 0;
+    animation-timing-function: ease-in-out;
+  }
+  86%,
+  100% {
+    --kit-range-slider-rack-xl: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.kit-range-slider-stays, .kit-range-slider-rack) {
+    animation: none;
+  }
+}
+
 /* ---------- Textarea ---------- */
 
 /*
