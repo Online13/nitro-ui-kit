@@ -289,44 +289,93 @@ What has a window of its own is above the layers: a system dialog, or a modal sc
 Show the details of a book without leaving the list. The panel slides in, and slides back before the layer goes, with `useLayerExit()`.
 
 <PhonePreview view="bottom">
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">The Jungle Book</span>
+  <div className="kit-layer-sheet-demo">
+    <div className="kit-row kit-layer-sheet-header" data-justify="between">
+      <span className="kit-type-heading">Adventure</span>
       <span className="kit-type-secondary" data-text-color="secondary">
-        Rudyard Kipling
+        128 books
       </span>
     </div>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/treasure-island.jpg" alt="" />
+    <div className="kit-item">
+      <div className="kit-item-media" data-variant="image">
+        <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
+      </div>
+      <div className="kit-item-content">
+        <span className="kit-type-body-strong">The Jungle Book</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Rudyard Kipling
+        </span>
+      </div>
     </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">Treasure Island</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Robert Louis Stevenson
-      </span>
+    <div className="kit-item" data-demo-press="1">
+      <div className="kit-item-media" data-variant="image">
+        <img className="kit-picture" src="/covers/treasure-island.jpg" alt="" />
+      </div>
+      <div className="kit-item-content">
+        <span className="kit-type-body-strong">Treasure Island</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Robert Louis Stevenson
+        </span>
+      </div>
     </div>
-  </div>
-  <div className="kit-fill" />
-  <div className="kit-layer" data-align="end">
-    <div className="kit-layer-backdrop" />
-    <div className="kit-layer-sheet">
-      <span className="kit-type-heading">Treasure Island</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Robert Louis Stevenson, 1883
-      </span>
-      <span className="kit-type-body">
-        Jim Hawkins finds a map in the chest of an old sailor, and goes to sea
-        to look for the treasure.
-      </span>
-      <span className="kit-button">
-        <span>Start reading</span>
-      </span>
+    <div className="kit-item">
+      <div className="kit-item-media" data-variant="image">
+        <img
+          className="kit-picture"
+          src="/covers/huckleberry-finn.jpg"
+          alt=""
+        />
+      </div>
+      <div className="kit-item-content">
+        <span className="kit-type-body-strong">
+          Adventures of Huckleberry Finn
+        </span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Mark Twain
+        </span>
+      </div>
     </div>
+    <div className="kit-item">
+      <div className="kit-item-media" data-variant="image">
+        <img className="kit-picture" src="/covers/wizard-of-oz.jpg" alt="" />
+      </div>
+      <div className="kit-item-content">
+        <span className="kit-type-body-strong">The Wonderful Wizard of Oz</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          L. Frank Baum
+        </span>
+      </div>
+    </div>
+    <div className="kit-item">
+      <div className="kit-item-media" data-variant="image">
+        <img className="kit-picture" src="/covers/tom-sawyer.jpg" alt="" />
+      </div>
+      <div className="kit-item-content">
+        <span className="kit-type-body-strong">
+          The Adventures of Tom Sawyer
+        </span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Mark Twain
+        </span>
+      </div>
+    </div>
+    <div className="kit-layer" data-align="end">
+      <div className="kit-layer-backdrop" />
+      <div className="kit-layer-sheet">
+        <span className="kit-type-heading">Treasure Island</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Robert Louis Stevenson, 1883
+        </span>
+        <span className="kit-type-body">
+          Jim Hawkins finds a map in the chest of an old sailor, and goes to sea
+          to look for the treasure.
+        </span>
+        <span className="kit-button">
+          <span>Start reading</span>
+        </span>
+      </div>
+    </div>
+    <span className="kit-touch" aria-hidden="true" />
   </div>
 </PhonePreview>
 
