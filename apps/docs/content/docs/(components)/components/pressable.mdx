@@ -97,78 +97,110 @@ Wrap a whole card in a `Pressable` to open what it shows. The card and everythin
 
 <PhonePreview>
   <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Reading now</span>
+    <span className="kit-icon-button">
+      <span className="kit-icon" data-color="onMuted">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+    <div className="kit-stack kit-pressable-books-title" data-align="center">
+      <span className="kit-type-body-strong">Adventure</span>
+      <span className="kit-type-caption" data-text-color="secondary">
+        128 books
+      </span>
+    </div>
+    <span className="kit-icon-button">
+      <span className="kit-icon" data-color="onMuted">
+        <svg viewBox="0 0 24 24">
+          <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+        </svg>
+      </span>
+    </span>
   </div>
-  <div className="kit-body" data-gap="xl">
-    <div
-      className="kit-pressable kit-surface kit-row"
-      data-padding="lg"
-      data-gap="lg"
-    >
+  <div className="kit-pressable-books">
+    <div className="kit-pressable kit-surface kit-pressable-book">
       <img
-        className="kit-pressable-cover"
-        data-size="small"
-        src="/covers/treasure-island.jpg"
+        className="kit-pressable-book-picture"
+        src="/covers/hound-of-the-baskervilles.jpg"
         alt=""
       />
-      <div className="kit-stack kit-grow" data-gap="xxs">
-        <span className="kit-type-body-strong">Treasure Island</span>
-        <span className="kit-type-secondary" data-text-color="secondary">
-          Robert Louis Stevenson
+      <div className="kit-stack kit-pressable-book-text" data-gap="xxs">
+        <span className="kit-type-body-strong">
+          The Hound of the Baskervilles
         </span>
-        <span className="kit-type-caption" data-text-color="secondary">
-          Chapter 12 of 34
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Arthur Conan Doyle
         </span>
       </div>
     </div>
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-heading">Up next</span>
-      <div className="kit-item-group">
-        <div className="kit-item">
-          <div className="kit-item-media" data-variant="image">
-            <img
-              className="kit-pressable-cover"
-              data-size="fill"
-              src="/covers/anne-of-green-gables.jpg"
-              alt=""
-            />
-          </div>
-          <div className="kit-item-content">
-            <span className="kit-type-body-strong">Anne of Green Gables</span>
-            <span className="kit-type-secondary" data-text-color="secondary">
-              L. M. Montgomery
-            </span>
-          </div>
+    <div className="kit-touch-area kit-pressable-book-demo">
+      <div className="kit-pressable kit-surface kit-pressable-book">
+        <img
+          className="kit-pressable-book-picture"
+          src="/covers/treasure-island.jpg"
+          alt=""
+        />
+        <div className="kit-stack kit-pressable-book-text" data-gap="xxs">
+          <span className="kit-type-body-strong">Treasure Island</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Robert Louis Stevenson
+          </span>
         </div>
       </div>
+      <span className="kit-touch" aria-hidden />
     </div>
+    <div className="kit-pressable kit-surface kit-pressable-book">
+      <img
+        className="kit-pressable-book-picture"
+        src="/covers/wizard-of-oz.jpg"
+        alt=""
+      />
+      <div className="kit-stack kit-pressable-book-text" data-gap="xxs">
+        <span className="kit-type-body-strong">The Wonderful Wizard of Oz</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          L. Frank Baum
+        </span>
+      </div>
+    </div>
+  </div>
+  <div className="kit-pressable-books-dots">
+    <span />
+    <span data-selected />
+    <span />
+    <span />
   </div>
 </PhonePreview>
 
 ```tsx
-function ContinueCard({ onOpen }: { onOpen: () => void }) {
+interface BookCardProps {
+  book: Book;
+  onOpen: () => void;
+}
+
+function BookCard({ book, onOpen }: BookCardProps) {
   const theme = useTheme();
   return (
     <Pressable
       onPress={onOpen}
-      layout={{
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: spacing.lg,
-        padding: spacing.lg,
-      }}
-      style={{ background: theme.surface, cornerRadius: radius.md }}
+      layout={{ width: 304, gap: spacing.md, padding: spacing.sm }}
+      style={{ background: theme.surface, cornerRadius: radius.lg }}
     >
       <Image
-        image={covers.middlemarch}
+        image={book.picture}
         resizeMode="cover"
-        layout={{ width: 56, height: 56 }}
+        layout={{ height: 200 }}
         style={{ cornerRadius: radius.sm }}
       />
-      <View layout={{ flex: 1, gap: spacing.xxs }}>
-        <Text variant="strong">Treasure Island</Text>
-        <Text variant="secondary">Robert Louis Stevenson</Text>
-        <Text variant="caption">Chapter 12 of 34</Text>
+      <View
+        layout={{
+          gap: spacing.xxs,
+          paddingHorizontal: spacing.sm,
+          paddingBottom: spacing.sm,
+        }}
+      >
+        <Text variant="strong">{book.title}</Text>
+        <Text variant="secondary">{book.author}</Text>
       </View>
     </Pressable>
   );
@@ -199,76 +231,99 @@ A row as wide as the screen looks wrong when it shrinks. `pressScale={1}` turns 
 
 <PhonePreview>
   <div className="kit-app-bar">
+    <span className="kit-app-bar-title kit-type-title">Messages</span>
     <span className="kit-icon-button">
-      <span className="kit-icon">
+      <span className="kit-icon" data-color="onMuted">
         <svg viewBox="0 0 24 24">
-          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+          <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
         </svg>
       </span>
     </span>
-    <span className="kit-app-bar-title kit-type-heading">Contents</span>
   </div>
-  <div>
+  <div className="kit-pressable-chats">
     <div className="kit-pressable kit-pressable-row" data-scale="none">
-      <div className="kit-stack kit-grow" data-gap="xxs">
-        <span className="kit-type-caption" data-text-color="secondary">
-          Book 1
-        </span>
-        <span className="kit-type-body-strong">Miss Brooke</span>
-      </div>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        p. 3
+      <span className="kit-avatar">
+        <img className="kit-picture" src="/avatars/maya.svg" alt="" />
       </span>
-    </div>
-    <div
-      className="kit-pressable kit-pressable-row"
-      data-scale="none"
-      data-pressed
-    >
       <div className="kit-stack kit-grow" data-gap="xxs">
-        <span className="kit-type-caption" data-text-color="secondary">
-          Book 2
+        <span className="kit-type-body-strong">Maya Lopez</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Are we still on for lunch?
         </span>
-        <span className="kit-type-body-strong">Old and Young</span>
       </div>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        p. 97
+      <span className="kit-type-caption" data-text-color="secondary">
+        9:32
       </span>
     </div>
     <div className="kit-pressable kit-pressable-row" data-scale="none">
+      <span className="kit-avatar">
+        <img className="kit-picture" src="/avatars/tom.svg" alt="" />
+      </span>
       <div className="kit-stack kit-grow" data-gap="xxs">
-        <span className="kit-type-caption" data-text-color="secondary">
-          Book 3
+        <span className="kit-type-body-strong">Tom Becker</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          I sent you the photos
         </span>
-        <span className="kit-type-body-strong">Waiting for Death</span>
       </div>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        p. 189
+      <span className="kit-type-caption" data-text-color="secondary">
+        9:15
+      </span>
+    </div>
+    <div className="kit-touch-area kit-pressable-chat-demo">
+      <div className="kit-pressable kit-pressable-row" data-scale="none">
+        <span className="kit-avatar">
+          <img className="kit-picture" src="/avatars/nora.svg" alt="" />
+        </span>
+        <div className="kit-stack kit-grow" data-gap="xxs">
+          <span className="kit-type-body-strong">Nora Lindqvist</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            See you at the station
+          </span>
+        </div>
+        <span className="kit-type-caption" data-text-color="secondary">
+          8:47
+        </span>
+      </div>
+      <span className="kit-touch" aria-hidden />
+    </div>
+    <div className="kit-pressable kit-pressable-row" data-scale="none">
+      <span className="kit-avatar">
+        <img className="kit-picture" src="/avatars/sam.svg" alt="" />
+      </span>
+      <div className="kit-stack kit-grow" data-gap="xxs">
+        <span className="kit-type-body-strong">Sam Okafor</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Thanks, that helped a lot
+        </span>
+      </div>
+      <span className="kit-type-caption" data-text-color="secondary">
+        Mon
       </span>
     </div>
     <div className="kit-pressable kit-pressable-row" data-scale="none">
+      <span className="kit-avatar">
+        <img className="kit-picture" src="/avatars/liam.svg" alt="" />
+      </span>
       <div className="kit-stack kit-grow" data-gap="xxs">
-        <span className="kit-type-caption" data-text-color="secondary">
-          Book 4
+        <span className="kit-type-body-strong">Liam Chen</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          The tickets are booked
         </span>
-        <span className="kit-type-body-strong">Three Love Problems</span>
       </div>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        p. 285
+      <span className="kit-type-caption" data-text-color="secondary">
+        Sun
       </span>
     </div>
   </div>
 </PhonePreview>
 
 ```tsx
-interface ChapterRowProps {
-  label: string;
-  title: string;
-  page: number;
+interface ChatRowProps {
+  chat: Chat;
   onOpen: () => void;
 }
 
-function ChapterRow({ label, title, page, onOpen }: ChapterRowProps) {
+function ChatRow({ chat, onOpen }: ChatRowProps) {
   const theme = useTheme();
   const [pressed, setPressed] = useState(false);
   return (
@@ -285,11 +340,12 @@ function ChapterRow({ label, title, page, onOpen }: ChapterRowProps) {
       }}
       style={{ background: pressed ? theme.muted : undefined }}
     >
+      <Avatar source={chat.portrait} />
       <View layout={{ flex: 1, gap: spacing.xxs }}>
-        <Text variant="caption">{label}</Text>
-        <Text variant="strong">{title}</Text>
+        <Text variant="strong">{chat.name}</Text>
+        <Text variant="secondary">{chat.lastMessage}</Text>
       </View>
-      <Text variant="secondary">{`p. ${page}`}</Text>
+      <Text variant="caption">{chat.time}</Text>
     </Pressable>
   );
 }
@@ -318,95 +374,88 @@ function ChapterRow({ label, title, page, onOpen }: ChapterRowProps) {
 <PhonePreview>
   <div className="kit-app-bar">
     <span className="kit-icon-button">
-      <span className="kit-icon">
+      <span className="kit-icon" data-color="onMuted">
         <svg viewBox="0 0 24 24">
           <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
         </svg>
       </span>
     </span>
-  </div>
-  <div className="kit-body" data-gap="xl">
-    <div className="kit-stack" data-gap="xs">
-      <span className="kit-type-large-title">Moby-Dick</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Herman Melville, 1851
+    <div className="kit-stack kit-pressable-books-title" data-align="center">
+      <span className="kit-type-body-strong">Choose a ticket</span>
+      <span className="kit-type-caption" data-text-color="secondary">
+        Lakeside Festival, June 12
       </span>
     </div>
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-heading">Formats</span>
-      <div className="kit-row">
-        <div
-          className="kit-pressable kit-surface kit-stack kit-grow"
-          data-padding="lg"
-        >
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z" />
-            </svg>
-          </span>
-          <div className="kit-stack" data-gap="xxs">
-            <span className="kit-type-body-strong">Ebook</span>
-            <span className="kit-type-secondary" data-text-color="secondary">
-              635 pages
-            </span>
-          </div>
-        </div>
-        <div
-          className="kit-pressable kit-surface kit-stack kit-grow"
-          data-padding="lg"
-          data-disabled
-          data-opacity="disabled"
-        >
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z" />
-            </svg>
-          </span>
-          <div className="kit-stack" data-gap="xxs">
-            <span className="kit-type-body-strong">Audiobook</span>
-            <span className="kit-type-secondary" data-text-color="secondary">
-              Not available
-            </span>
-          </div>
-        </div>
+    <span className="kit-icon-button" />
+  </div>
+  <div className="kit-touch-area kit-pressable-tickets">
+    <div
+      className="kit-pressable kit-surface kit-pressable-ticket"
+      data-demo-press="1"
+    >
+      <div className="kit-stack kit-grow" data-gap="xxs">
+        <span className="kit-type-heading">Lawn</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Bring a blanket
+        </span>
       </div>
+      <span className="kit-type-body-strong">$45</span>
     </div>
+    <div
+      className="kit-pressable kit-surface kit-pressable-ticket"
+      data-disabled
+      data-opacity="disabled"
+    >
+      <div className="kit-stack kit-grow" data-gap="xxs">
+        <span className="kit-type-heading">Front stage</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Standing, by the stage
+        </span>
+      </div>
+      <span className="kit-type-body-strong">Sold out</span>
+    </div>
+    <div className="kit-pressable kit-surface kit-pressable-ticket">
+      <div className="kit-stack kit-grow" data-gap="xxs">
+        <span className="kit-type-heading">Balcony</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Numbered seats
+        </span>
+      </div>
+      <span className="kit-type-body-strong">$60</span>
+    </div>
+    <span className="kit-touch" aria-hidden />
   </div>
 </PhonePreview>
 
 ```tsx
-interface FormatCardProps {
-  icon: IconSource;
-  title: string;
-  detail: string;
-  available: boolean;
-  onOpen: () => void;
+interface TicketCardProps {
+  ticket: Ticket;
+  onSelect: () => void;
 }
 
-function FormatCard({
-  icon,
-  title,
-  detail,
-  available,
-  onOpen,
-}: FormatCardProps) {
+function TicketCard({ ticket, onSelect }: TicketCardProps) {
   const theme = useTheme();
   return (
     <Pressable
-      onPress={onOpen}
-      disabled={!available}
-      layout={{ flex: 1, gap: spacing.sm, padding: spacing.lg }}
+      onPress={onSelect}
+      disabled={ticket.soldOut}
+      layout={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: spacing.md,
+        padding: spacing.lg,
+      }}
       style={{
         background: theme.surface,
         cornerRadius: radius.md,
-        opacity: available ? 1 : opacity.disabled,
+        opacity: ticket.soldOut ? opacity.disabled : 1,
       }}
     >
-      <Icon source={icon} />
-      <View layout={{ gap: spacing.xxs }}>
-        <Text variant="strong">{title}</Text>
-        <Text variant="secondary">{detail}</Text>
+      <View layout={{ flex: 1, gap: spacing.xxs }}>
+        <Title>{ticket.name}</Title>
+        <Text variant="secondary">{ticket.detail}</Text>
       </View>
+      <Text variant="strong">{ticket.soldOut ? 'Sold out' : ticket.price}</Text>
     </Pressable>
   );
 }

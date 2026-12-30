@@ -128,35 +128,78 @@ With `onPress`, the field does not edit: it shows `value`, or the placeholder, a
 The field has no label: the placeholder says what to type. It shows while the field is empty.
 
 <PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-icon-button">
-      <span className="kit-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
-        </svg>
+  <div className="kit-touch-area kit-input-loop kit-input-list">
+    <div className="kit-app-bar">
+      <span className="kit-icon-button" data-demo-back>
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+          </svg>
+        </span>
       </span>
-    </span>
-    <span className="kit-app-bar-title kit-type-heading">New list</span>
-  </div>
-  <div className="kit-body" data-gap="lg">
-    <div className="kit-stack" data-gap="sm">
-      <div className="kit-input">
-        <div className="kit-input-field">
-          <span className="kit-type-body" data-placeholder>
-            List name
-          </span>
+      <span className="kit-app-bar-title kit-type-heading">New list</span>
+    </div>
+    <div className="kit-body" data-gap="lg">
+      <div className="kit-input-list-pictures">
+        <div>
+          <img className="kit-picture" src="/decor/armchair.svg" alt="" />
+        </div>
+        <div>
+          <img className="kit-picture" src="/decor/lamp.svg" alt="" />
+        </div>
+        <div>
+          <img className="kit-picture" src="/decor/vase.svg" alt="" />
         </div>
       </div>
+      <div className="kit-stack" data-gap="sm">
+        <div className="kit-input">
+          <div className="kit-input-field">
+            <span className="kit-input-value">
+              <span
+                className="kit-typing"
+                data-beat="focus"
+                style={{
+                  '--from': 21,
+                  '--to': 96,
+                  '--kit-typed':
+                    'clamp(0, (var(--kit-input-beat) - 28) / 2, 14)',
+                }}
+              >
+                <TypedText text="Reading corner" />
+              </span>
+              <span
+                data-placeholder
+                data-beat="text"
+                style={{ '--from': 0, '--to': 29 }}
+              >
+                List name
+              </span>
+              <span
+                data-placeholder
+                data-beat="text"
+                style={{ '--from': 96, '--to': 100 }}
+              >
+                List name
+              </span>
+            </span>
+          </div>
+        </div>
+        <span
+          className="kit-input-hint kit-type-secondary"
+          data-text-color="secondary"
+        >
+          Only you can see your lists.
+        </span>
+      </div>
       <span
-        className="kit-input-hint kit-type-secondary"
-        data-text-color="secondary"
+        className="kit-button"
+        data-beat="enabled"
+        style={{ '--from': 29, '--to': 96 }}
       >
-        Only you can see your lists.
+        <span>Create list</span>
       </span>
     </div>
-    <span className="kit-button" data-disabled>
-      <span>Create list</span>
-    </span>
+    <span className="kit-touch" aria-hidden="true" />
   </div>
 </PhonePreview>
 
@@ -184,44 +227,131 @@ function NewListForm({ onCreate }: { onCreate: (name: string) => void }) {
 Check the text as it changes. While it is not valid, `invalid` gives the field a `destructive` border, and a `FieldError` shows the message under it.
 
 <PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-icon-button">
-      <span className="kit-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
-        </svg>
+  <div className="kit-touch-area kit-input-loop kit-input-goal">
+    <div className="kit-app-bar">
+      <span className="kit-icon-button" data-demo-back>
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+          </svg>
+        </span>
       </span>
-    </span>
-    <span className="kit-app-bar-title kit-type-heading">Reading goal</span>
-  </div>
-  <div className="kit-body" data-gap="lg">
-    <div className="kit-stack" data-gap="xs">
-      <span className="kit-type-title">How many books in 2027?</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Your goal shows on the Today screen.
-      </span>
+      <span className="kit-app-bar-title kit-type-heading">Daily goal</span>
     </div>
-    <div className="kit-field">
-      <div className="kit-input" data-error>
-        <div className="kit-input-field">
-          <span className="kit-type-body">twelve</span>
-        </div>
+    <div className="kit-body" data-gap="lg">
+      <div className="kit-input-goal-glasses">
+        <span>
+          <span />
+        </span>
+        <span>
+          <span />
+        </span>
+        <span>
+          <span />
+        </span>
+        <span>
+          <span />
+        </span>
+        <span>
+          <span />
+        </span>
+        <span>
+          <span />
+        </span>
+        <span>
+          <span />
+        </span>
+        <span>
+          <span />
+        </span>
       </div>
-      <span className="kit-field-error kit-type-caption">
-        Enter a number of books
+      <div className="kit-stack" data-gap="xs">
+        <span className="kit-type-title">How many glasses a day?</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Your goal shows on the Today screen.
+        </span>
+      </div>
+      <div className="kit-field">
+        <div className="kit-input">
+          <div
+            className="kit-input-field"
+            data-beat="error"
+            style={{ '--from': 24, '--to': 53 }}
+          >
+            <span className="kit-input-value">
+              <span
+                className="kit-typing"
+                data-beat="focus"
+                style={{
+                  '--from': 18,
+                  '--to': 55,
+                  '--kit-typed':
+                    'min(clamp(0, (var(--kit-input-beat) - 23) / 2, 5), clamp(0, 53 - var(--kit-input-beat), 5))',
+                }}
+              >
+                <TypedText text="eight" />
+              </span>
+              <span
+                className="kit-typing"
+                data-beat="focus"
+                style={{
+                  '--from': 55,
+                  '--to': 96,
+                  '--kit-typed':
+                    'clamp(0, (var(--kit-input-beat) - 55) / 1, 1)',
+                }}
+              >
+                <TypedText text="8" />
+              </span>
+              <span
+                data-placeholder
+                data-beat="text"
+                style={{ '--from': 0, '--to': 24 }}
+              >
+                Number of glasses
+              </span>
+              <span
+                data-placeholder
+                data-beat="text"
+                style={{ '--from': 53, '--to': 56 }}
+              >
+                Number of glasses
+              </span>
+              <span
+                data-placeholder
+                data-beat="text"
+                style={{ '--from': 96, '--to': 100 }}
+              >
+                Number of glasses
+              </span>
+            </span>
+          </div>
+        </div>
+        <span
+          className="kit-field-error kit-type-caption"
+          data-beat="row"
+          style={{ '--from': 24, '--to': 53 }}
+        >
+          Enter a number of glasses
+        </span>
+      </div>
+      <span
+        className="kit-button"
+        data-beat="enabled"
+        style={{ '--from': 56, '--to': 96 }}
+      >
+        <span>Save goal</span>
       </span>
     </div>
-    <span className="kit-button" data-disabled>
-      <span>Save goal</span>
-    </span>
+    <span className="kit-touch" aria-hidden="true" />
   </div>
 </PhonePreview>
 
 ```tsx
-function GoalForm({ onSave }: { onSave: (books: number) => void }) {
+function GoalForm({ onSave }: { onSave: (glasses: number) => void }) {
   const [goal, setGoal] = useState('');
-  const books = Number(goal);
-  const valid = Number.isInteger(books) && books > 0;
+  const glasses = Number(goal);
+  const valid = Number.isInteger(glasses) && glasses > 0;
   const showError = goal !== '' && !valid;
   return (
     <View layout={{ gap: spacing.lg }}>
@@ -229,12 +359,12 @@ function GoalForm({ onSave }: { onSave: (books: number) => void }) {
         <Input
           value={goal}
           onChangeText={setGoal}
-          placeholder="Number of books"
+          placeholder="Number of glasses"
           invalid={showError}
         />
-        {showError && <FieldError>Enter a number of books</FieldError>}
+        {showError && <FieldError>Enter a number of glasses</FieldError>}
       </Field>
-      <Button onPress={() => onSave(books)} disabled={!valid}>
+      <Button onPress={() => onSave(glasses)} disabled={!valid}>
         <ButtonText>Save goal</ButtonText>
       </Button>
     </View>
@@ -247,49 +377,108 @@ function GoalForm({ onSave }: { onSave: (books: number) => void }) {
 `leading` puts an `Icon` before the text, to show what the field is for. Here, a search icon.
 
 <PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-icon-button">
-      <span className="kit-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
-        </svg>
-      </span>
-    </span>
-    <span className="kit-app-bar-title kit-type-heading">Search</span>
-  </div>
-  <div className="kit-body">
-    <div className="kit-input">
-      <div className="kit-input-field">
+  <div className="kit-touch-area kit-input-loop kit-input-fish">
+    <div className="kit-app-bar">
+      <span className="kit-icon-button" data-demo-back>
         <span className="kit-icon">
           <svg viewBox="0 0 24 24">
-            <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+            <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
           </svg>
         </span>
-        <span className="kit-input-text kit-type-body">twain</span>
+      </span>
+      <span className="kit-app-bar-title kit-type-heading">Species</span>
+    </div>
+    <div className="kit-body">
+      <div className="kit-input">
+        <div className="kit-input-field">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+            </svg>
+          </span>
+          <span className="kit-input-value">
+            <span
+              className="kit-typing"
+              data-beat="focus"
+              style={{
+                '--from': 20,
+                '--to': 94,
+                '--kit-typed': 'clamp(0, (var(--kit-input-beat) - 34) / 4, 4)',
+              }}
+            >
+              <TypedText text="fish" />
+            </span>
+            <span
+              data-placeholder
+              data-beat="text"
+              style={{ '--from': 0, '--to': 36 }}
+            >
+              Fish or coral
+            </span>
+            <span
+              data-placeholder
+              data-beat="text"
+              style={{ '--from': 94, '--to': 100 }}
+            >
+              Fish or coral
+            </span>
+          </span>
+        </div>
       </div>
     </div>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/tom-sawyer.jpg" alt="" />
+    <div data-beat="row" style={{ '--from': 0, '--to': 36 }}>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/fish/blue-tang.svg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Blue tang</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Reef · 25 °C
+          </span>
+        </div>
+      </div>
     </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">Tom Sawyer</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Mark Twain
-      </span>
+    <div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/fish/clownfish.svg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Clownfish</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Reef · 26 °C
+          </span>
+        </div>
+      </div>
     </div>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/huckleberry-finn.jpg" alt="" />
+    <div data-beat="row" style={{ '--from': 0, '--to': 36 }}>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/fish/seahorse.svg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Seahorse</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Seagrass · 23 °C
+          </span>
+        </div>
+      </div>
     </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">Huckleberry Finn</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Mark Twain
-      </span>
+    <div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/fish/pufferfish.svg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Pufferfish</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Lagoon · 27 °C
+          </span>
+        </div>
+      </div>
     </div>
+    <span className="kit-touch" aria-hidden="true" />
   </div>
 </PhonePreview>
 
@@ -300,7 +489,7 @@ function SearchField() {
     <Input
       value={query}
       onChangeText={setQuery}
-      placeholder="Title or author"
+      placeholder="Fish or coral"
       leading={<Icon source={icons.search} />}
     />
   );
@@ -311,33 +500,94 @@ function SearchField() {
 
 `variant="outline"` draws the field on `surface`, with a `border` border, where the `muted` fill would not stand out. Here, two year fields in a filter sheet, each with a `Text` label in `leading`.
 
-<PhonePreview view="bottom">
-  <div className="kit-body" data-safe-area="bottom" data-gap="lg">
-    <span className="kit-type-title">Filters</span>
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-heading">Published</span>
-      <div className="kit-row">
-        <div className="kit-input kit-grow" data-variant="outline">
-          <div className="kit-input-field">
-            <span className="kit-type-secondary" data-text-color="secondary">
-              From
-            </span>
-            <span className="kit-input-text kit-type-body">1950</span>
-          </div>
+<PhonePreview>
+  <div className="kit-touch-area kit-input-loop kit-input-films">
+    <div className="kit-input-films-behind">
+      <span />
+    </div>
+    <div className="kit-body kit-input-films-sheet" data-gap="lg">
+      <div className="kit-row" data-justify="between">
+        <span className="kit-type-title">Filters</span>
+        <span className="kit-type-body" data-text-color="secondary">
+          Reset
+        </span>
+      </div>
+      <div className="kit-stack" data-gap="md">
+        <span className="kit-type-heading">Released</span>
+        <div className="kit-input-films-years">
+          {[
+            10, 14, 12, 18, 22, 26, 24, 30, 34, 30, 38, 44, 48, 42, 52, 58, 54,
+            62, 66, 60, 72, 64, 58, 68, 60, 54, 62, 50, 46, 40,
+          ].map((height, index) => (
+            <span
+              key={index}
+              data-years={
+                index < 5 || index > 20 ? 'out' : index < 12 ? 'before' : 'in'
+              }
+              style={{ height: `${height}px` }}
+            />
+          ))}
         </div>
-        <div className="kit-input kit-grow" data-variant="outline">
-          <div className="kit-input-field">
-            <span className="kit-type-secondary" data-text-color="secondary">
-              To
-            </span>
-            <span className="kit-input-text kit-type-body">1980</span>
+        <div className="kit-row">
+          <div className="kit-input kit-grow" data-variant="outline">
+            <div className="kit-input-field">
+              <span className="kit-type-secondary" data-text-color="secondary">
+                From
+              </span>
+              <span className="kit-input-value">
+                <span>19</span>
+                <span
+                  className="kit-typing"
+                  data-beat="focus"
+                  style={{
+                    '--from': 22,
+                    '--to': 34,
+                    '--kit-typed':
+                      'min(clamp(0, (35 - var(--kit-input-beat)) / 4, 2) + clamp(0, var(--kit-input-beat) - 95, 2), 2)',
+                  }}
+                >
+                  <TypedText text="50" />
+                </span>
+                <span
+                  className="kit-typing"
+                  data-beat="focus"
+                  style={{
+                    '--from': 34,
+                    '--to': 96,
+                    '--kit-typed':
+                      'min(clamp(0, (var(--kit-input-beat) - 38) / 5, 2), clamp(0, 96 - var(--kit-input-beat), 2))',
+                  }}
+                >
+                  <TypedText text="65" />
+                </span>
+              </span>
+            </div>
+          </div>
+          <div className="kit-input kit-grow" data-variant="outline">
+            <div className="kit-input-field">
+              <span className="kit-type-secondary" data-text-color="secondary">
+                To
+              </span>
+              <span className="kit-input-text kit-type-body">1980</span>
+            </div>
           </div>
         </div>
       </div>
+      <span className="kit-button" data-size="large">
+        <span className="kit-input-swap">
+          <span data-beat="show" style={{ '--from': 0, '--to': 46 }}>
+            Show 212 films
+          </span>
+          <span data-beat="show" style={{ '--from': 46, '--to': 96 }}>
+            Show 128 films
+          </span>
+          <span data-beat="show" style={{ '--from': 96, '--to': 100 }}>
+            Show 212 films
+          </span>
+        </span>
+      </span>
     </div>
-    <span className="kit-button" data-size="large">
-      <span>Show results</span>
-    </span>
+    <span className="kit-touch" aria-hidden="true" />
   </div>
 </PhonePreview>
 
@@ -375,54 +625,163 @@ function YearRange() {
 With `onPress`, the field only opens something else, for example the search screen, where the user types. It has the press feedback of `Pressable`, and does not open the keyboard.
 
 <PhonePreview>
-  <div className="kit-body" data-gap="lg">
-    <span className="kit-type-large-title">Discover</span>
-    <div className="kit-input">
-      <div className="kit-input-field" data-pressable>
-        <span className="kit-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
-          </svg>
-        </span>
-        <span
-          className="kit-input-text kit-type-body"
-          data-text-color="secondary"
-        >
-          Title or author
-        </span>
+  <div className="kit-touch-area kit-input-loop kit-input-screens kit-input-trip">
+    <div className="kit-input-screen" data-screen="home">
+      <div className="kit-body" data-gap="lg">
+        <span className="kit-type-large-title">Discover</span>
+        <div className="kit-input">
+          <div className="kit-input-field" data-pressable data-demo-press>
+            <span className="kit-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+              </svg>
+            </span>
+            <span className="kit-input-swap kit-input-text kit-type-body">
+              <span
+                data-text-color="secondary"
+                data-beat="show"
+                style={{ '--from': 0, '--to': 48 }}
+              >
+                City or country
+              </span>
+              <span data-beat="show" style={{ '--from': 48, '--to': 97 }}>
+                Kyoto
+              </span>
+              <span
+                data-text-color="secondary"
+                data-beat="show"
+                style={{ '--from': 97, '--to': 100 }}
+              >
+                City or country
+              </span>
+            </span>
+          </div>
+        </div>
+        <div className="kit-stack" data-gap="sm">
+          <span className="kit-type-heading">Weekend trips</span>
+          <div className="kit-input-trip-cards">
+            <div className="kit-input-trip-card">
+              <img className="kit-picture" src="/cities/lisbon.svg" alt="" />
+              <div>
+                <span className="kit-type-body-strong">Lisbon</span>
+                <span className="kit-type-secondary">3 nights</span>
+              </div>
+            </div>
+            <div className="kit-input-trip-card">
+              <img className="kit-picture" src="/cities/marrakesh.svg" alt="" />
+              <div>
+                <span className="kit-type-body-strong">Marrakesh</span>
+                <span className="kit-type-secondary">4 nights</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <div className="kit-stack" data-gap="xs">
-      <span className="kit-type-heading">New this week</span>
-      <div className="kit-item-group">
+    <div className="kit-input-screen" data-screen="search">
+      <div className="kit-app-bar">
+        <span className="kit-icon-button" data-demo-back>
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+            </svg>
+          </span>
+        </span>
+        <span className="kit-app-bar-title kit-type-heading">Where to?</span>
+      </div>
+      <div className="kit-body">
+        <div className="kit-input">
+          <div className="kit-input-field">
+            <span className="kit-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+              </svg>
+            </span>
+            <span className="kit-input-value">
+              <span
+                className="kit-typing"
+                data-beat="focus"
+                style={{
+                  '--from': 14,
+                  '--to': 48,
+                  '--kit-typed':
+                    'clamp(0, (var(--kit-input-beat) - 27) / 4, 2)',
+                }}
+              >
+                <TypedText text="ky" />
+              </span>
+              <span
+                data-placeholder
+                data-beat="text"
+                style={{ '--from': 0, '--to': 29 }}
+              >
+                City or country
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div data-beat="row" style={{ '--from': 0, '--to': 33 }}>
         <div className="kit-item">
           <div className="kit-item-media" data-variant="image">
-            <img
-              className="kit-picture"
-              src="/covers/wizard-of-oz.jpg"
-              alt=""
-            />
+            <img className="kit-picture" src="/cities/lisbon.svg" alt="" />
           </div>
           <div className="kit-item-content">
-            <span className="kit-type-body-strong">The Wizard of Oz</span>
+            <span className="kit-type-body-strong">Lisbon</span>
             <span className="kit-type-secondary" data-text-color="secondary">
-              L. Frank Baum
+              Portugal
+            </span>
+          </div>
+        </div>
+      </div>
+      <div
+        className="kit-item"
+        data-beat="press"
+        style={{ '--from': 45, '--to': 49 }}
+      >
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/cities/kyoto.svg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Kyoto</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Japan
+          </span>
+        </div>
+      </div>
+      <div data-beat="row" style={{ '--from': 0, '--to': 33 }}>
+        <div className="kit-item">
+          <div className="kit-item-media" data-variant="image">
+            <img className="kit-picture" src="/cities/marrakesh.svg" alt="" />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Marrakesh</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Morocco
             </span>
           </div>
         </div>
       </div>
     </div>
+    <span className="kit-touch" aria-hidden="true" />
   </div>
 </PhonePreview>
 
 ```tsx
-function DiscoverHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
+function DiscoverHeader({
+  city,
+  onOpenSearch,
+}: {
+  city: string;
+  onOpenSearch: () => void;
+}) {
   return (
     <View layout={{ gap: spacing.lg }}>
       <Title size="large">Discover</Title>
       <Input
         onPress={onOpenSearch}
-        placeholder="Title or author"
+        value={city}
+        placeholder="City or country"
         leading={<Icon source={icons.search} />}
       />
     </View>
@@ -434,36 +793,242 @@ function DiscoverHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
 
 `ref` gives an `InputRef`. `focus()` gives the focus to the field and opens the keyboard. `blur()` removes the focus. Here, the search screen gives the focus to the field when it opens, so the user can type at once. Pressing Search removes the focus, then runs the search.
 
-<PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Search</span>
-  </div>
-  <div className="kit-body" data-gap="xl">
-    <div className="kit-stack" data-gap="md">
-      <div className="kit-input">
-        <div className="kit-input-field">
-          <span className="kit-type-body">Jane Austen</span>
-        </div>
+<PhonePreview view="full">
+  <div className="kit-touch-area kit-input-loop kit-input-screens kit-input-sky">
+    <div className="kit-input-screen" data-screen="home">
+      <div className="kit-row kit-input-sky-bar" data-justify="between">
+        <span className="kit-type-large-title">Tonight</span>
+        <span className="kit-icon-button" data-demo-press>
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+            </svg>
+          </span>
+        </span>
       </div>
-      <span className="kit-button">
-        <span>Search</span>
-      </span>
-    </div>
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-heading">Recent searches</span>
-      <div className="kit-item-group">
-        <div className="kit-item">
-          <div className="kit-item-content">
-            <span>Middlemarch</span>
+      <div className="kit-body" data-gap="lg">
+        <div className="kit-input-sky-picture" data-size="large">
+          <img className="kit-picture" src="/planets/tonight.svg" alt="" />
+        </div>
+        <div className="kit-stack" data-gap="sm">
+          <span className="kit-type-heading">Visible now</span>
+          <div className="kit-item-group">
+            <div className="kit-item">
+              <div className="kit-item-media" data-variant="image">
+                <img
+                  className="kit-picture"
+                  src="/planets/jupiter.svg"
+                  alt=""
+                />
+              </div>
+              <div className="kit-item-content">
+                <span className="kit-type-body-strong">Jupiter</span>
+                <span
+                  className="kit-type-secondary"
+                  data-text-color="secondary"
+                >
+                  High in the south
+                </span>
+              </div>
+            </div>
+            <div className="kit-item">
+              <div className="kit-item-media" data-variant="image">
+                <img className="kit-picture" src="/planets/mars.svg" alt="" />
+              </div>
+              <div className="kit-item-content">
+                <span className="kit-type-body-strong">Mars</span>
+                <span
+                  className="kit-type-secondary"
+                  data-text-color="secondary"
+                >
+                  Low in the east
+                </span>
+              </div>
+            </div>
+            <div className="kit-item">
+              <div className="kit-item-media" data-variant="image">
+                <img className="kit-picture" src="/planets/europa.svg" alt="" />
+              </div>
+              <div className="kit-item-content">
+                <span className="kit-type-body-strong">Europa</span>
+                <span
+                  className="kit-type-secondary"
+                  data-text-color="secondary"
+                >
+                  With a telescope
+                </span>
+              </div>
+            </div>
           </div>
         </div>
-        <div className="kit-item">
-          <div className="kit-item-content">
-            <span>Mary Shelley</span>
+      </div>
+    </div>
+    <div className="kit-input-screen" data-screen="search">
+      <div className="kit-app-bar">
+        <span className="kit-icon-button" data-demo-back>
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+            </svg>
+          </span>
+        </span>
+        <span className="kit-app-bar-title kit-type-heading">Search</span>
+      </div>
+      <div className="kit-body" data-gap="xl">
+        <div className="kit-stack" data-gap="md">
+          <div className="kit-input">
+            <div className="kit-input-field">
+              <span className="kit-input-value">
+                <span
+                  className="kit-typing"
+                  data-beat="focus"
+                  style={{
+                    '--from': 9,
+                    '--to': 53,
+                    '--kit-typed':
+                      'clamp(0, (var(--kit-input-beat) - 24) / 2, 6)',
+                  }}
+                >
+                  <TypedText text="Saturn" />
+                </span>
+                <span
+                  data-placeholder
+                  data-beat="text"
+                  style={{ '--from': 0, '--to': 25 }}
+                >
+                  Search a planet or a moon
+                </span>
+              </span>
+            </div>
+          </div>
+          <span className="kit-button" data-demo-press>
+            <span>Search</span>
+          </span>
+        </div>
+        <div className="kit-input-swap">
+          <div
+            className="kit-stack"
+            data-gap="sm"
+            data-beat="show"
+            style={{ '--from': 0, '--to': 53 }}
+          >
+            <span className="kit-type-heading">Recent searches</span>
+            <div className="kit-item-group">
+              <div className="kit-item">
+                <div className="kit-item-content">
+                  <span>Jupiter</span>
+                </div>
+              </div>
+              <div className="kit-item">
+                <div className="kit-item-content">
+                  <span>Europa</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            className="kit-stack"
+            data-gap="lg"
+            data-beat="show"
+            style={{ '--from': 53, '--to': 100 }}
+          >
+            <div className="kit-input-sky-picture">
+              <img className="kit-picture" src="/planets/saturn.svg" alt="" />
+            </div>
+            <div className="kit-stack" data-gap="xs">
+              <span className="kit-type-title">Saturn</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                Sixth planet from the Sun
+              </span>
+            </div>
+            <div className="kit-item-group">
+              <div className="kit-item">
+                <div className="kit-item-content">
+                  <span>Titan</span>
+                </div>
+                <span
+                  className="kit-type-secondary"
+                  data-text-color="secondary"
+                >
+                  Moon
+                </span>
+              </div>
+              <div className="kit-item">
+                <div className="kit-item-content">
+                  <span>Enceladus</span>
+                </div>
+                <span
+                  className="kit-type-secondary"
+                  data-text-color="secondary"
+                >
+                  Moon
+                </span>
+              </div>
+              <div className="kit-item">
+                <div className="kit-item-content">
+                  <span>Rhea</span>
+                </div>
+                <span
+                  className="kit-type-secondary"
+                  data-text-color="secondary"
+                >
+                  Moon
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
+    <div className="kit-input-keyboard" aria-hidden="true">
+      <div>
+        {[...'qwertyuiop'].map((key) => (
+          <span
+            key={key}
+            style={{
+              '--from':
+                { s: 25, a: 27, t: 29, u: 31, r: 33, n: 35 }[key] ?? 200,
+            }}
+          >
+            {key}
+          </span>
+        ))}
+      </div>
+      <div>
+        {[...'asdfghjkl'].map((key) => (
+          <span
+            key={key}
+            style={{
+              '--from':
+                { s: 25, a: 27, t: 29, u: 31, r: 33, n: 35 }[key] ?? 200,
+            }}
+          >
+            {key}
+          </span>
+        ))}
+      </div>
+      <div>
+        <span data-key="side">⇧</span>
+        {[...'zxcvbnm'].map((key) => (
+          <span
+            key={key}
+            style={{
+              '--from':
+                { s: 25, a: 27, t: 29, u: 31, r: 33, n: 35 }[key] ?? 200,
+            }}
+          >
+            {key}
+          </span>
+        ))}
+        <span data-key="side">⌫</span>
+      </div>
+      <div>
+        <span data-key="wide">123</span>
+        <span data-key="space">space</span>
+        <span data-key="wide">return</span>
+      </div>
+    </div>
+    <span className="kit-touch" aria-hidden="true" />
   </div>
 </PhonePreview>
 
@@ -494,7 +1059,7 @@ export function SearchForm({
         ref={field}
         value={query}
         onChangeText={setQuery}
-        placeholder="Search by title or author"
+        placeholder="Search a planet or a moon"
       />
       <Button onPress={search}>
         <ButtonText>Search</ButtonText>

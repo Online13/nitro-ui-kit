@@ -108,10 +108,24 @@ In a `Field`, the label and the help text go around the field. A `FieldDescripti
         </svg>
       </span>
     </span>
-    <span className="kit-app-bar-title kit-type-heading">Review</span>
+    <span className="kit-app-bar-title kit-type-body-strong" data-centered>
+      Glaze log
+    </span>
+    <span className="kit-icon-button" />
   </div>
   <div className="kit-body" data-gap="lg">
-    <div className="kit-stack" data-gap="xs">
+    <div className="kit-row" data-gap="lg">
+      <span className="kit-textarea-picture">
+        <img className="kit-picture" src="/pottery/celadon-bowl.svg" alt="" />
+      </span>
+      <div className="kit-stack" data-gap="xxs">
+        <span className="kit-type-heading">Celadon bowl</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Out of the kiln today
+        </span>
+      </div>
+    </div>
+    <div className="kit-touch-area kit-field kit-textarea-glaze">
       <span className="kit-field-label kit-type-secondary">Note</span>
       <div
         className="kit-input kit-textarea"
@@ -119,18 +133,21 @@ In a `Field`, the label and the help text go around the field. A `FieldDescripti
         data-min-rows="4"
       >
         <div className="kit-input-field">
-          <p>
-            A slow start, but the storm chapter is worth it. The ending stays
-            with you for days.
-          </p>
+          <div className="kit-typing">
+            <TypedText text="Two coats of celadon on white clay. The rim ran in the kiln, so leave a finger of bare clay at the foot. Thinner coat next time. And a slower firing." />
+          </div>
         </div>
       </div>
       <span
         className="kit-field-description kit-type-caption"
         data-text-color="secondary"
       >
-        92 / 140. Only you can see it.
+        <span className="kit-typed-count" /> / 140. Only you can see it.
       </span>
+      <span className="kit-field-error kit-type-caption">
+        {' characters too many.'}
+      </span>
+      <span className="kit-touch" aria-hidden />
     </div>
   </div>
 </PhonePreview>
@@ -174,22 +191,49 @@ The screen checks the text. While it is too short, `invalid` turns the border `d
         </svg>
       </span>
     </span>
-    <span className="kit-app-bar-title kit-type-heading">Report a problem</span>
+    <span className="kit-app-bar-title kit-type-body-strong" data-centered>
+      Report a problem
+    </span>
+    <span className="kit-icon-button" />
   </div>
   <div className="kit-body" data-gap="lg">
-    <div className="kit-field">
-      <div className="kit-input kit-textarea" data-error>
-        <div className="kit-input-field">
-          <p>The cover is wrong.</p>
-        </div>
-      </div>
-      <span className="kit-field-error kit-type-caption">
-        Write at least 30 characters.
+    <div className="kit-row" data-gap="lg">
+      <span className="kit-textarea-picture">
+        <img className="kit-picture" src="/bikes/city-bike.svg" alt="" />
       </span>
+      <div className="kit-stack" data-gap="xxs">
+        <span className="kit-type-heading">Bike 2417</span>
+        <span className="kit-type-secondary kit-textarea-report-status">
+          <span data-text-color="secondary" data-demo-state="place">
+            Canal Street, dock 6
+          </span>
+          <span data-text-color="accent" data-demo-state="sent">
+            Report sent
+          </span>
+        </span>
+      </div>
     </div>
-    <span className="kit-button" data-disabled>
-      <span>Send</span>
-    </span>
+    <div className="kit-touch-area kit-stack kit-textarea-report" data-gap="lg">
+      <div className="kit-field">
+        <div className="kit-input kit-textarea">
+          <div className="kit-input-field">
+            <div className="kit-typing">
+              <span className="kit-typed-placeholder" data-placeholder>
+                What is wrong?
+              </span>
+              <TypedText text="The chain slips when I pedal uphill." />
+            </div>
+          </div>
+        </div>
+        <span className="kit-field-error kit-type-caption">
+          Write at least 30 characters.
+        </span>
+      </div>
+      <span className="kit-button">
+        <span>Send</span>
+      </span>
+      <span className="kit-touch" aria-hidden />
+    </div>
   </div>
 </PhonePreview>
 
@@ -222,21 +266,38 @@ With `minRows` and `maxRows` set to the same value, the field keeps its height a
 
 <PhonePreview>
   <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Message</span>
+    <span className="kit-icon-button">
+      <span className="kit-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+    <span className="kit-app-bar-title kit-type-body-strong" data-centered>
+      Postcard to Nora
+    </span>
+    <span className="kit-icon-button" />
   </div>
   <div className="kit-body" data-gap="lg">
-    <div className="kit-input kit-textarea" data-max-rows="3">
-      <div className="kit-input-field">
-        <p>
-          Hello Ada, I have finished Moby-Dick and I can lend it to you next
-          week. The storm chapter alone is worth it. Tell me when you want to
-          meet, and bring the book you told me about.
-        </p>
-      </div>
+    <div className="kit-textarea-postcard-picture">
+      <img className="kit-picture" src="/postcards/lighthouse.svg" alt="" />
     </div>
-    <span className="kit-button">
-      <span>Send</span>
-    </span>
+    <div
+      className="kit-touch-area kit-stack kit-textarea-postcard"
+      data-gap="lg"
+    >
+      <div className="kit-input kit-textarea" data-max-rows="3">
+        <div className="kit-input-field">
+          <div className="kit-typing">
+            <TypedText text="Hello from the coast! We climbed to the top of the lighthouse and saw seals on the rocks. The bread here is still warm at noon. Home on Sunday, with a jar of sea salt for you." />
+          </div>
+        </div>
+      </div>
+      <span className="kit-button">
+        <span>Send</span>
+      </span>
+      <span className="kit-touch" aria-hidden />
+    </div>
   </div>
 </PhonePreview>
 

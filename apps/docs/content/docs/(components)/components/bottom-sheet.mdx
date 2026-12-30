@@ -294,37 +294,82 @@ function Options() {
 The sheet takes the height it needs and no more. Each row does its action and closes the sheet.
 
 <PhonePreview view="bottom">
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/treasure-island.jpg" alt="" />
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">Treasure Island</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Robert Louis Stevenson
+  <div className="kit-bottom-sheet-scene" data-scene="shells">
+    <div className="kit-row kit-bottom-sheet-header" data-justify="between">
+      <span className="kit-type-title">My shells</span>
+      <span
+        className="kit-bottom-sheet-swap kit-type-secondary"
+        data-text-color="secondary"
+      >
+        <span data-turn="before">7 shells</span>
+        <span data-turn="after">6 shells</span>
       </span>
     </div>
-  </div>
-  <div className="kit-fill" />
-  <div className="kit-bottom-sheet-layer">
-    <div className="kit-bottom-sheet" data-safe-area="bottom">
-      <div className="kit-bottom-sheet-handle" />
-      <div className="kit-item">
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Share</span>
-        </div>
-      </div>
-      <div className="kit-item">
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Move to a shelf</span>
-        </div>
-      </div>
-      <div className="kit-item">
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Remove</span>
+    <img
+      className="kit-bottom-sheet-shell"
+      data-shell="1"
+      src="/shells/scallop.svg"
+      alt=""
+    />
+    <img
+      className="kit-bottom-sheet-shell"
+      data-shell="2"
+      src="/shells/tower.svg"
+      alt=""
+    />
+    <img
+      className="kit-bottom-sheet-shell"
+      data-shell="3"
+      src="/shells/starfish.svg"
+      alt=""
+    />
+    <img
+      className="kit-bottom-sheet-shell"
+      data-shell="4"
+      src="/shells/sand-dollar.svg"
+      alt=""
+    />
+    <img
+      className="kit-bottom-sheet-shell"
+      data-shell="5"
+      src="/shells/mussel.svg"
+      alt=""
+    />
+    <img
+      className="kit-bottom-sheet-shell"
+      data-shell="6"
+      src="/shells/urchin.svg"
+      alt=""
+    />
+    <img
+      className="kit-bottom-sheet-shell"
+      data-shell="7"
+      src="/shells/nautilus.svg"
+      alt=""
+    />
+    <div className="kit-bottom-sheet-layer">
+      <div className="kit-bottom-sheet-moving">
+        <div className="kit-bottom-sheet" data-safe-area="bottom">
+          <div className="kit-bottom-sheet-handle" />
+          <div className="kit-item">
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">Share</span>
+            </div>
+          </div>
+          <div className="kit-item">
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">Move to a tray</span>
+            </div>
+          </div>
+          <div className="kit-item" data-demo-press="row">
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">Remove</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
+    <span className="kit-touch" aria-hidden="true" />
   </div>
 </PhonePreview>
 
@@ -337,7 +382,7 @@ The sheet takes the height it needs and no more. Each row does its action and cl
       <Item
         key={label}
         onPress={() => {
-          run(book);
+          run(shell);
           sheet.current?.close();
         }}
       >
@@ -355,55 +400,86 @@ The sheet takes the height it needs and no more. Each row does its action and cl
 An action that needs a choice opens its own page, in the same sheet. The content fades, and the sheet grows to the height of the new page. `Back` returns to the first page.
 
 <PhonePreview view="bottom">
-  <div className="kit-fill" />
-  <div className="kit-bottom-sheet-layer kit-bottom-sheet-pages-demo">
-    <div className="kit-bottom-sheet" data-safe-area="bottom">
-      <div className="kit-bottom-sheet-handle" />
-      <div className="kit-bottom-sheet-page" data-demo-page="options">
-        <div className="kit-bottom-sheet-page-header">
-          <span className="kit-type-heading">Treasure Island</span>
-        </div>
-        <div className="kit-item" data-pressable data-demo-press="push">
-          <div className="kit-item-content">
-            <span className="kit-type-body-strong">Move to a shelf</span>
-          </div>
-        </div>
-        <div className="kit-item" data-pressable>
-          <div className="kit-item-content">
-            <span className="kit-type-body-strong">Share</span>
-          </div>
-        </div>
+  <div className="kit-bottom-sheet-scene" data-scene="sound">
+    <div className="kit-bottom-sheet-sea">
+      <img className="kit-picture" src="/sounds/ocean-night.svg" alt="" />
+      <img data-wave="back" src="/sounds/wave-back.svg" alt="" />
+      <img data-wave="middle" src="/sounds/wave-middle.svg" alt="" />
+      <img data-wave="front" src="/sounds/wave-front.svg" alt="" />
+    </div>
+    <div className="kit-row kit-bottom-sheet-player" data-gap="md">
+      <span className="kit-icon-button" data-size="large">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+          </svg>
+        </span>
+      </span>
+      <div className="kit-stack kit-grow" data-gap="xxs">
+        <span className="kit-type-heading">Ocean at night</span>
+        <span className="kit-bottom-sheet-swap kit-type-secondary">
+          <span data-turn="before">Playing</span>
+          <span data-turn="after">Stops in 30 minutes</span>
+        </span>
       </div>
-      <div className="kit-bottom-sheet-page" data-demo-page="move">
-        <div className="kit-bottom-sheet-page-header">
-          <span
-            className="kit-button"
-            data-variant="outline"
-            data-size="small"
-            data-demo-press="pop"
-          >
-            <span>Back</span>
-          </span>
-          <span className="kit-type-heading">Move to</span>
-        </div>
-        <div className="kit-item" data-pressable>
-          <div className="kit-item-content">
-            <span className="kit-type-body-strong">Reading</span>
+      <span className="kit-icon-button" data-demo-press="open">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
+          </svg>
+        </span>
+      </span>
+    </div>
+    <div className="kit-bottom-sheet-layer">
+      <div className="kit-bottom-sheet-moving">
+        <div className="kit-bottom-sheet" data-safe-area="bottom">
+          <div className="kit-bottom-sheet-handle" />
+          <div className="kit-bottom-sheet-page" data-demo-page="options">
+            <div className="kit-bottom-sheet-page-header">
+              <span className="kit-type-heading">Ocean at night</span>
+            </div>
+            <div className="kit-item" data-demo-press="push">
+              <div className="kit-item-content">
+                <span className="kit-type-body-strong">Stop after a while</span>
+              </div>
+            </div>
+            <div className="kit-item">
+              <div className="kit-item-content">
+                <span className="kit-type-body-strong">Share</span>
+              </div>
+            </div>
           </div>
-        </div>
-        <div className="kit-item" data-pressable>
-          <div className="kit-item-content">
-            <span className="kit-type-body-strong">Want to read</span>
-          </div>
-        </div>
-        <div className="kit-item" data-pressable>
-          <div className="kit-item-content">
-            <span className="kit-type-body-strong">Finished</span>
-          </div>
-        </div>
-        <div className="kit-item" data-pressable>
-          <div className="kit-item-content">
-            <span className="kit-type-body-strong">Lent</span>
+          <div className="kit-bottom-sheet-page" data-demo-page="timer">
+            <div className="kit-bottom-sheet-page-header">
+              <span
+                className="kit-button"
+                data-variant="outline"
+                data-size="small"
+              >
+                <span>Back</span>
+              </span>
+              <span className="kit-type-heading">Stop after</span>
+            </div>
+            <div className="kit-item">
+              <div className="kit-item-content">
+                <span className="kit-type-body-strong">15 minutes</span>
+              </div>
+            </div>
+            <div className="kit-item" data-demo-press="row">
+              <div className="kit-item-content">
+                <span className="kit-type-body-strong">30 minutes</span>
+              </div>
+            </div>
+            <div className="kit-item">
+              <div className="kit-item-content">
+                <span className="kit-type-body-strong">45 minutes</span>
+              </div>
+            </div>
+            <div className="kit-item">
+              <div className="kit-item-content">
+                <span className="kit-type-body-strong">60 minutes</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -413,7 +489,7 @@ An action that needs a choice opens its own page, in the same sheet. The content
 </PhonePreview>
 
 ```tsx
-const shelves = ['Reading', 'Want to read', 'Finished', 'Lent'];
+const durations = [15, 30, 45, 60]; // in minutes
 
 function PageHeader({ title }: { title: string }) {
   const { pop } = useBottomSheetStack();
@@ -447,32 +523,32 @@ function PageHeader({ title }: { title: string }) {
             paddingBottom: spacing.sm,
           }}
         >
-          <Title>{book.title}</Title>
+          <Title>{sound.title}</Title>
         </View>
-        <Item onPress={() => sheet.current?.push('move')}>
+        <Item onPress={() => sheet.current?.push('timer')}>
           <ItemContent>
-            <ItemTitle>Move to a shelf</ItemTitle>
+            <ItemTitle>Stop after a while</ItemTitle>
           </ItemContent>
         </Item>
-        <Item onPress={() => share(book)}>
+        <Item onPress={() => share(sound)}>
           <ItemContent>
             <ItemTitle>Share</ItemTitle>
           </ItemContent>
         </Item>
         <View layout={{ height: spacing.lg }} />
       </BottomSheetPage>
-      <BottomSheetPage name="move">
-        <PageHeader title="Move to" />
-        {shelves.map((shelf) => (
+      <BottomSheetPage name="timer">
+        <PageHeader title="Stop after" />
+        {durations.map((minutes) => (
           <Item
-            key={shelf}
+            key={minutes}
             onPress={() => {
-              moveBook(book, shelf);
+              stopAfter(minutes);
               sheet.current?.close();
             }}
           >
             <ItemContent>
-              <ItemTitle>{shelf}</ItemTitle>
+              <ItemTitle>{minutes} minutes</ItemTitle>
             </ItemContent>
           </Item>
         ))}
@@ -488,36 +564,97 @@ function PageHeader({ title }: { title: string }) {
 Move a book in two steps, in one sheet. The actions are in `BottomSheetFloating`: they stay above the panel while the pages fade, and its height changes.
 
 <PhonePreview view="bottom">
-  <div className="kit-fill" />
-  <div className="kit-bottom-sheet-layer">
-    <div className="kit-bottom-sheet-floating">
-      <span className="kit-button" data-size="small">
-        <span>Next step</span>
-      </span>
-    </div>
-    <div className="kit-bottom-sheet" data-safe-area="bottom">
-      <div className="kit-bottom-sheet-handle" />
-      <div className="kit-item">
-        <div className="kit-item-content">
-          <span className="kit-type-heading">Step 1 of 2</span>
-        </div>
+  <div className="kit-bottom-sheet-scene" data-scene="steps">
+    <div className="kit-row kit-bottom-sheet-book" data-gap="lg">
+      <div className="kit-bottom-sheet-book-cover">
+        <img className="kit-picture" src="/covers/peter-rabbit.jpg" alt="" />
       </div>
-      <div className="kit-item">
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Reading</span>
-        </div>
-      </div>
-      <div className="kit-item">
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Want to read</span>
-        </div>
-      </div>
-      <div className="kit-item">
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Finished</span>
-        </div>
+      <div className="kit-stack kit-grow" data-gap="xs">
+        <span className="kit-type-heading">The Tale of Peter Rabbit</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Beatrix Potter
+        </span>
+        <span className="kit-bottom-sheet-shelf">
+          <span className="kit-bottom-sheet-swap kit-type-secondary">
+            <span data-turn="before">Want to read</span>
+            <span data-turn="after">Finished</span>
+          </span>
+        </span>
       </div>
     </div>
+    <span className="kit-type-body kit-bottom-sheet-about">
+      Peter slips under the gate of Mr. McGregor to taste his lettuces, and has
+      to run for his life.
+    </span>
+    <span className="kit-button kit-bottom-sheet-action" data-demo-press="open">
+      <span>Move to a shelf</span>
+    </span>
+    <div className="kit-bottom-sheet-layer">
+      <div className="kit-bottom-sheet-moving">
+        <div className="kit-bottom-sheet-floating">
+          <span className="kit-bottom-sheet-swap" data-align="end">
+            <span
+              className="kit-button"
+              data-size="small"
+              data-turn="one"
+              data-demo-press="next"
+            >
+              <span>Next step</span>
+            </span>
+            <span className="kit-button" data-size="small" data-turn="two">
+              <span>Previous step</span>
+            </span>
+          </span>
+        </div>
+        <div className="kit-bottom-sheet" data-safe-area="bottom">
+          <div className="kit-bottom-sheet-handle" />
+          <div className="kit-item">
+            <div className="kit-item-content">
+              <span className="kit-bottom-sheet-swap kit-type-heading">
+                <span data-turn="one">Step 1 of 2</span>
+                <span data-turn="two">Step 2 of 2</span>
+              </span>
+            </div>
+          </div>
+          <div className="kit-bottom-sheet-page" data-demo-page="shelf">
+            <div className="kit-item">
+              <div className="kit-item-content">
+                <span className="kit-type-body-strong">Reading</span>
+              </div>
+            </div>
+            <div className="kit-item">
+              <div className="kit-item-content">
+                <span className="kit-type-body-strong">Want to read</span>
+              </div>
+              <span className="kit-icon" data-turn="unpicked">
+                <svg viewBox="0 0 24 24">
+                  <path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                </svg>
+              </span>
+            </div>
+            <div className="kit-item" data-demo-press="row">
+              <div className="kit-item-content">
+                <span className="kit-type-body-strong">Finished</span>
+              </div>
+              <span className="kit-icon" data-turn="picked">
+                <svg viewBox="0 0 24 24">
+                  <path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                </svg>
+              </span>
+            </div>
+          </div>
+          <div className="kit-bottom-sheet-page" data-demo-page="confirm">
+            <span className="kit-type-body">
+              Peter Rabbit goes to Finished.
+            </span>
+            <span className="kit-button" data-demo-press="done">
+              <span>Move</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span className="kit-touch" aria-hidden="true" />
   </div>
 </PhonePreview>
 
@@ -562,91 +699,125 @@ function StepActions() {
 
 ### Views outside the panel
 
-A title placed on the backdrop stays at the top of the screen. The close button in `BottomSheetFloating` stays just above the panel, also during a drag.
+The title and the close button are in `BottomSheetFloating`: they stay just above the panel, also during a drag.
 
 <PhonePreview view="full">
-  <div className="kit-app-bar" />
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
+  <div className="kit-bottom-sheet-scene" data-full data-scene="cone">
+    <div className="kit-bottom-sheet-counter">
+      <img className="kit-picture" src="/ice-cream/counter.svg" alt="" />
+      <img data-part="cone" src="/ice-cream/cone.svg" alt="" />
+      <img data-part="first" src="/ice-cream/strawberry.svg" alt="" />
+      <img data-part="second" src="/ice-cream/pistachio.svg" alt="" />
     </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">The Jungle Book</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Rudyard Kipling
+    <div
+      className="kit-stack kit-bottom-sheet-order"
+      data-gap="xs"
+      data-align="center"
+    >
+      <span className="kit-type-title">Your cone</span>
+      <span
+        className="kit-bottom-sheet-swap kit-type-body"
+        data-text-color="secondary"
+      >
+        <span data-turn="before">1 scoop, $3</span>
+        <span data-turn="after">2 scoops, $5</span>
       </span>
     </div>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">The Secret Garden</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Frances Hodgson Burnett
-      </span>
-    </div>
-  </div>
-  <div className="kit-bottom-sheet-layer">
-    <span className="kit-bottom-sheet-title kit-type-heading">
-      Choose a shelf
+    <span
+      className="kit-button kit-bottom-sheet-action"
+      data-size="large"
+      data-demo-press="open"
+    >
+      <span>Add a scoop</span>
     </span>
-    <div className="kit-bottom-sheet-floating">
-      <span className="kit-icon-button" data-background="surface">
-        <span className="kit-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
-          </svg>
-        </span>
+    <div className="kit-bottom-sheet-layer">
+      <div className="kit-bottom-sheet-moving">
+        <div className="kit-bottom-sheet-floating" data-row>      <span className="kit-bottom-sheet-title kit-type-heading">
+        Choose a flavor
       </span>
+
+          <span
+            className="kit-icon-button"
+            data-background="surface"
+            data-demo-press="close"
+          >
+            <span className="kit-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+              </svg>
+            </span>
+          </span>
+        </div>
+        <div className="kit-bottom-sheet" data-safe-area="bottom">
+          <div className="kit-bottom-sheet-handle" />
+          <div
+            className="kit-item kit-bottom-sheet-flavor"
+            data-demo-press="row"
+          >
+            <div className="kit-item-media" data-variant="image">
+              <img
+                className="kit-picture"
+                src="/ice-cream/pistachio.svg"
+                alt=""
+              />
+            </div>
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">Pistachio</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                Roasted in the shop
+              </span>
+            </div>
+          </div>
+          <div className="kit-item kit-bottom-sheet-flavor">
+            <div className="kit-item-media" data-variant="image">
+              <img
+                className="kit-picture"
+                src="/ice-cream/strawberry.svg"
+                alt=""
+              />
+            </div>
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">Strawberry</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                With whole berries
+              </span>
+            </div>
+          </div>
+          <div className="kit-item kit-bottom-sheet-flavor">
+            <div className="kit-item-media" data-variant="image">
+              <img
+                className="kit-picture"
+                src="/ice-cream/chocolate.svg"
+                alt=""
+              />
+            </div>
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">Chocolate</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                Dark, with chips
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div className="kit-bottom-sheet" data-safe-area="bottom">
-      <div className="kit-bottom-sheet-handle" />
-      <div className="kit-item">
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Reading</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            3 books
-          </span>
-        </div>
-      </div>
-      <div className="kit-item">
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Want to read</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            12 books
-          </span>
-        </div>
-      </div>
-      <div className="kit-item">
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Finished</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            27 books
-          </span>
-        </div>
-      </div>
-    </div>
+    <span className="kit-touch" aria-hidden="true" />
+
   </div>
 </PhonePreview>
 
 ```tsx
 <BottomSheet ref={sheet}>
   <BottomSheetBackdrop />
-  <View
+  <BottomSheetFloating
     layout={{
-      position: 'absolute',
-      top: insets.top + spacing.md,
-      left: spacing.screen,
-      paddingHorizontal: spacing.md,
-      paddingVertical: spacing.sm,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
     }}
-    style={{ background: theme.surface, cornerRadius: radius.sm }}
   >
-    <Title>Choose a shelf</Title>
-  </View>
-  <BottomSheetFloating>
+    {/* White in light and in dark, as the backdrop is dark in both. */}
+    <Title color="onAccent">Choose a flavor</Title>
     <IconButton
       icon={icons.close}
       background={theme.surface}
@@ -655,7 +826,7 @@ A title placed on the backdrop stays at the top of the screen. The close button 
   </BottomSheetFloating>
   <BottomSheetContent>
     <BottomSheetHandle />
-    <Shelves />
+    <Flavors />
   </BottomSheetContent>
 </BottomSheet>
 ```
@@ -665,84 +836,90 @@ A title placed on the backdrop stays at the top of the screen. The close button 
 Without a `BottomSheetBackdrop`, the screen behind scrolls and its buttons work. With `backBehavior="block"`, the sheet can't be dragged away: it goes back to its lowest height. Give it a button that closes it when it is not always there.
 
 <PhonePreview view="full">
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Books to pick up</span>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/treasure-island.jpg" alt="" />
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">Treasure Island</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Robert Louis Stevenson
+  <div className="kit-bottom-sheet-scene" data-full data-scene="map">
+    <div className="kit-bottom-sheet-map">
+      <img data-map="light" src="/library-map/light.svg" alt="" />
+      <img data-map="dark" src="/library-map/dark.svg" alt="" />
+      <span className="kit-bottom-sheet-pin" data-pin="central">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.500-1.500L6 12V4z" />
+          </svg>
+        </span>
       </span>
-    </div>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">The Jungle Book</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Rudyard Kipling
+      <span className="kit-bottom-sheet-pin" data-pin="harbor">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.500-1.500L6 12V4z" />
+          </svg>
+        </span>
       </span>
-    </div>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">The Secret Garden</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Frances Hodgson Burnett
+      <span className="kit-bottom-sheet-pin" data-pin="garden">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.500-1.500L6 12V4z" />
+          </svg>
+        </span>
       </span>
+      <span className="kit-bottom-sheet-pin" data-pin="hill">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.500-1.500L6 12V4z" />
+          </svg>
+        </span>
+      </span>
+      <span className="kit-bottom-sheet-me" />
     </div>
-  </div>
-  <div className="kit-bottom-sheet-layer" data-no-backdrop>
-    <div
-      className="kit-bottom-sheet"
-      data-safe-area="bottom"
-      data-height="45%"
-      data-border
-    >
-      <div className="kit-bottom-sheet-handle">
-        <span className="kit-type-heading">Libraries near you</span>
-      </div>
-      <div className="kit-item">
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Central library</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            350 m, open until 18:00
-          </span>
+    <div className="kit-bottom-sheet-layer" data-no-backdrop>
+      <div className="kit-bottom-sheet-moving">
+        <div className="kit-bottom-sheet" data-border>
+          <div className="kit-bottom-sheet-handle">
+            <span className="kit-type-heading">Libraries near you</span>
+          </div>
+          <div className="kit-item">
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">Central library</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                350 m, open until 18:00
+              </span>
+            </div>
+          </div>
+          <div className="kit-item">
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">Harbor library</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                1.2 km, open until 19:00
+              </span>
+            </div>
+          </div>
+          <div className="kit-item">
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">Garden library</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                2 km, closed today
+              </span>
+            </div>
+          </div>
+          <div className="kit-item">
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">Hill library</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                3 km, open until 17:00
+              </span>
+            </div>
+          </div>
         </div>
       </div>
-      <div className="kit-item">
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Harbor library</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            1.2 km, open until 19:00
-          </span>
-        </div>
-      </div>
-      <div className="kit-item">
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Garden library</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            2 km, closed today
-          </span>
-        </div>
-      </div>
     </div>
+    <div className="kit-bottom-sheet-inset" />
+    <span className="kit-touch" aria-hidden="true" />
   </div>
 </PhonePreview>
 
 ```tsx
 <BottomSheet ref={sheet} backBehavior="block">
   <BottomSheetContent
-    snapPoints={[120, '45%', '90%']}
+    snapPoints={[92, '45%', '90%']}
     index={index}
     onIndexChange={setIndex}
     layout={{ borderWidth: sizes.hairline }}
@@ -776,41 +953,126 @@ Without a `BottomSheetBackdrop`, the screen behind scrolls and its buttons work.
 
 The sheet rises with the keyboard, so the field and the button stay in view. Put the form in its own component: it starts from the current name each time the sheet opens, and closes the sheet with `useBottomSheet()`.
 
-<PhonePreview view="bottom">
-  <div className="kit-bottom-sheet-layer" data-keyboard>
-    <div className="kit-bottom-sheet">
-      <div className="kit-bottom-sheet-handle" />
-      <div className="kit-row kit-bottom-sheet-form">
-        <div className="kit-input kit-grow">
-          <div className="kit-input-field">
-            <span className="kit-input-text kit-type-body">Summer reading</span>
+<PhonePreview view="full">
+  <div className="kit-bottom-sheet-scene" data-full data-scene="rename">
+    <div className="kit-bottom-sheet-party">
+      <img className="kit-picture" src="/party/garden.svg" alt="" />
+    </div>
+    <div className="kit-row kit-bottom-sheet-list-title" data-justify="between">
+      <span className="kit-bottom-sheet-swap kit-type-title">
+        <span data-turn="before">Party</span>
+        <span data-turn="after">Party games</span>
+      </span>
+      <span className="kit-icon-button" data-demo-press="open">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
+          </svg>
+        </span>
+      </span>
+    </div>
+    <div className="kit-item">
+      <div className="kit-item-content">
+        <span className="kit-type-body-strong">Musical chairs</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          10 minutes, 8 chairs
+        </span>
+      </div>
+    </div>
+    <div className="kit-item">
+      <div className="kit-item-content">
+        <span className="kit-type-body-strong">Treasure hunt</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          30 minutes, in the garden
+        </span>
+      </div>
+    </div>
+    <div className="kit-item">
+      <div className="kit-item-content">
+        <span className="kit-type-body-strong">Sack race</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          15 minutes, 6 sacks
+        </span>
+      </div>
+    </div>
+    <div className="kit-item">
+      <div className="kit-item-content">
+        <span className="kit-type-body-strong">Lucky dip</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          10 minutes, 20 small gifts
+        </span>
+      </div>
+    </div>
+    <div className="kit-item">
+      <div className="kit-item-content">
+        <span className="kit-type-body-strong">Freeze dance</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          10 minutes, a playlist
+        </span>
+      </div>
+    </div>
+    <div className="kit-item">
+      <div className="kit-item-content">
+        <span className="kit-type-body-strong">Paper planes</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          20 minutes, colored paper
+        </span>
+      </div>
+    </div>
+    <div className="kit-item">
+      <div className="kit-item-content">
+        <span className="kit-type-body-strong">Egg and spoon</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          10 minutes, 12 eggs
+        </span>
+      </div>
+    </div>
+    <div className="kit-bottom-sheet-layer">
+      <div className="kit-bottom-sheet-moving">
+        <div className="kit-bottom-sheet" data-safe-area="bottom">
+          <div className="kit-bottom-sheet-handle" />
+          <div className="kit-row kit-bottom-sheet-form">
+            <div className="kit-input kit-grow">
+              <div className="kit-input-field">
+                <span className="kit-input-text kit-type-body kit-typing">
+                  <TypedText text="Party games" />
+                </span>
+              </div>
+            </div>
+            <span className="kit-button" data-demo-press="save">
+              <span>Save</span>
+            </span>
           </div>
         </div>
-        <span className="kit-button">
-          <span>Save</span>
-        </span>
       </div>
     </div>
     <div className="kit-bottom-sheet-keyboard" aria-hidden="true">
       <div>
         {[...'qwertyuiop'].map((key) => (
-          <span key={key}>{key}</span>
+          <span key={key} data-key={key}>
+            {key}
+          </span>
         ))}
       </div>
       <div>
         {[...'asdfghjkl'].map((key) => (
-          <span key={key}>{key}</span>
+          <span key={key} data-key={key}>
+            {key}
+          </span>
         ))}
       </div>
       <div>
         {[...'zxcvbnm'].map((key) => (
-          <span key={key}>{key}</span>
+          <span key={key} data-key={key}>
+            {key}
+          </span>
         ))}
       </div>
       <div>
-        <span data-space>space</span>
+        <span data-key="space">space</span>
       </div>
     </div>
+    <span className="kit-touch" aria-hidden="true" />
   </div>
 </PhonePreview>
 
@@ -866,31 +1128,85 @@ function RenameForm({
 With `detached`, the panel floats above the bottom edge, with a `spacing.sm` margin and its four corners rounded.
 
 <PhonePreview view="bottom">
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/wizard-of-oz.jpg" alt="" />
+  <div className="kit-bottom-sheet-scene" data-scene="return">
+    <div className="kit-bottom-sheet-bookcase">
+      <span className="kit-type-heading">Classics</span>
+      <div className="kit-bottom-sheet-spine" data-place="1">
+        <img className="kit-picture" src="/covers/wizard-of-oz.jpg" alt="" />
+      </div>
+      <div className="kit-bottom-sheet-spine" data-place="2">
+        <img
+          className="kit-picture"
+          src="/covers/anne-of-green-gables.jpg"
+          alt=""
+        />
+      </div>
+      <div className="kit-bottom-sheet-spine" data-place="4">
+        <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
+      </div>
+      <div className="kit-bottom-sheet-gap" />
     </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">The Wizard of Oz</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        L. Frank Baum
-      </span>
-    </div>
-  </div>
-  <div className="kit-fill" />
-  <div className="kit-bottom-sheet-layer">
-    <div className="kit-bottom-sheet" data-detached>
-      <div className="kit-bottom-sheet-handle" />
-      <div className="kit-body">
-        <span className="kit-type-heading">Book returned</span>
-        <span className="kit-type-secondary" data-text-color="secondary">
-          Treasure Island is back on its shelf.
-        </span>
-        <span className="kit-button">
-          <span>OK</span>
-        </span>
+    <span className="kit-type-heading kit-bottom-sheet-borrowed">Borrowed</span>
+    <div className="kit-bottom-sheet-loan" data-loan="1">
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img
+            className="kit-picture"
+            src="/covers/treasure-island.jpg"
+            alt=""
+          />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Treasure Island</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Due tomorrow
+          </span>
+        </div>
+        <div className="kit-item-actions">
+          <span className="kit-button" data-size="small" data-demo-press="open">
+            <span>Return</span>
+          </span>
+        </div>
       </div>
     </div>
+    <div className="kit-bottom-sheet-loan" data-loan="2">
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/covers/dracula.jpg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Dracula</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Due in 9 days
+          </span>
+        </div>
+        <div className="kit-item-actions">
+          <span className="kit-button" data-size="small">
+            <span>Return</span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div className="kit-bottom-sheet-spine" data-place="3">
+      <img className="kit-picture" src="/covers/treasure-island.jpg" alt="" />
+    </div>
+    <div className="kit-bottom-sheet-layer">
+      <div className="kit-bottom-sheet-moving">
+        <div className="kit-bottom-sheet" data-detached>
+          <div className="kit-bottom-sheet-handle" />
+          <div className="kit-body">
+            <span className="kit-type-heading">Book returned</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Treasure Island is back on its shelf.
+            </span>
+            <span className="kit-button" data-demo-press="ok">
+              <span>OK</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span className="kit-touch" aria-hidden="true" />
   </div>
 </PhonePreview>
 

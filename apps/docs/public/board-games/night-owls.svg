@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <path fill="#2b2a5c" d="M0 0h400v400H0z" />
+  <circle cx="200" cy="180" r="138" fill="#f4e3b2" />
+  <circle cx="150" cy="120" r="16" fill="#e6d196" /><circle cx="270" cy="230" r="22" fill="#e6d196" />
+  <path fill="#1b1a40" d="M0 306h400v20H0zM300 306l60-70 10 8-46 62z" />
+  <path fill="#8a5a83" d="M132 130l34 22h68l34-22v116q0 66-68 66t-68-66z" />
+  <path fill="#c79bb8" d="M160 236q40-24 80 0v26q0 40-40 40t-40-40z" />
+  <path fill="#6d4269" d="M132 200q26 50 14 96-18-20-14-96zM268 200q-26 50-14 96 18-20 14-96z" />
+  <circle cx="172" cy="190" r="30" fill="#fff6e4" /><circle cx="228" cy="190" r="30" fill="#fff6e4" />
+  <circle cx="174" cy="192" r="15" fill="#2b2a5c" /><circle cx="226" cy="192" r="15" fill="#2b2a5c" />
+  <circle cx="179" cy="186" r="5" fill="#fff" /><circle cx="231" cy="186" r="5" fill="#fff" />
+  <path fill="#f0a03c" d="M200 202l11 18-11 14-11-14zM172 306h22v14h-22zM206 306h22v14h-22z" />
+  <circle cx="56" cy="70" r="4" fill="#f4e3b2" />
+  <circle cx="344" cy="80" r="4" fill="#f4e3b2" />
+  <circle cx="60" cy="240" r="4" fill="#f4e3b2" />
+  <circle cx="350" cy="200" r="4" fill="#f4e3b2" />
+  <circle cx="90" cy="350" r="4" fill="#f4e3b2" />
+  <circle cx="230" cy="362" r="4" fill="#f4e3b2" />
+  <circle cx="320" cy="350" r="4" fill="#f4e3b2" />
+  <path fill="none" stroke="#f4e3b2" stroke-width="10" d="M17 17h366v366H17z" />
+</svg>

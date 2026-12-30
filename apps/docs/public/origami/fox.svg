@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="ground" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#d5e6df" />
+      <stop offset="1" stop-color="#a9cbbf" />
+    </linearGradient>
+  </defs>
+  <path fill="url(#ground)" d="M0 0h320v240H0z" />
+  <ellipse cx="160" cy="205" rx="56" ry="7" fill="#000" fill-opacity=".14" />
+  <path fill="#d96a1f" d="M92 44 100 118 150 92z" />
+  <path fill="#d96a1f" d="M228 44 220 118 170 92z" />
+  <path fill="#7a3510" d="M100 62 104 102 130 88z" />
+  <path fill="#7a3510" d="M220 62 216 102 190 88z" />
+  <path fill="#f08a35" d="M150 92 100 118 160 204z" />
+  <path fill="#e67a26" d="M170 92 220 118 160 204z" />
+  <path fill="#f6a052" d="M150 92 170 92 160 204z" />
+  <path fill="#fff6ea" d="M100 118 86 132 160 204 136 142z" />
+  <path fill="#f1e4d2" d="M220 118 234 132 160 204 184 142z" />
+  <path fill="#3a2416" d="M148 184 172 184 160 204z" />
+  <path fill="#3a2416" d="M124 130 138 132 134 140z" />
+  <path fill="#3a2416" d="M196 130 182 132 186 140z" />
+</svg>
