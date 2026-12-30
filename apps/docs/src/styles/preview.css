@@ -6289,6 +6289,1320 @@
   }
 }
 
+/* The use cases of the Input page */
+
+/*
+ * The use cases share one clock. `kit-input-loop` counts from 0 to 99 in `--kit-input-beat`, one
+ * beat per percent of its loop (`--kit-input-time`), so a beat is also a percent of the keyframes
+ * that move the indicator, the screens and the keyboard. An element with `data-beat` is on from
+ * the beat `--from` up to the beat `--to`, both set on the element: its `--on` is then 1, and 0
+ * outside. What it does when it is on depends on the value of `data-beat`:
+ *
+ * - `show`: it is visible. `text`: it is visible and takes its width. `row`: and its height.
+ * - `enabled`: a button that is not disabled. `error`: the error look of a field.
+ * - `press`: a pressed `Item`. `focus`: a `kit-typing` that has the focus.
+ *
+ * With reduced motion, the clock stops on a beat that each preview chooses.
+ */
+@property --kit-input-beat {
+  syntax: '<integer>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes kit-input-beat {
+  to {
+    --kit-input-beat: 100;
+  }
+}
+
+.kit-input-loop {
+  animation: kit-input-beat var(--kit-input-time) steps(100) infinite;
+}
+
+.kit-input-loop [data-beat] {
+  --from: 0;
+  --to: 100;
+  --on: calc(
+    clamp(0, var(--kit-input-beat) - var(--from) + 1, 1) *
+      clamp(0, var(--to) - var(--kit-input-beat), 1)
+  );
+}
+.kit-input-loop [data-beat='show'] {
+  opacity: var(--on);
+}
+.kit-input-loop [data-beat='text'] {
+  font-size: calc(var(--on) * var(--kit-type-body-size));
+}
+.kit-input-loop [data-beat='row'] {
+  overflow: hidden;
+  max-height: calc(var(--on) * 100px);
+}
+.kit-input-loop [data-beat='enabled'] {
+  opacity: calc(
+    var(--kit-opacity-disabled) + var(--on) * (1 - var(--kit-opacity-disabled))
+  );
+}
+.kit-input-loop [data-beat='error'] {
+  border-color: color-mix(
+    in srgb,
+    var(--kit-color-destructive) calc(var(--on) * 100%),
+    var(--kit-color-muted)
+  );
+}
+.kit-input-loop [data-beat='press'] {
+  background: color-mix(
+    in srgb,
+    var(--kit-color-muted) calc(var(--on) * 100%),
+    transparent
+  );
+}
+.kit-input-loop [data-beat='focus'] {
+  --kit-focused: var(--on);
+}
+
+/* The text of a field: the letters, the caret and the placeholder, side by side on one line. */
+.kit-input-value {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Texts or blocks that take turns in one place. */
+.kit-input-swap {
+  display: grid;
+}
+.kit-input-swap > * {
+  grid-area: 1 / 1;
+}
+
+/* Two screens of an app, from the top of the phone. The second one is pushed, as on iOS. */
+.kit-input-screens {
+  position: relative;
+  flex: none;
+  height: calc(367px + 59px + var(--kit-status-gap));
+  margin-top: calc(-59px - var(--kit-status-gap));
+  overflow: hidden;
+}
+.kit-input-screen {
+  position: absolute;
+  inset: 0;
+  padding-top: calc(59px + var(--kit-status-gap));
+  background: var(--kit-color-background);
+}
+.kit-input-screen[data-screen='home']::after {
+  position: absolute;
+  inset: 0;
+  background: var(--kit-palette-black);
+  opacity: 0;
+  content: '';
+}
+.kit-input-screen[data-screen='search'] {
+  box-shadow: 0 0 24px var(--kit-palette-black-alpha-20);
+  translate: 108% 0;
+}
+/* The status bar stays over the screens, and over the screen behind a sheet. */
+.kit-screen:has(.kit-input-screens, .kit-input-films) .kit-status {
+  z-index: 1;
+}
+
+/*
+ * "Plain field with a placeholder": a new list in an app for the home, over the pieces to save.
+ * The indicator taps the field, the name is typed over the placeholder, which goes with the first
+ * letter, and Create list is no longer disabled. The indicator presses it.
+ */
+.kit-input-list {
+  --kit-input-time: 6s;
+}
+.kit-input-list-pictures {
+  display: flex;
+  gap: var(--kit-spacing-sm);
+  height: 124px;
+}
+.kit-input-list-pictures > div {
+  flex: 1;
+  overflow: hidden;
+  border-radius: var(--kit-radius-md);
+}
+.kit-input-list-pictures > div:first-child {
+  flex: 1.5;
+}
+.kit-input-list .kit-button {
+  animation: kit-input-list-press var(--kit-input-time) infinite;
+}
+.kit-input-list > .kit-touch {
+  animation: kit-input-list-touch var(--kit-input-time) infinite;
+}
+@keyframes kit-input-list-press {
+  0%,
+  74% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  76.5%,
+  77% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  79.5%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-input-list-touch {
+  0% {
+    left: 74%;
+    top: 262px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  4% {
+    left: 74%;
+    top: 262px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  8% {
+    left: 74%;
+    top: 262px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  15% {
+    left: 62%;
+    top: 222px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  16.5%,
+  18% {
+    left: 62%;
+    top: 222px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  20% {
+    left: 62%;
+    top: 222px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  28% {
+    left: 74%;
+    top: 262px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  60% {
+    left: 84%;
+    top: 346px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  65% {
+    left: 84%;
+    top: 346px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  74% {
+    left: 76%;
+    top: 310px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  75.5%,
+  77% {
+    left: 76%;
+    top: 310px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  79% {
+    left: 76%;
+    top: 310px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  87% {
+    left: 84%;
+    top: 346px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  100% {
+    left: 84%;
+    top: 346px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: linear;
+  }
+}
+
+/*
+ * "Field with an error": a daily goal, in glasses of water. "eight" is typed: from its first
+ * letter it is not a number, so the field is in its error look with the message under it. It is
+ * deleted, "8" is typed, the error goes and the eight glasses fill.
+ */
+.kit-input-goal {
+  --kit-input-time: 7s;
+}
+.kit-input-goal-glasses {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+  padding: 0 var(--kit-spacing-lg);
+  border-radius: var(--kit-radius-md);
+  background: var(--kit-color-surface);
+}
+.kit-input-goal-glasses > span {
+  position: relative;
+  overflow: hidden;
+  width: 30px;
+  height: 42px;
+  background: var(--kit-color-border);
+  clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%);
+}
+.kit-input-goal-glasses > span > span {
+  position: absolute;
+  inset: 20% 0 0;
+  background: var(--kit-color-accent);
+  translate: 0 100%;
+  animation: kit-input-goal-fill var(--kit-input-time) infinite;
+}
+.kit-input-goal-glasses > span:nth-child(2) > span {
+  animation-delay: 0.07s;
+}
+.kit-input-goal-glasses > span:nth-child(3) > span {
+  animation-delay: 0.14s;
+}
+.kit-input-goal-glasses > span:nth-child(4) > span {
+  animation-delay: 0.21s;
+}
+.kit-input-goal-glasses > span:nth-child(5) > span {
+  animation-delay: 0.28s;
+}
+.kit-input-goal-glasses > span:nth-child(6) > span {
+  animation-delay: 0.35s;
+}
+.kit-input-goal-glasses > span:nth-child(7) > span {
+  animation-delay: 0.42s;
+}
+.kit-input-goal-glasses > span:nth-child(8) > span {
+  animation-delay: 0.49s;
+}
+@keyframes kit-input-goal-fill {
+  0%,
+  56% {
+    translate: 0 100%;
+    animation-timing-function: ease-out;
+  }
+  62%,
+  88% {
+    translate: 0 0;
+    animation-timing-function: ease-in;
+  }
+  91%,
+  100% {
+    translate: 0 100%;
+  }
+}
+
+.kit-input-goal .kit-button {
+  animation: kit-input-goal-press var(--kit-input-time) infinite;
+}
+.kit-input-goal > .kit-touch {
+  animation: kit-input-goal-touch var(--kit-input-time) infinite;
+}
+@keyframes kit-input-goal-press {
+  0%,
+  77% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  79.14%,
+  80% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  82.14%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-input-goal-touch {
+  0% {
+    left: 76%;
+    top: 276px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  3% {
+    left: 76%;
+    top: 276px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  7% {
+    left: 76%;
+    top: 276px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  13% {
+    left: 66%;
+    top: 242px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  14.5%,
+  16% {
+    left: 66%;
+    top: 242px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  18% {
+    left: 66%;
+    top: 242px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  26% {
+    left: 76%;
+    top: 276px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  64% {
+    left: 84%;
+    top: 336px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  69% {
+    left: 84%;
+    top: 336px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  77% {
+    left: 74%;
+    top: 308px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  78.5%,
+  80% {
+    left: 74%;
+    top: 308px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  82% {
+    left: 74%;
+    top: 308px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  90% {
+    left: 84%;
+    top: 336px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  100% {
+    left: 84%;
+    top: 336px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: linear;
+  }
+}
+
+/*
+ * "Leading icon": the search of an app about fish. "fish" is typed, and the list keeps the names
+ * that have it, from the first letter.
+ */
+.kit-input-fish {
+  --kit-input-time: 5s;
+}
+.kit-input-fish .kit-item {
+  padding-block: var(--kit-spacing-sm);
+  padding-inline: var(--kit-spacing-screen);
+}
+.kit-input-fish .kit-item-media {
+  width: 67px;
+  height: 67px;
+  border-radius: var(--kit-radius-md);
+}
+.kit-input-fish > .kit-touch {
+  animation: kit-input-fish-touch var(--kit-input-time) infinite;
+}
+@keyframes kit-input-fish-touch {
+  0% {
+    left: 76%;
+    top: 118px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  4% {
+    left: 76%;
+    top: 118px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  9% {
+    left: 76%;
+    top: 118px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  17% {
+    left: 62%;
+    top: 82px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  18.5%,
+  20% {
+    left: 62%;
+    top: 82px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  22% {
+    left: 62%;
+    top: 82px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  30% {
+    left: 76%;
+    top: 118px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  100% {
+    left: 76%;
+    top: 118px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: linear;
+  }
+}
+
+/*
+ * "Outline look": the filter sheet of a film archive, over the screen it filters. The first year
+ * goes from 1950 to 1965: once it has its four digits, the bars before it are out of the range
+ * and the button has the new number of films. A bar stands for two years, from 1940.
+ */
+.kit-input-films {
+  --kit-input-time: 6s;
+}
+.kit-input-films-behind {
+  height: calc(59px + var(--kit-status-gap) + 24px);
+  margin: calc(-59px - var(--kit-status-gap)) 0 -24px;
+  background: color-mix(
+    in srgb,
+    var(--kit-color-background),
+    var(--kit-palette-gray-500) 32%
+  );
+}
+.kit-input-films-sheet {
+  min-height: 367px;
+  padding-top: var(--kit-spacing-xl);
+  border-radius: var(--kit-radius-lg) var(--kit-radius-lg) 0 0;
+  background: var(--kit-color-background);
+}
+.kit-input-films-years {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 76px;
+  border-bottom: var(--kit-size-hairline) solid var(--kit-color-border);
+}
+.kit-input-films-years span {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  background: var(--kit-color-border);
+}
+.kit-input-films-years [data-years='in'],
+.kit-input-films-years [data-years='before'] {
+  background: var(--kit-color-primary);
+}
+.kit-input-films-years [data-years='before'] {
+  animation: kit-input-films-range var(--kit-input-time) infinite;
+}
+.kit-input-films .kit-input-swap {
+  text-align: center;
+}
+.kit-input-films .kit-button {
+  animation: kit-input-films-press var(--kit-input-time) infinite;
+}
+.kit-input-films > .kit-touch {
+  animation: kit-input-films-touch var(--kit-input-time) infinite;
+}
+@keyframes kit-input-films-range {
+  0%,
+  43% {
+    background: var(--kit-color-primary);
+    animation-timing-function: ease-out;
+  }
+  49%,
+  95% {
+    background: var(--kit-color-border);
+    animation-timing-function: ease-out;
+  }
+  99%,
+  100% {
+    background: var(--kit-color-primary);
+  }
+}
+@keyframes kit-input-films-press {
+  0%,
+  74% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  76.5%,
+  77% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  79.5%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-input-films-touch {
+  0% {
+    left: 50%;
+    top: 262px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  4% {
+    left: 50%;
+    top: 262px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  9% {
+    left: 50%;
+    top: 262px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  17% {
+    left: 41%;
+    top: 228px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  18.5%,
+  20% {
+    left: 41%;
+    top: 228px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  22% {
+    left: 41%;
+    top: 228px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  30% {
+    left: 50%;
+    top: 262px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  60% {
+    left: 86%;
+    top: 326px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  65% {
+    left: 86%;
+    top: 326px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  74% {
+    left: 78%;
+    top: 286px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  75.5%,
+  77% {
+    left: 78%;
+    top: 286px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  79% {
+    left: 78%;
+    top: 286px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  87% {
+    left: 86%;
+    top: 326px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  100% {
+    left: 86%;
+    top: 326px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: linear;
+  }
+}
+
+/*
+ * "Field that opens a screen": the home of a travel app. The indicator presses the field, which
+ * scales as a `Pressable`, and the search screen is pushed on the release. "ky" is typed there,
+ * the indicator taps Kyoto, the screen goes back and the field shows the city.
+ */
+.kit-input-trip {
+  --kit-input-time: 7s;
+}
+.kit-input-trip-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--kit-spacing-md);
+}
+.kit-input-trip-card {
+  position: relative;
+  overflow: hidden;
+  height: 180px;
+  border-radius: var(--kit-radius-md);
+}
+/* The name is on the picture, which is the same in both schemes. */
+.kit-input-trip-card > div {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--kit-spacing-xl) var(--kit-spacing-md) var(--kit-spacing-sm);
+  background: linear-gradient(transparent, #000000b3);
+  color: var(--kit-palette-white);
+}
+.kit-input-trip [data-demo-press] {
+  animation: kit-input-trip-press var(--kit-input-time) infinite;
+}
+.kit-input-trip > [data-screen='home'] {
+  animation: kit-input-trip-home var(--kit-input-time) infinite;
+}
+.kit-input-trip > [data-screen='home']::after {
+  animation: kit-input-trip-dim var(--kit-input-time) infinite;
+}
+.kit-input-trip > [data-screen='search'] {
+  animation: kit-input-trip-search var(--kit-input-time) infinite;
+}
+.kit-input-trip > .kit-touch {
+  animation: kit-input-trip-touch var(--kit-input-time) infinite;
+}
+@keyframes kit-input-trip-press {
+  0%,
+  11% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  13.14%,
+  14% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  16.14%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-input-trip-home {
+  0%,
+  14% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  21.5%,
+  50% {
+    translate: -30% 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  57.5%,
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes kit-input-trip-dim {
+  0%,
+  14% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  21.5%,
+  50% {
+    opacity: 0.12;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  57.5%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes kit-input-trip-search {
+  0%,
+  14% {
+    translate: 108% 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  21.5%,
+  50% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  57.5%,
+  100% {
+    translate: 108% 0;
+  }
+}
+@keyframes kit-input-trip-touch {
+  0% {
+    left: 76%;
+    top: 206px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  2% {
+    left: 76%;
+    top: 206px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  6% {
+    left: 76%;
+    top: 206px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  11% {
+    left: 64%;
+    top: 164px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  12.5%,
+  14% {
+    left: 64%;
+    top: 164px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  16% {
+    left: 64%;
+    top: 164px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  21% {
+    left: 76%;
+    top: 206px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  35% {
+    left: 76%;
+    top: 276px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  39% {
+    left: 76%;
+    top: 276px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  45% {
+    left: 62%;
+    top: 230px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  46.5%,
+  48% {
+    left: 62%;
+    top: 230px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  50% {
+    left: 62%;
+    top: 230px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  55% {
+    left: 76%;
+    top: 276px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  100% {
+    left: 76%;
+    top: 276px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: linear;
+  }
+}
+
+/*
+ * "Focus and blur with ref": an app about the night sky, on the whole screen, as the keyboard
+ * tells who has the focus. The indicator presses the search button of the bar: the search screen
+ * is pushed, and gives the focus to its field with no tap on it, so the keyboard comes with the
+ * screen. "Saturn" is typed. The indicator presses Search: `blur()` takes the caret and the
+ * keyboard away, and the result shows. The back button ends the loop.
+ */
+.kit-input-sky {
+  --kit-input-time: 9s;
+}
+.kit-input-sky.kit-input-screens {
+  flex: 1;
+  height: auto;
+}
+.kit-input-sky-bar {
+  padding: 0 var(--kit-spacing-sm) 0 var(--kit-spacing-screen);
+}
+.kit-input-sky-picture {
+  overflow: hidden;
+  height: 220px;
+  border-radius: var(--kit-radius-lg);
+}
+.kit-input-sky-picture[data-size='large'] {
+  height: 340px;
+}
+/* The keyboard of an iPhone 15 (336). It is not of the kit. */
+.kit-input-keyboard {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  height: 336px;
+  padding: 44px 3px 0;
+  background: var(--kit-color-border);
+  translate: 0 100%;
+  animation: kit-input-sky-keyboard var(--kit-input-time) infinite;
+}
+.kit-input-keyboard > div {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.kit-input-keyboard span {
+  --to: calc(var(--from, 200) + 2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 33px;
+  height: 43px;
+  border-radius: 5px;
+  /* A key is darker while it is pressed. */
+  background: color-mix(
+    in srgb,
+    var(--kit-palette-gray-400)
+      calc(
+        clamp(0, var(--kit-input-beat) - var(--from, 200) + 1, 1) *
+          clamp(0, var(--to) - var(--kit-input-beat), 1) * 100%
+      ),
+    var(--kit-color-background)
+  );
+  font-size: 22px;
+}
+.kit-input-keyboard span[data-key] {
+  font-size: var(--kit-type-secondary-size);
+}
+.kit-input-keyboard span[data-key='side'] {
+  width: 43px;
+}
+.kit-input-keyboard span[data-key='wide'] {
+  width: 88px;
+}
+.kit-input-keyboard span[data-key='space'] {
+  flex: 1;
+}
+.kit-input-sky [data-demo-press] {
+  animation: kit-input-sky-press var(--kit-input-time) infinite;
+}
+.kit-input-sky .kit-button[data-demo-press] {
+  animation-name: kit-input-sky-submit;
+}
+.kit-input-sky [data-demo-back] {
+  animation: kit-input-sky-back var(--kit-input-time) infinite;
+}
+.kit-input-sky > [data-screen='home'] {
+  animation: kit-input-sky-home var(--kit-input-time) infinite;
+}
+.kit-input-sky > [data-screen='home']::after {
+  animation: kit-input-sky-dim var(--kit-input-time) infinite;
+}
+.kit-input-sky > [data-screen='search'] {
+  animation: kit-input-sky-search var(--kit-input-time) infinite;
+}
+.kit-input-sky > .kit-touch {
+  animation: kit-input-sky-touch var(--kit-input-time) infinite;
+}
+@keyframes kit-input-sky-press {
+  0%,
+  8% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  9.67%,
+  11% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  12.67%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-input-sky-submit {
+  0%,
+  50% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  51.67%,
+  53% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  54.67%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-input-sky-back {
+  0%,
+  86% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  87.67%,
+  89% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  90.67%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-input-sky-home {
+  0%,
+  11% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  17%,
+  89% {
+    translate: -30% 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  95%,
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes kit-input-sky-dim {
+  0%,
+  11% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  17%,
+  89% {
+    opacity: 0.12;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes kit-input-sky-search {
+  0%,
+  11% {
+    translate: 108% 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  17%,
+  89% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  95%,
+  100% {
+    translate: 108% 0;
+  }
+}
+@keyframes kit-input-sky-keyboard {
+  0%,
+  11% {
+    translate: 0 100%;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  17%,
+  53% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  58%,
+  100% {
+    translate: 0 100%;
+  }
+}
+@keyframes kit-input-sky-touch {
+  0% {
+    left: 78%;
+    top: 142px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  1% {
+    left: 78%;
+    top: 142px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  4% {
+    left: 78%;
+    top: 142px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  8% {
+    left: calc(100% - var(--kit-spacing-sm) - var(--kit-size-hit-target) / 2);
+    top: 93px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  9.5%,
+  11% {
+    left: calc(100% - var(--kit-spacing-sm) - var(--kit-size-hit-target) / 2);
+    top: 93px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  13% {
+    left: calc(100% - var(--kit-spacing-sm) - var(--kit-size-hit-target) / 2);
+    top: 93px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  17% {
+    left: 78%;
+    top: 142px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  40% {
+    left: 80%;
+    top: 262px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  44% {
+    left: 80%;
+    top: 262px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  50% {
+    left: 68%;
+    top: 209px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  51.5%,
+  53% {
+    left: 68%;
+    top: 209px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  55% {
+    left: 68%;
+    top: 209px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  60% {
+    left: 80%;
+    top: 262px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  77% {
+    left: 96px;
+    top: 150px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  81% {
+    left: 96px;
+    top: 150px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  86% {
+    left: 34px;
+    top: 93px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  87.5%,
+  89% {
+    left: 34px;
+    top: 93px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  91% {
+    left: 34px;
+    top: 93px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  94% {
+    left: 96px;
+    top: 150px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  100% {
+    left: 96px;
+    top: 150px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: linear;
+  }
+}
+
+/* The clock stops: the placeholder, the error, the found fish, the range, the city, the focus. */
+@media (prefers-reduced-motion: reduce) {
+  .kit-input-loop,
+  .kit-input-loop *,
+  .kit-input-loop *::after {
+    animation: none !important;
+  }
+  .kit-input-goal {
+    --kit-input-beat: 40;
+  }
+  .kit-input-fish,
+  .kit-input-trip {
+    --kit-input-beat: 60;
+  }
+  .kit-input-sky {
+    --kit-input-beat: 40;
+  }
+  .kit-input-sky > [data-screen='search'],
+  .kit-input-keyboard {
+    translate: 0 0;
+  }
+}
+
 /* ---------- Skeleton ---------- */
 
 /*
