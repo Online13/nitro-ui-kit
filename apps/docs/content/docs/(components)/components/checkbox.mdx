@@ -83,72 +83,79 @@ Without `onChange`, the Checkbox takes no press and only shows `checked`. In a p
 
 A form that needs the terms accepted. The row toggles the box. After a press on the button with the box unchecked, `invalid` marks it.
 
-<PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-icon-button">
-      <span className="kit-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
-        </svg>
-      </span>
-    </span>
-    <span className="kit-app-bar-title kit-type-heading">Create account</span>
-  </div>
-  <div className="kit-body" data-gap="lg">
-    <div className="kit-input">
-      <div className="kit-input-field">
-        <span className="kit-input-text kit-type-body">maya@example.com</span>
-      </div>
+<PhonePreview view="bottom">
+  <div className="kit-checkbox-ride">
+    <div className="kit-checkbox-ride-picture">
+      <img className="kit-picture" src="/zip-line/forest.svg" alt="" />
+      <img
+        className="kit-checkbox-ride-rider"
+        src="/zip-line/rider.svg"
+        alt=""
+      />
     </div>
-    <div className="kit-item-group">
-      <div className="kit-item" data-pressable>
-        <div className="kit-item-media">
-          <span className="kit-checkbox">
-            <span className="kit-checkbox-box" data-invalid>
-              <span className="kit-checkbox-mark" />
-            </span>
-          </span>
-        </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">I accept the terms</span>
+    <div className="kit-body" data-gap="lg" data-safe-area="bottom">
+      <div className="kit-row" data-justify="between">
+        <div className="kit-stack" data-gap="xxs">
+          <span className="kit-type-heading">Canopy zip line</span>
           <span className="kit-type-secondary" data-text-color="secondary">
-            Required to create an account
+            Two minutes above the pines
           </span>
         </div>
+        <span className="kit-type-heading">$35</span>
+      </div>
+      <div className="kit-touch-area kit-checkbox-ride-form">
+        <div className="kit-item-group">
+          <div className="kit-item" data-pressable>
+            <div className="kit-item-media">
+              <span className="kit-checkbox">
+                <span className="kit-checkbox-box" data-invalid>
+                  <span className="kit-checkbox-mark" />
+                </span>
+              </span>
+            </div>
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">
+                I accept the safety rules
+              </span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                Required to book a ride
+              </span>
+            </div>
+          </div>
+        </div>
+        <span className="kit-button">
+          <span>Book my ride</span>
+        </span>
+        <span className="kit-touch" aria-hidden="true" />
       </div>
     </div>
-    <span className="kit-button">
-      <span>Create account</span>
-    </span>
   </div>
 </PhonePreview>
 
 ```tsx
-function SignUpForm({ onSubmit }: { onSubmit: (email: string) => void }) {
-  const [email, setEmail] = useState('');
+function RideForm({ onBook }: { onBook: () => void }) {
   const [accepted, setAccepted] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   return (
     <View layout={{ gap: spacing.lg }}>
-      <Input value={email} onChangeText={setEmail} placeholder="Email" />
       <ItemGroup>
         <Item onPress={() => setAccepted(!accepted)}>
           <ItemMedia>
             <Checkbox checked={accepted} invalid={submitted && !accepted} />
           </ItemMedia>
           <ItemContent>
-            <ItemTitle>I accept the terms</ItemTitle>
-            <ItemDescription>Required to create an account</ItemDescription>
+            <ItemTitle>I accept the safety rules</ItemTitle>
+            <ItemDescription>Required to book a ride</ItemDescription>
           </ItemContent>
         </Item>
       </ItemGroup>
       <Button
         onPress={() => {
           setSubmitted(true);
-          if (accepted) onSubmit(email);
+          if (accepted) onBook();
         }}
       >
-        <ButtonText>Create account</ButtonText>
+        <ButtonText>Book my ride</ButtonText>
       </Button>
     </View>
   );
@@ -161,73 +168,79 @@ A list where any number of rows can be chosen. Each row toggles its own box.
 
 <PhonePreview>
   <div className="kit-app-bar">
-    <span className="kit-icon-button">
-      <span className="kit-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
-        </svg>
-      </span>
-    </span>
-    <span className="kit-app-bar-title kit-type-heading">Offline reading</span>
+    <span className="kit-app-bar-title kit-type-title">Your bouquet</span>
   </div>
   <div className="kit-body">
-    <span className="kit-type-secondary" data-text-color="secondary">
-      Choose the books to keep on this phone.
-    </span>
-    <div className="kit-item-group">
-      <div className="kit-item" data-pressable>
-        <div className="kit-item-media">
-          <span className="kit-checkbox">
-            <span className="kit-checkbox-box" data-checked>
-              <span className="kit-checkbox-mark" />
-            </span>
-          </span>
-        </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Treasure Island</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Robert Louis Stevenson
-          </span>
-        </div>
+    <div className="kit-row kit-checkbox-bouquet" data-gap="md">
+      <div className="kit-checkbox-bouquet-picture">
+        <img src="/bouquet/table.svg" alt="" />
+        <img src="/bouquet/eucalyptus.svg" alt="" />
+        <img src="/bouquet/lavender.svg" alt="" data-demo-flower="lavender" />
+        <img src="/bouquet/tulips.svg" alt="" />
+        <img src="/bouquet/daisies.svg" alt="" data-demo-flower="daisies" />
+        <img src="/bouquet/vase.svg" alt="" />
       </div>
-      <div className="kit-item" data-pressable>
-        <div className="kit-item-media">
-          <span className="kit-checkbox">
-            <span className="kit-checkbox-box">
-              <span className="kit-checkbox-mark" />
-            </span>
-          </span>
+      <div className="kit-touch-area kit-grow">
+        <div className="kit-item-group">
+          <div className="kit-item" data-pressable>
+            <div className="kit-item-media">
+              <span className="kit-checkbox">
+                <span className="kit-checkbox-box" data-checked>
+                  <span className="kit-checkbox-mark" />
+                </span>
+              </span>
+            </div>
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">Tulips</span>
+            </div>
+          </div>
+          <div className="kit-item" data-pressable data-demo-flower="daisies">
+            <div className="kit-item-media">
+              <span className="kit-checkbox">
+                <span className="kit-checkbox-box">
+                  <span className="kit-checkbox-mark" />
+                </span>
+              </span>
+            </div>
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">Daisies</span>
+            </div>
+          </div>
+          <div className="kit-item" data-pressable data-demo-flower="lavender">
+            <div className="kit-item-media">
+              <span className="kit-checkbox">
+                <span className="kit-checkbox-box">
+                  <span className="kit-checkbox-mark" />
+                </span>
+              </span>
+            </div>
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">Lavender</span>
+            </div>
+          </div>
+          <div className="kit-item" data-pressable>
+            <div className="kit-item-media">
+              <span className="kit-checkbox">
+                <span className="kit-checkbox-box" data-checked>
+                  <span className="kit-checkbox-mark" />
+                </span>
+              </span>
+            </div>
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">Eucalyptus</span>
+            </div>
+          </div>
         </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">The Secret Garden</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Frances Hodgson Burnett
-          </span>
-        </div>
-      </div>
-      <div className="kit-item" data-pressable>
-        <div className="kit-item-media">
-          <span className="kit-checkbox">
-            <span className="kit-checkbox-box" data-checked>
-              <span className="kit-checkbox-mark" />
-            </span>
-          </span>
-        </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Dracula</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Bram Stoker
-          </span>
-        </div>
+        <span className="kit-touch" aria-hidden="true" />
       </div>
     </div>
   </div>
 </PhonePreview>
 
 ```tsx
-type Book = { id: string; title: string; author: string };
+type Flower = { id: string; name: string };
 
-function OfflineBooks({ books }: { books: Book[] }) {
+function BouquetBuilder({ flowers }: { flowers: Flower[] }) {
   const [chosen, setChosen] = useState<string[]>([]);
   const toggle = (id: string) =>
     setChosen((current) =>
@@ -236,19 +249,21 @@ function OfflineBooks({ books }: { books: Book[] }) {
         : [...current, id],
     );
   return (
-    <ItemGroup>
-      {books.map((book) => (
-        <Item key={book.id} onPress={() => toggle(book.id)}>
-          <ItemMedia>
-            <Checkbox checked={chosen.includes(book.id)} />
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>{book.title}</ItemTitle>
-            <ItemDescription>{book.author}</ItemDescription>
-          </ItemContent>
-        </Item>
-      ))}
-    </ItemGroup>
+    <View layout={{ flexDirection: 'row', gap: spacing.md }}>
+      <BouquetPicture flowers={chosen} />
+      <ItemGroup layout={{ flex: 1 }}>
+        {flowers.map((flower) => (
+          <Item key={flower.id} onPress={() => toggle(flower.id)}>
+            <ItemMedia>
+              <Checkbox checked={chosen.includes(flower.id)} />
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>{flower.name}</ItemTitle>
+            </ItemContent>
+          </Item>
+        ))}
+      </ItemGroup>
+    </View>
   );
 }
 ```
