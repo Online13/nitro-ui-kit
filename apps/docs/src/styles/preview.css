@@ -8460,6 +8460,457 @@
   );
 }
 
+/*
+ * The "See all" screens: the home of a print shop, with a header over each section, and the list
+ * that "See all" opens. The second screen is pushed over the first one, as on iOS, and both start
+ * at the top of the phone, under the status bar.
+ *
+ * The loop lasts 6 seconds. In seconds: the indicator fades in on "See all" (0.6 to 0.8), presses
+ * (0.96 to 1.2) and fades out; the list slides in (1.2 to 1.7). It taps the back button (3.4 to
+ * 3.6), and the home comes back (3.6 to 4.1). A press takes `motion.press` (0.15, 2.5% of the
+ * loop). With reduced motion, the home stays.
+ */
+.kit-section-header-shop {
+  --kit-section-header-shop-loop: 6s;
+  --kit-section-header-shop-inset: calc(59px + var(--kit-status-gap));
+  flex: none;
+  height: calc(367px + var(--kit-section-header-shop-inset));
+  margin-top: calc(-1 * var(--kit-section-header-shop-inset));
+  overflow: hidden;
+}
+.kit-screen:has(.kit-section-header-shop) .kit-status {
+  z-index: 1;
+}
+.kit-section-header-shop-screen {
+  position: absolute;
+  inset: 0;
+  padding-top: var(--kit-section-header-shop-inset);
+  background: var(--kit-color-background);
+}
+.kit-section-header-shop-screen[data-screen='home'] {
+  animation: kit-section-header-shop-home var(--kit-section-header-shop-loop)
+    infinite;
+}
+.kit-section-header-shop-screen[data-screen='list'] {
+  box-shadow: 0 0 24px var(--kit-palette-black-alpha-20);
+  translate: 108% 0;
+  animation: kit-section-header-shop-list var(--kit-section-header-shop-loop)
+    infinite;
+}
+/* The first section only: the second one is not pressed. */
+.kit-section-header-shop .kit-stack .kit-button {
+  animation: kit-section-header-shop-open var(--kit-section-header-shop-loop)
+    infinite;
+}
+.kit-section-header-shop .kit-icon-button {
+  animation: kit-section-header-shop-back var(--kit-section-header-shop-loop)
+    infinite;
+}
+/* Prints 132 wide in a row that runs past the screen edge. */
+.kit-section-header-shop-row {
+  display: flex;
+  gap: var(--kit-spacing-md);
+  margin-right: calc(-1 * var(--kit-spacing-screen));
+  overflow: hidden;
+}
+.kit-section-header-shop-row > div {
+  flex: none;
+  width: 132px;
+}
+.kit-section-header-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--kit-spacing-md);
+}
+.kit-section-header-shop
+  :is(.kit-section-header-shop-row, .kit-section-header-shop-grid)
+  > div {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--kit-radius-sm);
+}
+/* The site rounds the images of a page: here the box does. */
+.kit-section-header-shop .kit-picture {
+  border-radius: 0;
+}
+/*
+ * Low on "See all", so that the label stays readable, then on the back button: the edge of the
+ * bar and half a `sizes.hitTarget`.
+ */
+.kit-section-header-shop > .kit-touch {
+  --kit-section-header-shop-open-x: calc(
+    100% - var(--kit-spacing-screen) - 20px
+  );
+  --kit-section-header-shop-open-y: calc(
+    var(--kit-section-header-shop-inset) + var(--kit-size-hit-target) * 2 +
+      var(--kit-spacing-md) - 5px
+  );
+  --kit-section-header-shop-back-x: calc(
+    var(--kit-spacing-md) + var(--kit-size-hit-target) / 2
+  );
+  --kit-section-header-shop-back-y: calc(
+    var(--kit-section-header-shop-inset) + var(--kit-size-hit-target) / 2 + 12px
+  );
+  animation: kit-section-header-shop-touch var(--kit-section-header-shop-loop)
+    infinite;
+}
+
+@keyframes kit-section-header-shop-home {
+  0%,
+  20% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  28.5%,
+  60% {
+    translate: -30% 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  68.5%,
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes kit-section-header-shop-list {
+  0%,
+  20% {
+    translate: 108% 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  28.5%,
+  60% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  68.5%,
+  100% {
+    translate: 108% 0;
+  }
+}
+@keyframes kit-section-header-shop-open {
+  0%,
+  13.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  16%,
+  17.5% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  20%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-section-header-shop-back {
+  0%,
+  53.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  56%,
+  57.5% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  60%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-section-header-shop-touch {
+  0%,
+  9% {
+    top: var(--kit-section-header-shop-open-y);
+    left: var(--kit-section-header-shop-open-x);
+    opacity: 0;
+    scale: 1;
+  }
+  12.5%,
+  13.5% {
+    top: var(--kit-section-header-shop-open-y);
+    left: var(--kit-section-header-shop-open-x);
+    opacity: 1;
+    scale: 1;
+  }
+  15.5%,
+  17.5% {
+    opacity: 1;
+    scale: 0.85;
+  }
+  20% {
+    top: var(--kit-section-header-shop-open-y);
+    left: var(--kit-section-header-shop-open-x);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  49% {
+    top: var(--kit-section-header-shop-back-y);
+    left: var(--kit-section-header-shop-back-x);
+    opacity: 0;
+    scale: 1;
+  }
+  52.5%,
+  53.5% {
+    opacity: 1;
+    scale: 1;
+  }
+  55.5%,
+  57.5% {
+    opacity: 1;
+    scale: 0.85;
+  }
+  60%,
+  100% {
+    top: var(--kit-section-header-shop-back-y);
+    left: var(--kit-section-header-shop-back-x);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
+ * The detail screen: a coffee, with a header over its taste and one over how to brew it. The
+ * content scrolls under the app bar, by the height of the picture and the gap after it, so that
+ * the header of the first section stops where the picture was.
+ *
+ * The loop lasts 6 seconds. In seconds: the bars grow (0 to 0.7), the indicator drags the content
+ * up (1.6 to 2.3), the three steps come in one after the other (2 to 2.9), and it drags the
+ * content down (4.6 to 5.3), while the bars go back. With reduced motion, the top of the screen,
+ * with the bars full.
+ */
+.kit-section-header-coffee {
+  --kit-section-header-coffee-loop: 6s;
+  --kit-section-header-coffee-picture: 144px;
+  --kit-section-header-coffee-scroll: calc(
+    var(--kit-section-header-coffee-picture) + var(--kit-spacing-xl)
+  );
+  flex: none;
+  height: calc(367px - var(--kit-size-hit-target));
+  overflow: hidden;
+}
+.kit-section-header-coffee-scroll {
+  animation: kit-section-header-coffee-scroll
+    var(--kit-section-header-coffee-loop) infinite;
+}
+.kit-section-header-coffee-picture {
+  flex: none;
+  width: var(--kit-section-header-coffee-picture);
+  height: var(--kit-section-header-coffee-picture);
+  overflow: hidden;
+  border-radius: var(--kit-radius-md);
+}
+.kit-section-header-coffee-picture > .kit-picture {
+  border-radius: 0;
+}
+.kit-section-header-coffee-taste {
+  gap: var(--kit-spacing-md);
+}
+.kit-section-header-coffee-name {
+  width: 56px;
+}
+.kit-section-header-coffee-bar {
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--kit-color-muted);
+}
+.kit-section-header-coffee-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--kit-color-primary);
+  transform-origin: left;
+  animation: kit-section-header-coffee-bar var(--kit-section-header-coffee-loop)
+    infinite;
+}
+.kit-section-header-coffee-steps > div {
+  flex: 1;
+  padding: var(--kit-spacing-md);
+  animation: kit-section-header-coffee-step-1
+    var(--kit-section-header-coffee-loop) infinite;
+}
+.kit-section-header-coffee-steps > div:nth-child(2) {
+  animation-name: kit-section-header-coffee-step-2;
+}
+.kit-section-header-coffee-steps > div:nth-child(3) {
+  animation-name: kit-section-header-coffee-step-3;
+}
+/* At the height of the first header, on its empty side: it covers no text and no bar. */
+.kit-section-header-coffee > .kit-touch {
+  --kit-section-header-coffee-low: calc(
+    var(--kit-spacing-md) + var(--kit-section-header-coffee-scroll) +
+      var(--kit-type-heading-line) / 2
+  );
+  left: calc(100% - 44px);
+  animation: kit-section-header-coffee-touch
+    var(--kit-section-header-coffee-loop) infinite;
+}
+
+@keyframes kit-section-header-coffee-scroll {
+  0%,
+  27% {
+    translate: 0 0;
+    animation-timing-function: ease-in-out;
+  }
+  38.5%,
+  76.5% {
+    translate: 0 calc(-1 * var(--kit-section-header-coffee-scroll));
+    animation-timing-function: ease-in-out;
+  }
+  88%,
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes kit-section-header-coffee-bar {
+  0% {
+    scale: 0 1;
+    animation-timing-function: ease-out;
+  }
+  12%,
+  78% {
+    scale: 1 1;
+    animation-timing-function: ease-in;
+  }
+  88%,
+  100% {
+    scale: 0 1;
+  }
+}
+@keyframes kit-section-header-coffee-step-1 {
+  0%,
+  33% {
+    opacity: 0;
+    translate: 0 12px;
+    animation-timing-function: ease-out;
+  }
+  40%,
+  88% {
+    opacity: 1;
+    translate: 0 0;
+    animation-timing-function: step-end;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+@keyframes kit-section-header-coffee-step-2 {
+  0%,
+  37% {
+    opacity: 0;
+    translate: 0 12px;
+    animation-timing-function: ease-out;
+  }
+  44%,
+  88% {
+    opacity: 1;
+    translate: 0 0;
+    animation-timing-function: step-end;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+@keyframes kit-section-header-coffee-step-3 {
+  0%,
+  41% {
+    opacity: 0;
+    translate: 0 12px;
+    animation-timing-function: ease-out;
+  }
+  48%,
+  88% {
+    opacity: 1;
+    translate: 0 0;
+    animation-timing-function: step-end;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+@keyframes kit-section-header-coffee-touch {
+  0%,
+  21% {
+    top: var(--kit-section-header-coffee-low);
+    opacity: 0;
+    scale: 1;
+  }
+  25% {
+    top: var(--kit-section-header-coffee-low);
+    opacity: 1;
+    scale: 1;
+  }
+  27% {
+    top: var(--kit-section-header-coffee-low);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-in-out;
+  }
+  38.5% {
+    top: calc(
+      var(--kit-section-header-coffee-low) -
+        var(--kit-section-header-coffee-scroll)
+    );
+    opacity: 1;
+    scale: 0.85;
+  }
+  42%,
+  71% {
+    top: calc(
+      var(--kit-section-header-coffee-low) -
+        var(--kit-section-header-coffee-scroll)
+    );
+    opacity: 0;
+    scale: 1;
+  }
+  74.5% {
+    top: calc(
+      var(--kit-section-header-coffee-low) -
+        var(--kit-section-header-coffee-scroll)
+    );
+    opacity: 1;
+    scale: 1;
+  }
+  76.5% {
+    top: calc(
+      var(--kit-section-header-coffee-low) -
+        var(--kit-section-header-coffee-scroll)
+    );
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-in-out;
+  }
+  88% {
+    top: var(--kit-section-header-coffee-low);
+    opacity: 1;
+    scale: 0.85;
+  }
+  91.5%,
+  100% {
+    top: var(--kit-section-header-coffee-low);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-section-header-shop-screen[data-screen],
+  .kit-section-header-shop .kit-stack .kit-button,
+  .kit-section-header-shop .kit-icon-button,
+  .kit-section-header-coffee-scroll,
+  .kit-section-header-coffee-bar > span,
+  .kit-section-header-coffee-steps > div {
+    animation: none;
+  }
+}
+
 /* ---------- Card ---------- */
 
 /*
