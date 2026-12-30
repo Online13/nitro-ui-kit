@@ -14897,6 +14897,446 @@
   padding-block: var(--kit-spacing-md);
 }
 
+/*
+ * The use cases of the Divider page. The lines never move: the rows and the figures change around
+ * them. With reduced motion, each preview shows one still state, with no indicator.
+ *
+ * "Settings list": the settings of a camper van, under a picture of it made of the layers of
+ * `public/camper`. A pressed row is `muted`, as `Item`, up to the lines around it, and the value of
+ * the row changes `motion.press` (0.15) after the release, with the van. The closed roof is the
+ * open one moved down behind the van. The loop lasts 8 seconds: the indicator presses "Pop-up roof"
+ * (12% to 15%, open from 17%), then "Awning" (29% to 32%, out from 34%), goes aside, comes back,
+ * and presses "Awning" (64%, rolled up from 69%), then "Pop-up roof" (81%, closed from 86%). It
+ * presses between the title and the value, and covers neither. The base styles are the open state,
+ * which shows with reduced motion.
+ */
+.kit-divider-camper {
+  --kit-divider-camper-loop: 8s;
+  /* An `icon` media, the padding of the item, and the line. */
+  --kit-divider-camper-row: calc(
+    var(--kit-size-hit-target) - var(--kit-spacing-xs) +
+      (var(--kit-spacing-md) + var(--kit-spacing-xxs)) * 2 +
+      var(--kit-size-hairline)
+  );
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  /* The bottom safe area. */
+  padding-bottom: 34px;
+}
+
+.kit-divider-camper-picture {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.kit-divider-camper-picture > .kit-picture {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border-radius: 0;
+}
+.kit-divider-camper-picture > .kit-type-title {
+  position: absolute;
+  top: var(--kit-spacing-lg);
+  left: var(--kit-spacing-screen);
+  color: var(--kit-palette-white);
+}
+/* The awning unrolls from the rail of the van, 78 of the 186 of its view box. */
+.kit-divider-camper-picture > [data-demo-part='awning'] {
+  transform-origin: 50% 41.935%;
+}
+
+/* The two values of a row, one over the other, against the end of the row. */
+.kit-divider-camper-value {
+  display: grid;
+  justify-items: end;
+}
+.kit-divider-camper-value > span {
+  grid-area: 1 / 1;
+}
+.kit-divider-camper-value > [data-demo-state='closed'] {
+  opacity: 0;
+}
+
+.kit-divider-camper .kit-item[data-demo-part='roof'] {
+  animation: kit-divider-camper-roof-press var(--kit-divider-camper-loop)
+    step-end infinite;
+}
+.kit-divider-camper .kit-item[data-demo-part='awning'] {
+  animation: kit-divider-camper-awning-press var(--kit-divider-camper-loop)
+    step-end infinite;
+}
+.kit-divider-camper [data-demo-part='roof'] [data-demo-state='open'] {
+  animation: kit-divider-camper-roof-open var(--kit-divider-camper-loop)
+    step-end infinite;
+}
+.kit-divider-camper [data-demo-part='roof'] [data-demo-state='closed'] {
+  animation: kit-divider-camper-roof-closed var(--kit-divider-camper-loop)
+    step-end infinite;
+}
+.kit-divider-camper [data-demo-part='awning'] [data-demo-state='open'] {
+  animation: kit-divider-camper-awning-open var(--kit-divider-camper-loop)
+    step-end infinite;
+}
+.kit-divider-camper [data-demo-part='awning'] [data-demo-state='closed'] {
+  animation: kit-divider-camper-awning-closed var(--kit-divider-camper-loop)
+    step-end infinite;
+}
+.kit-divider-camper-picture > [data-demo-part='roof'] {
+  animation: kit-divider-camper-roof var(--kit-divider-camper-loop) infinite;
+}
+.kit-divider-camper-picture > [data-demo-part='awning'] {
+  animation: kit-divider-camper-awning var(--kit-divider-camper-loop) infinite;
+}
+.kit-divider-camper .kit-touch {
+  animation: kit-divider-camper-touch var(--kit-divider-camper-loop) infinite;
+}
+
+@keyframes kit-divider-camper-roof-press {
+  0%,
+  15%,
+  84% {
+    background: transparent;
+  }
+  12%,
+  81% {
+    background: var(--kit-color-muted);
+  }
+}
+@keyframes kit-divider-camper-awning-press {
+  0%,
+  32%,
+  67% {
+    background: transparent;
+  }
+  29%,
+  64% {
+    background: var(--kit-color-muted);
+  }
+}
+@keyframes kit-divider-camper-roof-open {
+  0%,
+  86% {
+    opacity: 0;
+  }
+  17% {
+    opacity: 1;
+  }
+}
+@keyframes kit-divider-camper-roof-closed {
+  0%,
+  86% {
+    opacity: 1;
+  }
+  17% {
+    opacity: 0;
+  }
+}
+@keyframes kit-divider-camper-awning-open {
+  0%,
+  69% {
+    opacity: 0;
+  }
+  34% {
+    opacity: 1;
+  }
+}
+@keyframes kit-divider-camper-awning-closed {
+  0%,
+  69% {
+    opacity: 1;
+  }
+  34% {
+    opacity: 0;
+  }
+}
+@keyframes kit-divider-camper-roof {
+  0%,
+  17% {
+    translate: 0 20px;
+    animation-timing-function: ease-in-out;
+  }
+  25%,
+  86% {
+    translate: 0 0;
+    animation-timing-function: ease-in-out;
+  }
+  94%,
+  100% {
+    translate: 0 20px;
+  }
+}
+@keyframes kit-divider-camper-awning {
+  0%,
+  34% {
+    scale: 1 0;
+    animation-timing-function: ease-in-out;
+  }
+  43%,
+  69% {
+    scale: 1 1;
+    animation-timing-function: ease-in-out;
+  }
+  78%,
+  100% {
+    scale: 1 0;
+  }
+}
+@keyframes kit-divider-camper-touch {
+  0%,
+  4% {
+    left: 72%;
+    top: calc(var(--kit-divider-camper-row) * 1);
+    opacity: 0;
+    scale: 1;
+  }
+  10% {
+    left: 62%;
+    top: calc(var(--kit-divider-camper-row) * 0.5);
+    opacity: 1;
+    scale: 1;
+  }
+  12%,
+  15% {
+    left: 62%;
+    top: calc(var(--kit-divider-camper-row) * 0.5);
+    opacity: 1;
+    scale: 0.85;
+  }
+  17%,
+  21% {
+    left: 62%;
+    top: calc(var(--kit-divider-camper-row) * 0.5);
+    opacity: 1;
+    scale: 1;
+  }
+  27% {
+    left: 62%;
+    top: calc(var(--kit-divider-camper-row) * 1.5);
+    opacity: 1;
+    scale: 1;
+  }
+  29%,
+  32% {
+    left: 62%;
+    top: calc(var(--kit-divider-camper-row) * 1.5);
+    opacity: 1;
+    scale: 0.85;
+  }
+  34%,
+  36% {
+    left: 62%;
+    top: calc(var(--kit-divider-camper-row) * 1.5);
+    opacity: 1;
+    scale: 1;
+  }
+  41%,
+  56% {
+    left: 72%;
+    top: calc(var(--kit-divider-camper-row) * 2);
+    opacity: 0;
+    scale: 1;
+  }
+  62% {
+    left: 62%;
+    top: calc(var(--kit-divider-camper-row) * 1.5);
+    opacity: 1;
+    scale: 1;
+  }
+  64%,
+  67% {
+    left: 62%;
+    top: calc(var(--kit-divider-camper-row) * 1.5);
+    opacity: 1;
+    scale: 0.85;
+  }
+  69%,
+  73% {
+    left: 62%;
+    top: calc(var(--kit-divider-camper-row) * 1.5);
+    opacity: 1;
+    scale: 1;
+  }
+  79% {
+    left: 62%;
+    top: calc(var(--kit-divider-camper-row) * 0.5);
+    opacity: 1;
+    scale: 1;
+  }
+  81%,
+  84% {
+    left: 62%;
+    top: calc(var(--kit-divider-camper-row) * 0.5);
+    opacity: 1;
+    scale: 0.85;
+  }
+  86%,
+  88% {
+    left: 62%;
+    top: calc(var(--kit-divider-camper-row) * 0.5);
+    opacity: 1;
+    scale: 1;
+  }
+  93%,
+  100% {
+    left: 72%;
+    top: calc(var(--kit-divider-camper-row) * 1);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
+ * "Figures in a row": the profile of a climber. The indicator presses "Follow", and the figure
+ * between the two lines goes up by one; it presses "Following", and the figure goes back. The
+ * columns share the width, so the lines stay where they are. The loop lasts 6 seconds: presses at
+ * 20% and 70%, for 4%, and the change `motion.press` (0.15) after the release. With reduced motion,
+ * the profile is not followed yet.
+ */
+.kit-divider-climber {
+  --kit-divider-climber-loop: 6s;
+  gap: var(--kit-spacing-lg);
+  padding-block: 0;
+}
+
+/* The portrait stands over the lower edge of the cover, with a ring in the screen color. */
+.kit-divider-climber-cover {
+  align-self: stretch;
+  height: 116px;
+  overflow: hidden;
+  border-radius: var(--kit-radius-md);
+}
+.kit-divider-climber-head > .kit-avatar {
+  margin-top: calc(var(--kit-size-avatar) / -2 - var(--kit-spacing-sm));
+  outline: var(--kit-spacing-xs) solid var(--kit-color-background);
+  z-index: 1;
+}
+
+.kit-divider-climber-swap,
+.kit-divider-climber-follow {
+  display: grid;
+}
+.kit-divider-climber-swap > span,
+.kit-divider-climber-follow > .kit-button {
+  grid-area: 1 / 1;
+}
+.kit-divider-climber [data-demo-state='after'] {
+  opacity: 0;
+  animation: kit-divider-climber-after var(--kit-divider-climber-loop) step-end
+    infinite;
+}
+.kit-divider-climber [data-demo-state='before'] {
+  animation: kit-divider-climber-before var(--kit-divider-climber-loop) step-end
+    infinite;
+}
+.kit-divider-climber-follow {
+  animation: kit-divider-climber-press var(--kit-divider-climber-loop) infinite;
+}
+.kit-divider-climber-follow > .kit-touch {
+  animation: kit-divider-climber-touch var(--kit-divider-climber-loop) infinite;
+}
+
+@keyframes kit-divider-climber-after {
+  0%,
+  76.5% {
+    opacity: 0;
+  }
+  26.5% {
+    opacity: 1;
+  }
+}
+@keyframes kit-divider-climber-before {
+  0%,
+  76.5% {
+    opacity: 1;
+  }
+  26.5% {
+    opacity: 0;
+  }
+}
+/* Built on Pressable: `motion.press` is 2.5% of the loop. */
+@keyframes kit-divider-climber-press {
+  0%,
+  20%,
+  26.5%,
+  70%,
+  76.5%,
+  100% {
+    transform: scale(1);
+    animation-timing-function: ease-out;
+  }
+  22.5%,
+  24%,
+  72.5%,
+  74% {
+    transform: scale(var(--kit-motion-press-scale));
+    animation-timing-function: ease-out;
+  }
+}
+/* It presses beside the label, which stays readable. */
+@keyframes kit-divider-climber-touch {
+  0%,
+  8% {
+    left: 82%;
+    top: 130%;
+    opacity: 0;
+    scale: 1;
+  }
+  17%,
+  26.5%,
+  30% {
+    left: 72%;
+    top: 50%;
+    opacity: 1;
+    scale: 1;
+  }
+  20%,
+  24% {
+    left: 72%;
+    top: 50%;
+    opacity: 1;
+    scale: 0.85;
+  }
+  38%,
+  58% {
+    left: 82%;
+    top: 130%;
+    opacity: 0;
+    scale: 1;
+  }
+  67%,
+  76.5%,
+  80% {
+    left: 72%;
+    top: 50%;
+    opacity: 1;
+    scale: 1;
+  }
+  70%,
+  74% {
+    left: 72%;
+    top: 50%;
+    opacity: 1;
+    scale: 0.85;
+  }
+  88%,
+  100% {
+    left: 82%;
+    top: 130%;
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-divider-camper *,
+  .kit-divider-climber * {
+    animation: none !important;
+  }
+}
+
 /* ---------- Slider ---------- */
 
 /*
@@ -20476,6 +20916,63 @@
     /* Over the rules above, which are more specific. Half of the loop: the planes are apart. */
     animation-delay: -10s !important;
     animation-play-state: paused !important;
+  }
+}
+
+/* ---------- Messages ---------- */
+
+/*
+ * How a `Toast` and a `Snackbar` come and leave in a use case. `kit-message-loop` is on a box around
+ * the screen, with its length in seconds in `--kit-message-loop`, a number: it counts them in
+ * `--kit-message-time`. In it, a `kit-message` comes at `--in` and leaves at `--out`, two times of
+ * the loop. It slides by `--slide`, negative from above, and fades, in `motion.press`, ease-out. The
+ * box around a message is where it is on the screen (`kit-toast-layer`, `kit-snackbar-layer`).
+ *
+ * The indicator and the screen have their own keyframes, as long as the loop. With reduced motion,
+ * the message stays.
+ */
+@property --kit-message-time {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes kit-message-time {
+  to {
+    --kit-message-time: var(--kit-message-loop);
+  }
+}
+
+.kit-message-loop {
+  animation: kit-message-time calc(var(--kit-message-loop) * 1s) linear infinite;
+}
+
+.kit-message {
+  --came: clamp(
+    0,
+    (var(--kit-message-time) - var(--in)) / var(--kit-motion-press),
+    1
+  );
+  --left: clamp(
+    0,
+    (var(--kit-message-time) - var(--out)) / var(--kit-motion-press),
+    1
+  );
+  --shown: calc(
+    var(--came) * (2 - var(--came)) * (1 - var(--left) * (2 - var(--left)))
+  );
+  max-width: 100%;
+  opacity: var(--shown);
+  translate: 0 calc((1 - var(--shown)) * var(--slide));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-message-loop {
+    animation: none;
+  }
+  .kit-message {
+    opacity: 1;
+    translate: none;
   }
 }
 
