@@ -15570,6 +15570,568 @@
   );
 }
 
+/*
+ * The two use cases of the Tabs page share a loop of 5 seconds, set on the box of the screen with
+ * `--kit-tabs-screen-loop`. The indicator presses the second tab (0.8), the third (2.4) and the
+ * first (4), on the lower edge of the tab so the label stays readable. When the press animation is
+ * over (0.4 later), as `onPress`, the labels and the panel change at once, and the line slides in
+ * `motion.press` (0.15, 3% of the loop). The panels (`data-demo-panel`) share one cell.
+ *
+ * What a panel holds then comes in, as it does when its panel is mounted: the chapters one after the
+ * other, the bars of the ratings, the books on their shelf. With reduced motion, the first tab stays
+ * selected.
+ */
+.kit-tabs-book,
+.kit-tabs-library {
+  --kit-tabs-screen-loop: 5s;
+}
+
+.kit-tabs-panels {
+  display: grid;
+}
+.kit-tabs-panels > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.kit-tabs-panels > :not([data-demo-panel='1']) {
+  visibility: hidden;
+}
+
+:is(.kit-tabs-book, .kit-tabs-library) [data-demo-tab='1'] {
+  animation:
+    kit-tabs-screen-press var(--kit-tabs-screen-loop) -1.8s infinite,
+    kit-tabs-screen-label-first var(--kit-tabs-screen-loop) step-end infinite;
+}
+:is(.kit-tabs-book, .kit-tabs-library) [data-demo-panel='1'] {
+  animation: kit-tabs-screen-panel-first var(--kit-tabs-screen-loop) step-end
+    infinite;
+}
+:is(.kit-tabs-book, .kit-tabs-library) .kit-touch {
+  top: 100%;
+  animation:
+    kit-tabs-screen-touch var(--kit-tabs-screen-loop) infinite,
+    kit-tabs-screen-touch-press var(--kit-tabs-screen-loop) infinite;
+}
+
+/*
+ * Sections of a detail screen preview: the page of a book, with its cover, blurred, behind the
+ * status bar and the header.
+ */
+.kit-tabs-book {
+  position: relative;
+}
+.kit-tabs-book > :not(.kit-tabs-book-backdrop) {
+  position: relative;
+}
+.kit-tabs-book-backdrop {
+  position: absolute;
+  top: calc(-59px - var(--kit-status-gap));
+  left: 0;
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  object-position: 50% 60%;
+  opacity: 0.45;
+  filter: blur(18px);
+  scale: 1.15;
+  mask-image: linear-gradient(black 30%, transparent 92%);
+}
+/* The status bar stays over the backdrop. */
+.kit-screen:has(.kit-tabs-book) > .kit-status {
+  z-index: 1;
+}
+.kit-tabs-book-header {
+  display: flex;
+  align-items: center;
+  gap: var(--kit-spacing-lg);
+  padding: 0 var(--kit-spacing-screen);
+}
+.kit-tabs-book-cover {
+  flex: none;
+  width: 72px;
+  height: 108px;
+  overflow: hidden;
+  border-radius: var(--kit-radius-xs);
+  box-shadow: var(--kit-shadow);
+}
+.kit-tabs-book .kit-tabs-line {
+  animation: kit-tabs-book-line var(--kit-tabs-screen-loop) infinite;
+}
+.kit-tabs-book [data-demo-tab='2'] {
+  animation:
+    kit-tabs-screen-press var(--kit-tabs-screen-loop) infinite,
+    kit-tabs-screen-label-second var(--kit-tabs-screen-loop) step-end infinite;
+}
+.kit-tabs-book [data-demo-tab='3'] {
+  animation:
+    kit-tabs-screen-press var(--kit-tabs-screen-loop) -3.4s infinite,
+    kit-tabs-screen-label-third var(--kit-tabs-screen-loop) step-end infinite;
+}
+.kit-tabs-book [data-demo-panel='2'] {
+  animation: kit-tabs-screen-panel-second var(--kit-tabs-screen-loop) step-end
+    infinite;
+}
+.kit-tabs-book [data-demo-panel='3'] {
+  animation: kit-tabs-screen-panel-third var(--kit-tabs-screen-loop) step-end
+    infinite;
+}
+
+.kit-tabs-chapter {
+  display: flex;
+  align-items: center;
+  gap: var(--kit-spacing-md);
+  height: var(--kit-size-hit-target);
+  animation: kit-tabs-book-chapter var(--kit-tabs-screen-loop) infinite
+    backwards;
+}
+.kit-tabs-chapter > :first-child {
+  width: 12px;
+}
+.kit-tabs-chapter:nth-child(2) {
+  animation-delay: 0.05s;
+}
+.kit-tabs-chapter:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+.kit-tabs-rating {
+  display: flex;
+  align-items: center;
+  gap: var(--kit-spacing-xl);
+}
+.kit-tabs-rating-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--kit-spacing-xs);
+}
+.kit-tabs-rating-stars {
+  display: flex;
+  color: var(--kit-color-accent);
+}
+.kit-tabs-rating-rows {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--kit-spacing-xs);
+}
+.kit-tabs-rating-row {
+  display: flex;
+  align-items: center;
+  gap: var(--kit-spacing-sm);
+}
+.kit-tabs-rating-row > .kit-type-caption {
+  width: 8px;
+}
+
+/* A bar that shows a part of a whole: a view of the app, `primary` on `muted`. */
+.kit-tabs-meter {
+  display: block;
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--kit-color-muted);
+}
+.kit-tabs-meter > span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--kit-color-primary);
+  transform-origin: 0 50%;
+}
+.kit-tabs-rating .kit-tabs-meter > span {
+  animation: kit-tabs-book-rating var(--kit-tabs-screen-loop) infinite;
+}
+
+/*
+ * Lists of one collection preview: the books of each list stand on a shelf as wide as the screen,
+ * with what is read, or the number of pages, under it. The indicator presses To read, then Finished,
+ * which is disabled: nothing changes. It then presses Reading.
+ */
+.kit-tabs-library .kit-tabs-line {
+  animation: kit-tabs-library-line var(--kit-tabs-screen-loop) infinite;
+}
+.kit-tabs-library [data-demo-tab='2'] {
+  animation:
+    kit-tabs-screen-press var(--kit-tabs-screen-loop) infinite,
+    kit-tabs-screen-label-long var(--kit-tabs-screen-loop) step-end infinite;
+}
+.kit-tabs-library [data-demo-panel='2'] {
+  animation: kit-tabs-screen-panel-long var(--kit-tabs-screen-loop) step-end
+    infinite;
+}
+
+.kit-tabs-shelf {
+  --kit-tabs-shelf-height: 150px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  justify-content: space-between;
+  align-items: start;
+  padding: var(--kit-spacing-md) var(--kit-spacing-xs) 0;
+}
+.kit-tabs-shelf-board {
+  position: absolute;
+  top: calc(var(--kit-spacing-md) + var(--kit-tabs-shelf-height));
+  left: calc(var(--kit-spacing-screen) * -1);
+  width: 393px;
+  max-width: none;
+  height: 18px;
+  /* The site rounds the images of a page: the shelf runs to the edges of the screen. */
+  border-radius: 0;
+}
+.kit-tabs-shelf-book {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kit-spacing-sm);
+}
+.kit-tabs-shelf-cover {
+  height: var(--kit-tabs-shelf-height);
+  margin-bottom: calc(18px + var(--kit-spacing-xs));
+  overflow: hidden;
+  border-radius: 2px 4px 0 0;
+  box-shadow: var(--kit-shadow);
+}
+.kit-tabs-shelf-cover > .kit-picture {
+  border-radius: 0;
+}
+.kit-tabs-shelf-book > .kit-tabs-meter {
+  flex: none;
+}
+.kit-tabs-shelf-book > .kit-type-caption {
+  text-align: center;
+}
+.kit-tabs-shelf-plant {
+  height: 126px;
+  margin: 24px auto 0;
+}
+
+.kit-tabs-shelf[data-demo-panel='1']
+  > :is(.kit-tabs-shelf-book, .kit-tabs-shelf-plant) {
+  animation: kit-tabs-library-reading var(--kit-tabs-screen-loop) infinite
+    backwards;
+}
+.kit-tabs-shelf[data-demo-panel='2'] > .kit-tabs-shelf-book {
+  animation: kit-tabs-library-to-read var(--kit-tabs-screen-loop) infinite
+    backwards;
+}
+.kit-tabs-shelf[data-demo-panel] > :nth-child(3) {
+  animation-delay: 0.06s;
+}
+.kit-tabs-shelf[data-demo-panel] > :nth-child(4) {
+  animation-delay: 0.12s;
+}
+
+@keyframes kit-tabs-screen-press {
+  0%,
+  16% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  19%,
+  21% {
+    opacity: var(--kit-motion-press-opacity);
+    animation-timing-function: ease-out;
+  }
+  24%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-tabs-screen-label-first {
+  0% {
+    color: var(--kit-color-text);
+  }
+  24% {
+    color: var(--kit-color-on-muted);
+  }
+  88%,
+  100% {
+    color: var(--kit-color-text);
+  }
+}
+
+@keyframes kit-tabs-screen-panel-first {
+  0% {
+    visibility: visible;
+  }
+  24% {
+    visibility: hidden;
+  }
+  88%,
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-tabs-screen-label-second {
+  0% {
+    color: var(--kit-color-on-muted);
+  }
+  24% {
+    color: var(--kit-color-text);
+  }
+  56%,
+  100% {
+    color: var(--kit-color-on-muted);
+  }
+}
+
+@keyframes kit-tabs-screen-panel-second {
+  0% {
+    visibility: hidden;
+  }
+  24% {
+    visibility: visible;
+  }
+  56%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-tabs-screen-label-third {
+  0% {
+    color: var(--kit-color-on-muted);
+  }
+  56% {
+    color: var(--kit-color-text);
+  }
+  88%,
+  100% {
+    color: var(--kit-color-on-muted);
+  }
+}
+
+@keyframes kit-tabs-screen-panel-third {
+  0% {
+    visibility: hidden;
+  }
+  56% {
+    visibility: visible;
+  }
+  88%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-tabs-screen-label-long {
+  0% {
+    color: var(--kit-color-on-muted);
+  }
+  24% {
+    color: var(--kit-color-text);
+  }
+  88%,
+  100% {
+    color: var(--kit-color-on-muted);
+  }
+}
+
+@keyframes kit-tabs-screen-panel-long {
+  0% {
+    visibility: hidden;
+  }
+  24% {
+    visibility: visible;
+  }
+  88%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-tabs-book-line {
+  0%,
+  24% {
+    left: 0;
+    animation-timing-function: ease-out;
+  }
+  27%,
+  56% {
+    left: calc(100% / 3);
+    animation-timing-function: ease-out;
+  }
+  59%,
+  88% {
+    left: calc(200% / 3);
+    animation-timing-function: ease-out;
+  }
+  91%,
+  100% {
+    left: 0;
+  }
+}
+
+@keyframes kit-tabs-library-line {
+  0%,
+  24% {
+    left: 0;
+    animation-timing-function: ease-out;
+  }
+  27%,
+  88% {
+    left: calc(100% / 3);
+    animation-timing-function: ease-out;
+  }
+  91%,
+  100% {
+    left: 0;
+  }
+}
+
+@keyframes kit-tabs-book-chapter {
+  0%,
+  24% {
+    opacity: 0;
+    translate: 0 10px;
+    animation-timing-function: ease-out;
+  }
+  28%,
+  100% {
+    opacity: 1;
+    translate: 0;
+  }
+}
+
+@keyframes kit-tabs-book-rating {
+  0%,
+  56% {
+    scale: 0 1;
+    animation-timing-function: ease-out;
+  }
+  65%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-tabs-library-to-read {
+  0%,
+  24% {
+    opacity: 0;
+    translate: 0 -12px;
+    animation-timing-function: ease-out;
+  }
+  29%,
+  100% {
+    opacity: 1;
+    translate: 0;
+  }
+}
+
+@keyframes kit-tabs-library-reading {
+  0%,
+  60% {
+    opacity: 1;
+    translate: 0;
+    animation-timing-function: step-end;
+  }
+  61%,
+  88% {
+    opacity: 0;
+    translate: 0 -12px;
+    animation-timing-function: ease-out;
+  }
+  93%,
+  100% {
+    opacity: 1;
+    translate: 0;
+  }
+}
+
+@keyframes kit-tabs-screen-touch {
+  0%,
+  4% {
+    left: calc(50% + 30px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  8% {
+    left: calc(50% + 30px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  15%,
+  34% {
+    left: 50%;
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  46%,
+  66% {
+    left: calc(500% / 6);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  78%,
+  88% {
+    left: calc(100% / 6);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  94%,
+  100% {
+    left: calc(100% / 6);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-tabs-screen-touch-press {
+  0%,
+  16% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  19%,
+  21% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  24%,
+  48% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  51%,
+  53% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  56%,
+  80% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  83%,
+  85% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  88%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.kit-tabs-book, .kit-tabs-library)
+    :is(
+      .kit-tabs-line,
+      .kit-tabs-trigger,
+      [data-demo-panel],
+      .kit-tabs-chapter,
+      .kit-tabs-meter > span
+    ),
+  .kit-tabs-shelf[data-demo-panel]
+    > :is(.kit-tabs-shelf-book, .kit-tabs-shelf-plant) {
+    animation: none;
+  }
+}
+
 /* ---------- Accordion ---------- */
 
 /*
