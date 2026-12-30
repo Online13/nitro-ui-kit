@@ -183,86 +183,136 @@ Without `background`, only the icon shows: it fits in a bar, next to the title o
 `background` draws a circle behind the icon, for the main action of a block, such as play in a player.
 
 <PhonePreview view="bottom">
-  <div className="kit-body">
-    <span className="kit-type-heading">Chapters</span>
-    <div className="kit-item-group">
-      <div className="kit-item">
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Chapter 2</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Finished
-          </span>
-        </div>
-      </div>
-      <div className="kit-item">
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Chapter 3</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            12 min left
-          </span>
-        </div>
-      </div>
-      <div className="kit-item">
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Chapter 4</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            24 min
-          </span>
-        </div>
-      </div>
-    </div>
+  <div className="kit-fill kit-icon-button-bird-picture">
+    <img className="kit-picture" src="/birds/kingfisher.svg" alt="" />
   </div>
-  <div className="kit-body" data-safe-area="bottom">
-    <div className="kit-surface">
-      <div className="kit-item">
-        <div className="kit-item-media" data-variant="icon">
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z" />
-            </svg>
-          </span>
+  <div
+    className="kit-body kit-icon-button-bird-sheet"
+    data-safe-area="bottom"
+    data-gap="lg"
+  >
+    <div className="kit-stack" data-gap="xs">
+      <span className="kit-type-title">Kingfisher</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Recorded by the river, 6:12 AM
+      </span>
+    </div>
+    <div className="kit-touch-area kit-icon-button-bird-player">
+      <span
+        className="kit-icon-button"
+        data-background="primary"
+        data-demo-press
+      >
+        <span
+          className="kit-icon"
+          data-color="onPrimary"
+          data-demo-state="paused"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </span>
+        <span
+          className="kit-icon"
+          data-color="onPrimary"
+          data-demo-state="playing"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+          </svg>
+        </span>
+      </span>
+      <div className="kit-icon-button-bird-wave">
+        <div className="kit-icon-button-bird-bars">
+          <span style={{ height: 8 }} />
+          <span style={{ height: 14 }} />
+          <span style={{ height: 22 }} />
+          <span style={{ height: 12 }} />
+          <span style={{ height: 18 }} />
+          <span style={{ height: 30 }} />
+          <span style={{ height: 24 }} />
+          <span style={{ height: 10 }} />
+          <span style={{ height: 16 }} />
+          <span style={{ height: 28 }} />
+          <span style={{ height: 34 }} />
+          <span style={{ height: 20 }} />
+          <span style={{ height: 12 }} />
+          <span style={{ height: 24 }} />
+          <span style={{ height: 32 }} />
+          <span style={{ height: 18 }} />
+          <span style={{ height: 8 }} />
+          <span style={{ height: 14 }} />
+          <span style={{ height: 26 }} />
+          <span style={{ height: 20 }} />
+          <span style={{ height: 30 }} />
+          <span style={{ height: 16 }} />
+          <span style={{ height: 10 }} />
+          <span style={{ height: 22 }} />
+          <span style={{ height: 14 }} />
+          <span style={{ height: 8 }} />
         </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Jane Eyre</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Chapter 3
-          </span>
-        </div>
-        <div className="kit-item-actions">
-          <span className="kit-icon-button" data-background="primary">
-            <span className="kit-icon" data-color="onPrimary">
-              <svg viewBox="0 0 24 24">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-            </span>
-          </span>
+        <div className="kit-icon-button-bird-bars" data-played>
+          <span style={{ height: 8 }} />
+          <span style={{ height: 14 }} />
+          <span style={{ height: 22 }} />
+          <span style={{ height: 12 }} />
+          <span style={{ height: 18 }} />
+          <span style={{ height: 30 }} />
+          <span style={{ height: 24 }} />
+          <span style={{ height: 10 }} />
+          <span style={{ height: 16 }} />
+          <span style={{ height: 28 }} />
+          <span style={{ height: 34 }} />
+          <span style={{ height: 20 }} />
+          <span style={{ height: 12 }} />
+          <span style={{ height: 24 }} />
+          <span style={{ height: 32 }} />
+          <span style={{ height: 18 }} />
+          <span style={{ height: 8 }} />
+          <span style={{ height: 14 }} />
+          <span style={{ height: 26 }} />
+          <span style={{ height: 20 }} />
+          <span style={{ height: 30 }} />
+          <span style={{ height: 16 }} />
+          <span style={{ height: 10 }} />
+          <span style={{ height: 22 }} />
+          <span style={{ height: 14 }} />
+          <span style={{ height: 8 }} />
         </div>
       </div>
+      <span
+        className="kit-type-secondary kit-icon-button-bird-time"
+        data-text-color="secondary"
+      >
+        <span data-demo-time="0">0:00</span>
+        <span data-demo-time="1">0:01</span>
+        <span data-demo-time="2">0:02</span>
+      </span>
+      <span className="kit-touch" aria-hidden />
     </div>
   </div>
 </PhonePreview>
 
 ```tsx
-<Item
-  onPress={openPlayer}
-  style={{ background: theme.surface, cornerRadius: radius.md }}
+<View
+  layout={{
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    padding: spacing.md,
+  }}
+  style={{ background: theme.surface, cornerRadius: radius.lg }}
 >
-  <ItemMedia variant="icon">
-    <Icon source={icons.book} />
-  </ItemMedia>
-  <ItemContent>
-    <ItemTitle>Jane Eyre</ItemTitle>
-    <ItemDescription>Chapter 3</ItemDescription>
-  </ItemContent>
-  <ItemActions>
-    <IconButton
-      icon={playing ? icons.pause : icons.play}
-      onPress={togglePlay}
-      color={theme.onPrimary}
-      background={theme.primary}
-    />
-  </ItemActions>
-</Item>
+  <IconButton
+    icon={playing ? icons.pause : icons.play}
+    onPress={togglePlay}
+    color={theme.onPrimary}
+    background={theme.primary}
+  />
+  {/* A component of the app: the bars of the recording. */}
+  <Waveform recording={recording} position={position} />
+  <Text variant="secondary">{formatTime(position)}</Text>
+</View>
 ```
 
 ### Small button over a cover
@@ -471,8 +521,8 @@ function FavoriteCover({
 `disabled` dims the button to `opacity.disabled` and ignores presses. Disable an action that has nothing to act on, such as the previous chapter on the first one.
 
 <PhonePreview view="bottom">
-  <div className="kit-body">
-    <span>
+  <div className="kit-body kit-icon-button-chapters">
+    <span data-demo-chapter="1">
       Mr. Bennet was so odd a mixture of quick parts, sarcastic humour, reserve,
       and caprice, that the experience of three-and-twenty years had been
       insufficient to make his wife understand his character. Her mind was less
@@ -481,27 +531,48 @@ function FavoriteCover({
       herself nervous. The business of her life was to get her daughters
       married; its solace was visiting and news.
     </span>
+    <span data-demo-chapter="2">
+      Mr. Bennet was among the earliest of those who waited on Mr. Bingley. He
+      had always intended to visit him, though to the last always assuring his
+      wife that he should not go; and till the evening after the visit was paid
+      she had no knowledge of it. It was then disclosed in the following manner.
+      Observing his second daughter employed in trimming a hat, he suddenly
+      addressed her with: “I hope Mr. Bingley will like it, Lizzy.” “We are not
+      in a way to know what Mr. Bingley likes,” said her mother.
+    </span>
   </div>
   <div className="kit-separator" />
   <div className="kit-body" data-safe-area="bottom">
-    <div className="kit-row" data-justify="between">
-      <span className="kit-icon-button" data-disabled>
+    <div
+      className="kit-row kit-touch-area kit-icon-button-chapter-bar"
+      data-justify="between"
+    >
+      <span
+        className="kit-icon-button"
+        data-disabled
+        data-demo-press="previous"
+      >
         <span className="kit-icon">
           <svg viewBox="0 0 24 24">
             <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
           </svg>
         </span>
       </span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Chapter 1 of 61
+      <span
+        className="kit-type-secondary kit-icon-button-chapters"
+        data-text-color="secondary"
+      >
+        <span data-demo-chapter="1">Chapter 1 of 61</span>
+        <span data-demo-chapter="2">Chapter 2 of 61</span>
       </span>
-      <span className="kit-icon-button">
+      <span className="kit-icon-button" data-demo-press="next">
         <span className="kit-icon">
           <svg viewBox="0 0 24 24">
             <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
           </svg>
         </span>
       </span>
+      <span className="kit-touch" aria-hidden />
     </div>
   </div>
 </PhonePreview>
