@@ -949,6 +949,41 @@
 }
 
 /*
+ * The "Custom feedback" screen: a list of conversations, in rows as wide as the screen. A
+ * `kit-touch` presses the third one, on the loop of the "Tappable card" screen. The row does not
+ * scale: its background is `muted` from press-in to release, with no transition. With reduced
+ * motion, the row stays pressed.
+ */
+.kit-pressable-chats {
+  padding-top: var(--kit-spacing-sm);
+}
+
+.kit-pressable-chat-demo > .kit-pressable {
+  animation: kit-pressable-chat-press 4s step-end infinite;
+}
+.kit-pressable-chat-demo > .kit-touch {
+  top: 50%;
+  left: 72%;
+  animation: kit-pressable-book-touch 4s infinite;
+}
+
+@keyframes kit-pressable-chat-press {
+  30% {
+    background: var(--kit-color-muted);
+  }
+  40% {
+    background: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-pressable-chat-demo > .kit-pressable {
+    background: var(--kit-color-muted);
+    animation: none;
+  }
+}
+
+/*
  * Top preview of the Pressable page: four things an app builds on `Pressable`. A card across
  * the box (a cover, a title and an author in a row, on `surface`), then three equal columns
  * with a round avatar, a pill button and a text link, each centered in its column. The centers
