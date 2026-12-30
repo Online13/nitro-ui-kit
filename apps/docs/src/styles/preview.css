@@ -6060,7 +6060,8 @@
  * preview.
  *
  * The loop lasts 5 seconds. In seconds: the indicator fades in (0.3 to 0.6), presses `Latest` (1 to
- * 1.3), glides to `Popular` (2.6 to 3.2), presses (3.4 to 3.7) and fades out (4.1 to 4.4). The rows
+ * 1.3), fades out and back in on
+ * `Popular` (1.7 to 3.1), so that it never glides over a label, presses (3.4 to 3.7) and fades out (4.1 to 4.4). The rows
  * move for 0.4 at each release. A press takes `motion.press` (0.15, 3% of the loop).
  */
 .kit-chip-group-sort {
@@ -6270,25 +6271,27 @@
 @keyframes kit-chip-group-sort-touch {
   0%,
   6% {
-    left: calc(anchor(--kit-chip-group-latest right) - -9px);
-    top: calc(anchor(--kit-chip-group-latest bottom) - -20px);
+    left: calc(anchor(--kit-chip-group-latest right) - 1px);
+    top: calc(anchor(--kit-chip-group-latest bottom) - 3px);
     opacity: 0;
-    animation-timing-function: ease-out;
   }
-  12% {
-    left: calc(anchor(--kit-chip-group-latest right) - -9px);
-    top: calc(anchor(--kit-chip-group-latest bottom) - -20px);
-    opacity: 1;
-    animation-timing-function: ease-in-out;
-  }
-  18%,
-  52% {
+  12%,
+  34% {
     left: calc(anchor(--kit-chip-group-latest right) - 1px);
     top: calc(anchor(--kit-chip-group-latest bottom) - 3px);
     opacity: 1;
-    animation-timing-function: ease-in-out;
   }
-  64%,
+  40% {
+    left: calc(anchor(--kit-chip-group-latest right) - 1px);
+    top: calc(anchor(--kit-chip-group-latest bottom) - 3px);
+    opacity: 0;
+  }
+  54% {
+    left: calc(anchor(--kit-chip-group-popular right) - 1px);
+    top: calc(anchor(--kit-chip-group-popular bottom) - 3px);
+    opacity: 0;
+  }
+  62%,
   82% {
     left: calc(anchor(--kit-chip-group-popular right) - 1px);
     top: calc(anchor(--kit-chip-group-popular bottom) - 3px);
@@ -6311,7 +6314,9 @@
  * The results of a choice come in with a short fade, as the photos of an app do.
  *
  * The loop lasts 6 seconds. In seconds: the indicator fades in (0.24 to 0.6) and presses three times
- * (0.9 to 1.2, 2.7 to 3, 4.5 to 4.8), then fades out (5.1 to 5.4). The choice changes at each release,
+ * (0.9 to 1.2, 2.7 to 3, 4.5 to 4.8), then fades out (5.1 to 5.4).
+ * Between two presses it fades out and back in on the next chip, so that it never glides over a
+ * label. The choice changes at each release,
  * every 1.8 seconds (30% of the loop), so the third one runs the keyframes of the second one later.
  */
 .kit-chip-group-choice {
@@ -6574,32 +6579,43 @@
 @keyframes kit-chip-group-choice-touch {
   0%,
   4% {
-    left: calc(anchor(--kit-chip-group-2 right) - -9px);
-    top: calc(anchor(--kit-chip-group-2 bottom) - -20px);
+    left: calc(anchor(--kit-chip-group-2 right) - 1px);
+    top: calc(anchor(--kit-chip-group-2 bottom) - 3px);
     opacity: 0;
-    animation-timing-function: ease-out;
   }
-  10% {
-    left: calc(anchor(--kit-chip-group-2 right) - -9px);
-    top: calc(anchor(--kit-chip-group-2 bottom) - -20px);
-    opacity: 1;
-    animation-timing-function: ease-in-out;
-  }
-  14%,
-  32% {
+  10%,
+  25% {
     left: calc(anchor(--kit-chip-group-2 right) - 1px);
     top: calc(anchor(--kit-chip-group-2 bottom) - 3px);
     opacity: 1;
-    animation-timing-function: ease-in-out;
   }
-  42%,
-  62% {
+  30% {
+    left: calc(anchor(--kit-chip-group-2 right) - 1px);
+    top: calc(anchor(--kit-chip-group-2 bottom) - 3px);
+    opacity: 0;
+  }
+  35% {
+    left: calc(anchor(--kit-chip-group-3 right) - 1px);
+    top: calc(anchor(--kit-chip-group-3 bottom) - 3px);
+    opacity: 0;
+  }
+  41%,
+  55% {
     left: calc(anchor(--kit-chip-group-3 right) - 1px);
     top: calc(anchor(--kit-chip-group-3 bottom) - 3px);
     opacity: 1;
-    animation-timing-function: ease-in-out;
   }
-  72%,
+  60% {
+    left: calc(anchor(--kit-chip-group-3 right) - 1px);
+    top: calc(anchor(--kit-chip-group-3 bottom) - 3px);
+    opacity: 0;
+  }
+  65% {
+    left: calc(anchor(--kit-chip-group-1 right) - 1px);
+    top: calc(anchor(--kit-chip-group-1 bottom) - 3px);
+    opacity: 0;
+  }
+  71%,
   85% {
     left: calc(anchor(--kit-chip-group-1 right) - 1px);
     top: calc(anchor(--kit-chip-group-1 bottom) - 3px);
@@ -6615,32 +6631,43 @@
 @keyframes kit-chip-group-filter-touch {
   0%,
   4% {
-    left: calc(anchor(--kit-chip-group-1 right) - -9px);
-    top: calc(anchor(--kit-chip-group-1 bottom) - -20px);
+    left: calc(anchor(--kit-chip-group-1 right) - 1px);
+    top: calc(anchor(--kit-chip-group-1 bottom) - 3px);
     opacity: 0;
-    animation-timing-function: ease-out;
   }
-  10% {
-    left: calc(anchor(--kit-chip-group-1 right) - -9px);
-    top: calc(anchor(--kit-chip-group-1 bottom) - -20px);
-    opacity: 1;
-    animation-timing-function: ease-in-out;
-  }
-  14%,
-  32% {
+  10%,
+  25% {
     left: calc(anchor(--kit-chip-group-1 right) - 1px);
     top: calc(anchor(--kit-chip-group-1 bottom) - 3px);
     opacity: 1;
-    animation-timing-function: ease-in-out;
   }
-  42%,
-  62% {
+  30% {
+    left: calc(anchor(--kit-chip-group-1 right) - 1px);
+    top: calc(anchor(--kit-chip-group-1 bottom) - 3px);
+    opacity: 0;
+  }
+  35% {
+    left: calc(anchor(--kit-chip-group-3 right) - 1px);
+    top: calc(anchor(--kit-chip-group-3 bottom) - 3px);
+    opacity: 0;
+  }
+  41%,
+  55% {
     left: calc(anchor(--kit-chip-group-3 right) - 1px);
     top: calc(anchor(--kit-chip-group-3 bottom) - 3px);
     opacity: 1;
-    animation-timing-function: ease-in-out;
   }
-  72%,
+  60% {
+    left: calc(anchor(--kit-chip-group-3 right) - 1px);
+    top: calc(anchor(--kit-chip-group-3 bottom) - 3px);
+    opacity: 0;
+  }
+  65% {
+    left: calc(anchor(--kit-chip-group-1 right) - 1px);
+    top: calc(anchor(--kit-chip-group-1 bottom) - 3px);
+    opacity: 0;
+  }
+  71%,
   85% {
     left: calc(anchor(--kit-chip-group-1 right) - 1px);
     top: calc(anchor(--kit-chip-group-1 bottom) - 3px);
