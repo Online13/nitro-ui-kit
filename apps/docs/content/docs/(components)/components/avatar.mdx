@@ -5,12 +5,14 @@ description: A round picture of a person, with a text fallback such as initials.
 
 <PhonePreview frame="none">
   <div className="kit-body" data-align="center">
-    <div className="kit-row" data-gap="xl">
+    <div className="kit-row kit-avatar-demo" data-gap="xl">
       <span className="kit-avatar">
+        ML
         <img className="kit-picture" src="/avatars/maya.svg" alt="" />
       </span>
       <span className="kit-avatar">JD</span>
       <span className="kit-avatar" data-size="large">
+        NH
         <img className="kit-picture" src="/avatars/nora.svg" alt="" />
       </span>
     </div>
@@ -56,63 +58,84 @@ import { Avatar } from '../components/ui/avatar';
 
 In a list of people, the avatar is the media of each row. A person with no picture shows their initials, so every row keeps the same shape.
 
-<PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Book club</span>
-  </div>
-  <div className="kit-body">
-    <div className="kit-item-group">
-      <div className="kit-item">
-        <div className="kit-item-media">
-          <span className="kit-avatar">
-            <img className="kit-picture" src="/avatars/maya.svg" alt="" />
-          </span>
+<PhonePreview view="bottom">
+  <div className="kit-avatar-canoe">
+    <div className="kit-avatar-canoe-lake">
+      <img className="kit-picture" src="/canoe/lake.svg" alt="" />
+      <span className="kit-type-title">Canoe trip</span>
+    </div>
+    <div className="kit-body" data-safe-area="bottom">
+      <div className="kit-item-group">
+        <div className="kit-item" data-pressable data-demo-person="1">
+          <div className="kit-item-media">
+            <span className="kit-avatar">
+              <img className="kit-picture" src="/avatars/maya.svg" alt="" />
+            </span>
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Maya Lopez</span>
+            <span
+              className="kit-avatar-canoe-activity kit-type-secondary"
+              data-text-color="secondary"
+            >
+              <span>Loves to steer</span>
+              <span>In the canoe</span>
+            </span>
+          </div>
         </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Maya Lopez</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Reading Treasure Island
-          </span>
+        <div className="kit-item" data-pressable data-demo-person="2">
+          <div className="kit-item-media">
+            <span className="kit-avatar">JD</span>
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Jo Diaz</span>
+            <span
+              className="kit-avatar-canoe-activity kit-type-secondary"
+              data-text-color="secondary"
+            >
+              <span>Free on Saturday</span>
+              <span>In the canoe</span>
+            </span>
+          </div>
         </div>
-      </div>
-      <div className="kit-item">
-        <div className="kit-item-media">
-          <span className="kit-avatar">
-            <img className="kit-picture" src="/avatars/tom.svg" alt="" />
-          </span>
-        </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Tom Becker</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Finished Dracula
-          </span>
-        </div>
-      </div>
-      <div className="kit-item">
-        <div className="kit-item-media">
-          <span className="kit-avatar">JD</span>
-        </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Jo Diaz</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Reading The Jungle Book
-          </span>
-        </div>
-      </div>
-      <div className="kit-item">
-        <div className="kit-item-media">
-          <span className="kit-avatar">
-            <img className="kit-picture" src="/avatars/sam.svg" alt="" />
-          </span>
-        </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Sam Okafor</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Reading The Secret Garden
-          </span>
+        <div className="kit-item" data-pressable data-demo-person="3">
+          <div className="kit-item-media">
+            <span className="kit-avatar">
+              <img className="kit-picture" src="/avatars/tom.svg" alt="" />
+            </span>
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Tom Becker</span>
+            <span
+              className="kit-avatar-canoe-activity kit-type-secondary"
+              data-text-color="secondary"
+            >
+              <span>Brings the snacks</span>
+              <span>In the canoe</span>
+            </span>
+          </div>
         </div>
       </div>
     </div>
+    <div className="kit-avatar-canoe-boat" aria-hidden="true">
+      <img src="/canoe/canoe.svg" alt="" />
+      <span className="kit-avatar-canoe-seat" />
+      <span className="kit-avatar-canoe-seat" />
+      <span className="kit-avatar-canoe-seat" />
+      <span className="kit-avatar">
+        <img className="kit-picture" src="/avatars/sam.svg" alt="" />
+      </span>
+      <span className="kit-avatar" data-demo-person="1">
+        <img className="kit-picture" src="/avatars/maya.svg" alt="" />
+      </span>
+      <span className="kit-avatar" data-demo-person="2">
+        JD
+      </span>
+      <span className="kit-avatar" data-demo-person="3">
+        <img className="kit-picture" src="/avatars/tom.svg" alt="" />
+      </span>
+    </div>
+    <span className="kit-touch" aria-hidden="true" />
   </div>
 </PhonePreview>
 
@@ -137,28 +160,51 @@ function MemberRow({ member, onPress }: MemberRowProps) {
 At the top of a profile, the `large` size shows the person above their name.
 
 <PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-icon-button">
-      <span className="kit-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
-        </svg>
-      </span>
-    </span>
-  </div>
-  <div className="kit-body" data-align="center" data-gap="lg">
-    <span className="kit-avatar" data-size="large">
-      <img className="kit-picture" src="/avatars/nora.svg" alt="" />
-    </span>
-    <div className="kit-stack" data-align="center" data-gap="xs">
-      <span className="kit-type-title">Nora Haddad</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        128 books read
+  <div className="kit-avatar-profile">
+    <div className="kit-avatar-profile-sky">
+      <img src="/kites/sky.svg" alt="" />
+      <img src="/kites/yellow.svg" alt="" data-demo-kite="1" />
+      <img src="/kites/red.svg" alt="" data-demo-kite="2" />
+      <img src="/kites/violet.svg" alt="" data-demo-kite="3" />
+    </div>
+    <div className="kit-app-bar">
+      <span className="kit-icon-button">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+          </svg>
+        </span>
       </span>
     </div>
-    <span className="kit-button">
-      <span>Follow</span>
-    </span>
+    <div
+      className="kit-avatar-profile-header kit-stack"
+      data-align="center"
+      data-gap="lg"
+    >
+      <span className="kit-avatar" data-size="large">
+        NH
+        <img className="kit-picture" src="/avatars/nora.svg" alt="" />
+      </span>
+      <div className="kit-stack" data-align="center" data-gap="xs">
+        <span className="kit-type-title">Nora Haddad</span>
+        <span
+          className="kit-avatar-profile-swap kit-type-secondary"
+          data-text-color="secondary"
+        >
+          <span>480 followers</span>
+          <span>481 followers</span>
+        </span>
+      </div>
+      <div className="kit-touch-area kit-avatar-profile-swap">
+        <span className="kit-button">
+          <span>Follow</span>
+        </span>
+        <span className="kit-button" data-variant="outline">
+          <span>Following</span>
+        </span>
+        <span className="kit-touch" aria-hidden="true" />
+      </div>
+    </div>
   </div>
 </PhonePreview>
 
@@ -173,10 +219,13 @@ function ProfileHeader({ member, onFollow }: ProfileHeaderProps) {
       />
       <View layout={{ alignItems: 'center', gap: spacing.xs }}>
         <Title size="medium">{member.name}</Title>
-        <Text variant="secondary">{`${member.bookCount} books read`}</Text>
+        <Text variant="secondary">{`${member.followers} followers`}</Text>
       </View>
-      <Button onPress={onFollow}>
-        <ButtonText>Follow</ButtonText>
+      <Button
+        variant={member.following ? 'outline' : 'filled'}
+        onPress={onFollow}
+      >
+        <ButtonText>{member.following ? 'Following' : 'Follow'}</ButtonText>
       </Button>
     </View>
   );
