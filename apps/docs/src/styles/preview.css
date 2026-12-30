@@ -1443,6 +1443,215 @@
 }
 
 /*
+ * The "Action in a bar" screen: the page of a trail, with a picture of `public/trails`. A
+ * `kit-touch` presses the bookmark of the bar, which saves the trail, then presses it again. The
+ * bookmark stacks its two icons, `data-demo-state` `unsaved` and `saved`, and shows one at a time.
+ *
+ * The loop lasts 4.8 seconds. In seconds: the indicator fades in on the picture (0.19 to 0.38),
+ * glides onto the bookmark (to 0.77), presses (0.86) and releases (1.06): the icon fills on the
+ * release, when `onPress` runs, and the label of the picture slides in (to 1.3). The indicator
+ * leaves the button (1.3 to 1.68), comes back (2.69 to 3.07), presses (3.17) and releases (3.36):
+ * the trail is no longer saved, the label goes (to 3.6) and the indicator fades out (3.6 to 3.98).
+ * A press scales the button in `motion.press` (0.15, 3.125% of the loop), ease-out, and back.
+ * With reduced motion, the trail stays saved.
+ */
+.kit-icon-button-trail {
+  --kit-icon-button-trail-loop: 4.8s;
+}
+
+.kit-icon-button-trail-picture {
+  position: relative;
+  overflow: hidden;
+  height: 208px;
+  border-radius: var(--kit-radius-lg);
+}
+
+.kit-icon-button-trail-saved {
+  position: absolute;
+  bottom: var(--kit-spacing-md);
+  left: var(--kit-spacing-md);
+  padding: var(--kit-spacing-xs) var(--kit-spacing-md);
+  border-radius: 999px;
+  background: var(--kit-color-background);
+  animation: kit-icon-button-trail-label var(--kit-icon-button-trail-loop)
+    infinite;
+}
+
+.kit-icon-button-trail [data-demo-press='1'] {
+  display: inline-grid;
+  place-items: center;
+  animation: kit-icon-button-trail-press var(--kit-icon-button-trail-loop)
+    infinite;
+}
+.kit-icon-button-trail [data-demo-state] {
+  grid-area: 1 / 1;
+}
+.kit-icon-button-trail [data-demo-state='unsaved'] {
+  visibility: hidden;
+  animation: kit-icon-button-trail-unsaved var(--kit-icon-button-trail-loop)
+    step-end infinite;
+}
+.kit-icon-button-trail [data-demo-state='saved'] {
+  animation: kit-icon-button-trail-saved var(--kit-icon-button-trail-loop)
+    step-end infinite;
+}
+
+/* The middle of the bookmark, from the end of the bar: its padding, the share button, a half. */
+.kit-icon-button-trail > .kit-touch {
+  left: calc(100% - var(--kit-spacing-md) - var(--kit-size-hit-target) * 1.5);
+  animation: kit-icon-button-trail-touch var(--kit-icon-button-trail-loop)
+    infinite;
+}
+
+@keyframes kit-icon-button-trail-press {
+  0%,
+  16% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  19.125%,
+  22% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  25.125%,
+  64% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  67.125%,
+  70% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  73.125%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-icon-button-trail-unsaved {
+  0% {
+    visibility: visible;
+  }
+  22% {
+    visibility: hidden;
+  }
+  70%,
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-icon-button-trail-saved {
+  0% {
+    visibility: hidden;
+  }
+  22% {
+    visibility: visible;
+  }
+  70%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-icon-button-trail-label {
+  0%,
+  22% {
+    opacity: 0;
+    translate: 0 12px;
+    animation-timing-function: ease-out;
+  }
+  27%,
+  70% {
+    opacity: 1;
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  75%,
+  100% {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+@keyframes kit-icon-button-trail-touch {
+  0%,
+  4% {
+    top: 92px;
+    opacity: 0;
+    scale: 1;
+  }
+  8% {
+    top: 92px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  16% {
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  18%,
+  22% {
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  24%,
+  27% {
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  35%,
+  56% {
+    top: 92px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  64% {
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  66%,
+  70% {
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  72%,
+  75% {
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 1;
+  }
+  83%,
+  100% {
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-icon-button-trail [data-demo-press],
+  .kit-icon-button-trail [data-demo-state],
+  .kit-icon-button-trail-saved {
+    animation: none;
+  }
+}
+
+/*
  * Top preview of the IconButton page: the previous, play and next buttons of a player, play with
  * a `primary` background. A `kit-touch` taps play (`data-demo-press="1"`), which then shows its
  * `playing` icon, taps next (`data-demo-press="2"`), then taps play again, which shows its
