@@ -12070,6 +12070,594 @@
   }
 }
 
+/*
+ * The use cases of the Radio page. In each one, a `kit-touch` presses the rows, between the text
+ * and the Radio, which both stay in full view: the row takes the press. A pressed row is `muted`,
+ * as `Item`, and the choice changes `motion.press` (0.15) after the release, with no animation, as
+ * in the component. The keyframes of a row (`data-demo-option`) set its background and, for its
+ * Radio, `--kit-radio-on`: 1 when selected, 0 when not. With reduced motion, each preview shows
+ * the first frame of its loop.
+ *
+ * "Choose a plan": the bookcases of a reader, with the pictures of `public/shelves`. `Pro` has a
+ * wall of shelves, and `Free` only the three in the middle, seen from closer. The loop lasts 6
+ * seconds. In seconds: the indicator presses "Free" (0.9 to 1.14). From 1.29, the bookcases around
+ * leave and the view comes closer (to 2). It presses "Pro" (3.2 to 3.44). From 3.59, the view goes
+ * back, and the bookcases come from the left, the right and the top, one after the other (to 4.53).
+ */
+.kit-radio-library {
+  --kit-radio-library-loop: 6s;
+}
+:is(.kit-radio-library, .kit-radio-crossing) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+:is(.kit-radio-library-picture, .kit-radio-crossing-picture) {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+:is(.kit-radio-library-picture, .kit-radio-crossing-picture) > .kit-picture {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border-radius: 0;
+}
+
+.kit-radio-library [data-demo-option] {
+  animation: kit-radio-library-free var(--kit-radio-library-loop) step-end
+    infinite;
+}
+.kit-radio-library [data-demo-option='pro'] {
+  animation-name: kit-radio-library-pro;
+}
+/* The scale is on the pictures, not on a box around them, so that they stay sharp. */
+.kit-radio-library-picture > .kit-picture {
+  /* A little wider than the screen, so that no edge shows while they scale. */
+  left: -2px;
+  width: calc(100% + 4px);
+  max-width: none;
+  object-position: bottom;
+  transform-origin: bottom;
+  animation: kit-radio-library-wall var(--kit-radio-library-loop) infinite;
+}
+.kit-radio-library-picture > [data-demo-shelves='top'] {
+  animation-name: kit-radio-library-wall, kit-radio-library-top;
+}
+.kit-radio-library-picture > [data-demo-shelves='left'] {
+  animation-name: kit-radio-library-wall, kit-radio-library-left;
+}
+.kit-radio-library-picture > [data-demo-shelves='right'] {
+  animation-name: kit-radio-library-wall, kit-radio-library-right;
+}
+.kit-radio-library .kit-touch {
+  animation: kit-radio-library-touch var(--kit-radio-library-loop) infinite;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.kit-radio-library, .kit-radio-crossing)
+    [data-demo-option]
+    .kit-radio-circle {
+    border-color: color-mix(
+      in srgb,
+      var(--kit-color-primary) calc(var(--kit-radio-on) * 100%),
+      var(--kit-color-border)
+    );
+  }
+  :is(.kit-radio-library, .kit-radio-crossing)
+    [data-demo-option]
+    .kit-radio-dot {
+    opacity: var(--kit-radio-on);
+  }
+}
+
+@keyframes kit-radio-library-free {
+  0% {
+    --kit-radio-on: 0;
+    background: transparent;
+  }
+  15% {
+    --kit-radio-on: 0;
+    background: var(--kit-color-muted);
+  }
+  19% {
+    --kit-radio-on: 0;
+    background: transparent;
+  }
+  21.5% {
+    --kit-radio-on: 1;
+    background: transparent;
+  }
+  59.833% {
+    --kit-radio-on: 0;
+    background: transparent;
+  }
+}
+
+@keyframes kit-radio-library-pro {
+  0% {
+    --kit-radio-on: 1;
+    background: transparent;
+  }
+  21.5% {
+    --kit-radio-on: 0;
+    background: transparent;
+  }
+  53.333% {
+    --kit-radio-on: 0;
+    background: var(--kit-color-muted);
+  }
+  57.333% {
+    --kit-radio-on: 0;
+    background: transparent;
+  }
+  59.833% {
+    --kit-radio-on: 1;
+    background: transparent;
+  }
+}
+
+@keyframes kit-radio-library-wall {
+  0%,
+  21.5% {
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+  }
+  33.333%,
+  59.833% {
+    scale: 1.45;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+  }
+  73.167%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-radio-library-top {
+  0%,
+  21.5% {
+    translate: 0 0;
+    animation-timing-function: ease-in;
+  }
+  29.833%,
+  63.833% {
+    translate: 0 -100%;
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  75.5%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes kit-radio-library-left {
+  0%,
+  21.5% {
+    translate: 0 0;
+    animation-timing-function: ease-in;
+  }
+  29.833%,
+  59.833% {
+    translate: -50% 0;
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  71.5%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes kit-radio-library-right {
+  0%,
+  21.5% {
+    translate: 0 0;
+    animation-timing-function: ease-in;
+  }
+  29.833%,
+  61.833% {
+    translate: 50% 0;
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  73.5%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes kit-radio-library-touch {
+  0%,
+  2.5% {
+    left: 78%;
+    top: calc(100% + 32px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  5.833% {
+    left: 78%;
+    top: calc(100% + 32px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  12.5% {
+    left: 66%;
+    top: 25%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  15%,
+  19% {
+    left: 66%;
+    top: 25%;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  21.5% {
+    left: 66%;
+    top: 25%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  50.833% {
+    left: 66%;
+    top: 75%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  53.333%,
+  57.333% {
+    left: 66%;
+    top: 75%;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  59.833% {
+    left: 66%;
+    top: 75%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  67.5%,
+  100% {
+    left: 78%;
+    top: calc(100% + 32px);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
+ * "An option that is not available": the crossing to an island, with the pictures of
+ * `public/crossings`. The boat of the choice crosses the bay, and the time of arrival is its own.
+ * The cable car is closed: its cabin stays where it is, in the wind. The loop lasts 7 seconds. In
+ * seconds: the ferry is at sea. The indicator presses "Water taxi" (0.9 to 1.14): from 1.29, it
+ * takes the place of the ferry, and is at the island at 2.7. The indicator presses "Cable car" (3
+ * to 3.24), where nothing changes, as the row has no `onPress`, then "Ferry" (4.3 to 4.54). From
+ * 4.69, the ferry leaves again, and goes on at the same speed at the start of the loop.
+ */
+.kit-radio-crossing {
+  --kit-radio-crossing-loop: 7s;
+}
+.kit-radio-crossing-picture > .kit-type-title {
+  position: absolute;
+  top: var(--kit-spacing-md);
+  left: var(--kit-spacing-screen);
+  color: var(--kit-palette-white);
+}
+/* `style={{ opacity: opacity.disabled }}` on `ItemContent`. */
+.kit-radio-crossing .kit-item-content[data-disabled] {
+  opacity: var(--kit-opacity-disabled);
+}
+/* The two times share one place, and one shows at a time. */
+.kit-radio-crossing-time {
+  position: absolute;
+  top: calc(var(--kit-spacing-md) + var(--kit-spacing-xs));
+  right: var(--kit-spacing-screen);
+  display: grid;
+  color: var(--kit-palette-white);
+}
+.kit-radio-crossing-time > span {
+  grid-area: 1 / 1;
+  animation: kit-radio-crossing-time-ferry var(--kit-radio-crossing-loop)
+    step-end infinite;
+}
+.kit-radio-crossing-time > [data-demo-time='taxi'] {
+  opacity: 0;
+  animation-name: kit-radio-crossing-time-taxi;
+}
+
+/* The boats and the cabin are placed in the picture, from its lower left corner. */
+.kit-radio-crossing-picture
+  > :is(
+    .kit-radio-crossing-ferry,
+    .kit-radio-crossing-taxi,
+    .kit-radio-crossing-cabin
+  ) {
+  position: absolute;
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+}
+.kit-radio-crossing-picture > .kit-radio-crossing-ferry {
+  bottom: 28px;
+  left: 40px;
+  width: 98px;
+  translate: 81px 0;
+  animation: kit-radio-crossing-ferry-sail var(--kit-radio-crossing-loop)
+    infinite;
+}
+.kit-radio-crossing-picture > .kit-radio-crossing-taxi {
+  bottom: 14px;
+  left: 30px;
+  width: 82px;
+  opacity: 0;
+  animation: kit-radio-crossing-taxi-sail var(--kit-radio-crossing-loop)
+    infinite;
+}
+.kit-radio-crossing-picture > .kit-radio-crossing-cabin {
+  bottom: 63px;
+  left: 48px;
+  width: 40px;
+  transform-origin: top;
+  animation: kit-radio-crossing-sway 1.75s ease-in-out infinite;
+}
+
+.kit-radio-crossing [data-demo-option] {
+  animation: kit-radio-crossing-ferry var(--kit-radio-crossing-loop) step-end
+    infinite;
+}
+.kit-radio-crossing [data-demo-option='taxi'] {
+  animation-name: kit-radio-crossing-taxi;
+}
+.kit-radio-crossing .kit-touch {
+  animation: kit-radio-crossing-touch var(--kit-radio-crossing-loop) infinite;
+}
+
+@keyframes kit-radio-crossing-ferry {
+  0% {
+    --kit-radio-on: 1;
+    background: transparent;
+  }
+  18.429% {
+    --kit-radio-on: 0;
+    background: transparent;
+  }
+  61.429% {
+    --kit-radio-on: 0;
+    background: var(--kit-color-muted);
+  }
+  64.857% {
+    --kit-radio-on: 0;
+    background: transparent;
+  }
+  67% {
+    --kit-radio-on: 1;
+    background: transparent;
+  }
+}
+
+@keyframes kit-radio-crossing-taxi {
+  0% {
+    --kit-radio-on: 0;
+    background: transparent;
+  }
+  12.857% {
+    --kit-radio-on: 0;
+    background: var(--kit-color-muted);
+  }
+  16.286% {
+    --kit-radio-on: 0;
+    background: transparent;
+  }
+  18.429% {
+    --kit-radio-on: 1;
+    background: transparent;
+  }
+  67% {
+    --kit-radio-on: 0;
+    background: transparent;
+  }
+}
+
+@keyframes kit-radio-crossing-ferry-sail {
+  0% {
+    translate: 81px 0;
+    opacity: 1;
+    animation-timing-function: linear;
+  }
+  18.429% {
+    translate: 109px 0;
+    opacity: 1;
+    animation-timing-function: linear;
+  }
+  21.286% {
+    translate: 114px 0;
+    opacity: 0;
+    animation-timing-function: step-end;
+  }
+  67% {
+    translate: 30px 0;
+    opacity: 0;
+    animation-timing-function: linear;
+  }
+  69.857% {
+    translate: 34px 0;
+    opacity: 1;
+    animation-timing-function: linear;
+  }
+  100% {
+    translate: 81px 0;
+    opacity: 1;
+  }
+}
+
+@keyframes kit-radio-crossing-taxi-sail {
+  0%,
+  18.429% {
+    translate: 0px 0;
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  20.571% {
+    translate: 6px 0;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
+  }
+  38.571%,
+  67% {
+    translate: 170px 0;
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  69.857%,
+  100% {
+    translate: 170px 0;
+    opacity: 0;
+  }
+}
+
+@keyframes kit-radio-crossing-time-ferry {
+  0% {
+    opacity: 1;
+  }
+  18.429% {
+    opacity: 0;
+  }
+  67% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-radio-crossing-time-taxi {
+  0% {
+    opacity: 0;
+  }
+  18.429% {
+    opacity: 1;
+  }
+  67% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-radio-crossing-sway {
+  0%,
+  100% {
+    rotate: -7deg;
+  }
+  50% {
+    rotate: 8deg;
+  }
+}
+
+@keyframes kit-radio-crossing-touch {
+  0%,
+  2.143% {
+    left: 78%;
+    top: calc(100% + 20px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  5% {
+    left: 78%;
+    top: calc(100% + 20px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  10.714% {
+    left: 66%;
+    top: 50%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  12.857%,
+  16.286% {
+    left: 66%;
+    top: 50%;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  18.429% {
+    left: 66%;
+    top: 50%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  40.714% {
+    left: 66%;
+    top: 83.333%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  42.857%,
+  46.286% {
+    left: 66%;
+    top: 83.333%;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  48.429% {
+    left: 66%;
+    top: 83.333%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  59.286% {
+    left: 66%;
+    top: 16.667%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  61.429%,
+  64.857% {
+    left: 66%;
+    top: 16.667%;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  67% {
+    left: 66%;
+    top: 16.667%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  73.571%,
+  100% {
+    left: 78%;
+    top: calc(100% + 20px);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.kit-radio-library, .kit-radio-crossing) [data-demo-option],
+  .kit-radio-library-picture > .kit-picture,
+  .kit-radio-crossing-picture > img[class],
+  .kit-radio-crossing-time > [data-demo-time] {
+    animation: none;
+  }
+}
+
 /* ---------- Spinner ---------- */
 
 /*
