@@ -984,6 +984,48 @@
 }
 
 /*
+ * The "Disabled state" screen: the barbers of a shop, one card each. The fully booked one is in
+ * the middle, whole, and the available ones only show their edges on both sides, so the disabled
+ * card has the focus. A `kit-touch` presses it, on the loop of the "Tappable card" screen, and
+ * nothing moves: a disabled `Pressable` does not scale.
+ */
+.kit-pressable-barbers {
+  display: flex;
+  gap: var(--kit-spacing-md);
+  justify-content: center;
+  padding-top: var(--kit-spacing-md);
+}
+
+/*
+ * The card: `layout={{ width: 240, alignItems: 'center', gap: spacing.lg, padding: spacing.xl }}`,
+ * `radius.lg`.
+ */
+.kit-pressable-barber {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  gap: var(--kit-spacing-lg);
+  align-items: center;
+  width: 240px;
+  padding: var(--kit-spacing-xl);
+  border-radius: var(--kit-radius-lg);
+  white-space: nowrap;
+}
+
+.kit-pressable-barber-portrait {
+  display: block;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+}
+
+.kit-pressable-barber-demo > .kit-touch {
+  top: 62%;
+  left: 84%;
+  animation: kit-pressable-book-touch 4s infinite;
+}
+
+/*
  * Top preview of the Pressable page: four things an app builds on `Pressable`. A card across
  * the box (a cover, a title and an author in a row, on `surface`), then three equal columns
  * with a round avatar, a pill button and a text link, each centered in its column. The centers
