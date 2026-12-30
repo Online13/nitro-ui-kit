@@ -1,3 +1,3 @@
 # Coffee pictures
 
-The pictures shown in the component previews of a coffee machine app. They are drawn for these docs: the machine does not exist.
+The picture shown in the component previews of a coffee app. It is drawn for these docs: the coffee and its brand do not exist.
