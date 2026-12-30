@@ -909,63 +909,91 @@ function SendButton({ amount, onSend, onDone }: SendButtonProps) {
 `layout` is merged into the button layout. With `layout={{ flex: 1 }}`, a button takes the free width of its row, and two buttons share it in equal parts.
 
 <PhonePreview view="bottom">
-  <div className="kit-body" data-gap="xl">
-    <div className="kit-row">
-      <span className="kit-chip">Classic</span>
-      <span className="kit-chip">Adventure</span>
-      <span className="kit-chip">Sea</span>
+  <div className="kit-body kit-button-run" data-gap="xl">
+    <div className="kit-stack" data-gap="xs">
+      <div className="kit-row" data-justify="between">
+        <span className="kit-type-body-strong">Morning run</span>
+        <span className="kit-type-secondary kit-button-run-swap">
+          <span data-text-color="accent" data-demo-state="running">
+            Running
+          </span>
+          <span data-text-color="secondary" data-demo-state="paused">
+            Paused
+          </span>
+        </span>
+      </div>
+      <span className="kit-type-large-title">5.24 km</span>
     </div>
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-heading">Details</span>
-      <div className="kit-item-group">
-        <div className="kit-item">
-          <div className="kit-item-content">
-            <span data-text-color="secondary">Author</span>
-          </div>
-          <div className="kit-item-actions">
-            <span>Herman Melville</span>
-          </div>
-        </div>
-        <div className="kit-item">
-          <div className="kit-item-content">
-            <span data-text-color="secondary">Pages</span>
-          </div>
-          <div className="kit-item-actions">
-            <span>635</span>
-          </div>
-        </div>
-        <div className="kit-item">
-          <div className="kit-item-content">
-            <span data-text-color="secondary">Published</span>
-          </div>
-          <div className="kit-item-actions">
-            <span>1851</span>
-          </div>
-        </div>
-        <div className="kit-item">
-          <div className="kit-item-content">
-            <span data-text-color="secondary">Language</span>
-          </div>
-          <div className="kit-item-actions">
-            <span>English</span>
-          </div>
-        </div>
+    <div className="kit-button-run-chart" aria-hidden>
+      <span style={{ height: '52%' }} />
+      <span style={{ height: '58%' }} />
+      <span style={{ height: '55%' }} />
+      <span style={{ height: '66%' }} />
+      <span style={{ height: '72%' }} />
+      <span style={{ height: '64%' }} />
+      <span style={{ height: '78%' }} />
+      <span style={{ height: '84%' }} />
+      <span style={{ height: '76%' }} />
+      <span style={{ height: '88%' }} />
+      <span style={{ height: '96%' }} />
+      <span style={{ height: '82%' }} />
+      <span style={{ height: '90%' }} />
+      <span style={{ height: '74%' }} />
+      <span style={{ height: '68%' }} />
+      <span style={{ height: '80%' }} />
+    </div>
+    <div className="kit-row" data-justify="between">
+      <div className="kit-stack" data-gap="xxs">
+        <span className="kit-type-heading">5:12 /km</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Pace
+        </span>
+      </div>
+      <div className="kit-stack" data-gap="xxs">
+        <span className="kit-type-heading">148 bpm</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Heart rate
+        </span>
+      </div>
+      <div className="kit-stack" data-gap="xxs">
+        <span className="kit-type-heading">64 m</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Climb
+        </span>
       </div>
     </div>
   </div>
   <div className="kit-body" data-safe-area="bottom">
-    <div className="kit-row">
-      <span
-        className="kit-button"
-        data-variant="outline"
-        data-size="large"
-        data-flex
-      >
-        <span>Sample</span>
-      </span>
-      <span className="kit-button" data-size="large" data-flex>
-        <span>Borrow</span>
-      </span>
+    <div className="kit-touch-area kit-button-run-swap">
+      <div className="kit-row" data-demo-state="running">
+        <span
+          className="kit-button"
+          data-size="large"
+          data-flex
+          data-demo-press="1"
+        >
+          <span>Pause</span>
+        </span>
+      </div>
+      <div className="kit-row" data-demo-state="paused">
+        <span
+          className="kit-button"
+          data-variant="outline"
+          data-size="large"
+          data-flex
+        >
+          <span>Finish</span>
+        </span>
+        <span
+          className="kit-button"
+          data-size="large"
+          data-flex
+          data-demo-press="2"
+        >
+          <span>Resume</span>
+        </span>
+      </div>
+      <span className="kit-touch" aria-hidden />
     </div>
   </div>
 </PhonePreview>
@@ -979,17 +1007,25 @@ function SendButton({ amount, onSend, onDone }: SendButtonProps) {
     paddingBottom: insets.bottom,
   }}
 >
-  <Button
-    variant="outline"
-    size="large"
-    onPress={readSample}
-    layout={{ flex: 1 }}
-  >
-    <ButtonText>Sample</ButtonText>
-  </Button>
-  <Button size="large" onPress={borrow} layout={{ flex: 1 }}>
-    <ButtonText>Borrow</ButtonText>
-  </Button>
+  {paused ? (
+    <>
+      <Button
+        variant="outline"
+        size="large"
+        onPress={finish}
+        layout={{ flex: 1 }}
+      >
+        <ButtonText>Finish</ButtonText>
+      </Button>
+      <Button size="large" onPress={resume} layout={{ flex: 1 }}>
+        <ButtonText>Resume</ButtonText>
+      </Button>
+    </>
+  ) : (
+    <Button size="large" onPress={pause} layout={{ flex: 1 }}>
+      <ButtonText>Pause</ButtonText>
+    </Button>
+  )}
 </View>
 ```
 
