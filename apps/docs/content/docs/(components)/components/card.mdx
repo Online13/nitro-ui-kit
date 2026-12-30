@@ -171,14 +171,23 @@ In a grid, each card takes the width of its column. An `IconButton` in `CardOver
 <PhonePreview>
   <div className="kit-app-bar">
     <span className="kit-app-bar-title kit-type-title">Favorites</span>
+    <div className="kit-app-bar-actions">
+      <span className="kit-icon-button">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+          </svg>
+        </span>
+      </span>
+    </div>
   </div>
   <div className="kit-body">
-    <div className="kit-card-grid">
+    <div className="kit-touch-area kit-card-drinks">
       <div className="kit-card" data-pressable>
-        <div className="kit-card-media" data-ratio="2:3" data-radius="sm">
+        <div className="kit-card-media" data-ratio="1:1" data-radius="sm">
           <img
             className="kit-card-image"
-            src="/covers/treasure-island.jpg"
+            src="/drinks/garden-fizz.svg"
             alt=""
           />
           <div className="kit-card-overlay">
@@ -197,22 +206,52 @@ In a grid, each card takes the width of its column. An `IconButton` in `CardOver
         </div>
         <div className="kit-card-content">
           <span className="kit-type-body-strong" data-lines="1">
-            Treasure Island
+            Garden Fizz
           </span>
           <span
             className="kit-type-secondary"
             data-text-color="secondary"
             data-lines="1"
           >
-            Robert Louis Stevenson
+            Cucumber, mint
           </span>
         </div>
       </div>
       <div className="kit-card" data-pressable>
-        <div className="kit-card-media" data-ratio="2:3" data-radius="sm">
+        <div className="kit-card-media" data-ratio="1:1" data-radius="sm">
+          <img className="kit-card-image" src="/drinks/amber-sun.svg" alt="" />
+          <div className="kit-card-overlay">
+            <span
+              className="kit-icon-button"
+              data-size="small"
+              data-background="surface"
+            >
+              <span className="kit-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+              </span>
+            </span>
+          </div>
+        </div>
+        <div className="kit-card-content">
+          <span className="kit-type-body-strong" data-lines="1">
+            Amber Sun
+          </span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-lines="1"
+          >
+            Orange, ginger
+          </span>
+        </div>
+      </div>
+      <div className="kit-card" data-pressable>
+        <div className="kit-card-media" data-ratio="1:1" data-radius="sm">
           <img
             className="kit-card-image"
-            src="/covers/jungle-book.jpg"
+            src="/drinks/berry-frost.svg"
             alt=""
           />
           <div className="kit-card-overlay">
@@ -231,22 +270,22 @@ In a grid, each card takes the width of its column. An `IconButton` in `CardOver
         </div>
         <div className="kit-card-content">
           <span className="kit-type-body-strong" data-lines="1">
-            The Jungle Book
+            Berry Frost
           </span>
           <span
             className="kit-type-secondary"
             data-text-color="secondary"
             data-lines="1"
           >
-            Rudyard Kipling
+            Raspberry, basil
           </span>
         </div>
       </div>
       <div className="kit-card" data-pressable>
-        <div className="kit-card-media" data-ratio="2:3" data-radius="sm">
+        <div className="kit-card-media" data-ratio="1:1" data-radius="sm">
           <img
             className="kit-card-image"
-            src="/covers/secret-garden.jpg"
+            src="/drinks/deep-lagoon.svg"
             alt=""
           />
           <div className="kit-card-overlay">
@@ -265,31 +304,62 @@ In a grid, each card takes the width of its column. An `IconButton` in `CardOver
         </div>
         <div className="kit-card-content">
           <span className="kit-type-body-strong" data-lines="1">
-            The Secret Garden
+            Deep Lagoon
           </span>
           <span
             className="kit-type-secondary"
             data-text-color="secondary"
             data-lines="1"
           >
-            Frances Hodgson Burnett
+            Pineapple, cherry
           </span>
         </div>
       </div>
+      <div className="kit-card" data-pressable>
+        <div className="kit-card-media" data-ratio="1:1" data-radius="sm">
+          <img className="kit-card-image" src="/drinks/rose-cloud.svg" alt="" />
+          <div className="kit-card-overlay">
+            <span
+              className="kit-icon-button"
+              data-size="small"
+              data-background="surface"
+            >
+              <span className="kit-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+              </span>
+            </span>
+          </div>
+        </div>
+        <div className="kit-card-content">
+          <span className="kit-type-body-strong" data-lines="1">
+            Rose Cloud
+          </span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-lines="1"
+          >
+            Rose, lychee
+          </span>
+        </div>
+      </div>
+      <span className="kit-touch" aria-hidden="true" />
     </div>
   </div>
 </PhonePreview>
 
 ```tsx
-function FavoriteTile({ book, width, onOpen, onRemove }: FavoriteTileProps) {
+function FavoriteTile({ drink, width, onOpen, onRemove }: FavoriteTileProps) {
   const theme = useTheme();
   return (
     <Card onPress={onOpen} layout={{ width }}>
       <CardMedia
-        layout={{ aspectRatio: 2 / 3 }}
+        layout={{ aspectRatio: 1 }}
         style={{ cornerRadius: radius.sm }}
       >
-        <Image image={book.cover} resizeMode="cover" layout={{ flex: 1 }} />
+        <Image image={drink.photo} resizeMode="cover" layout={{ flex: 1 }} />
         <CardOverlay>
           <IconButton
             icon={icons.heartFill}
@@ -300,8 +370,8 @@ function FavoriteTile({ book, width, onOpen, onRemove }: FavoriteTileProps) {
         </CardOverlay>
       </CardMedia>
       <CardContent>
-        <CardTitle numberOfLines={1}>{book.title}</CardTitle>
-        <CardDescription numberOfLines={1}>{book.author}</CardDescription>
+        <CardTitle numberOfLines={1}>{drink.name}</CardTitle>
+        <CardDescription numberOfLines={1}>{drink.summary}</CardDescription>
       </CardContent>
     </Card>
   );
@@ -313,136 +383,186 @@ function FavoriteTile({ book, width, onOpen, onRemove }: FavoriteTileProps) {
 In a carousel, each card has a fixed width. `CardContent` takes as many `CardDescription` as the tile needs, here the author and the number of editions.
 
 <PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Discover</span>
-  </div>
-  <div className="kit-body" data-gap="lg">
-    <span className="kit-type-heading">Most published</span>
-    <div className="kit-card-carousel">
-      <div className="kit-card" data-pressable>
-        <div className="kit-card-media" data-ratio="2:3">
-          <img
-            className="kit-card-image"
-            src="/covers/alice-in-wonderland.jpg"
-            alt=""
-          />
+  <div className="kit-touch-area kit-card-games">
+    <div className="kit-app-bar">
+      <span className="kit-app-bar-title kit-type-title">Board games</span>
+      <div className="kit-app-bar-actions">
+        <span className="kit-icon-button">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+            </svg>
+          </span>
+        </span>
+      </div>
+    </div>
+    <div className="kit-body">
+      <span className="kit-type-heading">Most published</span>
+      <div className="kit-card-games-row">
+        <div className="kit-card" data-pressable>
+          <div className="kit-card-media" data-ratio="1:1" data-radius="sm">
+            <img
+              className="kit-card-image"
+              src="/board-games/beetle-crown.svg"
+              alt=""
+            />
+          </div>
+          <div className="kit-card-content">
+            <span className="kit-type-body-strong" data-lines="1">
+              Beetle Crown
+            </span>
+            <span
+              className="kit-type-secondary"
+              data-text-color="secondary"
+              data-lines="1"
+            >
+              Ines Duarte
+            </span>
+            <span
+              className="kit-type-secondary"
+              data-text-color="secondary"
+              data-lines="1"
+            >
+              14 editions
+            </span>
+          </div>
         </div>
-        <div className="kit-card-content">
-          <span className="kit-type-body-strong" data-lines="1">
-            Alice in Wonderland
-          </span>
-          <span
-            className="kit-type-secondary"
-            data-text-color="secondary"
-            data-lines="1"
-          >
-            Lewis Carroll
-          </span>
-          <span
-            className="kit-type-secondary"
-            data-text-color="secondary"
-            data-lines="1"
-          >
-            2,104 editions
-          </span>
+        <div className="kit-card" data-pressable>
+          <div className="kit-card-media" data-ratio="1:1" data-radius="sm">
+            <img
+              className="kit-card-image"
+              src="/board-games/night-owls.svg"
+              alt=""
+            />
+          </div>
+          <div className="kit-card-content">
+            <span className="kit-type-body-strong" data-lines="1">
+              Night Owls
+            </span>
+            <span
+              className="kit-type-secondary"
+              data-text-color="secondary"
+              data-lines="1"
+            >
+              Mina Sato
+            </span>
+            <span
+              className="kit-type-secondary"
+              data-text-color="secondary"
+              data-lines="1"
+            >
+              11 editions
+            </span>
+          </div>
+        </div>
+        <div className="kit-card" data-pressable>
+          <div className="kit-card-media" data-ratio="1:1" data-radius="sm">
+            <img
+              className="kit-card-image"
+              src="/board-games/tide-traders.svg"
+              alt=""
+            />
+          </div>
+          <div className="kit-card-content">
+            <span className="kit-type-body-strong" data-lines="1">
+              Tide Traders
+            </span>
+            <span
+              className="kit-type-secondary"
+              data-text-color="secondary"
+              data-lines="1"
+            >
+              Theo Brandt
+            </span>
+            <span
+              className="kit-type-secondary"
+              data-text-color="secondary"
+              data-lines="1"
+            >
+              9 editions
+            </span>
+          </div>
+        </div>
+        <div className="kit-card" data-pressable>
+          <div className="kit-card-media" data-ratio="1:1" data-radius="sm">
+            <img
+              className="kit-card-image"
+              src="/board-games/summit-club.svg"
+              alt=""
+            />
+          </div>
+          <div className="kit-card-content">
+            <span className="kit-type-body-strong" data-lines="1">
+              Summit Club
+            </span>
+            <span
+              className="kit-type-secondary"
+              data-text-color="secondary"
+              data-lines="1"
+            >
+              Ada Lindqvist
+            </span>
+            <span
+              className="kit-type-secondary"
+              data-text-color="secondary"
+              data-lines="1"
+            >
+              6 editions
+            </span>
+          </div>
         </div>
       </div>
-      <div className="kit-card" data-pressable>
-        <div className="kit-card-media" data-ratio="2:3">
-          <img
-            className="kit-card-image"
-            src="/covers/jungle-book.jpg"
-            alt=""
-          />
-        </div>
-        <div className="kit-card-content">
-          <span className="kit-type-body-strong" data-lines="1">
-            The Jungle Book
+    </div>
+    <div className="kit-card-games-page">
+      <div className="kit-app-bar">
+        <span className="kit-icon-button" data-demo-back>
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+            </svg>
           </span>
-          <span
-            className="kit-type-secondary"
-            data-text-color="secondary"
-            data-lines="1"
-          >
-            Rudyard Kipling
-          </span>
-          <span
-            className="kit-type-secondary"
-            data-text-color="secondary"
-            data-lines="1"
-          >
-            1,312 editions
-          </span>
-        </div>
+        </span>
       </div>
-      <div className="kit-card" data-pressable>
-        <div className="kit-card-media" data-ratio="2:3">
-          <img className="kit-card-image" src="/covers/dracula.jpg" alt="" />
-        </div>
-        <div className="kit-card-content">
-          <span className="kit-type-body-strong" data-lines="1">
-            Dracula
+      <div className="kit-body" data-align="center">
+        <img className="kit-picture" src="/board-games/night-owls.svg" alt="" />
+        <div className="kit-stack" data-gap="xxs" data-align="center">
+          <span className="kit-type-title">Night Owls</span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-lines="1"
+          >
+            Mina Sato
           </span>
           <span
             className="kit-type-secondary"
             data-text-color="secondary"
             data-lines="1"
           >
-            Bram Stoker
-          </span>
-          <span
-            className="kit-type-secondary"
-            data-text-color="secondary"
-            data-lines="1"
-          >
-            1,087 editions
-          </span>
-        </div>
-      </div>
-      <div className="kit-card" data-pressable>
-        <div className="kit-card-media" data-ratio="2:3">
-          <img
-            className="kit-card-image"
-            src="/covers/treasure-island.jpg"
-            alt=""
-          />
-        </div>
-        <div className="kit-card-content">
-          <span className="kit-type-body-strong" data-lines="1">
-            Treasure Island
-          </span>
-          <span
-            className="kit-type-secondary"
-            data-text-color="secondary"
-            data-lines="1"
-          >
-            Robert Louis Stevenson
-          </span>
-          <span
-            className="kit-type-secondary"
-            data-text-color="secondary"
-            data-lines="1"
-          >
-            642 editions
+            11 editions
           </span>
         </div>
       </div>
     </div>
+    <span className="kit-touch" aria-hidden="true" />
   </div>
 </PhonePreview>
 
 ```tsx
-function PublishedTile({ book, onOpen }: PublishedTileProps) {
+function PublishedTile({ game, onOpen }: PublishedTileProps) {
   return (
-    <Card onPress={onOpen} layout={{ width: 104 }}>
-      <CardMedia layout={{ aspectRatio: 2 / 3 }}>
-        <Image image={book.cover} resizeMode="cover" layout={{ flex: 1 }} />
+    <Card onPress={onOpen} layout={{ width: 160 }}>
+      <CardMedia
+        layout={{ aspectRatio: 1 }}
+        style={{ cornerRadius: radius.sm }}
+      >
+        <Image image={game.box} resizeMode="cover" layout={{ flex: 1 }} />
       </CardMedia>
       <CardContent>
-        <CardTitle numberOfLines={1}>{book.title}</CardTitle>
-        <CardDescription numberOfLines={1}>{book.author}</CardDescription>
+        <CardTitle numberOfLines={1}>{game.title}</CardTitle>
+        <CardDescription numberOfLines={1}>{game.author}</CardDescription>
         <CardDescription numberOfLines={1}>
-          {`${book.editionCount} editions`}
+          {`${game.editionCount} editions`}
         </CardDescription>
       </CardContent>
     </Card>
@@ -455,118 +575,138 @@ function PublishedTile({ book, onOpen }: PublishedTileProps) {
 `CardContent` is a column: it takes any view after the title and the descriptions, here a rating row with an `Icon` and a `Text`.
 
 <PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Top rated</span>
-  </div>
-  <div className="kit-body">
-    <div className="kit-card-grid">
-      <div className="kit-card" data-pressable>
-        <div className="kit-card-media" data-ratio="2:3" data-radius="sm">
-          <img
-            className="kit-card-image"
-            src="/covers/treasure-island.jpg"
-            alt=""
-          />
-        </div>
-        <div className="kit-card-content">
-          <span className="kit-type-body-strong" data-lines="1">
-            Treasure Island
-          </span>
-          <span
-            className="kit-type-secondary"
-            data-text-color="secondary"
-            data-lines="1"
-          >
-            Robert Louis Stevenson
-          </span>
-          <div className="kit-row" data-gap="xs">
-            <span className="kit-icon" data-size="16" data-color="accent">
+  <div className="kit-touch-area kit-card-rides">
+    <div className="kit-card-rides-list">
+      <div className="kit-app-bar">
+        <span className="kit-app-bar-title kit-type-title">Top rated</span>
+        <div className="kit-app-bar-actions">
+          <span className="kit-icon-button">
+            <span className="kit-icon">
               <svg viewBox="0 0 24 24">
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" />
               </svg>
             </span>
-            <span className="kit-type-secondary" data-text-color="secondary">
-              4.6
-            </span>
-          </div>
+          </span>
         </div>
       </div>
-      <div className="kit-card" data-pressable>
-        <div className="kit-card-media" data-ratio="2:3" data-radius="sm">
-          <img
-            className="kit-card-image"
-            src="/covers/jungle-book.jpg"
-            alt=""
-          />
-        </div>
-        <div className="kit-card-content">
-          <span className="kit-type-body-strong" data-lines="1">
-            The Jungle Book
-          </span>
-          <span
-            className="kit-type-secondary"
-            data-text-color="secondary"
-            data-lines="1"
-          >
-            Rudyard Kipling
-          </span>
-          <div className="kit-row" data-gap="xs">
-            <span className="kit-icon" data-size="16" data-color="accent">
-              <svg viewBox="0 0 24 24">
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-              </svg>
-            </span>
-            <span className="kit-type-secondary" data-text-color="secondary">
-              4.3
-            </span>
+      <div className="kit-body">
+        <div className="kit-card-rides-grid">
+          <div className="kit-card" data-pressable>
+            <div className="kit-card-media" data-ratio="4:5" data-radius="sm">
+              <img
+                className="kit-card-image"
+                src="/rides/moon-wheel.svg"
+                alt=""
+              />
+            </div>
+            <div className="kit-card-content">
+              <span className="kit-type-body-strong" data-lines="1">
+                Moon Wheel
+              </span>
+              <span
+                className="kit-type-secondary"
+                data-text-color="secondary"
+                data-lines="1"
+              >
+                Gentle, 12 min
+              </span>
+              <div className="kit-row" data-gap="xs">
+                <span className="kit-icon" data-size="16" data-color="accent">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                  </svg>
+                </span>
+                <span
+                  className="kit-type-secondary"
+                  data-text-color="secondary"
+                >
+                  4.8
+                </span>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-      <div className="kit-card" data-pressable>
-        <div className="kit-card-media" data-ratio="2:3" data-radius="sm">
-          <img className="kit-card-image" src="/covers/dracula.jpg" alt="" />
-        </div>
-        <div className="kit-card-content">
-          <span className="kit-type-body-strong" data-lines="1">
-            Dracula
-          </span>
-          <span
-            className="kit-type-secondary"
-            data-text-color="secondary"
-            data-lines="1"
-          >
-            Bram Stoker
-          </span>
-          <div className="kit-row" data-gap="xs">
-            <span className="kit-icon" data-size="16" data-color="accent">
-              <svg viewBox="0 0 24 24">
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-              </svg>
-            </span>
-            <span className="kit-type-secondary" data-text-color="secondary">
-              4.1
-            </span>
+          <div className="kit-card" data-pressable>
+            <div className="kit-card-media" data-ratio="4:5" data-radius="sm">
+              <img
+                className="kit-card-image"
+                src="/rides/red-thunder.svg"
+                alt=""
+              />
+            </div>
+            <div className="kit-card-content">
+              <span className="kit-type-body-strong" data-lines="1">
+                Red Thunder
+              </span>
+              <span
+                className="kit-type-secondary"
+                data-text-color="secondary"
+                data-lines="1"
+              >
+                Thrilling, 3 min
+              </span>
+              <div className="kit-row" data-gap="xs">
+                <span className="kit-icon" data-size="16" data-color="accent">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                  </svg>
+                </span>
+                <span
+                  className="kit-type-secondary"
+                  data-text-color="secondary"
+                >
+                  4.7
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
+    <div className="kit-card-rides-page">
+      <div className="kit-app-bar">
+        <span className="kit-icon-button" data-demo-back>
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+            </svg>
+          </span>
+        </span>
+      </div>
+      <div className="kit-card-rides-picture">
+        <img className="kit-picture" src="/rides/moon-wheel.svg" alt="" />
+      </div>
+      <div className="kit-stack" data-gap="xxs">
+        <span className="kit-type-title">Moon Wheel</span>
+        <div className="kit-row" data-gap="xs">
+          <span className="kit-icon" data-size="16" data-color="accent">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+            </svg>
+          </span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            4.8, from 2,310 visitors
+          </span>
+        </div>
+      </div>
+    </div>
+    <span className="kit-touch" aria-hidden="true" />
   </div>
 </PhonePreview>
 
 ```tsx
-function RatedTile({ book, width, onOpen }: RatedTileProps) {
+function RatedTile({ ride, width, onOpen }: RatedTileProps) {
   const theme = useTheme();
   return (
     <Card onPress={onOpen} layout={{ width }}>
       <CardMedia
-        layout={{ aspectRatio: 2 / 3 }}
+        layout={{ aspectRatio: 4 / 5 }}
         style={{ cornerRadius: radius.sm }}
       >
-        <Image image={book.cover} resizeMode="cover" layout={{ flex: 1 }} />
+        <Image image={ride.photo} resizeMode="cover" layout={{ flex: 1 }} />
       </CardMedia>
       <CardContent>
-        <CardTitle numberOfLines={1}>{book.title}</CardTitle>
-        <CardDescription numberOfLines={1}>{book.author}</CardDescription>
+        <CardTitle numberOfLines={1}>{ride.name}</CardTitle>
+        <CardDescription numberOfLines={1}>{ride.summary}</CardDescription>
         <View
           layout={{
             flexDirection: 'row',
@@ -579,7 +719,7 @@ function RatedTile({ book, width, onOpen }: RatedTileProps) {
             size={sizes.icon - spacing.sm}
             color={theme.accent}
           />
-          <Text variant="secondary">{book.rating}</Text>
+          <Text variant="secondary">{ride.rating}</Text>
         </View>
       </CardContent>
     </Card>
@@ -593,38 +733,61 @@ A card is not always a small tile. At the full width of the screen, it presents 
 
 <PhonePreview>
   <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Today</span>
+    <span className="kit-app-bar-title kit-type-title">This weekend</span>
+    <div className="kit-app-bar-actions">
+      <span className="kit-icon-button">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V8h14z" />
+          </svg>
+        </span>
+      </span>
+    </div>
   </div>
   <div className="kit-body">
-    <div className="kit-card">
+    <div className="kit-card kit-card-event">
       <div className="kit-card-media" data-ratio="5:2" data-radius="md">
         <img
           className="kit-card-image"
-          src="/covers/treasure-island.jpg"
+          src="/events/movie-in-the-park.svg"
           alt=""
         />
         <div className="kit-card-overlay" data-position="top-start">
           <span className="kit-card-badge kit-type-caption">
-            Book of the day
+            <span className="kit-card-event-swap">
+              <span data-demo-state="open">12 spots left</span>
+              <span data-demo-state="joined">11 spots left</span>
+            </span>
           </span>
         </div>
       </div>
       <div className="kit-card-content">
-        <span className="kit-type-body-strong">Treasure Island</span>
+        <span className="kit-type-body-strong">Movie in the park</span>
         <span className="kit-type-secondary" data-text-color="secondary">
-          A boy finds a map in a sea chest and sails for an island where pirates
-          buried their gold.
+          Bring a blanket and a friend. The lights go down at nine, and the
+          popcorn is on us.
         </span>
       </div>
-      <span className="kit-button" data-size="small" data-self="start">
-        <span>Read more</span>
-      </span>
+      <div className="kit-touch-area kit-card-event-swap">
+        <span className="kit-button" data-size="small" data-demo-state="open">
+          <span>Save my spot</span>
+        </span>
+        <span
+          className="kit-button"
+          data-size="small"
+          data-variant="outline"
+          data-demo-state="joined"
+        >
+          <span>You're going</span>
+        </span>
+        <span className="kit-touch" aria-hidden="true" />
+      </div>
     </div>
   </div>
 </PhonePreview>
 
 ```tsx
-function FeaturedBook({ book, onOpen }: FeaturedBookProps) {
+function FeaturedEvent({ event, joined, onToggle }: FeaturedEventProps) {
   const theme = useTheme();
   return (
     <Card>
@@ -632,7 +795,7 @@ function FeaturedBook({ book, onOpen }: FeaturedBookProps) {
         layout={{ aspectRatio: 5 / 2 }}
         style={{ cornerRadius: radius.md }}
       >
-        <Image image={book.cover} resizeMode="cover" layout={{ flex: 1 }} />
+        <Image image={event.photo} resizeMode="cover" layout={{ flex: 1 }} />
         <CardOverlay position="top-start">
           <View
             layout={{
@@ -642,21 +805,22 @@ function FeaturedBook({ book, onOpen }: FeaturedBookProps) {
             style={{ background: theme.background, cornerRadius: radius.sm }}
           >
             <Text variant="caption" color="primary">
-              Book of the day
+              {`${event.spotsLeft} spots left`}
             </Text>
           </View>
         </CardOverlay>
       </CardMedia>
       <CardContent>
-        <CardTitle>{book.title}</CardTitle>
-        <CardDescription>{book.summary}</CardDescription>
+        <CardTitle>{event.title}</CardTitle>
+        <CardDescription>{event.summary}</CardDescription>
       </CardContent>
       <Button
         size="small"
-        onPress={onOpen}
+        variant={joined ? 'outline' : 'filled'}
+        onPress={onToggle}
         layout={{ alignSelf: 'flex-start' }}
       >
-        <ButtonText>Read more</ButtonText>
+        <ButtonText>{joined ? "You're going" : 'Save my spot'}</ButtonText>
       </Button>
     </Card>
   );

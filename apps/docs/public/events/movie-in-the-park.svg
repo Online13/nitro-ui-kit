@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 722 289">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#23265c" />
+      <stop offset="1" stop-color="#d9788a" />
+    </linearGradient>
+    <linearGradient id="film" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7a65a" />
+      <stop offset="1" stop-color="#fbd08a" />
+    </linearGradient>
+    <radialGradient id="light">
+      <stop offset="0" stop-color="#ffd9a0" stop-opacity="0.5" />
+      <stop offset="1" stop-color="#ffd9a0" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="bulb">
+      <stop offset="0" stop-color="#ffd76a" stop-opacity="0.6" />
+      <stop offset="1" stop-color="#ffd76a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h722v289H0z" />
+  <circle cx="40" cy="20" r="1.4" fill="#fff" />
+  <circle cx="130" cy="24" r="1.4" fill="#fff" />
+  <circle cx="200" cy="110" r="1.4" fill="#fff" />
+  <circle cx="560" cy="24" r="1.4" fill="#fff" />
+  <circle cx="640" cy="110" r="1.4" fill="#fff" />
+  <circle cx="690" cy="20" r="1.4" fill="#fff" />
+  <circle cx="60" cy="110" r="1.4" fill="#fff" />
+  <circle cx="520" cy="120" r="1.4" fill="#fff" />
+  <circle cx="360" cy="14" r="1.4" fill="#fff" />
+  <path fill="#2d2a5e" d="M0 190q40-60 90-34 30-50 80-20 40-30 80 10h222q30-44 80-16 40-40 90-4 50-20 80 30v60H0z" />
+  <circle cx="361" cy="140" r="210" fill="url(#light)" />
+  <path fill="#1f4a4a" d="M0 206q180-22 361-12t361-8v103H0z" />
+  <path fill="#141a30" d="M226 48h270v158H226zM244 206h10v24h-10zM468 206h10v24h-10z" />
+  <path fill="url(#film)" d="M236 58h250v138H236z" />
+  <circle cx="396" cy="112" r="30" fill="#fff3c9" />
+  <path fill="#e36a5c" d="M236 160q60-40 124-14t126-18v68H236z" />
+  <path fill="#8c3557" d="M236 178q70-26 130-8t120-10v36H236z" />
+  <path fill="#4a2146" d="M300 172v-26h-5l19-18 19 18h-5v26z" /><path fill="#fff3c9" d="M309 152h10v12h-10z" />
+  <path fill="#173a3c" d="M0 244q180-18 361-8t361-6v59H0z" />
+  <path fill="none" stroke="#1a2138" stroke-width="2" d="M0 40Q120.0 132 240 40" />
+  <circle cx="30" cy="66" r="12" fill="url(#bulb)" /><circle cx="30" cy="66" r="4" fill="#ffe7a3" />
+  <circle cx="60" cy="80" r="12" fill="url(#bulb)" /><circle cx="60" cy="80" r="4" fill="#ffe7a3" />
+  <circle cx="90" cy="89" r="12" fill="url(#bulb)" /><circle cx="90" cy="89" r="4" fill="#ffe7a3" />
+  <circle cx="120" cy="92" r="12" fill="url(#bulb)" /><circle cx="120" cy="92" r="4" fill="#ffe7a3" />
+  <circle cx="150" cy="89" r="12" fill="url(#bulb)" /><circle cx="150" cy="89" r="4" fill="#ffe7a3" />
+  <circle cx="180" cy="80" r="12" fill="url(#bulb)" /><circle cx="180" cy="80" r="4" fill="#ffe7a3" />
+  <circle cx="210" cy="66" r="12" fill="url(#bulb)" /><circle cx="210" cy="66" r="4" fill="#ffe7a3" />
+  <path fill="none" stroke="#1a2138" stroke-width="2" d="M240 40Q361.0 100 482 40" />
+  <circle cx="270" cy="59" r="12" fill="url(#bulb)" /><circle cx="270" cy="59" r="4" fill="#ffe7a3" />
+  <circle cx="300" cy="68" r="12" fill="url(#bulb)" /><circle cx="300" cy="68" r="4" fill="#ffe7a3" />
+  <circle cx="331" cy="74" r="12" fill="url(#bulb)" /><circle cx="331" cy="74" r="4" fill="#ffe7a3" />
+  <circle cx="361" cy="76" r="12" fill="url(#bulb)" /><circle cx="361" cy="76" r="4" fill="#ffe7a3" />
+  <circle cx="391" cy="74" r="12" fill="url(#bulb)" /><circle cx="391" cy="74" r="4" fill="#ffe7a3" />
+  <circle cx="422" cy="68" r="12" fill="url(#bulb)" /><circle cx="422" cy="68" r="4" fill="#ffe7a3" />
+  <circle cx="452" cy="59" r="12" fill="url(#bulb)" /><circle cx="452" cy="59" r="4" fill="#ffe7a3" />
+  <path fill="none" stroke="#1a2138" stroke-width="2" d="M482 40Q602.0 132 722 40" />
+  <circle cx="512" cy="66" r="12" fill="url(#bulb)" /><circle cx="512" cy="66" r="4" fill="#ffe7a3" />
+  <circle cx="542" cy="80" r="12" fill="url(#bulb)" /><circle cx="542" cy="80" r="4" fill="#ffe7a3" />
+  <circle cx="572" cy="89" r="12" fill="url(#bulb)" /><circle cx="572" cy="89" r="4" fill="#ffe7a3" />
+  <circle cx="602" cy="92" r="12" fill="url(#bulb)" /><circle cx="602" cy="92" r="4" fill="#ffe7a3" />
+  <circle cx="632" cy="89" r="12" fill="url(#bulb)" /><circle cx="632" cy="89" r="4" fill="#ffe7a3" />
+  <circle cx="662" cy="80" r="12" fill="url(#bulb)" /><circle cx="662" cy="80" r="4" fill="#ffe7a3" />
+  <circle cx="692" cy="66" r="12" fill="url(#bulb)" /><circle cx="692" cy="66" r="4" fill="#ffe7a3" />
+
+  <ellipse cx="110" cy="280" rx="76" ry="12" fill="#e2604f" />
+  <ellipse cx="336" cy="280" rx="84" ry="12" fill="#f0b64c" />
+  <ellipse cx="590" cy="280" rx="80" ry="12" fill="#58b7b0" />
+  <path fill="#24305c" d="M69 282v-14q0-18 17-18t17 18v14z" /><circle cx="86" cy="239" r="11" fill="#1b1f3a" />
+  <path fill="#7c3f6b" d="M109 284v-14q0-18 17-18t17 18v14z" /><circle cx="126" cy="241" r="11" fill="#3b2030" />
+  <path fill="#2f6f73" d="M283 284v-14q0-18 17-18t17 18v14z" /><circle cx="300" cy="241" r="11" fill="#2a1c2c" />
+  <path fill="#8a3b45" d="M321 280v-14q0-18 17-18t17 18v14z" /><circle cx="338" cy="237" r="11" fill="#1b1f3a" />
+  <path fill="#3a3f7a" d="M359 288v-14q0-18 17-18t17 18v14z" /><circle cx="376" cy="245" r="11" fill="#4a2a2a" />
+  <path fill="#6a3a7c" d="M549 282v-14q0-18 17-18t17 18v14z" /><circle cx="566" cy="239" r="11" fill="#1b1f3a" />
+  <path fill="#26496b" d="M591 284v-14q0-18 17-18t17 18v14z" /><circle cx="608" cy="241" r="11" fill="#3b2030" />
+</svg>

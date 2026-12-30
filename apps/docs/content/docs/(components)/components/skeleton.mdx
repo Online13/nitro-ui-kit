@@ -74,39 +74,88 @@ The opacity pulses from 1 to `motion.pulseOpacity` (0.5) and back, `motion.pulse
 A skeleton line stands for a line of text. Stack a few with a `spacing.sm` gap and make the last one shorter, as a paragraph ends. When the text loads, show it in their place.
 
 <PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-icon-button">
-      <span className="kit-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
-        </svg>
-      </span>
-    </span>
-    <div className="kit-app-bar-actions">
-      <span className="kit-icon-button">
-        <span className="kit-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
-          </svg>
-        </span>
-      </span>
-    </div>
-  </div>
-  <div className="kit-body" data-gap="lg">
-    <div className="kit-stack" data-gap="xs">
-      <span className="kit-type-large-title">Middlemarch</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        George Eliot, 1871
-      </span>
-    </div>
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-heading">About</span>
-      <div className="kit-stack" data-gap="sm">
-        <div className="kit-skeleton" style={{ width: '100%', height: 16 }} />
-        <div className="kit-skeleton" style={{ width: '100%', height: 16 }} />
-        <div className="kit-skeleton" style={{ width: '60%', height: 16 }} />
+  <div className="kit-touch-area kit-skeleton-loop kit-skeleton-screens kit-skeleton-volcanoes">
+    <div className="kit-skeleton-screen" data-screen="home">
+      <div className="kit-body">
+        <span className="kit-type-large-title">Volcanoes</span>
+        <div className="kit-surface kit-skeleton-volcano" data-demo-press>
+          <div>
+            <img className="kit-picture" src="/volcanoes/fuji.svg" alt="" />
+          </div>
+          <div className="kit-stack" data-gap="xxs">
+            <span className="kit-type-body-strong">Mount Fuji</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Japan
+            </span>
+          </div>
+        </div>
+        <div className="kit-surface kit-skeleton-volcano">
+          <div>
+            <img className="kit-picture" src="/volcanoes/etna.svg" alt="" />
+          </div>
+          <div className="kit-stack" data-gap="xxs">
+            <span className="kit-type-body-strong">Mount Etna</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Italy
+            </span>
+          </div>
+        </div>
+        <div className="kit-surface kit-skeleton-volcano">
+          <div>
+            <img className="kit-picture" src="/volcanoes/arenal.svg" alt="" />
+          </div>
+          <div className="kit-stack" data-gap="xxs">
+            <span className="kit-type-body-strong">Arenal</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Costa Rica
+            </span>
+          </div>
+        </div>
       </div>
     </div>
+    <div className="kit-skeleton-screen" data-screen="detail">
+      <div className="kit-app-bar">
+        <span className="kit-icon-button" data-demo-back>
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+            </svg>
+          </span>
+        </span>
+      </div>
+      <div className="kit-body" data-gap="lg">
+        <div className="kit-skeleton-volcano-picture">
+          <img className="kit-picture" src="/volcanoes/fuji.svg" alt="" />
+        </div>
+        <div className="kit-stack" data-gap="xxs">
+          <span className="kit-type-title">Mount Fuji</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Japan, 3,776 m
+          </span>
+        </div>
+        <div className="kit-skeleton-swap">
+          <div className="kit-stack" data-gap="sm" data-state="loading">
+            <div
+              className="kit-skeleton"
+              style={{ width: '100%', height: 16 }}
+            />
+            <div
+              className="kit-skeleton"
+              style={{ width: '100%', height: 16 }}
+            />
+            <div
+              className="kit-skeleton"
+              style={{ width: '60%', height: 16 }}
+            />
+          </div>
+          <span data-state="loaded">
+            Fuji is the highest mountain in Japan. It grew over older volcanoes
+            for 100,000 years, and last erupted in 1707.
+          </span>
+        </div>
+      </div>
+    </div>
+    <span className="kit-touch" aria-hidden />
   </div>
 </PhonePreview>
 
@@ -137,64 +186,213 @@ export function Summary({ text }: { text: string | null }) {
   <div className="kit-app-bar">
     <span className="kit-app-bar-title kit-type-title">Authors</span>
   </div>
-  <div className="kit-body">
-    <div className="kit-stack" data-gap="lg">
-      <div className="kit-row" data-gap="md">
-        <div
-          className="kit-skeleton"
-          data-radius="full"
-          style={{ width: 44, height: 44 }}
-        />
-        <div className="kit-stack kit-grow" data-gap="sm">
-          <div className="kit-skeleton" style={{ width: '70%', height: 16 }} />
-          <div className="kit-skeleton" style={{ width: '45%', height: 14 }} />
+  <div className="kit-touch-area kit-skeleton-loop kit-skeleton-fair">
+    <div className="kit-body" data-gap="lg">
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Book fair, two days of signings
+      </span>
+      <div className="kit-stack" data-gap="lg">
+        <span className="kit-type-heading">Saturday</span>
+        <div className="kit-row" data-gap="md">
+          <span className="kit-skeleton-portrait">
+            <img className="kit-picture" src="/avatars/nora.svg" alt="" />
+          </span>
+          <div className="kit-stack kit-grow" data-gap="xxs">
+            <span className="kit-type-body-strong">Nora Lindqvist</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Signing at 10:00 AM
+            </span>
+          </div>
+        </div>
+        <div className="kit-row" data-gap="md">
+          <span className="kit-skeleton-portrait">
+            <img className="kit-picture" src="/avatars/omar.svg" alt="" />
+          </span>
+          <div className="kit-stack kit-grow" data-gap="xxs">
+            <span className="kit-type-body-strong">Omar Haddad</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Signing at 11:30 AM
+            </span>
+          </div>
+        </div>
+        <div className="kit-row" data-gap="md">
+          <span className="kit-skeleton-portrait">
+            <img className="kit-picture" src="/avatars/greta.svg" alt="" />
+          </span>
+          <div className="kit-stack kit-grow" data-gap="xxs">
+            <span className="kit-type-body-strong">Greta Holm</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Signing at 2:00 PM
+            </span>
+          </div>
+        </div>
+        <div className="kit-row" data-gap="md">
+          <span className="kit-skeleton-portrait">
+            <img className="kit-picture" src="/avatars/tom.svg" alt="" />
+          </span>
+          <div className="kit-stack kit-grow" data-gap="xxs">
+            <span className="kit-type-body-strong">Tom Barlow</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Signing at 4:00 PM
+            </span>
+          </div>
         </div>
       </div>
-      <div className="kit-row" data-gap="md">
-        <div
-          className="kit-skeleton"
-          data-radius="full"
-          style={{ width: 44, height: 44 }}
-        />
-        <div className="kit-stack kit-grow" data-gap="sm">
-          <div className="kit-skeleton" style={{ width: '70%', height: 16 }} />
-          <div className="kit-skeleton" style={{ width: '45%', height: 14 }} />
+      <div className="kit-stack" data-gap="lg">
+        <span className="kit-type-heading">Sunday</span>
+        <div className="kit-skeleton-swap">
+          <div className="kit-row" data-gap="md" data-state="loading">
+            <div
+              className="kit-skeleton"
+              data-radius="full"
+              style={{ width: 44, height: 44 }}
+            />
+            <div className="kit-stack kit-grow" data-gap="sm">
+              <div
+                className="kit-skeleton"
+                style={{ width: '70%', height: 16 }}
+              />
+              <div
+                className="kit-skeleton"
+                style={{ width: '45%', height: 14 }}
+              />
+            </div>
+          </div>
+          <div className="kit-row" data-gap="md" data-state="loaded">
+            <span className="kit-skeleton-portrait">
+              <img className="kit-picture" src="/avatars/ines.svg" alt="" />
+            </span>
+            <div className="kit-stack kit-grow" data-gap="xxs">
+              <span className="kit-type-body-strong">Ines Carvalho</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                Signing at 10:00 AM
+              </span>
+            </div>
+          </div>
         </div>
-      </div>
-      <div className="kit-row" data-gap="md">
-        <div
-          className="kit-skeleton"
-          data-radius="full"
-          style={{ width: 44, height: 44 }}
-        />
-        <div className="kit-stack kit-grow" data-gap="sm">
-          <div className="kit-skeleton" style={{ width: '70%', height: 16 }} />
-          <div className="kit-skeleton" style={{ width: '45%', height: 14 }} />
+        <div className="kit-skeleton-swap">
+          <div className="kit-row" data-gap="md" data-state="loading">
+            <div
+              className="kit-skeleton"
+              data-radius="full"
+              style={{ width: 44, height: 44 }}
+            />
+            <div className="kit-stack kit-grow" data-gap="sm">
+              <div
+                className="kit-skeleton"
+                style={{ width: '70%', height: 16 }}
+              />
+              <div
+                className="kit-skeleton"
+                style={{ width: '45%', height: 14 }}
+              />
+            </div>
+          </div>
+          <div className="kit-row" data-gap="md" data-state="loaded">
+            <span className="kit-skeleton-portrait">
+              <img className="kit-picture" src="/avatars/kenji.svg" alt="" />
+            </span>
+            <div className="kit-stack kit-grow" data-gap="xxs">
+              <span className="kit-type-body-strong">Kenji Mori</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                Signing at 11:00 AM
+              </span>
+            </div>
+          </div>
         </div>
-      </div>
-      <div className="kit-row" data-gap="md">
-        <div
-          className="kit-skeleton"
-          data-radius="full"
-          style={{ width: 44, height: 44 }}
-        />
-        <div className="kit-stack kit-grow" data-gap="sm">
-          <div className="kit-skeleton" style={{ width: '70%', height: 16 }} />
-          <div className="kit-skeleton" style={{ width: '45%', height: 14 }} />
+        <div className="kit-skeleton-swap">
+          <div className="kit-row" data-gap="md" data-state="loading">
+            <div
+              className="kit-skeleton"
+              data-radius="full"
+              style={{ width: 44, height: 44 }}
+            />
+            <div className="kit-stack kit-grow" data-gap="sm">
+              <div
+                className="kit-skeleton"
+                style={{ width: '70%', height: 16 }}
+              />
+              <div
+                className="kit-skeleton"
+                style={{ width: '45%', height: 14 }}
+              />
+            </div>
+          </div>
+          <div className="kit-row" data-gap="md" data-state="loaded">
+            <span className="kit-skeleton-portrait">
+              <img className="kit-picture" src="/avatars/maya.svg" alt="" />
+            </span>
+            <div className="kit-stack kit-grow" data-gap="xxs">
+              <span className="kit-type-body-strong">Maya Torres</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                Signing at 1:30 PM
+              </span>
+            </div>
+          </div>
         </div>
-      </div>
-      <div className="kit-row" data-gap="md">
-        <div
-          className="kit-skeleton"
-          data-radius="full"
-          style={{ width: 44, height: 44 }}
-        />
-        <div className="kit-stack kit-grow" data-gap="sm">
-          <div className="kit-skeleton" style={{ width: '70%', height: 16 }} />
-          <div className="kit-skeleton" style={{ width: '45%', height: 14 }} />
+        <div className="kit-skeleton-swap">
+          <div className="kit-row" data-gap="md" data-state="loading">
+            <div
+              className="kit-skeleton"
+              data-radius="full"
+              style={{ width: 44, height: 44 }}
+            />
+            <div className="kit-stack kit-grow" data-gap="sm">
+              <div
+                className="kit-skeleton"
+                style={{ width: '70%', height: 16 }}
+              />
+              <div
+                className="kit-skeleton"
+                style={{ width: '45%', height: 14 }}
+              />
+            </div>
+          </div>
+          <div className="kit-row" data-gap="md" data-state="loaded">
+            <span className="kit-skeleton-portrait">
+              <img className="kit-picture" src="/avatars/sam.svg" alt="" />
+            </span>
+            <div className="kit-stack kit-grow" data-gap="xxs">
+              <span className="kit-type-body-strong">Sam Okoro</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                Signing at 3:00 PM
+              </span>
+            </div>
+          </div>
+        </div>
+        <div className="kit-skeleton-swap">
+          <div className="kit-row" data-gap="md" data-state="loading">
+            <div
+              className="kit-skeleton"
+              data-radius="full"
+              style={{ width: 44, height: 44 }}
+            />
+            <div className="kit-stack kit-grow" data-gap="sm">
+              <div
+                className="kit-skeleton"
+                style={{ width: '70%', height: 16 }}
+              />
+              <div
+                className="kit-skeleton"
+                style={{ width: '45%', height: 14 }}
+              />
+            </div>
+          </div>
+          <div className="kit-row" data-gap="md" data-state="loaded">
+            <span className="kit-skeleton-portrait">
+              <img className="kit-picture" src="/avatars/liam.svg" alt="" />
+            </span>
+            <div className="kit-stack kit-grow" data-gap="xxs">
+              <span className="kit-type-body-strong">Liam Walsh</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                Signing at 4:30 PM
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
+    <span className="kit-touch" aria-hidden />
   </div>
 </PhonePreview>
 
@@ -219,51 +417,157 @@ function AuthorPlaceholder() {
 Build the placeholder of a card from skeletons of the size of its parts: the cover, the title, the author. The screen keeps its layout while the data loads.
 
 <PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Today</span>
-  </div>
-  <div className="kit-body" data-gap="xl">
-    <div className="kit-surface kit-row" data-padding="lg" data-gap="lg">
-      <div
-        className="kit-skeleton"
-        data-radius="sm"
-        style={{ width: 64, height: 96 }}
-      />
-      <div className="kit-stack kit-grow" data-gap="sm">
-        <div className="kit-skeleton" style={{ width: '80%', height: 20 }} />
-        <div className="kit-skeleton" style={{ width: '50%', height: 14 }} />
+  <div className="kit-touch-area kit-skeleton-loop kit-skeleton-screens kit-skeleton-moods">
+    <div className="kit-skeleton-screen" data-screen="home">
+      <div className="kit-body" data-gap="lg">
+        <span className="kit-type-large-title">Pick a mood</span>
+        <div className="kit-skeleton-mood-grid">
+          <div className="kit-stack" data-gap="sm" data-demo-press>
+            <div className="kit-skeleton-mood-picture">
+              <img className="kit-picture" src="/moods/rainy-day.svg" alt="" />
+            </div>
+            <span className="kit-type-body-strong">Rainy day</span>
+          </div>
+          <div className="kit-stack" data-gap="sm">
+            <div className="kit-skeleton-mood-picture">
+              <img className="kit-picture" src="/moods/campfire.svg" alt="" />
+            </div>
+            <span className="kit-type-body-strong">By the fire</span>
+          </div>
+          <div className="kit-stack" data-gap="sm">
+            <div className="kit-skeleton-mood-picture">
+              <img className="kit-picture" src="/moods/seaside.svg" alt="" />
+            </div>
+            <span className="kit-type-body-strong">At the beach</span>
+          </div>
+          <div className="kit-stack" data-gap="sm">
+            <div className="kit-skeleton-mood-picture">
+              <img className="kit-picture" src="/moods/snowed-in.svg" alt="" />
+            </div>
+            <span className="kit-type-body-strong">Snowed in</span>
+          </div>
+        </div>
       </div>
     </div>
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-heading">Recommended</span>
-      <div className="kit-row">
-        <div
-          className="kit-skeleton"
-          data-radius="sm"
-          style={{ width: 64, height: 96 }}
-        />
-        <div
-          className="kit-skeleton"
-          data-radius="sm"
-          style={{ width: 64, height: 96 }}
-        />
-        <div
-          className="kit-skeleton"
-          data-radius="sm"
-          style={{ width: 64, height: 96 }}
-        />
-        <div
-          className="kit-skeleton"
-          data-radius="sm"
-          style={{ width: 64, height: 96 }}
-        />
-        <div
-          className="kit-skeleton"
-          data-radius="sm"
-          style={{ width: 64, height: 96 }}
-        />
+    <div className="kit-skeleton-screen" data-screen="detail">
+      <div className="kit-app-bar">
+        <span className="kit-icon-button" data-demo-back>
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+            </svg>
+          </span>
+        </span>
+        <span className="kit-app-bar-title kit-type-heading">Rainy day</span>
+      </div>
+      <div className="kit-body">
+        <div className="kit-surface kit-skeleton-swap">
+          <div className="kit-row" data-gap="lg" data-state="loading">
+            <div
+              className="kit-skeleton"
+              data-radius="sm"
+              style={{ width: 64, height: 96 }}
+            />
+            <div className="kit-stack kit-grow" data-gap="sm">
+              <div
+                className="kit-skeleton"
+                style={{ width: '80%', height: 20 }}
+              />
+              <div
+                className="kit-skeleton"
+                style={{ width: '50%', height: 14 }}
+              />
+            </div>
+          </div>
+          <div className="kit-row" data-gap="lg" data-state="loaded">
+            <div className="kit-skeleton-cover">
+              <img
+                className="kit-picture"
+                src="/covers/anne-of-green-gables.jpg"
+                alt=""
+              />
+            </div>
+            <div className="kit-stack kit-grow" data-gap="xs">
+              <span className="kit-type-body-strong">Anne of Green Gables</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                L. M. Montgomery
+              </span>
+            </div>
+          </div>
+        </div>
+        <div className="kit-surface kit-skeleton-swap">
+          <div className="kit-row" data-gap="lg" data-state="loading">
+            <div
+              className="kit-skeleton"
+              data-radius="sm"
+              style={{ width: 64, height: 96 }}
+            />
+            <div className="kit-stack kit-grow" data-gap="sm">
+              <div
+                className="kit-skeleton"
+                style={{ width: '80%', height: 20 }}
+              />
+              <div
+                className="kit-skeleton"
+                style={{ width: '50%', height: 14 }}
+              />
+            </div>
+          </div>
+          <div className="kit-row" data-gap="lg" data-state="loaded">
+            <div className="kit-skeleton-cover">
+              <img
+                className="kit-picture"
+                src="/covers/wind-in-the-willows.jpg"
+                alt=""
+              />
+            </div>
+            <div className="kit-stack kit-grow" data-gap="xs">
+              <span className="kit-type-body-strong">
+                The Wind in the Willows
+              </span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                Kenneth Grahame
+              </span>
+            </div>
+          </div>
+        </div>
+        <div className="kit-surface kit-skeleton-swap">
+          <div className="kit-row" data-gap="lg" data-state="loading">
+            <div
+              className="kit-skeleton"
+              data-radius="sm"
+              style={{ width: 64, height: 96 }}
+            />
+            <div className="kit-stack kit-grow" data-gap="sm">
+              <div
+                className="kit-skeleton"
+                style={{ width: '80%', height: 20 }}
+              />
+              <div
+                className="kit-skeleton"
+                style={{ width: '50%', height: 14 }}
+              />
+            </div>
+          </div>
+          <div className="kit-row" data-gap="lg" data-state="loaded">
+            <div className="kit-skeleton-cover">
+              <img
+                className="kit-picture"
+                src="/covers/secret-garden.jpg"
+                alt=""
+              />
+            </div>
+            <div className="kit-stack kit-grow" data-gap="xs">
+              <span className="kit-type-body-strong">The Secret Garden</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                Frances Hodgson Burnett
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
+    <span className="kit-touch" aria-hidden />
   </div>
 </PhonePreview>
 

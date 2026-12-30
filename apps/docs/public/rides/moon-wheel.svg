@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5b3f9a" />
+      <stop offset="1" stop-color="#ff9f7a" />
+    </linearGradient>
+    <radialGradient id="light">
+      <stop offset="0" stop-color="#ffe0a0" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#ffe0a0" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h400v500H0z" />
+  <circle cx="200" cy="226" r="190" fill="url(#light)" />
+  <path fill="#fff" fill-opacity=".35" d="M20 150h100a16 16 0 00-14-24 28 28 0 00-50-6 22 22 0 00-36 30zM290 96h90a14 14 0 00-12-22 26 26 0 00-46-4 20 20 0 00-32 26z" />
+  <path fill="#6a3a7c" d="M0 378q60-40 120-14t130-10 150 4v142H0z" />
+  <path fill="none" stroke="#4b2a63" stroke-width="12" stroke-linejoin="round" d="M126 400l74-174 74 174" />
+  <path fill="none" stroke="#fff4df" stroke-width="3" d="M200 226L312.0 226.0M200 226L297.0 282.0M200 226L256.0 323.0M200 226L200.0 338.0M200 226L144.0 323.0M200 226L103.0 282.0M200 226L88.0 226.0M200 226L103.0 170.0M200 226L144.0 129.0M200 226L200.0 114.0M200 226L256.0 129.0M200 226L297.0 170.0" />
+  <circle cx="200" cy="226" r="112" fill="none" stroke="#fff4df" stroke-width="7" />
+  <circle cx="200" cy="226" r="84" fill="none" stroke="#fff4df" stroke-width="3" />
+  <circle cx="298.0" cy="226.0" r="3" fill="#ffe9a8" />
+  <circle cx="294.7" cy="251.4" r="3" fill="#ffe9a8" />
+  <circle cx="284.9" cy="275.0" r="3" fill="#ffe9a8" />
+  <circle cx="269.3" cy="295.3" r="3" fill="#ffe9a8" />
+  <circle cx="249.0" cy="310.9" r="3" fill="#ffe9a8" />
+  <circle cx="225.4" cy="320.7" r="3" fill="#ffe9a8" />
+  <circle cx="200.0" cy="324.0" r="3" fill="#ffe9a8" />
+  <circle cx="174.6" cy="320.7" r="3" fill="#ffe9a8" />
+  <circle cx="151.0" cy="310.9" r="3" fill="#ffe9a8" />
+  <circle cx="130.7" cy="295.3" r="3" fill="#ffe9a8" />
+  <circle cx="115.1" cy="275.0" r="3" fill="#ffe9a8" />
+  <circle cx="105.3" cy="251.4" r="3" fill="#ffe9a8" />
+  <circle cx="102.0" cy="226.0" r="3" fill="#ffe9a8" />
+  <circle cx="105.3" cy="200.6" r="3" fill="#ffe9a8" />
+  <circle cx="115.1" cy="177.0" r="3" fill="#ffe9a8" />
+  <circle cx="130.7" cy="156.7" r="3" fill="#ffe9a8" />
+  <circle cx="151.0" cy="141.1" r="3" fill="#ffe9a8" />
+  <circle cx="174.6" cy="131.3" r="3" fill="#ffe9a8" />
+  <circle cx="200.0" cy="128.0" r="3" fill="#ffe9a8" />
+  <circle cx="225.4" cy="131.3" r="3" fill="#ffe9a8" />
+  <circle cx="249.0" cy="141.1" r="3" fill="#ffe9a8" />
+  <circle cx="269.3" cy="156.7" r="3" fill="#ffe9a8" />
+  <circle cx="284.9" cy="177.0" r="3" fill="#ffe9a8" />
+  <circle cx="294.7" cy="200.6" r="3" fill="#ffe9a8" />
+  <path fill="#ffd15c" d="M299.0 230.0h26v8a13 11 0 01-26 0z" />
+  <path fill="#4b2a63" d="M297.0 227.0a15 10 0 0130 0z" />
+  <path fill="#ef5d60" d="M284.0 286.0h26v8a13 11 0 01-26 0z" />
+  <path fill="#4b2a63" d="M282.0 283.0a15 10 0 0130 0z" />
+  <path fill="#5cc8c0" d="M243.0 327.0h26v8a13 11 0 01-26 0z" />
+  <path fill="#4b2a63" d="M241.0 324.0a15 10 0 0130 0z" />
+  <path fill="#fff4df" d="M187.0 342.0h26v8a13 11 0 01-26 0z" />
+  <path fill="#4b2a63" d="M185.0 339.0a15 10 0 0130 0z" />
+  <path fill="#ffd15c" d="M131.0 327.0h26v8a13 11 0 01-26 0z" />
+  <path fill="#4b2a63" d="M129.0 324.0a15 10 0 0130 0z" />
+  <path fill="#ef5d60" d="M90.0 286.0h26v8a13 11 0 01-26 0z" />
+  <path fill="#4b2a63" d="M88.0 283.0a15 10 0 0130 0z" />
+  <path fill="#5cc8c0" d="M75.0 230.0h26v8a13 11 0 01-26 0z" />
+  <path fill="#4b2a63" d="M73.0 227.0a15 10 0 0130 0z" />
+  <path fill="#fff4df" d="M90.0 174.0h26v8a13 11 0 01-26 0z" />
+  <path fill="#4b2a63" d="M88.0 171.0a15 10 0 0130 0z" />
+  <path fill="#ffd15c" d="M131.0 133.0h26v8a13 11 0 01-26 0z" />
+  <path fill="#4b2a63" d="M129.0 130.0a15 10 0 0130 0z" />
+  <path fill="#ef5d60" d="M187.0 118.0h26v8a13 11 0 01-26 0z" />
+  <path fill="#4b2a63" d="M185.0 115.0a15 10 0 0130 0z" />
+  <path fill="#5cc8c0" d="M243.0 133.0h26v8a13 11 0 01-26 0z" />
+  <path fill="#4b2a63" d="M241.0 130.0a15 10 0 0130 0z" />
+  <path fill="#fff4df" d="M284.0 174.0h26v8a13 11 0 01-26 0z" />
+  <path fill="#4b2a63" d="M282.0 171.0a15 10 0 0130 0z" />
+
+  <circle cx="200" cy="226" r="17" fill="#ef5d60" /><circle cx="200" cy="226" r="8" fill="#fff4df" />
+  <path fill="#3a1f52" d="M0 398q100-14 200-4t200-6v112H0z" />
+  <path fill="#ef5d60" d="M40 398l36-32 36 32zM290 396l36-32 36 32z" /><path fill="#fff4df" d="M48 398h56v34H48zM298 396h56v34h-56z" /><path fill="#3a1f52" d="M66 408h20v24H66zM316 406h20v26h-20z" />
+</svg>
