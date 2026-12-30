@@ -1775,6 +1775,76 @@
 }
 
 /*
+ * The "Accent color" screen: a table to book, with the two buttons under its details. A `kit-touch`
+ * presses the `accent` one, beside its label, in a loop of 3 seconds. In seconds: it fades in (0.3
+ * to 0.6), presses (0.9 to 1.2) and fades out (1.65 to 1.95). The button scales in `motion.press`
+ * (0.15, 5% of the loop).
+ */
+.kit-button-booking {
+  --kit-button-booking-loop: 3s;
+}
+.kit-button-booking [data-demo-press='1'] {
+  animation: kit-button-booking-press var(--kit-button-booking-loop) infinite;
+}
+/* The middle of the last button, above the bottom safe area (34). */
+.kit-button-booking > .kit-touch {
+  top: calc(100% - 34px - var(--kit-size-hit-target) / 2);
+  left: 70%;
+  animation: kit-button-booking-touch var(--kit-button-booking-loop) infinite;
+}
+
+@keyframes kit-button-booking-press {
+  0%,
+  30% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  35%,
+  40% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  45%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-button-booking-touch {
+  0%,
+  10% {
+    opacity: 0;
+    scale: 1;
+  }
+  20%,
+  26% {
+    opacity: 1;
+    scale: 1;
+  }
+  30%,
+  40% {
+    opacity: 1;
+    scale: 0.85;
+  }
+  45%,
+  55% {
+    opacity: 1;
+    scale: 1;
+  }
+  65%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-button-booking [data-demo-press='1'] {
+    animation: none;
+  }
+}
+
+/*
  * The "Primary and secondary action" screen: an invitation to a hike, one card with a map, the
  * host and the two buttons. The map has no color but those of the theme, in soft contrast, so
  * that the `filled` button stays the strongest element of the screen.
@@ -2050,6 +2120,128 @@
 }
 
 /*
+ * The "Loading state" screen: a payment to a friend. A `kit-touch` presses the button, which shows
+ * the three states of the example in turn, stacked in one cell: `idle`, `sending` and `sent`.
+ *
+ * The loop lasts 4.8 seconds, 6 `motion.pulse`, so the spinner ends each loop on a full turn. In
+ * seconds: the indicator fades in (0.24 to 0.48), presses (0.72 to 0.96) and fades out (1.2 to
+ * 1.44). `onPress` runs once the button is back to its size (1.2): it sends until 3.12, then
+ * shows `sent` until the end of the loop. With reduced motion, the button stays on `sending`.
+ */
+.kit-button-send-demo {
+  --kit-button-send-loop: 4.8s;
+  display: grid;
+}
+
+.kit-button-send-demo > .kit-button {
+  grid-area: 1 / 1;
+}
+.kit-button-send-demo
+  > :is([data-demo-state='idle'], [data-demo-state='sent']) {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kit-button-send-demo > [data-demo-state='idle'] {
+    animation:
+      kit-button-send-idle var(--kit-button-send-loop) step-end infinite,
+      kit-button-send-press var(--kit-button-send-loop) infinite;
+  }
+  .kit-button-send-demo > [data-demo-state='sending'] {
+    animation: kit-button-send-sending var(--kit-button-send-loop) step-end
+      infinite;
+  }
+  .kit-button-send-demo > [data-demo-state='sent'] {
+    animation: kit-button-send-sent var(--kit-button-send-loop) step-end
+      infinite;
+  }
+  .kit-button-send-demo > .kit-touch {
+    top: 50%;
+    left: 72%;
+    animation: kit-button-send-touch var(--kit-button-send-loop) infinite;
+  }
+}
+
+@keyframes kit-button-send-idle {
+  0% {
+    visibility: visible;
+  }
+  25%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-button-send-sending {
+  0% {
+    visibility: hidden;
+  }
+  25% {
+    visibility: visible;
+  }
+  65%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-button-send-sent {
+  0% {
+    visibility: hidden;
+  }
+  65%,
+  100% {
+    visibility: visible;
+  }
+}
+
+/* A press takes `motion.press` (0.15, 3.125% of the loop). */
+@keyframes kit-button-send-press {
+  0%,
+  15% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  18.125%,
+  20% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  23.125%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-button-send-touch {
+  0%,
+  5% {
+    opacity: 0;
+    scale: 1;
+  }
+  10%,
+  15% {
+    opacity: 1;
+    scale: 1;
+  }
+  18.125%,
+  20% {
+    opacity: 1;
+    scale: 0.85;
+  }
+  23.125%,
+  25% {
+    opacity: 1;
+    scale: 1;
+  }
+  30%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
  * Callouts of the top preview, all on the start side: the touch indicator rests right of the
  * buttons and taps their middle, so it crosses none of them. `Button` is the `ghost` button, whose
  * box the dashed outline shows, named on the start edge of the outline, half a corner radius
@@ -2135,6 +2327,224 @@
 @supports not (anchor-name: --kit-button-callouts-icon) {
   .kit-button-callouts > .kit-callout {
     display: none;
+  }
+}
+
+/*
+ * The "Button with an icon" screen: the page of an album, with a cover of `public/albums` next to
+ * its title, `layout={{ width: 120, height: 120 }}`. The numbers of the songs share one width.
+ */
+.kit-button-album-cover {
+  flex: none;
+  width: 120px;
+  height: 120px;
+  border-radius: var(--kit-radius-md);
+}
+
+.kit-button-album-number {
+  width: var(--kit-spacing-lg);
+}
+
+/*
+ * The "Destructive action" screen: a list of 12 books, as covers in three columns, and over it the
+ * confirmation that deletes the list. A `kit-touch` presses the delete button of the app bar, which
+ * opens the confirmation, then the `destructive` button, which closes it and deletes the list. The
+ * first point is measured from the top of the screen, the second from the bottom, through the
+ * `Cancel` button under it.
+ *
+ * The loop lasts 4.5 seconds. In seconds: the indicator fades in on the app bar (0.18 to 0.36),
+ * presses (0.54) and releases (0.72). The confirmation opens (0.9): the backdrop fades in 0.2 and
+ * the panel slides in 0.3, ease-out. The indicator glides onto the button (1.26 to 1.8), presses
+ * (2.79) and releases (2.97), then the confirmation closes (3.15 to 3.45). The list fades out (3.6
+ * to 3.83), and fades in again for the next loop (4.28 to 4.5). With reduced motion, the
+ * confirmation stays open.
+ */
+.kit-button-delete-demo {
+  --kit-button-delete-loop: 4.5s;
+  --kit-button-delete-bar: calc(
+    59px + var(--kit-status-gap) + var(--kit-size-hit-target) / 2
+  );
+  --kit-button-delete-action: calc(
+    100% - 34px - var(--kit-spacing-lg) - var(--kit-size-hit-target) * 1.5 -
+      var(--kit-spacing-xs)
+  );
+}
+
+.kit-button-delete-covers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--kit-spacing-md);
+}
+.kit-button-delete-covers > .kit-picture {
+  height: auto;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--kit-radius-sm);
+}
+
+.kit-button-delete-panel {
+  position: relative;
+}
+
+.kit-button-delete-screen {
+  animation: kit-button-delete-list var(--kit-button-delete-loop) infinite;
+}
+.kit-button-delete-demo [data-demo-press='1'] {
+  animation: kit-button-delete-press-1 var(--kit-button-delete-loop) infinite;
+}
+.kit-button-delete-demo [data-demo-press='2'] {
+  animation: kit-button-delete-press-2 var(--kit-button-delete-loop) infinite;
+}
+.kit-button-delete-demo .kit-layer-backdrop {
+  animation: kit-button-delete-fade var(--kit-button-delete-loop) infinite;
+}
+.kit-button-delete-panel {
+  animation: kit-button-delete-slide var(--kit-button-delete-loop) infinite;
+}
+.kit-button-delete-demo > .kit-touch {
+  animation: kit-button-delete-touch var(--kit-button-delete-loop) infinite;
+}
+
+@keyframes kit-button-delete-list {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  85%,
+  95% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-button-delete-press-1 {
+  0%,
+  9% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  12%,
+  16% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  19%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-button-delete-press-2 {
+  0%,
+  59% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  62%,
+  66% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  69%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-button-delete-fade {
+  0%,
+  20% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  24.5%,
+  70% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  74.5%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-button-delete-slide {
+  0%,
+  20% {
+    translate: 0 100%;
+    animation-timing-function: ease-out;
+  }
+  26.7%,
+  70% {
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  76.7%,
+  100% {
+    translate: 0 100%;
+  }
+}
+
+@keyframes kit-button-delete-touch {
+  0%,
+  4% {
+    left: calc(100% - var(--kit-spacing-md) - var(--kit-size-hit-target) / 2);
+    top: var(--kit-button-delete-bar);
+    opacity: 0;
+    scale: 1;
+  }
+  8%,
+  9% {
+    left: calc(100% - var(--kit-spacing-md) - var(--kit-size-hit-target) / 2);
+    top: var(--kit-button-delete-bar);
+    opacity: 1;
+    scale: 1;
+  }
+  12%,
+  16% {
+    left: calc(100% - var(--kit-spacing-md) - var(--kit-size-hit-target) / 2);
+    top: var(--kit-button-delete-bar);
+    opacity: 1;
+    scale: 0.85;
+  }
+  19%,
+  28% {
+    left: calc(100% - var(--kit-spacing-md) - var(--kit-size-hit-target) / 2);
+    top: var(--kit-button-delete-bar);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  40%,
+  59% {
+    left: 72%;
+    top: var(--kit-button-delete-action);
+    opacity: 1;
+    scale: 1;
+  }
+  62%,
+  66% {
+    left: 72%;
+    top: var(--kit-button-delete-action);
+    opacity: 1;
+    scale: 0.85;
+  }
+  70%,
+  100% {
+    left: 72%;
+    top: var(--kit-button-delete-action);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-button-delete-screen,
+  .kit-button-delete-panel,
+  .kit-button-delete-demo [data-demo-press],
+  .kit-button-delete-demo .kit-layer-backdrop {
+    animation: none;
   }
 }
 
