@@ -21535,6 +21535,508 @@
   }
 }
 
+/* The use cases of the Dialog page */
+
+/*
+ * The four use cases share one mechanism: `kit-dialog-loop` runs a clock, `--kit-dialog-now`, the
+ * seconds since the start of the loop, up to `--loop`. Everything on the screen is computed from
+ * it, so nothing is out of step, and every time below is in seconds. Each screen sets:
+ *
+ * - `--tap-1` to `--tap-4`: when the indicator touches. An element with `data-tap="1"` is what it
+ *   touches: a button scales in `motion.press`, an item gets a `muted` background. A touch lasts
+ *   0.25, and `onPress` runs `motion.press` after it: a tap has its effect 0.4 after its time.
+ * - `--open` and `--close`: when the dialog opens and closes. As in the kit, the backdrop fades in
+ *   0.2, and the panel fades and scales from `motion.pressScale` in `motion.press`, ease-out.
+ * - `--x-1` to `--x-4`, `--y-1` to `--y-4`: the points of the indicator, from the top left corner of
+ *   the screen. It glides to a point in the 0.45 before its tap, touches the edge of a button more
+ *   than its label, and fades out after `--last`, its last tap.
+ * - `--effect`: when the answer shows on the screen: `data-state="before"` leaves and
+ *   `data-state="after"` comes. The screen goes back to its first state at the end of the loop.
+ *
+ * With reduced motion, the clock stops at `--still`, with the dialog open.
+ */
+@property --kit-dialog-now {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes kit-dialog-clock {
+  from {
+    --kit-dialog-now: 0;
+  }
+  to {
+    --kit-dialog-now: var(--loop);
+  }
+}
+
+.kit-dialog-loop {
+  --tap-2: 100;
+  --tap-3: 100;
+  --tap-4: 100;
+  --x-2: var(--x-1);
+  --y-2: var(--y-1);
+  --x-3: var(--x-2);
+  --y-3: var(--y-2);
+  --x-4: var(--x-3);
+  --y-4: var(--y-3);
+  --effect: calc(var(--close) + 0.15);
+  --after: calc(
+    clamp(0, (var(--kit-dialog-now) - var(--effect)) / 0.25, 1) -
+      clamp(0, (var(--kit-dialog-now) - var(--loop) + 0.3) / 0.25, 1)
+  );
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  animation: kit-dialog-clock calc(var(--loop) * 1s) linear infinite;
+}
+
+.kit-dialog-loop [data-state='before'] {
+  opacity: calc(1 - var(--after));
+}
+.kit-dialog-loop [data-state='after'] {
+  opacity: var(--after);
+}
+
+.kit-dialog-loop [data-tap] {
+  --at: var(--tap-1);
+  --in: clamp(
+    0,
+    (var(--kit-dialog-now) - var(--at)) / var(--kit-motion-press),
+    1
+  );
+  --out: clamp(
+    0,
+    (var(--kit-dialog-now) - var(--at) - 0.25) / var(--kit-motion-press),
+    1
+  );
+}
+.kit-dialog-loop [data-tap='2'] {
+  --at: var(--tap-2);
+}
+.kit-dialog-loop [data-tap='3'] {
+  --at: var(--tap-3);
+}
+.kit-dialog-loop [data-tap='4'] {
+  --at: var(--tap-4);
+}
+.kit-dialog-loop :is(.kit-button, .kit-icon-button)[data-tap] {
+  scale: calc(
+    1 - (1 - var(--kit-motion-press-scale)) *
+      (var(--in) * (2 - var(--in)) - var(--out) * (2 - var(--out)))
+  );
+}
+/* No transition: `muted` from press-in to release. */
+.kit-dialog-loop :is(.kit-item, .kit-menu-item)[data-tap] {
+  background: color-mix(
+    in srgb,
+    var(--kit-color-muted)
+      calc(
+        100% * clamp(0, (var(--kit-dialog-now) - var(--at)) * 1000, 1) *
+          clamp(0, (var(--at) + 0.25 - var(--kit-dialog-now)) * 1000, 1)
+      ),
+    transparent
+  );
+}
+
+.kit-dialog-loop > .kit-dialog-layer {
+  --fade: calc(
+    clamp(0, (var(--kit-dialog-now) - var(--open)) / 0.2, 1) -
+      clamp(0, (var(--kit-dialog-now) - var(--close)) / 0.2, 1)
+  );
+  background: color-mix(
+    in srgb,
+    var(--kit-palette-black) calc(40% * var(--fade)),
+    transparent
+  );
+  pointer-events: none;
+}
+.kit-dialog-loop > .kit-dialog-layer > .kit-dialog {
+  --in: clamp(
+    0,
+    (var(--kit-dialog-now) - var(--open)) / var(--kit-motion-press),
+    1
+  );
+  --out: clamp(
+    0,
+    (var(--kit-dialog-now) - var(--close)) / var(--kit-motion-press),
+    1
+  );
+  --shown: calc(var(--in) * (2 - var(--in)) - var(--out) * (2 - var(--out)));
+  opacity: var(--shown);
+  scale: calc(
+    var(--kit-motion-press-scale) + (1 - var(--kit-motion-press-scale)) *
+      var(--shown)
+  );
+}
+
+.kit-dialog-loop > .kit-touch {
+  --glide-2: clamp(0, (var(--kit-dialog-now) - var(--tap-2)) / 0.45 + 1.1, 1);
+  --glide-3: clamp(0, (var(--kit-dialog-now) - var(--tap-3)) / 0.45 + 1.1, 1);
+  --glide-4: clamp(0, (var(--kit-dialog-now) - var(--tap-4)) / 0.45 + 1.1, 1);
+  --ease-2: calc(var(--glide-2) * var(--glide-2) * (3 - 2 * var(--glide-2)));
+  --ease-3: calc(var(--glide-3) * var(--glide-3) * (3 - 2 * var(--glide-3)));
+  --ease-4: calc(var(--glide-4) * var(--glide-4) * (3 - 2 * var(--glide-4)));
+  left: calc(
+    var(--x-1) + (var(--x-2) - var(--x-1)) * var(--ease-2) +
+      (var(--x-3) - var(--x-2)) * var(--ease-3) + (var(--x-4) - var(--x-3)) *
+      var(--ease-4)
+  );
+  top: calc(
+    var(--y-1) + (var(--y-2) - var(--y-1)) * var(--ease-2) +
+      (var(--y-3) - var(--y-2)) * var(--ease-3) + (var(--y-4) - var(--y-3)) *
+      var(--ease-4)
+  );
+  opacity: calc(
+    clamp(0, (var(--kit-dialog-now) - var(--tap-1) + 0.45) / 0.2, 1) -
+      clamp(0, (var(--kit-dialog-now) - var(--last) - 0.4) / 0.2, 1)
+  );
+  scale: calc(
+    1 - 0.15 *
+      (
+        clamp(0, (var(--kit-dialog-now) - var(--tap-1)) / 0.08, 1) -
+          clamp(0, (var(--kit-dialog-now) - var(--tap-1) - 0.25) / 0.08, 1) +
+          clamp(0, (var(--kit-dialog-now) - var(--tap-2)) / 0.08, 1) -
+          clamp(0, (var(--kit-dialog-now) - var(--tap-2) - 0.25) / 0.08, 1) +
+          clamp(0, (var(--kit-dialog-now) - var(--tap-3)) / 0.08, 1) -
+          clamp(0, (var(--kit-dialog-now) - var(--tap-3) - 0.25) / 0.08, 1) +
+          clamp(0, (var(--kit-dialog-now) - var(--tap-4)) / 0.08, 1) -
+          clamp(0, (var(--kit-dialog-now) - var(--tap-4) - 0.25) / 0.08, 1)
+      )
+  );
+}
+
+/*
+ * "Confirm an action": a drawing app. The drawing is cleared, the page stays blank for a moment,
+ * then the lines are drawn again (`--redraw`), each `--from` its time and `--for` its duration, for
+ * the next loop. The paper and its lines have the colors of the picture, in both schemes.
+ */
+.kit-dialog-drawing {
+  --loop: 6.2;
+  --tap-1: 0.7;
+  --open: 1.1;
+  --tap-2: 2.5;
+  --last: var(--tap-2);
+  --close: 2.9;
+  --redraw: 3.9;
+  --still: 2;
+  --x-1: 306px;
+  --y-1: 803px;
+  --x-2: 337px;
+  --y-2: 515px;
+}
+.kit-dialog-paper {
+  flex: 1;
+  min-height: 0;
+  border-radius: var(--kit-radius-lg);
+  background: #fdf8ec;
+}
+.kit-dialog-paper > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* Gone once cleared, back when the first line is drawn again. */
+  opacity: calc(
+    1 - clamp(0, (var(--kit-dialog-now) - var(--effect)) / 0.25, 1) +
+      clamp(0, (var(--kit-dialog-now) - var(--redraw)) * 1000, 1)
+  );
+}
+.kit-dialog-paper path {
+  --drawn: max(
+    clamp(0, (var(--redraw) - var(--kit-dialog-now)) * 1000, 1),
+    clamp(
+      0,
+      (var(--kit-dialog-now) - var(--redraw) - var(--from)) / var(--for),
+      1
+    )
+  );
+  /* A line not started yet would show its round end. */
+  opacity: clamp(0, var(--drawn) * 1000, 1);
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: calc(1 - var(--drawn));
+}
+.kit-dialog-pens {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 var(--kit-spacing-sm);
+}
+.kit-dialog-pens > span {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+.kit-dialog-pens > [data-selected] {
+  outline: 2px solid var(--kit-color-text);
+  outline-offset: 3px;
+}
+
+/*
+ * "Form with one field": an app for a sourdough starter, on the whole screen, as the dialog moves
+ * up with the keyboard. The indicator presses the pencil, then the field, which takes the focus.
+ * The name is deleted, a new one is typed, and `Save` writes it on the label of the jar. The
+ * keyboard is `kit-input-keyboard`, of the Input page: its keys count tenths of a second.
+ */
+.kit-dialog-starter {
+  --loop: 6.8;
+  --tap-1: 0.6;
+  --open: 1;
+  --tap-2: 1.5;
+  --tap-3: 4.1;
+  --last: var(--tap-3);
+  --close: 4.5;
+  --still: 3.8;
+  --x-1: 366px;
+  --y-1: 570px;
+  --x-2: 290px;
+  --y-2: 438px;
+  --x-3: 338px;
+  --y-3: 376px;
+  --keyboard-in: clamp(0, (var(--kit-dialog-now) - 1.75) / 0.3, 1);
+  --keyboard-out: clamp(0, (var(--kit-dialog-now) - var(--close)) / 0.3, 1);
+  --keyboard: calc(
+    var(--keyboard-in) * (2 - var(--keyboard-in)) - var(--keyboard-out) *
+      (2 - var(--keyboard-out))
+  );
+  --kit-input-beat: calc(var(--kit-dialog-now) * 10);
+}
+.kit-dialog-starter > .kit-dialog-layer {
+  /* The keyboard inset, less the 34 of the bottom safe area it covers. The panel leaves from where it is. */
+  padding-bottom: calc(
+    34px + var(--kit-spacing-lg) + 302px * var(--keyboard-in) *
+      (2 - var(--keyboard-in))
+  );
+}
+.kit-dialog-starter > .kit-input-keyboard {
+  translate: 0 calc(100% * (1 - var(--keyboard)));
+  animation: none;
+}
+/* The indicator is away while the name is typed. */
+.kit-dialog-starter > .kit-touch {
+  filter: opacity(
+    calc(
+      1 - clamp(0, (var(--kit-dialog-now) - 1.85) / 0.2, 1) +
+        clamp(0, (var(--kit-dialog-now) - 3.6) / 0.2, 1)
+    )
+  );
+}
+.kit-dialog-starter-jar {
+  position: relative;
+  overflow: hidden;
+  height: 380px;
+  border-radius: var(--kit-radius-lg);
+}
+/* The label of the jar in the picture. It is paper: its ink is dark in both schemes. */
+.kit-dialog-starter-jar > .kit-type-heading {
+  position: absolute;
+  top: 218px;
+  left: 104px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 152px;
+  height: 66px;
+  color: var(--kit-palette-gray-900);
+}
+.kit-dialog-starter-name,
+.kit-dialog-climb-level,
+.kit-dialog-board-choice {
+  display: inline-grid;
+}
+:is(.kit-dialog-starter-name, .kit-dialog-climb-level, .kit-dialog-board-choice)
+  > span {
+  grid-area: 1 / 1;
+}
+.kit-dialog-starter-jar .kit-dialog-starter-name {
+  justify-items: center;
+}
+.kit-dialog-starter-old {
+  --kit-typed: calc(9 - clamp(0, (var(--kit-dialog-now) - 2.15) / 0.4, 1) * 9);
+}
+.kit-dialog-starter-new {
+  --kit-typed: calc(clamp(0, (var(--kit-dialog-now) - 2.65) / 0.8, 1) * 8);
+  --kit-focused: calc(
+    clamp(0, (var(--kit-dialog-now) - 1.75) * 1000, 1) -
+      clamp(0, (var(--kit-dialog-now) - var(--close)) * 1000, 1)
+  );
+}
+
+/*
+ * "Dialog that needs an answer": a climbing game, with a game on two devices. The indicator
+ * presses `Play`, and the dialog opens. A press beside the panel does nothing, as with
+ * `backBehavior="block"`. Then it presses `Tablet`: the goat hops from level 4 to level 7. The map
+ * has the colors of the picture, in both schemes.
+ */
+.kit-dialog-climb {
+  --loop: 6.8;
+  --tap-1: 0.7;
+  --open: 1.1;
+  --tap-2: 2.2;
+  --tap-3: 3.3;
+  --last: var(--tap-3);
+  --close: 3.7;
+  --still: 1.8;
+  --x-1: 290px;
+  --y-1: 803px;
+  --x-2: 306px;
+  --y-2: 250px;
+  --x-3: 214px;
+  --y-3: 524px;
+}
+.kit-dialog-climb-map {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--kit-radius-lg);
+}
+.kit-dialog-climb-map > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.kit-dialog-climb-map > svg > path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 11;
+}
+.kit-dialog-climb-map [data-level] {
+  --won: 1;
+}
+.kit-dialog-climb-map [data-level='won'] {
+  --won: var(--after);
+}
+.kit-dialog-climb-map [data-level='open'] {
+  --won: 0;
+}
+.kit-dialog-climb-map [data-level] > circle {
+  fill: color-mix(in srgb, #f6b73c calc(100% * var(--won)), #fff);
+  stroke: #fff;
+  stroke-width: 3;
+}
+.kit-dialog-climb-map text {
+  fill: #37415f;
+  font-size: 15px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+/* A word space after the label, not the gap of the button. */
+.kit-dialog-climb-level {
+  margin-left: calc(-1 * var(--kit-spacing-xs));
+}
+/* Three hops of 0.35, over the points of the levels 4 to 7. */
+.kit-dialog-climb-goat {
+  --hop: calc((var(--kit-dialog-now) - var(--effect) - 0.1) / 0.35);
+  --hop-1: clamp(0, var(--hop), 1);
+  --hop-2: clamp(0, var(--hop) - 1, 1);
+  --hop-3: clamp(0, var(--hop) - 2, 1);
+  transform: translate(
+    calc(
+      176px - 64px * var(--hop-1) + 88px * var(--hop-2) + 36px * var(--hop-3)
+    ),
+    calc(
+      402px - 68px * var(--hop-1) - 50px * var(--hop-2) - 72px * var(--hop-3) -
+        26px *
+        (
+          sin(var(--hop-1) * 180deg) + sin(var(--hop-2) * 180deg) +
+            sin(var(--hop-3) * 180deg)
+        )
+    )
+  );
+  /* Out at the end of the loop, and in again on level 4. */
+  opacity: calc(
+    1 - clamp(0, (var(--kit-dialog-now) - var(--loop) + 0.3) / 0.25, 1) +
+      clamp(0, (0.2 - var(--kit-dialog-now)) / 0.2, 1) * -1
+  );
+}
+
+/*
+ * "Choice in a menu": the plan of a treehouse. The indicator presses a task, then the button of the
+ * menu, which opens above the dialog, `Done` and `Move`. The task goes to its new list, and the
+ * ladder it is about shows in the picture.
+ */
+.kit-dialog-board {
+  --loop: 7;
+  --tap-1: 0.6;
+  --open: 1;
+  --tap-2: 1.8;
+  --tap-3: 3;
+  --tap-4: 4;
+  --last: var(--tap-4);
+  --close: 4.4;
+  --still: 2.8;
+  --x-1: 330px;
+  --y-1: 420px;
+  --x-2: 166px;
+  --y-2: 455px;
+  --x-3: 220px;
+  --y-3: 570px;
+  --x-4: 338px;
+  --y-4: 530px;
+}
+.kit-dialog-board-picture {
+  position: relative;
+  overflow: hidden;
+  height: 220px;
+  border-radius: var(--kit-radius-lg);
+}
+.kit-dialog-board-picture > [data-state] {
+  position: absolute;
+  inset: 0;
+}
+.kit-dialog-board-list {
+  overflow: hidden;
+  border-radius: var(--kit-radius-md);
+  background: var(--kit-color-surface);
+}
+.kit-dialog-board-list > .kit-item {
+  overflow: hidden;
+  height: 50px;
+}
+/* The task leaves one list as it comes in the other: the lists slide, and the whole keeps its height. */
+.kit-dialog-board-list > [data-task] {
+  --there: calc(1 - var(--after));
+  height: calc(50px * var(--there));
+  padding-block: 0;
+  opacity: var(--there);
+}
+.kit-dialog-board-list > [data-task='after'] {
+  --there: var(--after);
+}
+/* The choice is made once the menu closes, before the dialog does. */
+.kit-dialog-board-choice {
+  --after: calc(
+    clamp(0, (var(--kit-dialog-now) - var(--tap-3) - 0.4) * 1000, 1) -
+      clamp(0, (var(--kit-dialog-now) - var(--close) - 0.2) * 1000, 1)
+  );
+}
+.kit-dialog-board .kit-menu {
+  --menu-in: clamp(0, (var(--kit-dialog-now) - var(--tap-2) - 0.4) / 0.15, 1);
+  --menu-out: clamp(0, (var(--kit-dialog-now) - var(--tap-3) - 0.4) / 0.15, 1);
+  --shown: calc(
+    var(--menu-in) * (2 - var(--menu-in)) - var(--menu-out) *
+      (2 - var(--menu-out))
+  );
+  opacity: var(--shown);
+  scale: calc(
+    var(--kit-motion-press-scale) + (1 - var(--kit-motion-press-scale)) *
+      var(--shown)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-dialog-loop {
+    --kit-dialog-now: var(--still);
+    animation: none;
+  }
+}
+
 /* ---------- Menu ---------- */
 
 /*

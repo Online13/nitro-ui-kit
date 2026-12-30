@@ -197,72 +197,145 @@ Without a `DialogBackdrop`, nothing covers the app, and it stays usable beside t
 Ask before an action that can't be undone. The title asks the question, the description says what happens, and the main button names the action instead of "OK".
 
 <PhonePreview view="full">
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Summer reading</span>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/treasure-island.jpg" alt="" />
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">Treasure Island</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Robert Louis Stevenson
-      </span>
-    </div>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">The Jungle Book</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Rudyard Kipling
-      </span>
-    </div>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">The Secret Garden</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Frances Hodgson Burnett
-      </span>
-    </div>
-  </div>
-  <div className="kit-fill" />
-  <div className="kit-body" data-safe-area="bottom">
-    <span
-      className="kit-button"
-      data-variant="outline"
-      data-color="destructive"
-    >
-      <span>Remove all the books</span>
-    </span>
-  </div>
-  <div className="kit-dialog-layer">
-    <div className="kit-dialog">
-      <span className="kit-type-heading">Remove all the books?</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        The list will be empty. The books stay in your library.
-      </span>
-      <div className="kit-dialog-actions">
-        <span className="kit-button" data-variant="ghost">
-          <span>Cancel</span>
+  <div className="kit-dialog-loop kit-dialog-drawing">
+    <div className="kit-app-bar">
+      <span className="kit-icon-button">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+          </svg>
         </span>
-        <span className="kit-button" data-color="destructive">
-          <span>Remove</span>
+      </span>
+      <span className="kit-app-bar-title kit-type-title">My snail</span>
+    </div>
+    <div className="kit-body kit-grow" data-gap="lg" data-safe-area="bottom">
+      <div className="kit-dialog-paper">
+        <svg viewBox="0 0 361 470" aria-hidden="true">
+          <path
+            d="M28 404C100 390 240 416 334 398"
+            stroke="#5aa469"
+            strokeWidth="9"
+            pathLength="1"
+            style={{ '--from': 0, '--for': 0.25 }}
+          />
+          <path
+            d="M200 300a12 12 0 0 1 24 0a24 24 0 0 1-48 0a38 38 0 0 1 76 0a52 52 0 0 1-104 0a66 66 0 0 1 132 0a72 72 0 0 1-142 8"
+            stroke="#f08a3c"
+            strokeWidth="10"
+            pathLength="1"
+            style={{ '--from': 0.2, '--for': 0.5 }}
+          />
+          <path
+            d="M140 330C120 366 104 380 82 390C150 396 230 396 288 390C334 386 344 340 340 296C338 264 304 264 300 294C298 320 296 340 278 352"
+            stroke="#8b6fd1"
+            strokeWidth="9"
+            pathLength="1"
+            style={{ '--from': 0.6, '--for': 0.4 }}
+          />
+          <path
+            d="M308 270 300 228"
+            stroke="#8b6fd1"
+            strokeWidth="8"
+            pathLength="1"
+            style={{ '--from': 0.95, '--for': 0.1 }}
+          />
+          <path
+            d="M330 272 340 230"
+            stroke="#8b6fd1"
+            strokeWidth="8"
+            pathLength="1"
+            style={{ '--from': 1.0, '--for': 0.1 }}
+          />
+          <path
+            d="M314 312q10 10 18-2"
+            stroke="#3b3a4a"
+            strokeWidth="5"
+            pathLength="1"
+            style={{ '--from': 1.1, '--for': 0.1 }}
+          />
+          <path
+            d="M299 222v.1M342 224v.1"
+            stroke="#3b3a4a"
+            strokeWidth="15"
+            pathLength="1"
+            style={{ '--from': 1.1, '--for': 0.05 }}
+          />
+          <path
+            d="M112 88a30 30 0 1 1-60 0a30 30 0 1 1 60 0"
+            stroke="#f5bd2f"
+            strokeWidth="9"
+            pathLength="1"
+            style={{ '--from': 0.5, '--for': 0.3 }}
+          />
+          <path
+            d="M82 40v-14M82 150v-14M34 88h-14M144 88h-14M48 54l-9-9M125 131l-9-9M48 122l-9 9M125 45l-9 9"
+            stroke="#f5bd2f"
+            strokeWidth="8"
+            pathLength="1"
+            style={{ '--from': 0.75, '--for': 0.25 }}
+          />
+          <path
+            d="M222 104C204 102 206 78 226 80C230 58 262 58 266 78C290 74 296 104 274 106Z"
+            stroke="#5fb0e5"
+            strokeWidth="9"
+            pathLength="1"
+            style={{ '--from': 0.8, '--for': 0.3 }}
+          />
+          <path
+            d="M48 398C46 372 52 350 46 326"
+            stroke="#5aa469"
+            strokeWidth="8"
+            pathLength="1"
+            style={{ '--from': 0.4, '--for': 0.2 }}
+          />
+          <path
+            d="M46 314c-8-24 8-24 0 0c22-12 24 6 0 0c16 20-2 24 0 0c-14 20-26 6 0 0c-24-4-16-20 0 0"
+            stroke="#ec6a8c"
+            strokeWidth="8"
+            pathLength="1"
+            style={{ '--from': 0.9, '--for': 0.3 }}
+          />
+        </svg>
+      </div>
+      <div className="kit-dialog-pens">
+        <span style={{ background: '#f08a3c' }} data-selected />
+        <span style={{ background: '#f5bd2f' }} />
+        <span style={{ background: '#5aa469' }} />
+        <span style={{ background: '#5fb0e5' }} />
+        <span style={{ background: '#8b6fd1' }} />
+        <span style={{ background: '#ec6a8c' }} />
+      </div>
+      <span
+        className="kit-button"
+        data-variant="outline"
+        data-color="destructive"
+        data-tap="1"
+      >
+        <span>Clear the drawing</span>
+      </span>
+    </div>
+    <div className="kit-dialog-layer">
+      <div className="kit-dialog">
+        <span className="kit-type-heading">Clear the drawing?</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          The page will be blank again. You can't get the drawing back.
         </span>
+        <div className="kit-dialog-actions">
+          <span className="kit-button" data-variant="ghost">
+            <span>Cancel</span>
+          </span>
+          <span className="kit-button" data-color="destructive" data-tap="2">
+            <span>Clear</span>
+          </span>
+        </div>
       </div>
     </div>
+    <span className="kit-touch" aria-hidden="true" />
   </div>
 </PhonePreview>
 
 ```tsx
-function RemoveAllButton({ onRemove }: { onRemove: () => void }) {
+function ClearButton({ onClear }: { onClear: () => void }) {
   const dialog = useRef<DialogRef>(null);
   return (
     <>
@@ -271,14 +344,14 @@ function RemoveAllButton({ onRemove }: { onRemove: () => void }) {
         color="destructive"
         onPress={() => dialog.current?.open()}
       >
-        <ButtonText>Remove all the books</ButtonText>
+        <ButtonText>Clear the drawing</ButtonText>
       </Button>
       <Dialog ref={dialog}>
         <DialogBackdrop />
         <DialogContent>
-          <DialogTitle>Remove all the books?</DialogTitle>
+          <DialogTitle>Clear the drawing?</DialogTitle>
           <DialogDescription>
-            The list will be empty. The books stay in your library.
+            The page will be blank again. You can't get the drawing back.
           </DialogDescription>
           <DialogActions>
             <Button variant="ghost" onPress={() => dialog.current?.close()}>
@@ -287,11 +360,11 @@ function RemoveAllButton({ onRemove }: { onRemove: () => void }) {
             <Button
               color="destructive"
               onPress={() => {
-                onRemove();
+                onClear();
                 dialog.current?.close();
               }}
             >
-              <ButtonText>Remove</ButtonText>
+              <ButtonText>Clear</ButtonText>
             </Button>
           </DialogActions>
         </DialogContent>
@@ -305,68 +378,163 @@ function RemoveAllButton({ onRemove }: { onRemove: () => void }) {
 
 Ask for a short text without leaving the screen. The dialog moves up when the keyboard opens. Put the form in its own component: it starts from the current name each time the dialog opens, and closes the dialog with `useDialog()`.
 
-<PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Summer reading</span>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/treasure-island.jpg" alt="" />
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">Treasure Island</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Robert Louis Stevenson
-      </span>
-    </div>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">The Jungle Book</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Rudyard Kipling
-      </span>
-    </div>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">The Secret Garden</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Frances Hodgson Burnett
-      </span>
-    </div>
-  </div>
-  <div className="kit-dialog-layer" data-keyboard>
-    <div className="kit-dialog">
-      <span className="kit-type-heading">Rename the list</span>
-      <div className="kit-field">
-        <span
-          className="kit-field-label kit-type-secondary"
-          data-text-color="primary"
-        >
-          Name
+<PhonePreview view="full">
+  <div className="kit-dialog-loop kit-dialog-starter">
+    <div className="kit-app-bar">
+      <span className="kit-icon-button">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+          </svg>
         </span>
-        <div className="kit-input">
-          <div className="kit-input-field">
-            <span className="kit-input-text kit-type-body">Summer reading</span>
+      </span>
+      <span className="kit-app-bar-title kit-type-title">My starter</span>
+    </div>
+    <div className="kit-body" data-gap="lg">
+      <div className="kit-dialog-starter-jar">
+        <img className="kit-picture" src="/starters/jar.svg" alt="" />
+        <span className="kit-type-heading">
+          <span className="kit-dialog-starter-name">
+            <span data-state="before">Starter 1</span>
+            <span data-state="after">Doughlas</span>
+          </span>
+        </span>
+      </div>
+      <div className="kit-row" data-justify="between">
+        <div className="kit-stack" data-gap="xxs">
+          <span className="kit-type-title">
+            <span className="kit-dialog-starter-name">
+              <span data-state="before">Starter 1</span>
+              <span data-state="after">Doughlas</span>
+            </span>
+          </span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Day 12 · fed this morning
+          </span>
+        </div>
+        <span className="kit-icon-button" data-tap="1">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
+            </svg>
+          </span>
+        </span>
+      </div>
+      <div className="kit-item-group">
+        <div className="kit-item">
+          <div className="kit-item-content">
+            <span className="kit-type-body">Next feeding</span>
           </div>
+          <span className="kit-type-body" data-text-color="secondary">
+            Tomorrow, 8:00
+          </span>
+        </div>
+        <div className="kit-item">
+          <div className="kit-item-content">
+            <span className="kit-type-body">Flour</span>
+          </div>
+          <span className="kit-type-body" data-text-color="secondary">
+            Rye
+          </span>
+        </div>
+        <div className="kit-item">
+          <div className="kit-item-content">
+            <span className="kit-type-body">Ready for bread</span>
+          </div>
+          <span className="kit-type-body" data-text-color="secondary">
+            Friday
+          </span>
         </div>
       </div>
-      <div className="kit-dialog-actions">
-        <span className="kit-button" data-variant="ghost">
-          <span>Cancel</span>
-        </span>
-        <span className="kit-button">
-          <span>Save</span>
-        </span>
+    </div>
+    <div className="kit-dialog-layer">
+      <div className="kit-dialog">
+        <span className="kit-type-heading">Rename the starter</span>
+        <div className="kit-field">
+          <span
+            className="kit-field-label kit-type-secondary"
+            data-text-color="primary"
+          >
+            Name
+          </span>
+          <div className="kit-input">
+            <div className="kit-input-field">
+              <div className="kit-input-text kit-type-body kit-typing">
+                <span className="kit-dialog-starter-old">
+                  <TypedText text="Starter 1" caret={false} />
+                </span>
+                <span className="kit-dialog-starter-new">
+                  <TypedText text="Doughlas" />
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="kit-dialog-actions">
+          <span className="kit-button" data-variant="ghost">
+            <span>Cancel</span>
+          </span>
+          <span className="kit-button" data-tap="3">
+            <span>Save</span>
+          </span>
+        </div>
       </div>
     </div>
+    <div className="kit-input-keyboard" aria-hidden="true">
+      <div>
+        {[...'qwertyuiop'].map((key) => (
+          <span
+            key={key}
+            style={{
+              '--from':
+                { d: 27, o: 28, u: 29, g: 30, h: 31, l: 32, a: 33, s: 34 }[
+                  key
+                ] ?? 200,
+            }}
+          >
+            {key}
+          </span>
+        ))}
+      </div>
+      <div>
+        {[...'asdfghjkl'].map((key) => (
+          <span
+            key={key}
+            style={{
+              '--from':
+                { d: 27, o: 28, u: 29, g: 30, h: 31, l: 32, a: 33, s: 34 }[
+                  key
+                ] ?? 200,
+            }}
+          >
+            {key}
+          </span>
+        ))}
+      </div>
+      <div>
+        <span data-key="side">⇧</span>
+        {[...'zxcvbnm'].map((key) => (
+          <span
+            key={key}
+            style={{
+              '--from':
+                { d: 27, o: 28, u: 29, g: 30, h: 31, l: 32, a: 33, s: 34 }[
+                  key
+                ] ?? 200,
+            }}
+          >
+            {key}
+          </span>
+        ))}
+        <span data-key="side">⌫</span>
+      </div>
+      <div>
+        <span data-key="wide">123</span>
+        <span data-key="space">space</span>
+        <span data-key="wide">return</span>
+      </div>
+    </div>
+    <span className="kit-touch" aria-hidden="true" />
   </div>
 </PhonePreview>
 
@@ -382,7 +550,7 @@ function RenameForm({
   const [value, setValue] = useState(name);
   return (
     <>
-      <DialogTitle>Rename the list</DialogTitle>
+      <DialogTitle>Rename the starter</DialogTitle>
       <Field>
         <FieldLabel>Name</FieldLabel>
         <Input value={value} onChangeText={setValue} />
@@ -410,7 +578,7 @@ function RenameForm({
 <Dialog ref={dialog}>
   <DialogBackdrop />
   <DialogContent>
-    <RenameForm name={list.name} onRename={renameList} />
+    <RenameForm name={starter.name} onRename={renameStarter} />
   </DialogContent>
 </Dialog>
 ```
@@ -420,35 +588,101 @@ function RenameForm({
 With `backBehavior="block"`, a press beside the panel and the back action do nothing: only your buttons close the dialog. Use it when the app can't go on without the choice, and always give a button that closes it.
 
 <PhonePreview view="full">
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Notes</span>
-  </div>
-  <div className="kit-body" data-gap="lg">
-    <span className="kit-type-body">
-      Chapter 5: Jim hides in the apple barrel and hears the plan of Silver.
-    </span>
-    <span className="kit-type-body">
-      Chapter 14: the first blow. Jim leaves the boat and runs into the island.
-    </span>
-    <span className="kit-type-body">
-      Chapter 27: "Pieces of eight!" The parrot gives the camp away.
-    </span>
-  </div>
-  <div className="kit-dialog-layer">
-    <div className="kit-dialog">
-      <span className="kit-type-heading">Which copy do you keep?</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        These notes were changed on two devices. The other copy is deleted.
+  <div className="kit-dialog-loop kit-dialog-climb">
+    <div className="kit-app-bar">
+      <span className="kit-icon-button">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+          </svg>
+        </span>
       </span>
-      <div className="kit-dialog-actions">
-        <span className="kit-button" data-variant="outline">
-          <span>Other device</span>
+      <span className="kit-app-bar-title kit-type-title">Goat Peak</span>
+    </div>
+    <div className="kit-body kit-grow" data-gap="lg" data-safe-area="bottom">
+      <div className="kit-dialog-climb-map">
+        <img className="kit-picture" src="/games/mountain.svg" alt="" />
+        <svg viewBox="0 0 361 610" aria-hidden="true">
+          <path d="M84 566 170 548 248 500 176 440 112 372 200 322 236 250 170 196" />
+          <g data-level="done" transform="translate(84 566)">
+            <circle r="17" />
+            <text dy="5">1</text>
+          </g>
+          <g data-level="done" transform="translate(170 548)">
+            <circle r="17" />
+            <text dy="5">2</text>
+          </g>
+          <g data-level="done" transform="translate(248 500)">
+            <circle r="17" />
+            <text dy="5">3</text>
+          </g>
+          <g data-level="won" transform="translate(176 440)">
+            <circle r="17" />
+            <text dy="5">4</text>
+          </g>
+          <g data-level="won" transform="translate(112 372)">
+            <circle r="17" />
+            <text dy="5">5</text>
+          </g>
+          <g data-level="won" transform="translate(200 322)">
+            <circle r="17" />
+            <text dy="5">6</text>
+          </g>
+          <g data-level="open" transform="translate(236 250)">
+            <circle r="17" />
+            <text dy="5">7</text>
+          </g>
+          <g data-level="open" transform="translate(170 196)">
+            <circle r="17" />
+            <text dy="5">8</text>
+          </g>
+          <g className="kit-dialog-climb-goat">
+            <g>
+              <path
+                fill="#8a6a4f"
+                d="M-13-18q-10-16 2-26 0 14 9 22zM13-18q10-16-2-26 0 14-9 22z"
+              />
+              <path
+                fill="#e9e4da"
+                d="M-14-14l-14-3q2 12 13 11zM14-14l14-3q-2 12-13 11z"
+              />
+              <path
+                fill="#fffdf6"
+                d="M-16-14q0-14 16-14t16 14q0 14-6 22-4 6-10 6t-10-6q-6-8-6-22z"
+              />
+              <path fill="#f2b8ae" d="M-5 6h10l-5 5z" />
+              <circle cx="-7" cy="-9" r="2.6" fill="#2b2b33" />
+              <circle cx="7" cy="-9" r="2.6" fill="#2b2b33" />
+            </g>
+          </g>
+        </svg>
+      </div>
+      <span className="kit-button" data-tap="1">
+        {'Play level'}
+        <span className="kit-dialog-climb-level">
+          <span data-state="before">4</span>
+          <span data-state="after">7</span>
         </span>
-        <span className="kit-button">
-          <span>This device</span>
+      </span>
+    </div>
+    <div className="kit-dialog-layer">
+      <div className="kit-dialog">
+        <span className="kit-type-heading">Which game do you keep?</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Level 4 on this phone, level 7 on your tablet. The other game is
+          deleted.
         </span>
+        <div className="kit-dialog-actions">
+          <span className="kit-button" data-variant="outline" data-tap="3">
+            <span>Tablet</span>
+          </span>
+          <span className="kit-button">
+            <span>This phone</span>
+          </span>
+        </div>
       </div>
     </div>
+    <span className="kit-touch" aria-hidden="true" />
   </div>
 </PhonePreview>
 
@@ -456,16 +690,16 @@ With `backBehavior="block"`, a press beside the panel and the back action do not
 <Dialog ref={dialog} backBehavior="block">
   <DialogBackdrop />
   <DialogContent>
-    <DialogTitle>Which copy do you keep?</DialogTitle>
+    <DialogTitle>Which game do you keep?</DialogTitle>
     <DialogDescription>
-      These notes were changed on two devices. The other copy is deleted.
+      Level 4 on this phone, level 7 on your tablet. The other game is deleted.
     </DialogDescription>
     <DialogActions>
       <Button variant="outline" onPress={() => keep('remote')}>
-        <ButtonText>Other device</ButtonText>
+        <ButtonText>Tablet</ButtonText>
       </Button>
       <Button onPress={() => keep('local')}>
-        <ButtonText>This device</ButtonText>
+        <ButtonText>This phone</ButtonText>
       </Button>
     </DialogActions>
   </DialogContent>
@@ -479,78 +713,148 @@ With `backBehavior="block"`, a press beside the panel and the back action do not
 A [Menu](/docs/components/menu) in a dialog opens above it, for a choice that does not need a list in the panel. The back action closes the menu first, then the dialog.
 
 <PhonePreview view="full">
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Treasure Island</span>
-  </div>
-  <div className="kit-body" data-gap="lg">
-    <span className="kit-type-secondary" data-text-color="secondary">
-      Robert Louis Stevenson, 1883
-    </span>
-    <div className="kit-row">
-      <span className="kit-button" data-variant="outline">
-        <span>Move the book</span>
+  <div className="kit-dialog-loop kit-dialog-board">
+    <div className="kit-app-bar">
+      <span className="kit-icon-button">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+          </svg>
+        </span>
       </span>
+      <span className="kit-app-bar-title kit-type-title">Treehouse</span>
     </div>
-  </div>
-  <div className="kit-dialog-layer">
-    <div className="kit-dialog">
-      <span className="kit-type-heading">Move this book</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Choose the shelf it goes to.
-      </span>
-      <div className="kit-row">
-        <div className="kit-menu-anchor">
-          <span className="kit-button" data-variant="outline">
-            <span>Shelf: Reading</span>
-          </span>
-          <div className="kit-menu">
-            <div className="kit-menu-item" data-disabled>
-              <span className="kit-menu-item-text">Reading</span>
+    <div className="kit-body" data-gap="lg">
+      <div className="kit-dialog-board-picture">
+        <img className="kit-picture" src="/treehouse/treehouse.svg" alt="" />
+        <img
+          className="kit-picture"
+          data-state="after"
+          src="/treehouse/ladder.svg"
+          alt=""
+        />
+      </div>
+      <div className="kit-stack" data-gap="xs">
+        <span className="kit-type-secondary" data-text-color="secondary">
+          To do
+        </span>
+        <div className="kit-dialog-board-list">
+          <div className="kit-item" data-task="before" data-tap="1">
+            <div className="kit-item-content">
+              <span className="kit-type-body">Hang the rope ladder</span>
             </div>
-            <div className="kit-menu-item">
-              <span className="kit-menu-item-text">Want to read</span>
+          </div>
+          <div className="kit-item">
+            <div className="kit-item-content">
+              <span className="kit-type-body">Paint the door</span>
             </div>
-            <div className="kit-menu-item">
-              <span className="kit-menu-item-text">Finished</span>
+          </div>
+          <div className="kit-item">
+            <div className="kit-item-content">
+              <span className="kit-type-body">Plant the climbing roses</span>
             </div>
           </div>
         </div>
       </div>
-      <div className="kit-dialog-actions">
-        <span className="kit-button" data-variant="ghost">
-          <span>Cancel</span>
+      <div className="kit-stack" data-gap="xs">
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Doing
         </span>
-        <span className="kit-button">
-          <span>Move</span>
+        <div className="kit-dialog-board-list">
+          <div className="kit-item">
+            <div className="kit-item-content">
+              <span className="kit-type-body">Build the swing</span>
+            </div>
+          </div>
+          <div className="kit-item">
+            <div className="kit-item-content">
+              <span className="kit-type-body">Sew the curtains</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="kit-stack" data-gap="xs">
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Done
         </span>
+        <div className="kit-dialog-board-list">
+          <div className="kit-item">
+            <div className="kit-item-content">
+              <span className="kit-type-body">Put up the roof</span>
+            </div>
+          </div>
+          <div className="kit-item" data-task="after">
+            <div className="kit-item-content">
+              <span className="kit-type-body">Hang the rope ladder</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
+    <div className="kit-dialog-layer">
+      <div className="kit-dialog">
+        <span className="kit-type-heading">Move this task</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Choose the list it goes to.
+        </span>
+        <div className="kit-row">
+          <div className="kit-menu-anchor">
+            <span className="kit-button" data-variant="outline" data-tap="2">
+              <span className="kit-dialog-board-choice">
+                <span data-state="before">List: To do</span>
+                <span data-state="after">List: Done</span>
+              </span>
+            </span>
+            <div className="kit-menu">
+              <div className="kit-menu-item" data-disabled>
+                <span className="kit-menu-item-text">To do</span>
+              </div>
+              <div className="kit-menu-item">
+                <span className="kit-menu-item-text">Doing</span>
+              </div>
+              <div className="kit-menu-item" data-tap="3">
+                <span className="kit-menu-item-text">Done</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="kit-dialog-actions">
+          <span className="kit-button" data-variant="ghost">
+            <span>Cancel</span>
+          </span>
+          <span className="kit-button" data-tap="4">
+            <span>Move</span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <span className="kit-touch" aria-hidden="true" />
   </div>
 </PhonePreview>
 
 ```tsx
 // Rendered in the DialogContent.
-function MoveForm({ book }: { book: Book }) {
+function MoveForm({ task }: { task: Task }) {
   const { close } = useDialog();
-  const [shelf, setShelf] = useState(book.shelf);
+  const [list, setList] = useState(task.list);
   return (
     <>
-      <DialogTitle>Move this book</DialogTitle>
-      <DialogDescription>Choose the shelf it goes to.</DialogDescription>
+      <DialogTitle>Move this task</DialogTitle>
+      <DialogDescription>Choose the list it goes to.</DialogDescription>
       <Menu>
         <MenuTrigger layout={{ alignSelf: 'flex-start' }}>
           {(open) => (
             <Button variant="outline" onPress={open}>
-              <ButtonText>{`Shelf: ${shelf}`}</ButtonText>
+              <ButtonText>{`List: ${list}`}</ButtonText>
             </Button>
           )}
         </MenuTrigger>
         <MenuContent>
-          {shelves.map((name) => (
+          {lists.map((name) => (
             <MenuItem
               key={name}
-              disabled={name === shelf}
-              onPress={() => setShelf(name)}
+              disabled={name === list}
+              onPress={() => setList(name)}
             >
               <MenuItemText>{name}</MenuItemText>
             </MenuItem>
@@ -563,7 +867,7 @@ function MoveForm({ book }: { book: Book }) {
         </Button>
         <Button
           onPress={() => {
-            moveBook(book, shelf);
+            moveTask(task, list);
             close();
           }}
         >
