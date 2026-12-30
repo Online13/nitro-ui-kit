@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 106">
+  <defs>
+    <linearGradient id="round" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-opacity=".3" />
+      <stop offset=".22" stop-color="#fff" stop-opacity=".16" />
+      <stop offset=".6" stop-opacity="0" />
+      <stop offset="1" stop-opacity=".32" />
+    </linearGradient>
+  </defs>
+  <path fill="#302e1c" d="M0 3q19.0 -5 38 0v103H0z" />
+  <rect x="5" y="6" width="28" height="94" rx="2" fill="none" stroke="#d3a35c" stroke-width="1" />
+  <text transform="translate(19.0 53.0) rotate(90)" fill="#d3a35c" font-family="Georgia, 'Times New Roman', serif" font-size="11" font-weight="700" text-anchor="middle" dominant-baseline="central" textLength="80" lengthAdjust="spacingAndGlyphs">The Jungle Book</text>
+  <path fill="url(#round)" d="M0 3q19.0 -5 38 0v103H0z" />
+</svg>
