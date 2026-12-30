@@ -15,7 +15,7 @@
 
 .kit-preview {
   --kit-scale: 0.8;
-  /* The black border between the screen and the edge of the phone, in points. */
+  /* From the screen to the edge of the phone, the metal edge included, in points. */
   --kit-bezel: 20px;
   /* Keeps overlays of a mockup inside the preview. */
   isolation: isolate;
@@ -51,13 +51,81 @@
   }
 }
 
+/*
+ * The body of an iPhone 14 Pro, in points of the screen (`--pt`): a metal edge, then the black
+ * border. Its colors are those of the phone, not of the kit: they are the same in both schemes.
+ *
+ * The metal edge is not a line of one color but light on a rounded side. From the outside in: a
+ * dark line, a bright one, then a violet that fades into the black. The bright line is the
+ * background of the phone, cut by the antenna bands; the violet and the black are `::before`,
+ * which covers all but that line. `::after` draws the side buttons, which stand out of the edge.
+ */
 .kit-phone {
+  --pt: calc(1px * var(--kit-scale));
+  --phone-edge: #5e5a5f;
+  --phone-shine: #aaa3aa;
+  --phone-shine-low: #938b90;
+  --phone-band: #5a5160;
+  --phone-violet: #4c424f;
+  --phone-violet-low: #362b3f;
+  --band: linear-gradient(var(--phone-band) 0 0) no-repeat;
+  position: relative;
   flex: none;
   padding: calc(var(--kit-bezel) * var(--kit-scale));
-  /* The radius of the screen (48) plus the border, so that the two curves stay parallel. */
-  border-radius: calc((48px + var(--kit-bezel)) * var(--kit-scale));
-  background: var(--kit-palette-gray-900);
-  box-shadow: inset 0 0 0 1.5px var(--kit-palette-gray-800);
+  /* The radius of the screen (55) plus the border, so that the two curves stay parallel. */
+  border-radius: calc((55px + var(--kit-bezel)) * var(--kit-scale));
+  background:
+    var(--band) calc(335 * var(--pt)) 0 / calc(5 * var(--pt)) 50%,
+    var(--band) calc(93 * var(--pt)) 100% / calc(5 * var(--pt)) 50%,
+    var(--band) 0 calc(96 * var(--pt)) / 100% calc(5 * var(--pt)),
+    var(--band) 0 calc(100% - 96 * var(--pt)) / 100% calc(5 * var(--pt)),
+    linear-gradient(to right, var(--phone-shine), var(--phone-shine-low));
+  box-shadow: inset 0 0 0 calc(1.5 * var(--pt)) var(--phone-edge);
+}
+
+.kit-phone::before {
+  content: '';
+  position: absolute;
+  inset: calc(3 * var(--pt));
+  border-radius: calc((52px + var(--kit-bezel)) * var(--kit-scale));
+  /* The slit of the speaker, at the top of the black border. */
+  background: linear-gradient(#202020 0 0) no-repeat 50% calc(4.5 * var(--pt)) /
+    calc(108 * var(--pt)) calc(2 * var(--pt)) var(--kit-palette-black);
+  box-shadow:
+    inset 0 0 0 calc(2 * var(--pt)) var(--phone-violet),
+    inset 0 0 calc(1.5 * var(--pt)) calc(4 * var(--pt)) var(--phone-violet-low);
+}
+
+/* On the left, the ring switch and the two volume buttons. On the right, the side button. */
+.kit-phone::after {
+  --button-ends: linear-gradient(
+    #3b343c calc(1 * var(--pt)),
+    #a8a3aa calc(2 * var(--pt)),
+    transparent calc(4 * var(--pt)) calc(100% - 4 * var(--pt)),
+    #a8a3aa calc(100% - 2 * var(--pt)),
+    #3b343c calc(100% - 1 * var(--pt))
+  );
+  --button-start: linear-gradient(to right, #8a8790 35%, #3b343c) no-repeat;
+  --button-end: linear-gradient(to left, #6f6974 35%, #4a424d) no-repeat;
+  --ring: 0 calc(170 * var(--pt)) / calc(3 * var(--pt)) calc(34 * var(--pt));
+  --volume-up: 0 calc(235 * var(--pt)) / calc(3 * var(--pt))
+    calc(67 * var(--pt));
+  --volume-down: 0 calc(320 * var(--pt)) / calc(3 * var(--pt))
+    calc(67 * var(--pt));
+  --side: 100% calc(281 * var(--pt)) / calc(3 * var(--pt)) calc(105 * var(--pt));
+  content: '';
+  position: absolute;
+  inset: 0 calc(-3 * var(--pt));
+  background:
+    var(--button-ends) no-repeat var(--ring),
+    var(--button-ends) no-repeat var(--volume-up),
+    var(--button-ends) no-repeat var(--volume-down),
+    var(--button-ends) no-repeat var(--side),
+    var(--button-start) var(--ring),
+    var(--button-start) var(--volume-up),
+    var(--button-start) var(--volume-down),
+    var(--button-end) var(--side);
+  pointer-events: none;
 }
 
 .kit-screen,
@@ -75,7 +143,7 @@
   height: 852px;
   zoom: var(--kit-scale);
   overflow: hidden;
-  border-radius: 48px;
+  border-radius: 55px;
   background: var(--kit-color-background);
   color: var(--kit-color-text);
   /* The system font, as in a NitroUI app. */
@@ -126,7 +194,16 @@
   width: 124px;
   height: 36px;
   border-radius: 999px;
-  background: var(--kit-palette-black);
+  /* The reflection of the camera lens, near the right end. */
+  background:
+    radial-gradient(
+      circle at calc(100% - 19px) 50%,
+      #20265a 1.5px,
+      #13152b 4px,
+      #0a070d 7px,
+      transparent 9px
+    ),
+    var(--kit-palette-black);
   transform: translateX(-50%);
 }
 
