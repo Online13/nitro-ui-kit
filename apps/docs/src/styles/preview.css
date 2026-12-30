@@ -1978,6 +1978,128 @@
 }
 
 /*
+ * The "Loading state" screen: a payment to a friend. A `kit-touch` presses the button, which shows
+ * the three states of the example in turn, stacked in one cell: `idle`, `sending` and `sent`.
+ *
+ * The loop lasts 4.8 seconds, 6 `motion.pulse`, so the spinner ends each loop on a full turn. In
+ * seconds: the indicator fades in (0.24 to 0.48), presses (0.72 to 0.96) and fades out (1.2 to
+ * 1.44). `onPress` runs once the button is back to its size (1.2): it sends until 3.12, then
+ * shows `sent` until the end of the loop. With reduced motion, the button stays on `sending`.
+ */
+.kit-button-send-demo {
+  --kit-button-send-loop: 4.8s;
+  display: grid;
+}
+
+.kit-button-send-demo > .kit-button {
+  grid-area: 1 / 1;
+}
+.kit-button-send-demo
+  > :is([data-demo-state='idle'], [data-demo-state='sent']) {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kit-button-send-demo > [data-demo-state='idle'] {
+    animation:
+      kit-button-send-idle var(--kit-button-send-loop) step-end infinite,
+      kit-button-send-press var(--kit-button-send-loop) infinite;
+  }
+  .kit-button-send-demo > [data-demo-state='sending'] {
+    animation: kit-button-send-sending var(--kit-button-send-loop) step-end
+      infinite;
+  }
+  .kit-button-send-demo > [data-demo-state='sent'] {
+    animation: kit-button-send-sent var(--kit-button-send-loop) step-end
+      infinite;
+  }
+  .kit-button-send-demo > .kit-touch {
+    top: 50%;
+    left: 72%;
+    animation: kit-button-send-touch var(--kit-button-send-loop) infinite;
+  }
+}
+
+@keyframes kit-button-send-idle {
+  0% {
+    visibility: visible;
+  }
+  25%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-button-send-sending {
+  0% {
+    visibility: hidden;
+  }
+  25% {
+    visibility: visible;
+  }
+  65%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-button-send-sent {
+  0% {
+    visibility: hidden;
+  }
+  65%,
+  100% {
+    visibility: visible;
+  }
+}
+
+/* A press takes `motion.press` (0.15, 3.125% of the loop). */
+@keyframes kit-button-send-press {
+  0%,
+  15% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  18.125%,
+  20% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  23.125%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-button-send-touch {
+  0%,
+  5% {
+    opacity: 0;
+    scale: 1;
+  }
+  10%,
+  15% {
+    opacity: 1;
+    scale: 1;
+  }
+  18.125%,
+  20% {
+    opacity: 1;
+    scale: 0.85;
+  }
+  23.125%,
+  25% {
+    opacity: 1;
+    scale: 1;
+  }
+  30%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
  * Callouts of the top preview, all on the start side: the touch indicator rests right of the
  * buttons and taps their middle, so it crosses none of them. `Button` is the `ghost` button, whose
  * box the dashed outline shows, named on the start edge of the outline, half a corner radius

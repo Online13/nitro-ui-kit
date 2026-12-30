@@ -497,41 +497,93 @@ function ReminderCard({
         </svg>
       </span>
     </span>
+    <span className="kit-app-bar-title kit-type-body-strong" data-centered>
+      Send money
+    </span>
+    <span className="kit-icon-button" />
   </div>
   <div className="kit-body" data-gap="xl">
-    <div className="kit-stack" data-gap="lg">
-      <div className="kit-stack" data-gap="xs">
-        <span className="kit-type-large-title">Moby-Dick</span>
-        <span className="kit-type-secondary" data-text-color="secondary">
-          Herman Melville, 1851
+    <div className="kit-surface kit-stack" data-padding="lg" data-gap="md">
+      <div className="kit-row" data-gap="md">
+        <span className="kit-avatar">
+          <img className="kit-picture" src="/avatars/nora.svg" alt="" />
         </span>
+        <div className="kit-stack" data-gap="xxs">
+          <span className="kit-type-body-strong">Nora Lindqvist</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Pizza on Friday
+          </span>
+        </div>
       </div>
-      <span className="kit-button" data-disabled>
-        <span className="kit-spinner" />
-        <span>Adding</span>
-      </span>
+      <div className="kit-separator" />
+      <div className="kit-row" data-justify="between">
+        <span data-text-color="secondary">From</span>
+        <span>Checking account</span>
+      </div>
+      <div className="kit-row" data-justify="between">
+        <span data-text-color="secondary">Arrives</span>
+        <span>In a few seconds</span>
+      </div>
+      <div className="kit-row" data-justify="between">
+        <span data-text-color="secondary">Total</span>
+        <span className="kit-type-body-strong">$24.00</span>
+      </div>
     </div>
-    <div className="kit-stack" data-gap="xs">
-      <span className="kit-type-heading">About</span>
-      <span>
-        Ishmael signs on to the whaler Pequod. Its captain, Ahab, hunts the
-        white whale that took his leg, and will risk the whole crew to find it.
+    <div className="kit-touch-area kit-button-send-demo">
+      <span className="kit-button" data-size="large" data-demo-state="idle">
+        <span>Send $24.00</span>
       </span>
+      <span
+        className="kit-button"
+        data-size="large"
+        data-demo-state="sending"
+        data-disabled
+      >
+        <span className="kit-spinner" />
+        <span>Sending</span>
+      </span>
+      <span className="kit-button" data-size="large" data-demo-state="sent">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+          </svg>
+        </span>
+        <span>Sent</span>
+      </span>
+      <span className="kit-touch" aria-hidden />
     </div>
   </div>
 </PhonePreview>
 
 ```tsx
-function AddButton({ onAdd }: { onAdd: () => Promise<void> }) {
-  const [adding, setAdding] = useState(false);
-  const add = () => {
-    setAdding(true);
-    onAdd().finally(() => setAdding(false));
+interface SendButtonProps {
+  amount: string;
+  onSend: () => Promise<void>;
+  onDone: () => void;
+}
+
+function SendButton({ amount, onSend, onDone }: SendButtonProps) {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
+  const send = () => {
+    setStatus('sending');
+    onSend().then(
+      () => setStatus('sent'),
+      () => setStatus('idle'),
+    );
   };
+  if (status === 'sent') {
+    return (
+      <Button size="large" onPress={onDone}>
+        <ButtonIcon source={icons.check} />
+        <ButtonText>Sent</ButtonText>
+      </Button>
+    );
+  }
+  const sending = status === 'sending';
   return (
-    <Button onPress={add} disabled={adding}>
-      {adding ? <ButtonSpinner /> : <ButtonIcon source={icons.add} />}
-      <ButtonText>{adding ? 'Adding' : 'Add'}</ButtonText>
+    <Button size="large" onPress={send} disabled={sending}>
+      {sending && <ButtonSpinner />}
+      <ButtonText>{sending ? 'Sending' : `Send ${amount}`}</ButtonText>
     </Button>
   );
 }
