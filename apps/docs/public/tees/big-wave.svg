@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 220">
+<defs>
+    <clipPath id="tee"><path d="M76 44Q104 66 132 44L160 54Q174 60 180 74L202 116 170 132 160 112V212Q104 218 48 212V112L38 132 6 116 28 74Q34 60 48 54Z" /></clipPath>
+  </defs>
+  <path fill="none" stroke="#8d929c" stroke-width="4" stroke-linecap="round" d="M94 14a10 10 0 1 1 14 9q-4 2-4 8v6" />
+  <path fill="none" stroke="#b98250" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M52 58L104 36l52 22" />
+  <path fill="#cfd4d6" d="M76 44Q104 58 132 44L128 40Q104 48 80 40Z" />
+  <path fill="#f4f4f1" d="M76 44Q104 66 132 44L160 54Q174 60 180 74L202 116 170 132 160 112V212Q104 218 48 212V112L38 132 6 116 28 74Q34 60 48 54Z" />
+  <g clip-path="url(#tee)">
+    <rect x="66" y="86" width="76" height="76" rx="10" fill="#f9c9a8" />
+    <circle cx="124" cy="104" r="9" fill="#ee6a4c" />
+    <path fill="#2673a8" d="M66 140c4-30 24-42 44-34 12 5 14 18 4 21-8 2-11-5-7-9-14 0-14 20 8 23h27v11a10 10 0 0 1-10 10H76a10 10 0 0 1-10-10z" />
+    <path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" d="M74 136c4-18 18-28 33-24M76 152h30M116 152h16" />
+    <path fill="#000" fill-opacity=".1" d="M48 112L56 70 38 58 0 110l38 26zM160 112l-8-42 18-12 38 52-38 26z" />
+    <path fill="#000" fill-opacity=".07" d="M136 60q16 80 6 160h24V60z" />
+  </g>
+  <path fill="none" stroke="#cfd4d6" stroke-width="6" stroke-linecap="round" d="M76 44Q104 66 132 44" />
+</svg>
