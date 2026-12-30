@@ -78,38 +78,102 @@ A sort has a few options and one of them always applies. The control shows them 
         </svg>
       </span>
     </span>
-    <span className="kit-app-bar-title kit-type-title">Filters and sort</span>
+    <span className="kit-app-bar-title kit-type-title">Soups</span>
   </div>
-  <div className="kit-body" data-gap="xl">
+  <div className="kit-body kit-segmented-control-sort">
     <div className="kit-stack" data-gap="sm">
       <span className="kit-type-body-strong">Sort by</span>
-      <div className="kit-segmented-control">
-        <span className="kit-segment" data-selected>
-          <span>Relevance</span>
-        </span>
-        <span className="kit-segment">
-          <span>Date</span>
-        </span>
-        <span className="kit-segment">
-          <span>Rating</span>
-        </span>
+      <div className="kit-touch-area">
+        <div className="kit-segmented-control">
+          <span className="kit-segment" data-selected data-demo-segment="1">
+            <span>Relevance</span>
+          </span>
+          <span className="kit-segment" data-demo-segment="2">
+            <span>Date</span>
+          </span>
+          <span className="kit-segment" data-demo-segment="3">
+            <span>Rating</span>
+          </span>
+        </div>
+        <span className="kit-touch" aria-hidden="true" />
       </div>
     </div>
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-body-strong">Subject</span>
-      <div className="kit-row" data-gap="sm" data-wrap>
-        <span className="kit-chip" data-selected>
-          <span className="kit-type-body-strong">Fiction</span>
-        </span>
-        <span className="kit-chip" data-pressable>
-          <span className="kit-type-body-strong">History</span>
-        </span>
-        <span className="kit-chip" data-pressable>
-          <span className="kit-type-body-strong">Poetry</span>
-        </span>
-        <span className="kit-chip" data-pressable>
-          <span className="kit-type-body-strong">Science</span>
-        </span>
+    <div className="kit-segmented-control-sort-list">
+      <div className="kit-segmented-control-sort-row" data-demo-row="1">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/soups/miso-ramen.svg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Miso ramen</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            21 Dec
+          </span>
+        </div>
+        <div className="kit-item-actions" data-gap="xs">
+          <span className="kit-icon" data-size="16">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+            </svg>
+          </span>
+          <span className="kit-type-body-strong">4.8</span>
+        </div>
+      </div>
+      <div className="kit-segmented-control-sort-row" data-demo-row="2">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/soups/roasted-tomato.svg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Roasted tomato</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            30 Nov
+          </span>
+        </div>
+        <div className="kit-item-actions" data-gap="xs">
+          <span className="kit-icon" data-size="16">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+            </svg>
+          </span>
+          <span className="kit-type-body-strong">4.5</span>
+        </div>
+      </div>
+      <div className="kit-segmented-control-sort-row" data-demo-row="3">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/soups/pumpkin-ginger.svg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Pumpkin and ginger</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            12 Dec
+          </span>
+        </div>
+        <div className="kit-item-actions" data-gap="xs">
+          <span className="kit-icon" data-size="16">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+            </svg>
+          </span>
+          <span className="kit-type-body-strong">4.9</span>
+        </div>
+      </div>
+      <div className="kit-segmented-control-sort-row" data-demo-row="4">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/soups/beet-borscht.svg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Beet borscht</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            27 Dec
+          </span>
+        </div>
+        <div className="kit-item-actions" data-gap="xs">
+          <span className="kit-icon" data-size="16">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+            </svg>
+          </span>
+          <span className="kit-type-body-strong">4.6</span>
+        </div>
       </div>
     </div>
   </div>
@@ -136,38 +200,125 @@ With two options, the control switches the content under it, as tabs do inside a
 
 <PhonePreview>
   <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Library</span>
+    <span className="kit-app-bar-title kit-type-title">Swim spots</span>
   </div>
-  <div className="kit-body" data-gap="lg">
-    <div className="kit-segmented-control">
-      <span className="kit-segment">
-        <span>Books</span>
-      </span>
-      <span className="kit-segment" data-selected>
-        <span>Authors</span>
-      </span>
+  <div className="kit-body kit-segmented-control-views" data-gap="lg">
+    <div className="kit-touch-area">
+      <div className="kit-segmented-control">
+        <span className="kit-segment" data-demo-segment="list">
+          <span>List</span>
+        </span>
+        <span className="kit-segment" data-selected data-demo-segment="map">
+          <span>Map</span>
+        </span>
+      </div>
+      <span className="kit-touch" aria-hidden="true" />
     </div>
-    <div className="kit-item-group">
-      <div className="kit-item">
-        <div className="kit-item-media">
-          <span className="kit-avatar">FH</span>
+    <div className="kit-segmented-control-views-content">
+      <div data-demo-view="list">
+        <div className="kit-segmented-control-spot">
+          <div className="kit-item-media" data-variant="image">
+            <img
+              className="kit-picture"
+              src="/swim-spots/mill-pond.svg"
+              alt=""
+            />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Mill Pond</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              0.8 km away
+            </span>
+          </div>
+          <div className="kit-item-actions">
+            <span className="kit-type-heading">21°</span>
+          </div>
         </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Frank Herbert</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            3 books
-          </span>
+        <div className="kit-segmented-control-spot">
+          <div className="kit-item-media" data-variant="image">
+            <img
+              className="kit-picture"
+              src="/swim-spots/north-beach.svg"
+              alt=""
+            />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">North Beach</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              1.4 km away
+            </span>
+          </div>
+          <div className="kit-item-actions">
+            <span className="kit-type-heading">19°</span>
+          </div>
+        </div>
+        <div className="kit-segmented-control-spot">
+          <div className="kit-item-media" data-variant="image">
+            <img
+              className="kit-picture"
+              src="/swim-spots/otter-bend.svg"
+              alt=""
+            />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Otter Bend</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              2.3 km away
+            </span>
+          </div>
+          <div className="kit-item-actions">
+            <span className="kit-type-heading">17°</span>
+          </div>
+        </div>
+        <div className="kit-segmented-control-spot">
+          <div className="kit-item-media" data-variant="image">
+            <img
+              className="kit-picture"
+              src="/swim-spots/heron-cove.svg"
+              alt=""
+            />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Heron Cove</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              3.1 km away
+            </span>
+          </div>
+          <div className="kit-item-actions">
+            <span className="kit-type-heading">20°</span>
+          </div>
         </div>
       </div>
-      <div className="kit-item">
-        <div className="kit-item-media">
-          <span className="kit-avatar">JA</span>
+      <div className="kit-segmented-control-map" data-demo-view="map">
+        <img data-map="light" src="/swim-spots/map-light.svg" alt="" />
+        <img data-map="dark" src="/swim-spots/map-dark.svg" alt="" />
+        <div className="kit-segmented-control-pin" data-demo-pin="1">
+          <img className="kit-picture" src="/swim-spots/mill-pond.svg" alt="" />
+          <span className="kit-type-caption">Mill Pond</span>
         </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Jane Austen</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            2 books
-          </span>
+        <div className="kit-segmented-control-pin" data-demo-pin="2">
+          <img
+            className="kit-picture"
+            src="/swim-spots/north-beach.svg"
+            alt=""
+          />
+          <span className="kit-type-caption">North Beach</span>
+        </div>
+        <div className="kit-segmented-control-pin" data-demo-pin="3">
+          <img
+            className="kit-picture"
+            src="/swim-spots/otter-bend.svg"
+            alt=""
+          />
+          <span className="kit-type-caption">Otter Bend</span>
+        </div>
+        <div className="kit-segmented-control-pin" data-demo-pin="4">
+          <img
+            className="kit-picture"
+            src="/swim-spots/heron-cove.svg"
+            alt=""
+          />
+          <span className="kit-type-caption">Heron Cove</span>
         </div>
       </div>
     </div>
@@ -176,18 +327,18 @@ With two options, the control switches the content under it, as tabs do inside a
 
 ```tsx
 const viewOptions = [
-  { value: 'books', label: 'Books' },
-  { value: 'authors', label: 'Authors' },
+  { value: 'list', label: 'List' },
+  { value: 'map', label: 'Map' },
 ] as const;
 
-type LibraryView = (typeof viewOptions)[number]['value'];
+type SpotsView = (typeof viewOptions)[number]['value'];
 
-export function Library() {
-  const [view, setView] = useState<LibraryView>('books');
+export function SwimSpots() {
+  const [view, setView] = useState<SpotsView>('list');
   return (
     <View layout={{ gap: spacing.lg, paddingHorizontal: spacing.screen }}>
       <SegmentedControl options={viewOptions} value={view} onChange={setView} />
-      {view === 'books' ? <BookList /> : <AuthorList />}
+      {view === 'list' ? <SpotList /> : <SpotMap />}
     </View>
   );
 }
