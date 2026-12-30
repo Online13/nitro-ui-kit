@@ -11833,13 +11833,243 @@
   bottom: calc(var(--kit-spacing-screen) + 83px);
 }
 
-/* The bottom padding of a content that ends above the button, or above the tab bar. */
+/* The bottom padding of a content that ends above the button. */
 .kit-fab-room {
   flex: none;
   height: calc(var(--kit-size-hit-target) + var(--kit-spacing-xxl));
 }
-.kit-fab-room[data-tab-bar] {
-  height: 83px;
+
+/*
+ * The "Above a tab bar" screen: the map of a park, from `public/birds`, with the birds seen in it.
+ * A `kit-touch` presses the button, which drops a new sighting where the reader stands (the dot).
+ * It touches the button at its bottom right, beside the icon, never on it.
+ *
+ * The loop lasts 4 seconds. In seconds: the indicator fades in above the button (0.16 to 0.36),
+ * glides onto it (to 0.8), presses (0.88) and releases (1.08). When the press animation has ended
+ * (1.24), as `onPress` runs, the pin drops on the dot (to 1.56), then its label shows (to 1.72).
+ * The indicator fades out (1.4 to 1.6), and the pin goes at the end (3.68 to 3.88). A press scales
+ * the button in `motion.press` (0.15, 3.75% of the loop). With reduced motion, the pin stays.
+ */
+.kit-fab-birds {
+  --kit-fab-birds-loop: 4s;
+  /* From the middle of the button to the middle of the indicator, across and down. */
+  --kit-fab-birds-offset: 18px;
+  --kit-fab-birds-touch-y: calc(
+    100% - 83px - var(--kit-spacing-screen) -
+      (var(--kit-size-hit-target) + var(--kit-spacing-md)) / 2 +
+      var(--kit-fab-birds-offset)
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 426px;
+}
+
+.kit-fab-birds-map {
+  position: absolute;
+  inset: 0;
+}
+
+/* The images of a page have round corners: the map goes to the edges of the screen. */
+.kit-fab-birds-map > .kit-picture {
+  border-radius: 0;
+}
+.kit-preview[data-scheme='light'] .kit-fab-birds [data-map='dark'],
+.kit-preview[data-scheme='dark'] .kit-fab-birds [data-map='light'] {
+  display: none;
+}
+
+.kit-fab-birds > .kit-snackbar-tab-bar {
+  position: relative;
+}
+
+/* A pin: a portrait in a ring, and a tail whose tip is at `left` and `top`. */
+.kit-fab-birds-pin {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  margin: -56px 0 0 -24px;
+  transform-origin: 50% 56px;
+}
+.kit-fab-birds-pin::before {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--kit-color-background);
+  transform: translateX(-50%) rotate(45deg);
+}
+.kit-fab-birds-portrait {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 3px solid var(--kit-color-background);
+  border-radius: 50%;
+}
+.kit-fab-birds-pin[data-bird='robin'] {
+  top: 108px;
+  left: 74px;
+}
+.kit-fab-birds-pin[data-bird='goldfinch'] {
+  top: 122px;
+  left: 292px;
+}
+.kit-fab-birds-pin[data-bird='mallard'] {
+  top: 262px;
+  left: 92px;
+}
+.kit-fab-birds-pin[data-bird='kingfisher'] {
+  top: 206px;
+  left: 214px;
+  animation: kit-fab-birds-drop var(--kit-fab-birds-loop) infinite;
+}
+
+.kit-fab-birds-label {
+  position: absolute;
+  top: calc(100% + 18px);
+  left: 50%;
+  padding: var(--kit-spacing-xxs) var(--kit-spacing-sm);
+  border-radius: 999px;
+  background: var(--kit-color-background);
+  color: var(--kit-color-text);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  animation: kit-fab-birds-label var(--kit-fab-birds-loop) infinite;
+}
+
+/* Where the reader stands. */
+.kit-fab-birds-me {
+  position: absolute;
+  top: 206px;
+  left: 214px;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border: 3px solid var(--kit-palette-white);
+  border-radius: 50%;
+  background: var(--kit-color-accent);
+  box-shadow: 0 0 0 10px
+    color-mix(in srgb, var(--kit-color-accent) 20%, transparent);
+}
+
+.kit-fab-birds > [data-demo-press='1'] {
+  animation: kit-fab-birds-press var(--kit-fab-birds-loop) infinite;
+}
+
+.kit-fab-birds > .kit-touch {
+  left: calc(
+    100% - var(--kit-spacing-screen) -
+      (var(--kit-size-hit-target) + var(--kit-spacing-md)) / 2 +
+      var(--kit-fab-birds-offset)
+  );
+  animation: kit-fab-birds-touch var(--kit-fab-birds-loop) infinite;
+}
+
+@keyframes kit-fab-birds-press {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  23.75%,
+  27% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  30.75%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-fab-birds-drop {
+  0%,
+  31% {
+    opacity: 0;
+    translate: 0 -36px;
+    scale: 0.7;
+    animation-timing-function: ease-in;
+  }
+  36% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1.08;
+    animation-timing-function: ease-out;
+  }
+  39%,
+  92% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes kit-fab-birds-label {
+  0%,
+  38% {
+    opacity: 0;
+  }
+  43%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-fab-birds-touch {
+  0%,
+  4% {
+    top: calc(var(--kit-fab-birds-touch-y) - 84px);
+    opacity: 0;
+    scale: 1;
+  }
+  9% {
+    top: calc(var(--kit-fab-birds-touch-y) - 84px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  20% {
+    top: var(--kit-fab-birds-touch-y);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22%,
+  27% {
+    top: var(--kit-fab-birds-touch-y);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  29%,
+  35% {
+    top: var(--kit-fab-birds-touch-y);
+    opacity: 1;
+    scale: 1;
+  }
+  40%,
+  100% {
+    top: var(--kit-fab-birds-touch-y);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-fab-birds [data-demo-new],
+  .kit-fab-birds-label,
+  .kit-fab-birds > [data-demo-press] {
+    animation: none;
+  }
 }
 
 /*
