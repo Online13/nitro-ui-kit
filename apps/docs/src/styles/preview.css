@@ -1443,6 +1443,301 @@
 }
 
 /*
+ * Big size preview of the IconButton page: the home of a podcast app, with covers of
+ * `public/podcasts`, and its player in front. The player is the only surface with a shadow, and
+ * its play button the only `primary` fill of the screen.
+ *
+ * The loop lasts 4 seconds. The indicator presses play (0.7 to 0.95). Once the press animation is
+ * over, as `onPress` (1.1), the icon is pause and the level bars move. It presses again (2.7 to
+ * 2.95), and the player is paused at 3.1. With reduced motion, the player is paused.
+ */
+.kit-icon-button-podcast-home,
+.kit-icon-button-podcast-player {
+  --kit-icon-button-podcast-loop: 4s;
+}
+
+/* The shows run past the screen edge. */
+.kit-icon-button-podcast-home {
+  overflow: hidden;
+  padding-bottom: var(--kit-spacing-lg);
+}
+.kit-icon-button-podcast-shows {
+  display: flex;
+  gap: var(--kit-spacing-md);
+}
+.kit-icon-button-podcast-shows > .kit-stack {
+  flex: none;
+  width: 124px;
+}
+.kit-icon-button-podcast-shows .kit-picture {
+  height: 124px;
+  border-radius: var(--kit-radius-md);
+}
+
+.kit-icon-button-podcast-player {
+  padding-top: var(--kit-spacing-lg);
+  border-radius: var(--kit-radius-lg) var(--kit-radius-lg) 0 0;
+  background: var(--kit-color-surface);
+  box-shadow: var(--kit-shadow);
+}
+
+.kit-icon-button-podcast-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(var(--kit-color-text) 0 0) no-repeat 0 0 / 38%
+    100% var(--kit-color-border);
+}
+
+/* The sound of the episode: flat while paused, `accent` and moving while playing. */
+.kit-icon-button-podcast-level {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+  height: var(--kit-size-icon);
+}
+.kit-icon-button-podcast-level > span {
+  width: 3px;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--kit-color-on-muted);
+  scale: 1 0.16;
+  animation: kit-icon-button-podcast-level-1 var(--kit-icon-button-podcast-loop)
+    infinite;
+}
+.kit-icon-button-podcast-level > :nth-child(even) {
+  animation-name: kit-icon-button-podcast-level-2;
+}
+
+.kit-icon-button-podcast-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kit-spacing-xl);
+}
+.kit-icon-button-podcast-controls [data-demo-press] {
+  display: inline-grid;
+  place-content: center;
+  animation: kit-icon-button-podcast-press var(--kit-icon-button-podcast-loop)
+    infinite;
+}
+.kit-icon-button-podcast-controls [data-demo-state] {
+  grid-area: 1 / 1;
+}
+.kit-icon-button-podcast-controls [data-demo-state='paused'] {
+  animation: kit-icon-button-podcast-paused var(--kit-icon-button-podcast-loop)
+    step-end infinite;
+}
+.kit-icon-button-podcast-controls [data-demo-state='playing'] {
+  visibility: hidden;
+  animation: kit-icon-button-podcast-playing var(--kit-icon-button-podcast-loop)
+    step-end infinite;
+}
+.kit-icon-button-podcast-controls > .kit-touch {
+  animation: kit-icon-button-podcast-touch var(--kit-icon-button-podcast-loop)
+    infinite;
+}
+
+@keyframes kit-icon-button-podcast-press {
+  0%,
+  17.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  21.25%,
+  23.75% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  27.5%,
+  67.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  71.25%,
+  73.75% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  77.5%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-icon-button-podcast-paused {
+  0% {
+    visibility: visible;
+  }
+  27.5% {
+    visibility: hidden;
+  }
+  77.5%,
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-icon-button-podcast-playing {
+  0% {
+    visibility: hidden;
+  }
+  27.5% {
+    visibility: visible;
+  }
+  77.5%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-icon-button-podcast-level-1 {
+  0%,
+  27.5% {
+    scale: 1 0.16;
+    background: var(--kit-color-on-muted);
+  }
+  33% {
+    scale: 1 0.55;
+    background: var(--kit-color-accent);
+  }
+  40% {
+    scale: 1 0.3;
+  }
+  47% {
+    scale: 1 0.7;
+  }
+  54% {
+    scale: 1 0.35;
+  }
+  61% {
+    scale: 1 0.6;
+  }
+  69% {
+    scale: 1 0.3;
+  }
+  77% {
+    scale: 1 0.55;
+    background: var(--kit-color-accent);
+  }
+  81%,
+  100% {
+    scale: 1 0.16;
+    background: var(--kit-color-on-muted);
+  }
+}
+
+@keyframes kit-icon-button-podcast-level-2 {
+  0%,
+  27.5% {
+    scale: 1 0.16;
+    background: var(--kit-color-on-muted);
+  }
+  33% {
+    scale: 1 0.95;
+    background: var(--kit-color-accent);
+  }
+  40% {
+    scale: 1 0.5;
+  }
+  47% {
+    scale: 1 0.35;
+  }
+  54% {
+    scale: 1 1;
+  }
+  61% {
+    scale: 1 0.45;
+  }
+  69% {
+    scale: 1 0.9;
+  }
+  77% {
+    scale: 1 0.4;
+    background: var(--kit-color-accent);
+  }
+  81%,
+  100% {
+    scale: 1 0.16;
+    background: var(--kit-color-on-muted);
+  }
+}
+
+/* The indicator waits beside play between its two presses, so the pause icon is in full view. */
+@keyframes kit-icon-button-podcast-touch {
+  0%,
+  3% {
+    left: calc(50% + 34px);
+    top: calc(50% + 30px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  8% {
+    left: calc(50% + 34px);
+    top: calc(50% + 30px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  16%,
+  17.5% {
+    left: 50%;
+    top: 50%;
+    scale: 1;
+  }
+  19%,
+  23.75% {
+    scale: 0.85;
+  }
+  26%,
+  29% {
+    left: 50%;
+    top: 50%;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  38%,
+  56% {
+    left: calc(50% + 34px);
+    top: calc(50% + 30px);
+    animation-timing-function: ease-in-out;
+  }
+  65%,
+  67.5% {
+    left: 50%;
+    top: 50%;
+    scale: 1;
+  }
+  69%,
+  73.75% {
+    scale: 0.85;
+  }
+  76%,
+  79% {
+    left: 50%;
+    top: 50%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in;
+  }
+  88%,
+  100% {
+    left: calc(50% + 34px);
+    top: calc(50% + 30px);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-icon-button-podcast-level > span,
+  .kit-icon-button-podcast-controls [data-demo-press],
+  .kit-icon-button-podcast-controls [data-demo-state] {
+    animation: none;
+  }
+}
+
+/*
  * The "Action in a bar" screen: the page of a trail, with a picture of `public/trails`. A
  * `kit-touch` presses the bookmark of the bar, which saves the trail, then presses it again. The
  * bookmark stacks its two icons, `data-demo-state` `unsaved` and `saved`, and shows one at a time.

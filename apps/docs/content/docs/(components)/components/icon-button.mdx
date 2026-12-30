@@ -380,41 +380,102 @@ function FavoriteCover({
 `size="large"` makes a 52 point square, as high as a `large` `Button`, with a 24 point icon. Here, the play button of a player stands out between the previous and next buttons.
 
 <PhonePreview view="bottom">
-  <div className="kit-body" data-safe-area="bottom" data-gap="lg">
-    <div className="kit-stack" data-gap="xs">
-      <span className="kit-type-title">Jane Eyre</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Charlotte Brontë · Chapter 3
-      </span>
+  <div className="kit-body kit-icon-button-podcast-home">
+    <span className="kit-type-heading">New episodes</span>
+    <div className="kit-icon-button-podcast-shows">
+      <div className="kit-stack" data-gap="sm">
+        <img className="kit-picture" src="/podcasts/night-train.svg" alt="" />
+        <div className="kit-stack" data-gap="xxs">
+          <span className="kit-type-body-strong">Night Train</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Today
+          </span>
+        </div>
+      </div>
+      <div className="kit-stack" data-gap="sm">
+        <img className="kit-picture" src="/podcasts/first-coffee.svg" alt="" />
+        <div className="kit-stack" data-gap="xxs">
+          <span className="kit-type-body-strong">First Coffee</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Yesterday
+          </span>
+        </div>
+      </div>
+      <div className="kit-stack" data-gap="sm">
+        <img className="kit-picture" src="/podcasts/far-planets.svg" alt="" />
+        <div className="kit-stack" data-gap="xxs">
+          <span className="kit-type-body-strong">Far Planets</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Monday
+          </span>
+        </div>
+      </div>
     </div>
-    <div className="kit-stack" data-align="center">
-      <div className="kit-row" data-gap="xl">
-        <span className="kit-icon-button">
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
-            </svg>
-          </span>
-        </span>
-        <span
-          className="kit-icon-button"
-          data-size="large"
-          data-background="primary"
-        >
-          <span className="kit-icon" data-color="onPrimary">
-            <svg viewBox="0 0 24 24">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-          </span>
-        </span>
-        <span className="kit-icon-button">
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
-            </svg>
-          </span>
+  </div>
+  <div
+    className="kit-body kit-icon-button-podcast-player"
+    data-safe-area="bottom"
+    data-gap="lg"
+  >
+    <div className="kit-row" data-gap="md">
+      <div className="kit-item-media" data-variant="image">
+        <img className="kit-picture" src="/podcasts/far-planets.svg" alt="" />
+      </div>
+      <div className="kit-item-content">
+        <span className="kit-type-body-strong">Rings of Saturn</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Far Planets
         </span>
       </div>
+      <span className="kit-icon-button-podcast-level" aria-hidden>
+        <span />
+        <span />
+        <span />
+        <span />
+      </span>
+    </div>
+    <div className="kit-icon-button-podcast-progress" aria-hidden />
+    <div className="kit-touch-area kit-icon-button-podcast-controls">
+      <span className="kit-icon-button">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
+          </svg>
+        </span>
+      </span>
+      <span
+        className="kit-icon-button"
+        data-size="large"
+        data-background="primary"
+        data-demo-press="1"
+      >
+        <span
+          className="kit-icon"
+          data-color="onPrimary"
+          data-demo-state="paused"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </span>
+        <span
+          className="kit-icon"
+          data-color="onPrimary"
+          data-demo-state="playing"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+          </svg>
+        </span>
+      </span>
+      <span className="kit-icon-button">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+          </svg>
+        </span>
+      </span>
+      <span className="kit-touch" aria-hidden />
     </div>
   </div>
 </PhonePreview>
