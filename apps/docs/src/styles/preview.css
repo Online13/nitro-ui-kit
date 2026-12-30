@@ -1966,6 +1966,198 @@
   flex: 1;
 }
 
+/*
+ * Full width preview of the Button page: the controls of a run. `kit-button-run-swap` stacks what
+ * shows while running and while paused, `data-demo-state` `running` and `paused`, in one cell.
+ *
+ * The loop lasts 4 seconds. The indicator presses Pause (0.7 to 0.95), alone in its row. Once the
+ * press animation is over, as `onPress` (1.1), Finish and Resume share the row. It presses Resume
+ * (2.5 to 2.75), and Pause is back at 2.9. With reduced motion, the run is paused.
+ */
+.kit-button-run-swap {
+  --kit-button-run-loop: 4s;
+  display: grid;
+}
+
+.kit-button-run-swap > [data-demo-state] {
+  grid-area: 1 / 1;
+}
+
+.kit-button-run > .kit-stack .kit-button-run-swap {
+  justify-items: end;
+}
+
+/* From half the row, so the border of `outline` does not make its button wider than the other. */
+.kit-button-run-swap > [data-demo-state='paused'] > .kit-button {
+  flex-basis: 50%;
+}
+
+/* The pace along the run, a bar per third of a kilometer. */
+.kit-button-run-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--kit-spacing-xs);
+  height: 104px;
+}
+
+.kit-button-run-chart > span {
+  flex: 1;
+  border-radius: 999px;
+  background: var(--kit-color-muted);
+}
+/* The current one. Only it has a color: the buttons stay the strongest part of the screen. */
+.kit-button-run-chart > :last-child {
+  background: var(--kit-color-accent);
+}
+
+.kit-button-run-swap > [data-demo-state='running'] {
+  animation: kit-button-run-running var(--kit-button-run-loop) step-end infinite;
+}
+.kit-button-run-swap > [data-demo-state='paused'] {
+  animation: kit-button-run-paused var(--kit-button-run-loop) step-end infinite;
+}
+.kit-button-run-swap [data-demo-press='1'] {
+  animation: kit-button-run-press-1 var(--kit-button-run-loop) infinite;
+}
+.kit-button-run-swap [data-demo-press='2'] {
+  animation: kit-button-run-press-2 var(--kit-button-run-loop) infinite;
+}
+.kit-button-run-swap > .kit-touch {
+  animation:
+    kit-button-run-touch var(--kit-button-run-loop) infinite,
+    kit-button-run-touch-press var(--kit-button-run-loop) infinite;
+}
+
+@keyframes kit-button-run-running {
+  0% {
+    visibility: visible;
+  }
+  27.5% {
+    visibility: hidden;
+  }
+  72.5%,
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-button-run-paused {
+  0% {
+    visibility: hidden;
+  }
+  27.5% {
+    visibility: visible;
+  }
+  72.5%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-button-run-press-1 {
+  0%,
+  17.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  21.25%,
+  23.75% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  27.5%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-button-run-press-2 {
+  0%,
+  62.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  66.25%,
+  68.75% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  72.5%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-button-run-touch {
+  0%,
+  3% {
+    left: calc(50% + 40px);
+    top: calc(50% + 24px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  8% {
+    left: calc(50% + 40px);
+    top: calc(50% + 24px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  16%,
+  40% {
+    left: 50%;
+    top: 50%;
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  55%,
+  76% {
+    left: 75%;
+    top: 50%;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  85%,
+  100% {
+    left: calc(75% + 10px);
+    top: calc(50% + 14px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-button-run-touch-press {
+  0%,
+  17.5% {
+    scale: 1;
+  }
+  19%,
+  23.75% {
+    scale: 0.85;
+  }
+  26%,
+  62.5% {
+    scale: 1;
+  }
+  64%,
+  68.75% {
+    scale: 0.85;
+  }
+  71%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-button-run-swap [data-demo-state],
+  .kit-button-run-swap [data-demo-press] {
+    animation: none;
+  }
+
+  .kit-button-run-swap > [data-demo-state='running'] {
+    visibility: hidden;
+  }
+}
+
 /* `layout={{ alignSelf: 'flex-start' }}`: in a column, the button keeps its own width. */
 .kit-button[data-self='start'] {
   align-self: flex-start;
@@ -2049,6 +2241,78 @@
 
 @media (prefers-reduced-motion: reduce) {
   .kit-button-booking [data-demo-press='1'] {
+    animation: none;
+  }
+}
+
+/*
+ * The "Primary and secondary action" screen: an invitation to a hike, one card with a map, the
+ * host and the two buttons. The map has no color but those of the theme, in soft contrast, so
+ * that the `filled` button stays the strongest element of the screen.
+ */
+.kit-button-invite-bar {
+  gap: 0;
+}
+
+/* `layout={{ gap: spacing.lg, padding: spacing.lg }}`, `radius.lg`. */
+.kit-button-invite {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kit-spacing-lg);
+  margin: var(--kit-spacing-md) var(--kit-spacing-screen) 0;
+  padding: var(--kit-spacing-lg);
+  border-radius: var(--kit-radius-lg);
+}
+
+.kit-button-invite-map {
+  display: block;
+  width: 100%;
+  height: 144px;
+  border-radius: var(--kit-radius-sm);
+  background: var(--kit-color-muted);
+  fill: none;
+}
+
+.kit-button-invite-map > [data-map='contour'] {
+  stroke: var(--kit-color-border);
+  stroke-width: 1.5;
+}
+.kit-button-invite-map > [data-map='lake'] {
+  fill: var(--kit-color-border);
+}
+.kit-button-invite-map > [data-map='trail'] {
+  stroke: var(--kit-color-on-muted);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 7;
+}
+.kit-button-invite-map > [data-map='start'] {
+  fill: var(--kit-color-surface);
+  stroke: var(--kit-color-on-muted);
+  stroke-width: 3;
+}
+.kit-button-invite-map > [data-map='pin'] {
+  fill: var(--kit-color-on-muted);
+}
+.kit-button-invite-map > [data-map='pin-hole'] {
+  fill: var(--kit-color-surface);
+}
+
+/*
+ * A `kit-touch` presses the `filled` button, beside its label, on the loop of the "Tappable card"
+ * screen of the Pressable page.
+ */
+.kit-button-invite-demo > [data-demo-press='1'] {
+  animation: kit-pressable-book-press 4s infinite;
+}
+.kit-button-invite-demo > .kit-touch {
+  top: 50%;
+  left: 89%;
+  animation: kit-pressable-book-touch 4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-button-invite-demo > [data-demo-press='1'] {
     animation: none;
   }
 }
@@ -2257,6 +2521,128 @@
 }
 
 /*
+ * The "Loading state" screen: a payment to a friend. A `kit-touch` presses the button, which shows
+ * the three states of the example in turn, stacked in one cell: `idle`, `sending` and `sent`.
+ *
+ * The loop lasts 4.8 seconds, 6 `motion.pulse`, so the spinner ends each loop on a full turn. In
+ * seconds: the indicator fades in (0.24 to 0.48), presses (0.72 to 0.96) and fades out (1.2 to
+ * 1.44). `onPress` runs once the button is back to its size (1.2): it sends until 3.12, then
+ * shows `sent` until the end of the loop. With reduced motion, the button stays on `sending`.
+ */
+.kit-button-send-demo {
+  --kit-button-send-loop: 4.8s;
+  display: grid;
+}
+
+.kit-button-send-demo > .kit-button {
+  grid-area: 1 / 1;
+}
+.kit-button-send-demo
+  > :is([data-demo-state='idle'], [data-demo-state='sent']) {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kit-button-send-demo > [data-demo-state='idle'] {
+    animation:
+      kit-button-send-idle var(--kit-button-send-loop) step-end infinite,
+      kit-button-send-press var(--kit-button-send-loop) infinite;
+  }
+  .kit-button-send-demo > [data-demo-state='sending'] {
+    animation: kit-button-send-sending var(--kit-button-send-loop) step-end
+      infinite;
+  }
+  .kit-button-send-demo > [data-demo-state='sent'] {
+    animation: kit-button-send-sent var(--kit-button-send-loop) step-end
+      infinite;
+  }
+  .kit-button-send-demo > .kit-touch {
+    top: 50%;
+    left: 72%;
+    animation: kit-button-send-touch var(--kit-button-send-loop) infinite;
+  }
+}
+
+@keyframes kit-button-send-idle {
+  0% {
+    visibility: visible;
+  }
+  25%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-button-send-sending {
+  0% {
+    visibility: hidden;
+  }
+  25% {
+    visibility: visible;
+  }
+  65%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-button-send-sent {
+  0% {
+    visibility: hidden;
+  }
+  65%,
+  100% {
+    visibility: visible;
+  }
+}
+
+/* A press takes `motion.press` (0.15, 3.125% of the loop). */
+@keyframes kit-button-send-press {
+  0%,
+  15% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  18.125%,
+  20% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  23.125%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-button-send-touch {
+  0%,
+  5% {
+    opacity: 0;
+    scale: 1;
+  }
+  10%,
+  15% {
+    opacity: 1;
+    scale: 1;
+  }
+  18.125%,
+  20% {
+    opacity: 1;
+    scale: 0.85;
+  }
+  23.125%,
+  25% {
+    opacity: 1;
+    scale: 1;
+  }
+  30%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
  * Callouts of the top preview, all on the start side: the touch indicator rests right of the
  * buttons and taps their middle, so it crosses none of them. `Button` is the `ghost` button, whose
  * box the dashed outline shows, named on the start edge of the outline, half a corner radius
@@ -2358,6 +2744,125 @@
 
 .kit-button-album-number {
   width: var(--kit-spacing-lg);
+}
+
+/*
+ * A `kit-touch` presses `Play`, whose icon is before the label, then `See all`, whose icon is
+ * after it. It touches beside the icon, never on it: right of `Play`, and on the text of
+ * `See all`. The points are measured from the body: its padding, the cover (120), the gaps and
+ * the rows of buttons.
+ *
+ * The loop lasts 4 seconds. In seconds: the indicator fades in on `Play` (0.2 to 0.4), presses
+ * (0.6) and releases (0.8), glides to `See all` (1.2 to 1.7), presses (1.9), releases (2.1), and
+ * fades out (2.6 to 2.8). A button scales in `motion.press` (0.15, 3.75% of the loop).
+ */
+.kit-button-album-demo {
+  --kit-button-album-loop: 4s;
+  --kit-button-album-play: calc(
+    var(--kit-spacing-md) + 120px + var(--kit-spacing-lg) +
+      var(--kit-size-hit-target) / 2
+  );
+  --kit-button-album-all: calc(
+    var(--kit-button-album-play) + var(--kit-size-hit-target) +
+      var(--kit-spacing-lg)
+  );
+}
+.kit-button-album-demo [data-demo-press='1'] {
+  animation: kit-button-album-press-1 var(--kit-button-album-loop) infinite;
+}
+.kit-button-album-demo [data-demo-press='2'] {
+  animation: kit-button-album-press-2 var(--kit-button-album-loop) infinite;
+}
+.kit-button-album-demo > .kit-touch {
+  animation: kit-button-album-touch var(--kit-button-album-loop) infinite;
+}
+
+@keyframes kit-button-album-press-1 {
+  0%,
+  15% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  18.75%,
+  20% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  23.75%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-button-album-press-2 {
+  0%,
+  47.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  51.25%,
+  52.5% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  56.25%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-button-album-touch {
+  0%,
+  5% {
+    top: var(--kit-button-album-play);
+    left: 41%;
+    opacity: 0;
+    scale: 1;
+  }
+  10%,
+  13% {
+    opacity: 1;
+    scale: 1;
+  }
+  15%,
+  20% {
+    scale: 0.85;
+  }
+  22%,
+  30% {
+    top: var(--kit-button-album-play);
+    left: 41%;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  42.5%,
+  45.5% {
+    top: var(--kit-button-album-all);
+    left: 78%;
+    scale: 1;
+  }
+  47.5%,
+  52.5% {
+    scale: 0.85;
+  }
+  54.5%,
+  65% {
+    opacity: 1;
+    scale: 1;
+  }
+  70%,
+  100% {
+    top: var(--kit-button-album-all);
+    left: 78%;
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-button-album-demo [data-demo-press] {
+    animation: none;
+  }
 }
 
 /*
@@ -2561,6 +3066,98 @@
   .kit-button-delete-demo .kit-layer-backdrop {
     animation: none;
   }
+}
+
+/*
+ * The "Link" screen: a course, with a link to its teacher under the title and a link at the end
+ * of the header of the reviews. The links have the only accent color of the screen.
+ *
+ * `kit-button-course-link` holds one link and its `kit-touch`, and is as wide as the link. The
+ * loop lasts 4 seconds, and the second link (`data-turn="2"`) runs it half a loop later. In
+ * seconds: the indicator fades in on the link (0.2 to 0.4), presses (0.6 to 0.9) and fades out
+ * (1.2 to 1.4). The link scales in `motion.press` (0.15, 3.75% of the loop).
+ */
+.kit-button-course-link {
+  --kit-button-course-loop: 4s;
+  --kit-button-course-delay: 0s;
+  display: flex;
+  align-self: flex-start;
+}
+.kit-button-course-link[data-turn='2'] {
+  --kit-button-course-delay: calc(var(--kit-button-course-loop) / 2);
+}
+.kit-button-course-link > .kit-button {
+  animation: kit-button-course-press var(--kit-button-course-loop)
+    var(--kit-button-course-delay) infinite;
+}
+/* Low on the link, so that the label stays readable. */
+.kit-button-course-link > .kit-touch {
+  top: 85%;
+  left: 60%;
+  animation: kit-button-course-touch var(--kit-button-course-loop)
+    var(--kit-button-course-delay) infinite;
+}
+
+@keyframes kit-button-course-press {
+  0%,
+  15% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  18.75%,
+  22.5% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  26.25%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-button-course-touch {
+  0%,
+  5% {
+    opacity: 0;
+    scale: 1;
+  }
+  10%,
+  12% {
+    opacity: 1;
+    scale: 1;
+  }
+  15%,
+  22.5% {
+    opacity: 1;
+    scale: 0.85;
+  }
+  25%,
+  30% {
+    opacity: 1;
+    scale: 1;
+  }
+  35%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-button-course-link > .kit-button {
+    animation: none;
+  }
+}
+
+/* The reviews: cards 288 wide in a row that runs past the screen edge. */
+.kit-button-course-reviews {
+  display: flex;
+  gap: var(--kit-spacing-md);
+}
+.kit-button-course-review {
+  flex: none;
+  width: 288px;
+  padding: var(--kit-spacing-lg);
 }
 
 /* ---------- Item ---------- */

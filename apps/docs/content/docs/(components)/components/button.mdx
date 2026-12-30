@@ -125,76 +125,114 @@ A `filled` button for the action you expect, and a `ghost` button next to it for
 
 <PhonePreview>
   <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Today</span>
+    <span className="kit-icon-button">
+      <span className="kit-icon" data-color="onMuted">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
+    </span>
+    <div className="kit-stack kit-button-invite-bar" data-align="center">
+      <span className="kit-type-body-strong">Invitation</span>
+      <span className="kit-type-caption" data-text-color="secondary">
+        Sunday, June 14
+      </span>
+    </div>
+    <span className="kit-icon-button" />
   </div>
-  <div className="kit-body" data-gap="xl">
-    <div className="kit-surface kit-stack" data-padding="lg" data-gap="md">
-      <div className="kit-stack" data-gap="xs">
-        <span className="kit-type-heading">Read every day</span>
+  <div className="kit-surface kit-button-invite">
+    <svg
+      className="kit-button-invite-map"
+      viewBox="0 0 329 144"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden
+    >
+      <g data-map="contour">
+        <path d="M-10 34C28 14 62 44 96 30S150-6 172-14" />
+        <path d="M-10 62C34 40 72 74 112 54S172 14 204-14" />
+        <path d="M-10 92C40 70 84 102 128 80S196 34 238-14" />
+        <path d="M-10 124C48 100 96 130 146 108S214 62 236 44 262 6 274-14" />
+        <path d="M40 158C92 128 128 150 172 130S214 104 222 92" />
+        <path d="M112 158C148 146 180 152 214 136" />
+        <path d="M304-14C300 4 312 14 339 18" />
+        <path d="M252 158C276 140 306 142 339 126" />
+      </g>
+      <path
+        data-map="lake"
+        d="M236 74C244 50 268 38 292 46S330 74 318 96 286 120 262 114 228 98 236 74Z"
+      />
+      <path
+        data-map="trail"
+        d="M44 112C68 118 78 96 98 92S130 104 148 92 160 62 184 58 214 74 238 66"
+      />
+      <circle data-map="start" cx="44" cy="112" r="5" />
+      <path
+        data-map="pin"
+        d="M238 66C230 55 225 49 225 42a13 13 0 0 1 26 0C251 49 246 55 238 66Z"
+      />
+      <circle data-map="pin-hole" cx="238" cy="42" r="4.5" />
+    </svg>
+    <div className="kit-row" data-gap="md">
+      <span className="kit-avatar">
+        <img className="kit-picture" src="/avatars/maya.svg" alt="" />
+      </span>
+      <div className="kit-stack kit-grow" data-gap="xxs">
+        <span className="kit-type-heading">Hike to Eagle Lake</span>
         <span className="kit-type-secondary" data-text-color="secondary">
-          Get a reminder at 9 PM to keep your reading streak.
-        </span>
-      </div>
-      <div className="kit-row" data-justify="end">
-        <span className="kit-button" data-variant="ghost">
-          <span>Not now</span>
-        </span>
-        <span className="kit-button">
-          <span>Turn on</span>
+          9:00 AM, with Maya and Sam
         </span>
       </div>
     </div>
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-heading">Continue reading</span>
-      <div className="kit-item-group">
-        <div className="kit-item">
-          <div className="kit-item-media" data-variant="image">
-            <img className="kit-picture" src="/covers/tom-sawyer.jpg" alt="" />
-          </div>
-          <div className="kit-item-content">
-            <span className="kit-type-body-strong">Tom Sawyer</span>
-            <span className="kit-type-secondary" data-text-color="secondary">
-              Mark Twain
-            </span>
-          </div>
-        </div>
-      </div>
+    <div
+      className="kit-row kit-touch-area kit-button-invite-demo"
+      data-gap="sm"
+    >
+      <span className="kit-button" data-variant="ghost" data-flex>
+        <span>Can't go</span>
+      </span>
+      <span className="kit-button" data-flex data-demo-press="1">
+        <span>Join</span>
+      </span>
+      <span className="kit-touch" aria-hidden />
     </div>
   </div>
 </PhonePreview>
 
 ```tsx
-function ReminderCard({
-  onTurnOn,
-  onDismiss,
-}: {
-  onTurnOn: () => void;
-  onDismiss: () => void;
-}) {
+interface InvitationCardProps {
+  hike: Hike;
+  onJoin: () => void;
+  onDecline: () => void;
+}
+
+function InvitationCard({ hike, onJoin, onDecline }: InvitationCardProps) {
   const theme = useTheme();
   return (
     <View
-      layout={{ gap: spacing.md, padding: spacing.lg }}
-      style={{ background: theme.surface, cornerRadius: radius.md }}
+      layout={{ gap: spacing.lg, padding: spacing.lg }}
+      style={{ background: theme.surface, cornerRadius: radius.lg }}
     >
-      <View layout={{ gap: spacing.xs }}>
-        <Title>Read every day</Title>
-        <Text variant="secondary">
-          Get a reminder at 9 PM to keep your reading streak.
-        </Text>
-      </View>
+      <Image
+        image={hike.map}
+        resizeMode="cover"
+        layout={{ height: 144 }}
+        style={{ cornerRadius: radius.sm }}
+      />
       <View
-        layout={{
-          flexDirection: 'row',
-          justifyContent: 'flex-end',
-          gap: spacing.sm,
-        }}
+        layout={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}
       >
-        <Button variant="ghost" onPress={onDismiss}>
-          <ButtonText>Not now</ButtonText>
+        <Avatar source={hike.host.picture} />
+        <View layout={{ flex: 1, gap: spacing.xxs }}>
+          <Title size="small">{hike.name}</Title>
+          <Text variant="secondary">{hike.details}</Text>
+        </View>
+      </View>
+      <View layout={{ flexDirection: 'row', gap: spacing.sm }}>
+        <Button variant="ghost" onPress={onDecline} layout={{ flex: 1 }}>
+          <ButtonText>Can't go</ButtonText>
         </Button>
-        <Button onPress={onTurnOn}>
-          <ButtonText>Turn on</ButtonText>
+        <Button onPress={onJoin} layout={{ flex: 1 }}>
+          <ButtonText>Join</ButtonText>
         </Button>
       </View>
     </View>
@@ -337,7 +375,7 @@ function ReminderCard({
       </span>
     </span>
   </div>
-  <div className="kit-body" data-gap="lg">
+  <div className="kit-body kit-touch-area kit-button-album-demo" data-gap="lg">
     <div className="kit-row" data-gap="lg">
       <img
         className="kit-button-album-cover"
@@ -355,7 +393,7 @@ function ReminderCard({
       </div>
     </div>
     <div className="kit-row">
-      <span className="kit-button" data-flex>
+      <span className="kit-button" data-flex data-demo-press="1">
         <span className="kit-icon">
           <svg viewBox="0 0 24 24">
             <path d="M8 5v14l11-7z" />
@@ -375,7 +413,7 @@ function ReminderCard({
     <div className="kit-stack" data-gap="xs">
       <div className="kit-row" data-justify="between">
         <span className="kit-type-heading">Top songs</span>
-        <span className="kit-button" data-variant="ghost">
+        <span className="kit-button" data-variant="ghost" data-demo-press="2">
           <span>See all</span>
           <span className="kit-icon">
             <svg viewBox="0 0 24 24">
@@ -417,6 +455,7 @@ function ReminderCard({
         </div>
       </div>
     </div>
+    <span className="kit-touch" aria-hidden />
   </div>
 </PhonePreview>
 
@@ -454,48 +493,81 @@ function ReminderCard({
 <PhonePreview>
   <div className="kit-app-bar">
     <span className="kit-icon-button">
-      <span className="kit-icon">
+      <span className="kit-icon" data-color="onMuted">
         <svg viewBox="0 0 24 24">
           <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
         </svg>
       </span>
     </span>
   </div>
-  <div className="kit-body" data-gap="xl">
-    <div className="kit-stack" data-gap="xxs">
-      <span className="kit-type-large-title">Huckleberry Finn</span>
-      <span
-        className="kit-button"
-        data-variant="link"
-        data-color="accent"
-        data-self="start"
-      >
-        <span>Mark Twain</span>
-        <span className="kit-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
-          </svg>
-        </span>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-row" data-gap="lg">
+      <span className="kit-avatar" data-size="large">
+        <img className="kit-picture" src="/avatars/nora.svg" alt="" />
       </span>
+      <div className="kit-stack kit-grow" data-gap="xxs">
+        <span className="kit-type-title">Watercolor basics</span>
+        <div className="kit-touch-area kit-button-course-link">
+          <span className="kit-button" data-variant="link" data-color="accent">
+            <span>Nora Klein</span>
+            <span className="kit-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+              </svg>
+            </span>
+          </span>
+          <span className="kit-touch" aria-hidden />
+        </div>
+      </div>
     </div>
     <div className="kit-stack" data-gap="xs">
       <div className="kit-row" data-justify="between">
-        <span className="kit-type-heading">More by Mark Twain</span>
-        <span className="kit-button" data-variant="link" data-color="accent">
-          <span>See all</span>
-        </span>
+        <span className="kit-type-heading">Reviews</span>
+        <div className="kit-touch-area kit-button-course-link" data-turn="2">
+          <span className="kit-button" data-variant="link" data-color="accent">
+            <span>See all</span>
+          </span>
+          <span className="kit-touch" aria-hidden />
+        </div>
       </div>
-      <div className="kit-item-group">
-        <div className="kit-item">
-          <div className="kit-item-media" data-variant="image">
-            <img className="kit-picture" src="/covers/tom-sawyer.jpg" alt="" />
-          </div>
-          <div className="kit-item-content">
-            <span className="kit-type-body-strong">Tom Sawyer</span>
-            <span className="kit-type-secondary" data-text-color="secondary">
-              Mark Twain, 1876
+      <div className="kit-button-course-reviews">
+        <div
+          className="kit-surface kit-stack kit-button-course-review"
+          data-gap="md"
+        >
+          <div className="kit-row" data-gap="md">
+            <span className="kit-avatar">
+              <img className="kit-picture" src="/avatars/sam.svg" alt="" />
             </span>
+            <div className="kit-stack" data-gap="xxs">
+              <span className="kit-type-body-strong">Sam Reed</span>
+              <span className="kit-type-caption" data-text-color="secondary">
+                2 days ago
+              </span>
+            </div>
           </div>
+          <span className="kit-type-secondary">
+            I painted my first landscape after three lessons.
+          </span>
+        </div>
+        <div
+          className="kit-surface kit-stack kit-button-course-review"
+          data-gap="md"
+        >
+          <div className="kit-row" data-gap="md">
+            <span className="kit-avatar">
+              <img className="kit-picture" src="/avatars/maya.svg" alt="" />
+            </span>
+            <div className="kit-stack" data-gap="xxs">
+              <span className="kit-type-body-strong">Maya Lopez</span>
+              <span className="kit-type-caption" data-text-color="secondary">
+                Last week
+              </span>
+            </div>
+          </div>
+          <span className="kit-type-secondary">
+            Clear steps, and a pace that is easy to follow.
+          </span>
         </div>
       </div>
     </div>
@@ -503,17 +575,22 @@ function ReminderCard({
 </PhonePreview>
 
 ```tsx
-<View layout={{ gap: spacing.xxs }}>
-  <Title size="large">Huckleberry Finn</Title>
-  <Button
-    variant="link"
-    color="accent"
-    onPress={showAuthor}
-    layout={{ alignSelf: 'flex-start' }}
-  >
-    <ButtonText>Mark Twain</ButtonText>
-    <ButtonIcon source={icons.chevronForward} />
-  </Button>
+<View
+  layout={{ flexDirection: 'row', alignItems: 'center', gap: spacing.lg }}
+>
+  <Avatar source={teacher.picture} size="large" />
+  <View layout={{ flex: 1, gap: spacing.xxs }}>
+    <Title size="medium">Watercolor basics</Title>
+    <Button
+      variant="link"
+      color="accent"
+      onPress={showTeacher}
+      layout={{ alignSelf: 'flex-start' }}
+    >
+      <ButtonText>Nora Klein</ButtonText>
+      <ButtonIcon source={icons.chevronForward} />
+    </Button>
+  </View>
 </View>
 
 <View
@@ -523,8 +600,8 @@ function ReminderCard({
     justifyContent: 'space-between',
   }}
 >
-  <Title>More by Mark Twain</Title>
-  <Button variant="link" color="accent" onPress={showAll}>
+  <Title>Reviews</Title>
+  <Button variant="link" color="accent" onPress={showReviews}>
     <ButtonText>See all</ButtonText>
   </Button>
 </View>
@@ -628,41 +705,93 @@ function DetailRow({ label, value }: { label: string; value: string }) {
         </svg>
       </span>
     </span>
+    <span className="kit-app-bar-title kit-type-body-strong" data-centered>
+      Send money
+    </span>
+    <span className="kit-icon-button" />
   </div>
   <div className="kit-body" data-gap="xl">
-    <div className="kit-stack" data-gap="lg">
-      <div className="kit-stack" data-gap="xs">
-        <span className="kit-type-large-title">Moby-Dick</span>
-        <span className="kit-type-secondary" data-text-color="secondary">
-          Herman Melville, 1851
+    <div className="kit-surface kit-stack" data-padding="lg" data-gap="md">
+      <div className="kit-row" data-gap="md">
+        <span className="kit-avatar">
+          <img className="kit-picture" src="/avatars/nora.svg" alt="" />
         </span>
+        <div className="kit-stack" data-gap="xxs">
+          <span className="kit-type-body-strong">Nora Lindqvist</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Pizza on Friday
+          </span>
+        </div>
       </div>
-      <span className="kit-button" data-disabled>
-        <span className="kit-spinner" />
-        <span>Adding</span>
-      </span>
+      <div className="kit-separator" />
+      <div className="kit-row" data-justify="between">
+        <span data-text-color="secondary">From</span>
+        <span>Checking account</span>
+      </div>
+      <div className="kit-row" data-justify="between">
+        <span data-text-color="secondary">Arrives</span>
+        <span>In a few seconds</span>
+      </div>
+      <div className="kit-row" data-justify="between">
+        <span data-text-color="secondary">Total</span>
+        <span className="kit-type-body-strong">$24.00</span>
+      </div>
     </div>
-    <div className="kit-stack" data-gap="xs">
-      <span className="kit-type-heading">About</span>
-      <span>
-        Ishmael signs on to the whaler Pequod. Its captain, Ahab, hunts the
-        white whale that took his leg, and will risk the whole crew to find it.
+    <div className="kit-touch-area kit-button-send-demo">
+      <span className="kit-button" data-size="large" data-demo-state="idle">
+        <span>Send $24.00</span>
       </span>
+      <span
+        className="kit-button"
+        data-size="large"
+        data-demo-state="sending"
+        data-disabled
+      >
+        <span className="kit-spinner" />
+        <span>Sending</span>
+      </span>
+      <span className="kit-button" data-size="large" data-demo-state="sent">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+          </svg>
+        </span>
+        <span>Sent</span>
+      </span>
+      <span className="kit-touch" aria-hidden />
     </div>
   </div>
 </PhonePreview>
 
 ```tsx
-function AddButton({ onAdd }: { onAdd: () => Promise<void> }) {
-  const [adding, setAdding] = useState(false);
-  const add = () => {
-    setAdding(true);
-    onAdd().finally(() => setAdding(false));
+interface SendButtonProps {
+  amount: string;
+  onSend: () => Promise<void>;
+  onDone: () => void;
+}
+
+function SendButton({ amount, onSend, onDone }: SendButtonProps) {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
+  const send = () => {
+    setStatus('sending');
+    onSend().then(
+      () => setStatus('sent'),
+      () => setStatus('idle'),
+    );
   };
+  if (status === 'sent') {
+    return (
+      <Button size="large" onPress={onDone}>
+        <ButtonIcon source={icons.check} />
+        <ButtonText>Sent</ButtonText>
+      </Button>
+    );
+  }
+  const sending = status === 'sending';
   return (
-    <Button onPress={add} disabled={adding}>
-      {adding ? <ButtonSpinner /> : <ButtonIcon source={icons.add} />}
-      <ButtonText>{adding ? 'Adding' : 'Add'}</ButtonText>
+    <Button size="large" onPress={send} disabled={sending}>
+      {sending && <ButtonSpinner />}
+      <ButtonText>{sending ? 'Sending' : `Send ${amount}`}</ButtonText>
     </Button>
   );
 }
@@ -780,63 +909,91 @@ function AddButton({ onAdd }: { onAdd: () => Promise<void> }) {
 `layout` is merged into the button layout. With `layout={{ flex: 1 }}`, a button takes the free width of its row, and two buttons share it in equal parts.
 
 <PhonePreview view="bottom">
-  <div className="kit-body" data-gap="xl">
-    <div className="kit-row">
-      <span className="kit-chip">Classic</span>
-      <span className="kit-chip">Adventure</span>
-      <span className="kit-chip">Sea</span>
+  <div className="kit-body kit-button-run" data-gap="xl">
+    <div className="kit-stack" data-gap="xs">
+      <div className="kit-row" data-justify="between">
+        <span className="kit-type-body-strong">Morning run</span>
+        <span className="kit-type-secondary kit-button-run-swap">
+          <span data-text-color="accent" data-demo-state="running">
+            Running
+          </span>
+          <span data-text-color="secondary" data-demo-state="paused">
+            Paused
+          </span>
+        </span>
+      </div>
+      <span className="kit-type-large-title">5.24 km</span>
     </div>
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-heading">Details</span>
-      <div className="kit-item-group">
-        <div className="kit-item">
-          <div className="kit-item-content">
-            <span data-text-color="secondary">Author</span>
-          </div>
-          <div className="kit-item-actions">
-            <span>Herman Melville</span>
-          </div>
-        </div>
-        <div className="kit-item">
-          <div className="kit-item-content">
-            <span data-text-color="secondary">Pages</span>
-          </div>
-          <div className="kit-item-actions">
-            <span>635</span>
-          </div>
-        </div>
-        <div className="kit-item">
-          <div className="kit-item-content">
-            <span data-text-color="secondary">Published</span>
-          </div>
-          <div className="kit-item-actions">
-            <span>1851</span>
-          </div>
-        </div>
-        <div className="kit-item">
-          <div className="kit-item-content">
-            <span data-text-color="secondary">Language</span>
-          </div>
-          <div className="kit-item-actions">
-            <span>English</span>
-          </div>
-        </div>
+    <div className="kit-button-run-chart" aria-hidden>
+      <span style={{ height: '52%' }} />
+      <span style={{ height: '58%' }} />
+      <span style={{ height: '55%' }} />
+      <span style={{ height: '66%' }} />
+      <span style={{ height: '72%' }} />
+      <span style={{ height: '64%' }} />
+      <span style={{ height: '78%' }} />
+      <span style={{ height: '84%' }} />
+      <span style={{ height: '76%' }} />
+      <span style={{ height: '88%' }} />
+      <span style={{ height: '96%' }} />
+      <span style={{ height: '82%' }} />
+      <span style={{ height: '90%' }} />
+      <span style={{ height: '74%' }} />
+      <span style={{ height: '68%' }} />
+      <span style={{ height: '80%' }} />
+    </div>
+    <div className="kit-row" data-justify="between">
+      <div className="kit-stack" data-gap="xxs">
+        <span className="kit-type-heading">5:12 /km</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Pace
+        </span>
+      </div>
+      <div className="kit-stack" data-gap="xxs">
+        <span className="kit-type-heading">148 bpm</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Heart rate
+        </span>
+      </div>
+      <div className="kit-stack" data-gap="xxs">
+        <span className="kit-type-heading">64 m</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Climb
+        </span>
       </div>
     </div>
   </div>
   <div className="kit-body" data-safe-area="bottom">
-    <div className="kit-row">
-      <span
-        className="kit-button"
-        data-variant="outline"
-        data-size="large"
-        data-flex
-      >
-        <span>Sample</span>
-      </span>
-      <span className="kit-button" data-size="large" data-flex>
-        <span>Borrow</span>
-      </span>
+    <div className="kit-touch-area kit-button-run-swap">
+      <div className="kit-row" data-demo-state="running">
+        <span
+          className="kit-button"
+          data-size="large"
+          data-flex
+          data-demo-press="1"
+        >
+          <span>Pause</span>
+        </span>
+      </div>
+      <div className="kit-row" data-demo-state="paused">
+        <span
+          className="kit-button"
+          data-variant="outline"
+          data-size="large"
+          data-flex
+        >
+          <span>Finish</span>
+        </span>
+        <span
+          className="kit-button"
+          data-size="large"
+          data-flex
+          data-demo-press="2"
+        >
+          <span>Resume</span>
+        </span>
+      </div>
+      <span className="kit-touch" aria-hidden />
     </div>
   </div>
 </PhonePreview>
@@ -850,17 +1007,25 @@ function AddButton({ onAdd }: { onAdd: () => Promise<void> }) {
     paddingBottom: insets.bottom,
   }}
 >
-  <Button
-    variant="outline"
-    size="large"
-    onPress={readSample}
-    layout={{ flex: 1 }}
-  >
-    <ButtonText>Sample</ButtonText>
-  </Button>
-  <Button size="large" onPress={borrow} layout={{ flex: 1 }}>
-    <ButtonText>Borrow</ButtonText>
-  </Button>
+  {paused ? (
+    <>
+      <Button
+        variant="outline"
+        size="large"
+        onPress={finish}
+        layout={{ flex: 1 }}
+      >
+        <ButtonText>Finish</ButtonText>
+      </Button>
+      <Button size="large" onPress={resume} layout={{ flex: 1 }}>
+        <ButtonText>Resume</ButtonText>
+      </Button>
+    </>
+  ) : (
+    <Button size="large" onPress={pause} layout={{ flex: 1 }}>
+      <ButtonText>Pause</ButtonText>
+    </Button>
+  )}
 </View>
 ```
 
