@@ -5411,15 +5411,6 @@
  */
 
 /*
- * What goes up to the top of the screen cuts its own corners, with the radius of `kit-screen`: a
- * browser can lose the rounded clip of the screen on a layer that moves.
- */
-.kit-item-coffee,
-.kit-item-wall {
-  clip-path: inset(0 round 55px 55px 0 0);
-}
-
-/*
  * "Settings row with an icon": the settings of a coffee machine. The indicator presses Strength,
  * its screen is pushed with the keyframes of "Field that opens a screen" (Input), and it presses
  * Strong: the check mark moves, the coffee gets darker, the screen goes back and the description
@@ -5433,7 +5424,11 @@
   overflow: hidden;
   height: 88px;
   margin: var(--kit-spacing-sm) var(--kit-spacing-screen) var(--kit-spacing-xs);
-  border-radius: var(--kit-radius-md);
+  /*
+   * Not `border-radius`: with the opacity of the pictures that changes, a browser then draws the
+   * top corners of the phone cut.
+   */
+  clip-path: inset(0 round var(--kit-radius-md));
 }
 .kit-input-screen[data-screen='search'] > .kit-item-cup {
   height: 146px;
