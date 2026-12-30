@@ -67,47 +67,66 @@ In a row, give `onPress` to the `Item` and leave `onChange` out: the row takes t
 
 Each setting is a row of an `ItemGroup`, with its Switch on the right. The whole row is the target of the press, not only the Switch.
 
-<PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Settings</span>
-  </div>
-  <div className="kit-body">
-    <div className="kit-item-group">
-      <div className="kit-item" data-pressable>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">New chapter alerts</span>
+<PhonePreview view="bottom">
+  <div className="kit-switch-room">
+    <div className="kit-switch-room-picture">
+      <img className="kit-picture" src="/rooms/living-room.svg" alt="" />
+      <img className="kit-picture" src="/rooms/string-lights.svg" alt="" />
+      <img
+        className="kit-picture"
+        src="/rooms/floor-lamp.svg"
+        alt=""
+        data-demo-light="lamp"
+      />
+      <img
+        className="kit-picture"
+        src="/rooms/fireplace.svg"
+        alt=""
+        data-demo-light="fire"
+      />
+      <span className="kit-type-title">Living room</span>
+    </div>
+    <div className="kit-body" data-safe-area="bottom">
+      <div className="kit-touch-area">
+        <div className="kit-item-group">
+          <div className="kit-item" data-pressable data-demo-light="lamp">
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">Floor lamp</span>
+            </div>
+            <div className="kit-item-actions">
+              <span className="kit-switch">
+                <span className="kit-switch-track">
+                  <span className="kit-switch-thumb" />
+                </span>
+              </span>
+            </div>
+          </div>
+          <div className="kit-item" data-pressable data-demo-light="fire">
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">Fireplace</span>
+            </div>
+            <div className="kit-item-actions">
+              <span className="kit-switch">
+                <span className="kit-switch-track">
+                  <span className="kit-switch-thumb" />
+                </span>
+              </span>
+            </div>
+          </div>
+          <div className="kit-item" data-pressable>
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">String lights</span>
+            </div>
+            <div className="kit-item-actions">
+              <span className="kit-switch" data-on>
+                <span className="kit-switch-track">
+                  <span className="kit-switch-thumb" />
+                </span>
+              </span>
+            </div>
+          </div>
         </div>
-        <div className="kit-item-actions">
-          <span className="kit-switch" data-on>
-            <span className="kit-switch-track">
-              <span className="kit-switch-thumb" />
-            </span>
-          </span>
-        </div>
-      </div>
-      <div className="kit-item" data-pressable>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Download on Wi-Fi only</span>
-        </div>
-        <div className="kit-item-actions">
-          <span className="kit-switch" data-on>
-            <span className="kit-switch-track">
-              <span className="kit-switch-thumb" />
-            </span>
-          </span>
-        </div>
-      </div>
-      <div className="kit-item" data-pressable>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Autoplay next chapter</span>
-        </div>
-        <div className="kit-item-actions">
-          <span className="kit-switch">
-            <span className="kit-switch-track">
-              <span className="kit-switch-thumb" />
-            </span>
-          </span>
-        </div>
+        <span className="kit-touch" aria-hidden="true" />
       </div>
     </div>
   </div>
@@ -128,17 +147,9 @@ function SettingRow({ title, value, onChange }: SettingRowProps) {
 }
 
 <ItemGroup>
-  <SettingRow title="New chapter alerts" value={alerts} onChange={setAlerts} />
-  <SettingRow
-    title="Download on Wi-Fi only"
-    value={wifiOnly}
-    onChange={setWifiOnly}
-  />
-  <SettingRow
-    title="Autoplay next chapter"
-    value={autoplay}
-    onChange={setAutoplay}
-  />
+  <SettingRow title="Floor lamp" value={lamp} onChange={setLamp} />
+  <SettingRow title="Fireplace" value={fireplace} onChange={setFireplace} />
+  <SettingRow title="String lights" value={lights} onChange={setLights} />
 </ItemGroup>;
 ```
 
@@ -150,35 +161,57 @@ A setting that has no effect while another one is off stays visible, but disable
   <div className="kit-app-bar">
     <span className="kit-app-bar-title kit-type-title">Reminders</span>
   </div>
-  <div className="kit-body">
-    <div className="kit-item-group">
-      <div className="kit-item" data-pressable>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Daily reminder</span>
+  <div className="kit-body kit-switch-reminder">
+    <div className="kit-switch-reminder-lock">
+      <img className="kit-picture" src="/mornings/sunrise.svg" alt="" />
+      <span className="kit-type-large-title">7:30</span>
+      <div className="kit-switch-reminder-notification">
+        <span className="kit-switch-reminder-bell">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+            </svg>
+          </span>
+        </span>
+        <div className="kit-stack" data-gap="xxs">
+          <span className="kit-type-body-strong">Time to breathe</span>
           <span className="kit-type-secondary" data-text-color="secondary">
-            A nudge to read every evening
-          </span>
-        </div>
-        <div className="kit-item-actions">
-          <span className="kit-switch">
-            <span className="kit-switch-track">
-              <span className="kit-switch-thumb" />
-            </span>
+            Five quiet minutes for you
           </span>
         </div>
       </div>
-      <div className="kit-item">
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Reminder sound</span>
-        </div>
-        <div className="kit-item-actions">
-          <span className="kit-switch" data-on data-disabled>
-            <span className="kit-switch-track">
-              <span className="kit-switch-thumb" />
+    </div>
+    <div className="kit-touch-area">
+      <div className="kit-item-group">
+        <div className="kit-item" data-pressable>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Daily reminder</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Every morning at 7:30
             </span>
-          </span>
+          </div>
+          <div className="kit-item-actions">
+            <span className="kit-switch">
+              <span className="kit-switch-track">
+                <span className="kit-switch-thumb" />
+              </span>
+            </span>
+          </div>
+        </div>
+        <div className="kit-item">
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Reminder sound</span>
+          </div>
+          <div className="kit-item-actions">
+            <span className="kit-switch" data-on data-disabled>
+              <span className="kit-switch-track">
+                <span className="kit-switch-thumb" />
+              </span>
+            </span>
+          </div>
         </div>
       </div>
+      <span className="kit-touch" aria-hidden="true" />
     </div>
   </div>
 </PhonePreview>
@@ -188,7 +221,7 @@ A setting that has no effect while another one is off stays visible, but disable
   <Item onPress={() => setReminder(!reminder)}>
     <ItemContent>
       <ItemTitle>Daily reminder</ItemTitle>
-      <ItemDescription>A nudge to read every evening</ItemDescription>
+      <ItemDescription>Every morning at 7:30</ItemDescription>
     </ItemContent>
     <ItemActions>
       <Switch value={reminder} />
