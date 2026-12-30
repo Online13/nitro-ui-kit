@@ -2066,6 +2066,21 @@
   }
 }
 
+/*
+ * The "Button with an icon" screen: the page of an album, with a cover of `public/albums` next to
+ * its title, `layout={{ width: 120, height: 120 }}`. The numbers of the songs share one width.
+ */
+.kit-button-album-cover {
+  flex: none;
+  width: 120px;
+  height: 120px;
+  border-radius: var(--kit-radius-md);
+}
+
+.kit-button-album-number {
+  width: var(--kit-spacing-lg);
+}
+
 /* ---------- Item ---------- */
 
 /*
