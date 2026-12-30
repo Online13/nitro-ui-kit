@@ -1429,12 +1429,6 @@
   height: calc(var(--kit-size-icon) * 2);
 }
 
-/* An empty state of the Icon page: the icon, the text and the button centered in a column. */
-.kit-icon-empty {
-  padding-top: var(--kit-spacing-xxl);
-  text-align: center;
-}
-
 .kit-icon[data-color='onMuted'] {
   color: var(--kit-color-on-muted);
 }
@@ -1446,6 +1440,769 @@
 }
 .kit-icon[data-color='onPrimary'] {
   color: var(--kit-color-on-primary);
+}
+
+/*
+ * Top preview of the Icon page: `color` and `size` go through the icons in a wave, from the top
+ * start corner. Each one turns `accent` and grows from `sizes.icon` (24) to 32, then goes back,
+ * 0.12 seconds after the one before it. The loop is 4 seconds.
+ */
+.kit-icon-demo .kit-icon {
+  --kit-icon-demo-rest: var(--kit-color-text);
+  animation: kit-icon-demo-wave 4s infinite;
+  animation-delay: calc(
+    (var(--kit-icon-demo-column, 0) + var(--kit-icon-demo-row, 0)) * 0.12s
+  );
+}
+.kit-icon-demo .kit-icon[data-color='accent'] {
+  --kit-icon-demo-rest: var(--kit-color-accent);
+}
+.kit-icon-demo .kit-icon[data-color='onMuted'] {
+  --kit-icon-demo-rest: var(--kit-color-on-muted);
+}
+.kit-icon-demo .kit-icon[data-color='destructive'] {
+  --kit-icon-demo-rest: var(--kit-color-destructive);
+}
+.kit-icon-demo .kit-icon:nth-child(2) {
+  --kit-icon-demo-column: 1;
+}
+.kit-icon-demo .kit-icon:nth-child(3) {
+  --kit-icon-demo-column: 2;
+}
+.kit-icon-demo .kit-icon:nth-child(4) {
+  --kit-icon-demo-column: 3;
+}
+.kit-icon-demo .kit-icon:nth-child(5) {
+  --kit-icon-demo-column: 4;
+}
+.kit-icon-demo > .kit-row:nth-child(2) {
+  --kit-icon-demo-row: 1;
+}
+.kit-icon-demo > .kit-row:nth-child(3) {
+  --kit-icon-demo-row: 2;
+}
+
+/* `color` stays the tint at rest, on each side of the wave. */
+@keyframes kit-icon-demo-wave {
+  0%,
+  15% {
+    color: var(--kit-icon-demo-rest);
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  22%,
+  26% {
+    color: var(--kit-color-accent);
+    scale: calc(4 / 3);
+    animation-timing-function: ease-in-out;
+  }
+  36%,
+  100% {
+    color: var(--kit-icon-demo-rest);
+    scale: 1;
+  }
+}
+
+/*
+ * "Icon from an image": the gear of a camping trip, three icons of the app at 48 points, under a
+ * picture of the camp. An icon is `onMuted`, then `accent` once its gear is packed. The loop is
+ * 5.6 seconds: the indicator packs the lantern (0.9), then the boots (2.1), beside their icon.
+ * Each color changes at the end of the press (0.35 later), with the count. The two go back to the
+ * start at 5.2.
+ */
+.kit-icon-camp {
+  overflow: hidden;
+}
+/* The site rounds the images of a page: this one runs past the edges of the view. */
+.kit-icon-camp > .kit-picture {
+  border-radius: 0;
+  object-position: bottom;
+}
+.kit-icon-camp-sheet {
+  position: relative;
+  margin-top: calc(var(--kit-radius-lg) * -1);
+  padding-top: var(--kit-spacing-xl);
+  border-radius: var(--kit-radius-lg) var(--kit-radius-lg) 0 0;
+  background: var(--kit-color-background);
+}
+.kit-icon-gear {
+  --kit-icon-gear-loop: 5.6s;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--kit-spacing-md);
+}
+.kit-icon-gear-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--kit-spacing-sm);
+  padding: var(--kit-spacing-lg) 0;
+  border-radius: var(--kit-radius-md);
+  background: var(--kit-color-surface);
+}
+.kit-icon-gear-item > .kit-icon {
+  color: var(--kit-color-on-muted);
+}
+.kit-icon-gear-item[data-packed] > .kit-icon {
+  color: var(--kit-color-accent);
+}
+.kit-icon-gear-item[data-demo-press='1'] {
+  animation: kit-icon-gear-press-1 var(--kit-icon-gear-loop) infinite;
+}
+.kit-icon-gear-item[data-demo-press='2'] {
+  animation: kit-icon-gear-press-2 var(--kit-icon-gear-loop) infinite;
+}
+.kit-icon-gear-item[data-demo-press='1'] > .kit-icon {
+  animation: kit-icon-gear-tint-1 var(--kit-icon-gear-loop) step-end infinite;
+}
+.kit-icon-gear-item[data-demo-press='2'] > .kit-icon {
+  animation: kit-icon-gear-tint-2 var(--kit-icon-gear-loop) step-end infinite;
+}
+.kit-icon-gear-count {
+  display: grid;
+}
+.kit-icon-gear-count > span {
+  grid-area: 1 / 1;
+}
+.kit-icon-gear-count > :not([data-demo-count='1']) {
+  visibility: hidden;
+}
+.kit-icon-gear-count > [data-demo-count='1'] {
+  animation: kit-icon-gear-count-1 5.6s step-end infinite;
+}
+.kit-icon-gear-count > [data-demo-count='2'] {
+  animation: kit-icon-gear-count-2 5.6s step-end infinite;
+}
+.kit-icon-gear-count > [data-demo-count='3'] {
+  animation: kit-icon-gear-count-3 5.6s step-end infinite;
+}
+.kit-icon-gear > .kit-touch {
+  animation: kit-icon-gear-touch var(--kit-icon-gear-loop) infinite;
+}
+
+@keyframes kit-icon-gear-press-1 {
+  0%,
+  16.071% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  18.75%,
+  19.643% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  22.321%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-icon-gear-press-2 {
+  0%,
+  37.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  40.179%,
+  41.071% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  43.75%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-icon-gear-tint-1 {
+  0% {
+    color: var(--kit-color-on-muted);
+  }
+  22.321% {
+    color: var(--kit-color-accent);
+  }
+  92.857%,
+  100% {
+    color: var(--kit-color-on-muted);
+  }
+}
+
+@keyframes kit-icon-gear-tint-2 {
+  0% {
+    color: var(--kit-color-on-muted);
+  }
+  43.75% {
+    color: var(--kit-color-accent);
+  }
+  92.857%,
+  100% {
+    color: var(--kit-color-on-muted);
+  }
+}
+
+@keyframes kit-icon-gear-count-1 {
+  0% {
+    visibility: visible;
+  }
+  22.321% {
+    visibility: hidden;
+  }
+  92.857%,
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-icon-gear-count-2 {
+  0% {
+    visibility: hidden;
+  }
+  22.321% {
+    visibility: visible;
+  }
+  43.75%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-icon-gear-count-3 {
+  0% {
+    visibility: hidden;
+  }
+  43.75% {
+    visibility: visible;
+  }
+  92.857%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-icon-gear-touch {
+  0%,
+  3.571% {
+    left: calc(50% + 41px);
+    top: calc(100% + 8px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  7.143% {
+    left: calc(50% + 41px);
+    top: calc(100% + 8px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  16.071% {
+    left: calc(50% + 41px);
+    top: 40px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  17.857%,
+  19.643% {
+    left: calc(50% + 41px);
+    top: 40px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  21.429%,
+  23.214% {
+    left: calc(50% + 41px);
+    top: 40px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  37.5% {
+    left: calc(100% - 15px);
+    top: 40px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  39.286%,
+  41.071% {
+    left: calc(100% - 15px);
+    top: 40px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  42.857%,
+  44.643% {
+    left: calc(100% - 15px);
+    top: 40px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  49.107%,
+  100% {
+    left: calc(100% - 15px);
+    top: 40px;
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
+ * "SF Symbol on iOS": the controls of a car, two items whose symbol changes with their state, and
+ * the car, whose headlights light up. The loop is 6 seconds: the indicator unlocks the doors
+ * (0.8) and turns the headlights on (1.9), then turns them off (3.5) and locks the doors
+ * (4.6), so it ends where it starts. As in `Item`, a pressed item has a `muted` background, and
+ * no scale. A state changes at the end of the press, 0.35 after it starts.
+ */
+.kit-icon-car-picture {
+  position: relative;
+  height: 118px;
+}
+.kit-icon-car-picture > .kit-picture {
+  border-radius: 0;
+  object-fit: contain;
+}
+.kit-icon-car-lights {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: kit-icon-car-lights 6s infinite;
+}
+.kit-icon-car {
+  --kit-icon-car-loop: 6s;
+}
+.kit-icon-car .kit-item-media,
+.kit-icon-car-value {
+  display: grid;
+}
+.kit-icon-car .kit-item-media {
+  place-content: center;
+}
+.kit-icon-car [data-demo-state] {
+  grid-area: 1 / 1;
+}
+.kit-icon-car [data-demo-state='after'] {
+  visibility: hidden;
+}
+.kit-icon-car [data-demo-press='1'] {
+  animation: kit-icon-car-press-1 var(--kit-icon-car-loop) step-end infinite;
+}
+.kit-icon-car [data-demo-press='1'] [data-demo-state='before'] {
+  animation: kit-icon-car-before-1 var(--kit-icon-car-loop) step-end infinite;
+}
+.kit-icon-car [data-demo-press='1'] [data-demo-state='after'] {
+  animation: kit-icon-car-after-1 var(--kit-icon-car-loop) step-end infinite;
+}
+.kit-icon-car [data-demo-press='2'] {
+  animation: kit-icon-car-press-2 var(--kit-icon-car-loop) step-end infinite;
+}
+.kit-icon-car [data-demo-press='2'] [data-demo-state='before'] {
+  animation: kit-icon-car-before-2 var(--kit-icon-car-loop) step-end infinite;
+}
+.kit-icon-car [data-demo-press='2'] [data-demo-state='after'] {
+  animation: kit-icon-car-after-2 var(--kit-icon-car-loop) step-end infinite;
+}
+.kit-icon-car > .kit-touch {
+  animation: kit-icon-car-touch var(--kit-icon-car-loop) infinite;
+}
+
+@keyframes kit-icon-car-press-1 {
+  0% {
+    background: transparent;
+  }
+  13.333% {
+    background: var(--kit-color-muted);
+  }
+  19.167% {
+    background: transparent;
+  }
+  76.667% {
+    background: var(--kit-color-muted);
+  }
+  82.5%,
+  100% {
+    background: transparent;
+  }
+}
+
+@keyframes kit-icon-car-before-1 {
+  0% {
+    visibility: visible;
+  }
+  19.167% {
+    visibility: hidden;
+  }
+  82.5%,
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-icon-car-after-1 {
+  0% {
+    visibility: hidden;
+  }
+  19.167% {
+    visibility: visible;
+  }
+  82.5%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-icon-car-press-2 {
+  0% {
+    background: transparent;
+  }
+  31.667% {
+    background: var(--kit-color-muted);
+  }
+  37.5% {
+    background: transparent;
+  }
+  58.333% {
+    background: var(--kit-color-muted);
+  }
+  64.167%,
+  100% {
+    background: transparent;
+  }
+}
+
+@keyframes kit-icon-car-before-2 {
+  0% {
+    visibility: visible;
+  }
+  37.5% {
+    visibility: hidden;
+  }
+  64.167%,
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-icon-car-after-2 {
+  0% {
+    visibility: hidden;
+  }
+  37.5% {
+    visibility: visible;
+  }
+  64.167%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-icon-car-lights {
+  0%,
+  37.5% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  40%,
+  64.167% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  66.667%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-icon-car-touch {
+  0%,
+  3.333% {
+    left: 78%;
+    top: 50%;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  6.667% {
+    left: 78%;
+    top: 50%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  13.333% {
+    left: 78%;
+    top: 25%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  15%,
+  16.667% {
+    left: 78%;
+    top: 25%;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  18.333%,
+  20% {
+    left: 78%;
+    top: 25%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  31.667% {
+    left: 78%;
+    top: 75%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  33.333%,
+  35% {
+    left: 78%;
+    top: 75%;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  36.667%,
+  38.333% {
+    left: 78%;
+    top: 75%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  58.333% {
+    left: 78%;
+    top: 75%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  60%,
+  61.667% {
+    left: 78%;
+    top: 75%;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  63.333%,
+  65% {
+    left: 78%;
+    top: 75%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  76.667% {
+    left: 78%;
+    top: 25%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  78.333%,
+  80% {
+    left: 78%;
+    top: 25%;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  81.667%,
+  83.333% {
+    left: 78%;
+    top: 25%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  87.5%,
+  100% {
+    left: 78%;
+    top: 25%;
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
+ * "Tinted icon next to a text": the facts of a night of northern lights, each with an icon in the
+ * color of its text. The loop is 4.8 seconds: the indicator sets a reminder (0.8), which turns
+ * the bell and its text `accent` together at the end of the press, then removes it (3). It
+ * stays after the longest text, on the empty end of the line.
+ */
+.kit-icon-aurora-picture {
+  overflow: hidden;
+  height: 176px;
+  border-radius: var(--kit-radius-lg);
+}
+.kit-icon-aurora {
+  --kit-icon-aurora-loop: 4.8s;
+}
+.kit-icon-aurora-reminder {
+  display: grid;
+  animation: kit-icon-aurora-press var(--kit-icon-aurora-loop) infinite;
+}
+.kit-icon-aurora-reminder > [data-demo-state] {
+  grid-area: 1 / 1;
+}
+.kit-icon-aurora-reminder > [data-demo-state='before'] {
+  visibility: hidden;
+  animation: kit-icon-aurora-before var(--kit-icon-aurora-loop) step-end
+    infinite;
+}
+.kit-icon-aurora-reminder > [data-demo-state='after'] {
+  animation: kit-icon-aurora-after var(--kit-icon-aurora-loop) step-end infinite;
+}
+.kit-icon-aurora > .kit-touch {
+  animation: kit-icon-aurora-touch var(--kit-icon-aurora-loop) infinite;
+}
+
+@keyframes kit-icon-aurora-press {
+  0%,
+  16.667% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  19.792%,
+  20.833% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  23.958%,
+  62.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  65.625%,
+  66.667% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  69.792%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-icon-aurora-before {
+  0% {
+    visibility: visible;
+  }
+  23.958% {
+    visibility: hidden;
+  }
+  69.792%,
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-icon-aurora-after {
+  0% {
+    visibility: hidden;
+  }
+  23.958% {
+    visibility: visible;
+  }
+  69.792%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-icon-aurora-touch {
+  0%,
+  4.167% {
+    left: 274px;
+    top: calc(100% + 14px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  8.333% {
+    left: 274px;
+    top: calc(100% + 14px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  16.667% {
+    left: 250px;
+    top: calc(100% - 10px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  18.75%,
+  20.833% {
+    left: 250px;
+    top: calc(100% - 10px);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  22.917%,
+  25% {
+    left: 250px;
+    top: calc(100% - 10px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  62.5% {
+    left: 250px;
+    top: calc(100% - 10px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  64.583%,
+  66.667% {
+    left: 250px;
+    top: calc(100% - 10px);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  68.75%,
+  70.833% {
+    left: 250px;
+    top: calc(100% - 10px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  76.042%,
+  100% {
+    left: 250px;
+    top: calc(100% - 10px);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/* Reduced motion: one icon packed, the car locked with its lights off, the reminder set. */
+@media (prefers-reduced-motion: reduce) {
+  .kit-icon-demo .kit-icon,
+  .kit-icon-gear-item[data-demo-press],
+  .kit-icon-gear-item[data-demo-press] > .kit-icon,
+  .kit-icon-gear-count > span,
+  .kit-icon-car-lights,
+  .kit-icon-car [data-demo-press],
+  .kit-icon-car [data-demo-press] [data-demo-state],
+  .kit-icon-aurora-reminder,
+  .kit-icon-aurora-reminder > [data-demo-state] {
+    animation: none;
+  }
 }
 
 /* ---------- IconButton ---------- */
