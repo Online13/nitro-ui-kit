@@ -1775,6 +1775,78 @@
 }
 
 /*
+ * The "Primary and secondary action" screen: an invitation to a hike, one card with a map, the
+ * host and the two buttons. The map has no color but those of the theme, in soft contrast, so
+ * that the `filled` button stays the strongest element of the screen.
+ */
+.kit-button-invite-bar {
+  gap: 0;
+}
+
+/* `layout={{ gap: spacing.lg, padding: spacing.lg }}`, `radius.lg`. */
+.kit-button-invite {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kit-spacing-lg);
+  margin: var(--kit-spacing-md) var(--kit-spacing-screen) 0;
+  padding: var(--kit-spacing-lg);
+  border-radius: var(--kit-radius-lg);
+}
+
+.kit-button-invite-map {
+  display: block;
+  width: 100%;
+  height: 144px;
+  border-radius: var(--kit-radius-sm);
+  background: var(--kit-color-muted);
+  fill: none;
+}
+
+.kit-button-invite-map > [data-map='contour'] {
+  stroke: var(--kit-color-border);
+  stroke-width: 1.5;
+}
+.kit-button-invite-map > [data-map='lake'] {
+  fill: var(--kit-color-border);
+}
+.kit-button-invite-map > [data-map='trail'] {
+  stroke: var(--kit-color-on-muted);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 7;
+}
+.kit-button-invite-map > [data-map='start'] {
+  fill: var(--kit-color-surface);
+  stroke: var(--kit-color-on-muted);
+  stroke-width: 3;
+}
+.kit-button-invite-map > [data-map='pin'] {
+  fill: var(--kit-color-on-muted);
+}
+.kit-button-invite-map > [data-map='pin-hole'] {
+  fill: var(--kit-color-surface);
+}
+
+/*
+ * A `kit-touch` presses the `filled` button, beside its label, on the loop of the "Tappable card"
+ * screen of the Pressable page.
+ */
+.kit-button-invite-demo > [data-demo-press='1'] {
+  animation: kit-pressable-book-press 4s infinite;
+}
+.kit-button-invite-demo > .kit-touch {
+  top: 50%;
+  left: 89%;
+  animation: kit-pressable-book-touch 4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-button-invite-demo > [data-demo-press='1'] {
+    animation: none;
+  }
+}
+
+/*
  * Top preview of the Button page: a `kit-touch` taps the `data-demo-press="1"` button, which
  * shows its loading state, then taps the `data-demo-press="2"` button. Two equal columns, the
  * first button across both: the button centers are at known points of the box, for the
