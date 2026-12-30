@@ -8951,6 +8951,680 @@
   }
 }
 
+/*
+ * The use cases of the Switch page. In each one, a `kit-touch` presses the rows, away from the
+ * Switch, which stays in full view: the row takes the press. A pressed row is `muted`, as `Item`,
+ * and its Switch changes `motion.press` (0.15) after the release, in the same time, as in the top
+ * preview. With reduced motion, each preview shows the first frame of its loop.
+ *
+ * "Settings list": the lights of a living room, with pictures of `public/lights`. The picture of
+ * the room has every light off, and each light is a picture over it. The string lights stay on.
+ * The loop lasts 7.2 seconds. In seconds: the indicator presses "Floor lamp" (0.9 to 1.14), on
+ * from 1.29, then "Fireplace" (1.95 to 2.19), on from 2.34. It goes aside, comes back, and turns
+ * off the fireplace (4.3, off from 4.69), then the lamp (5.35, off from 5.74).
+ */
+.kit-switch-room {
+  --kit-switch-room-loop: 7.2s;
+  /* A row is a Switch (`sizes.hitTarget`) and its padding high. These are the first two middles. */
+  --kit-switch-room-row: calc(
+    var(--kit-size-hit-target) +
+      (var(--kit-spacing-md) + var(--kit-spacing-xxs)) * 2 +
+      var(--kit-size-hairline)
+  );
+  --kit-switch-room-lamp: calc(var(--kit-switch-room-row) / 2);
+  --kit-switch-room-fire: calc(var(--kit-switch-room-row) * 1.5);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.kit-switch-room-picture {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.kit-switch-room-picture > .kit-picture {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border-radius: 0;
+}
+.kit-switch-room-picture > .kit-picture[data-demo-light] {
+  opacity: 0;
+}
+.kit-switch-room-picture > .kit-type-title {
+  position: absolute;
+  top: 42px;
+  left: var(--kit-spacing-screen);
+  color: var(--kit-palette-white);
+}
+
+.kit-switch-room [data-demo-light] {
+  --kit-switch-room-press: kit-switch-room-lamp-press;
+  --kit-switch-room-track: kit-switch-room-lamp-track;
+  --kit-switch-room-thumb: kit-switch-room-lamp-thumb;
+  --kit-switch-room-light: kit-switch-room-lamp-light;
+}
+.kit-switch-room [data-demo-light='fire'] {
+  --kit-switch-room-press: kit-switch-room-fire-press;
+  --kit-switch-room-track: kit-switch-room-fire-track;
+  --kit-switch-room-thumb: kit-switch-room-fire-thumb;
+  --kit-switch-room-light: kit-switch-room-fire-light;
+}
+.kit-switch-room .kit-item[data-demo-light] {
+  animation: var(--kit-switch-room-press) var(--kit-switch-room-loop) step-end
+    infinite;
+}
+.kit-switch-room [data-demo-light] .kit-switch-track {
+  animation: var(--kit-switch-room-track) var(--kit-switch-room-loop) infinite;
+}
+.kit-switch-room [data-demo-light] .kit-switch-thumb {
+  animation: var(--kit-switch-room-thumb) var(--kit-switch-room-loop) infinite;
+}
+.kit-switch-room-picture > [data-demo-light] {
+  animation: var(--kit-switch-room-light) var(--kit-switch-room-loop) infinite;
+}
+/* The fire flickers. */
+.kit-switch-room-picture > [data-demo-light='fire'] {
+  animation:
+    var(--kit-switch-room-light) var(--kit-switch-room-loop) infinite,
+    kit-switch-room-flicker 0.9s ease-in-out infinite;
+}
+.kit-switch-room .kit-touch {
+  animation: kit-switch-room-touch var(--kit-switch-room-loop) infinite;
+}
+
+@keyframes kit-switch-room-lamp-press {
+  0% {
+    background: transparent;
+  }
+  12.5% {
+    background: var(--kit-color-muted);
+  }
+  15.833% {
+    background: transparent;
+  }
+  74.306% {
+    background: var(--kit-color-muted);
+  }
+  77.639% {
+    background: transparent;
+  }
+}
+
+@keyframes kit-switch-room-lamp-track {
+  0%,
+  17.917% {
+    background: var(--kit-color-border);
+    animation-timing-function: ease-out;
+  }
+  20%,
+  79.722% {
+    background: var(--kit-color-primary);
+    animation-timing-function: ease-out;
+  }
+  81.806%,
+  100% {
+    background: var(--kit-color-border);
+  }
+}
+
+@keyframes kit-switch-room-lamp-thumb {
+  0%,
+  17.917% {
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  20%,
+  79.722% {
+    translate: var(--kit-switch-travel) 0;
+    animation-timing-function: ease-out;
+  }
+  81.806%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes kit-switch-room-lamp-light {
+  0%,
+  17.917% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  22.083%,
+  79.722% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  83.889%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-switch-room-fire-press {
+  0% {
+    background: transparent;
+  }
+  27.083% {
+    background: var(--kit-color-muted);
+  }
+  30.417% {
+    background: transparent;
+  }
+  59.722% {
+    background: var(--kit-color-muted);
+  }
+  63.056% {
+    background: transparent;
+  }
+}
+
+@keyframes kit-switch-room-fire-track {
+  0%,
+  32.5% {
+    background: var(--kit-color-border);
+    animation-timing-function: ease-out;
+  }
+  34.583%,
+  65.139% {
+    background: var(--kit-color-primary);
+    animation-timing-function: ease-out;
+  }
+  67.222%,
+  100% {
+    background: var(--kit-color-border);
+  }
+}
+
+@keyframes kit-switch-room-fire-thumb {
+  0%,
+  32.5% {
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  34.583%,
+  65.139% {
+    translate: var(--kit-switch-travel) 0;
+    animation-timing-function: ease-out;
+  }
+  67.222%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes kit-switch-room-fire-light {
+  0%,
+  32.5% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  36.667%,
+  65.139% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  69.306%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-switch-room-flicker {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  30% {
+    filter: brightness(1.12);
+  }
+  55% {
+    filter: brightness(0.98);
+  }
+  75% {
+    filter: brightness(1.08);
+  }
+}
+
+@keyframes kit-switch-room-touch {
+  0%,
+  2.083% {
+    left: 72%;
+    top: calc(var(--kit-switch-room-fire) + 44px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  4.861% {
+    left: 72%;
+    top: calc(var(--kit-switch-room-fire) + 44px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  10.417% {
+    left: 56%;
+    top: var(--kit-switch-room-lamp);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  12.5%,
+  15.833% {
+    left: 56%;
+    top: var(--kit-switch-room-lamp);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  17.917% {
+    left: 56%;
+    top: var(--kit-switch-room-lamp);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  25% {
+    left: 56%;
+    top: var(--kit-switch-room-fire);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  27.083%,
+  30.417% {
+    left: 56%;
+    top: var(--kit-switch-room-fire);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  32.5% {
+    left: 56%;
+    top: var(--kit-switch-room-fire);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  40.972%,
+  50.694% {
+    left: 72%;
+    top: calc(var(--kit-switch-room-fire) + 44px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  52.778% {
+    left: 72%;
+    top: calc(var(--kit-switch-room-fire) + 44px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  57.639% {
+    left: 56%;
+    top: var(--kit-switch-room-fire);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  59.722%,
+  63.056% {
+    left: 56%;
+    top: var(--kit-switch-room-fire);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  65.139% {
+    left: 56%;
+    top: var(--kit-switch-room-fire);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  72.222% {
+    left: 56%;
+    top: var(--kit-switch-room-lamp);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  74.306%,
+  77.639% {
+    left: 56%;
+    top: var(--kit-switch-room-lamp);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  79.722% {
+    left: 56%;
+    top: var(--kit-switch-room-lamp);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  87.5%,
+  100% {
+    left: 72%;
+    top: calc(var(--kit-switch-room-fire) + 44px);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
+ * "Setting that depends on another": a meditation app, with the lock screen of the phone at the
+ * time of the reminder, on a picture of `public/mornings`. The loop lasts 5.4 seconds. In seconds:
+ * the indicator presses "Daily reminder" (0.9 to 1.14). From 1.29, its Switch is on, the one of
+ * "Reminder sound" is no longer dimmed, and the notification comes, with a bell that rings (1.6 to
+ * 2.4). A second press (3.5 to 3.74) turns the reminder off, and all of it goes from 3.89.
+ */
+.kit-switch-reminder {
+  --kit-switch-reminder-loop: 5.4s;
+}
+
+.kit-switch-reminder-lock {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 141px;
+  overflow: hidden;
+  border-radius: var(--kit-radius-md);
+}
+.kit-switch-reminder-lock > .kit-picture {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+.kit-switch-reminder-lock > .kit-type-large-title {
+  position: relative;
+  margin-top: var(--kit-spacing-sm);
+  color: var(--kit-palette-white);
+}
+
+.kit-switch-reminder-notification {
+  position: absolute;
+  right: var(--kit-spacing-md);
+  bottom: var(--kit-spacing-md);
+  left: var(--kit-spacing-md);
+  display: flex;
+  align-items: center;
+  gap: var(--kit-spacing-md);
+  padding: var(--kit-spacing-sm) var(--kit-spacing-md);
+  border-radius: var(--kit-radius-md);
+  background: var(--kit-color-background);
+  opacity: 0;
+  animation: kit-switch-reminder-notification var(--kit-switch-reminder-loop)
+    infinite;
+}
+.kit-switch-reminder-bell {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--kit-size-hit-target) - var(--kit-spacing-xs));
+  height: calc(var(--kit-size-hit-target) - var(--kit-spacing-xs));
+  border-radius: var(--kit-radius-sm);
+  background: var(--kit-color-accent);
+}
+.kit-switch-reminder-bell > .kit-icon {
+  color: var(--kit-color-on-accent);
+  transform-origin: 50% 10%;
+  animation: kit-switch-reminder-ring var(--kit-switch-reminder-loop) infinite;
+}
+
+.kit-switch-reminder .kit-item[data-pressable] {
+  animation: kit-switch-reminder-press var(--kit-switch-reminder-loop) step-end
+    infinite;
+}
+.kit-switch-reminder [data-pressable] .kit-switch-track {
+  animation: kit-switch-reminder-track var(--kit-switch-reminder-loop) infinite;
+}
+.kit-switch-reminder [data-pressable] .kit-switch-thumb {
+  animation: kit-switch-reminder-thumb var(--kit-switch-reminder-loop) infinite;
+}
+/* The dimmed look is a style of the Switch: it changes at once. */
+.kit-switch-reminder .kit-switch[data-disabled] {
+  animation: kit-switch-reminder-enabled var(--kit-switch-reminder-loop)
+    step-end infinite;
+}
+.kit-switch-reminder .kit-touch {
+  animation: kit-switch-reminder-touch var(--kit-switch-reminder-loop) infinite;
+}
+
+@keyframes kit-switch-reminder-press {
+  0% {
+    background: transparent;
+  }
+  16.667% {
+    background: var(--kit-color-muted);
+  }
+  21.111% {
+    background: transparent;
+  }
+  64.815% {
+    background: var(--kit-color-muted);
+  }
+  69.259% {
+    background: transparent;
+  }
+}
+
+@keyframes kit-switch-reminder-track {
+  0%,
+  23.889% {
+    background: var(--kit-color-border);
+    animation-timing-function: ease-out;
+  }
+  26.667%,
+  72.037% {
+    background: var(--kit-color-primary);
+    animation-timing-function: ease-out;
+  }
+  74.815%,
+  100% {
+    background: var(--kit-color-border);
+  }
+}
+
+@keyframes kit-switch-reminder-thumb {
+  0%,
+  23.889% {
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  26.667%,
+  72.037% {
+    translate: var(--kit-switch-travel) 0;
+    animation-timing-function: ease-out;
+  }
+  74.815%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes kit-switch-reminder-enabled {
+  0% {
+    opacity: var(--kit-opacity-disabled);
+  }
+  23.889% {
+    opacity: 1;
+  }
+  72.037% {
+    opacity: var(--kit-opacity-disabled);
+  }
+}
+
+@keyframes kit-switch-reminder-notification {
+  0%,
+  23.889% {
+    opacity: 0;
+    translate: 0 16px;
+    scale: 0.96;
+    animation-timing-function: ease-out;
+  }
+  29.444%,
+  72.037% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  77.593%,
+  100% {
+    opacity: 0;
+    translate: 0 16px;
+    scale: 0.96;
+  }
+}
+
+@keyframes kit-switch-reminder-ring {
+  0%,
+  29.63% {
+    rotate: 0deg;
+    animation-timing-function: ease-in-out;
+  }
+  31.481% {
+    rotate: 16deg;
+    animation-timing-function: ease-in-out;
+  }
+  34.259% {
+    rotate: -16deg;
+    animation-timing-function: ease-in-out;
+  }
+  37.037% {
+    rotate: 13deg;
+    animation-timing-function: ease-in-out;
+  }
+  39.444% {
+    rotate: -10deg;
+    animation-timing-function: ease-in-out;
+  }
+  41.852% {
+    rotate: 6deg;
+    animation-timing-function: ease-in-out;
+  }
+  44.444%,
+  100% {
+    rotate: 0deg;
+  }
+}
+
+@keyframes kit-switch-reminder-touch {
+  0%,
+  2.778% {
+    left: 72%;
+    top: calc(100% - 20px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  6.481% {
+    left: 72%;
+    top: calc(100% - 20px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  13.889% {
+    left: 62%;
+    top: calc(
+      var(--kit-size-hit-target) / 2 + var(--kit-spacing-md) +
+        var(--kit-spacing-xxs)
+    );
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  16.667%,
+  21.111% {
+    left: 62%;
+    top: calc(
+      var(--kit-size-hit-target) / 2 + var(--kit-spacing-md) +
+        var(--kit-spacing-xxs)
+    );
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  23.889% {
+    left: 62%;
+    top: calc(
+      var(--kit-size-hit-target) / 2 + var(--kit-spacing-md) +
+        var(--kit-spacing-xxs)
+    );
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  37.037%,
+  52.778% {
+    left: 72%;
+    top: calc(100% - 20px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  55.556% {
+    left: 72%;
+    top: calc(100% - 20px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  62.037% {
+    left: 62%;
+    top: calc(
+      var(--kit-size-hit-target) / 2 + var(--kit-spacing-md) +
+        var(--kit-spacing-xxs)
+    );
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  64.815%,
+  69.259% {
+    left: 62%;
+    top: calc(
+      var(--kit-size-hit-target) / 2 + var(--kit-spacing-md) +
+        var(--kit-spacing-xxs)
+    );
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  72.037% {
+    left: 62%;
+    top: calc(
+      var(--kit-size-hit-target) / 2 + var(--kit-spacing-md) +
+        var(--kit-spacing-xxs)
+    );
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  85.185%,
+  100% {
+    left: 72%;
+    top: calc(100% - 20px);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-switch-room :is(*, .kit-item[data-demo-light], .kit-switch-track),
+  .kit-switch-reminder :is(*, .kit-item[data-pressable], .kit-switch-track) {
+    animation: none;
+  }
+}
+
 /* ---------- Checkbox ---------- */
 
 /*
