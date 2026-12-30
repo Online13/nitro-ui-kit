@@ -100,93 +100,127 @@ export function SubjectPicker() {
 A group above a list picks how the list is sorted. The group is not `deselectable`, so one order is always selected.
 
 <PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Library</span>
-    <div className="kit-app-bar-actions">
-      <span className="kit-icon-button">
-        <span className="kit-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
-          </svg>
+  <div className="kit-touch-area kit-chip-group-sort">
+    <div className="kit-app-bar">
+      <span className="kit-app-bar-title kit-type-title">Library</span>
+    </div>
+    <div className="kit-body">
+      <div className="kit-row" data-wrap>
+        <span className="kit-chip" data-selected data-demo-chip="popular">
+          <span className="kit-type-body-strong">Popular</span>
         </span>
-      </span>
+        <span className="kit-chip" data-pressable data-demo-chip="latest">
+          <span className="kit-type-body-strong">Latest</span>
+        </span>
+      </div>
     </div>
-  </div>
-  <div className="kit-body">
-    <div className="kit-row" data-wrap>
-      <span className="kit-chip" data-selected>
-        <span className="kit-type-body-strong">Popular</span>
-      </span>
-      <span className="kit-chip" data-pressable>
-        <span className="kit-type-body-strong">Latest</span>
-      </span>
+    <div className="kit-chip-group-sort-list">
+      <div className="kit-item" data-demo-row="1">
+        <div className="kit-item-media" data-variant="image">
+          <img
+            className="kit-picture"
+            src="/covers/alice-in-wonderland.jpg"
+            alt=""
+          />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong" data-lines="1">
+            Alice in Wonderland
+          </span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-lines="1"
+          >
+            Lewis Carroll
+          </span>
+        </div>
+        <div
+          className="kit-item-actions kit-chip-group-sort-value kit-type-secondary"
+          data-text-color="secondary"
+        >
+          <span data-demo-order="popular">12k readers</span>
+          <span data-demo-order="latest">1865</span>
+        </div>
+      </div>
+      <div className="kit-item" data-demo-row="2">
+        <div className="kit-item-media" data-variant="image">
+          <img
+            className="kit-picture"
+            src="/covers/treasure-island.jpg"
+            alt=""
+          />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong" data-lines="1">
+            Treasure Island
+          </span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-lines="1"
+          >
+            Robert Louis Stevenson
+          </span>
+        </div>
+        <div
+          className="kit-item-actions kit-chip-group-sort-value kit-type-secondary"
+          data-text-color="secondary"
+        >
+          <span data-demo-order="popular">9k readers</span>
+          <span data-demo-order="latest">1883</span>
+        </div>
+      </div>
+      <div className="kit-item" data-demo-row="3">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong" data-lines="1">
+            The Secret Garden
+          </span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-lines="1"
+          >
+            Frances H. Burnett
+          </span>
+        </div>
+        <div
+          className="kit-item-actions kit-chip-group-sort-value kit-type-secondary"
+          data-text-color="secondary"
+        >
+          <span data-demo-order="popular">7k readers</span>
+          <span data-demo-order="latest">1911</span>
+        </div>
+      </div>
+      <div className="kit-item" data-demo-row="4">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/covers/dracula.jpg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong" data-lines="1">
+            Dracula
+          </span>
+          <span
+            className="kit-type-secondary"
+            data-text-color="secondary"
+            data-lines="1"
+          >
+            Bram Stoker
+          </span>
+        </div>
+        <div
+          className="kit-item-actions kit-chip-group-sort-value kit-type-secondary"
+          data-text-color="secondary"
+        >
+          <span data-demo-order="popular">6k readers</span>
+          <span data-demo-order="latest">1897</span>
+        </div>
+      </div>
     </div>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="icon">
-      <span className="kit-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z" />
-        </svg>
-      </span>
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">Pride and Prejudice</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Jane Austen
-      </span>
-    </div>
-    <div className="kit-item-actions">
-      <span className="kit-icon" data-size="20" data-color="onMuted">
-        <svg viewBox="0 0 24 24">
-          <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
-        </svg>
-      </span>
-    </div>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="icon">
-      <span className="kit-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z" />
-        </svg>
-      </span>
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">Nineteen Eighty-Four</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        George Orwell
-      </span>
-    </div>
-    <div className="kit-item-actions">
-      <span className="kit-icon" data-size="20" data-color="onMuted">
-        <svg viewBox="0 0 24 24">
-          <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
-        </svg>
-      </span>
-    </div>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="icon">
-      <span className="kit-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z" />
-        </svg>
-      </span>
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">The Hobbit</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        J. R. R. Tolkien
-      </span>
-    </div>
-    <div className="kit-item-actions">
-      <span className="kit-icon" data-size="20" data-color="onMuted">
-        <svg viewBox="0 0 24 24">
-          <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
-        </svg>
-      </span>
-    </div>
+    <span className="kit-touch" aria-hidden />
   </div>
 </PhonePreview>
 
@@ -207,7 +241,7 @@ function LibraryList({ books }: { books: Book[] }) {
         <ChipGroup options={orderOptions} value={order} onChange={setOrder} />
       </View>
       {sorted.map((book) => (
-        <BookRow key={book.id} book={book} />
+        <BookRow key={book.id} book={book} order={order} />
       ))}
     </View>
   );
@@ -221,71 +255,108 @@ function LibraryList({ books }: { books: Book[] }) {
 The value type comes from the options: a value that is not a `Genre` does not compile, and `onChange` gets a `Genre`, not any `string`. The row wraps when the chips do not fit on one line, with a `spacing.sm` gap.
 
 <PhonePreview>
-  <div className="kit-body">
+  <div className="kit-body kit-touch-area kit-chip-group-choice">
     <span className="kit-type-large-title">Discover</span>
     <div className="kit-row" data-wrap>
-      <span className="kit-chip" data-pressable>
+      <span className="kit-chip" data-selected data-demo-chip="1">
         <span className="kit-type-body-strong">All</span>
       </span>
-      <span className="kit-chip" data-selected>
-        <span className="kit-type-body-strong">Fiction</span>
+      <span className="kit-chip" data-pressable data-demo-chip="3">
+        <span className="kit-type-body-strong">Animation</span>
+      </span>
+      <span className="kit-chip" data-pressable data-demo-chip="2">
+        <span className="kit-type-body-strong">Sci-fi</span>
       </span>
       <span className="kit-chip" data-pressable>
-        <span className="kit-type-body-strong">Poetry</span>
+        <span className="kit-type-body-strong">Comedy</span>
       </span>
       <span className="kit-chip" data-pressable>
-        <span className="kit-type-body-strong">History</span>
+        <span className="kit-type-body-strong">Drama</span>
       </span>
       <span className="kit-chip" data-pressable>
-        <span className="kit-type-body-strong">Science</span>
-      </span>
-      <span className="kit-chip" data-pressable>
-        <span className="kit-type-body-strong">Travel</span>
+        <span className="kit-type-body-strong">Crime</span>
       </span>
     </div>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img
-        className="kit-picture"
-        src="/covers/alice-in-wonderland.jpg"
-        alt=""
-      />
+    <div className="kit-chip-group-results">
+      <div className="kit-chip-group-films" data-demo-result="1">
+        <div className="kit-stack" data-gap="xs">
+          <span className="kit-chip-group-poster">
+            <img className="kit-picture" src="/films/fox-and-moon.svg" alt="" />
+          </span>
+          <span className="kit-type-secondary">Fox and Moon</span>
+        </div>
+        <div className="kit-stack" data-gap="xs">
+          <span className="kit-chip-group-poster">
+            <img className="kit-picture" src="/films/harbor-nine.svg" alt="" />
+          </span>
+          <span className="kit-type-secondary">Harbor Nine</span>
+        </div>
+        <div className="kit-stack" data-gap="xs">
+          <span className="kit-chip-group-poster">
+            <img className="kit-picture" src="/films/red-orbit.svg" alt="" />
+          </span>
+          <span className="kit-type-secondary">Red Orbit</span>
+        </div>
+      </div>
+      <div className="kit-chip-group-films" data-demo-result="2">
+        <div className="kit-stack" data-gap="xs">
+          <span className="kit-chip-group-poster">
+            <img className="kit-picture" src="/films/red-orbit.svg" alt="" />
+          </span>
+          <span className="kit-type-secondary">Red Orbit</span>
+        </div>
+        <div className="kit-stack" data-gap="xs">
+          <span className="kit-chip-group-poster">
+            <img className="kit-picture" src="/films/deep-signal.svg" alt="" />
+          </span>
+          <span className="kit-type-secondary">Deep Signal</span>
+        </div>
+        <div className="kit-stack" data-gap="xs">
+          <span className="kit-chip-group-poster">
+            <img className="kit-picture" src="/films/second-sun.svg" alt="" />
+          </span>
+          <span className="kit-type-secondary">Second Sun</span>
+        </div>
+      </div>
+      <div className="kit-chip-group-films" data-demo-result="3">
+        <div className="kit-stack" data-gap="xs">
+          <span className="kit-chip-group-poster">
+            <img className="kit-picture" src="/films/fox-and-moon.svg" alt="" />
+          </span>
+          <span className="kit-type-secondary">Fox and Moon</span>
+        </div>
+        <div className="kit-stack" data-gap="xs">
+          <span className="kit-chip-group-poster">
+            <img className="kit-picture" src="/films/cloud-whale.svg" alt="" />
+          </span>
+          <span className="kit-type-secondary">Cloud Whale</span>
+        </div>
+        <div className="kit-stack" data-gap="xs">
+          <span className="kit-chip-group-poster">
+            <img className="kit-picture" src="/films/little-robot.svg" alt="" />
+          </span>
+          <span className="kit-type-secondary">Little Robot</span>
+        </div>
+      </div>
     </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">Alice in Wonderland</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Lewis Carroll
-      </span>
-    </div>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/dracula.jpg" alt="" />
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">Dracula</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Bram Stoker
-      </span>
-    </div>
+    <span className="kit-touch" aria-hidden />
   </div>
 </PhonePreview>
 
 ```tsx
-type Genre = 'all' | 'fiction' | 'poetry' | 'history' | 'science' | 'travel';
+type Genre = 'all' | 'animation' | 'scifi' | 'comedy' | 'drama' | 'crime';
 
 const genreOptions: readonly ChipOption<Genre>[] = [
   { value: 'all', label: 'All' },
-  { value: 'fiction', label: 'Fiction' },
-  { value: 'poetry', label: 'Poetry' },
-  { value: 'history', label: 'History' },
-  { value: 'science', label: 'Science' },
-  { value: 'travel', label: 'Travel' },
+  { value: 'animation', label: 'Animation' },
+  { value: 'scifi', label: 'Sci-fi' },
+  { value: 'comedy', label: 'Comedy' },
+  { value: 'drama', label: 'Drama' },
+  { value: 'crime', label: 'Crime' },
 ];
 
 function DiscoverHeader() {
-  const [genre, setGenre] = useState<Genre>('fiction');
+  const [genre, setGenre] = useState<Genre>('all');
   return (
     <View
       layout={{
@@ -306,90 +377,155 @@ function DiscoverHeader() {
 With `deselectable`, the user can clear the choice by pressing the selected chip again. Here, a filter sheet: a book can match any subject, or one. The Language group keeps an "All" chip, so it is not `deselectable`. Both groups pass `variant="filled"` and `size="large"` to their chips.
 
 <PhonePreview view="bottom">
-  <div className="kit-body" data-safe-area="bottom" data-gap="lg">
-    <span className="kit-type-title">Filters</span>
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-heading">Subject</span>
-      <div className="kit-row" data-wrap>
-        <span
-          className="kit-chip"
-          data-variant="filled"
-          data-size="large"
-          data-selected
-          data-pressable
-        >
-          <span className="kit-type-body-strong">Science fiction</span>
+  <div className="kit-touch-area kit-chip-group-choice kit-chip-group-filter">
+    <div className="kit-chip-group-results">
+      <div className="kit-chip-group-covers" data-demo-result="1">
+        <span>
+          <img
+            className="kit-picture"
+            src="/covers/treasure-island.jpg"
+            alt=""
+          />
         </span>
-        <span
-          className="kit-chip"
-          data-variant="filled"
-          data-size="large"
-          data-pressable
-        >
-          <span className="kit-type-body-strong">History</span>
+        <span>
+          <img className="kit-picture" src="/covers/tom-sawyer.jpg" alt="" />
         </span>
-        <span
-          className="kit-chip"
-          data-variant="filled"
-          data-size="large"
-          data-pressable
-        >
-          <span className="kit-type-body-strong">Poetry</span>
+        <span>
+          <img
+            className="kit-picture"
+            src="/covers/huckleberry-finn.jpg"
+            alt=""
+          />
         </span>
-        <span
-          className="kit-chip"
-          data-variant="filled"
-          data-size="large"
-          data-pressable
-        >
-          <span className="kit-type-body-strong">Travel</span>
+        <span>
+          <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
+        </span>
+      </div>
+      <div className="kit-chip-group-covers" data-demo-result="2">
+        <span>
+          <img
+            className="kit-picture"
+            src="/covers/alice-in-wonderland.jpg"
+            alt=""
+          />
+        </span>
+        <span>
+          <img
+            className="kit-picture"
+            src="/covers/treasure-island.jpg"
+            alt=""
+          />
+        </span>
+        <span>
+          <img className="kit-picture" src="/covers/dracula.jpg" alt="" />
+        </span>
+        <span>
+          <img className="kit-picture" src="/covers/peter-rabbit.jpg" alt="" />
+        </span>
+      </div>
+      <div className="kit-chip-group-covers" data-demo-result="3">
+        <span>
+          <img
+            className="kit-picture"
+            src="/covers/hound-of-the-baskervilles.jpg"
+            alt=""
+          />
+        </span>
+        <span>
+          <img className="kit-picture" src="/covers/dracula.jpg" alt="" />
         </span>
       </div>
     </div>
-    <div className="kit-stack" data-gap="sm">
-      <span className="kit-type-heading">Language</span>
-      <div className="kit-row" data-wrap>
+    <div
+      className="kit-body kit-chip-group-sheet"
+      data-safe-area="bottom"
+      data-gap="lg"
+    >
+      <div className="kit-row" data-justify="between">
+        <span className="kit-type-title">Filters</span>
         <span
-          className="kit-chip"
-          data-variant="filled"
-          data-size="large"
-          data-selected
+          className="kit-chip-group-results kit-type-secondary"
+          data-text-color="secondary"
         >
-          <span className="kit-type-body-strong">All</span>
-        </span>
-        <span
-          className="kit-chip"
-          data-variant="filled"
-          data-size="large"
-          data-pressable
-        >
-          <span className="kit-type-body-strong">French</span>
-        </span>
-        <span
-          className="kit-chip"
-          data-variant="filled"
-          data-size="large"
-          data-pressable
-        >
-          <span className="kit-type-body-strong">English</span>
+          <span data-demo-result="1">4 books</span>
+          <span data-demo-result="2">12 books</span>
+          <span data-demo-result="3">2 books</span>
         </span>
       </div>
+      <div className="kit-stack" data-gap="sm">
+        <span className="kit-type-heading">Subject</span>
+        <div className="kit-row" data-wrap>
+          <span
+            className="kit-chip"
+            data-variant="filled"
+            data-size="large"
+            data-selected
+            data-pressable
+            data-demo-chip="1"
+          >
+            <span className="kit-type-body-strong">Adventure</span>
+          </span>
+          <span
+            className="kit-chip"
+            data-variant="filled"
+            data-size="large"
+            data-pressable
+          >
+            <span className="kit-type-body-strong">Fantasy</span>
+          </span>
+          <span
+            className="kit-chip"
+            data-variant="filled"
+            data-size="large"
+            data-pressable
+            data-demo-chip="3"
+          >
+            <span className="kit-type-body-strong">Mystery</span>
+          </span>
+        </div>
+      </div>
+      <div className="kit-stack" data-gap="sm">
+        <span className="kit-type-heading">Language</span>
+        <div className="kit-row" data-wrap>
+          <span
+            className="kit-chip"
+            data-variant="filled"
+            data-size="large"
+            data-selected
+          >
+            <span className="kit-type-body-strong">All</span>
+          </span>
+          <span
+            className="kit-chip"
+            data-variant="filled"
+            data-size="large"
+            data-pressable
+          >
+            <span className="kit-type-body-strong">French</span>
+          </span>
+          <span
+            className="kit-chip"
+            data-variant="filled"
+            data-size="large"
+            data-pressable
+          >
+            <span className="kit-type-body-strong">English</span>
+          </span>
+        </div>
+      </div>
     </div>
-    <span className="kit-button" data-size="large">
-      <span>Show results</span>
-    </span>
+    <span className="kit-touch" aria-hidden />
   </div>
 </PhonePreview>
 
 ```tsx
-type Subject = 'fiction' | 'history' | 'poetry' | 'travel';
+type Subject = 'adventure' | 'fantasy' | 'mystery';
 type Language = 'all' | 'fr' | 'en';
 
 const subjectOptions: readonly ChipOption<Subject>[] = [
-  { value: 'fiction', label: 'Science fiction' },
-  { value: 'history', label: 'History' },
-  { value: 'poetry', label: 'Poetry' },
-  { value: 'travel', label: 'Travel' },
+  { value: 'adventure', label: 'Adventure' },
+  { value: 'fantasy', label: 'Fantasy' },
+  { value: 'mystery', label: 'Mystery' },
 ];
 
 const languageOptions: readonly ChipOption<Language>[] = [
@@ -399,7 +535,7 @@ const languageOptions: readonly ChipOption<Language>[] = [
 ];
 
 function Filters() {
-  const [subject, setSubject] = useState<Subject | null>('fiction');
+  const [subject, setSubject] = useState<Subject | null>('adventure');
   const [language, setLanguage] = useState<Language>('all');
   return (
     <View layout={{ gap: spacing.lg }}>
