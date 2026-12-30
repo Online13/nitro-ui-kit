@@ -11840,7 +11840,7 @@
 }
 
 /*
- * The "Above a tab bar" screen: the map of a park, from `public/birds`, with the birds seen in it.
+ * The "Above a tab bar" screen: the map of a park, from `public/sightings`, with the birds seen in it.
  * A `kit-touch` presses the button, which drops a new sighting where the reader stands (the dot).
  * It touches the button at its bottom right, beside the icon, never on it.
  *
