@@ -18276,8 +18276,458 @@
   justify-content: center;
 }
 
+/*
+ * The "Loading the next page" screen: the journal of a mushroom picker, by month, down to the bottom
+ * of the screen. A `kit-touch` drags the list to its end, where the footer shows the Spinner. The
+ * next page takes the place of the footer, and a second drag shows it. The list then goes back to
+ * its start, and the footer comes back out of sight.
+ *
+ * The rows are 84 high (a 56 picture and the padding of `Item`), the months 48. The first page is
+ * 552 high, the footer 56 and the bottom safe area 34: in the 426 of the viewport, the end is a
+ * scroll of 216. The second drag is three rows long.
+ *
+ * The loop lasts 6.4 seconds, 8 `motion.pulse`, so the Spinner ends each loop on a full turn. In
+ * seconds: the indicator fades in (0.2 to 0.4), drags (0.5 to 1.05) and fades out (1.25). The next
+ * page is there at 3. The indicator fades in (3.3 to 3.5), drags (3.6 to 4.2) and fades out (4.4).
+ * The list goes back to its start from 5.4 to 5.9. With reduced motion, the list is at its end,
+ * with the Spinner.
+ */
+.kit-spinner-list {
+  --kit-spinner-list-loop: 6.4s;
+  height: 426px;
+  overflow: hidden;
+}
+
+.kit-spinner-list-content {
+  transform: translateY(-216px);
+}
+
+.kit-spinner-list-month {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 var(--kit-spacing-lg);
+}
+
+.kit-spinner-list .kit-item-media {
+  width: 56px;
+  height: 56px;
+}
+
+/* The footer and the next page start at the same place, and one shows at a time. */
+.kit-spinner-list-end {
+  display: grid;
+  align-items: start;
+}
+.kit-spinner-list-end > * {
+  grid-area: 1 / 1;
+}
+.kit-spinner-list-next {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kit-spinner-list-content {
+    animation: kit-spinner-list-scroll var(--kit-spinner-list-loop) infinite;
+  }
+  .kit-spinner-list .kit-spinner-footer {
+    animation: kit-spinner-list-loading var(--kit-spinner-list-loop) step-end
+      infinite;
+  }
+  .kit-spinner-list-next {
+    animation: kit-spinner-list-loaded var(--kit-spinner-list-loop) step-end
+      infinite;
+  }
+  .kit-spinner-list > .kit-touch {
+    left: 330px;
+    animation: kit-spinner-list-touch var(--kit-spinner-list-loop) infinite;
+  }
+}
+
+@keyframes kit-spinner-list-scroll {
+  0%,
+  7.8125% {
+    transform: translateY(0px);
+    animation-timing-function: ease-in-out;
+  }
+  16.4062%,
+  56.25% {
+    transform: translateY(-216px);
+    animation-timing-function: ease-in-out;
+  }
+  65.625%,
+  84.375% {
+    transform: translateY(-468px);
+    animation-timing-function: ease-in-out;
+  }
+  92.1875%,
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes kit-spinner-list-loading {
+  0% {
+    visibility: visible;
+  }
+  46.875% {
+    visibility: hidden;
+  }
+  92.1875%,
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-spinner-list-loaded {
+  0% {
+    visibility: hidden;
+  }
+  46.875% {
+    visibility: visible;
+  }
+  92.1875%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+/* The indicator moves with the list: 216, then 252. */
+@keyframes kit-spinner-list-touch {
+  0%,
+  3.125% {
+    top: 350px;
+    opacity: 0;
+    scale: 1;
+  }
+  6.25% {
+    top: 350px;
+    opacity: 1;
+    scale: 1;
+  }
+  7.8125% {
+    top: 350px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-in-out;
+  }
+  16.4062% {
+    top: 134px;
+    opacity: 1;
+    scale: 0.85;
+  }
+  17.9687% {
+    top: 134px;
+    opacity: 1;
+    scale: 1;
+  }
+  19.5312% {
+    top: 134px;
+    opacity: 0;
+    scale: 1;
+  }
+  20.3125%,
+  51.5625% {
+    top: 370px;
+    opacity: 0;
+    scale: 1;
+  }
+  54.6875% {
+    top: 370px;
+    opacity: 1;
+    scale: 1;
+  }
+  56.25% {
+    top: 370px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-in-out;
+  }
+  65.625% {
+    top: 118px;
+    opacity: 1;
+    scale: 0.85;
+  }
+  67.1875% {
+    top: 118px;
+    opacity: 1;
+    scale: 1;
+  }
+  68.75%,
+  100% {
+    top: 118px;
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
+ * The "Waiting for the first data" screen: a list of parcels. A `kit-touch` presses the first one,
+ * whose screen comes in from the right over the list, with only its back button and the Spinner.
+ * The data arrives: where the parcel is, with the van that drives to the door. The indicator then
+ * presses the back button. It stays clear of the texts and of the back icon.
+ *
+ * The loop lasts 6.4 seconds, 8 `motion.pulse`, so the Spinner ends each loop on a full turn. In
+ * seconds: the indicator fades in (0.3 to 0.5), presses (0.7 to 0.95) and fades out (1.3). The
+ * screen comes in from 1 to 1.35. The Spinner shows until 3, then the van drives until 4.2. The
+ * indicator presses the back button (5.05 to 5.3), and the screen goes out from 5.35 to 5.7. With
+ * reduced motion, the screen of the parcel stays, with the Spinner.
+ */
+.kit-spinner-parcel {
+  --kit-spinner-parcel-loop: 6.4s;
+  height: 367px;
+  overflow: hidden;
+}
+
+.kit-spinner-parcel-list,
+.kit-spinner-parcel-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--kit-color-background);
+}
+
+.kit-spinner-parcel-list .kit-app-bar {
+  margin-bottom: var(--kit-spacing-sm);
+}
+.kit-spinner-parcel-list .kit-item-media {
+  width: 64px;
+  height: 64px;
+}
+
+/* The details take the place of the Spinner, under the app bar. */
+.kit-spinner-parcel-details {
+  position: absolute;
+  inset: var(--kit-size-hit-target) 0 0;
+  visibility: hidden;
+}
+
+.kit-spinner-parcel-street {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+  border-radius: var(--kit-radius-md);
+}
+
+/* Before the door of the second house. */
+.kit-spinner-parcel-street > .kit-spinner-parcel-van {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  width: 116px;
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+  transform: translateX(96px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kit-spinner-parcel-list {
+    animation: kit-spinner-parcel-list var(--kit-spinner-parcel-loop) infinite;
+  }
+  .kit-spinner-parcel-screen {
+    animation: kit-spinner-parcel-screen var(--kit-spinner-parcel-loop) infinite;
+  }
+  .kit-spinner-parcel .kit-spinner-screen {
+    animation: kit-spinner-parcel-loading var(--kit-spinner-parcel-loop)
+      step-end infinite;
+  }
+  .kit-spinner-parcel-details {
+    animation: kit-spinner-parcel-loaded var(--kit-spinner-parcel-loop) step-end
+      infinite;
+  }
+  .kit-spinner-parcel-street > .kit-spinner-parcel-van {
+    animation: kit-spinner-parcel-van var(--kit-spinner-parcel-loop) infinite;
+  }
+  .kit-spinner-parcel [data-demo-press='1'] {
+    animation: kit-spinner-parcel-press var(--kit-spinner-parcel-loop) step-end
+      infinite;
+  }
+  .kit-spinner-parcel [data-demo-press='2'] {
+    animation: kit-spinner-parcel-back var(--kit-spinner-parcel-loop) infinite;
+  }
+  .kit-spinner-parcel > .kit-touch {
+    animation: kit-spinner-parcel-touch var(--kit-spinner-parcel-loop) infinite;
+  }
+}
+
+@keyframes kit-spinner-parcel-list {
+  0%,
+  15.625% {
+    transform: translateX(0);
+    animation-timing-function: ease-out;
+  }
+  21.0938%,
+  83.5937% {
+    transform: translateX(-30%);
+    animation-timing-function: ease-out;
+  }
+  89.0625%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes kit-spinner-parcel-screen {
+  0%,
+  15.625% {
+    transform: translateX(100%);
+    animation-timing-function: ease-out;
+  }
+  21.0938%,
+  83.5937% {
+    transform: translateX(0);
+    animation-timing-function: ease-out;
+  }
+  89.0625%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes kit-spinner-parcel-loading {
+  0% {
+    visibility: visible;
+  }
+  46.875% {
+    visibility: hidden;
+  }
+  89.0625%,
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-spinner-parcel-loaded {
+  0% {
+    visibility: hidden;
+  }
+  46.875% {
+    visibility: visible;
+  }
+  89.0625%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-spinner-parcel-van {
+  0%,
+  46.875% {
+    transform: translateX(-120px);
+    animation-timing-function: ease-out;
+  }
+  65.625%,
+  100% {
+    transform: translateX(96px);
+  }
+}
+
+/* An `Item` is `muted` while pressed, with no animation. */
+@keyframes kit-spinner-parcel-press {
+  0% {
+    background: none;
+  }
+  10.9375% {
+    background: var(--kit-color-muted);
+  }
+  14.8437%,
+  100% {
+    background: none;
+  }
+}
+
+/* A press takes `motion.press` (0.15). */
+@keyframes kit-spinner-parcel-back {
+  0%,
+  78.9062% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  81.25%,
+  82.8125% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  85.1562%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-spinner-parcel-touch {
+  0%,
+  4.6875% {
+    left: 318px;
+    top: 98px;
+    opacity: 0;
+    scale: 1;
+  }
+  7.8125%,
+  9.375% {
+    left: 318px;
+    top: 98px;
+    opacity: 1;
+    scale: 1;
+  }
+  10.9375%,
+  14.8437% {
+    left: 318px;
+    top: 98px;
+    opacity: 1;
+    scale: 0.85;
+  }
+  16.4062% {
+    left: 318px;
+    top: 98px;
+    opacity: 1;
+    scale: 1;
+  }
+  20.3125% {
+    left: 318px;
+    top: 98px;
+    opacity: 0;
+    scale: 1;
+  }
+  21.0938%,
+  71.875% {
+    left: 56px;
+    top: 40px;
+    opacity: 0;
+    scale: 1;
+  }
+  75%,
+  77.3438% {
+    left: 56px;
+    top: 40px;
+    opacity: 1;
+    scale: 1;
+  }
+  78.9062%,
+  82.8125% {
+    left: 56px;
+    top: 40px;
+    opacity: 1;
+    scale: 0.85;
+  }
+  84.375% {
+    left: 56px;
+    top: 40px;
+    opacity: 1;
+    scale: 1;
+  }
+  87.5%,
+  100% {
+    left: 56px;
+    top: 40px;
+    opacity: 0;
+    scale: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .kit-spinner > span {
+  .kit-spinner {
     animation: none;
   }
 }
