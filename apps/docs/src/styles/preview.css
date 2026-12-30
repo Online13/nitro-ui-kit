@@ -12549,6 +12549,642 @@
   }
 }
 
+/*
+ * The use cases of the Checkbox page. In each one, a `kit-touch` presses the rows beside their
+ * title, away from the Checkbox, which stays in full view: the row takes the press. A pressed row
+ * is `muted`, as `Item`, and its Checkbox changes `motion.press` (0.15) after the release, with no
+ * animation, as in the component.
+ *
+ * "Required agreement": an app that books zip line rides, with pictures of `public/zip-line`. The
+ * loop lasts 6.4 seconds. In seconds: the indicator presses the button (0.75 to 0.99) with the box
+ * unchecked, which is `invalid` from 1.14. It presses the row (1.95 to 2.19), checked from 2.34,
+ * then the button again (3 to 3.24), and the rider goes down the cable from 3.39. At 5.6, the
+ * form is new again and the next rider is on the cable. With reduced motion, the box is `invalid`.
+ */
+.kit-checkbox-ride {
+  --kit-checkbox-ride-loop: 6.4s;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.kit-checkbox-ride-picture {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.kit-checkbox-ride-picture > .kit-picture {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border-radius: 0;
+  object-position: 0 0;
+}
+/* The pulley, at the top of the picture, is on the cable: it goes from (24, 34) to (393, 92). */
+.kit-checkbox-ride-rider {
+  position: absolute;
+  top: 40px;
+  left: 65px;
+  width: 78px;
+  height: 94px;
+  margin: 0;
+  transform-origin: 50% 6.5px;
+  animation: kit-checkbox-ride-rider var(--kit-checkbox-ride-loop) infinite;
+}
+
+.kit-checkbox-ride-form {
+  /* The middles of the row and of the button. */
+  --kit-checkbox-ride-button: calc(100% - var(--kit-size-hit-target) / 2);
+  --kit-checkbox-ride-row: calc(
+    (100% - var(--kit-size-hit-target) - var(--kit-spacing-lg)) / 2
+  );
+  display: flex;
+  flex-direction: column;
+  gap: var(--kit-spacing-lg);
+}
+.kit-checkbox-ride-form .kit-item {
+  animation: kit-checkbox-ride-press var(--kit-checkbox-ride-loop) step-end
+    infinite;
+}
+.kit-checkbox-ride-form .kit-checkbox-box {
+  animation: kit-checkbox-ride-checked var(--kit-checkbox-ride-loop) step-end
+    infinite;
+}
+.kit-checkbox-ride-form .kit-checkbox-mark {
+  animation: kit-checkbox-ride-mark var(--kit-checkbox-ride-loop) step-end
+    infinite;
+}
+.kit-checkbox-ride-form > .kit-button {
+  animation: kit-checkbox-ride-button var(--kit-checkbox-ride-loop) infinite;
+}
+.kit-checkbox-ride-form > .kit-touch {
+  animation: kit-checkbox-ride-touch var(--kit-checkbox-ride-loop) infinite;
+}
+
+@keyframes kit-checkbox-ride-rider {
+  0%,
+  52.969% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+    animation-timing-function: ease-in;
+  }
+  58.594% {
+    opacity: 1;
+    translate: 14px 2.2px;
+    rotate: 14deg;
+    animation-timing-function: ease-in;
+  }
+  76.562% {
+    opacity: 1;
+    translate: 350px 55px;
+    rotate: 8deg;
+    animation-timing-function: step-end;
+  }
+  77.344%,
+  87.5% {
+    opacity: 0;
+    translate: 0 0;
+    rotate: 0deg;
+    animation-timing-function: ease-out;
+  }
+  92.188%,
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
+
+@keyframes kit-checkbox-ride-press {
+  0% {
+    background: transparent;
+  }
+  30.469% {
+    background: var(--kit-color-muted);
+  }
+  34.219%,
+  100% {
+    background: transparent;
+  }
+}
+
+@keyframes kit-checkbox-ride-checked {
+  0% {
+    border-color: var(--kit-color-border);
+    background-color: transparent;
+  }
+  17.812% {
+    border-color: var(--kit-color-destructive);
+    background-color: transparent;
+  }
+  36.562% {
+    border-color: transparent;
+    background-color: var(--kit-color-primary);
+  }
+  87.5%,
+  100% {
+    border-color: var(--kit-color-border);
+    background-color: transparent;
+  }
+}
+
+@keyframes kit-checkbox-ride-mark {
+  0% {
+    opacity: 0;
+  }
+  36.562% {
+    opacity: 1;
+  }
+  87.5%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-checkbox-ride-button {
+  0%,
+  11.719% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  14.062%,
+  15.469% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  17.812%,
+  46.875% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  49.219%,
+  50.625% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  52.969%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-checkbox-ride-touch {
+  0%,
+  1.562% {
+    left: 84%;
+    top: calc(var(--kit-checkbox-ride-button) + 24px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  3.906% {
+    left: 84%;
+    top: calc(var(--kit-checkbox-ride-button) + 24px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  9.375% {
+    left: 74%;
+    top: var(--kit-checkbox-ride-button);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  11.719%,
+  15.469% {
+    left: 74%;
+    top: var(--kit-checkbox-ride-button);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  17.812% {
+    left: 74%;
+    top: var(--kit-checkbox-ride-button);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  28.125% {
+    left: 86%;
+    top: var(--kit-checkbox-ride-row);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  30.469%,
+  34.219% {
+    left: 86%;
+    top: var(--kit-checkbox-ride-row);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  36.562% {
+    left: 86%;
+    top: var(--kit-checkbox-ride-row);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  44.531% {
+    left: 74%;
+    top: var(--kit-checkbox-ride-button);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  46.875%,
+  50.625% {
+    left: 74%;
+    top: var(--kit-checkbox-ride-button);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  52.969% {
+    left: 74%;
+    top: var(--kit-checkbox-ride-button);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  59.375%,
+  100% {
+    left: 84%;
+    top: calc(var(--kit-checkbox-ride-button) + 24px);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
+ * "Several choices in a list": a florist, with a bouquet of `public/bouquet` that has the checked
+ * flowers. Tulips and eucalyptus stay in it. The loop lasts 6.2 seconds. In seconds: the indicator
+ * presses "Daisies" (0.75 to 0.99), checked from 1.14, then "Lavender" (1.75 to 1.99), checked
+ * from 2.14, and each flower grows out of the vase. It comes back to clear "Lavender" (3.85,
+ * clear from 4.24), then "Daisies" (4.75, clear from 5.14). With reduced motion, the preview
+ * shows the first frame of the loop.
+ */
+.kit-checkbox-bouquet {
+  --kit-checkbox-bouquet-loop: 6.2s;
+  /* The middles of the second and third rows, of four. */
+  --kit-checkbox-bouquet-daisies: 37.5%;
+  --kit-checkbox-bouquet-lavender: 62.5%;
+}
+
+.kit-checkbox-bouquet-picture {
+  position: relative;
+  flex: none;
+  align-self: stretch;
+  width: 130px;
+  overflow: hidden;
+  border-radius: var(--kit-radius-md);
+}
+.kit-checkbox-bouquet-picture > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: 50% 100%;
+  /* The neck of the vase, where the flowers grow from. */
+  transform-origin: 50% 70%;
+}
+.kit-checkbox-bouquet-picture > [data-demo-flower] {
+  opacity: 0;
+}
+
+.kit-checkbox-bouquet [data-demo-flower] {
+  --kit-checkbox-bouquet-press: kit-checkbox-bouquet-daisies-press;
+  --kit-checkbox-bouquet-checked: kit-checkbox-bouquet-daisies-checked;
+  --kit-checkbox-bouquet-mark: kit-checkbox-bouquet-daisies-mark;
+  --kit-checkbox-bouquet-grow: kit-checkbox-bouquet-daisies-grow;
+}
+.kit-checkbox-bouquet [data-demo-flower='lavender'] {
+  --kit-checkbox-bouquet-press: kit-checkbox-bouquet-lavender-press;
+  --kit-checkbox-bouquet-checked: kit-checkbox-bouquet-lavender-checked;
+  --kit-checkbox-bouquet-mark: kit-checkbox-bouquet-lavender-mark;
+  --kit-checkbox-bouquet-grow: kit-checkbox-bouquet-lavender-grow;
+}
+.kit-checkbox-bouquet .kit-item[data-demo-flower] {
+  animation: var(--kit-checkbox-bouquet-press) var(--kit-checkbox-bouquet-loop)
+    step-end infinite;
+}
+.kit-checkbox-bouquet [data-demo-flower] .kit-checkbox-box {
+  animation: var(--kit-checkbox-bouquet-checked)
+    var(--kit-checkbox-bouquet-loop) step-end infinite;
+}
+.kit-checkbox-bouquet [data-demo-flower] .kit-checkbox-mark {
+  animation: var(--kit-checkbox-bouquet-mark) var(--kit-checkbox-bouquet-loop)
+    step-end infinite;
+}
+.kit-checkbox-bouquet-picture > [data-demo-flower] {
+  animation: var(--kit-checkbox-bouquet-grow) var(--kit-checkbox-bouquet-loop)
+    infinite;
+}
+.kit-checkbox-bouquet .kit-touch {
+  animation: kit-checkbox-bouquet-touch var(--kit-checkbox-bouquet-loop)
+    infinite;
+}
+
+@keyframes kit-checkbox-bouquet-daisies-press {
+  0% {
+    background: transparent;
+  }
+  12.097% {
+    background: var(--kit-color-muted);
+  }
+  15.968% {
+    background: transparent;
+  }
+  76.613% {
+    background: var(--kit-color-muted);
+  }
+  80.484%,
+  100% {
+    background: transparent;
+  }
+}
+
+@keyframes kit-checkbox-bouquet-daisies-checked {
+  0% {
+    border-color: var(--kit-color-border);
+    background-color: transparent;
+  }
+  18.387% {
+    border-color: transparent;
+    background-color: var(--kit-color-primary);
+  }
+  82.903%,
+  100% {
+    border-color: var(--kit-color-border);
+    background-color: transparent;
+  }
+}
+
+@keyframes kit-checkbox-bouquet-daisies-mark {
+  0% {
+    opacity: 0;
+  }
+  18.387% {
+    opacity: 1;
+  }
+  82.903%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-checkbox-bouquet-daisies-grow {
+  0%,
+  18.387% {
+    opacity: 0;
+    scale: 0.5;
+    animation-timing-function: ease-out;
+  }
+  20.484% {
+    opacity: 1;
+    scale: 0.8;
+    animation-timing-function: ease-out;
+  }
+  23.71% {
+    opacity: 1;
+    scale: 1.05;
+    animation-timing-function: ease-in-out;
+  }
+  26.613%,
+  82.903% {
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in;
+  }
+  86.935%,
+  100% {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+@keyframes kit-checkbox-bouquet-lavender-press {
+  0% {
+    background: transparent;
+  }
+  28.226% {
+    background: var(--kit-color-muted);
+  }
+  32.097% {
+    background: transparent;
+  }
+  62.097% {
+    background: var(--kit-color-muted);
+  }
+  65.968%,
+  100% {
+    background: transparent;
+  }
+}
+
+@keyframes kit-checkbox-bouquet-lavender-checked {
+  0% {
+    border-color: var(--kit-color-border);
+    background-color: transparent;
+  }
+  34.516% {
+    border-color: transparent;
+    background-color: var(--kit-color-primary);
+  }
+  68.387%,
+  100% {
+    border-color: var(--kit-color-border);
+    background-color: transparent;
+  }
+}
+
+@keyframes kit-checkbox-bouquet-lavender-mark {
+  0% {
+    opacity: 0;
+  }
+  34.516% {
+    opacity: 1;
+  }
+  68.387%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-checkbox-bouquet-lavender-grow {
+  0%,
+  34.516% {
+    opacity: 0;
+    scale: 0.5;
+    animation-timing-function: ease-out;
+  }
+  36.613% {
+    opacity: 1;
+    scale: 0.8;
+    animation-timing-function: ease-out;
+  }
+  39.839% {
+    opacity: 1;
+    scale: 1.05;
+    animation-timing-function: ease-in-out;
+  }
+  42.742%,
+  68.387% {
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in;
+  }
+  72.419%,
+  100% {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+@keyframes kit-checkbox-bouquet-touch {
+  0%,
+  1.613% {
+    left: 86%;
+    top: calc(75% + 10px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  4.032% {
+    left: 86%;
+    top: calc(75% + 10px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  9.677% {
+    left: 86%;
+    top: var(--kit-checkbox-bouquet-daisies);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  12.097%,
+  15.968% {
+    left: 86%;
+    top: var(--kit-checkbox-bouquet-daisies);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  18.387% {
+    left: 86%;
+    top: var(--kit-checkbox-bouquet-daisies);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  25.806% {
+    left: 86%;
+    top: var(--kit-checkbox-bouquet-lavender);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  28.226%,
+  32.097% {
+    left: 86%;
+    top: var(--kit-checkbox-bouquet-lavender);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  34.516% {
+    left: 86%;
+    top: var(--kit-checkbox-bouquet-lavender);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  41.935%,
+  51.613% {
+    left: 86%;
+    top: calc(75% + 10px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  54.032% {
+    left: 86%;
+    top: calc(75% + 10px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  59.677% {
+    left: 86%;
+    top: var(--kit-checkbox-bouquet-lavender);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  62.097%,
+  65.968% {
+    left: 86%;
+    top: var(--kit-checkbox-bouquet-lavender);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  68.387% {
+    left: 86%;
+    top: var(--kit-checkbox-bouquet-lavender);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  74.194% {
+    left: 86%;
+    top: var(--kit-checkbox-bouquet-daisies);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  76.613%,
+  80.484% {
+    left: 86%;
+    top: var(--kit-checkbox-bouquet-daisies);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  82.903% {
+    left: 86%;
+    top: var(--kit-checkbox-bouquet-daisies);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  90.323%,
+  100% {
+    left: 86%;
+    top: calc(75% + 10px);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-checkbox-ride :is(*, .kit-item, .kit-checkbox-box, .kit-button),
+  .kit-checkbox-bouquet
+    :is(*, .kit-item[data-demo-flower], .kit-checkbox-box, .kit-checkbox-mark) {
+    animation: none;
+  }
+}
+
 /* ---------- Radio ---------- */
 
 /*
@@ -12809,6 +13445,594 @@
   .kit-radio-demo > .kit-radio,
   .kit-radio-demo .kit-radio-circle,
   .kit-radio-demo .kit-radio-dot {
+    animation: none;
+  }
+}
+
+/*
+ * The use cases of the Radio page. In each one, a `kit-touch` presses the rows, between the text
+ * and the Radio, which both stay in full view: the row takes the press. A pressed row is `muted`,
+ * as `Item`, and the choice changes `motion.press` (0.15) after the release, with no animation, as
+ * in the component. The keyframes of a row (`data-demo-option`) set its background and, for its
+ * Radio, `--kit-radio-on`: 1 when selected, 0 when not. With reduced motion, each preview shows
+ * the first frame of its loop.
+ *
+ * "Choose a plan": the bookcases of a reader, with the pictures of `public/shelves`. `Pro` has a
+ * wall of shelves, and `Free` only the three in the middle, seen from closer. The loop lasts 6
+ * seconds. In seconds: the indicator presses "Free" (0.9 to 1.14). From 1.29, the bookcases around
+ * leave and the view comes closer (to 2). It presses "Pro" (3.2 to 3.44). From 3.59, the view goes
+ * back, and the bookcases come from the left, the right and the top, one after the other (to 4.53).
+ */
+.kit-radio-library {
+  --kit-radio-library-loop: 6s;
+}
+:is(.kit-radio-library, .kit-radio-crossing) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+:is(.kit-radio-library-picture, .kit-radio-crossing-picture) {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+:is(.kit-radio-library-picture, .kit-radio-crossing-picture) > .kit-picture {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border-radius: 0;
+}
+
+.kit-radio-library [data-demo-option] {
+  animation: kit-radio-library-free var(--kit-radio-library-loop) step-end
+    infinite;
+}
+.kit-radio-library [data-demo-option='pro'] {
+  animation-name: kit-radio-library-pro;
+}
+/* The scale is on the pictures, not on a box around them, so that they stay sharp. */
+.kit-radio-library-picture > .kit-picture {
+  /* A little wider than the screen, so that no edge shows while they scale. */
+  left: -2px;
+  width: calc(100% + 4px);
+  max-width: none;
+  object-position: bottom;
+  transform-origin: bottom;
+  animation: kit-radio-library-wall var(--kit-radio-library-loop) infinite;
+}
+.kit-radio-library-picture > [data-demo-shelves='top'] {
+  animation-name: kit-radio-library-wall, kit-radio-library-top;
+}
+.kit-radio-library-picture > [data-demo-shelves='left'] {
+  animation-name: kit-radio-library-wall, kit-radio-library-left;
+}
+.kit-radio-library-picture > [data-demo-shelves='right'] {
+  animation-name: kit-radio-library-wall, kit-radio-library-right;
+}
+.kit-radio-library .kit-touch {
+  animation: kit-radio-library-touch var(--kit-radio-library-loop) infinite;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.kit-radio-library, .kit-radio-crossing)
+    [data-demo-option]
+    .kit-radio-circle {
+    border-color: color-mix(
+      in srgb,
+      var(--kit-color-primary) calc(var(--kit-radio-on) * 100%),
+      var(--kit-color-border)
+    );
+  }
+  :is(.kit-radio-library, .kit-radio-crossing)
+    [data-demo-option]
+    .kit-radio-dot {
+    opacity: var(--kit-radio-on);
+  }
+}
+
+@keyframes kit-radio-library-free {
+  0% {
+    --kit-radio-on: 0;
+    background: transparent;
+  }
+  15% {
+    --kit-radio-on: 0;
+    background: var(--kit-color-muted);
+  }
+  19% {
+    --kit-radio-on: 0;
+    background: transparent;
+  }
+  21.5% {
+    --kit-radio-on: 1;
+    background: transparent;
+  }
+  59.833% {
+    --kit-radio-on: 0;
+    background: transparent;
+  }
+}
+
+@keyframes kit-radio-library-pro {
+  0% {
+    --kit-radio-on: 1;
+    background: transparent;
+  }
+  21.5% {
+    --kit-radio-on: 0;
+    background: transparent;
+  }
+  53.333% {
+    --kit-radio-on: 0;
+    background: var(--kit-color-muted);
+  }
+  57.333% {
+    --kit-radio-on: 0;
+    background: transparent;
+  }
+  59.833% {
+    --kit-radio-on: 1;
+    background: transparent;
+  }
+}
+
+@keyframes kit-radio-library-wall {
+  0%,
+  21.5% {
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+  }
+  33.333%,
+  59.833% {
+    scale: 1.45;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+  }
+  73.167%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-radio-library-top {
+  0%,
+  21.5% {
+    translate: 0 0;
+    animation-timing-function: ease-in;
+  }
+  29.833%,
+  63.833% {
+    translate: 0 -100%;
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  75.5%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes kit-radio-library-left {
+  0%,
+  21.5% {
+    translate: 0 0;
+    animation-timing-function: ease-in;
+  }
+  29.833%,
+  59.833% {
+    translate: -50% 0;
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  71.5%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes kit-radio-library-right {
+  0%,
+  21.5% {
+    translate: 0 0;
+    animation-timing-function: ease-in;
+  }
+  29.833%,
+  61.833% {
+    translate: 50% 0;
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  73.5%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes kit-radio-library-touch {
+  0%,
+  2.5% {
+    left: 78%;
+    top: calc(100% + 32px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  5.833% {
+    left: 78%;
+    top: calc(100% + 32px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  12.5% {
+    left: 66%;
+    top: 25%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  15%,
+  19% {
+    left: 66%;
+    top: 25%;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  21.5% {
+    left: 66%;
+    top: 25%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  50.833% {
+    left: 66%;
+    top: 75%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  53.333%,
+  57.333% {
+    left: 66%;
+    top: 75%;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  59.833% {
+    left: 66%;
+    top: 75%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  67.5%,
+  100% {
+    left: 78%;
+    top: calc(100% + 32px);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
+ * "An option that is not available": the crossing to an island, with the pictures of
+ * `public/crossings`. The boat of the choice crosses the bay, and the time of arrival is its own.
+ * The cable car is closed: its cabin stays where it is, in the wind. The loop lasts 7 seconds. In
+ * seconds: the ferry is at sea. The indicator presses "Water taxi" (0.9 to 1.14): from 1.29, it
+ * takes the place of the ferry, and is at the island at 2.7. The indicator presses "Cable car" (3
+ * to 3.24), where nothing changes, as the row has no `onPress`, then "Ferry" (4.3 to 4.54). From
+ * 4.69, the ferry leaves again, and goes on at the same speed at the start of the loop.
+ */
+.kit-radio-crossing {
+  --kit-radio-crossing-loop: 7s;
+}
+.kit-radio-crossing-picture > .kit-type-title {
+  position: absolute;
+  top: var(--kit-spacing-md);
+  left: var(--kit-spacing-screen);
+  color: var(--kit-palette-white);
+}
+/* `style={{ opacity: opacity.disabled }}` on `ItemContent`. */
+.kit-radio-crossing .kit-item-content[data-disabled] {
+  opacity: var(--kit-opacity-disabled);
+}
+/* The two times share one place, and one shows at a time. */
+.kit-radio-crossing-time {
+  position: absolute;
+  top: calc(var(--kit-spacing-md) + var(--kit-spacing-xs));
+  right: var(--kit-spacing-screen);
+  display: grid;
+  color: var(--kit-palette-white);
+}
+.kit-radio-crossing-time > span {
+  grid-area: 1 / 1;
+  animation: kit-radio-crossing-time-ferry var(--kit-radio-crossing-loop)
+    step-end infinite;
+}
+.kit-radio-crossing-time > [data-demo-time='taxi'] {
+  opacity: 0;
+  animation-name: kit-radio-crossing-time-taxi;
+}
+
+/* The boats and the cabin are placed in the picture, from its lower left corner. */
+.kit-radio-crossing-picture
+  > :is(
+    .kit-radio-crossing-ferry,
+    .kit-radio-crossing-taxi,
+    .kit-radio-crossing-cabin
+  ) {
+  position: absolute;
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+}
+.kit-radio-crossing-picture > .kit-radio-crossing-ferry {
+  bottom: 28px;
+  left: 40px;
+  width: 98px;
+  translate: 81px 0;
+  animation: kit-radio-crossing-ferry-sail var(--kit-radio-crossing-loop)
+    infinite;
+}
+.kit-radio-crossing-picture > .kit-radio-crossing-taxi {
+  bottom: 14px;
+  left: 30px;
+  width: 82px;
+  opacity: 0;
+  animation: kit-radio-crossing-taxi-sail var(--kit-radio-crossing-loop)
+    infinite;
+}
+.kit-radio-crossing-picture > .kit-radio-crossing-cabin {
+  bottom: 63px;
+  left: 48px;
+  width: 40px;
+  transform-origin: top;
+  animation: kit-radio-crossing-sway 1.75s ease-in-out infinite;
+}
+
+.kit-radio-crossing [data-demo-option] {
+  animation: kit-radio-crossing-ferry var(--kit-radio-crossing-loop) step-end
+    infinite;
+}
+.kit-radio-crossing [data-demo-option='taxi'] {
+  animation-name: kit-radio-crossing-taxi;
+}
+.kit-radio-crossing .kit-touch {
+  animation: kit-radio-crossing-touch var(--kit-radio-crossing-loop) infinite;
+}
+
+@keyframes kit-radio-crossing-ferry {
+  0% {
+    --kit-radio-on: 1;
+    background: transparent;
+  }
+  18.429% {
+    --kit-radio-on: 0;
+    background: transparent;
+  }
+  61.429% {
+    --kit-radio-on: 0;
+    background: var(--kit-color-muted);
+  }
+  64.857% {
+    --kit-radio-on: 0;
+    background: transparent;
+  }
+  67% {
+    --kit-radio-on: 1;
+    background: transparent;
+  }
+}
+
+@keyframes kit-radio-crossing-taxi {
+  0% {
+    --kit-radio-on: 0;
+    background: transparent;
+  }
+  12.857% {
+    --kit-radio-on: 0;
+    background: var(--kit-color-muted);
+  }
+  16.286% {
+    --kit-radio-on: 0;
+    background: transparent;
+  }
+  18.429% {
+    --kit-radio-on: 1;
+    background: transparent;
+  }
+  67% {
+    --kit-radio-on: 0;
+    background: transparent;
+  }
+}
+
+@keyframes kit-radio-crossing-ferry-sail {
+  0% {
+    translate: 81px 0;
+    opacity: 1;
+    animation-timing-function: linear;
+  }
+  18.429% {
+    translate: 109px 0;
+    opacity: 1;
+    animation-timing-function: linear;
+  }
+  21.286% {
+    translate: 114px 0;
+    opacity: 0;
+    animation-timing-function: step-end;
+  }
+  67% {
+    translate: 30px 0;
+    opacity: 0;
+    animation-timing-function: linear;
+  }
+  69.857% {
+    translate: 34px 0;
+    opacity: 1;
+    animation-timing-function: linear;
+  }
+  100% {
+    translate: 81px 0;
+    opacity: 1;
+  }
+}
+
+@keyframes kit-radio-crossing-taxi-sail {
+  0%,
+  18.429% {
+    translate: 0px 0;
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  20.571% {
+    translate: 6px 0;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
+  }
+  38.571%,
+  67% {
+    translate: 170px 0;
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  69.857%,
+  100% {
+    translate: 170px 0;
+    opacity: 0;
+  }
+}
+
+@keyframes kit-radio-crossing-time-ferry {
+  0% {
+    opacity: 1;
+  }
+  18.429% {
+    opacity: 0;
+  }
+  67% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-radio-crossing-time-taxi {
+  0% {
+    opacity: 0;
+  }
+  18.429% {
+    opacity: 1;
+  }
+  67% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-radio-crossing-sway {
+  0%,
+  100% {
+    rotate: -7deg;
+  }
+  50% {
+    rotate: 8deg;
+  }
+}
+
+@keyframes kit-radio-crossing-touch {
+  0%,
+  2.143% {
+    left: 78%;
+    top: calc(100% + 20px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  5% {
+    left: 78%;
+    top: calc(100% + 20px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  10.714% {
+    left: 66%;
+    top: 50%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  12.857%,
+  16.286% {
+    left: 66%;
+    top: 50%;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  18.429% {
+    left: 66%;
+    top: 50%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  40.714% {
+    left: 66%;
+    top: 83.333%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  42.857%,
+  46.286% {
+    left: 66%;
+    top: 83.333%;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  48.429% {
+    left: 66%;
+    top: 83.333%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  59.286% {
+    left: 66%;
+    top: 16.667%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  61.429%,
+  64.857% {
+    left: 66%;
+    top: 16.667%;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  67% {
+    left: 66%;
+    top: 16.667%;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  73.571%,
+  100% {
+    left: 78%;
+    top: calc(100% + 20px);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.kit-radio-library, .kit-radio-crossing) [data-demo-option],
+  .kit-radio-library-picture > .kit-picture,
+  .kit-radio-crossing-picture > img[class],
+  .kit-radio-crossing-time > [data-demo-time] {
     animation: none;
   }
 }
