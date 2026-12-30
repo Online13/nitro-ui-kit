@@ -22361,6 +22361,1405 @@
   }
 }
 
+/*
+ * The use cases of the Accordion page. In each one, a `kit-touch` presses the headers between
+ * their title and their chevron, so both stay in full view. A press runs as in the top preview:
+ * the header fades to `motion.pressOpacity`, and the section changes `motion.press` after the
+ * release, 0.39 seconds after the press, at once, with no animation, as the component does. The
+ * loops last 6.6 seconds. With reduced motion, each preview shows the first frame of its loop.
+ *
+ * `kit-accordion-play` is an accordion that the loop drives. `--kit-accordion-expanded` is the
+ * state of a section, 1 when it is open: the height of its content, its chevron and the value in
+ * its header (`kit-accordion-closed-value`) read it. `--kit-accordion-play-content` is the height
+ * of an open content, with the space under it, as the indicator must know where the next header
+ * is. `data-demo-section` names the keyframes of a section.
+ */
+@property --kit-accordion-expanded {
+  syntax: '<integer>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.kit-accordion-play {
+  /* From the top of a section to the top of the next one, both closed. */
+  --kit-accordion-play-step: calc(
+    var(--kit-size-hit-target) + var(--kit-size-hairline)
+  );
+}
+.kit-accordion-play .kit-accordion-item[data-open] {
+  --kit-accordion-expanded: 1;
+}
+.kit-accordion-play .kit-accordion-content {
+  display: block;
+  height: calc(
+    var(--kit-accordion-expanded) * var(--kit-accordion-play-content)
+  );
+  padding-bottom: 0;
+  overflow: hidden;
+}
+.kit-accordion-play .kit-accordion-item .kit-accordion-chevron {
+  rotate: calc(var(--kit-accordion-expanded) * 180deg);
+}
+.kit-accordion-closed-value {
+  opacity: calc(1 - var(--kit-accordion-expanded));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kit-accordion-play [data-demo-section] {
+    animation: var(--kit-accordion-play-open) 6.6s step-end infinite;
+  }
+  .kit-accordion-play [data-demo-section] > .kit-accordion-trigger {
+    animation: var(--kit-accordion-play-press) 6.6s infinite;
+  }
+}
+
+/* The picture over the accordion of a use case: it fills the free height of the screen. */
+.kit-accordion-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.kit-accordion-picture {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.kit-accordion-picture > .kit-picture {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border-radius: 0;
+  object-position: bottom;
+}
+.kit-accordion-picture-title {
+  position: absolute;
+  top: var(--kit-spacing-xl);
+  right: var(--kit-spacing-screen);
+  left: var(--kit-spacing-screen);
+  color: var(--kit-palette-white);
+}
+
+/*
+ * "Frequent questions": the help of a treehouse, for its guests, with pictures of
+ * `public/treehouse`. The picture shows the open answer: the rope ladder comes down, the stove
+ * is lit, or it rains. In seconds: the indicator presses the second question (1.2), the third
+ * (3.3), then the first (5.4), and goes away while an answer is read. One answer is always open, and each has two lines.
+ */
+.kit-accordion-treehouse {
+  --kit-accordion-play-content: calc(
+    var(--kit-type-body-line) * 2 + var(--kit-spacing-lg)
+  );
+}
+.kit-accordion-treehouse [data-demo-section='1'] {
+  --kit-accordion-play-open: kit-accordion-treehouse-open-1;
+  --kit-accordion-play-press: kit-accordion-treehouse-press-1;
+}
+.kit-accordion-treehouse [data-demo-section='2'] {
+  --kit-accordion-play-open: kit-accordion-treehouse-open-2;
+  --kit-accordion-play-press: kit-accordion-treehouse-press-2;
+}
+.kit-accordion-treehouse [data-demo-section='3'] {
+  --kit-accordion-play-open: kit-accordion-treehouse-open-3;
+  --kit-accordion-play-press: kit-accordion-treehouse-press-3;
+}
+.kit-accordion-treehouse
+  :is([data-demo-answer='stove'], [data-demo-answer='rain']) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kit-accordion-treehouse [data-demo-answer='ladder'] {
+    animation: kit-accordion-treehouse-ladder 6.6s infinite;
+  }
+  .kit-accordion-treehouse [data-demo-answer='stove'] {
+    animation: kit-accordion-treehouse-stove 6.6s infinite;
+  }
+  .kit-accordion-treehouse [data-demo-answer='rain'] {
+    animation: kit-accordion-treehouse-rain 6.6s infinite;
+  }
+  .kit-accordion-treehouse .kit-touch {
+    animation: kit-accordion-treehouse-touch 6.6s infinite;
+  }
+}
+
+@keyframes kit-accordion-treehouse-open-1 {
+  0% {
+    --kit-accordion-expanded: 1;
+  }
+  24.091% {
+    --kit-accordion-expanded: 0;
+  }
+  87.727% {
+    --kit-accordion-expanded: 1;
+  }
+}
+
+@keyframes kit-accordion-treehouse-open-2 {
+  0% {
+    --kit-accordion-expanded: 0;
+  }
+  24.091% {
+    --kit-accordion-expanded: 1;
+  }
+  55.909% {
+    --kit-accordion-expanded: 0;
+  }
+}
+
+@keyframes kit-accordion-treehouse-open-3 {
+  0% {
+    --kit-accordion-expanded: 0;
+  }
+  55.909% {
+    --kit-accordion-expanded: 1;
+  }
+  87.727% {
+    --kit-accordion-expanded: 0;
+  }
+}
+
+@keyframes kit-accordion-treehouse-press-2 {
+  0% {
+    opacity: 1;
+  }
+  18.182% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  20.455% {
+    opacity: var(--kit-motion-press-opacity);
+  }
+  21.818% {
+    opacity: var(--kit-motion-press-opacity);
+    animation-timing-function: ease-out;
+  }
+  24.091% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-accordion-treehouse-press-3 {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  52.273% {
+    opacity: var(--kit-motion-press-opacity);
+  }
+  53.636% {
+    opacity: var(--kit-motion-press-opacity);
+    animation-timing-function: ease-out;
+  }
+  55.909% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-accordion-treehouse-press-1 {
+  0% {
+    opacity: 1;
+  }
+  81.818% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  84.091% {
+    opacity: var(--kit-motion-press-opacity);
+  }
+  85.455% {
+    opacity: var(--kit-motion-press-opacity);
+    animation-timing-function: ease-out;
+  }
+  87.727% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-accordion-treehouse-touch {
+  0% {
+    left: 88%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-accordion-play-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 0;
+    scale: 1;
+  }
+  6.061% {
+    left: 88%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-accordion-play-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  9.091% {
+    left: 88%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-accordion-play-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  16.364% {
+    left: 74%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-accordion-play-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  18.182% {
+    left: 74%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-accordion-play-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 0.85;
+  }
+  21.818% {
+    left: 74%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-accordion-play-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  24.091% {
+    left: 74%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-accordion-play-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 1;
+  }
+  25.758% {
+    left: 74%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-accordion-play-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  29.545% {
+    left: 74%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-accordion-play-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 0;
+    scale: 1;
+  }
+  37.121% {
+    left: 74%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-accordion-play-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  40.909% {
+    left: 74%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-accordion-play-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  48.182% {
+    left: 74%;
+    top: calc(
+      var(--kit-accordion-play-step) * 2 + var(--kit-accordion-play-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  50% {
+    left: 74%;
+    top: calc(
+      var(--kit-accordion-play-step) * 2 + var(--kit-accordion-play-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 0.85;
+  }
+  53.636% {
+    left: 74%;
+    top: calc(
+      var(--kit-accordion-play-step) * 2 + var(--kit-accordion-play-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  55.909% {
+    left: 74%;
+    top: calc(
+      var(--kit-accordion-play-step) * 2 + var(--kit-accordion-play-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 1;
+  }
+  57.576% {
+    left: 74%;
+    top: calc(
+      var(--kit-accordion-play-step) * 2 + var(--kit-accordion-play-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  61.364% {
+    left: 74%;
+    top: calc(
+      var(--kit-accordion-play-step) * 2 + var(--kit-accordion-play-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 0;
+    scale: 1;
+  }
+  68.939% {
+    left: 74%;
+    top: calc(
+      var(--kit-accordion-play-step) * 2 + var(--kit-accordion-play-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  72.727% {
+    left: 74%;
+    top: calc(
+      var(--kit-accordion-play-step) * 2 + var(--kit-accordion-play-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  80% {
+    left: 74%;
+    top: calc(
+      var(--kit-accordion-play-step) * 0 + var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  81.818% {
+    left: 74%;
+    top: calc(
+      var(--kit-accordion-play-step) * 0 + var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 0.85;
+  }
+  85.455% {
+    left: 74%;
+    top: calc(
+      var(--kit-accordion-play-step) * 0 + var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  87.727% {
+    left: 74%;
+    top: calc(
+      var(--kit-accordion-play-step) * 0 + var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 1;
+  }
+  89.394% {
+    left: 74%;
+    top: calc(
+      var(--kit-accordion-play-step) * 0 + var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  96.212% {
+    left: 88%;
+    top: calc(
+      var(--kit-accordion-play-step) * 0 + var(--kit-size-hit-target) / 2
+    );
+    opacity: 0;
+    scale: 1;
+  }
+  100% {
+    left: 88%;
+    top: calc(
+      var(--kit-accordion-play-step) * 0 + var(--kit-size-hit-target) / 2
+    );
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@keyframes kit-accordion-treehouse-ladder {
+  0% {
+    clip-path: inset(0 0 0 0);
+  }
+  24.091% {
+    clip-path: inset(0 0 0 0);
+    animation-timing-function: ease-out;
+  }
+  31.667% {
+    clip-path: inset(0 0 40% 0);
+  }
+  87.727% {
+    clip-path: inset(0 0 40% 0);
+    animation-timing-function: ease-out;
+  }
+  95.303% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes kit-accordion-treehouse-stove {
+  0% {
+    opacity: 0;
+  }
+  24.091% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  30.152% {
+    opacity: 1;
+  }
+  55.909% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  61.97% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-accordion-treehouse-rain {
+  0% {
+    opacity: 0;
+  }
+  55.909% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  61.97% {
+    opacity: 1;
+  }
+  87.727% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  93.788% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/*
+ * "Details of a product": the page of a book, with its cover, and other books under the card.
+ * Both sections start open. In seconds: the indicator closes "Details" (1.2) and "Shipping"
+ * (2.4), and the books come up, then it opens "Details" (3.9) and "Shipping" (5.1) again.
+ */
+.kit-accordion-book {
+  --kit-accordion-book-facts: calc(
+    var(--kit-type-body-strong-line) + var(--kit-type-secondary-line) +
+      var(--kit-spacing-lg)
+  );
+  height: 100%;
+  overflow: hidden;
+}
+.kit-accordion-book [data-demo-section='1'] {
+  --kit-accordion-play-content: var(--kit-accordion-book-facts);
+}
+.kit-accordion-book [data-demo-section='2'] {
+  --kit-accordion-play-content: calc(
+    var(--kit-type-body-line) + var(--kit-spacing-lg)
+  );
+}
+.kit-accordion-book [data-demo-section='1'] {
+  --kit-accordion-play-open: kit-accordion-book-open-1;
+  --kit-accordion-play-press: kit-accordion-book-press-1;
+}
+.kit-accordion-book [data-demo-section='2'] {
+  --kit-accordion-play-open: kit-accordion-book-open-2;
+  --kit-accordion-play-press: kit-accordion-book-press-2;
+}
+.kit-accordion-book-card {
+  padding: 0 var(--kit-spacing-lg);
+}
+.kit-accordion-book-facts {
+  display: flex;
+  gap: var(--kit-spacing-xxl);
+}
+
+.kit-accordion-book-head {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--kit-spacing-lg);
+  height: 160px;
+  padding: 0 var(--kit-spacing-screen);
+}
+/* The light of the cover behind it, out of focus. */
+.kit-accordion-book-glow {
+  position: absolute;
+  inset: -20px -40px 0;
+  opacity: 0.35;
+  filter: blur(28px);
+}
+.kit-accordion-book-cover {
+  position: relative;
+  flex: none;
+  width: 84px;
+  height: 126px;
+  overflow: hidden;
+  border-radius: var(--kit-spacing-xs);
+  box-shadow: var(--kit-shadow);
+}
+.kit-accordion-book-head > .kit-stack {
+  position: relative;
+}
+.kit-accordion-book-shelf {
+  display: flex;
+  gap: var(--kit-spacing-md);
+}
+.kit-accordion-book-shelf > span {
+  flex: 1;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: var(--kit-spacing-xs);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kit-accordion-book .kit-touch {
+    animation: kit-accordion-book-touch 6.6s infinite;
+  }
+}
+
+@keyframes kit-accordion-book-open-1 {
+  0% {
+    --kit-accordion-expanded: 1;
+  }
+  24.091% {
+    --kit-accordion-expanded: 0;
+  }
+  65% {
+    --kit-accordion-expanded: 1;
+  }
+}
+
+@keyframes kit-accordion-book-open-2 {
+  0% {
+    --kit-accordion-expanded: 1;
+  }
+  42.273% {
+    --kit-accordion-expanded: 0;
+  }
+  83.182% {
+    --kit-accordion-expanded: 1;
+  }
+}
+
+@keyframes kit-accordion-book-press-1 {
+  0% {
+    opacity: 1;
+  }
+  18.182% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  20.455% {
+    opacity: var(--kit-motion-press-opacity);
+  }
+  21.818% {
+    opacity: var(--kit-motion-press-opacity);
+    animation-timing-function: ease-out;
+  }
+  24.091% {
+    opacity: 1;
+  }
+  59.091% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  61.364% {
+    opacity: var(--kit-motion-press-opacity);
+  }
+  62.727% {
+    opacity: var(--kit-motion-press-opacity);
+    animation-timing-function: ease-out;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-accordion-book-press-2 {
+  0% {
+    opacity: 1;
+  }
+  36.364% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  38.636% {
+    opacity: var(--kit-motion-press-opacity);
+  }
+  40% {
+    opacity: var(--kit-motion-press-opacity);
+    animation-timing-function: ease-out;
+  }
+  42.273% {
+    opacity: 1;
+  }
+  77.273% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  79.545% {
+    opacity: var(--kit-motion-press-opacity);
+  }
+  80.909% {
+    opacity: var(--kit-motion-press-opacity);
+    animation-timing-function: ease-out;
+  }
+  83.182% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-accordion-book-touch {
+  0% {
+    left: 84%;
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 0;
+    scale: 1;
+  }
+  6.061% {
+    left: 84%;
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  9.091% {
+    left: 84%;
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  16.364% {
+    left: 68%;
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  18.182% {
+    left: 68%;
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 0.85;
+  }
+  21.818% {
+    left: 68%;
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  24.091% {
+    left: 68%;
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 1;
+  }
+  26.515% {
+    left: 68%;
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  34.545% {
+    left: 68%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  36.364% {
+    left: 68%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 0.85;
+  }
+  40% {
+    left: 68%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  42.273% {
+    left: 68%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 1;
+  }
+  49.242% {
+    left: 68%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  57.273% {
+    left: 68%;
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  59.091% {
+    left: 68%;
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 0.85;
+  }
+  62.727% {
+    left: 68%;
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  65% {
+    left: 68%;
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 1;
+  }
+  67.424% {
+    left: 68%;
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  75.455% {
+    left: 68%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-accordion-book-facts) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  77.273% {
+    left: 68%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-accordion-book-facts) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 0.85;
+  }
+  80.909% {
+    left: 68%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-accordion-book-facts) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  83.182% {
+    left: 68%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-accordion-book-facts) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 1;
+  }
+  84.848% {
+    left: 68%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-accordion-book-facts) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  91.667% {
+    left: 84%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-accordion-book-facts) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 0;
+    scale: 1;
+  }
+  100% {
+    left: 84%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-accordion-book-facts) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
+ * "Groups of filters": the filters of a parasol shop, under the parasols they leave, with pictures of
+ * `public/parasols`. In seconds: the indicator presses the "Blue" chip (1.2), and the parasols and
+ * their count change. It opens "Shape" (2.6), so "Color" closes and says "Blue", then "Color" again
+ * (4.1), and presses "Coral" (5.3). It touches the end corner of a chip, beside its label: the
+ * chips are read with anchor positioning, and where it is not supported the indicator is hidden.
+ */
+.kit-accordion-parasols {
+  /* The height of a Chip, and the space under it. */
+  --kit-accordion-play-content: calc(
+    var(--kit-type-body-strong-line) + var(--kit-spacing-sm) * 2 +
+      var(--kit-size-hairline) * 2 + var(--kit-spacing-lg)
+  );
+}
+.kit-accordion-parasols [data-demo-section='1'] {
+  --kit-accordion-play-open: kit-accordion-parasols-open-1;
+  --kit-accordion-play-press: kit-accordion-parasols-press-1;
+}
+.kit-accordion-parasols [data-demo-section='2'] {
+  --kit-accordion-play-open: kit-accordion-parasols-open-2;
+  --kit-accordion-play-press: kit-accordion-parasols-press-2;
+}
+.kit-accordion-parasols-counts {
+  display: grid;
+  justify-items: end;
+}
+.kit-accordion-parasols-counts > * {
+  grid-area: 1 / 1;
+}
+.kit-accordion-parasols-counts > [data-demo-color='blue'] {
+  visibility: hidden;
+}
+.kit-accordion-parasols .kit-picture[data-demo-color='blue'] {
+  opacity: 0;
+}
+.kit-accordion-parasols .kit-chip[data-demo-color='coral'] {
+  anchor-name: --kit-accordion-parasols-coral;
+}
+.kit-accordion-parasols .kit-chip[data-demo-color='blue'] {
+  anchor-name: --kit-accordion-parasols-blue;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kit-accordion-parasols .kit-picture[data-demo-color='coral'] {
+    animation: kit-accordion-parasols-coral-parasols 6.6s infinite;
+  }
+  .kit-accordion-parasols-counts > [data-demo-color='coral'] {
+    animation: kit-accordion-parasols-coral-count 6.6s step-end infinite;
+  }
+  .kit-accordion-parasols .kit-chip[data-demo-color='coral'] {
+    animation:
+      kit-accordion-parasols-coral 6.6s step-end infinite,
+      kit-accordion-parasols-chip-coral 6.6s infinite;
+  }
+  .kit-accordion-parasols .kit-picture[data-demo-color='blue'] {
+    animation: kit-accordion-parasols-blue-parasols 6.6s infinite;
+  }
+  .kit-accordion-parasols-counts > [data-demo-color='blue'] {
+    animation: kit-accordion-parasols-blue-count 6.6s step-end infinite;
+  }
+  .kit-accordion-parasols .kit-chip[data-demo-color='blue'] {
+    animation:
+      kit-accordion-parasols-blue 6.6s step-end infinite,
+      kit-accordion-parasols-chip-blue 6.6s infinite;
+  }
+  .kit-accordion-parasols .kit-touch {
+    animation: kit-accordion-parasols-touch 6.6s infinite;
+  }
+}
+
+@keyframes kit-accordion-parasols-open-1 {
+  0% {
+    --kit-accordion-expanded: 0;
+  }
+  45.303% {
+    --kit-accordion-expanded: 1;
+  }
+  68.03% {
+    --kit-accordion-expanded: 0;
+  }
+}
+
+@keyframes kit-accordion-parasols-open-2 {
+  0% {
+    --kit-accordion-expanded: 1;
+  }
+  45.303% {
+    --kit-accordion-expanded: 0;
+  }
+  68.03% {
+    --kit-accordion-expanded: 1;
+  }
+}
+
+@keyframes kit-accordion-parasols-press-1 {
+  0% {
+    opacity: 1;
+  }
+  39.394% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  41.667% {
+    opacity: var(--kit-motion-press-opacity);
+  }
+  43.03% {
+    opacity: var(--kit-motion-press-opacity);
+    animation-timing-function: ease-out;
+  }
+  45.303% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-accordion-parasols-press-2 {
+  0% {
+    opacity: 1;
+  }
+  62.121% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  64.394% {
+    opacity: var(--kit-motion-press-opacity);
+  }
+  65.758% {
+    opacity: var(--kit-motion-press-opacity);
+    animation-timing-function: ease-out;
+  }
+  68.03% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-accordion-parasols-touch {
+  0% {
+    left: 88%;
+    top: calc(anchor(--kit-accordion-parasols-blue bottom) - 3px);
+    opacity: 0;
+    scale: 1;
+  }
+  6.061% {
+    left: 88%;
+    top: calc(anchor(--kit-accordion-parasols-blue bottom) - 3px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  9.091% {
+    left: 88%;
+    top: calc(anchor(--kit-accordion-parasols-blue bottom) - 3px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  16.364% {
+    left: calc(anchor(--kit-accordion-parasols-blue right) - 1px);
+    top: calc(anchor(--kit-accordion-parasols-blue bottom) - 3px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  18.182% {
+    left: calc(anchor(--kit-accordion-parasols-blue right) - 1px);
+    top: calc(anchor(--kit-accordion-parasols-blue bottom) - 3px);
+    opacity: 1;
+    scale: 0.85;
+  }
+  21.818% {
+    left: calc(anchor(--kit-accordion-parasols-blue right) - 1px);
+    top: calc(anchor(--kit-accordion-parasols-blue bottom) - 3px);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  24.091% {
+    left: calc(anchor(--kit-accordion-parasols-blue right) - 1px);
+    top: calc(anchor(--kit-accordion-parasols-blue bottom) - 3px);
+    opacity: 1;
+    scale: 1;
+  }
+  29.545% {
+    left: calc(anchor(--kit-accordion-parasols-blue right) - 1px);
+    top: calc(anchor(--kit-accordion-parasols-blue bottom) - 3px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  37.576% {
+    left: 56%;
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  39.394% {
+    left: 56%;
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 0.85;
+  }
+  43.03% {
+    left: 56%;
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  45.303% {
+    left: 56%;
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 1;
+  }
+  52.273% {
+    left: 56%;
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  60.303% {
+    left: 56%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-accordion-play-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  62.121% {
+    left: 56%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-accordion-play-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 0.85;
+  }
+  65.758% {
+    left: 56%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-accordion-play-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  68.03% {
+    left: 56%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-accordion-play-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 1;
+  }
+  70.455% {
+    left: 56%;
+    top: calc(
+      var(--kit-accordion-play-step) * 1 + var(--kit-accordion-play-content) +
+        var(--kit-size-hit-target) / 2
+    );
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  78.485% {
+    left: calc(anchor(--kit-accordion-parasols-coral right) - 1px);
+    top: calc(anchor(--kit-accordion-parasols-coral bottom) - 3px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  80.303% {
+    left: calc(anchor(--kit-accordion-parasols-coral right) - 1px);
+    top: calc(anchor(--kit-accordion-parasols-coral bottom) - 3px);
+    opacity: 1;
+    scale: 0.85;
+  }
+  83.939% {
+    left: calc(anchor(--kit-accordion-parasols-coral right) - 1px);
+    top: calc(anchor(--kit-accordion-parasols-coral bottom) - 3px);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  86.212% {
+    left: calc(anchor(--kit-accordion-parasols-coral right) - 1px);
+    top: calc(anchor(--kit-accordion-parasols-coral bottom) - 3px);
+    opacity: 1;
+    scale: 1;
+  }
+  87.879% {
+    left: calc(anchor(--kit-accordion-parasols-coral right) - 1px);
+    top: calc(anchor(--kit-accordion-parasols-coral bottom) - 3px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  94.697% {
+    left: 40%;
+    top: calc(100% - 20px);
+    opacity: 0;
+    scale: 1;
+  }
+  100% {
+    left: 40%;
+    top: calc(100% - 20px);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@keyframes kit-accordion-parasols-chip-blue {
+  0% {
+    scale: 1;
+  }
+  18.182% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  20.455% {
+    scale: var(--kit-motion-press-scale);
+  }
+  21.818% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  24.091% {
+    scale: 1;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-accordion-parasols-chip-coral {
+  0% {
+    scale: 1;
+  }
+  80.303% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  82.576% {
+    scale: var(--kit-motion-press-scale);
+  }
+  83.939% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  86.212% {
+    scale: 1;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-accordion-parasols-coral {
+  0% {
+    border-color: var(--kit-color-text);
+    background: var(--kit-color-text);
+    color: var(--kit-color-background);
+  }
+  24.091% {
+    border-color: var(--kit-color-border);
+    background: transparent;
+    color: var(--kit-color-text);
+  }
+  86.212% {
+    border-color: var(--kit-color-text);
+    background: var(--kit-color-text);
+    color: var(--kit-color-background);
+  }
+}
+
+@keyframes kit-accordion-parasols-blue {
+  0% {
+    border-color: var(--kit-color-border);
+    background: transparent;
+    color: var(--kit-color-text);
+  }
+  24.091% {
+    border-color: var(--kit-color-text);
+    background: var(--kit-color-text);
+    color: var(--kit-color-background);
+  }
+  86.212% {
+    border-color: var(--kit-color-border);
+    background: transparent;
+    color: var(--kit-color-text);
+  }
+}
+
+@keyframes kit-accordion-parasols-coral-parasols {
+  0% {
+    opacity: 1;
+  }
+  24.091% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  28.636% {
+    opacity: 0;
+  }
+  86.212% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  90.758% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-accordion-parasols-blue-parasols {
+  0% {
+    opacity: 0;
+  }
+  24.091% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  28.636% {
+    opacity: 1;
+  }
+  86.212% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  90.758% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-accordion-parasols-coral-count {
+  0% {
+    visibility: visible;
+  }
+  24.091% {
+    visibility: hidden;
+  }
+  86.212% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-accordion-parasols-blue-count {
+  0% {
+    visibility: hidden;
+  }
+  24.091% {
+    visibility: visible;
+  }
+  86.212% {
+    visibility: hidden;
+  }
+}
+
+@supports not (anchor-name: --kit-accordion-parasols-coral) {
+  .kit-accordion-parasols .kit-touch {
+    display: none;
+  }
+}
+
 /* ---------- Dialog ---------- */
 
 /*
