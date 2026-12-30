@@ -206,25 +206,97 @@ function ReminderCard({
 
 `color="destructive"` marks an action that deletes data. Put it in a confirmation, with a way out next to it.
 
-<PhonePreview view="bottom">
-  <div className="kit-body" data-safe-area="bottom">
-    <div className="kit-surface kit-stack" data-padding="lg" data-gap="lg">
-      <div className="kit-stack" data-gap="xs">
-        <span className="kit-type-heading">Delete "Summer reads"?</span>
-        <span className="kit-type-secondary" data-text-color="secondary">
-          The list is deleted on all your devices. Its 12 books stay in your
-          library.
+<PhonePreview view="full">
+  <div className="kit-button-delete-demo">
+    <div className="kit-button-delete-screen">
+      <div className="kit-app-bar">
+        <span className="kit-icon-button">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+            </svg>
+          </span>
+        </span>
+        <span className="kit-app-bar-title kit-type-title">Summer reads</span>
+        <span className="kit-icon-button" data-demo-press="1">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
+            </svg>
+          </span>
         </span>
       </div>
-      <div className="kit-stack" data-gap="xs">
-        <span className="kit-button" data-color="destructive">
-          <span>Delete list</span>
+      <div className="kit-body">
+        <span className="kit-type-secondary" data-text-color="secondary">
+          12 books
         </span>
-        <span className="kit-button" data-variant="ghost">
-          <span>Cancel</span>
-        </span>
+        <div className="kit-button-delete-covers">
+          <img
+            className="kit-picture"
+            src="/covers/treasure-island.jpg"
+            alt=""
+          />
+          <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
+          <img className="kit-picture" src="/covers/wizard-of-oz.jpg" alt="" />
+          <img className="kit-picture" src="/covers/tom-sawyer.jpg" alt="" />
+          <img
+            className="kit-picture"
+            src="/covers/anne-of-green-gables.jpg"
+            alt=""
+          />
+          <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
+          <img
+            className="kit-picture"
+            src="/covers/alice-in-wonderland.jpg"
+            alt=""
+          />
+          <img
+            className="kit-picture"
+            src="/covers/wind-in-the-willows.jpg"
+            alt=""
+          />
+          <img
+            className="kit-picture"
+            src="/covers/huckleberry-finn.jpg"
+            alt=""
+          />
+          <img className="kit-picture" src="/covers/peter-rabbit.jpg" alt="" />
+          <img
+            className="kit-picture"
+            src="/covers/hound-of-the-baskervilles.jpg"
+            alt=""
+          />
+          <img className="kit-picture" src="/covers/dracula.jpg" alt="" />
+        </div>
       </div>
     </div>
+    <div className="kit-layer" data-align="end">
+      <div className="kit-layer-backdrop" />
+      <div className="kit-body kit-button-delete-panel" data-safe-area="bottom">
+        <div className="kit-surface kit-stack" data-padding="lg" data-gap="lg">
+          <div className="kit-stack" data-gap="xs">
+            <span className="kit-type-heading">Delete "Summer reads"?</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              The list is deleted on all your devices. Its 12 books stay in your
+              library.
+            </span>
+          </div>
+          <div className="kit-stack" data-gap="xs">
+            <span
+              className="kit-button"
+              data-color="destructive"
+              data-demo-press="2"
+            >
+              <span>Delete list</span>
+            </span>
+            <span className="kit-button" data-variant="ghost">
+              <span>Cancel</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span className="kit-touch" aria-hidden="true" />
   </div>
 </PhonePreview>
 
