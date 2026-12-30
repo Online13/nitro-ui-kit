@@ -699,7 +699,7 @@ function StepActions() {
 
 ### Views outside the panel
 
-A title placed on the backdrop stays at the top of the screen. The close button in `BottomSheetFloating` stays just above the panel, also during a drag.
+The title and the close button are in `BottomSheetFloating`: they stay just above the panel, also during a drag.
 
 <PhonePreview view="full">
   <div className="kit-bottom-sheet-scene" data-full data-scene="cone">
@@ -731,11 +731,11 @@ A title placed on the backdrop stays at the top of the screen. The close button 
       <span>Add a scoop</span>
     </span>
     <div className="kit-bottom-sheet-layer">
-      <span className="kit-bottom-sheet-title kit-type-heading">
+      <div className="kit-bottom-sheet-moving">
+        <div className="kit-bottom-sheet-floating" data-row>      <span className="kit-bottom-sheet-title kit-type-heading">
         Choose a flavor
       </span>
-      <div className="kit-bottom-sheet-moving">
-        <div className="kit-bottom-sheet-floating">
+
           <span
             className="kit-icon-button"
             data-background="surface"
@@ -802,25 +802,22 @@ A title placed on the backdrop stays at the top of the screen. The close button 
       </div>
     </div>
     <span className="kit-touch" aria-hidden="true" />
+
   </div>
 </PhonePreview>
 
 ```tsx
 <BottomSheet ref={sheet}>
   <BottomSheetBackdrop />
-  <View
+  <BottomSheetFloating
     layout={{
-      position: 'absolute',
-      top: insets.top + spacing.md,
-      left: spacing.screen,
-      paddingHorizontal: spacing.md,
-      paddingVertical: spacing.sm,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
     }}
-    style={{ background: theme.surface, cornerRadius: radius.sm }}
   >
-    <Title>Choose a flavor</Title>
-  </View>
-  <BottomSheetFloating>
+    {/* White in light and in dark, as the backdrop is dark in both. */}
+    <Title color="onAccent">Choose a flavor</Title>
     <IconButton
       icon={icons.close}
       background={theme.surface}

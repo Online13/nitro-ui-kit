@@ -31534,8 +31534,7 @@
 
 /*
  * The layer over a phone screen, status bar included: the backdrop, black at 40%, and the sheet at
- * the bottom. `data-no-backdrop`: the screen behind is not dimmed. `kit-bottom-sheet-title` is a
- * view placed on the backdrop, under the top safe area (59).
+ * the bottom. `data-no-backdrop`: the screen behind is not dimmed.
  */
 .kit-bottom-sheet-layer {
   position: absolute;
@@ -31550,13 +31549,15 @@
   background: none;
 }
 
+/* `flexDirection: 'row'`, with a title at the start, in white on the backdrop in both schemes. */
+.kit-bottom-sheet-floating[data-row] {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
 .kit-bottom-sheet-title {
-  position: absolute;
-  top: calc(59px + var(--kit-spacing-md));
-  left: var(--kit-spacing-screen);
-  padding: var(--kit-spacing-sm) var(--kit-spacing-md);
-  border-radius: var(--kit-radius-sm);
-  background: var(--kit-color-surface);
+  color: var(--kit-color-on-accent);
 }
 
 .kit-bottom-sheet-form {
@@ -33014,7 +33015,7 @@
 
 /*
  * "Views outside the panel": the counter of an ice cream shop. The button opens the sheet, with its
- * title on the backdrop, at the top of the screen, and the close button above the panel. The
+ * title and the close button on the backdrop, just above the panel: they move with it. The
  * indicator presses `Pistachio`: a scoop drops on the cone, in view behind the backdrop. Then it
  * presses the close button.
  */
@@ -33025,7 +33026,7 @@
 .kit-bottom-sheet-counter {
   position: absolute;
   inset: 0 0 auto;
-  height: 560px;
+  height: 580px;
 }
 .kit-bottom-sheet-counter > img {
   margin: 0;
@@ -33096,9 +33097,6 @@
   }
   .kit-bottom-sheet-scene[data-scene='cone'] [data-demo-press='close'] {
     animation: kit-bottom-sheet-cone-close var(--kit-bottom-sheet-loop) infinite;
-  }
-  .kit-bottom-sheet-scene[data-scene='cone'] .kit-bottom-sheet-title {
-    animation: kit-bottom-sheet-cone-title var(--kit-bottom-sheet-loop) infinite;
   }
   .kit-bottom-sheet-scene[data-scene='cone'] [data-part='second'] {
     animation: kit-bottom-sheet-cone-scoop var(--kit-bottom-sheet-loop) infinite;
@@ -33184,23 +33182,7 @@
     scale: 1;
   }
 }
-@keyframes kit-bottom-sheet-cone-title {
-  0%,
-  15.741% {
-    opacity: 0;
-    animation-timing-function: ease-out;
-  }
-  20.37%,
-  65.741% {
-    opacity: 1;
-    animation-timing-function: ease-out;
-  }
-  70.37%,
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes kit-bottom-sheet-cone-scoop {
+keyframes kit-bottom-sheet-cone-scoop {
   0%,
   37.963% {
     opacity: 0;
