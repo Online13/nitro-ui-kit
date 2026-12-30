@@ -1,3 +1,3 @@
 # Luggage pictures
 
-The suitcase shown in the component previews of a packing app. It is drawn for these docs.
+The pictures shown in the component previews of a packing app. They are drawn for these docs.

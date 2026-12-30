@@ -1,28 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 361 264">
-  <defs>
-    <linearGradient id="leather" x1="0" x2="0" y1="0" y2="1">
-      <stop offset="0" stop-color="#c98a55" />
-      <stop offset="1" stop-color="#a96a3a" />
-    </linearGradient>
-    <linearGradient id="lining" x1="0" x2="0" y1="0" y2="1">
-      <stop offset="0" stop-color="#d9c9ab" />
-      <stop offset=".12" stop-color="#eadfc8" />
-      <stop offset="1" stop-color="#f1e8d6" />
-    </linearGradient>
-  </defs>
-  <path fill="none" stroke="#7d4a26" stroke-width="8" stroke-linecap="round" d="M146 250v4q0 6 8 6h53q8 0 8-6v-4" />
-  <rect width="361" height="250" rx="26" fill="url(#leather)" />
-  <rect x="5" y="5" width="351" height="240" rx="21" fill="none" stroke="#f3d3ab" stroke-opacity=".75" stroke-width="1.2" stroke-dasharray="5 4" />
-  <rect x="11" y="11" width="339" height="228" rx="16" fill="url(#lining)" />
-  <path fill="#d8b56a" d="M70 243h26v9H70zM265 243h26v9h-26z" />
-  <g>
-    <rect x="28" y="184" width="130" height="44" rx="10" fill="#fbf3e4" />
-    <path fill="#e98b6d" d="M34 184h9v44h-9z" /><path fill="#e98b6d" d="M54 184h9v44h-9z" /><path fill="#e98b6d" d="M74 184h9v44h-9z" /><path fill="#e98b6d" d="M94 184h9v44h-9z" /><path fill="#e98b6d" d="M114 184h9v44h-9z" /><path fill="#e98b6d" d="M134 184h9v44h-9z" />
-    <path fill="#000" fill-opacity=".07" d="M28 210h130v8q0 10-10 10H38q-10 0-10-10z" />
-  </g>
-  <g>
-    <path fill="none" stroke="#2f4a52" stroke-width="4" stroke-linecap="round" d="M208 198q-8-10-2-14M320 198q8-10 2-14M258 202q6-6 12 0" />
-    <path fill="#2f4a52" d="M206 196h53v8c0 14-10 22-25 22s-28-8-28-22zM269 196h53v8c0 14-13 22-28 22s-25-8-25-22z" />
-    <path fill="#fff" fill-opacity=".25" d="M214 201h14l-10 14q-4-4-4-14zM278 201h14l-10 14q-4-4-4-14z" />
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 120">
+  <path fill="none" stroke="#8a94a3" stroke-width="6" d="M28 34V8h32v26" />
+  <rect x="6" y="28" width="76" height="82" rx="12" fill="#e4572e" />
+  <path fill="#c4431f" d="M6 92h76v6a12 12 0 0 1-12 12H18A12 12 0 0 1 6 98z" />
+  <path stroke="#f58a5c" stroke-width="5" stroke-linecap="round" d="M26 42v50M44 42v50M62 42v50" />
+  <circle cx="20" cy="113" r="6" fill="#59636f" />
+  <circle cx="68" cy="113" r="6" fill="#59636f" />
 </svg>
