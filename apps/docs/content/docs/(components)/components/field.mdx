@@ -6,7 +6,7 @@ description: Label, help text and error message around a form control.
 <PhonePreview frame="none">
   <div className="kit-callouts">
     <div
-      className="kit-callouts-figure kit-field-callouts"
+      className="kit-callouts-figure kit-field-callouts kit-touch-area"
       data-markers="sides"
     >
       <div
@@ -23,7 +23,11 @@ description: Label, help text and error message around a form control.
         </span>
         <div className="kit-input" data-error data-callout-part="3">
           <div className="kit-input-field">
-            <span className="kit-input-text kit-type-body">ada@</span>
+            <span className="kit-input-text kit-type-body">
+              <span className="kit-typing">
+                <TypedText text="ada@mail.com" />
+              </span>
+            </span>
           </div>
         </div>
         <span
@@ -55,6 +59,7 @@ description: Label, help text and error message around a form control.
       <span className="kit-callout" data-callout="5" data-side="start">
         <span className="kit-callout-label">FieldError</span>
       </span>
+      <span className="kit-touch" aria-hidden />
     </div>
   </div>
 </PhonePreview>
@@ -142,74 +147,127 @@ Each field of a form gets a label above it. A description under the field says w
         </svg>
       </span>
     </span>
-    <span className="kit-app-bar-title kit-type-heading">Edit profile</span>
-  </div>
-  <div className="kit-body" data-gap="lg">
-    <div className="kit-field">
-      <span
-        className="kit-field-label kit-type-secondary"
-        data-text-color="primary"
-      >
-        Display name
+    <span className="kit-app-bar-title kit-type-heading">Your jersey</span>
+    <span className="kit-app-bar-actions">
+      <span className="kit-button" data-size="small">
+        <span>Add to bag</span>
       </span>
-      <div className="kit-input">
-        <div className="kit-input-field">
-          <span className="kit-input-text kit-type-body">Ada</span>
-        </div>
-      </div>
-      <span
-        className="kit-field-description kit-type-caption"
-        data-text-color="secondary"
-      >
-        Shown on your reviews and your public lists.
-      </span>
-    </div>
-    <div className="kit-field">
-      <span
-        className="kit-field-label kit-type-secondary"
-        data-text-color="primary"
-      >
-        Website (optional)
-      </span>
-      <div className="kit-input">
-        <div className="kit-input-field">
-          <span className="kit-type-body" data-placeholder>
-            https://
-          </span>
-        </div>
-      </div>
-    </div>
-    <span className="kit-button">
-      <span>Save</span>
     </span>
+  </div>
+  <div className="kit-field-jersey kit-touch-area">
+    <div className="kit-field-jersey-back">
+      <img className="kit-picture" src="/jerseys/river-city.svg" alt="" />
+      <span className="kit-field-jersey-name">
+        <span className="kit-typing" data-demo-typed="name">
+          <TypedText text="Marlow" caret={false} />
+        </span>
+      </span>
+      <span className="kit-field-jersey-number">
+        <span className="kit-typing" data-demo-typed="number">
+          <TypedText text="7" caret={false} />
+        </span>
+      </span>
+    </div>
+    <div className="kit-body" data-gap="lg">
+      <div className="kit-field">
+        <span
+          className="kit-field-label kit-type-secondary"
+          data-text-color="primary"
+        >
+          Name on the back
+        </span>
+        <div className="kit-input">
+          <div className="kit-input-field">
+            <span
+              className="kit-field-value kit-typing kit-type-body"
+              data-demo-typed="name"
+              data-demo-focus="name"
+            >
+              <span className="kit-typed-placeholder" data-placeholder>
+                Your name
+              </span>
+              <TypedText text="Marlow" />
+            </span>
+          </div>
+        </div>
+        <span
+          className="kit-field-description kit-type-caption"
+          data-text-color="secondary"
+        >
+          Up to 12 letters. We print it in capitals.
+        </span>
+      </div>
+      <div className="kit-field">
+        <span
+          className="kit-field-label kit-type-secondary"
+          data-text-color="primary"
+        >
+          Number (optional)
+        </span>
+        <div className="kit-input">
+          <div className="kit-input-field">
+            <span
+              className="kit-field-value kit-typing kit-type-body"
+              data-demo-typed="number"
+              data-demo-focus="number"
+            >
+              <span className="kit-typed-placeholder" data-placeholder>
+                1 to 99
+              </span>
+              <TypedText text="7" />
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span className="kit-touch" aria-hidden />
   </div>
 </PhonePreview>
 
 ```tsx
-function ProfileForm({ onSave }: { onSave: (profile: Profile) => void }) {
-  const [name, setName] = useState('Ada');
-  const [website, setWebsite] = useState('');
+function JerseyScreen({ onAdd }: { onAdd: (jersey: Jersey) => void }) {
+  const [name, setName] = useState('');
+  const [number, setNumber] = useState('');
   return (
-    <View layout={{ gap: spacing.lg }}>
-      <Field>
-        <FieldLabel>Display name</FieldLabel>
-        <Input value={name} onChangeText={setName} />
-        <FieldDescription>
-          Shown on your reviews and your public lists.
-        </FieldDescription>
-      </Field>
-      <Field>
-        <FieldLabel>Website (optional)</FieldLabel>
-        <Input
-          value={website}
-          onChangeText={setWebsite}
-          placeholder="https://"
-        />
-      </Field>
-      <Button onPress={() => onSave({ name, website })}>
-        <ButtonText>Save</ButtonText>
-      </Button>
-    </View>
+    <>
+      <AppBar>
+        <AppBarBackButton />
+        <AppBarTitle>Your jersey</AppBarTitle>
+        <AppBarActions>
+          <Button size="small" onPress={() => onAdd({ name, number })}>
+            <ButtonText>Add to bag</ButtonText>
+          </Button>
+        </AppBarActions>
+      </AppBar>
+      <JerseyBack name={name.toUpperCase()} number={number} />
+      <View
+        layout={{
+          gap: spacing.lg,
+          paddingHorizontal: spacing.screen,
+          paddingVertical: spacing.md,
+        }}
+      >
+        <Field>
+          <FieldLabel>Name on the back</FieldLabel>
+          <Input
+            value={name}
+            onChangeText={(text) => setName(text.slice(0, 12))}
+            placeholder="Your name"
+          />
+          <FieldDescription>
+            Up to 12 letters. We print it in capitals.
+          </FieldDescription>
+        </Field>
+        <Field>
+          <FieldLabel>Number (optional)</FieldLabel>
+          <Input
+            value={number}
+            onChangeText={setNumber}
+            placeholder="1 to 99"
+          />
+        </Field>
+      </View>
+    </>
   );
 }
 ```
@@ -227,57 +285,94 @@ Check the text as it changes. While it is not valid, pass `invalid` to the `Inpu
         </svg>
       </span>
     </span>
-    <span className="kit-app-bar-title kit-type-heading">Reading goal</span>
+    <span className="kit-app-bar-title kit-type-heading">Book a flight</span>
   </div>
-  <div className="kit-body" data-gap="lg">
-    <div className="kit-field">
-      <span
-        className="kit-field-label kit-type-secondary"
-        data-text-color="primary"
-      >
-        Books in 2027
-      </span>
-      <div className="kit-input" data-error>
-        <div className="kit-input-field">
-          <span className="kit-input-text kit-type-body">twelve</span>
+  <div className="kit-field-flight kit-touch-area">
+    <div className="kit-body" data-gap="lg">
+      <div className="kit-surface kit-field-flight-card">
+        <span className="kit-field-flight-picture">
+          <img className="kit-picture" src="/flights/sunrise.svg" alt="" />
+        </span>
+        <div className="kit-stack" data-gap="xs">
+          <span className="kit-type-body-strong">Sunrise balloon ride</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Saturday, June 12
+          </span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Takes off at 5:40 AM
+          </span>
         </div>
       </div>
-      <span className="kit-field-error kit-type-caption">
-        Enter a number of books, such as 12.
+      <div className="kit-field">
+        <span
+          className="kit-field-label kit-type-secondary"
+          data-text-color="primary"
+        >
+          Passengers
+        </span>
+        <div className="kit-input">
+          <div className="kit-input-field">
+            <span className="kit-field-value kit-type-body">
+              <span data-placeholder data-demo-placeholder>
+                Number of people
+              </span>
+              <span className="kit-typing" data-demo-typed="wrong">
+                <TypedText text="12" />
+              </span>
+              <span className="kit-typing" data-demo-typed="right">
+                <TypedText text="6" />
+              </span>
+            </span>
+          </div>
+        </div>
+        <div className="kit-field-flight-message kit-type-caption">
+          <span
+            className="kit-field-description"
+            data-text-color="secondary"
+            data-demo-message="description"
+          >
+            The basket carries up to 8 people.
+          </span>
+          <span className="kit-field-error" data-demo-message="error">
+            Enter a number from 1 to 8.
+          </span>
+        </div>
+      </div>
+      <span className="kit-button">
+        <span>Continue</span>
       </span>
     </div>
-    <span className="kit-button" data-disabled>
-      <span>Save goal</span>
-    </span>
+    <span className="kit-touch" aria-hidden />
   </div>
 </PhonePreview>
 
 ```tsx
-function GoalForm({ onSave }: { onSave: (books: number) => void }) {
-  const [goal, setGoal] = useState('');
-  const books = Number(goal);
-  const valid = Number.isInteger(books) && books > 0;
-  const showError = goal !== '' && !valid;
+function PassengersForm({ onContinue }: { onContinue: (n: number) => void }) {
+  const [text, setText] = useState('');
+  const passengers = Number(text);
+  const valid =
+    Number.isInteger(passengers) && passengers >= 1 && passengers <= 8;
+  const showError = text !== '' && !valid;
   return (
     <View layout={{ gap: spacing.lg }}>
       <Field>
-        <FieldLabel>Books in 2027</FieldLabel>
+        <FieldLabel>Passengers</FieldLabel>
         <Input
-          value={goal}
-          onChangeText={setGoal}
-          placeholder="Number of books"
+          value={text}
+          onChangeText={setText}
+          placeholder="Number of people"
           invalid={showError}
         />
         {showError ? (
-          <FieldError>Enter a number of books, such as 12.</FieldError>
+          <FieldError>Enter a number from 1 to 8.</FieldError>
         ) : (
           <FieldDescription>
-            Your goal shows on the Today screen.
+            The basket carries up to 8 people.
           </FieldDescription>
         )}
       </Field>
-      <Button onPress={() => onSave(books)} disabled={!valid}>
-        <ButtonText>Save goal</ButtonText>
+      <Button onPress={() => onContinue(passengers)} disabled={!valid}>
+        <ButtonText>Continue</ButtonText>
       </Button>
     </View>
   );
