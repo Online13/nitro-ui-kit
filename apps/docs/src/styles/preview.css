@@ -1845,6 +1845,78 @@
 }
 
 /*
+ * The "Primary and secondary action" screen: an invitation to a hike, one card with a map, the
+ * host and the two buttons. The map has no color but those of the theme, in soft contrast, so
+ * that the `filled` button stays the strongest element of the screen.
+ */
+.kit-button-invite-bar {
+  gap: 0;
+}
+
+/* `layout={{ gap: spacing.lg, padding: spacing.lg }}`, `radius.lg`. */
+.kit-button-invite {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kit-spacing-lg);
+  margin: var(--kit-spacing-md) var(--kit-spacing-screen) 0;
+  padding: var(--kit-spacing-lg);
+  border-radius: var(--kit-radius-lg);
+}
+
+.kit-button-invite-map {
+  display: block;
+  width: 100%;
+  height: 144px;
+  border-radius: var(--kit-radius-sm);
+  background: var(--kit-color-muted);
+  fill: none;
+}
+
+.kit-button-invite-map > [data-map='contour'] {
+  stroke: var(--kit-color-border);
+  stroke-width: 1.5;
+}
+.kit-button-invite-map > [data-map='lake'] {
+  fill: var(--kit-color-border);
+}
+.kit-button-invite-map > [data-map='trail'] {
+  stroke: var(--kit-color-on-muted);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 7;
+}
+.kit-button-invite-map > [data-map='start'] {
+  fill: var(--kit-color-surface);
+  stroke: var(--kit-color-on-muted);
+  stroke-width: 3;
+}
+.kit-button-invite-map > [data-map='pin'] {
+  fill: var(--kit-color-on-muted);
+}
+.kit-button-invite-map > [data-map='pin-hole'] {
+  fill: var(--kit-color-surface);
+}
+
+/*
+ * A `kit-touch` presses the `filled` button, beside its label, on the loop of the "Tappable card"
+ * screen of the Pressable page.
+ */
+.kit-button-invite-demo > [data-demo-press='1'] {
+  animation: kit-pressable-book-press 4s infinite;
+}
+.kit-button-invite-demo > .kit-touch {
+  top: 50%;
+  left: 89%;
+  animation: kit-pressable-book-touch 4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-button-invite-demo > [data-demo-press='1'] {
+    animation: none;
+  }
+}
+
+/*
  * Top preview of the Button page: a `kit-touch` taps the `data-demo-press="1"` button, which
  * shows its loading state, then taps the `data-demo-press="2"` button. Two equal columns, the
  * first button across both: the button centers are at known points of the box, for the
@@ -2593,6 +2665,98 @@
   .kit-button-delete-demo .kit-layer-backdrop {
     animation: none;
   }
+}
+
+/*
+ * The "Link" screen: a course, with a link to its teacher under the title and a link at the end
+ * of the header of the reviews. The links have the only accent color of the screen.
+ *
+ * `kit-button-course-link` holds one link and its `kit-touch`, and is as wide as the link. The
+ * loop lasts 4 seconds, and the second link (`data-turn="2"`) runs it half a loop later. In
+ * seconds: the indicator fades in on the link (0.2 to 0.4), presses (0.6 to 0.9) and fades out
+ * (1.2 to 1.4). The link scales in `motion.press` (0.15, 3.75% of the loop).
+ */
+.kit-button-course-link {
+  --kit-button-course-loop: 4s;
+  --kit-button-course-delay: 0s;
+  display: flex;
+  align-self: flex-start;
+}
+.kit-button-course-link[data-turn='2'] {
+  --kit-button-course-delay: calc(var(--kit-button-course-loop) / 2);
+}
+.kit-button-course-link > .kit-button {
+  animation: kit-button-course-press var(--kit-button-course-loop)
+    var(--kit-button-course-delay) infinite;
+}
+/* Low on the link, so that the label stays readable. */
+.kit-button-course-link > .kit-touch {
+  top: 85%;
+  left: 60%;
+  animation: kit-button-course-touch var(--kit-button-course-loop)
+    var(--kit-button-course-delay) infinite;
+}
+
+@keyframes kit-button-course-press {
+  0%,
+  15% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  18.75%,
+  22.5% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  26.25%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-button-course-touch {
+  0%,
+  5% {
+    opacity: 0;
+    scale: 1;
+  }
+  10%,
+  12% {
+    opacity: 1;
+    scale: 1;
+  }
+  15%,
+  22.5% {
+    opacity: 1;
+    scale: 0.85;
+  }
+  25%,
+  30% {
+    opacity: 1;
+    scale: 1;
+  }
+  35%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-button-course-link > .kit-button {
+    animation: none;
+  }
+}
+
+/* The reviews: cards 288 wide in a row that runs past the screen edge. */
+.kit-button-course-reviews {
+  display: flex;
+  gap: var(--kit-spacing-md);
+}
+.kit-button-course-review {
+  flex: none;
+  width: 288px;
+  padding: var(--kit-spacing-lg);
 }
 
 /* ---------- Item ---------- */
