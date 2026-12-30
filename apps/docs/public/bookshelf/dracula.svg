@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 146" width="42" height="146">
+<defs><linearGradient id="r"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".22" stop-color="#fff" stop-opacity=".2"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient></defs>
+<path d="M0 146V10Q21.0 3 42 10V146Z" fill="#26262b"/>
+<g fill="#e2574c"><rect y="16" width="42" height="1.5"/><rect y="19.5" width="42" height=".8"/><rect y="119" width="42" height="1.5"/></g>
+<text transform="translate(21.0 69.5) rotate(90)" text-anchor="middle" dominant-baseline="central" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="19.0" fill="#e2574c">Dracula</text>
+<path d="M0 146V10Q21.0 3 42 10V146Z" fill="url(#r)"/>
+<g transform="translate(12.0 128)" fill="#e2574c"><path transform="scale(.42)" d="M12 2l3 6.6 7.2.8-5.4 4.8 1.6 7L12 17.6 5.600 21.200l1.600-7L1.800 9.400l7.200-.8z"/><text x="11.5" y="9" font-family="system-ui, sans-serif" font-weight="700" font-size="11">4</text></g>
+</svg>

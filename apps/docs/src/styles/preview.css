@@ -12816,6 +12816,510 @@
   }
 }
 
+/*
+ * The use cases of the Slider page. In each one, the finger drags the thumb and comes back, and the
+ * screen follows it. With reduced motion, each preview shows the first frame of its loop.
+ */
+@property --kit-slider-size {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --kit-slider-size-hold {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --kit-slider-light {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --kit-slider-light-hold {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --kit-slider-pages {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --kit-slider-pages-hold {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --kit-slider-rating {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --kit-slider-rating-hold {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --kit-slider-speed {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --kit-slider-speed-hold {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --kit-slider-number {
+  syntax: '<integer>';
+  inherits: true;
+  initial-value: 0;
+}
+
+/* A number of the screen, rounded to a whole one. */
+.kit-slider-number::before {
+  counter-reset: kit-slider-number var(--kit-slider-number);
+  content: counter(kit-slider-number);
+}
+
+/* A picture, or a page, over a panel with the controls. */
+.kit-slider-scene {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.kit-slider-scene > :first-child {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.kit-slider-scene .kit-picture {
+  margin: 0;
+  border-radius: 0;
+}
+.kit-slider-scene > .kit-body {
+  gap: var(--kit-spacing-lg);
+}
+
+/*
+ * "Reader settings": the page of a book, over its settings. The loop lasts 7.2 seconds. In seconds:
+ * the finger drags "Text size" from 17 to 24 (0.9 to 1.8), then "Brightness" from 80% to 25% (2.65
+ * to 3.4) and back (4.4 to 5), then "Text size" back (5.75 to 6.45).
+ */
+.kit-slider-reader {
+  --kit-slider-size: 0.267;
+  --kit-slider-light: 0.8;
+  animation:
+    kit-slider-reader-a 7.2s ease-in-out infinite,
+    kit-slider-reader-a-hold 7.2s infinite,
+    kit-slider-reader-b 7.2s ease-in-out infinite,
+    kit-slider-reader-b-hold 7.2s infinite;
+}
+.kit-slider-reader-page {
+  border-bottom: var(--kit-size-hairline) solid var(--kit-color-border);
+  background: var(--kit-color-background);
+  filter: brightness(min(1, 0.3 + 0.875 * var(--kit-slider-light)));
+}
+.kit-slider-reader-page > .kit-picture {
+  height: 76px;
+}
+.kit-slider-reader-text {
+  --size: calc(13px + 1px * round(var(--kit-slider-size) * 15, 1));
+  margin: 0;
+  padding: var(--kit-spacing-sm) var(--kit-spacing-screen);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: var(--size);
+  line-height: 1.4;
+  /* The page goes on under the settings. */
+  height: 104px;
+  overflow: hidden;
+  mask-image: linear-gradient(black calc(100% - 28px), transparent);
+}
+.kit-slider-reader [data-demo='size'] {
+  --kit-slider-finger: var(--kit-slider-size);
+  --kit-slider-hold: var(--kit-slider-size-hold);
+  --kit-slider-intervals: 15;
+}
+.kit-slider-reader [data-demo='light'] {
+  --kit-slider-finger: var(--kit-slider-light);
+  --kit-slider-hold: var(--kit-slider-light-hold);
+}
+.kit-slider-number[data-demo='size-text'] {
+  --kit-slider-number: calc(13 + var(--kit-slider-size) * 15);
+}
+.kit-slider-number[data-demo='light-text'] {
+  --kit-slider-number: calc(var(--kit-slider-light) * 100);
+}
+@keyframes kit-slider-reader-a {
+  0%,
+  12.5% {
+    --kit-slider-size: 0.267;
+  }
+  25%,
+  79.861% {
+    --kit-slider-size: 0.733;
+  }
+  89.583%,
+  100% {
+    --kit-slider-size: 0.267;
+  }
+}
+@keyframes kit-slider-reader-a-hold {
+  0%,
+  4.861% {
+    --kit-slider-size-hold: 0;
+  }
+  9.028% {
+    --kit-slider-size-hold: 0.5;
+  }
+  11.111%,
+  27.083% {
+    --kit-slider-size-hold: 1;
+  }
+  28.75% {
+    --kit-slider-size-hold: 0.5;
+  }
+  31.944%,
+  72.222% {
+    --kit-slider-size-hold: 0;
+  }
+  76.389% {
+    --kit-slider-size-hold: 0.5;
+  }
+  78.472%,
+  90.972% {
+    --kit-slider-size-hold: 1;
+  }
+  92.639% {
+    --kit-slider-size-hold: 0.5;
+  }
+  95.833%,
+  100% {
+    --kit-slider-size-hold: 0;
+  }
+}
+@keyframes kit-slider-reader-b {
+  0%,
+  36.806% {
+    --kit-slider-light: 0.8;
+  }
+  47.222%,
+  61.111% {
+    --kit-slider-light: 0.25;
+  }
+  69.444%,
+  100% {
+    --kit-slider-light: 0.8;
+  }
+}
+@keyframes kit-slider-reader-b-hold {
+  0%,
+  29.167% {
+    --kit-slider-light-hold: 0;
+  }
+  33.333% {
+    --kit-slider-light-hold: 0.5;
+  }
+  35.417%,
+  70.139% {
+    --kit-slider-light-hold: 1;
+  }
+  71.806% {
+    --kit-slider-light-hold: 0.5;
+  }
+  75%,
+  100% {
+    --kit-slider-light-hold: 0;
+  }
+}
+
+/*
+ * "Filter with a limit": novels on a shelf, with pictures of `public/bookshelf`. A book is as thick
+ * as it is long, and its rating is on its back. `--pages` and `--stars` are those of the book, and it
+ * leaves the shelf when one of them is out of the limits. The loop lasts 7.2 seconds, as in
+ * "Reader settings": "Maximum length" goes from 1000 to 400, "Minimum rating" from 2 to 4 and back,
+ * then "Maximum length" back.
+ */
+.kit-slider-shelf {
+  --kit-slider-pages: 1;
+  --kit-slider-rating: 0.25;
+  animation:
+    kit-slider-shelf-a 7.2s ease-in-out infinite,
+    kit-slider-shelf-a-hold 7.2s infinite,
+    kit-slider-shelf-b 7.2s ease-in-out infinite,
+    kit-slider-shelf-b-hold 7.2s infinite;
+}
+.kit-slider-shelf-wall > .kit-picture {
+  position: absolute;
+  inset: 0;
+  object-position: bottom;
+}
+.kit-slider-shelf-books {
+  position: absolute;
+  right: var(--kit-spacing-screen);
+  /* On the shelf of the picture. */
+  bottom: 30px;
+  left: var(--kit-spacing-screen);
+  display: flex;
+  align-items: flex-end;
+}
+.kit-slider-shelf-books > img {
+  --shown: calc(
+    clamp(
+        0,
+        (100 + 900 * var(--kit-slider-pages) - var(--pages) + 25) / 150 + 0.5,
+        1
+      ) *
+      clamp(
+        0,
+        (var(--stars) + 0.5 - 1 - 4 * var(--kit-slider-rating)) / 0.8 + 0.5,
+        1
+      )
+  );
+  flex: none;
+  width: calc((13px + var(--pages) / 17 * 1px) * var(--shown));
+  height: 146px;
+  margin: 0 calc(3px * var(--shown)) 0 0;
+  border-radius: 0;
+  object-fit: cover;
+  opacity: var(--shown);
+  translate: 0 calc(-24px * (1 - var(--shown)));
+}
+.kit-slider-shelf [data-demo='pages'] {
+  --kit-slider-finger: var(--kit-slider-pages);
+  --kit-slider-hold: var(--kit-slider-pages-hold);
+  --kit-slider-intervals: 18;
+}
+.kit-slider-shelf [data-demo='rating'] {
+  --kit-slider-finger: var(--kit-slider-rating);
+  --kit-slider-hold: var(--kit-slider-rating-hold);
+  --kit-slider-intervals: 4;
+}
+.kit-slider-number[data-demo='pages-text'] {
+  --kit-slider-number: calc(100 + 50 * round(var(--kit-slider-pages) * 18, 1));
+}
+.kit-slider-number[data-demo='rating-text'] {
+  --kit-slider-number: calc(1 + var(--kit-slider-rating) * 4);
+}
+@keyframes kit-slider-shelf-a {
+  0%,
+  12.5% {
+    --kit-slider-pages: 1;
+  }
+  25%,
+  79.861% {
+    --kit-slider-pages: 0.3333;
+  }
+  89.583%,
+  100% {
+    --kit-slider-pages: 1;
+  }
+}
+@keyframes kit-slider-shelf-a-hold {
+  0%,
+  4.861% {
+    --kit-slider-pages-hold: 0;
+  }
+  9.028% {
+    --kit-slider-pages-hold: 0.5;
+  }
+  11.111%,
+  27.083% {
+    --kit-slider-pages-hold: 1;
+  }
+  28.75% {
+    --kit-slider-pages-hold: 0.5;
+  }
+  31.944%,
+  72.222% {
+    --kit-slider-pages-hold: 0;
+  }
+  76.389% {
+    --kit-slider-pages-hold: 0.5;
+  }
+  78.472%,
+  90.972% {
+    --kit-slider-pages-hold: 1;
+  }
+  92.639% {
+    --kit-slider-pages-hold: 0.5;
+  }
+  95.833%,
+  100% {
+    --kit-slider-pages-hold: 0;
+  }
+}
+@keyframes kit-slider-shelf-b {
+  0%,
+  36.806% {
+    --kit-slider-rating: 0.25;
+  }
+  47.222%,
+  61.111% {
+    --kit-slider-rating: 0.75;
+  }
+  69.444%,
+  100% {
+    --kit-slider-rating: 0.25;
+  }
+}
+@keyframes kit-slider-shelf-b-hold {
+  0%,
+  29.167% {
+    --kit-slider-rating-hold: 0;
+  }
+  33.333% {
+    --kit-slider-rating-hold: 0.5;
+  }
+  35.417%,
+  70.139% {
+    --kit-slider-rating-hold: 1;
+  }
+  71.806% {
+    --kit-slider-rating-hold: 0.5;
+  }
+  75%,
+  100% {
+    --kit-slider-rating-hold: 0;
+  }
+}
+
+/*
+ * "Playback speed": the tape of an audiobook, with pictures of `public/cassettes`. The loop lasts 6.4
+ * seconds. In seconds: one drag goes from 1x to 2x (1 to 1.8), to 0.5x (2.8 to 3.8), and back to 1x
+ * (4.7 to 5.2). The reels turn at the speed of the step, 96 degrees per second at 1x, 2 whole
+ * turns in the loop, and the time left is 24 minutes at 1x.
+ */
+.kit-slider-tape {
+  --kit-slider-speed: 0.25;
+  --kit-slider-tape-step: round(var(--kit-slider-speed) * 4, 1);
+  animation:
+    kit-slider-tape 6.4s ease-in-out infinite,
+    kit-slider-tape-hold 6.4s infinite;
+}
+.kit-slider-tape-player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kit-spacing-md);
+  background: var(--kit-color-surface);
+}
+.kit-slider-tape-cassette {
+  position: relative;
+  width: 304px;
+  height: 192px;
+}
+.kit-slider-tape-cassette > .kit-slider-tape-reel {
+  position: absolute;
+  top: 74px;
+  left: 70px;
+  width: 48px;
+  height: 48px;
+  animation: kit-slider-tape-reel 6.4s linear infinite;
+}
+.kit-slider-tape-cassette > .kit-slider-tape-reel:last-child {
+  left: 186px;
+}
+.kit-slider-tape [data-demo='speed'] {
+  --kit-slider-finger: var(--kit-slider-speed);
+  --kit-slider-hold: var(--kit-slider-speed-hold);
+  --kit-slider-intervals: 4;
+}
+/* 48, 24, 16, 12 and 8 minutes, by step. */
+.kit-slider-number[data-demo='speed-text'] {
+  --kit-slider-number: calc(
+    48 - 24 * clamp(0, var(--kit-slider-tape-step), 1) - 8 *
+      clamp(0, var(--kit-slider-tape-step) - 1, 1) - 4 *
+      clamp(0, var(--kit-slider-tape-step) - 2, 1) - 4 *
+      clamp(0, var(--kit-slider-tape-step) - 3, 1)
+  );
+}
+/* `accent` for the selected step, `secondary` for the others. `--step` is its place, from 0. */
+.kit-slider-tape .kit-slider-steps > span {
+  --off: calc(var(--kit-slider-tape-step) - var(--step));
+  color: color-mix(
+    in srgb,
+    var(--kit-color-secondary)
+      calc(100% * clamp(0, max(var(--off), -1 * var(--off)), 1)),
+    var(--kit-color-accent)
+  );
+}
+@keyframes kit-slider-tape {
+  0%,
+  15.625% {
+    --kit-slider-speed: 0.25;
+  }
+  28.125%,
+  43.75% {
+    --kit-slider-speed: 0.75;
+  }
+  59.375%,
+  73.438% {
+    --kit-slider-speed: 0;
+  }
+  81.25%,
+  100% {
+    --kit-slider-speed: 0.25;
+  }
+}
+@keyframes kit-slider-tape-hold {
+  0%,
+  7.031% {
+    --kit-slider-speed-hold: 0;
+  }
+  11.719% {
+    --kit-slider-speed-hold: 0.5;
+  }
+  14.062%,
+  82.812% {
+    --kit-slider-speed-hold: 1;
+  }
+  84.688% {
+    --kit-slider-speed-hold: 0.5;
+  }
+  88.281%,
+  100% {
+    --kit-slider-speed-hold: 0;
+  }
+}
+@keyframes kit-slider-tape-reel {
+  0% {
+    rotate: -0deg;
+  }
+  19.953% {
+    rotate: -123deg;
+  }
+  23.812% {
+    rotate: -158.7deg;
+  }
+  48.188% {
+    rotate: -459.2deg;
+  }
+  51.578% {
+    rotate: -490.6deg;
+  }
+  54.953% {
+    rotate: -511.4deg;
+  }
+  77.359% {
+    rotate: -580.4deg;
+  }
+  100% {
+    rotate: -720deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-slider-reader,
+  .kit-slider-shelf,
+  .kit-slider-tape,
+  .kit-slider-tape-cassette > .kit-slider-tape-reel {
+    animation: none;
+  }
+}
+
 /* ---------- RangeSlider ---------- */
 
 /*
