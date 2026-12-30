@@ -6315,6 +6315,10 @@
   overflow: hidden;
   border-radius: var(--kit-radius-xs);
 }
+/* From the top, where the titles are. */
+:is(.kit-chip-group-covers, .kit-chip-group-sort-list) .kit-picture {
+  object-position: top;
+}
 .kit-chip-group-sheet {
   padding-top: var(--kit-spacing-lg);
   border-radius: var(--kit-radius-lg) var(--kit-radius-lg) 0 0;
