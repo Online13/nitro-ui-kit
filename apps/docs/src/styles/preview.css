@@ -17,6 +17,8 @@
   --kit-scale: 0.8;
   /* From the screen to the edge of the phone, the metal edge included, in points. */
   --kit-bezel: 20px;
+  /* The space iPhone apps leave between the status bar and their app bar, in points. */
+  --kit-status-gap: 12px;
   /* Keeps overlays of a mockup inside the preview. */
   isolation: isolate;
 }
@@ -31,7 +33,9 @@
 
 .kit-stage[data-view='top'] {
   align-items: flex-start;
-  height: calc((426px + var(--kit-bezel)) * var(--kit-scale) + 28px);
+  height: calc(
+    (426px + var(--kit-status-gap) + var(--kit-bezel)) * var(--kit-scale) + 28px
+  );
   padding-top: 28px;
 }
 
@@ -182,6 +186,7 @@
   align-items: center;
   justify-content: space-between;
   height: 59px;
+  margin-bottom: var(--kit-status-gap);
   padding: 0 28px 0 36px;
   font-size: 16px;
   font-weight: 600;
@@ -220,8 +225,8 @@
 
 /*
  * Where the mockup is laid out. Content taller than the view is clipped, like a scrolled screen.
- * A half view shows the border of the phone (`--kit-bezel`) and 426 points of the screen: in
- * `top`, the status bar (59) and 367 of viewport; in `bottom`, 426 of viewport.
+ * A half view shows the border of the phone (`--kit-bezel`), then, in `top`, the status bar (59),
+ * the space under it (`--kit-status-gap`) and 367 of viewport; in `bottom`, 426 of viewport.
  */
 .kit-viewport {
   display: flex;
@@ -2291,9 +2296,10 @@
  * starts at the top of the screen, under the status bar of the preview, which is drawn over it.
  */
 .kit-app-bar[data-inset-top] {
-  min-height: calc(var(--kit-size-hit-target) + 59px);
-  margin-top: -59px;
-  padding-top: 59px;
+  --kit-app-bar-inset: calc(59px + var(--kit-status-gap));
+  min-height: calc(var(--kit-size-hit-target) + var(--kit-app-bar-inset));
+  margin-top: calc(-1 * var(--kit-app-bar-inset));
+  padding-top: var(--kit-app-bar-inset);
 }
 
 /*
