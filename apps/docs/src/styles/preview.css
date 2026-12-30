@@ -1443,6 +1443,215 @@
 }
 
 /*
+ * The "Action in a bar" screen: the page of a trail, with a picture of `public/trails`. A
+ * `kit-touch` presses the bookmark of the bar, which saves the trail, then presses it again. The
+ * bookmark stacks its two icons, `data-demo-state` `unsaved` and `saved`, and shows one at a time.
+ *
+ * The loop lasts 4.8 seconds. In seconds: the indicator fades in on the picture (0.19 to 0.38),
+ * glides onto the bookmark (to 0.77), presses (0.86) and releases (1.06): the icon fills on the
+ * release, when `onPress` runs, and the label of the picture slides in (to 1.3). The indicator
+ * leaves the button (1.3 to 1.68), comes back (2.69 to 3.07), presses (3.17) and releases (3.36):
+ * the trail is no longer saved, the label goes (to 3.6) and the indicator fades out (3.6 to 3.98).
+ * A press scales the button in `motion.press` (0.15, 3.125% of the loop), ease-out, and back.
+ * With reduced motion, the trail stays saved.
+ */
+.kit-icon-button-trail {
+  --kit-icon-button-trail-loop: 4.8s;
+}
+
+.kit-icon-button-trail-picture {
+  position: relative;
+  overflow: hidden;
+  height: 208px;
+  border-radius: var(--kit-radius-lg);
+}
+
+.kit-icon-button-trail-saved {
+  position: absolute;
+  bottom: var(--kit-spacing-md);
+  left: var(--kit-spacing-md);
+  padding: var(--kit-spacing-xs) var(--kit-spacing-md);
+  border-radius: 999px;
+  background: var(--kit-color-background);
+  animation: kit-icon-button-trail-label var(--kit-icon-button-trail-loop)
+    infinite;
+}
+
+.kit-icon-button-trail [data-demo-press='1'] {
+  display: inline-grid;
+  place-items: center;
+  animation: kit-icon-button-trail-press var(--kit-icon-button-trail-loop)
+    infinite;
+}
+.kit-icon-button-trail [data-demo-state] {
+  grid-area: 1 / 1;
+}
+.kit-icon-button-trail [data-demo-state='unsaved'] {
+  visibility: hidden;
+  animation: kit-icon-button-trail-unsaved var(--kit-icon-button-trail-loop)
+    step-end infinite;
+}
+.kit-icon-button-trail [data-demo-state='saved'] {
+  animation: kit-icon-button-trail-saved var(--kit-icon-button-trail-loop)
+    step-end infinite;
+}
+
+/* The middle of the bookmark, from the end of the bar: its padding, the share button, a half. */
+.kit-icon-button-trail > .kit-touch {
+  left: calc(100% - var(--kit-spacing-md) - var(--kit-size-hit-target) * 1.5);
+  animation: kit-icon-button-trail-touch var(--kit-icon-button-trail-loop)
+    infinite;
+}
+
+@keyframes kit-icon-button-trail-press {
+  0%,
+  16% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  19.125%,
+  22% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  25.125%,
+  64% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  67.125%,
+  70% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  73.125%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-icon-button-trail-unsaved {
+  0% {
+    visibility: visible;
+  }
+  22% {
+    visibility: hidden;
+  }
+  70%,
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-icon-button-trail-saved {
+  0% {
+    visibility: hidden;
+  }
+  22% {
+    visibility: visible;
+  }
+  70%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-icon-button-trail-label {
+  0%,
+  22% {
+    opacity: 0;
+    translate: 0 12px;
+    animation-timing-function: ease-out;
+  }
+  27%,
+  70% {
+    opacity: 1;
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  75%,
+  100% {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+@keyframes kit-icon-button-trail-touch {
+  0%,
+  4% {
+    top: 92px;
+    opacity: 0;
+    scale: 1;
+  }
+  8% {
+    top: 92px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  16% {
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  18%,
+  22% {
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  24%,
+  27% {
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  35%,
+  56% {
+    top: 92px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  64% {
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  66%,
+  70% {
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  72%,
+  75% {
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 1;
+  }
+  83%,
+  100% {
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-icon-button-trail [data-demo-press],
+  .kit-icon-button-trail [data-demo-state],
+  .kit-icon-button-trail-saved {
+    animation: none;
+  }
+}
+
+/*
  * Top preview of the IconButton page: the previous, play and next buttons of a player, play with
  * a `primary` background. A `kit-touch` taps play (`data-demo-press="1"`), which then shows its
  * `playing` icon, taps next (`data-demo-press="2"`), then taps play again, which shows its
@@ -1957,7 +2166,8 @@
  *
  * The loop lasts 4 seconds. The indicator presses Pause (0.7 to 0.95), alone in its row. Once the
  * press animation is over, as `onPress` (1.1), Finish and Resume share the row. It presses Resume
- * (2.5 to 2.75), and Pause is back at 2.9. With reduced motion, the run is paused.
+ * (2.5 to 2.75), and Pause is back at 2.9. With reduced motion, the run is paused. It
+ * presses beside the labels, so they stay readable.
  */
 .kit-button-run-swap {
   --kit-button-run-loop: 4s;
@@ -2076,34 +2286,34 @@
 @keyframes kit-button-run-touch {
   0%,
   3% {
-    left: calc(50% + 40px);
+    left: calc(50% + 90px);
     top: calc(50% + 24px);
     opacity: 0;
     animation-timing-function: ease-out;
   }
   8% {
-    left: calc(50% + 40px);
+    left: calc(50% + 90px);
     top: calc(50% + 24px);
     opacity: 1;
     animation-timing-function: ease-in-out;
   }
   16%,
   40% {
-    left: 50%;
+    left: calc(50% + 58px);
     top: 50%;
     opacity: 1;
     animation-timing-function: ease-in-out;
   }
   55%,
   76% {
-    left: 75%;
+    left: calc(75% + 58px);
     top: 50%;
     opacity: 1;
     animation-timing-function: ease-in;
   }
   85%,
   100% {
-    left: calc(75% + 10px);
+    left: calc(75% + 68px);
     top: calc(50% + 14px);
     opacity: 0;
   }
@@ -3143,6 +3353,132 @@
   flex: none;
   width: 288px;
   padding: var(--kit-spacing-lg);
+}
+
+/*
+ * The "Sizes" screen: a market where each size of button has its place. `medium` is in the card
+ * of the box, `small` in the rows, `large` at the bottom. All are `filled`, so that only their
+ * size changes. This is the card: `layout={{ flexDirection: 'row', alignItems: 'center',
+ * gap: spacing.md, padding: spacing.lg }}`, with an image of 116 by 108.
+ */
+.kit-button-market-box {
+  display: flex;
+  gap: var(--kit-spacing-md);
+  align-items: center;
+}
+.kit-button-market-box > img {
+  flex: none;
+  width: 116px;
+  height: 108px;
+}
+
+/*
+ * A `kit-touch` presses the three sizes, from the top of the screen to the bottom, in a loop of 4
+ * seconds. In seconds: it fades in on the medium button (0.2 to 0.4), presses it (0.6 to 0.85),
+ * the small one (1.7 to 1.95) and the large one (2.8 to 3.05), then fades out (3.4 to 3.6). Each
+ * button scales in `motion.press` (0.15, 3.75% of the loop), 1.1 seconds after the one before.
+ */
+.kit-button-market {
+  --kit-button-market-loop: 4s;
+}
+.kit-button-market [data-demo-press] {
+  animation: kit-button-market-press var(--kit-button-market-loop) infinite;
+}
+.kit-button-market [data-demo-press='2'] {
+  animation-delay: calc(1.1s - var(--kit-button-market-loop));
+}
+.kit-button-market [data-demo-press='3'] {
+  animation-delay: calc(2.2s - var(--kit-button-market-loop));
+}
+.kit-button-market > .kit-touch {
+  animation: kit-button-market-touch var(--kit-button-market-loop) infinite;
+}
+
+@keyframes kit-button-market-press {
+  0%,
+  15% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  18.75%,
+  21.25% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  25%,
+  100% {
+    scale: 1;
+  }
+}
+
+/* The points are in the screen: 393 wide, 426 high. */
+@keyframes kit-button-market-touch {
+  0%,
+  5% {
+    top: 114px;
+    left: 120px;
+    opacity: 0;
+    scale: 1;
+  }
+  10%,
+  12.5% {
+    opacity: 1;
+    scale: 1;
+  }
+  15%,
+  21.25% {
+    scale: 0.85;
+  }
+  24%,
+  26% {
+    top: 114px;
+    left: 120px;
+    scale: 1;
+  }
+  38%,
+  40% {
+    top: 210px;
+    left: 338px;
+    scale: 1;
+  }
+  42.5%,
+  48.75% {
+    scale: 0.85;
+  }
+  51.5%,
+  53.5% {
+    top: 210px;
+    left: 338px;
+    scale: 1;
+  }
+  65.5%,
+  67.5% {
+    top: 370px;
+    left: 250px;
+    scale: 1;
+  }
+  70%,
+  76.25% {
+    scale: 0.85;
+  }
+  79%,
+  85% {
+    opacity: 1;
+    scale: 1;
+  }
+  90%,
+  100% {
+    top: 370px;
+    left: 250px;
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-button-market [data-demo-press] {
+    animation: none;
+  }
 }
 
 /* ---------- Item ---------- */
