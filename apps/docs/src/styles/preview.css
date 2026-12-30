@@ -5402,6 +5402,736 @@
   }
 }
 
+/* The use cases of the Item page */
+
+/*
+ * They run on the clock of the use cases of Input (`kit-input-loop` and `data-beat`): a beat is a
+ * percent of the loop. The indicator presses at the end of a row, away from its texts, and what
+ * the row does shows on its release.
+ */
+
+/*
+ * "Settings row with an icon": the settings of a coffee machine. The indicator presses Strength,
+ * its screen is pushed with the keyframes of "Field that opens a screen" (Input), and it presses
+ * Strong: the check mark moves, the coffee gets darker, the screen goes back and the description
+ * of the row shows the new value.
+ */
+.kit-item-coffee {
+  --kit-input-time: 7s;
+}
+.kit-item-cup {
+  position: relative;
+  overflow: hidden;
+  height: 88px;
+  margin: var(--kit-spacing-sm) var(--kit-spacing-screen) var(--kit-spacing-xs);
+  border-radius: var(--kit-radius-md);
+}
+.kit-input-screen[data-screen='search'] > .kit-item-cup {
+  height: 146px;
+}
+.kit-item-cup > img {
+  position: absolute;
+  inset: 0;
+  /* On the low card, down to the foot of the cup. */
+  object-position: 50% 68%;
+}
+.kit-item-cup > img + img {
+  opacity: 0;
+  animation: kit-item-coffee-strong var(--kit-input-time) infinite;
+}
+.kit-item-coffee > [data-screen='home'] {
+  animation: kit-input-trip-home var(--kit-input-time) infinite;
+}
+.kit-item-coffee > [data-screen='home']::after {
+  animation: kit-input-trip-dim var(--kit-input-time) infinite;
+}
+.kit-item-coffee > [data-screen='search'] {
+  animation: kit-input-trip-search var(--kit-input-time) infinite;
+}
+.kit-item-coffee > .kit-touch {
+  animation: kit-item-coffee-touch var(--kit-input-time) infinite;
+}
+@keyframes kit-item-coffee-strong {
+  0%,
+  39% {
+    opacity: 0;
+  }
+  46%,
+  95% {
+    opacity: 1;
+  }
+  99%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes kit-item-coffee-touch {
+  0% {
+    left: calc(72% + 36px);
+    top: 281px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  2% {
+    left: calc(72% + 36px);
+    top: 281px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  6% {
+    left: calc(72% + 36px);
+    top: 281px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  11% {
+    left: 72%;
+    top: 251px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  12.5%,
+  14% {
+    left: 72%;
+    top: 251px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  16% {
+    left: 72%;
+    top: 251px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  22% {
+    left: calc(72% + 36px);
+    top: 281px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  27% {
+    left: calc(72% + 36px);
+    top: 439px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  31% {
+    left: calc(72% + 36px);
+    top: 439px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  36% {
+    left: 72%;
+    top: 409px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  37.5%,
+  39% {
+    left: 72%;
+    top: 409px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  41% {
+    left: 72%;
+    top: 409px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  47% {
+    left: calc(72% + 36px);
+    top: 439px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  100% {
+    left: calc(72% + 36px);
+    top: 439px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: linear;
+  }
+}
+
+/*
+ * "Row with an image": the paintings of a room in a museum audio guide, under the wall they hang
+ * on, which goes up to the top of the screen. The indicator presses a row, and the wall slides to
+ * its painting: the second one, the third one, then the first one again.
+ */
+.kit-item-museum {
+  --kit-input-time: 7.5s;
+  --kit-item-wall-step: 214px;
+  margin-top: calc(-59px - var(--kit-status-gap));
+}
+.kit-screen:has(.kit-item-museum) .kit-status {
+  z-index: 1;
+}
+.kit-item-wall {
+  overflow: hidden;
+  height: 220px;
+  background: var(--kit-color-surface);
+}
+.kit-item-paintings {
+  position: relative;
+  height: 100%;
+  animation: kit-item-wall var(--kit-input-time) infinite;
+}
+.kit-item-paintings > img {
+  position: absolute;
+  bottom: var(--kit-spacing-lg);
+  left: calc((100% - 148px) / 2);
+  width: 148px;
+  height: 120px;
+  border: 5px solid var(--kit-palette-white);
+  border-radius: 0;
+  box-shadow: 0 4px 12px var(--kit-palette-black-alpha-20);
+}
+.kit-item-paintings > img:nth-of-type(2) {
+  translate: var(--kit-item-wall-step) 0;
+}
+.kit-item-paintings > img:nth-of-type(3) {
+  translate: calc(var(--kit-item-wall-step) * 2) 0;
+}
+.kit-item-room {
+  position: absolute;
+  bottom: var(--kit-spacing-lg);
+  left: var(--kit-spacing-screen);
+  display: flex;
+  flex-direction: column;
+}
+.kit-item-museum > .kit-touch {
+  animation: kit-item-museum-touch var(--kit-input-time) infinite;
+}
+@keyframes kit-item-wall {
+  0%,
+  13% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  23%,
+  45% {
+    translate: calc(var(--kit-item-wall-step) * -1) 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  55%,
+  77% {
+    translate: calc(var(--kit-item-wall-step) * -2) 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  89%,
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes kit-item-museum-touch {
+  0% {
+    left: calc(78% + 36px);
+    top: 358px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  0.5% {
+    left: calc(78% + 36px);
+    top: 358px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  4.5% {
+    left: calc(78% + 36px);
+    top: 358px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  9.5% {
+    left: 78%;
+    top: 328px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  11.0%,
+  12.5% {
+    left: 78%;
+    top: 328px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  14.5% {
+    left: 78%;
+    top: 328px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  20.5% {
+    left: calc(78% + 36px);
+    top: 358px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  32.5% {
+    left: calc(78% + 36px);
+    top: 430px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  36.5% {
+    left: calc(78% + 36px);
+    top: 430px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  41.5% {
+    left: 78%;
+    top: 400px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  43.0%,
+  44.5% {
+    left: 78%;
+    top: 400px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  46.5% {
+    left: 78%;
+    top: 400px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  52.5% {
+    left: calc(78% + 36px);
+    top: 430px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  64.5% {
+    left: calc(78% + 36px);
+    top: 286px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  68.5% {
+    left: calc(78% + 36px);
+    top: 286px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  73.5% {
+    left: 78%;
+    top: 256px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  75.0%,
+  76.5% {
+    left: 78%;
+    top: 256px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  78.5% {
+    left: 78%;
+    top: 256px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  84.5% {
+    left: calc(78% + 36px);
+    top: 286px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  100% {
+    left: calc(78% + 36px);
+    top: 286px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: linear;
+  }
+}
+
+/*
+ * "Row with an action on the right": the things borrowed from neighbors, over the three weeks to
+ * come, with a pin on the day each thing is due (`--day`). The indicator presses Renew, low on the
+ * button so that its label stays readable: the ukulele is due 14 days later, and its pin moves.
+ */
+.kit-item-loans {
+  --kit-input-time: 5.5s;
+}
+.kit-item-weeks {
+  height: 92px;
+  margin: var(--kit-spacing-sm) var(--kit-spacing-screen) var(--kit-spacing-xs);
+  padding: var(--kit-spacing-md) var(--kit-spacing-lg);
+  border-radius: var(--kit-radius-md);
+  background: var(--kit-color-surface);
+}
+.kit-item-weeks-line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  margin-bottom: var(--kit-spacing-xs);
+}
+.kit-item-weeks-line::before {
+  position: absolute;
+  inset: 21px 0 auto;
+  height: 2px;
+  background: var(--kit-color-border);
+  content: '';
+}
+/* A mark on each week. */
+.kit-item-weeks-line > span:not(.kit-item-pin) {
+  z-index: 1;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--kit-color-on-muted);
+}
+/* The labels are centered on their marks, but the first and the last, on the ends of the line. */
+.kit-item-weeks > .kit-row > span:not(:first-child, :last-child) {
+  display: flex;
+  justify-content: center;
+  width: 0;
+  white-space: nowrap;
+}
+.kit-item-weeks > .kit-row > :is(:first-child, :last-child) {
+  display: flex;
+  width: 0;
+  white-space: nowrap;
+}
+.kit-item-weeks > .kit-row > :last-child {
+  justify-content: flex-end;
+}
+.kit-item-pin {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--day) / 21 * 100%);
+  overflow: hidden;
+  width: 38px;
+  height: 38px;
+  border: 2px solid var(--kit-color-background);
+  border-radius: 50%;
+  translate: -50% 0;
+}
+.kit-item-pin > img {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+.kit-item-pin[data-demo-pin] {
+  animation: kit-item-loans-pin var(--kit-input-time) infinite;
+}
+.kit-item-loans [data-demo-press] {
+  animation: kit-item-loans-press var(--kit-input-time) infinite;
+}
+.kit-item-loans > .kit-touch {
+  animation: kit-item-loans-touch var(--kit-input-time) infinite;
+}
+@keyframes kit-item-loans-pin {
+  0%,
+  28% {
+    left: calc(3 / 21 * 100%);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  42%,
+  92% {
+    left: calc(17 / 21 * 100%);
+    opacity: 1;
+  }
+  95.9% {
+    left: calc(17 / 21 * 100%);
+    opacity: 0;
+  }
+  96% {
+    left: calc(3 / 21 * 100%);
+    opacity: 0;
+  }
+  100% {
+    left: calc(3 / 21 * 100%);
+    opacity: 1;
+  }
+}
+@keyframes kit-item-loans-press {
+  0%,
+  25% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  27.5%,
+  28% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  30.5%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-item-loans-touch {
+  0% {
+    left: calc(89% + 36px);
+    top: 231px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  16% {
+    left: calc(89% + 36px);
+    top: 231px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  20% {
+    left: calc(89% + 36px);
+    top: 231px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  25% {
+    left: 89%;
+    top: 201px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  26.5%,
+  28% {
+    left: 89%;
+    top: 201px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  30% {
+    left: 89%;
+    top: 201px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  36% {
+    left: calc(89% + 36px);
+    top: 231px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  100% {
+    left: calc(89% + 36px);
+    top: 231px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: linear;
+  }
+}
+
+/*
+ * "Grouped rows": the bags to pack for a trip, and a group of its own for the row that adds one.
+ * The indicator presses Add a bag: the new row opens in the first group, with its separator, and
+ * the bag lands beside the others at the top.
+ */
+.kit-item-packing {
+  --kit-input-time: 5.5s;
+}
+.kit-item-trip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  padding: 0 var(--kit-spacing-screen);
+}
+.kit-item-bags {
+  display: flex;
+  gap: var(--kit-spacing-sm);
+  align-items: flex-end;
+}
+.kit-item-bags > img {
+  width: auto;
+  height: 72px;
+  border-radius: 0;
+}
+.kit-item-packing-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kit-spacing-lg);
+  padding: var(--kit-spacing-xs) var(--kit-spacing-screen);
+}
+.kit-item-added {
+  overflow: hidden;
+  height: 0;
+  animation: kit-item-packing-row var(--kit-input-time) infinite;
+}
+.kit-item-added > .kit-item {
+  border-top: var(--kit-size-hairline) solid var(--kit-color-border);
+}
+.kit-item-bags > [data-demo-bag] {
+  opacity: 0;
+  animation: kit-item-packing-bag var(--kit-input-time) infinite;
+}
+.kit-item-packing > .kit-touch {
+  animation: kit-item-packing-touch var(--kit-input-time) infinite;
+}
+@keyframes kit-item-packing-row {
+  0%,
+  28% {
+    height: 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  36%,
+  92% {
+    height: 69px;
+    animation-timing-function: ease-in-out;
+  }
+  97%,
+  100% {
+    height: 0;
+  }
+}
+@keyframes kit-item-packing-bag {
+  0%,
+  30% {
+    opacity: 0;
+    translate: 0 -40px;
+    animation-timing-function: ease-in;
+  }
+  36% {
+    opacity: 1;
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  38.5% {
+    opacity: 1;
+    translate: 0 -7px;
+    animation-timing-function: ease-in;
+  }
+  41%,
+  92% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  97%,
+  100% {
+    opacity: 0;
+    translate: 0 0;
+  }
+}
+@keyframes kit-item-packing-touch {
+  0% {
+    left: calc(72% + 36px);
+    top: 297px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  15.5% {
+    left: calc(72% + 36px);
+    top: 297px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  19.5% {
+    left: calc(72% + 36px);
+    top: 297px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  24.5% {
+    left: 72%;
+    top: 267px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  26.0%,
+  27.5% {
+    left: 72%;
+    top: 267px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  29.5% {
+    left: 72%;
+    top: 267px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  35.5% {
+    left: calc(72% + 36px);
+    top: 297px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  100% {
+    left: calc(72% + 36px);
+    top: 297px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: linear;
+  }
+}
+
+/* The clock stops on the state after the press. The museum stays on its first painting. */
+@media (prefers-reduced-motion: reduce) {
+  .kit-item-coffee,
+  .kit-item-loans,
+  .kit-item-packing {
+    --kit-input-beat: 60;
+  }
+  .kit-item-cup > img + img,
+  .kit-item-bags > [data-demo-bag] {
+    opacity: 1;
+  }
+  .kit-item-pin[data-demo-pin] {
+    left: calc(17 / 21 * 100%);
+  }
+  .kit-item-added {
+    height: auto;
+  }
+}
+
 /* ---------- AppBar ---------- */
 
 /*
