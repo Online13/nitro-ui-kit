@@ -472,6 +472,89 @@
   }
 }
 
+/* ---------- Typing ---------- */
+
+/*
+ * A text that is typed in a field, letter by letter, in a loop. In the field, a `kit-typing` box
+ * holds the placeholder (`kit-typed-placeholder`), then `<TypedText text>`, which draws the letters
+ * and the caret (none with `caret={false}`). A letter that does not show takes no place. A page animates two variables on a box around it, with
+ * its own keyframes:
+ * - `--kit-typed`: how many letters show. To type is to raise it, to delete is to lower it. The
+ *   text wraps, and the field grows, as the letters come.
+ * - `--kit-focused`: 1 while the field has the focus, which shows the caret. A kit field has no
+ *   other focus look.
+ *
+ * What depends on the text reads `--kit-typed` too, so it is never out of step: the placeholder
+ * (`kit-typed-placeholder`), a count of the characters (`kit-typed-count`), or a state past some
+ * length, as `clamp(0, var(--kit-typed) - 140, 1)`. Outside the keyframes, set the two variables
+ * to the state that reduced motion shows.
+ */
+@property --kit-typed {
+  syntax: '<integer>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --kit-focused {
+  syntax: '<integer>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.kit-typing {
+  position: relative;
+}
+
+.kit-typed {
+  white-space: pre-wrap;
+}
+/* No line height, as a letter of size 0 would make its line taller: the box sets it. */
+.kit-typed > span[style] {
+  line-height: 0;
+  font-size: calc(clamp(0, var(--kit-typed) - var(--i), 1) * 1em);
+}
+
+/* The platform draws the caret in its tint: `accent` stands in for it. */
+.kit-caret {
+  position: relative;
+  opacity: var(--kit-focused);
+}
+.kit-caret::before {
+  position: absolute;
+  bottom: -0.2em;
+  left: 0;
+  width: 2px;
+  height: 1.2em;
+  border-radius: 1px;
+  background: var(--kit-color-accent);
+  animation: kit-caret-blink 1s step-end infinite;
+  content: '';
+}
+
+.kit-typed-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+  opacity: calc(1 - clamp(0, var(--kit-typed), 1));
+}
+
+.kit-typed-count::before {
+  counter-reset: kit-typed var(--kit-typed);
+  content: counter(kit-typed);
+}
+
+@keyframes kit-caret-blink {
+  50% {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-caret::before {
+    animation: none;
+  }
+}
+
 /* ---------- Callouts ---------- */
 
 /*
