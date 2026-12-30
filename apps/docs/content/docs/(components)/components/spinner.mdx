@@ -59,45 +59,152 @@ const theme = useTheme();
 
 At the end of a list, a Spinner says that the next page is on its way. The rows already loaded stay above it. `onMuted` keeps it quieter than the rows.
 
-<PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Classics</span>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/treasure-island.jpg" alt="" />
+<PhonePreview view="bottom">
+  <div className="kit-touch-area kit-spinner-list">
+    <div className="kit-spinner-list-content">
+      <span className="kit-spinner-list-month kit-type-heading">October</span>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/mushrooms/fly-agaric.svg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Fly agaric</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Birch wood, 28 October
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/mushrooms/porcini.svg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Porcini</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Old oak path, 26 October
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/mushrooms/oyster.svg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Oyster mushroom</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Fallen beech, 21 October
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/mushrooms/ink-cap.svg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Shaggy ink cap</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Meadow gate, 17 October
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img
+            className="kit-picture"
+            src="/mushrooms/chanterelle.svg"
+            alt=""
+          />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Chanterelle</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Mossy slope, 9 October
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img
+            className="kit-picture"
+            src="/mushrooms/indigo-milk-cap.svg"
+            alt=""
+          />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Indigo milk cap</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Pine ridge, 4 October
+          </span>
+        </div>
+      </div>
+      <div className="kit-spinner-list-end">
+        <div className="kit-stack kit-spinner-footer" data-align="center">
+          <span className="kit-spinner" data-text-color="secondary" />
+        </div>
+        <div className="kit-spinner-list-next">
+          <span className="kit-spinner-list-month kit-type-heading">
+            September
+          </span>
+          <div className="kit-item">
+            <div className="kit-item-media" data-variant="image">
+              <img
+                className="kit-picture"
+                src="/mushrooms/puffball.svg"
+                alt=""
+              />
+            </div>
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">Giant puffball</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                Sheep field, 30 September
+              </span>
+            </div>
+          </div>
+          <div className="kit-item">
+            <div className="kit-item-media" data-variant="image">
+              <img className="kit-picture" src="/mushrooms/morel.svg" alt="" />
+            </div>
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">Black morel</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                Burnt clearing, 22 September
+              </span>
+            </div>
+          </div>
+          <div className="kit-item">
+            <div className="kit-item-media" data-variant="image">
+              <img
+                className="kit-picture"
+                src="/mushrooms/porcini.svg"
+                alt=""
+              />
+            </div>
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">Porcini</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                Mill stream, 15 September
+              </span>
+            </div>
+          </div>
+          <div className="kit-item">
+            <div className="kit-item-media" data-variant="image">
+              <img
+                className="kit-picture"
+                src="/mushrooms/chanterelle.svg"
+                alt=""
+              />
+            </div>
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">Chanterelle</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                Fern hollow, 8 September
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">Treasure Island</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Robert Louis Stevenson
-      </span>
-    </div>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">The Secret Garden</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Frances Hodgson Burnett
-      </span>
-    </div>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">The Jungle Book</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Rudyard Kipling
-      </span>
-    </div>
-  </div>
-  <div className="kit-stack kit-spinner-footer" data-align="center">
-    <span className="kit-spinner" data-text-color="secondary" />
+    <span className="kit-touch" aria-hidden />
   </div>
 </PhonePreview>
 
@@ -119,24 +226,84 @@ function ListFooter({ loadingMore }: { loadingMore: boolean }) {
 When a screen has nothing to show until its data arrives, and its layout is not known in advance, a Spinner in the middle of the screen says that it is loading. When the layout is known, prefer a [Skeleton](/docs/components/skeleton) of it.
 
 <PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-icon-button">
-      <span className="kit-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
-        </svg>
-      </span>
-    </span>
-  </div>
-  <div className="kit-stack kit-grow kit-spinner-screen" data-align="center">
-    <span className="kit-spinner" data-size="32" />
+  <div className="kit-touch-area kit-spinner-parcel">
+    <div className="kit-spinner-parcel-list">
+      <div className="kit-app-bar">
+        <span className="kit-app-bar-title kit-type-title">Parcels</span>
+      </div>
+      <div className="kit-item" data-demo-press="1">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/parcels/lamp.svg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Reading lamp</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Out for delivery
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/parcels/boots.svg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Hiking boots</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            At the sorting center
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/parcels/teapot.svg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Teapot</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Delivered on Monday
+          </span>
+        </div>
+      </div>
+    </div>
+    <div className="kit-spinner-parcel-screen">
+      <div className="kit-app-bar">
+        <span className="kit-icon-button" data-demo-press="2">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+            </svg>
+          </span>
+        </span>
+      </div>
+      <div
+        className="kit-stack kit-grow kit-spinner-screen"
+        data-align="center"
+      >
+        <span className="kit-spinner" data-size="32" />
+      </div>
+      <div className="kit-body kit-spinner-parcel-details" data-gap="lg">
+        <div className="kit-spinner-parcel-street">
+          <img className="kit-picture" src="/parcels/street.svg" alt="" />
+          <img
+            className="kit-spinner-parcel-van"
+            src="/parcels/van.svg"
+            alt=""
+          />
+        </div>
+        <div className="kit-stack" data-gap="xs">
+          <span className="kit-type-title">Arrives today</span>
+          <span data-text-color="secondary">Between 2:10 and 2:40 PM</span>
+        </div>
+      </div>
+    </div>
+    <span className="kit-touch" aria-hidden />
   </div>
 </PhonePreview>
 
 ```tsx
-function BookScreen({ workId }: { workId: string }) {
-  const book = useBook(workId);
-  if (book === undefined)
+function ParcelScreen({ parcelId }: { parcelId: string }) {
+  const parcel = useParcel(parcelId);
+  if (parcel === undefined)
     return (
       <View
         layout={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}
@@ -144,7 +311,7 @@ function BookScreen({ workId }: { workId: string }) {
         <Spinner size={32} />
       </View>
     );
-  return <BookDetails book={book} />;
+  return <ParcelDetails parcel={parcel} />;
 }
 ```
 
