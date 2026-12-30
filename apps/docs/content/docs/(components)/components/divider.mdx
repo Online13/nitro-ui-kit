@@ -93,46 +93,88 @@ With space around the line, and with an inset:
 
 Rows of a settings screen, one under the other, with a line between them. The line starts after the media, so the icons read as one column. The inset is the `Item` padding (`spacing.lg`), the `icon` media (`sizes.hitTarget - spacing.xs`) and the gap after it (`spacing.md`).
 
-<PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Settings</span>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="icon">
-      <span className="kit-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
-        </svg>
-      </span>
+<PhonePreview view="bottom">
+  <div className="kit-divider-camper">
+    <div className="kit-divider-camper-picture">
+      <img className="kit-picture" src="/camper/campsite.svg" alt="" />
+      <img
+        className="kit-picture"
+        src="/camper/roof.svg"
+        alt=""
+        data-demo-part="roof"
+      />
+      <img className="kit-picture" src="/camper/van.svg" alt="" />
+      <img
+        className="kit-picture"
+        src="/camper/awning.svg"
+        alt=""
+        data-demo-part="awning"
+      />
+      <span className="kit-type-title">Camper</span>
     </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">Notifications</span>
-    </div>
-  </div>
-  <div className="kit-divider" data-inset="item-icon" />
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="icon">
-      <span className="kit-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
-        </svg>
-      </span>
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">Downloads</span>
-    </div>
-  </div>
-  <div className="kit-divider" data-inset="item-icon" />
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="icon">
-      <span className="kit-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M14.4 6 14 4H5v17h2v-7h5.6l.4 2h7V6z" />
-        </svg>
-      </span>
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">Reading goal</span>
+    <div className="kit-touch-area">
+      <div className="kit-item" data-pressable data-demo-part="roof">
+        <div className="kit-item-media" data-variant="icon">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 4 2.500 20h19L12 4zm0 4.200L18 18h-3l-3-5.500L9 18H6l6-9.800z" />
+            </svg>
+          </span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Pop-up roof</span>
+        </div>
+        <div className="kit-item-actions">
+          <span
+            className="kit-divider-camper-value kit-type-secondary"
+            data-text-color="secondary"
+          >
+            <span data-demo-state="closed">Closed</span>
+            <span data-demo-state="open">Open</span>
+          </span>
+        </div>
+      </div>
+      <div className="kit-divider" data-inset="item-icon" />
+      <div className="kit-item" data-pressable data-demo-part="awning">
+        <div className="kit-item-media" data-variant="icon">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 4h14l3 7v1.500a2.500 2.500 0 0 1-4 2V20h-2v-5.500a2.600 2.600 0 0 1-4 0 2.600 2.600 0 0 1-4 0V20H6v-5.500a2.500 2.500 0 0 1-4-2V11l3-7zm1.300 2-2.100 5h15.600l-2.100-5H6.300z" />
+            </svg>
+          </span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Awning</span>
+        </div>
+        <div className="kit-item-actions">
+          <span
+            className="kit-divider-camper-value kit-type-secondary"
+            data-text-color="secondary"
+          >
+            <span data-demo-state="closed">Rolled up</span>
+            <span data-demo-state="open">Out</span>
+          </span>
+        </div>
+      </div>
+      <div className="kit-divider" data-inset="item-icon" />
+      <div className="kit-item" data-pressable>
+        <div className="kit-item-media" data-variant="icon">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 21c0 .550.450 1 1 1h4c.550 0 1-.450 1-1v-1H9v1zm3-19C8.140 2 5 5.140 5 9c0 2.380 1.190 4.470 3 5.740V17c0 .550.450 1 1 1h6c.550 0 1-.450 1-1v-2.260c1.810-1.270 3-3.360 3-5.740 0-3.860-3.140-7-7-7z" />
+            </svg>
+          </span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Inside lights</span>
+        </div>
+        <div className="kit-item-actions">
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Warm
+          </span>
+        </div>
+      </div>
+      <span className="kit-touch" aria-hidden="true" />
     </div>
   </div>
 </PhonePreview>
@@ -147,13 +189,16 @@ function SettingsList({ settings }: { settings: Setting[] }) {
       {settings.map((setting, index) => (
         <Fragment key={setting.title}>
           {index > 0 && <Divider layout={{ marginLeft: afterMedia }} />}
-          <Item onPress={setting.open}>
+          <Item onPress={setting.onPress}>
             <ItemMedia variant="icon">
               <Icon source={setting.icon} />
             </ItemMedia>
             <ItemContent>
               <ItemTitle>{setting.title}</ItemTitle>
             </ItemContent>
+            <ItemActions>
+              <Text variant="secondary">{setting.value}</Text>
+            </ItemActions>
           </Item>
         </Fragment>
       ))}
@@ -167,31 +212,53 @@ function SettingsList({ settings }: { settings: Setting[] }) {
 A few figures side by side, at the top of a profile. A vertical line between them marks where one ends and the next starts, and takes the height of the row.
 
 <PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Profile</span>
-  </div>
-  <div className="kit-body">
+  <div className="kit-body kit-divider-climber">
+    <div className="kit-stack kit-divider-climber-head" data-align="center">
+      <div className="kit-divider-climber-cover">
+        <img className="kit-picture" src="/climbs/ridge.svg" alt="" />
+      </div>
+      <span className="kit-avatar" data-size="large">
+        <img className="kit-picture" src="/avatars/nora.svg" alt="" />
+      </span>
+      <span className="kit-type-heading">Nora Lindqvist</span>
+    </div>
     <div className="kit-row kit-divider-demo-stats">
       <div className="kit-stack kit-grow" data-align="center">
-        <span className="kit-type-title">128</span>
+        <span className="kit-type-title">48</span>
         <span className="kit-type-caption" data-text-color="secondary">
-          Books
+          Peaks
         </span>
       </div>
       <div className="kit-divider" data-orientation="vertical" />
       <div className="kit-stack kit-grow" data-align="center">
-        <span className="kit-type-title">42</span>
+        <span className="kit-type-title kit-divider-climber-swap">
+          <span data-demo-state="before">1,204</span>
+          <span data-demo-state="after">1,205</span>
+        </span>
         <span className="kit-type-caption" data-text-color="secondary">
-          Authors
+          Followers
         </span>
       </div>
       <div className="kit-divider" data-orientation="vertical" />
       <div className="kit-stack kit-grow" data-align="center">
-        <span className="kit-type-title">7</span>
+        <span className="kit-type-title">96</span>
         <span className="kit-type-caption" data-text-color="secondary">
-          Lists
+          Nights out
         </span>
       </div>
+    </div>
+    <div className="kit-touch-area kit-divider-climber-follow">
+      <span className="kit-button" data-demo-state="before">
+        Follow
+      </span>
+      <span
+        className="kit-button"
+        data-variant="outline"
+        data-demo-state="after"
+      >
+        Following
+      </span>
+      <span className="kit-touch" aria-hidden="true" />
     </div>
   </div>
 </PhonePreview>
