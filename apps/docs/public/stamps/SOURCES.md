@@ -1,3 +1,3 @@
-# Stamp pictures
+# Stamps
 
-The stamps shown in a component preview of an app for a stamp collection. They are drawn for these docs.
+The stamps of an album, in the previews of the ContextMenu page. They are drawn for these docs: no country issued them.

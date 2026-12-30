@@ -154,39 +154,193 @@ const [tab, setTab] = useState<'about' | 'chapters' | 'reviews'>('about');
 A book page splits its content in a few sections. The bar sits under the header, and the panel under it shows one section at a time.
 
 <PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Treasure Island</span>
-  </div>
-  <div className="kit-body">
-    <div
-      className="kit-tabs-list"
-      style={{ '--kit-tabs-count': 3, '--kit-tabs-index': 0 }}
-    >
-      <span className="kit-tabs-trigger kit-type-body-strong" data-selected>
-        <span>About</span>
+  <div className="kit-tabs-book">
+    <img
+      className="kit-tabs-book-backdrop"
+      src="/covers/treasure-island.jpg"
+      alt=""
+    />
+    <div className="kit-app-bar">
+      <span className="kit-icon-button">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+          </svg>
+        </span>
       </span>
-      <span className="kit-tabs-trigger kit-type-body-strong">
-        <span>Chapters</span>
-      </span>
-      <span className="kit-tabs-trigger kit-type-body-strong">
-        <span>Reviews</span>
-      </span>
-      <span className="kit-tabs-line" />
+      <div className="kit-app-bar-actions">
+        <span className="kit-icon-button">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M17 3H7c-1.100 0-2 .9-2 2v16l7-3 7 3V5c0-1.100-.9-2-2-2z" />
+            </svg>
+          </span>
+        </span>
+      </div>
     </div>
-    <div className="kit-stack" data-gap="xs">
-      <span className="kit-type-body-strong" data-text-color="primary">
-        Robert Louis Stevenson, 1883
-      </span>
-      <span className="kit-type-body" data-text-color="primary">
-        Jim Hawkins finds the map of a buried treasure, and sails with a crew
-        that hides a band of pirates.
-      </span>
+    <div className="kit-tabs-book-header">
+      <div className="kit-tabs-book-cover">
+        <img className="kit-picture" src="/covers/treasure-island.jpg" alt="" />
+      </div>
+      <div className="kit-stack" data-gap="xs">
+        <span className="kit-type-title">Treasure Island</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Adventure, 292 pages
+        </span>
+      </div>
+    </div>
+    <div className="kit-body" data-gap="lg">
+      <div className="kit-touch-area">
+        <div
+          className="kit-tabs-list"
+          style={{ '--kit-tabs-count': 3, '--kit-tabs-index': 0 }}
+        >
+          <span
+            className="kit-tabs-trigger kit-type-body-strong"
+            data-selected
+            data-demo-tab="1"
+          >
+            <span>About</span>
+          </span>
+          <span
+            className="kit-tabs-trigger kit-type-body-strong"
+            data-demo-tab="2"
+          >
+            <span>Chapters</span>
+          </span>
+          <span
+            className="kit-tabs-trigger kit-type-body-strong"
+            data-demo-tab="3"
+          >
+            <span>Reviews</span>
+          </span>
+          <span className="kit-tabs-line" />
+        </div>
+        <span className="kit-touch" aria-hidden="true" />
+      </div>
+      <div className="kit-tabs-panels">
+        <div className="kit-stack" data-gap="xs" data-demo-panel="1">
+          <span className="kit-type-body-strong" data-text-color="primary">
+            Robert Louis Stevenson, 1883
+          </span>
+          <span className="kit-type-body" data-text-color="primary">
+            Jim Hawkins finds the map of a buried treasure, and sails with a
+            crew that hides a band of pirates.
+          </span>
+        </div>
+        <div data-demo-panel="2">
+          <div className="kit-tabs-chapter">
+            <span className="kit-type-body-strong" data-text-color="secondary">
+              1
+            </span>
+            <span className="kit-type-body kit-grow">The Old Sea-dog</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              p. 3
+            </span>
+          </div>
+          <div className="kit-tabs-chapter">
+            <span className="kit-type-body-strong" data-text-color="secondary">
+              2
+            </span>
+            <span className="kit-type-body kit-grow">Black Dog Appears</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              p. 13
+            </span>
+          </div>
+          <div className="kit-tabs-chapter">
+            <span className="kit-type-body-strong" data-text-color="secondary">
+              3
+            </span>
+            <span className="kit-type-body kit-grow">The Black Spot</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              p. 22
+            </span>
+          </div>
+        </div>
+        <div className="kit-tabs-rating" data-demo-panel="3">
+          <div className="kit-tabs-rating-score">
+            <span className="kit-type-large-title">4.6</span>
+            <span className="kit-tabs-rating-stars">
+              <span className="kit-icon" data-size="16">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                </svg>
+              </span>
+              <span className="kit-icon" data-size="16">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                </svg>
+              </span>
+              <span className="kit-icon" data-size="16">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                </svg>
+              </span>
+              <span className="kit-icon" data-size="16">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                </svg>
+              </span>
+              <span className="kit-icon" data-size="16">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                </svg>
+              </span>
+            </span>
+            <span className="kit-type-caption" data-text-color="secondary">
+              212 readers
+            </span>
+          </div>
+          <div className="kit-tabs-rating-rows">
+            <div className="kit-tabs-rating-row">
+              <span className="kit-type-caption" data-text-color="secondary">
+                5
+              </span>
+              <span className="kit-tabs-meter">
+                <span style={{ width: '72%' }} />
+              </span>
+            </div>
+            <div className="kit-tabs-rating-row">
+              <span className="kit-type-caption" data-text-color="secondary">
+                4
+              </span>
+              <span className="kit-tabs-meter">
+                <span style={{ width: '18%' }} />
+              </span>
+            </div>
+            <div className="kit-tabs-rating-row">
+              <span className="kit-type-caption" data-text-color="secondary">
+                3
+              </span>
+              <span className="kit-tabs-meter">
+                <span style={{ width: '6%' }} />
+              </span>
+            </div>
+            <div className="kit-tabs-rating-row">
+              <span className="kit-type-caption" data-text-color="secondary">
+                2
+              </span>
+              <span className="kit-tabs-meter">
+                <span style={{ width: '3%' }} />
+              </span>
+            </div>
+            <div className="kit-tabs-rating-row">
+              <span className="kit-type-caption" data-text-color="secondary">
+                1
+              </span>
+              <span className="kit-tabs-meter">
+                <span style={{ width: '2%' }} />
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </PhonePreview>
 
 ```tsx
-<Tabs value={tab} onChange={setTab} layout={{ gap: spacing.md }}>
+<Tabs value={tab} onChange={setTab} layout={{ gap: spacing.lg }}>
   <TabsList>
     <TabsTrigger value="about">About</TabsTrigger>
     <TabsTrigger value="chapters">Chapters</TabsTrigger>
@@ -202,7 +356,8 @@ A book page splits its content in a few sections. The bar sits under the header,
   <TabsContent value="chapters">
     <ChapterList book={book} />
   </TabsContent>
-  <TabsContent value="reviews">
+  <TabsContent value="reviews" layout={{ gap: spacing.lg }}>
+    <RatingSummary book={book} />
     <ReviewList book={book} />
   </TabsContent>
 </Tabs>
@@ -216,36 +371,115 @@ The shelves of a library are one collection in a few lists. Each tab shows one l
   <div className="kit-app-bar">
     <span className="kit-app-bar-title kit-type-title">Library</span>
   </div>
-  <div className="kit-body">
-    <div
-      className="kit-tabs-list"
-      style={{ '--kit-tabs-count': 3, '--kit-tabs-index': 0 }}
-    >
-      <span className="kit-tabs-trigger kit-type-body-strong" data-selected>
-        <span>Reading</span>
-      </span>
-      <span className="kit-tabs-trigger kit-type-body-strong">
-        <span>To read</span>
-      </span>
-      <span className="kit-tabs-trigger kit-type-body-strong" data-disabled>
-        <span>Finished</span>
-      </span>
-      <span className="kit-tabs-line" />
+  <div className="kit-body kit-tabs-library">
+    <div className="kit-touch-area">
+      <div
+        className="kit-tabs-list"
+        style={{ '--kit-tabs-count': 3, '--kit-tabs-index': 0 }}
+      >
+        <span
+          className="kit-tabs-trigger kit-type-body-strong"
+          data-selected
+          data-demo-tab="1"
+        >
+          <span>Reading</span>
+        </span>
+        <span
+          className="kit-tabs-trigger kit-type-body-strong"
+          data-demo-tab="2"
+        >
+          <span>To read</span>
+        </span>
+        <span
+          className="kit-tabs-trigger kit-type-body-strong"
+          data-disabled
+          data-demo-tab="3"
+        >
+          <span>Finished</span>
+        </span>
+        <span className="kit-tabs-line" />
+      </div>
+      <span className="kit-touch" aria-hidden="true" />
     </div>
-    <div className="kit-item-group">
-      <div className="kit-item" data-pressable>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Treasure Island</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Robert Louis Stevenson
+    <div className="kit-tabs-panels">
+      <div className="kit-tabs-shelf" data-demo-panel="1">
+        <img
+          className="kit-tabs-shelf-board"
+          src="/library-shelf/shelf.svg"
+          alt=""
+        />
+        <div className="kit-tabs-shelf-book">
+          <div className="kit-tabs-shelf-cover">
+            <img
+              className="kit-picture"
+              src="/covers/secret-garden.jpg"
+              alt=""
+            />
+          </div>
+          <span className="kit-tabs-meter">
+            <span style={{ width: '62%' }} />
+          </span>
+          <span className="kit-type-caption" data-text-color="secondary">
+            62% read
           </span>
         </div>
+        <div className="kit-tabs-shelf-book">
+          <div className="kit-tabs-shelf-cover">
+            <img className="kit-picture" src="/covers/tom-sawyer.jpg" alt="" />
+          </div>
+          <span className="kit-tabs-meter">
+            <span style={{ width: '18%' }} />
+          </span>
+          <span className="kit-type-caption" data-text-color="secondary">
+            18% read
+          </span>
+        </div>
+        <img
+          className="kit-tabs-shelf-plant"
+          src="/library-shelf/plant.svg"
+          alt=""
+        />
       </div>
-      <div className="kit-item" data-pressable>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">The Secret Garden</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Frances Hodgson Burnett
+      <div className="kit-tabs-shelf" data-demo-panel="2">
+        <img
+          className="kit-tabs-shelf-board"
+          src="/library-shelf/shelf.svg"
+          alt=""
+        />
+        <div className="kit-tabs-shelf-book">
+          <div className="kit-tabs-shelf-cover">
+            <img
+              className="kit-picture"
+              src="/covers/wizard-of-oz.jpg"
+              alt=""
+            />
+          </div>
+          <span className="kit-type-caption" data-text-color="secondary">
+            154 pages
+          </span>
+        </div>
+        <div className="kit-tabs-shelf-book">
+          <div className="kit-tabs-shelf-cover">
+            <img
+              className="kit-picture"
+              src="/covers/hound-of-the-baskervilles.jpg"
+              alt=""
+            />
+          </div>
+          <span className="kit-type-caption" data-text-color="secondary">
+            256 pages
+          </span>
+        </div>
+        <div className="kit-tabs-shelf-book">
+          <div className="kit-tabs-shelf-cover">
+            <img
+              className="kit-picture"
+              src="/covers/wind-in-the-willows.jpg"
+              alt=""
+            />
+          </div>
+          <span className="kit-type-caption" data-text-color="secondary">
+            302 pages
           </span>
         </div>
       </div>
@@ -263,13 +497,13 @@ The shelves of a library are one collection in a few lists. Each tab shows one l
     </TabsTrigger>
   </TabsList>
   <TabsContent value="reading">
-    <BookList books={reading} />
+    <BookShelf books={reading} />
   </TabsContent>
   <TabsContent value="to-read">
-    <BookList books={toRead} />
+    <BookShelf books={toRead} />
   </TabsContent>
   <TabsContent value="finished">
-    <BookList books={finished} />
+    <BookShelf books={finished} />
   </TabsContent>
 </Tabs>
 ```

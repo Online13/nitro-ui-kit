@@ -294,57 +294,57 @@ function Options() {
 The sheet takes the height it needs and no more. Each row does its action and closes the sheet.
 
 <PhonePreview view="bottom">
-  <div className="kit-bottom-sheet-scene" data-scene="stamps">
+  <div className="kit-bottom-sheet-scene" data-scene="shells">
     <div className="kit-row kit-bottom-sheet-header" data-justify="between">
-      <span className="kit-type-title">My stamps</span>
+      <span className="kit-type-title">My shells</span>
       <span
         className="kit-bottom-sheet-swap kit-type-secondary"
         data-text-color="secondary"
       >
-        <span data-turn="before">7 stamps</span>
-        <span data-turn="after">6 stamps</span>
+        <span data-turn="before">7 shells</span>
+        <span data-turn="after">6 shells</span>
       </span>
     </div>
     <img
-      className="kit-bottom-sheet-stamp"
-      data-stamp="1"
-      src="/stamps/mushroom.svg"
+      className="kit-bottom-sheet-shell"
+      data-shell="1"
+      src="/shells/scallop.svg"
       alt=""
     />
     <img
-      className="kit-bottom-sheet-stamp"
-      data-stamp="2"
-      src="/stamps/snail.svg"
+      className="kit-bottom-sheet-shell"
+      data-shell="2"
+      src="/shells/tower.svg"
       alt=""
     />
     <img
-      className="kit-bottom-sheet-stamp"
-      data-stamp="3"
-      src="/stamps/volcano.svg"
+      className="kit-bottom-sheet-shell"
+      data-shell="3"
+      src="/shells/starfish.svg"
       alt=""
     />
     <img
-      className="kit-bottom-sheet-stamp"
-      data-stamp="4"
-      src="/stamps/windmill.svg"
+      className="kit-bottom-sheet-shell"
+      data-shell="4"
+      src="/shells/sand-dollar.svg"
       alt=""
     />
     <img
-      className="kit-bottom-sheet-stamp"
-      data-stamp="5"
-      src="/stamps/rocket.svg"
+      className="kit-bottom-sheet-shell"
+      data-shell="5"
+      src="/shells/mussel.svg"
       alt=""
     />
     <img
-      className="kit-bottom-sheet-stamp"
-      data-stamp="6"
-      src="/stamps/sailboat.svg"
+      className="kit-bottom-sheet-shell"
+      data-shell="6"
+      src="/shells/urchin.svg"
       alt=""
     />
     <img
-      className="kit-bottom-sheet-stamp"
-      data-stamp="7"
-      src="/stamps/umbrella.svg"
+      className="kit-bottom-sheet-shell"
+      data-shell="7"
+      src="/shells/nautilus.svg"
       alt=""
     />
     <div className="kit-bottom-sheet-layer">
@@ -358,7 +358,7 @@ The sheet takes the height it needs and no more. Each row does its action and cl
           </div>
           <div className="kit-item">
             <div className="kit-item-content">
-              <span className="kit-type-body-strong">Move to an album</span>
+              <span className="kit-type-body-strong">Move to a tray</span>
             </div>
           </div>
           <div className="kit-item" data-demo-press="row">
@@ -382,7 +382,7 @@ The sheet takes the height it needs and no more. Each row does its action and cl
       <Item
         key={label}
         onPress={() => {
-          run(stamp);
+          run(shell);
           sheet.current?.close();
         }}
       >
