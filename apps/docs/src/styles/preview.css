@@ -8376,6 +8376,529 @@
   width: 320px;
 }
 
+/* The use cases of the Skeleton page */
+
+/*
+ * Each use case shows where the loading comes from, the skeleton, then the content in its place.
+ * They share one loop of 6.4 seconds, four pulses of the skeleton (`motion.pulse` each way), so
+ * the pulse never jumps. In a `kit-skeleton-swap`, the skeleton (`data-state="loading"`) and the
+ * content (`data-state="loaded"`) share one place, so nothing moves when one replaces the other.
+ * The content comes at 54%, at once, as the code renders one or the other, and the skeleton comes
+ * back at 98%, out of view.
+ *
+ * With reduced motion, the loop stops on the skeletons.
+ */
+.kit-skeleton-loop {
+  --kit-skeleton-loop: calc(var(--kit-motion-pulse) * 8s);
+}
+.kit-skeleton-swap {
+  display: grid;
+}
+.kit-skeleton-swap > * {
+  grid-area: 1 / 1;
+  align-self: center;
+  min-width: 0;
+}
+.kit-skeleton-swap > [data-state='loading'] {
+  align-self: start;
+  animation: kit-skeleton-loading var(--kit-skeleton-loop) step-end infinite;
+}
+.kit-skeleton-swap > [data-state='loading'].kit-row {
+  align-self: center;
+}
+.kit-skeleton-swap > [data-state='loaded'] {
+  opacity: 0;
+  animation: kit-skeleton-loaded var(--kit-skeleton-loop) step-end infinite;
+}
+@keyframes kit-skeleton-loading {
+  0% {
+    opacity: 1;
+  }
+  54% {
+    opacity: 0;
+  }
+  98%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes kit-skeleton-loaded {
+  0% {
+    opacity: 0;
+  }
+  54% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/*
+ * Two screens of an app, from the top of the phone. The indicator presses an element of the first
+ * one (`data-demo-press`), the second one is pushed over it, as on iOS, and its content loads. The
+ * indicator presses the back button (`data-demo-back`), and the first screen comes back.
+ */
+.kit-skeleton-screens {
+  position: relative;
+  flex: none;
+  height: calc(367px + 59px + var(--kit-status-gap));
+  margin-top: calc(-59px - var(--kit-status-gap));
+  overflow: hidden;
+}
+.kit-skeleton-screen {
+  position: absolute;
+  inset: 0;
+  padding-top: calc(59px + var(--kit-status-gap));
+  background: var(--kit-color-background);
+}
+.kit-skeleton-screen[data-screen='home'] {
+  animation: kit-skeleton-home var(--kit-skeleton-loop) infinite;
+}
+.kit-skeleton-screen[data-screen='detail'] {
+  box-shadow: 0 0 24px var(--kit-palette-black-alpha-20);
+  translate: 108% 0;
+  animation: kit-skeleton-push var(--kit-skeleton-loop) infinite;
+}
+/* The status bar stays over the screens. */
+.kit-screen:has(.kit-skeleton-screens) .kit-status {
+  z-index: 1;
+}
+.kit-skeleton-screens [data-demo-press] {
+  animation: kit-skeleton-press var(--kit-skeleton-loop) infinite;
+}
+.kit-skeleton-screens [data-demo-back] {
+  animation: kit-skeleton-back var(--kit-skeleton-loop) infinite;
+}
+@keyframes kit-skeleton-push {
+  0%,
+  15% {
+    translate: 108% 0;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  22%,
+  91% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.3, 0.7, 0.3, 1);
+  }
+  97%,
+  100% {
+    translate: 108% 0;
+  }
+}
+@keyframes kit-skeleton-home {
+  0%,
+  15% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  22%,
+  91% {
+    translate: -30% 0;
+    animation-timing-function: cubic-bezier(0.3, 0.7, 0.3, 1);
+  }
+  97%,
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes kit-skeleton-press {
+  0%,
+  10% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  12.34%,
+  13% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  15.34%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-skeleton-back {
+  0%,
+  86% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  88.34%,
+  89% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  91.34%,
+  100% {
+    scale: 1;
+  }
+}
+
+/* "Text line": the page of a volcano, with what the list knew. Its summary loads. */
+.kit-skeleton-volcano {
+  display: flex;
+  align-items: center;
+  gap: var(--kit-spacing-lg);
+  overflow: hidden;
+}
+.kit-skeleton-volcano > div:first-child {
+  flex: none;
+  width: 124px;
+  height: 84px;
+}
+.kit-skeleton-volcano-picture {
+  height: 128px;
+  overflow: hidden;
+  border-radius: var(--kit-radius-md);
+}
+.kit-skeleton-volcanoes > .kit-touch {
+  animation: kit-skeleton-volcanoes-touch var(--kit-skeleton-loop) infinite;
+}
+@keyframes kit-skeleton-volcanoes-touch {
+  0% {
+    left: 90%;
+    top: 232px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  4% {
+    left: 90%;
+    top: 232px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  10% {
+    left: 84%;
+    top: 178px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  11.5%,
+  13% {
+    left: 84%;
+    top: 178px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  15% {
+    left: 84%;
+    top: 178px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  19% {
+    left: 84%;
+    top: 178px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  79% {
+    left: 72px;
+    top: calc(59px + var(--kit-status-gap) + 40px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  82% {
+    left: 72px;
+    top: calc(59px + var(--kit-status-gap) + 40px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  86% {
+    left: 34px;
+    top: calc(59px + var(--kit-status-gap) + 22px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  87.5%,
+  89% {
+    left: 34px;
+    top: calc(59px + var(--kit-status-gap) + 22px);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  91% {
+    left: 34px;
+    top: calc(59px + var(--kit-status-gap) + 22px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  95%,
+  100% {
+    left: 34px;
+    top: calc(59px + var(--kit-status-gap) + 22px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: linear;
+  }
+}
+
+/*
+ * "Round avatar with `radius`": the authors of a book fair. The indicator drags the list up, on the
+ * empty side of the rows, to the second day, which is not loaded yet. The list goes on a little
+ * after the release. Then the indicator drags it back to the first day.
+ */
+.kit-skeleton-fair {
+  /* The title of the second day, at the top. */
+  --kit-skeleton-fair-end: -333px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.kit-skeleton-fair > .kit-body {
+  gap: var(--kit-spacing-xl);
+  animation: kit-skeleton-fair-scroll var(--kit-skeleton-loop) infinite;
+}
+.kit-skeleton-portrait {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.kit-skeleton-fair > .kit-touch {
+  animation: kit-skeleton-fair-touch var(--kit-skeleton-loop) infinite;
+}
+@keyframes kit-skeleton-fair-scroll {
+  0%,
+  8% {
+    translate: 0 0;
+    animation-timing-function: ease-in;
+  }
+  15% {
+    translate: 0 -210px;
+    animation-timing-function: cubic-bezier(0.15, 0.7, 0.3, 1);
+  }
+  25%,
+  85% {
+    translate: 0 var(--kit-skeleton-fair-end);
+    animation-timing-function: ease-in;
+  }
+  91% {
+    translate: 0 calc(var(--kit-skeleton-fair-end) + 210px);
+    animation-timing-function: cubic-bezier(0.15, 0.7, 0.3, 1);
+  }
+  97%,
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes kit-skeleton-fair-touch {
+  0% {
+    left: 86%;
+    top: 272px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  4% {
+    left: 86%;
+    top: 272px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  6%,
+  8% {
+    left: 86%;
+    top: 272px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-in;
+  }
+  15% {
+    left: 86%;
+    top: 62px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  18% {
+    left: 86%;
+    top: 40px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  78% {
+    left: 86%;
+    top: 62px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  81% {
+    left: 86%;
+    top: 62px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  83%,
+  85% {
+    left: 86%;
+    top: 62px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-in;
+  }
+  91% {
+    left: 86%;
+    top: 272px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  94%,
+  100% {
+    left: 86%;
+    top: 290px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: linear;
+  }
+}
+
+/* "Whole card loading": the books for a mood. The cards have their place before the books come. */
+.kit-skeleton-mood-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--kit-spacing-lg) var(--kit-spacing-md);
+}
+.kit-skeleton-mood-picture {
+  height: 100px;
+  overflow: hidden;
+  border-radius: var(--kit-radius-md);
+}
+.kit-skeleton-moods .kit-surface {
+  padding: var(--kit-spacing-lg);
+}
+.kit-skeleton-cover {
+  flex: none;
+  width: 64px;
+  height: 96px;
+  overflow: hidden;
+  border-radius: var(--kit-radius-sm);
+}
+.kit-skeleton-moods > .kit-touch {
+  animation: kit-skeleton-moods-touch var(--kit-skeleton-loop) infinite;
+}
+@keyframes kit-skeleton-moods-touch {
+  0% {
+    left: 46%;
+    top: 262px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  4% {
+    left: 46%;
+    top: 262px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  10% {
+    left: 36%;
+    top: 192px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  11.5%,
+  13% {
+    left: 36%;
+    top: 192px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  15% {
+    left: 36%;
+    top: 192px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  19% {
+    left: 36%;
+    top: 192px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  79% {
+    left: 72px;
+    top: calc(59px + var(--kit-status-gap) + 40px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  82% {
+    left: 72px;
+    top: calc(59px + var(--kit-status-gap) + 40px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  86% {
+    left: 34px;
+    top: calc(59px + var(--kit-status-gap) + 22px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  87.5%,
+  89% {
+    left: 34px;
+    top: calc(59px + var(--kit-status-gap) + 22px);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  91% {
+    left: 34px;
+    top: calc(59px + var(--kit-status-gap) + 22px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  95%,
+  100% {
+    left: 34px;
+    top: calc(59px + var(--kit-status-gap) + 22px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: linear;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-skeleton-loop,
+  .kit-skeleton-loop * {
+    animation: none !important;
+  }
+  .kit-skeleton-screen[data-screen='detail'] {
+    translate: 0 0;
+  }
+  .kit-skeleton-fair > .kit-body {
+    translate: 0 var(--kit-skeleton-fair-end);
+  }
+}
+
 /* ---------- SectionHeader ---------- */
 
 /*
