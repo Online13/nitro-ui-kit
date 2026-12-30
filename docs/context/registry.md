@@ -113,6 +113,9 @@ nitro-ui-kit add button
 # Add several items at once
 nitro-ui-kit add button chip input
 
+# Check the components and hooks to add in a list
+nitro-ui-kit add
+
 # Add an item from a third-party registry
 nitro-ui-kit add https://registry.example.com/r/card.json
 
@@ -133,6 +136,7 @@ nitro-ui-kit diff
 - `add` also copies the kit items the component is built on. For example, `nitro-ui-kit add button` also adds `pressable` and `icon`.
 - If a file of a named item already exists, `add` asks before overwriting it. An existing file of an item added only as a dependency is kept as it is.
 - `add` installs the item's npm dependencies with the package manager it detects in the app.
+- `add` without an argument fetches the catalog of the registry of the config, `index.json`, and lists its components and hooks in a `multiselect` of `@clack/prompts`, in the order of the catalog. The theme is not listed. An installed item, found as `info` finds it, is marked `(installed)`. At least one item must be checked; `a` checks every item, and Enter adds the checked items as `add <item...>` does, with their dependencies. The registries of `registries` are not listed. A catalog that cannot be read stops the command before the list. Without a terminal (stdin and stdout), or with `--yes`, it stops with the error `Name at least one item: nitro-ui-kit add <item...>` before it reads the config. `--dry-run` and `--diff` work after the list.
 - `info` needs the config, takes no arguments and writes nothing. It lists the registry of `registry`, then those of `registries`, in the order of the config. For each one it fetches the catalog, `index.json`, and lists its items. An item is installed when every file exists at its target path, in the subfolder of its registry for a named registry: the app keeps no list of what it installed. A catalog that cannot be read (network, HTTP error, invalid JSON, not a catalog) is listed as the `error` of its registry, and the command still exits with code 0. It does not compare installed files with the registry.
 - `info --json` prints JSON only on stdout: `version` (of the CLI), `config` (`registries` is `{}` when there are none), and `registries`, each with `name` (`null` for the registry of `registry`), `url`, `title` and `homepage` (from the catalog, `homepage` is `null` when it has none) or `error`, and `items`. Each item has `name` (the name to give to `add`: `button`, `acme/card`), `type`, `title`, `description`, `installed`, `files` (target paths from the app root) and `registryDependencies` (names to give to `add`, like `name`; a URL stays a URL; `[]` when none).
 - `diff` needs the config, takes no arguments and writes nothing. It takes the items `info` finds installed, resolves them with the items they are built on, and compares each of their files with the file of the registry, with the imports rewritten, through the comparison module (see [Comparing files](#comparing-files)). An item differs when one of its files does. For each one it lists the installed items that name it in `registryDependencies`. Nothing is recorded when `add` copies a file, so `diff` cannot tell whether the app, a formatter or the registry changed the file, and says so. A registry that cannot be read is an error of that registry, and the exit code is 0 with or without differences. `diff --json` prints `items` (`name`, `changed`, `files` with `path` and `changed`, `usedBy`) and `errors` (`registry`, `null` for the registry of the config, `url`, `error`).

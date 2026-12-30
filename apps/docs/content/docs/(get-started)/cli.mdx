@@ -171,6 +171,20 @@ npx nitro-ui-kit add button chip input
 
 `add` resolves every item, then writes all their files in one pass.
 
+### Items from a list
+
+```npm
+npx nitro-ui-kit add
+```
+
+Without an item, `add` lists the components and the hooks of the registry of the config. The ones already in your app are marked `(installed)`. Space checks an item, `a` checks every item, and Enter adds the checked items, with the items they are built on.
+
+The list needs a terminal. In a script or CI, or with `--yes`, `add` without an item stops with this error:
+
+```txt
+Name at least one item: nitro-ui-kit add <item...>
+```
+
 ### Items by URL
 
 ```npm

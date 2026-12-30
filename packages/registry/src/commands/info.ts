@@ -112,7 +112,8 @@ export async function readInfo(
   };
 }
 
-async function readRegistry(
+/** A registry of the app with the items of its catalog, or the error of its catalog. */
+export async function readRegistry(
   name: string | null,
   registryUrl: string,
   folders: Config['folders'],

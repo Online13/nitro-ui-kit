@@ -20,6 +20,8 @@ Usage:
   nitro-ui-kit add <item...>  Add items by name, <registry>/<name>, URL or
                               <owner>/<repo>/<name> (a public GitHub
                               repository), with their dependencies
+  nitro-ui-kit add            Check the components and hooks to add in a list
+                              of the registry of the config
   nitro-ui-kit info           List the registries of the app, their items and
                               which are installed
   nitro-ui-kit diff           List the installed items that differ from their
