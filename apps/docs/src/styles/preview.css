@@ -738,28 +738,38 @@
 }
 
 /*
- * The "Tappable card" screen: the home of a reading app. An app bar, a row of filters, then one
- * large book card and the edge of the next one. The two rows run to the edge of the screen, like
- * horizontal lists.
+ * The "Tappable card" screen: a carousel of book cards under a quiet app bar. The card in the
+ * middle is centered, and the edges of the two others show on both sides of the screen.
  */
 .kit-pressable-books {
   display: flex;
   gap: var(--kit-spacing-md);
+  justify-content: center;
+  padding-top: var(--kit-spacing-md);
 }
 
-/* The row of filters over the cards: `Chip`s. */
-.kit-pressable-books[data-gap='sm'] {
-  gap: var(--kit-spacing-sm);
-}
-
-/* The app bar: the reader and a greeting, on the screen padding, then two actions. */
-.kit-app-bar.kit-pressable-books-bar {
-  gap: var(--kit-spacing-md);
-  padding-left: var(--kit-spacing-screen);
-}
-
-.kit-pressable-books-bar > .kit-stack {
+/* The title of the app bar, over the number of books. */
+.kit-pressable-books-title {
   gap: 0;
+}
+
+/* The place in the carousel: a dot per card, `primary` for the one in the middle. */
+.kit-pressable-books-dots {
+  display: flex;
+  gap: var(--kit-spacing-sm);
+  justify-content: center;
+  padding-top: var(--kit-spacing-md);
+}
+
+.kit-pressable-books-dots > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--kit-color-border);
+}
+
+.kit-pressable-books-dots > [data-selected] {
+  background: var(--kit-color-primary);
 }
 
 /*
@@ -769,6 +779,7 @@
 .kit-pressable-book {
   display: flex;
   flex-direction: column;
+  flex: none;
   gap: var(--kit-spacing-md);
   width: 304px;
   padding: var(--kit-spacing-sm);
@@ -779,7 +790,7 @@
 .kit-pressable-book-picture {
   display: block;
   width: 100%;
-  height: 160px;
+  height: 200px;
   border-radius: var(--kit-radius-sm);
   object-fit: cover;
   object-position: 50% 74%;
@@ -790,25 +801,8 @@
   white-space: nowrap;
 }
 
-/* The people who read the book: round portraits that overlap, each with a ring in `surface`. */
-.kit-pressable-book-readers {
-  display: flex;
-  flex: none;
-}
-
-.kit-pressable-book-readers > img {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  box-shadow: 0 0 0 2px var(--kit-color-surface);
-}
-
-.kit-pressable-book-readers > img + img {
-  margin-left: calc(var(--kit-spacing-sm) * -1);
-}
-
 /*
- * A `kit-touch` presses the first card, in a loop of 4 seconds. In seconds: it fades in on
+ * A `kit-touch` presses the middle card, in a loop of 4 seconds. In seconds: it fades in on
  * the picture (0.4 to 0.8), presses (1.2), releases (1.6), and fades out (2 to 2.4). The card
  * scales in `motion.press` (0.15, 3.75% of the loop), ease-out, and back.
  */

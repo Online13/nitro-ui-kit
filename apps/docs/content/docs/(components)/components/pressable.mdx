@@ -96,96 +96,79 @@ A `Pressable` inside another one takes the press, for example an `IconButton` in
 Wrap a whole card in a `Pressable` to open what it shows. The card and everything in it scale together while pressed.
 
 <PhonePreview>
-  <div className="kit-app-bar kit-pressable-books-bar">
-    <span className="kit-avatar">
-      <img className="kit-picture" src="/avatars/nora.svg" alt="" />
+  <div className="kit-app-bar">
+    <span className="kit-icon-button">
+      <span className="kit-icon" data-color="onMuted">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+        </svg>
+      </span>
     </span>
-    <div className="kit-stack kit-grow">
+    <div className="kit-stack kit-pressable-books-title" data-align="center">
+      <span className="kit-type-body-strong">Adventure</span>
       <span className="kit-type-caption" data-text-color="secondary">
-        Good evening
+        128 books
       </span>
-      <span className="kit-type-body-strong">Nora</span>
     </div>
-    <div className="kit-app-bar-actions">
-      <span className="kit-icon-button">
-        <span className="kit-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
-          </svg>
-        </span>
+    <span className="kit-icon-button">
+      <span className="kit-icon" data-color="onMuted">
+        <svg viewBox="0 0 24 24">
+          <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+        </svg>
       </span>
-      <span className="kit-icon-button">
-        <span className="kit-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z" />
-          </svg>
+    </span>
+  </div>
+  <div className="kit-pressable-books">
+    <div className="kit-pressable kit-surface kit-pressable-book">
+      <img
+        className="kit-pressable-book-picture"
+        src="/covers/hound-of-the-baskervilles.jpg"
+        alt=""
+      />
+      <div className="kit-stack kit-pressable-book-text" data-gap="xxs">
+        <span className="kit-type-body-strong">
+          The Hound of the Baskervilles
         </span>
-      </span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Arthur Conan Doyle
+        </span>
+      </div>
+    </div>
+    <div className="kit-touch-area kit-pressable-book-demo">
+      <div className="kit-pressable kit-surface kit-pressable-book">
+        <img
+          className="kit-pressable-book-picture"
+          src="/covers/treasure-island.jpg"
+          alt=""
+        />
+        <div className="kit-stack kit-pressable-book-text" data-gap="xxs">
+          <span className="kit-type-body-strong">Treasure Island</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Robert Louis Stevenson
+          </span>
+        </div>
+      </div>
+      <span className="kit-touch" aria-hidden />
+    </div>
+    <div className="kit-pressable kit-surface kit-pressable-book">
+      <img
+        className="kit-pressable-book-picture"
+        src="/covers/wizard-of-oz.jpg"
+        alt=""
+      />
+      <div className="kit-stack kit-pressable-book-text" data-gap="xxs">
+        <span className="kit-type-body-strong">The Wonderful Wizard of Oz</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          L. Frank Baum
+        </span>
+      </div>
     </div>
   </div>
-  <div className="kit-body" data-gap="lg">
-    <div className="kit-pressable-books" data-gap="sm">
-      <span className="kit-chip" data-pressable data-selected>
-        <span className="kit-type-body-strong">Adventure</span>
-      </span>
-      <span className="kit-chip" data-pressable>
-        <span className="kit-type-body-strong">Fantasy</span>
-      </span>
-      <span className="kit-chip" data-pressable>
-        <span className="kit-type-body-strong">Mystery</span>
-      </span>
-      <span className="kit-chip" data-pressable>
-        <span className="kit-type-body-strong">Classics</span>
-      </span>
-    </div>
-    <div className="kit-pressable-books">
-      <div className="kit-touch-area kit-pressable-book-demo">
-        <div className="kit-pressable kit-surface kit-pressable-book">
-          <img
-            className="kit-pressable-book-picture"
-            src="/covers/treasure-island.jpg"
-            alt=""
-          />
-          <div className="kit-row kit-pressable-book-text">
-            <div className="kit-stack kit-grow" data-gap="xxs">
-              <span className="kit-type-body-strong">Treasure Island</span>
-              <span className="kit-type-secondary" data-text-color="secondary">
-                Robert Louis Stevenson
-              </span>
-            </div>
-            <div className="kit-pressable-book-readers">
-              <img src="/avatars/maya.svg" alt="" />
-              <img src="/avatars/sam.svg" alt="" />
-              <img src="/avatars/liam.svg" alt="" />
-            </div>
-          </div>
-        </div>
-        <span className="kit-touch" aria-hidden />
-      </div>
-      <div className="kit-touch-area">
-        <div className="kit-pressable kit-surface kit-pressable-book">
-          <img
-            className="kit-pressable-book-picture"
-            src="/covers/wizard-of-oz.jpg"
-            alt=""
-          />
-          <div className="kit-row kit-pressable-book-text">
-            <div className="kit-stack kit-grow" data-gap="xxs">
-              <span className="kit-type-body-strong">
-                The Wonderful Wizard of Oz
-              </span>
-              <span className="kit-type-secondary" data-text-color="secondary">
-                L. Frank Baum
-              </span>
-            </div>
-            <div className="kit-pressable-book-readers">
-              <img src="/avatars/liam.svg" alt="" />
-              <img src="/avatars/tom.svg" alt="" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <div className="kit-pressable-books-dots">
+    <span />
+    <span data-selected />
+    <span />
+    <span />
   </div>
 </PhonePreview>
 
@@ -206,23 +189,18 @@ function BookCard({ book, onOpen }: BookCardProps) {
       <Image
         image={book.picture}
         resizeMode="cover"
-        layout={{ height: 160 }}
+        layout={{ height: 200 }}
         style={{ cornerRadius: radius.sm }}
       />
       <View
         layout={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          gap: spacing.sm,
+          gap: spacing.xxs,
           paddingHorizontal: spacing.sm,
           paddingBottom: spacing.sm,
         }}
       >
-        <View layout={{ flex: 1, gap: spacing.xxs }}>
-          <Text variant="strong">{book.title}</Text>
-          <Text variant="secondary">{book.author}</Text>
-        </View>
-        <Readers people={book.readers} />
+        <Text variant="strong">{book.title}</Text>
+        <Text variant="secondary">{book.author}</Text>
       </View>
     </Pressable>
   );
