@@ -11806,6 +11806,642 @@
   }
 }
 
+/*
+ * The use cases of the Checkbox page. In each one, a `kit-touch` presses the rows beside their
+ * title, away from the Checkbox, which stays in full view: the row takes the press. A pressed row
+ * is `muted`, as `Item`, and its Checkbox changes `motion.press` (0.15) after the release, with no
+ * animation, as in the component.
+ *
+ * "Required agreement": an app that books zip line rides, with pictures of `public/zip-line`. The
+ * loop lasts 6.4 seconds. In seconds: the indicator presses the button (0.75 to 0.99) with the box
+ * unchecked, which is `invalid` from 1.14. It presses the row (1.95 to 2.19), checked from 2.34,
+ * then the button again (3 to 3.24), and the rider goes down the cable from 3.39. At 5.6, the
+ * form is new again and the next rider is on the cable. With reduced motion, the box is `invalid`.
+ */
+.kit-checkbox-ride {
+  --kit-checkbox-ride-loop: 6.4s;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.kit-checkbox-ride-picture {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.kit-checkbox-ride-picture > .kit-picture {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border-radius: 0;
+  object-position: 0 0;
+}
+/* The pulley, at the top of the picture, is on the cable: it goes from (24, 34) to (393, 92). */
+.kit-checkbox-ride-rider {
+  position: absolute;
+  top: 40px;
+  left: 65px;
+  width: 78px;
+  height: 94px;
+  margin: 0;
+  transform-origin: 50% 6.5px;
+  animation: kit-checkbox-ride-rider var(--kit-checkbox-ride-loop) infinite;
+}
+
+.kit-checkbox-ride-form {
+  /* The middles of the row and of the button. */
+  --kit-checkbox-ride-button: calc(100% - var(--kit-size-hit-target) / 2);
+  --kit-checkbox-ride-row: calc(
+    (100% - var(--kit-size-hit-target) - var(--kit-spacing-lg)) / 2
+  );
+  display: flex;
+  flex-direction: column;
+  gap: var(--kit-spacing-lg);
+}
+.kit-checkbox-ride-form .kit-item {
+  animation: kit-checkbox-ride-press var(--kit-checkbox-ride-loop) step-end
+    infinite;
+}
+.kit-checkbox-ride-form .kit-checkbox-box {
+  animation: kit-checkbox-ride-checked var(--kit-checkbox-ride-loop) step-end
+    infinite;
+}
+.kit-checkbox-ride-form .kit-checkbox-mark {
+  animation: kit-checkbox-ride-mark var(--kit-checkbox-ride-loop) step-end
+    infinite;
+}
+.kit-checkbox-ride-form > .kit-button {
+  animation: kit-checkbox-ride-button var(--kit-checkbox-ride-loop) infinite;
+}
+.kit-checkbox-ride-form > .kit-touch {
+  animation: kit-checkbox-ride-touch var(--kit-checkbox-ride-loop) infinite;
+}
+
+@keyframes kit-checkbox-ride-rider {
+  0%,
+  52.969% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+    animation-timing-function: ease-in;
+  }
+  58.594% {
+    opacity: 1;
+    translate: 14px 2.2px;
+    rotate: 14deg;
+    animation-timing-function: ease-in;
+  }
+  76.562% {
+    opacity: 1;
+    translate: 350px 55px;
+    rotate: 8deg;
+    animation-timing-function: step-end;
+  }
+  77.344%,
+  87.5% {
+    opacity: 0;
+    translate: 0 0;
+    rotate: 0deg;
+    animation-timing-function: ease-out;
+  }
+  92.188%,
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
+
+@keyframes kit-checkbox-ride-press {
+  0% {
+    background: transparent;
+  }
+  30.469% {
+    background: var(--kit-color-muted);
+  }
+  34.219%,
+  100% {
+    background: transparent;
+  }
+}
+
+@keyframes kit-checkbox-ride-checked {
+  0% {
+    border-color: var(--kit-color-border);
+    background-color: transparent;
+  }
+  17.812% {
+    border-color: var(--kit-color-destructive);
+    background-color: transparent;
+  }
+  36.562% {
+    border-color: transparent;
+    background-color: var(--kit-color-primary);
+  }
+  87.5%,
+  100% {
+    border-color: var(--kit-color-border);
+    background-color: transparent;
+  }
+}
+
+@keyframes kit-checkbox-ride-mark {
+  0% {
+    opacity: 0;
+  }
+  36.562% {
+    opacity: 1;
+  }
+  87.5%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-checkbox-ride-button {
+  0%,
+  11.719% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  14.062%,
+  15.469% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  17.812%,
+  46.875% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  49.219%,
+  50.625% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  52.969%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-checkbox-ride-touch {
+  0%,
+  1.562% {
+    left: 84%;
+    top: calc(var(--kit-checkbox-ride-button) + 24px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  3.906% {
+    left: 84%;
+    top: calc(var(--kit-checkbox-ride-button) + 24px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  9.375% {
+    left: 74%;
+    top: var(--kit-checkbox-ride-button);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  11.719%,
+  15.469% {
+    left: 74%;
+    top: var(--kit-checkbox-ride-button);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  17.812% {
+    left: 74%;
+    top: var(--kit-checkbox-ride-button);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  28.125% {
+    left: 86%;
+    top: var(--kit-checkbox-ride-row);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  30.469%,
+  34.219% {
+    left: 86%;
+    top: var(--kit-checkbox-ride-row);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  36.562% {
+    left: 86%;
+    top: var(--kit-checkbox-ride-row);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  44.531% {
+    left: 74%;
+    top: var(--kit-checkbox-ride-button);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  46.875%,
+  50.625% {
+    left: 74%;
+    top: var(--kit-checkbox-ride-button);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  52.969% {
+    left: 74%;
+    top: var(--kit-checkbox-ride-button);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  59.375%,
+  100% {
+    left: 84%;
+    top: calc(var(--kit-checkbox-ride-button) + 24px);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
+ * "Several choices in a list": a florist, with a bouquet of `public/bouquet` that has the checked
+ * flowers. Tulips and eucalyptus stay in it. The loop lasts 6.2 seconds. In seconds: the indicator
+ * presses "Daisies" (0.75 to 0.99), checked from 1.14, then "Lavender" (1.75 to 1.99), checked
+ * from 2.14, and each flower grows out of the vase. It comes back to clear "Lavender" (3.85,
+ * clear from 4.24), then "Daisies" (4.75, clear from 5.14). With reduced motion, the preview
+ * shows the first frame of the loop.
+ */
+.kit-checkbox-bouquet {
+  --kit-checkbox-bouquet-loop: 6.2s;
+  /* The middles of the second and third rows, of four. */
+  --kit-checkbox-bouquet-daisies: 37.5%;
+  --kit-checkbox-bouquet-lavender: 62.5%;
+}
+
+.kit-checkbox-bouquet-picture {
+  position: relative;
+  flex: none;
+  align-self: stretch;
+  width: 130px;
+  overflow: hidden;
+  border-radius: var(--kit-radius-md);
+}
+.kit-checkbox-bouquet-picture > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: 50% 100%;
+  /* The neck of the vase, where the flowers grow from. */
+  transform-origin: 50% 70%;
+}
+.kit-checkbox-bouquet-picture > [data-demo-flower] {
+  opacity: 0;
+}
+
+.kit-checkbox-bouquet [data-demo-flower] {
+  --kit-checkbox-bouquet-press: kit-checkbox-bouquet-daisies-press;
+  --kit-checkbox-bouquet-checked: kit-checkbox-bouquet-daisies-checked;
+  --kit-checkbox-bouquet-mark: kit-checkbox-bouquet-daisies-mark;
+  --kit-checkbox-bouquet-grow: kit-checkbox-bouquet-daisies-grow;
+}
+.kit-checkbox-bouquet [data-demo-flower='lavender'] {
+  --kit-checkbox-bouquet-press: kit-checkbox-bouquet-lavender-press;
+  --kit-checkbox-bouquet-checked: kit-checkbox-bouquet-lavender-checked;
+  --kit-checkbox-bouquet-mark: kit-checkbox-bouquet-lavender-mark;
+  --kit-checkbox-bouquet-grow: kit-checkbox-bouquet-lavender-grow;
+}
+.kit-checkbox-bouquet .kit-item[data-demo-flower] {
+  animation: var(--kit-checkbox-bouquet-press) var(--kit-checkbox-bouquet-loop)
+    step-end infinite;
+}
+.kit-checkbox-bouquet [data-demo-flower] .kit-checkbox-box {
+  animation: var(--kit-checkbox-bouquet-checked)
+    var(--kit-checkbox-bouquet-loop) step-end infinite;
+}
+.kit-checkbox-bouquet [data-demo-flower] .kit-checkbox-mark {
+  animation: var(--kit-checkbox-bouquet-mark) var(--kit-checkbox-bouquet-loop)
+    step-end infinite;
+}
+.kit-checkbox-bouquet-picture > [data-demo-flower] {
+  animation: var(--kit-checkbox-bouquet-grow) var(--kit-checkbox-bouquet-loop)
+    infinite;
+}
+.kit-checkbox-bouquet .kit-touch {
+  animation: kit-checkbox-bouquet-touch var(--kit-checkbox-bouquet-loop)
+    infinite;
+}
+
+@keyframes kit-checkbox-bouquet-daisies-press {
+  0% {
+    background: transparent;
+  }
+  12.097% {
+    background: var(--kit-color-muted);
+  }
+  15.968% {
+    background: transparent;
+  }
+  76.613% {
+    background: var(--kit-color-muted);
+  }
+  80.484%,
+  100% {
+    background: transparent;
+  }
+}
+
+@keyframes kit-checkbox-bouquet-daisies-checked {
+  0% {
+    border-color: var(--kit-color-border);
+    background-color: transparent;
+  }
+  18.387% {
+    border-color: transparent;
+    background-color: var(--kit-color-primary);
+  }
+  82.903%,
+  100% {
+    border-color: var(--kit-color-border);
+    background-color: transparent;
+  }
+}
+
+@keyframes kit-checkbox-bouquet-daisies-mark {
+  0% {
+    opacity: 0;
+  }
+  18.387% {
+    opacity: 1;
+  }
+  82.903%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-checkbox-bouquet-daisies-grow {
+  0%,
+  18.387% {
+    opacity: 0;
+    scale: 0.5;
+    animation-timing-function: ease-out;
+  }
+  20.484% {
+    opacity: 1;
+    scale: 0.8;
+    animation-timing-function: ease-out;
+  }
+  23.71% {
+    opacity: 1;
+    scale: 1.05;
+    animation-timing-function: ease-in-out;
+  }
+  26.613%,
+  82.903% {
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in;
+  }
+  86.935%,
+  100% {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+@keyframes kit-checkbox-bouquet-lavender-press {
+  0% {
+    background: transparent;
+  }
+  28.226% {
+    background: var(--kit-color-muted);
+  }
+  32.097% {
+    background: transparent;
+  }
+  62.097% {
+    background: var(--kit-color-muted);
+  }
+  65.968%,
+  100% {
+    background: transparent;
+  }
+}
+
+@keyframes kit-checkbox-bouquet-lavender-checked {
+  0% {
+    border-color: var(--kit-color-border);
+    background-color: transparent;
+  }
+  34.516% {
+    border-color: transparent;
+    background-color: var(--kit-color-primary);
+  }
+  68.387%,
+  100% {
+    border-color: var(--kit-color-border);
+    background-color: transparent;
+  }
+}
+
+@keyframes kit-checkbox-bouquet-lavender-mark {
+  0% {
+    opacity: 0;
+  }
+  34.516% {
+    opacity: 1;
+  }
+  68.387%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-checkbox-bouquet-lavender-grow {
+  0%,
+  34.516% {
+    opacity: 0;
+    scale: 0.5;
+    animation-timing-function: ease-out;
+  }
+  36.613% {
+    opacity: 1;
+    scale: 0.8;
+    animation-timing-function: ease-out;
+  }
+  39.839% {
+    opacity: 1;
+    scale: 1.05;
+    animation-timing-function: ease-in-out;
+  }
+  42.742%,
+  68.387% {
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in;
+  }
+  72.419%,
+  100% {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+@keyframes kit-checkbox-bouquet-touch {
+  0%,
+  1.613% {
+    left: 86%;
+    top: calc(75% + 10px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  4.032% {
+    left: 86%;
+    top: calc(75% + 10px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  9.677% {
+    left: 86%;
+    top: var(--kit-checkbox-bouquet-daisies);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  12.097%,
+  15.968% {
+    left: 86%;
+    top: var(--kit-checkbox-bouquet-daisies);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  18.387% {
+    left: 86%;
+    top: var(--kit-checkbox-bouquet-daisies);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  25.806% {
+    left: 86%;
+    top: var(--kit-checkbox-bouquet-lavender);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  28.226%,
+  32.097% {
+    left: 86%;
+    top: var(--kit-checkbox-bouquet-lavender);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  34.516% {
+    left: 86%;
+    top: var(--kit-checkbox-bouquet-lavender);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  41.935%,
+  51.613% {
+    left: 86%;
+    top: calc(75% + 10px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  54.032% {
+    left: 86%;
+    top: calc(75% + 10px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  59.677% {
+    left: 86%;
+    top: var(--kit-checkbox-bouquet-lavender);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  62.097%,
+  65.968% {
+    left: 86%;
+    top: var(--kit-checkbox-bouquet-lavender);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  68.387% {
+    left: 86%;
+    top: var(--kit-checkbox-bouquet-lavender);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  74.194% {
+    left: 86%;
+    top: var(--kit-checkbox-bouquet-daisies);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  76.613%,
+  80.484% {
+    left: 86%;
+    top: var(--kit-checkbox-bouquet-daisies);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  82.903% {
+    left: 86%;
+    top: var(--kit-checkbox-bouquet-daisies);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  90.323%,
+  100% {
+    left: 86%;
+    top: calc(75% + 10px);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-checkbox-ride :is(*, .kit-item, .kit-checkbox-box, .kit-button),
+  .kit-checkbox-bouquet
+    :is(*, .kit-item[data-demo-flower], .kit-checkbox-box, .kit-checkbox-mark) {
+    animation: none;
+  }
+}
+
 /* ---------- Radio ---------- */
 
 /*
