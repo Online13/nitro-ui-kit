@@ -173,68 +173,144 @@ const [genres, setGenres] = useState<string[]>([]);
 In a [Field](/docs/components/field), under a label, next to the other controls. The list opens on the field, and the rest of the form stays in view.
 
 <PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">New book</span>
-  </div>
-  <div className="kit-body" data-gap="lg">
-    <div className="kit-field">
-      <span
-        className="kit-field-label kit-type-secondary"
-        data-text-color="primary"
-      >
-        Title
+  <div className="kit-touch-area kit-input-loop kit-select-loop kit-select-cake">
+    <div className="kit-app-bar">
+      <span className="kit-icon-button">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+          </svg>
+        </span>
       </span>
-      <div className="kit-input">
-        <div className="kit-input-field">
-          <span className="kit-input-text">Treasure Island</span>
+      <span className="kit-app-bar-title kit-type-heading">Birthday cake</span>
+    </div>
+    <div className="kit-body" data-gap="lg">
+      <div className="kit-select-cake-row">
+        <div className="kit-select-cake-picture kit-input-swap">
+          <img className="kit-picture" src="/cakes/strawberry.svg" alt="" />
+          <img
+            className="kit-picture"
+            src="/cakes/pistachio.svg"
+            alt=""
+            data-beat="show"
+            style={{ '--from': 32, '--to': 82 }}
+          />
+        </div>
+        <div className="kit-select-cake-fields">
+          <div className="kit-field">
+            <span
+              className="kit-field-label kit-type-secondary"
+              data-text-color="primary"
+            >
+              Flavor
+            </span>
+            <div className="kit-input kit-select kit-menu-anchor">
+              <div
+                className="kit-input-field"
+                data-beat="tap"
+                style={{ '--from': 10, '--to': 13, '--from2': 60, '--to2': 63 }}
+              >
+                <span className="kit-input-text kit-input-swap">
+                  <span data-beat="hide" style={{ '--from': 32, '--to': 82 }}>
+                    Strawberry
+                  </span>
+                  <span data-beat="show" style={{ '--from': 32, '--to': 82 }}>
+                    Pistachio
+                  </span>
+                </span>
+                <span className="kit-select-chevron" />
+              </div>
+              <div
+                className="kit-menu"
+                data-beat="menu"
+                style={{ '--from': 15, '--to': 32, '--from2': 65, '--to2': 82 }}
+              >
+                <div
+                  className="kit-menu-item"
+                  data-beat="press"
+                  style={{ '--from': 76, '--to': 80 }}
+                >
+                  <span className="kit-menu-item-text">Strawberry</span>
+                  <span
+                    className="kit-select-check"
+                    data-selected
+                    data-beat="hide"
+                    style={{ '--from': 32, '--to': 82 }}
+                  />
+                </div>
+                <div
+                  className="kit-menu-item"
+                  data-beat="press"
+                  style={{ '--from': 26, '--to': 30 }}
+                >
+                  <span className="kit-menu-item-text">Pistachio</span>
+                  <span
+                    className="kit-select-check"
+                    data-selected
+                    data-beat="show"
+                    style={{ '--from': 32, '--to': 82 }}
+                  />
+                </div>
+                <div className="kit-menu-item">
+                  <span className="kit-menu-item-text">Blueberry</span>
+                  <span className="kit-select-check" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="kit-field">
+            <span
+              className="kit-field-label kit-type-secondary"
+              data-text-color="primary"
+            >
+              Size
+            </span>
+            <div className="kit-input kit-select">
+              <div className="kit-input-field">
+                <span className="kit-input-text">8 people</span>
+                <span className="kit-select-chevron" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="kit-field">
+        <span
+          className="kit-field-label kit-type-secondary"
+          data-text-color="primary"
+        >
+          Name on the topper
+        </span>
+        <div className="kit-input">
+          <div className="kit-input-field">
+            <span className="kit-input-text">Zoe</span>
+          </div>
         </div>
       </div>
     </div>
-    <div className="kit-field">
-      <span
-        className="kit-field-label kit-type-secondary"
-        data-text-color="primary"
-      >
-        Genre
-      </span>
-      <div className="kit-input kit-select kit-menu-anchor">
-        <div className="kit-input-field" data-pressable>
-          <span className="kit-input-text">Adventure</span>
-          <span className="kit-select-chevron" />
-        </div>
-        <div className="kit-menu">
-          <div className="kit-menu-item">
-            <span className="kit-menu-item-text">Adventure</span>
-            <span className="kit-select-check" data-selected />
-          </div>
-          <div className="kit-menu-item">
-            <span className="kit-menu-item-text">Mystery</span>
-            <span className="kit-select-check" />
-          </div>
-          <div className="kit-menu-item">
-            <span className="kit-menu-item-text">Poetry</span>
-            <span className="kit-select-check" />
-          </div>
-        </div>
-      </div>
-    </div>
+    <span
+      className="kit-touch"
+      aria-hidden="true"
+      data-beat="show"
+      style={{ '--from': 3, '--to': 38, '--from2': 53, '--to2': 88 }}
+    />
   </div>
 </PhonePreview>
 
 ```tsx
 <Field>
-  <FieldLabel>Genre</FieldLabel>
-  <Select value={genre} onChange={setGenre}>
+  <FieldLabel>Flavor</FieldLabel>
+  <Select value={flavor} onChange={setFlavor}>
     <SelectTrigger>
-      <SelectValue placeholder="Choose a genre">
-        {genres.find((g) => g.id === genre)?.name}
+      <SelectValue placeholder="Choose a flavor">
+        {flavors.find((f) => f.id === flavor)?.name}
       </SelectValue>
       <SelectChevron />
     </SelectTrigger>
     <SelectMenu>
-      {genres.map((g) => (
-        <SelectItem key={g.id} value={g.id}>
-          <SelectItemText>{g.name}</SelectItemText>
+      {flavors.map((f) => (
+        <SelectItem key={f.id} value={f.id}>
+          <SelectItemText>{f.name}</SelectItemText>
           <SelectItemCheck />
         </SelectItem>
       ))}
@@ -247,65 +323,135 @@ In a [Field](/docs/components/field), under a label, next to the other controls.
 
 When the form is sent with no choice, `invalid` gives the field its error look, and a `FieldError` says what is missing.
 
-<PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Delivery</span>
-  </div>
-  <div className="kit-body" data-gap="lg">
-    <div className="kit-field">
+<PhonePreview view="bottom">
+  <div className="kit-touch-area kit-input-loop kit-select-loop kit-select-screen kit-select-boots">
+    <div className="kit-select-picture">
+      <img className="kit-picture" src="/boots/rain-boots.svg" alt="" />
+    </div>
+    <div className="kit-body" data-gap="lg">
+      <div className="kit-row" data-justify="between">
+        <span className="kit-type-heading">Rain boots</span>
+        <span className="kit-type-heading">$48</span>
+      </div>
+      <div className="kit-field">
+        <span
+          className="kit-field-label kit-type-secondary"
+          data-text-color="primary"
+        >
+          Size
+        </span>
+        <div className="kit-input kit-select" data-variant="outline">
+          <div
+            className="kit-input-field kit-select-boots-field"
+            data-beat="tap"
+            style={{ '--from': 30, '--to': 33 }}
+          >
+            <span className="kit-input-text kit-input-swap">
+              <span
+                data-beat="hide"
+                style={{ '--from': 57, '--to': 100 }}
+                data-placeholder
+              >
+                Choose a size
+              </span>
+              <span data-beat="show" style={{ '--from': 57, '--to': 100 }}>
+                EU 39
+              </span>
+            </span>
+            <span className="kit-select-chevron" />
+          </div>
+        </div>
+        <span
+          className="kit-field-error kit-type-caption"
+          data-beat="row"
+          style={{ '--from': 13, '--to': 57 }}
+        >
+          Choose a size to add the boots to your bag.
+        </span>
+      </div>
       <span
-        className="kit-field-label kit-type-secondary"
-        data-text-color="primary"
+        className="kit-button"
+        data-beat="tap"
+        style={{ '--from': 8, '--to': 11 }}
       >
-        City
+        <span>Add to bag</span>
       </span>
-      <div className="kit-input" data-variant="outline">
-        <div className="kit-input-field">
-          <span className="kit-input-text">Antananarivo</span>
+    </div>
+    <div
+      className="kit-bottom-sheet-layer"
+      data-beat="backdrop"
+      style={{ '--from': 35, '--to': 57 }}
+    >
+      <div
+        className="kit-bottom-sheet"
+        data-safe-area="bottom"
+        data-beat="sheet"
+        style={{ '--from': 35, '--to': 57 }}
+      >
+        <div className="kit-bottom-sheet-handle" />
+        <div className="kit-select-sheet">
+          <div className="kit-menu-item">
+            <span className="kit-menu-item-text">EU 37</span>
+            <span className="kit-select-check" />
+          </div>
+          <div className="kit-menu-item">
+            <span className="kit-menu-item-text">EU 38</span>
+            <span className="kit-select-check" />
+          </div>
+          <div
+            className="kit-menu-item"
+            data-beat="press"
+            style={{ '--from': 51, '--to': 55 }}
+          >
+            <span className="kit-menu-item-text">EU 39</span>
+            <span
+              className="kit-select-check"
+              data-selected
+              data-beat="show"
+              style={{ '--from': 57, '--to': 100 }}
+            />
+          </div>
+          <div className="kit-menu-item">
+            <span className="kit-menu-item-text">EU 40</span>
+            <span className="kit-select-check" />
+          </div>
+          <div className="kit-menu-item">
+            <span className="kit-menu-item-text">EU 41</span>
+            <span className="kit-select-check" />
+          </div>
         </div>
       </div>
     </div>
-    <div className="kit-field">
-      <span
-        className="kit-field-label kit-type-secondary"
-        data-text-color="primary"
-      >
-        Country
-      </span>
-      <div className="kit-input kit-select" data-variant="outline" data-error>
-        <div className="kit-input-field" data-pressable>
-          <span className="kit-input-text" data-placeholder>
-            Choose a country
-          </span>
-          <span className="kit-select-chevron" />
-        </div>
-      </div>
-      <span className="kit-field-error kit-type-caption">
-        Choose the country of the delivery.
-      </span>
-    </div>
-    <span className="kit-button">
-      <span>Continue</span>
-    </span>
+    <span
+      className="kit-touch"
+      aria-hidden="true"
+      data-beat="show"
+      style={{ '--from': 3, '--to': 62 }}
+    />
   </div>
 </PhonePreview>
 
 ```tsx
-const missing = sent && country === null;
+const missing = sent && size === null;
 
 <Field>
-  <FieldLabel>Country</FieldLabel>
-  <Select value={country} onChange={setCountry}>
+  <FieldLabel>Size</FieldLabel>
+  <Select value={size} onChange={setSize}>
     <SelectTrigger variant="outline" invalid={missing}>
-      <SelectValue placeholder="Choose a country">
-        {countries.find((c) => c.code === country)?.name}
+      <SelectValue placeholder="Choose a size">
+        {bootSizes.find((s) => s.id === size)?.name}
       </SelectValue>
       <SelectChevron />
     </SelectTrigger>
-    <SelectSheet>{/* one SelectItem per country */}</SelectSheet>
+    <SelectSheet>{/* one SelectItem per size */}</SelectSheet>
   </Select>
-  {missing && <FieldError>Choose the country of the delivery.</FieldError>}
-</Field>;
+  {missing && (
+    <FieldError>Choose a size to add the boots to your bag.</FieldError>
+  )}
+</Field>
+<Button onPress={() => setSent(true)}>
+  <ButtonText>Add to bag</ButtonText>
+</Button>
 ```
 
 ### Long list in a sheet
@@ -313,41 +459,138 @@ const missing = sent && country === null;
 A sheet has more room than a menu, and is near the thumb. The items scroll under its handle.
 
 <PhonePreview view="bottom">
-  <div className="kit-fill" />
-  <div className="kit-bottom-sheet-layer">
-    <div className="kit-bottom-sheet" data-safe-area="bottom">
-      <div className="kit-bottom-sheet-handle" />
-      <div className="kit-select-sheet">
-        <div className="kit-menu-item">
-          <span className="kit-menu-item-text">English</span>
-          <span className="kit-select-check" />
+  <div className="kit-touch-area kit-input-loop kit-select-loop kit-select-screen kit-select-museum">
+    <div className="kit-select-picture">
+      <img className="kit-picture" src="/museum/blue-door.svg" alt="" />
+    </div>
+    <div className="kit-body" data-gap="lg">
+      <div className="kit-stack" data-gap="xs">
+        <span className="kit-type-title kit-input-swap">
+          <span data-beat="hide" style={{ '--from': 57, '--to': 100 }}>
+            The Blue Door
+          </span>
+          <span data-beat="show" style={{ '--from': 57, '--to': 100 }}>
+            La puerta azul
+          </span>
+        </span>
+        <span
+          className="kit-type-secondary kit-input-swap"
+          data-text-color="secondary"
+        >
+          <span data-beat="hide" style={{ '--from': 57, '--to': 100 }}>
+            Oil on canvas, 1904
+          </span>
+          <span data-beat="show" style={{ '--from': 57, '--to': 100 }}>
+            Óleo sobre lienzo, 1904
+          </span>
+        </span>
+      </div>
+      <div className="kit-input kit-select">
+        <div
+          className="kit-input-field"
+          data-beat="tap"
+          style={{ '--from': 10, '--to': 13 }}
+        >
+          <span className="kit-input-text kit-input-swap">
+            <span data-beat="hide" style={{ '--from': 57, '--to': 100 }}>
+              English
+            </span>
+            <span data-beat="show" style={{ '--from': 57, '--to': 100 }}>
+              Spanish
+            </span>
+          </span>
+          <span className="kit-select-chevron" />
         </div>
-        <div className="kit-menu-item">
-          <span className="kit-menu-item-text">French</span>
-          <span className="kit-select-check" data-selected />
-        </div>
-        <div className="kit-menu-item">
-          <span className="kit-menu-item-text">German</span>
-          <span className="kit-select-check" />
-        </div>
-        <div className="kit-menu-item">
-          <span className="kit-menu-item-text">Italian</span>
-          <span className="kit-select-check" />
-        </div>
-        <div className="kit-menu-item">
-          <span className="kit-menu-item-text">Malagasy</span>
-          <span className="kit-select-check" />
-        </div>
-        <div className="kit-menu-item" data-disabled>
-          <span className="kit-menu-item-text">Portuguese</span>
-          <span className="kit-select-check" />
-        </div>
-        <div className="kit-menu-item">
-          <span className="kit-menu-item-text">Spanish</span>
-          <span className="kit-select-check" />
+      </div>
+      <span className="kit-button">
+        <span className="kit-select-museum-listen kit-input-swap">
+          <span data-beat="hide" style={{ '--from': 57, '--to': 100 }}>
+            Listen
+          </span>
+          <span data-beat="show" style={{ '--from': 57, '--to': 100 }}>
+            Escuchar
+          </span>
+        </span>
+      </span>
+    </div>
+    <div
+      className="kit-bottom-sheet-layer"
+      data-beat="backdrop"
+      style={{ '--from': 15, '--to': 57 }}
+    >
+      <div
+        className="kit-bottom-sheet"
+        data-safe-area="bottom"
+        data-beat="sheet"
+        style={{ '--from': 15, '--to': 57 }}
+      >
+        <div className="kit-bottom-sheet-handle" />
+        <div className="kit-select-museum-scroll">
+          <div className="kit-select-sheet">
+            <div className="kit-menu-item">
+              <span className="kit-menu-item-text">English</span>
+              <span
+                className="kit-select-check"
+                data-selected
+                data-beat="hide"
+                style={{ '--from': 57, '--to': 100 }}
+              />
+            </div>
+            <div className="kit-menu-item">
+              <span className="kit-menu-item-text">French</span>
+              <span className="kit-select-check" />
+            </div>
+            <div className="kit-menu-item">
+              <span className="kit-menu-item-text">German</span>
+              <span className="kit-select-check" />
+            </div>
+            <div className="kit-menu-item">
+              <span className="kit-menu-item-text">Italian</span>
+              <span className="kit-select-check" />
+            </div>
+            <div className="kit-menu-item">
+              <span className="kit-menu-item-text">Japanese</span>
+              <span className="kit-select-check" />
+            </div>
+            <div className="kit-menu-item">
+              <span className="kit-menu-item-text">Malagasy</span>
+              <span className="kit-select-check" />
+            </div>
+            <div className="kit-menu-item" data-disabled>
+              <span className="kit-menu-item-text">Portuguese</span>
+              <span className="kit-select-check" />
+            </div>
+            <div
+              className="kit-menu-item"
+              data-beat="press"
+              style={{ '--from': 51, '--to': 55 }}
+            >
+              <span className="kit-menu-item-text">Spanish</span>
+              <span
+                className="kit-select-check"
+                data-selected
+                data-beat="show"
+                style={{ '--from': 57, '--to': 100 }}
+              />
+            </div>
+            <div className="kit-menu-item">
+              <span className="kit-menu-item-text">Swahili</span>
+              <span className="kit-select-check" />
+            </div>
+            <div className="kit-menu-item">
+              <span className="kit-menu-item-text">Swedish</span>
+              <span className="kit-select-check" />
+            </div>
+          </div>
         </div>
       </div>
     </div>
+    <span
+      className="kit-touch"
+      aria-hidden="true"
+      data-beat="show"
+      style={{ '--from': 3, '--to': 62 }}
+    />
   </div>
 </PhonePreview>
 
@@ -359,7 +602,7 @@ A sheet has more room than a menu, and is near the thumb. The items scroll under
     </SelectValue>
     <SelectChevron />
   </SelectTrigger>
-  <SelectSheet>
+  <SelectSheet layout={{ maxHeight: 340 }}>
     {languages.map((l) => (
       <SelectItem key={l.code} value={l.code} disabled={!l.available}>
         <SelectItemText>{l.name}</SelectItemText>
@@ -375,38 +618,263 @@ A sheet has more room than a menu, and is near the thumb. The items scroll under
 With `multiple`, the list stays open until a press beside it. `useSelectItem` gives the state of the item to any component inside it: here a [Checkbox](/docs/components/checkbox), which says better than a check that several items can be chosen.
 
 <PhonePreview view="bottom">
-  <div className="kit-fill" />
-  <div className="kit-bottom-sheet-layer">
-    <div className="kit-bottom-sheet" data-safe-area="bottom">
-      <div className="kit-bottom-sheet-handle" />
-      <div className="kit-select-sheet">
-        <div className="kit-menu-item">
-          <span className="kit-checkbox-box" data-checked>
-            <span className="kit-checkbox-mark" />
+  <div className="kit-touch-area kit-input-loop kit-select-loop kit-select-screen kit-select-workshops">
+    <div className="kit-body">
+      <span className="kit-type-title">Workshops</span>
+      <div className="kit-input kit-select">
+        <div
+          className="kit-input-field"
+          data-beat="tap"
+          style={{ '--from': 8, '--to': 11 }}
+        >
+          <span className="kit-input-text kit-input-swap">
+            <span
+              data-placeholder
+              data-beat="hide"
+              style={{ '--from': 29, '--to': 100 }}
+            >
+              Every craft
+            </span>
+            <span data-beat="show" style={{ '--from': 29, '--to': 43 }}>
+              Printmaking
+            </span>
+            <span data-beat="show" style={{ '--from': 43, '--to': 100 }}>
+              Printmaking, Weaving
+            </span>
           </span>
-          <span className="kit-menu-item-text">Adventure</span>
-        </div>
-        <div className="kit-menu-item">
-          <span className="kit-checkbox-box" />
-          <span className="kit-menu-item-text">Mystery</span>
-        </div>
-        <div className="kit-menu-item">
-          <span className="kit-checkbox-box" data-checked>
-            <span className="kit-checkbox-mark" />
-          </span>
-          <span className="kit-menu-item-text">Poetry</span>
-        </div>
-        <div className="kit-menu-item">
-          <span className="kit-checkbox-box" />
-          <span className="kit-menu-item-text">Science fiction</span>
+          <span className="kit-select-chevron" />
         </div>
       </div>
     </div>
+    <div className="kit-input-swap">
+      <div data-beat="show" style={{ '--from': 0, '--to': 29 }}>
+        <div className="kit-item">
+          <div className="kit-item-media" data-variant="image">
+            <img
+              className="kit-picture"
+              src="/workshops/raku-bowl.svg"
+              alt=""
+            />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Raku bowls</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Ceramics · Saturday, 10 AM
+            </span>
+          </div>
+        </div>
+        <div className="kit-item">
+          <div className="kit-item-media" data-variant="image">
+            <img
+              className="kit-picture"
+              src="/workshops/table-loom.svg"
+              alt=""
+            />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">First loom</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Weaving · Saturday, 2 PM
+            </span>
+          </div>
+        </div>
+        <div className="kit-item">
+          <div className="kit-item-media" data-variant="image">
+            <img
+              className="kit-picture"
+              src="/workshops/spoon-carving.svg"
+              alt=""
+            />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Spoon carving</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Woodwork · Sunday, 9 AM
+            </span>
+          </div>
+        </div>
+        <div className="kit-item">
+          <div className="kit-item-media" data-variant="image">
+            <img
+              className="kit-picture"
+              src="/workshops/linocut-cards.svg"
+              alt=""
+            />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Linocut cards</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Printmaking · Sunday, 11 AM
+            </span>
+          </div>
+        </div>
+      </div>
+      <div data-beat="show" style={{ '--from': 29, '--to': 43 }}>
+        <div className="kit-item">
+          <div className="kit-item-media" data-variant="image">
+            <img
+              className="kit-picture"
+              src="/workshops/linocut-cards.svg"
+              alt=""
+            />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Linocut cards</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Printmaking · Sunday, 11 AM
+            </span>
+          </div>
+        </div>
+        <div className="kit-item">
+          <div className="kit-item-media" data-variant="image">
+            <img
+              className="kit-picture"
+              src="/workshops/printed-tote.svg"
+              alt=""
+            />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Printed tote bag</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Printmaking · Sunday, 4 PM
+            </span>
+          </div>
+        </div>
+      </div>
+      <div data-beat="show" style={{ '--from': 43, '--to': 100 }}>
+        <div className="kit-item">
+          <div className="kit-item-media" data-variant="image">
+            <img
+              className="kit-picture"
+              src="/workshops/table-loom.svg"
+              alt=""
+            />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">First loom</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Weaving · Saturday, 2 PM
+            </span>
+          </div>
+        </div>
+        <div className="kit-item">
+          <div className="kit-item-media" data-variant="image">
+            <img
+              className="kit-picture"
+              src="/workshops/linocut-cards.svg"
+              alt=""
+            />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Linocut cards</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Printmaking · Sunday, 11 AM
+            </span>
+          </div>
+        </div>
+        <div className="kit-item">
+          <div className="kit-item-media" data-variant="image">
+            <img
+              className="kit-picture"
+              src="/workshops/willow-basket.svg"
+              alt=""
+            />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Willow baskets</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Weaving · Sunday, 2 PM
+            </span>
+          </div>
+        </div>
+        <div className="kit-item">
+          <div className="kit-item-media" data-variant="image">
+            <img
+              className="kit-picture"
+              src="/workshops/printed-tote.svg"
+              alt=""
+            />
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Printed tote bag</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Printmaking · Sunday, 4 PM
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      className="kit-bottom-sheet-layer"
+      data-beat="backdrop"
+      style={{ '--from': 13, '--to': 62 }}
+    >
+      <div
+        className="kit-bottom-sheet"
+        data-safe-area="bottom"
+        data-beat="sheet"
+        style={{ '--from': 13, '--to': 62 }}
+      >
+        <div className="kit-bottom-sheet-handle" />
+        <div className="kit-select-sheet">
+          <div className="kit-menu-item">
+            <span className="kit-checkbox-box" />
+            <span className="kit-menu-item-text">Ceramics</span>
+          </div>
+          <div
+            className="kit-menu-item"
+            data-beat="press"
+            style={{ '--from': 24, '--to': 27 }}
+          >
+            <span className="kit-input-swap">
+              <span className="kit-checkbox-box" />
+              <span
+                className="kit-checkbox-box"
+                data-checked
+                data-beat="show"
+                style={{ '--from': 29, '--to': 100 }}
+              >
+                <span className="kit-checkbox-mark" />
+              </span>
+            </span>
+            <span className="kit-menu-item-text">Printmaking</span>
+          </div>
+          <div
+            className="kit-menu-item"
+            data-beat="press"
+            style={{ '--from': 38, '--to': 41 }}
+          >
+            <span className="kit-input-swap">
+              <span className="kit-checkbox-box" />
+              <span
+                className="kit-checkbox-box"
+                data-checked
+                data-beat="show"
+                style={{ '--from': 43, '--to': 100 }}
+              >
+                <span className="kit-checkbox-mark" />
+              </span>
+            </span>
+            <span className="kit-menu-item-text">Weaving</span>
+          </div>
+          <div className="kit-menu-item">
+            <span className="kit-checkbox-box" />
+            <span className="kit-menu-item-text">Woodwork</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span
+      className="kit-touch"
+      aria-hidden="true"
+      data-beat="show"
+      style={{ '--from': 3, '--to': 66 }}
+    />
   </div>
 </PhonePreview>
 
 ```tsx
-function GenreMark() {
+function CraftMark() {
   const { selected } = useSelectItem();
   return (
     <Checkbox
@@ -416,16 +884,16 @@ function GenreMark() {
   );
 }
 
-<Select multiple value={genres} onChange={setGenres}>
+<Select multiple value={crafts} onChange={setCrafts}>
   <SelectTrigger>
-    <SelectValue placeholder="Every genre">{genres.join(', ')}</SelectValue>
+    <SelectValue placeholder="Every craft">{crafts.join(', ')}</SelectValue>
     <SelectChevron />
   </SelectTrigger>
   <SelectSheet>
-    {allGenres.map((genre) => (
-      <SelectItem key={genre} value={genre}>
-        <GenreMark />
-        <SelectItemText>{genre}</SelectItemText>
+    {allCrafts.map((craft) => (
+      <SelectItem key={craft} value={craft}>
+        <CraftMark />
+        <SelectItemText>{craft}</SelectItemText>
       </SelectItem>
     ))}
   </SelectSheet>

@@ -19152,3 +19152,407 @@
     animation: none !important;
   }
 }
+
+/* The use cases of the Select page */
+
+/*
+ * They run on the clock of the Input use cases (`kit-input-loop`, see there): `data-beat` with
+ * `--from` and `--to`, and here a second span, `--from2` to `--to2`. `kit-select-loop` adds these
+ * values of `data-beat`, with the timings of the components:
+ *
+ * - `hide`: visible while it is off. `tap`: pressed, scaled to `motion.pressScale`.
+ * - `menu`: an open `SelectMenu`. It fades and scales in `motion.press`.
+ * - `sheet` and `backdrop`: an open `SelectSheet`. It slides in `motion.sheet`.
+ *
+ * As in the kit, a press runs `motion.press` after the release: two beats. The indicator taps the
+ * free end of a field or of an item, between its text and its mark.
+ */
+.kit-select-loop [data-beat] {
+  --from2: 200;
+  --to2: 200;
+  --on: calc(
+    clamp(0, var(--kit-input-beat) - var(--from) + 1, 1) *
+      clamp(0, var(--to) - var(--kit-input-beat), 1) +
+      clamp(0, var(--kit-input-beat) - var(--from2) + 1, 1) *
+      clamp(0, var(--to2) - var(--kit-input-beat), 1)
+  );
+}
+.kit-select-loop [data-beat='hide'] {
+  opacity: calc(1 - var(--on));
+}
+.kit-select-loop [data-beat='tap'] {
+  scale: calc(1 - var(--on) * (1 - var(--kit-motion-press-scale)));
+  transition: scale calc(var(--kit-motion-press) * 1s) ease-out;
+}
+.kit-select-loop [data-beat='menu'] {
+  opacity: var(--on);
+  scale: calc(1 - (1 - var(--on)) * (1 - var(--kit-motion-press-scale)));
+  transition:
+    opacity calc(var(--kit-motion-press) * 1s) ease-out,
+    scale calc(var(--kit-motion-press) * 1s) ease-out;
+}
+.kit-select-loop [data-beat='sheet'] {
+  translate: 0 calc((1 - var(--on)) * 100%);
+  transition: translate calc(var(--kit-motion-sheet) * 1s) ease-out;
+}
+.kit-select-loop [data-beat='backdrop'] {
+  background: color-mix(
+    in srgb,
+    var(--kit-palette-black) calc(var(--on) * 40%),
+    transparent
+  );
+  transition: background-color calc(var(--kit-motion-sheet) * 1s) ease-out;
+}
+/* Over the open menu. */
+.kit-select-loop > .kit-touch {
+  z-index: 2;
+  transition: opacity 0.2s ease-out;
+}
+
+/* A screen seen from the bottom of the phone, as high as the preview, under a sheet. */
+.kit-select-screen {
+  height: 426px;
+  overflow: hidden;
+}
+/* The picture of a screen, from edge to edge. */
+.kit-select-picture > .kit-picture {
+  border-radius: 0;
+}
+
+/*
+ * "In a form": a cake to order. The indicator opens the menu and chooses Pistachio: the cake
+ * changes beside the list. Then it chooses Strawberry again, so the loop ends as it started.
+ */
+.kit-select-cake {
+  --kit-input-time: 7.2s;
+}
+.kit-select-cake-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: var(--kit-spacing-md);
+}
+.kit-select-cake-picture {
+  height: 184px;
+  overflow: hidden;
+  border-radius: var(--kit-radius-md);
+}
+.kit-select-cake-picture > .kit-picture {
+  min-height: 0;
+  transition: opacity 0.25s ease-out;
+}
+.kit-select-cake-fields {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+.kit-select-cake > .kit-touch {
+  left: 322px;
+  animation:
+    kit-select-cake-touch var(--kit-input-time) infinite,
+    kit-select-cake-press var(--kit-input-time) infinite;
+}
+@keyframes kit-select-cake-touch {
+  0%,
+  3% {
+    top: 150px;
+  }
+  9%,
+  17% {
+    top: 110px;
+  }
+  25%,
+  40% {
+    top: 208px;
+  }
+  41%,
+  53% {
+    top: 150px;
+  }
+  59%,
+  67% {
+    top: 110px;
+  }
+  75%,
+  90% {
+    top: 164px;
+  }
+  91%,
+  100% {
+    top: 150px;
+  }
+}
+@keyframes kit-select-cake-press {
+  0%,
+  9%,
+  14%,
+  25%,
+  31%,
+  59%,
+  64%,
+  75%,
+  81%,
+  100% {
+    scale: 1;
+  }
+  11%,
+  12%,
+  27%,
+  29%,
+  61%,
+  62%,
+  77%,
+  79% {
+    scale: 0.85;
+  }
+}
+
+/*
+ * "Required choice": a pair of boots, with no size chosen. The indicator presses Add to bag: the
+ * field takes its error look. It opens the sheet and chooses a size, and the error goes.
+ */
+.kit-select-boots {
+  --kit-input-time: 6.6s;
+}
+.kit-select-boots > .kit-select-picture {
+  height: 160px;
+}
+.kit-select-boots .kit-input[data-variant='outline'] > .kit-select-boots-field {
+  /* The error look, from the beat 13 to the beat 57. */
+  border-color: color-mix(
+    in srgb,
+    var(--kit-color-destructive)
+      calc(
+        clamp(0, var(--kit-input-beat) - 12, 1) *
+          clamp(0, 57 - var(--kit-input-beat), 1) * 100%
+      ),
+    var(--kit-color-border)
+  );
+}
+.kit-select-boots > .kit-touch {
+  animation:
+    kit-select-boots-touch var(--kit-input-time) infinite,
+    kit-select-boots-press var(--kit-input-time) infinite;
+}
+@keyframes kit-select-boots-touch {
+  0%,
+  2% {
+    left: 82%;
+    top: 385px;
+  }
+  7%,
+  18% {
+    left: 74%;
+    top: 338px;
+  }
+  28%,
+  38% {
+    left: 70%;
+    top: 270px;
+  }
+  49%,
+  100% {
+    left: 70%;
+    top: 280px;
+  }
+}
+@keyframes kit-select-boots-press {
+  0%,
+  7%,
+  12%,
+  29%,
+  34%,
+  50%,
+  56%,
+  100% {
+    scale: 1;
+  }
+  9%,
+  10%,
+  31%,
+  32%,
+  52%,
+  54% {
+    scale: 0.85;
+  }
+}
+
+/*
+ * "Long list in a sheet": the audio guide of a museum. The indicator opens the sheet, drags the
+ * list by 140, and chooses Spanish: the screen is in Spanish. The panel is 340 high at most.
+ */
+.kit-select-museum {
+  --kit-input-time: 7.5s;
+  --kit-select-museum-scroll: 140px;
+}
+.kit-select-museum > .kit-select-picture {
+  height: 176px;
+}
+.kit-select-museum .kit-bottom-sheet {
+  height: 340px;
+}
+.kit-select-museum-listen {
+  text-align: center;
+}
+.kit-select-museum-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.kit-select-museum-scroll > .kit-select-sheet {
+  animation: kit-select-museum-scroll var(--kit-input-time) infinite;
+}
+.kit-select-museum > .kit-touch {
+  animation:
+    kit-select-museum-touch var(--kit-input-time) infinite,
+    kit-select-museum-press var(--kit-input-time) infinite;
+}
+@keyframes kit-select-museum-scroll {
+  0%,
+  29% {
+    translate: 0 0;
+    animation-timing-function: ease-in-out;
+  }
+  39%,
+  65% {
+    translate: 0 calc(var(--kit-select-museum-scroll) * -1);
+    animation-timing-function: step-end;
+  }
+  66%,
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes kit-select-museum-touch {
+  0%,
+  3% {
+    left: 80%;
+    top: 325px;
+  }
+  9%,
+  18% {
+    left: 70%;
+    top: 290px;
+  }
+  26%,
+  29% {
+    left: 70%;
+    top: 340px;
+    animation-timing-function: ease-in-out;
+  }
+  39%,
+  43% {
+    left: 70%;
+    top: calc(340px - var(--kit-select-museum-scroll));
+  }
+  49%,
+  100% {
+    left: 70%;
+    top: 302px;
+  }
+}
+@keyframes kit-select-museum-press {
+  0%,
+  9%,
+  14%,
+  26%,
+  41%,
+  50%,
+  56%,
+  100% {
+    scale: 1;
+  }
+  11%,
+  12%,
+  28%,
+  39%,
+  52%,
+  54% {
+    scale: 0.85;
+  }
+}
+
+/*
+ * "Several choices with a mark of your own": the workshops of a craft studio. The indicator checks
+ * two crafts: the list stays open, and the field and the workshops change behind it. A press
+ * beside the list closes it.
+ */
+.kit-select-workshops {
+  --kit-input-time: 8s;
+}
+.kit-select-workshops > .kit-touch {
+  animation:
+    kit-select-workshops-touch var(--kit-input-time) infinite,
+    kit-select-workshops-press var(--kit-input-time) infinite;
+}
+@keyframes kit-select-workshops-touch {
+  0%,
+  2% {
+    left: 82%;
+    top: 125px;
+  }
+  7%,
+  14% {
+    left: 74%;
+    top: 82px;
+  }
+  22%,
+  30% {
+    left: 66%;
+    top: 276px;
+  }
+  36%,
+  45% {
+    left: 66%;
+    top: 320px;
+  }
+  55%,
+  100% {
+    left: 80%;
+    top: 30px;
+  }
+}
+@keyframes kit-select-workshops-press {
+  0%,
+  7%,
+  12%,
+  23%,
+  28%,
+  37%,
+  42%,
+  56%,
+  61%,
+  100% {
+    scale: 1;
+  }
+  9%,
+  10%,
+  25%,
+  26%,
+  39%,
+  40%,
+  58%,
+  59% {
+    scale: 0.85;
+  }
+}
+
+/* The clock stops: the open menu, the error, the open list, the two chosen crafts. */
+@media (prefers-reduced-motion: reduce) {
+  .kit-select-loop,
+  .kit-select-loop * {
+    transition: none !important;
+  }
+  .kit-select-cake {
+    --kit-input-beat: 20;
+  }
+  .kit-select-boots {
+    --kit-input-beat: 25;
+  }
+  .kit-select-museum {
+    --kit-input-beat: 40;
+  }
+  .kit-select-workshops {
+    --kit-input-beat: 50;
+  }
+}
