@@ -381,92 +381,81 @@ function ChatRow({ chat, onOpen }: ChatRowProps) {
       </span>
     </span>
     <div className="kit-stack kit-pressable-books-title" data-align="center">
-      <span className="kit-type-body-strong">Choose a barber</span>
+      <span className="kit-type-body-strong">Choose a ticket</span>
       <span className="kit-type-caption" data-text-color="secondary">
-        Today, June 12
+        Lakeside Festival, June 12
       </span>
     </div>
     <span className="kit-icon-button" />
   </div>
-  <div className="kit-pressable-barbers">
-    <div className="kit-pressable kit-surface kit-pressable-barber">
-      <img
-        className="kit-pressable-barber-portrait"
-        src="/avatars/maya.svg"
-        alt=""
-      />
-      <div className="kit-stack" data-align="center" data-gap="xxs">
-        <span className="kit-type-body-strong">Maya Lopez</span>
-        <span className="kit-type-body">Free at 2:30</span>
+  <div className="kit-touch-area kit-pressable-tickets">
+    <div
+      className="kit-pressable kit-surface kit-pressable-ticket"
+      data-demo-press="1"
+    >
+      <div className="kit-stack kit-grow" data-gap="xxs">
+        <span className="kit-type-heading">Lawn</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Bring a blanket
+        </span>
       </div>
+      <span className="kit-type-body-strong">$45</span>
     </div>
-    <div className="kit-touch-area kit-pressable-barber-demo">
-      <div
-        className="kit-pressable kit-surface kit-pressable-barber"
-        data-disabled
-        data-opacity="disabled"
-      >
-        <img
-          className="kit-pressable-barber-portrait"
-          src="/avatars/tom.svg"
-          alt=""
-        />
-        <div className="kit-stack" data-align="center" data-gap="xxs">
-          <span className="kit-type-body-strong">Tom Becker</span>
-          <span className="kit-type-body">Fully booked</span>
-        </div>
+    <div
+      className="kit-pressable kit-surface kit-pressable-ticket"
+      data-disabled
+      data-opacity="disabled"
+    >
+      <div className="kit-stack kit-grow" data-gap="xxs">
+        <span className="kit-type-heading">Front stage</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Standing, by the stage
+        </span>
       </div>
-      <span className="kit-touch" aria-hidden />
+      <span className="kit-type-body-strong">Sold out</span>
     </div>
-    <div className="kit-pressable kit-surface kit-pressable-barber">
-      <img
-        className="kit-pressable-barber-portrait"
-        src="/avatars/sam.svg"
-        alt=""
-      />
-      <div className="kit-stack" data-align="center" data-gap="xxs">
-        <span className="kit-type-body-strong">Sam Okafor</span>
-        <span className="kit-type-body">Free at 4:00</span>
+    <div className="kit-pressable kit-surface kit-pressable-ticket">
+      <div className="kit-stack kit-grow" data-gap="xxs">
+        <span className="kit-type-heading">Balcony</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Numbered seats
+        </span>
       </div>
+      <span className="kit-type-body-strong">$60</span>
     </div>
+    <span className="kit-touch" aria-hidden />
   </div>
 </PhonePreview>
 
 ```tsx
-interface BarberCardProps {
-  barber: Barber;
+interface TicketCardProps {
+  ticket: Ticket;
   onSelect: () => void;
 }
 
-function BarberCard({ barber, onSelect }: BarberCardProps) {
+function TicketCard({ ticket, onSelect }: TicketCardProps) {
   const theme = useTheme();
   return (
     <Pressable
       onPress={onSelect}
-      disabled={barber.fullyBooked}
+      disabled={ticket.soldOut}
       layout={{
-        width: 240,
+        flexDirection: 'row',
         alignItems: 'center',
-        gap: spacing.lg,
-        padding: spacing.xl,
+        gap: spacing.md,
+        padding: spacing.lg,
       }}
       style={{
         background: theme.surface,
-        cornerRadius: radius.lg,
-        opacity: barber.fullyBooked ? opacity.disabled : 1,
+        cornerRadius: radius.md,
+        opacity: ticket.soldOut ? opacity.disabled : 1,
       }}
     >
-      <Image
-        image={barber.portrait}
-        layout={{ width: 160, height: 160 }}
-        style={{ cornerRadius: radius.full(160) }}
-      />
-      <View layout={{ alignItems: 'center', gap: spacing.xxs }}>
-        <Text variant="strong">{barber.name}</Text>
-        <Text>
-          {barber.fullyBooked ? 'Fully booked' : `Free at ${barber.nextSlot}`}
-        </Text>
+      <View layout={{ flex: 1, gap: spacing.xxs }}>
+        <Title>{ticket.name}</Title>
+        <Text variant="secondary">{ticket.detail}</Text>
       </View>
+      <Text variant="strong">{ticket.soldOut ? 'Sold out' : ticket.price}</Text>
     </Pressable>
   );
 }

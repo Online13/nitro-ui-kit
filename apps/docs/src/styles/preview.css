@@ -984,45 +984,120 @@
 }
 
 /*
- * The "Disabled state" screen: the barbers of a shop, one card each. The fully booked one is in
- * the middle, whole, and the available ones only show their edges on both sides, so the disabled
- * card has the focus. A `kit-touch` presses it, on the loop of the "Tappable card" screen, and
- * nothing moves: a disabled `Pressable` does not scale.
+ * The "Disabled state" screen: the tickets of a festival, three whole cards of one size, so that
+ * the sold out one, in the middle, compares with an available one above and below.
  */
-.kit-pressable-barbers {
+.kit-pressable-tickets {
+  --kit-pressable-ticket-loop: 6s;
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: var(--kit-spacing-md);
+  padding: 0 var(--kit-spacing-screen);
+  margin-top: var(--kit-spacing-md);
+}
+
+/* `layout={{ gap: spacing.md, padding: spacing.lg }}` in a row, `radius.md`. */
+.kit-pressable-ticket {
   display: flex;
   gap: var(--kit-spacing-md);
-  justify-content: center;
-  padding-top: var(--kit-spacing-md);
+  align-items: center;
+  padding: var(--kit-spacing-lg);
 }
 
 /*
- * The card: `layout={{ width: 240, alignItems: 'center', gap: spacing.lg, padding: spacing.xl }}`,
- * `radius.lg`.
+ * A `kit-touch` presses the first card, which scales, then the disabled one, twice, where nothing
+ * moves. The loop lasts 6 seconds. In seconds: it fades in on the first card (0.3 to 0.6), presses
+ * (0.9 to 1.2), glides to the disabled card (1.5 to 2.1), presses it (2.4 to 2.7, 3.3 to 3.6),
+ * and fades out (4.5 to 4.8). The first card scales in `motion.press` (0.15, 2.5% of the loop).
  */
-.kit-pressable-barber {
-  display: flex;
-  flex-direction: column;
-  flex: none;
-  gap: var(--kit-spacing-lg);
-  align-items: center;
-  width: 240px;
-  padding: var(--kit-spacing-xl);
-  border-radius: var(--kit-radius-lg);
-  white-space: nowrap;
+.kit-pressable-tickets > [data-demo-press='1'] {
+  animation: kit-pressable-ticket-press var(--kit-pressable-ticket-loop)
+    infinite;
+}
+.kit-pressable-tickets > .kit-touch {
+  top: 50%;
+  left: 64%;
+  animation: kit-pressable-ticket-touch var(--kit-pressable-ticket-loop)
+    infinite;
 }
 
-.kit-pressable-barber-portrait {
-  display: block;
-  width: 160px;
-  height: 160px;
-  border-radius: 50%;
+@keyframes kit-pressable-ticket-press {
+  0%,
+  15% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  17.5%,
+  20% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  22.5%,
+  100% {
+    scale: 1;
+  }
 }
 
-.kit-pressable-barber-demo > .kit-touch {
-  top: 62%;
-  left: 84%;
-  animation: kit-pressable-book-touch 4s infinite;
+/* The middle of the first card is a sixth of the height from the top, less a third of the gap. */
+@keyframes kit-pressable-ticket-touch {
+  0%,
+  5% {
+    top: calc(100% / 6 - var(--kit-spacing-md) / 3);
+    opacity: 0;
+    scale: 1;
+  }
+  10%,
+  13% {
+    opacity: 1;
+    scale: 1;
+  }
+  15%,
+  20% {
+    opacity: 1;
+    scale: 0.85;
+  }
+  22%,
+  25% {
+    top: calc(100% / 6 - var(--kit-spacing-md) / 3);
+    opacity: 1;
+    scale: 1;
+  }
+  35%,
+  38% {
+    top: 50%;
+    opacity: 1;
+    scale: 1;
+  }
+  40%,
+  45% {
+    scale: 0.85;
+  }
+  47%,
+  53% {
+    scale: 1;
+  }
+  55%,
+  60% {
+    scale: 0.85;
+  }
+  62%,
+  75% {
+    top: 50%;
+    opacity: 1;
+    scale: 1;
+  }
+  80%,
+  100% {
+    top: 50%;
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-pressable-tickets > [data-demo-press='1'] {
+    animation: none;
+  }
 }
 
 /*
