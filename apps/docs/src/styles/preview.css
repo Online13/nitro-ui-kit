@@ -22340,6 +22340,573 @@
   }
 }
 
+/*
+ * The use cases of the Snackbar page share one loop of 5 seconds, and the entrance and the exit of
+ * "Messages". In seconds: a `kit-touch` fades in (0.3 to 0.5) on `data-demo-press="1"`, presses it
+ * (0.7) and releases (0.9). When the press animation ends (1.05), as `onPress` runs, the screen
+ * changes and the snackbar comes. The indicator glides onto the action (1.7 to 2.3), presses (2.6)
+ * and releases (2.8): the action runs and the snackbar leaves (2.95). The indicator fades out (3 to
+ * 3.2). It touches beside a label or an icon, never on it: each screen sets its two points.
+ *
+ * `data-demo-state`: what shows `before` the change and `after` it, in one place
+ * (`kit-snackbar-swap`). With reduced motion, the screen stands after the change, with the snackbar.
+ */
+.kit-snackbar-use {
+  --kit-message-loop: 5;
+  --kit-snackbar-use-loop: 5s;
+  /* From the middle of "Undo", low on the button. */
+  --kit-snackbar-touch-x2: calc(
+    100% - var(--kit-spacing-screen) - var(--kit-spacing-xs) - 7px
+  );
+  --kit-snackbar-touch-y2: calc(
+    100% - 34px - var(--kit-spacing-sm) - var(--kit-spacing-md)
+  );
+  height: 426px;
+  overflow: hidden;
+}
+.kit-snackbar-use .kit-message {
+  --in: 1.05;
+  --out: 2.95;
+  --slide: var(--kit-spacing-xl);
+}
+
+/* The title of the screen, `layout={{ height: 56, paddingHorizontal: spacing.screen }}`. */
+.kit-snackbar-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding: 0 var(--kit-spacing-screen);
+}
+
+.kit-snackbar-swap {
+  display: grid;
+}
+.kit-snackbar-swap > * {
+  grid-area: 1 / 1;
+}
+.kit-snackbar-use [data-demo-state='before'] {
+  opacity: 0;
+  animation: kit-snackbar-before var(--kit-snackbar-use-loop) step-end infinite;
+}
+.kit-snackbar-use [data-demo-state='after'] {
+  animation: kit-snackbar-after var(--kit-snackbar-use-loop) step-end infinite;
+}
+.kit-snackbar-use [data-demo-press='1'] {
+  animation: kit-snackbar-press-1 var(--kit-snackbar-use-loop) infinite;
+}
+.kit-snackbar-use [data-demo-press='2'] {
+  animation: kit-snackbar-press-2 var(--kit-snackbar-use-loop) infinite;
+}
+.kit-snackbar-use > .kit-touch {
+  animation:
+    kit-snackbar-touch var(--kit-snackbar-use-loop) infinite,
+    kit-snackbar-touch-press var(--kit-snackbar-use-loop) infinite;
+}
+
+@keyframes kit-snackbar-before {
+  0% {
+    opacity: 1;
+  }
+  21% {
+    opacity: 0;
+  }
+  59%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes kit-snackbar-after {
+  0% {
+    opacity: 0;
+  }
+  21% {
+    opacity: 1;
+  }
+  59%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-snackbar-press-1 {
+  0%,
+  14% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  17%,
+  18% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  21%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-snackbar-press-2 {
+  0%,
+  52% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  55%,
+  56% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  59%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-snackbar-touch {
+  0%,
+  6% {
+    left: var(--kit-snackbar-touch-x1);
+    top: var(--kit-snackbar-touch-y1);
+    opacity: 0;
+  }
+  10%,
+  34% {
+    left: var(--kit-snackbar-touch-x1);
+    top: var(--kit-snackbar-touch-y1);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  46%,
+  60% {
+    left: var(--kit-snackbar-touch-x2);
+    top: var(--kit-snackbar-touch-y2);
+    opacity: 1;
+  }
+  64%,
+  100% {
+    left: var(--kit-snackbar-touch-x2);
+    top: var(--kit-snackbar-touch-y2);
+    opacity: 0;
+  }
+}
+@keyframes kit-snackbar-touch-press {
+  0%,
+  14%,
+  52% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  17%,
+  18%,
+  55%,
+  56% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  21%,
+  59%,
+  100% {
+    scale: 1;
+  }
+}
+
+/*
+ * The "Undo a removal" screen: the books of a suitcase, from `public/luggage`. The book in the
+ * middle is lifted out, and the two others come together. "Undo" puts it back between them.
+ */
+.kit-snackbar-case {
+  /* From the middle of the suitcase to the middle of a book beside it, with three books. */
+  --kit-snackbar-case-step: 110px;
+  /* How far those two books come to the middle. */
+  --kit-snackbar-case-close: 46px;
+  /* Low on the remove button of the middle book. */
+  --kit-snackbar-touch-x1: calc(50% + 56px);
+  --kit-snackbar-touch-y1: calc(56px + 26px + 14px);
+}
+.kit-snackbar-case-open {
+  position: relative;
+  width: 361px;
+  height: 264px;
+  margin: 0 var(--kit-spacing-screen);
+}
+.kit-snackbar-case-open > img {
+  display: block;
+  width: 100%;
+  border-radius: 0;
+}
+.kit-snackbar-case-book {
+  position: absolute;
+  top: 32px;
+  left: calc(50% - 44px);
+  width: 88px;
+  height: 132px;
+  filter: drop-shadow(0 3px 4px var(--kit-palette-black-alpha-20));
+}
+.kit-snackbar-case-book > .kit-picture {
+  border-radius: 4px;
+}
+.kit-snackbar-case-book[data-book='tom-sawyer'] {
+  margin-left: calc(var(--kit-snackbar-case-step) * -1);
+  translate: var(--kit-snackbar-case-close) 0;
+  --kit-snackbar-case-from: var(--kit-snackbar-case-close);
+  animation: kit-snackbar-case-close var(--kit-snackbar-use-loop) infinite;
+}
+.kit-snackbar-case-book[data-book='wizard-of-oz'] {
+  margin-left: var(--kit-snackbar-case-step);
+  translate: calc(var(--kit-snackbar-case-close) * -1) 0;
+  --kit-snackbar-case-from: calc(var(--kit-snackbar-case-close) * -1);
+  animation: kit-snackbar-case-close var(--kit-snackbar-use-loop) infinite;
+}
+.kit-snackbar-case-book[data-book='treasure-island'] {
+  z-index: 1;
+  opacity: 0;
+  animation: kit-snackbar-case-lift var(--kit-snackbar-use-loop) infinite;
+}
+
+/* A small round button on the corner of a cover. */
+.kit-snackbar-case-remove {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--kit-color-surface);
+}
+.kit-snackbar-case-remove > .kit-icon {
+  width: 16px;
+  height: 16px;
+}
+
+@keyframes kit-snackbar-case-lift {
+  0%,
+  21% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    animation-timing-function: ease-in;
+  }
+  26%,
+  60% {
+    opacity: 0;
+    translate: 0 -28px;
+    scale: 1.08;
+    animation-timing-function: ease-out;
+  }
+  68%,
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes kit-snackbar-case-close {
+  0%,
+  23% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+  }
+  31%,
+  59% {
+    translate: var(--kit-snackbar-case-from) 0;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+  }
+  66%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+/*
+ * The "Above a tab bar" screen: paper models to fold, from `public/origami`. The heart adds the
+ * crane to the favorites. "Open" selects their tab, where the crane is the first one. The last 0.2
+ * seconds of the loop go back to the first tab.
+ */
+.kit-snackbar-origami {
+  --kit-snackbar-origami-card: 264px;
+  --kit-snackbar-origami-height: 166px;
+  /* Low on the heart, in the corner of the picture. */
+  --kit-snackbar-touch-x1: calc(
+    var(--kit-spacing-screen) + var(--kit-snackbar-origami-card) - 14px
+  );
+  --kit-snackbar-touch-y1: calc(
+    56px + var(--kit-snackbar-origami-height) - 10px
+  );
+  --kit-snackbar-touch-y2: calc(
+    100% - 83px - var(--kit-spacing-sm) - var(--kit-spacing-md)
+  );
+}
+.kit-snackbar-origami-screen {
+  position: absolute;
+  inset: 0 0 83px;
+  overflow: hidden;
+  background: var(--kit-color-background);
+}
+.kit-snackbar-origami-screen[data-screen='favorites'] {
+  opacity: 0;
+  animation: kit-snackbar-origami-open var(--kit-snackbar-use-loop) infinite;
+}
+.kit-snackbar-origami-row {
+  display: flex;
+  gap: var(--kit-spacing-lg);
+  padding: 0 var(--kit-spacing-screen);
+}
+.kit-snackbar-origami-row > .kit-snackbar-origami-model {
+  flex: none;
+  width: var(--kit-snackbar-origami-card);
+}
+.kit-snackbar-origami-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--kit-spacing-xl) var(--kit-spacing-lg);
+  padding: 0 var(--kit-spacing-screen);
+}
+.kit-snackbar-origami-model {
+  display: flex;
+  flex-direction: column;
+}
+.kit-snackbar-origami-picture {
+  position: relative;
+  height: var(--kit-snackbar-origami-height);
+  margin-bottom: var(--kit-spacing-sm);
+}
+.kit-snackbar-origami-grid .kit-snackbar-origami-picture {
+  height: 128px;
+}
+.kit-snackbar-origami-picture > .kit-picture {
+  border-radius: var(--kit-radius-md);
+}
+.kit-snackbar-origami-picture > .kit-icon-button {
+  position: absolute;
+  right: var(--kit-spacing-sm);
+  bottom: var(--kit-spacing-sm);
+}
+.kit-snackbar-origami [data-demo-state] {
+  color: var(--kit-color-text);
+}
+.kit-snackbar-origami [data-demo-state='before'] {
+  animation-name: kit-snackbar-origami-before;
+}
+.kit-snackbar-origami [data-demo-state='after'] {
+  color: var(--kit-color-accent);
+  animation-name: kit-snackbar-origami-after;
+}
+.kit-snackbar-origami [data-demo-new] {
+  animation: kit-snackbar-origami-new var(--kit-snackbar-use-loop) infinite;
+}
+.kit-snackbar-origami [data-demo-tab='discover'] {
+  color: var(--kit-color-accent);
+  animation: kit-snackbar-origami-tab-1 var(--kit-snackbar-use-loop) step-end
+    infinite;
+}
+.kit-snackbar-origami [data-demo-tab='favorites'] {
+  animation: kit-snackbar-origami-tab-2 var(--kit-snackbar-use-loop) step-end
+    infinite;
+}
+
+/* The heart stays full until the first tab is back. */
+@keyframes kit-snackbar-origami-before {
+  0% {
+    opacity: 1;
+  }
+  21%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes kit-snackbar-origami-after {
+  0% {
+    opacity: 0;
+  }
+  21%,
+  100% {
+    opacity: 1;
+  }
+}
+/* A tab shows at once. */
+@keyframes kit-snackbar-origami-open {
+  0%,
+  59% {
+    opacity: 0;
+  }
+  59.01%,
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes kit-snackbar-origami-new {
+  0%,
+  60% {
+    opacity: 0;
+    scale: 0.9;
+    animation-timing-function: ease-out;
+  }
+  67%,
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes kit-snackbar-origami-tab-1 {
+  0% {
+    color: var(--kit-color-accent);
+  }
+  59% {
+    color: var(--kit-color-on-muted);
+  }
+  98%,
+  100% {
+    color: var(--kit-color-accent);
+  }
+}
+@keyframes kit-snackbar-origami-tab-2 {
+  0% {
+    color: var(--kit-color-on-muted);
+  }
+  59% {
+    color: var(--kit-color-accent);
+  }
+  98%,
+  100% {
+    color: var(--kit-color-on-muted);
+  }
+}
+
+/*
+ * The "A snackbar with a picture" screen: a shelf of books seen by their spines, from
+ * `public/spines`, under the one that is pulled out. That book leaves the shelf: the books after it
+ * close the gap, and the next one is pulled out. A spine has no picture: the snackbar shows which
+ * book it was. "Undo" puts it back.
+ */
+.kit-snackbar-shelf {
+  --kit-snackbar-shelf-pull: -14px;
+  /* The width of the spine that leaves, and its gap. */
+  --kit-snackbar-shelf-gap: 42px;
+  /* Beside the label of "Remove". */
+  --kit-snackbar-touch-x1: 204px;
+  --kit-snackbar-touch-y1: 130px;
+  /* The snackbar of the app has a padding of its own. */
+  --kit-snackbar-touch-x2: calc(100% - var(--kit-spacing-screen) - 15px);
+  --kit-snackbar-touch-y2: calc(100% - 34px - var(--kit-spacing-sm) - 18px);
+}
+.kit-snackbar-shelf-book {
+  display: flex;
+  align-items: center;
+  gap: var(--kit-spacing-lg);
+  padding: var(--kit-spacing-lg) var(--kit-spacing-screen) 0;
+}
+.kit-snackbar-shelf-cover {
+  flex: none;
+  width: 96px;
+  height: 144px;
+}
+.kit-snackbar-shelf-cover > .kit-picture {
+  border-radius: 4px;
+}
+.kit-snackbar-shelf-about {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.kit-snackbar-shelf-about > .kit-button {
+  margin-top: var(--kit-spacing-md);
+}
+.kit-snackbar-shelf-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 138px;
+  padding: 0 var(--kit-spacing-screen);
+}
+.kit-snackbar-shelf-row > img {
+  flex: none;
+  max-width: none;
+  border-radius: 0;
+}
+.kit-snackbar-shelf-plank {
+  position: relative;
+  height: 8px;
+  background: var(--kit-color-border);
+}
+.kit-snackbar-shelf-row > [data-spine='treasure-island'] {
+  opacity: 0;
+  animation: kit-snackbar-shelf-leave var(--kit-snackbar-use-loop) infinite;
+}
+.kit-snackbar-shelf-row > [data-spine='treasure-island'] ~ img {
+  translate: calc(var(--kit-snackbar-shelf-gap) * -1) 0;
+  animation: kit-snackbar-shelf-close var(--kit-snackbar-use-loop) infinite;
+}
+.kit-snackbar-shelf-row > [data-spine='treasure-island'] + img {
+  translate: calc(var(--kit-snackbar-shelf-gap) * -1)
+    var(--kit-snackbar-shelf-pull);
+  animation-name: kit-snackbar-shelf-next;
+}
+
+@keyframes kit-snackbar-shelf-leave {
+  0%,
+  21% {
+    opacity: 1;
+    translate: 0 var(--kit-snackbar-shelf-pull);
+    animation-timing-function: ease-in;
+  }
+  25%,
+  61% {
+    opacity: 0;
+    translate: 0 -48px;
+    animation-timing-function: ease-out;
+  }
+  68%,
+  100% {
+    opacity: 1;
+    translate: 0 var(--kit-snackbar-shelf-pull);
+  }
+}
+@keyframes kit-snackbar-shelf-close {
+  0%,
+  23% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+  }
+  31%,
+  59% {
+    translate: calc(var(--kit-snackbar-shelf-gap) * -1) 0;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+  }
+  66%,
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes kit-snackbar-shelf-next {
+  0%,
+  23% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+  }
+  31%,
+  59% {
+    translate: calc(var(--kit-snackbar-shelf-gap) * -1)
+      var(--kit-snackbar-shelf-pull);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+  }
+  66%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-snackbar-use :is(div, span, img) {
+    animation: none !important;
+  }
+}
+
 /* ---------- BottomSheet ---------- */
 
 /*
