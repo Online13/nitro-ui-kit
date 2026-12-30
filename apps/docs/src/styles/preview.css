@@ -8884,6 +8884,618 @@
   }
 }
 
+/*
+ * The use cases of the StateView page. In each one, a `kit-touch` presses the button of the state
+ * at its lower end corner, away from its label. The state and the content that takes its place
+ * share one cell, `kit-state-view-swap`, and one shows at a time.
+ *
+ * "EmptyState": an app that follows parcels, with pictures of `public/deliveries`. The loop lasts
+ * 7.6 seconds. In seconds: the indicator presses "Paste a number" (1.5 to 1.74), the parcel takes
+ * the place of the state from 1.9, and the van stops at the house (2 to 3.3). The parcel is at the
+ * door from 3.7, the van leaves (3.9 to 5), and the indicator presses "I have it" (4.6 to 4.84):
+ * the list is empty from 5. With reduced motion, the state shows, over the empty street.
+ */
+.kit-state-view-swap {
+  display: grid;
+  min-height: 0;
+}
+.kit-state-view-swap > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.kit-state-view-swap > .kit-state-view {
+  /* Over the content, for its button. */
+  z-index: 1;
+}
+
+.kit-state-view-parcels {
+  --kit-state-view-parcels-loop: 7.6s;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.kit-state-view-parcels > .kit-state-view-swap {
+  flex: 1;
+}
+/* `paddingBottom: insets.bottom`, on the view that holds the state. */
+.kit-state-view-parcels .kit-state-view {
+  margin-bottom: 34px;
+}
+
+.kit-state-view-street {
+  position: relative;
+  flex: none;
+  height: 142px;
+  overflow: hidden;
+}
+/* The site rounds the images of a page: these run to the edges of the screen. */
+.kit-state-view-street > img,
+.kit-state-view-sky > img,
+.kit-state-view-parcel {
+  margin: 0;
+  border-radius: 0;
+}
+.kit-state-view-street > .kit-picture {
+  object-position: 50% 100%;
+}
+.kit-state-view-street-van {
+  position: absolute;
+  bottom: 4px;
+  left: 142px;
+  width: 92px;
+  height: 54px;
+  translate: -240px 0;
+  animation: kit-state-view-van var(--kit-state-view-parcels-loop) infinite;
+}
+.kit-state-view-street-parcel {
+  position: absolute;
+  bottom: 29px;
+  left: 284px;
+  width: 20px;
+  height: 20px;
+  opacity: 0;
+  animation: kit-state-view-porch var(--kit-state-view-parcels-loop) infinite;
+}
+
+.kit-state-view-parcel {
+  width: 100%;
+  height: 100%;
+}
+.kit-state-view-status {
+  display: grid;
+}
+.kit-state-view-status > span {
+  grid-area: 1 / 1;
+  animation: kit-state-view-on-the-way var(--kit-state-view-parcels-loop)
+    step-end infinite;
+}
+.kit-state-view-status > span:last-child {
+  opacity: 0;
+  animation-name: kit-state-view-at-the-door;
+}
+
+.kit-state-view-parcels [data-demo-view='empty'] {
+  animation: kit-state-view-empty var(--kit-state-view-parcels-loop) infinite;
+}
+.kit-state-view-parcels [data-demo-view='empty'] .kit-button {
+  animation: kit-state-view-paste var(--kit-state-view-parcels-loop) infinite;
+}
+.kit-state-view-parcels [data-demo-view='empty'] .kit-touch {
+  animation: kit-state-view-paste-touch var(--kit-state-view-parcels-loop)
+    infinite;
+}
+.kit-state-view-parcels [data-demo-view='parcel'] {
+  opacity: 0;
+  animation: kit-state-view-list var(--kit-state-view-parcels-loop) infinite;
+}
+.kit-state-view-parcels [data-demo-view='parcel'] .kit-button {
+  animation: kit-state-view-receive var(--kit-state-view-parcels-loop) infinite;
+}
+.kit-state-view-parcels [data-demo-view='parcel'] .kit-touch {
+  animation: kit-state-view-receive-touch var(--kit-state-view-parcels-loop)
+    infinite;
+}
+
+@keyframes kit-state-view-empty {
+  0%,
+  24.868% {
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  26.842%,
+  67.105% {
+    opacity: 0;
+    scale: 0.96;
+    animation-timing-function: ease-out;
+  }
+  71.053%,
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes kit-state-view-list {
+  0%,
+  26.053% {
+    opacity: 0;
+    translate: 0 16px;
+    animation-timing-function: ease-out;
+  }
+  30%,
+  65.658% {
+    opacity: 1;
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  67.632%,
+  100% {
+    opacity: 0;
+    translate: 0 0;
+  }
+}
+
+@keyframes kit-state-view-van {
+  0%,
+  26.316% {
+    translate: -240px 0;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  43.421%,
+  51.316% {
+    translate: 0 0;
+    animation-timing-function: ease-in;
+  }
+  65.789%,
+  100% {
+    translate: 260px 0;
+  }
+}
+
+@keyframes kit-state-view-porch {
+  0%,
+  44.079% {
+    opacity: 0;
+    translate: -60px 6px;
+    animation-timing-function: ease-out;
+  }
+  45.395% {
+    opacity: 1;
+    translate: -46px -8px;
+    animation-timing-function: ease-in-out;
+  }
+  48.684%,
+  65.658% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  67.632%,
+  100% {
+    opacity: 0;
+    translate: 0 0;
+    scale: 0.8;
+  }
+}
+
+@keyframes kit-state-view-on-the-way {
+  0% {
+    opacity: 1;
+  }
+  48.684%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-state-view-at-the-door {
+  0% {
+    opacity: 0;
+  }
+  48.684%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-state-view-paste {
+  0%,
+  19.737% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  21.711%,
+  22.895% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  24.868%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-state-view-paste-touch {
+  0%,
+  6.579% {
+    left: calc(100% + 34px);
+    top: 72px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  9.211% {
+    left: calc(100% + 34px);
+    top: 72px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  17.763% {
+    left: calc(100% - 4px);
+    top: 34px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  19.737%,
+  22.895% {
+    left: calc(100% - 4px);
+    top: 34px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  24.868% {
+    left: calc(100% - 4px);
+    top: 34px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  27.632%,
+  100% {
+    left: calc(100% + 34px);
+    top: 72px;
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@keyframes kit-state-view-receive {
+  0%,
+  60.526% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  62.5%,
+  63.684% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  65.658%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-state-view-receive-touch {
+  0%,
+  47.368% {
+    left: 92%;
+    top: 60px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  50% {
+    left: 92%;
+    top: 60px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  58.553% {
+    left: 82%;
+    top: 26px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  60.526%,
+  63.684% {
+    left: 82%;
+    top: 26px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  65.658% {
+    left: 82%;
+    top: 26px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  68.421%,
+  100% {
+    left: 92%;
+    top: 60px;
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
+ * "ErrorState": tonight's northern lights, with pictures of `public/night-sky`. The picture is an
+ * asset of the app, so it shows while the forecast fails to load. The loop lasts 7.2 seconds. In
+ * seconds: the forecast loads, then the error shows from 0.7. The indicator presses "Try again"
+ * (3.2 to 3.44), the forecast loads again from 3.6, and shows from 4.4, with the lights in the
+ * sky. With reduced motion, the error shows, under the dark sky.
+ */
+.kit-state-view-aurora {
+  --kit-state-view-aurora-loop: 7.2s;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.kit-state-view-aurora > .kit-state-view-swap {
+  flex: 1;
+}
+
+/* From the top of the screen, under the status bar. */
+.kit-state-view-sky {
+  --kit-state-view-sky-top: calc(59px + var(--kit-status-gap));
+  position: relative;
+  flex: none;
+  height: calc(var(--kit-state-view-sky-top) + 104px);
+  margin-top: calc(-1 * var(--kit-state-view-sky-top));
+  overflow: hidden;
+}
+.kit-state-view-sky > img {
+  position: absolute;
+  inset: 0;
+}
+.kit-state-view-sky > span {
+  position: absolute;
+  top: var(--kit-state-view-sky-top);
+  left: var(--kit-spacing-screen);
+}
+.kit-state-view-sky > span,
+.kit-screen:has(.kit-state-view-aurora) .kit-status {
+  color: var(--kit-palette-white);
+}
+.kit-screen:has(.kit-state-view-aurora) .kit-status {
+  z-index: 1;
+}
+.kit-state-view-sky > .kit-state-view-lights {
+  /* Wider than the sky, as the lights drift. */
+  inset: 0 -16px;
+  width: calc(100% + 32px);
+  max-width: none;
+  opacity: 0;
+  transform-origin: 50% 100%;
+  animation: kit-state-view-lights var(--kit-state-view-aurora-loop) infinite;
+}
+
+/* The strength of the lights, hour by hour. */
+.kit-state-view-hours {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--kit-spacing-sm);
+}
+.kit-state-view-hours > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--kit-spacing-sm);
+}
+.kit-state-view-hours > div > :first-child {
+  align-self: stretch;
+  border-radius: var(--kit-spacing-sm);
+  background: var(--kit-color-muted);
+  transform-origin: 50% 100%;
+  animation: kit-state-view-hour var(--kit-state-view-aurora-loop) infinite;
+}
+.kit-state-view-hours > div > [data-best]:first-child {
+  background: var(--kit-color-accent);
+}
+
+.kit-state-view-aurora [data-demo-view='error'] {
+  animation: kit-state-view-error var(--kit-state-view-aurora-loop) infinite;
+}
+.kit-state-view-aurora [data-demo-view='error'] .kit-button {
+  animation: kit-state-view-retry var(--kit-state-view-aurora-loop) infinite;
+}
+.kit-state-view-aurora [data-demo-view='error'] .kit-touch {
+  animation: kit-state-view-retry-touch var(--kit-state-view-aurora-loop)
+    infinite;
+}
+.kit-state-view-aurora [data-demo-view='loading'] {
+  opacity: 0;
+  animation: kit-state-view-loading var(--kit-state-view-aurora-loop) infinite;
+}
+.kit-state-view-aurora [data-demo-view='forecast'] {
+  opacity: 0;
+  animation: kit-state-view-forecast var(--kit-state-view-aurora-loop) infinite;
+}
+
+@keyframes kit-state-view-error {
+  0%,
+  9.722% {
+    opacity: 0;
+    scale: 0.96;
+    animation-timing-function: ease-out;
+  }
+  13.889%,
+  49.861% {
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  51.944%,
+  100% {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@keyframes kit-state-view-loading {
+  0%,
+  8.333% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  10.417%,
+  50.694% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  52.778%,
+  59.722% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  61.806%,
+  96.528% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-state-view-forecast {
+  0%,
+  60.417% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  63.889%,
+  95.139% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  97.917%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-state-view-hour {
+  0%,
+  60.417% {
+    scale: 1 0;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  69.444%,
+  100% {
+    scale: 1 1;
+  }
+}
+
+@keyframes kit-state-view-lights {
+  0%,
+  60.417% {
+    opacity: 0;
+    scale: 1 0.6;
+    translate: -10px 0;
+    animation-timing-function: ease-out;
+  }
+  72.222% {
+    opacity: 1;
+    scale: 1 1;
+    translate: -2px 0;
+    animation-timing-function: ease-in-out;
+  }
+  93.75% {
+    opacity: 0.85;
+    scale: 1 0.94;
+    translate: 8px 0;
+    animation-timing-function: ease-in-out;
+  }
+  99.306%,
+  100% {
+    opacity: 0;
+    scale: 1 0.9;
+    translate: 10px 0;
+  }
+}
+
+@keyframes kit-state-view-retry {
+  0%,
+  44.444% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  46.528%,
+  47.778% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  49.861%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-state-view-retry-touch {
+  0%,
+  30.556% {
+    left: calc(100% + 34px);
+    top: 72px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  33.333% {
+    left: calc(100% + 34px);
+    top: 72px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  42.361% {
+    left: calc(100% - 4px);
+    top: 34px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  44.444%,
+  47.778% {
+    left: calc(100% - 4px);
+    top: 34px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  49.861% {
+    left: calc(100% - 4px);
+    top: 34px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  52.778%,
+  100% {
+    left: calc(100% + 34px);
+    top: 72px;
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.kit-state-view-parcels, .kit-state-view-aurora) * {
+    animation: none !important;
+  }
+}
+
 /* ---------- Avatar ---------- */
 
 /*
