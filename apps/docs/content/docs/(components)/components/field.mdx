@@ -297,52 +297,77 @@ A `Field` works around any control, not only an `Input`. Here the description co
         </svg>
       </span>
     </span>
-    <span className="kit-app-bar-title kit-type-heading">Settings</span>
+    <span className="kit-app-bar-title kit-type-heading">Living room</span>
   </div>
-  <div className="kit-body" data-gap="lg">
-    <div className="kit-field">
-      <span
-        className="kit-field-label kit-type-secondary"
-        data-text-color="primary"
-      >
-        Sort by
-      </span>
-      <span
-        className="kit-field-description kit-type-caption"
-        data-text-color="secondary"
-      >
-        Applies to every list.
-      </span>
-      <div className="kit-segmented-control">
-        <span className="kit-segment" data-selected>
-          <span>Title</span>
+  <div className="kit-field-light kit-touch-area">
+    <div className="kit-body" data-gap="lg">
+      <div className="kit-field-light-room">
+        <img className="kit-picture" src="/rooms/living-room-warm.svg" alt="" />
+        <img
+          className="kit-picture"
+          src="/rooms/living-room-daylight.svg"
+          alt=""
+          data-demo-light="daylight"
+        />
+        <img
+          className="kit-picture"
+          src="/rooms/living-room-candle.svg"
+          alt=""
+          data-demo-light="candle"
+        />
+      </div>
+      <div className="kit-field">
+        <span
+          className="kit-field-label kit-type-secondary"
+          data-text-color="primary"
+        >
+          Light
         </span>
-        <span className="kit-segment">
-          <span>Author</span>
+        <span
+          className="kit-field-description kit-type-caption"
+          data-text-color="secondary"
+        >
+          Applies to every lamp in the room.
         </span>
-        <span className="kit-segment">
-          <span>Added</span>
-        </span>
+        <div className="kit-segmented-control">
+          <span className="kit-segment" data-demo-light="candle">
+            <span>Candle</span>
+          </span>
+          <span className="kit-segment" data-selected data-demo-light="warm">
+            <span>Warm</span>
+          </span>
+          <span className="kit-segment" data-demo-light="daylight">
+            <span>Daylight</span>
+          </span>
+        </div>
       </div>
     </div>
+    <span className="kit-touch" aria-hidden />
   </div>
 </PhonePreview>
 
 ```tsx
-const sortOptions = [
-  { value: 'title', label: 'Title' },
-  { value: 'author', label: 'Author' },
-  { value: 'added', label: 'Added' },
+const lightOptions = [
+  { value: 'candle', label: 'Candle' },
+  { value: 'warm', label: 'Warm' },
+  { value: 'daylight', label: 'Daylight' },
 ] as const;
 
-function SortSetting() {
-  const [sort, setSort] = useState<'title' | 'author' | 'added'>('title');
+function RoomLight() {
+  const [light, setLight] = useState<'candle' | 'warm' | 'daylight'>('warm');
   return (
-    <Field>
-      <FieldLabel>Sort by</FieldLabel>
-      <FieldDescription>Applies to every list.</FieldDescription>
-      <SegmentedControl options={sortOptions} value={sort} onChange={setSort} />
-    </Field>
+    <View layout={{ gap: spacing.lg }}>
+      <RoomPicture light={light} />
+      <Field>
+        <FieldLabel>Light</FieldLabel>
+        <FieldDescription>Applies to every lamp in the room.</FieldDescription>
+        <SegmentedControl
+          options={lightOptions}
+          value={light}
+          onChange={setLight}
+        />
+      </Field>
+    </View>
   );
 }
 ```
