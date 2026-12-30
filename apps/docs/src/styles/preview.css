@@ -4878,6 +4878,929 @@
   );
 }
 
+/*
+ * The use cases of the AppBar page. In each one the finger works the bar, or the content under
+ * it, in a short loop. A press scales the button in `motion.press`, ease-out, and what it does
+ * starts on the release, when `onPress` runs. With reduced motion, the loops stop on their first
+ * state.
+ *
+ * "Bar with back and title": the reading history of a reader, pushed over their profile. The
+ * indicator presses the back button: the screen slides away, as on iOS, and shows the row
+ * "Reading history" of the profile. The indicator presses it, and the screen is pushed again.
+ * The points are from the top of the phone. The loop lasts 5 seconds.
+ */
+.kit-app-bar-screens {
+  flex: none;
+  height: calc(367px + 59px + var(--kit-status-gap));
+  margin-top: calc(-59px - var(--kit-status-gap));
+  overflow: hidden;
+}
+.kit-app-bar-screen {
+  position: absolute;
+  inset: 0;
+  padding-top: calc(59px + var(--kit-status-gap));
+  background: var(--kit-color-background);
+}
+.kit-app-bar-screen[data-screen='profile']::after {
+  position: absolute;
+  inset: 0;
+  background: var(--kit-palette-black);
+  opacity: 0;
+  content: '';
+}
+.kit-app-bar-screen[data-screen='history'] {
+  box-shadow: 0 0 24px var(--kit-palette-black-alpha-20);
+}
+/* The status bar stays over the screens, and over a bar with `insetTop`. */
+.kit-screen:has(.kit-app-bar-screens, .kit-app-bar-collection) .kit-status {
+  z-index: 1;
+}
+
+.kit-app-bar-history-book {
+  display: flex;
+  align-items: center;
+  gap: var(--kit-spacing-lg);
+}
+.kit-app-bar-history-book > div:first-child {
+  flex: none;
+  width: 54px;
+  height: 80px;
+  overflow: hidden;
+  border-radius: var(--kit-radius-xs, 6px);
+}
+.kit-app-bar-history-reader {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.kit-app-bar-history-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  height: 72px;
+}
+
+.kit-app-bar-history > [data-screen='profile'] {
+  animation: kit-app-bar-history-profile 5s infinite;
+}
+.kit-app-bar-history > [data-screen='profile']::after {
+  animation: kit-app-bar-history-dim 5s infinite;
+}
+.kit-app-bar-history > [data-screen='history'] {
+  animation: kit-app-bar-history-screen 5s infinite;
+}
+.kit-app-bar-history [data-demo-press] {
+  animation: kit-app-bar-history-press 5s infinite;
+}
+.kit-app-bar-history [data-demo-row] {
+  animation: kit-app-bar-history-row 5s step-end infinite;
+}
+.kit-app-bar-history > .kit-touch {
+  animation: kit-app-bar-history-touch 5s infinite;
+}
+@keyframes kit-app-bar-history-screen {
+  0%,
+  24% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  35%,
+  64% {
+    translate: 108% 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  75%,
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes kit-app-bar-history-profile {
+  0%,
+  24% {
+    translate: -28% 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  35%,
+  64% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  75%,
+  100% {
+    translate: -28% 0;
+  }
+}
+@keyframes kit-app-bar-history-dim {
+  0%,
+  24% {
+    opacity: 0.12;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  35%,
+  64% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  75%,
+  100% {
+    opacity: 0.12;
+  }
+}
+@keyframes kit-app-bar-history-press {
+  0%,
+  18% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  21.0%,
+  24% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  27.0%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-app-bar-history-row {
+  0%,
+  66% {
+    background: transparent;
+  }
+  59% {
+    background: var(--kit-color-muted);
+  }
+  100% {
+    background: transparent;
+  }
+}
+@keyframes kit-app-bar-history-touch {
+  0% {
+    left: 88px;
+    top: 150px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  5% {
+    left: 88px;
+    top: 150px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  9% {
+    left: 88px;
+    top: 150px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  17% {
+    left: calc(var(--kit-spacing-md) + var(--kit-size-hit-target) / 2);
+    top: 93px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  19%,
+  24% {
+    left: calc(var(--kit-spacing-md) + var(--kit-size-hit-target) / 2);
+    top: 93px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  27% {
+    left: calc(var(--kit-spacing-md) + var(--kit-size-hit-target) / 2);
+    top: 93px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  36% {
+    left: calc(var(--kit-spacing-md) + var(--kit-size-hit-target) / 2);
+    top: 93px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  56% {
+    left: 76%;
+    top: 285px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  58.5%,
+  64% {
+    left: 76%;
+    top: 285px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  67% {
+    left: 76%;
+    top: 285px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  73% {
+    left: 76%;
+    top: 285px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: linear;
+  }
+  100% {
+    left: 76%;
+    top: 285px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: linear;
+  }
+}
+
+/*
+ * "Centered title": the page of a festival. The indicator presses share: a small panel of the app
+ * opens under the button, with three friends. It presses Maya, who gets a check mark, and the
+ * panel closes. The panel leaves the bar in view, so the title stays in the middle of the screen
+ * during the loop, which lasts 4.8 seconds.
+ */
+.kit-app-bar-event-picture {
+  height: 212px;
+  overflow: hidden;
+  border-radius: var(--kit-radius-lg);
+}
+.kit-app-bar-event-share {
+  position: absolute;
+  top: calc(var(--kit-size-hit-target) + var(--kit-spacing-xs));
+  right: var(--kit-spacing-screen);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kit-spacing-md);
+  width: 252px;
+  padding: var(--kit-spacing-lg);
+  border-radius: var(--kit-radius-lg);
+  background: var(--kit-color-surface);
+  box-shadow: var(--kit-shadow);
+  opacity: 0;
+  transform-origin: calc(100% - 18px) 0;
+  animation: kit-app-bar-event-share 4.8s infinite;
+}
+.kit-app-bar-event-friends {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.kit-app-bar-event-friends > div {
+  position: relative;
+}
+.kit-app-bar-event-friend {
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.kit-app-bar-event-sent {
+  position: absolute;
+  top: -4px;
+  left: calc(50% + 12px);
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--kit-color-accent);
+  box-shadow: 0 0 0 2px var(--kit-color-surface);
+  scale: 0;
+  animation: kit-app-bar-event-sent 4.8s infinite;
+}
+.kit-app-bar-event-sent > .kit-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--kit-color-on-accent);
+}
+.kit-app-bar-event [data-demo-press] {
+  animation: kit-app-bar-event-press 4.8s infinite;
+}
+.kit-app-bar-event [data-demo-friend] {
+  animation: kit-app-bar-event-press-friend 4.8s infinite;
+}
+.kit-app-bar-event > .kit-touch {
+  animation: kit-app-bar-event-touch 4.8s infinite;
+}
+@keyframes kit-app-bar-event-share {
+  0%,
+  25% {
+    opacity: 0;
+    scale: 0.8;
+    animation-timing-function: ease-out;
+  }
+  30%,
+  72% {
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  76%,
+  100% {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+@keyframes kit-app-bar-event-sent {
+  0%,
+  57% {
+    scale: 0;
+    animation-timing-function: cubic-bezier(0.3, 1.6, 0.6, 1);
+  }
+  62%,
+  76% {
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  77%,
+  100% {
+    scale: 0;
+  }
+}
+@keyframes kit-app-bar-event-press {
+  0%,
+  19% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.12%,
+  25% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  28.12%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-app-bar-event-press-friend {
+  0%,
+  51% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  54.12%,
+  57% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  60.12%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-app-bar-event-touch {
+  0% {
+    left: 82%;
+    top: 84px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  5% {
+    left: 82%;
+    top: 84px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  9% {
+    left: 82%;
+    top: 84px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  18% {
+    left: calc(100% - var(--kit-spacing-md) - var(--kit-size-hit-target) / 2);
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  20%,
+  25% {
+    left: calc(100% - var(--kit-spacing-md) - var(--kit-size-hit-target) / 2);
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  28% {
+    left: calc(100% - var(--kit-spacing-md) - var(--kit-size-hit-target) / 2);
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  34% {
+    left: calc(100% - var(--kit-spacing-md) - var(--kit-size-hit-target) / 2);
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  50% {
+    left: calc(100% - var(--kit-spacing-screen) - 112px);
+    top: 144px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  52%,
+  57% {
+    left: calc(100% - var(--kit-spacing-screen) - 112px);
+    top: 144px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  60% {
+    left: calc(100% - var(--kit-spacing-screen) - 112px);
+    top: 144px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  66% {
+    left: calc(100% - var(--kit-spacing-screen) - 98px);
+    top: 172px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: linear;
+  }
+  100% {
+    left: 82%;
+    top: 172px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: linear;
+  }
+}
+
+/*
+ * "Bar with actions": a list of books. The indicator presses add: a sheet comes up with three
+ * books. It presses Peter Rabbit, the sheet goes down, and the book takes the first place of
+ * the shelf, which slides by one book. The new book waits before the edge of the screen, so the
+ * row only moves. The shelf fades at the end, to start again with three books. The loop lasts
+ * 5.4 seconds.
+ */
+.kit-app-bar-list {
+  --book: 144px;
+  height: 367px;
+}
+.kit-app-bar-list-body {
+  overflow: hidden;
+}
+.kit-app-bar-list-count {
+  display: grid;
+}
+.kit-app-bar-list-count > span {
+  grid-area: 1 / 1;
+}
+.kit-app-bar-list-count > [data-demo-count='4'] {
+  visibility: hidden;
+  animation: kit-app-bar-list-four 5.4s step-end infinite;
+}
+.kit-app-bar-list-count > [data-demo-count='3'] {
+  animation: kit-app-bar-list-three 5.4s step-end infinite;
+}
+.kit-app-bar-list-shelf {
+  display: flex;
+  gap: var(--kit-spacing-lg);
+  translate: calc((var(--book) + var(--kit-spacing-screen)) * -1) 0;
+  animation: kit-app-bar-list-shelf 5.4s infinite;
+}
+.kit-app-bar-list-book {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: var(--book);
+}
+/* The new book is a full screen edge away from the next one, so it starts out of the screen. */
+.kit-app-bar-list-book:first-child {
+  margin-right: calc(var(--kit-spacing-screen) - var(--kit-spacing-lg));
+}
+.kit-app-bar-list-book > div {
+  height: 212px;
+  margin-bottom: var(--kit-spacing-sm);
+  overflow: hidden;
+  border-radius: var(--kit-radius-sm);
+}
+.kit-app-bar-list-book > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Over the status bar too, and 1 point past the edge, which a scaled phone rounds. */
+.kit-app-bar-list-backdrop {
+  position: absolute;
+  inset: calc(-59px - var(--kit-status-gap)) -1px 0 0;
+  background: var(--kit-palette-black);
+  opacity: 0;
+  animation: kit-app-bar-list-backdrop 5.4s infinite;
+}
+/* The top of the sheet: the rest is under the part of the phone that shows. */
+.kit-app-bar-list-sheet {
+  position: absolute;
+  inset: 138px -1px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kit-spacing-lg);
+  height: 420px;
+  padding: var(--kit-spacing-lg) var(--kit-spacing-screen);
+  border-radius: var(--kit-radius-lg) var(--kit-radius-lg) 0 0;
+  background: var(--kit-color-surface);
+  translate: 0 300px;
+  animation: kit-app-bar-list-sheet 5.4s infinite;
+}
+.kit-app-bar-list-picks {
+  display: grid;
+  grid-template-columns: repeat(3, 96px);
+  justify-content: space-between;
+}
+.kit-app-bar-list-picks > div {
+  height: 142px;
+  overflow: hidden;
+  border-radius: var(--kit-radius-sm);
+}
+.kit-app-bar-list [data-demo-press] {
+  animation: kit-app-bar-list-press 5.4s infinite;
+}
+.kit-app-bar-list [data-demo-pick] {
+  animation: kit-app-bar-list-press-pick 5.4s infinite;
+}
+.kit-app-bar-list > .kit-touch {
+  animation: kit-app-bar-list-touch 5.4s infinite;
+}
+@keyframes kit-app-bar-list-shelf {
+  0%,
+  60% {
+    translate: calc((var(--book) + var(--kit-spacing-screen)) * -1) 0;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  69%,
+  94% {
+    translate: 0 0;
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  97% {
+    translate: 0 0;
+    opacity: 0;
+    animation-timing-function: step-end;
+  }
+  97.1% {
+    translate: calc((var(--book) + var(--kit-spacing-screen)) * -1) 0;
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  100% {
+    translate: calc((var(--book) + var(--kit-spacing-screen)) * -1) 0;
+    opacity: 1;
+  }
+}
+@keyframes kit-app-bar-list-four {
+  0% {
+    visibility: hidden;
+  }
+  62% {
+    visibility: visible;
+  }
+  97%,
+  100% {
+    visibility: hidden;
+  }
+}
+@keyframes kit-app-bar-list-three {
+  0% {
+    visibility: visible;
+  }
+  62% {
+    visibility: hidden;
+  }
+  97%,
+  100% {
+    visibility: visible;
+  }
+}
+@keyframes kit-app-bar-list-backdrop {
+  0%,
+  20% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  28%,
+  54% {
+    opacity: 0.4;
+    animation-timing-function: ease-out;
+  }
+  61%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes kit-app-bar-list-sheet {
+  0%,
+  20% {
+    translate: 0 300px;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  30%,
+  54% {
+    translate: 0 0;
+    animation-timing-function: ease-in;
+  }
+  61%,
+  100% {
+    translate: 0 300px;
+  }
+}
+@keyframes kit-app-bar-list-press {
+  0%,
+  15% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  17.78%,
+  20% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  22.78%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-app-bar-list-press-pick {
+  0%,
+  48% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  50.78%,
+  54% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  56.78%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-app-bar-list-touch {
+  0% {
+    left: 66%;
+    top: 70px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  3% {
+    left: 66%;
+    top: 70px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  7% {
+    left: 66%;
+    top: 70px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  14% {
+    left: calc(
+      100% - var(--kit-spacing-md) - var(--kit-spacing-sm) -
+        var(--kit-size-hit-target) * 1.5
+    );
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  16%,
+  20% {
+    left: calc(
+      100% - var(--kit-spacing-md) - var(--kit-spacing-sm) -
+        var(--kit-size-hit-target) * 1.5
+    );
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  23% {
+    left: calc(
+      100% - var(--kit-spacing-md) - var(--kit-spacing-sm) -
+        var(--kit-size-hit-target) * 1.5
+    );
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  30% {
+    left: calc(
+      100% - var(--kit-spacing-md) - var(--kit-spacing-sm) -
+        var(--kit-size-hit-target) * 1.5
+    );
+    top: calc(var(--kit-size-hit-target) / 2);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  47% {
+    left: calc(50% + 24px);
+    top: 308px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  49%,
+  54% {
+    left: calc(50% + 24px);
+    top: 308px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  56% {
+    left: calc(50% + 24px);
+    top: 308px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  61% {
+    left: calc(50% + 24px);
+    top: 308px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: linear;
+  }
+  100% {
+    left: calc(50% + 24px);
+    top: 308px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: linear;
+  }
+}
+
+/*
+ * "Safe area with insetTop": a record collection. The indicator scrolls it up, then back down.
+ * The sleeves go under the bar, whose `surface` background also fills the area of the status bar.
+ * During a drag the finger and the list move by the same 180 points on the same curve, then the
+ * list slows down alone. The finger stays between the two columns. The loop lasts 5.4 seconds.
+ */
+.kit-app-bar-records {
+  height: 323px;
+  overflow: hidden;
+}
+.kit-app-bar-records-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--kit-spacing-xl) var(--kit-spacing-lg);
+  padding: var(--kit-spacing-lg) var(--kit-spacing-screen);
+  animation: kit-app-bar-records-scroll 5.4s infinite;
+}
+.kit-app-bar-records-grid span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kit-app-bar-records-sleeve {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--kit-radius-sm);
+}
+.kit-app-bar-collection > .kit-touch {
+  left: 50%;
+  animation: kit-app-bar-records-touch 5.4s infinite;
+}
+@keyframes kit-app-bar-records-scroll {
+  0%,
+  14% {
+    translate: 0 0;
+    animation-timing-function: ease-in;
+  }
+  23% {
+    translate: 0 -180px;
+    animation-timing-function: cubic-bezier(0.16, 0.6, 0.3, 1);
+  }
+  40%,
+  56% {
+    translate: 0 -310px;
+    animation-timing-function: ease-in;
+  }
+  65% {
+    translate: 0 -130px;
+    animation-timing-function: cubic-bezier(0.16, 0.6, 0.3, 1);
+  }
+  82%,
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes kit-app-bar-records-touch {
+  0%,
+  4% {
+    top: 310px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  9% {
+    top: 310px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  12%,
+  14% {
+    top: 310px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-in;
+  }
+  23% {
+    top: 130px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  28% {
+    top: 110px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  47% {
+    top: 120px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  51% {
+    top: 120px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  54%,
+  56% {
+    top: 120px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-in;
+  }
+  65% {
+    top: 300px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  70%,
+  100% {
+    top: 320px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: linear;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-app-bar-history > [data-screen],
+  .kit-app-bar-history > [data-screen]::after,
+  .kit-app-bar-history :is([data-demo-press], [data-demo-row]),
+  .kit-app-bar-event-share,
+  .kit-app-bar-event-sent,
+  .kit-app-bar-event :is([data-demo-press], [data-demo-friend]),
+  .kit-app-bar-list-count > [data-demo-count],
+  .kit-app-bar-list-shelf,
+  .kit-app-bar-list-backdrop,
+  .kit-app-bar-list-sheet,
+  .kit-app-bar-list :is([data-demo-press], [data-demo-pick]),
+  .kit-app-bar-records-grid {
+    animation: none;
+  }
+}
+
 /* ---------- Chip ---------- */
 
 /*
