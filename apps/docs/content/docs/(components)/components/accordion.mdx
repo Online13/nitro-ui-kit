@@ -180,48 +180,84 @@ function PlusMinus() {
 
 A help screen lists its questions, and opens one answer at a time. The list stays short, and the next question is always near.
 
-<PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Help</span>
-  </div>
-  <div className="kit-body">
-    <div className="kit-accordion">
-      <div className="kit-accordion-item" data-open>
-        <div className="kit-accordion-trigger">
-          <span className="kit-accordion-title kit-type-body-strong">
-            Where is my order?
-          </span>
-          <span className="kit-accordion-chevron" />
-        </div>
-        <div className="kit-accordion-content">
-          <span className="kit-type-body" data-text-color="primary">
-            Open the order in your account. The link of the parcel is under its
-            date.
-          </span>
-        </div>
+<PhonePreview view="bottom">
+  <div className="kit-accordion-screen kit-accordion-treehouse">
+    <div className="kit-accordion-picture">
+      <img className="kit-picture" src="/treehouse/treehouse.svg" alt="" />
+      <img
+        className="kit-picture"
+        src="/treehouse/ladder.svg"
+        alt=""
+        data-demo-answer="ladder"
+      />
+      <img
+        className="kit-picture"
+        src="/treehouse/stove.svg"
+        alt=""
+        data-demo-answer="stove"
+      />
+      <img
+        className="kit-picture"
+        src="/treehouse/rain.svg"
+        alt=""
+        data-demo-answer="rain"
+      />
+      <div className="kit-accordion-picture-title kit-stack" data-gap="xxs">
+        <span className="kit-type-title">Owl’s Nest</span>
+        <span className="kit-type-secondary">Help for your stay</span>
       </div>
-      <div className="kit-accordion-item">
-        <div className="kit-accordion-trigger">
-          <span className="kit-accordion-title kit-type-body-strong">
-            Can I change the address?
-          </span>
-          <span className="kit-accordion-chevron" />
+    </div>
+    <div className="kit-body" data-safe-area="bottom">
+      <div className="kit-accordion kit-accordion-play kit-touch-area">
+        <div className="kit-accordion-item" data-open data-demo-section="1">
+          <div className="kit-accordion-trigger">
+            <span className="kit-accordion-title kit-type-body-strong">
+              How do I climb up?
+            </span>
+            <span className="kit-accordion-chevron" />
+          </div>
+          <div className="kit-accordion-content">
+            <span className="kit-type-body" data-text-color="primary">
+              Pull the cord by the trunk. The rope ladder comes down on its own.
+            </span>
+          </div>
         </div>
-      </div>
-      <div className="kit-accordion-item">
-        <div className="kit-accordion-trigger">
-          <span className="kit-accordion-title kit-type-body-strong">
-            How do I return a book?
-          </span>
-          <span className="kit-accordion-chevron" />
+        <div className="kit-accordion-item" data-demo-section="2">
+          <div className="kit-accordion-trigger">
+            <span className="kit-accordion-title kit-type-body-strong">
+              Is it warm at night?
+            </span>
+            <span className="kit-accordion-chevron" />
+          </div>
+          <div className="kit-accordion-content">
+            <span className="kit-type-body" data-text-color="primary">
+              Yes. A wood stove heats the cabin, and the blankets are in the
+              chest.
+            </span>
+          </div>
         </div>
+        <div className="kit-accordion-item" data-demo-section="3">
+          <div className="kit-accordion-trigger">
+            <span className="kit-accordion-title kit-type-body-strong">
+              What if it rains?
+            </span>
+            <span className="kit-accordion-chevron" />
+          </div>
+          <div className="kit-accordion-content">
+            <span className="kit-type-body" data-text-color="primary">
+              The roof and the deck are dry. Bring boots for the path in the
+              forest.
+            </span>
+          </div>
+        </div>
+        <span className="kit-touch" aria-hidden="true" />
       </div>
     </div>
   </div>
 </PhonePreview>
 
 ```tsx
-const [open, setOpen] = useState<string | null>('order');
+const [open, setOpen] = useState<string | null>('climb');
 
 <Accordion value={open} onChange={setOpen}>
   {questions.map((question) => (
@@ -242,46 +278,124 @@ const [open, setOpen] = useState<string | null>('order');
 
 The page of a book keeps its details in sections. With `multiple`, the reader opens those to compare. The accordion draws no frame: here it is in a `Card` on `surface`. A section that has nothing to show yet is `disabled`.
 
-<PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Treasure Island</span>
-  </div>
-  <div className="kit-body">
-    <div className="kit-surface" style={{ padding: '0 var(--kit-spacing-lg)' }}>
-      <div className="kit-accordion">
-        <div className="kit-accordion-item" data-open>
-          <div className="kit-accordion-trigger">
-            <span className="kit-accordion-title kit-type-body-strong">
-              Details
-            </span>
-            <span className="kit-accordion-chevron" />
+<PhonePreview view="bottom" align="start">
+  <div className="kit-accordion-book">
+    <div className="kit-accordion-book-head">
+      <div className="kit-accordion-book-glow">
+        <img
+          className="kit-picture"
+          src="/covers/wind-in-the-willows.jpg"
+          alt=""
+        />
+      </div>
+      <div className="kit-accordion-book-cover">
+        <img
+          className="kit-picture"
+          src="/covers/wind-in-the-willows.jpg"
+          alt=""
+        />
+      </div>
+      <div className="kit-stack" data-gap="xs">
+        <span className="kit-type-title">The Wind in the Willows</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Kenneth Grahame
+        </span>
+        <span className="kit-type-body-strong">$14</span>
+      </div>
+    </div>
+    <div className="kit-body" data-gap="xxl">
+      <div className="kit-surface kit-accordion-book-card">
+        <div className="kit-accordion kit-accordion-play kit-touch-area">
+          <div className="kit-accordion-item" data-open data-demo-section="1">
+            <div className="kit-accordion-trigger">
+              <span className="kit-accordion-title kit-type-body-strong">
+                Details
+              </span>
+              <span className="kit-accordion-chevron" />
+            </div>
+            <div className="kit-accordion-content">
+              <div className="kit-accordion-book-facts">
+                <div className="kit-stack" style={{ gap: 0 }}>
+                  <span className="kit-type-body-strong">Paperback</span>
+                  <span
+                    className="kit-type-secondary"
+                    data-text-color="secondary"
+                  >
+                    Format
+                  </span>
+                </div>
+                <div className="kit-stack" style={{ gap: 0 }}>
+                  <span className="kit-type-body-strong">256</span>
+                  <span
+                    className="kit-type-secondary"
+                    data-text-color="secondary"
+                  >
+                    Pages
+                  </span>
+                </div>
+                <div className="kit-stack" style={{ gap: 0 }}>
+                  <span className="kit-type-body-strong">1908</span>
+                  <span
+                    className="kit-type-secondary"
+                    data-text-color="secondary"
+                  >
+                    Year
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
-          <div className="kit-accordion-content">
-            <span className="kit-type-body" data-text-color="primary">
-              Paperback, 292 pages, 1883
-            </span>
+          <div className="kit-accordion-item" data-open data-demo-section="2">
+            <div className="kit-accordion-trigger">
+              <span className="kit-accordion-title kit-type-body-strong">
+                Shipping
+              </span>
+              <span className="kit-accordion-chevron" />
+            </div>
+            <div className="kit-accordion-content">
+              <span className="kit-type-body" data-text-color="primary">
+                Delivered in 3 to 5 days.
+              </span>
+            </div>
           </div>
+          <div className="kit-accordion-item">
+            <div className="kit-accordion-trigger" data-disabled>
+              <span className="kit-accordion-title kit-type-body-strong">
+                Reviews
+              </span>
+              <span className="kit-accordion-chevron" />
+            </div>
+          </div>
+          <span className="kit-touch" aria-hidden="true" />
         </div>
-        <div className="kit-accordion-item" data-open>
-          <div className="kit-accordion-trigger">
-            <span className="kit-accordion-title kit-type-body-strong">
-              Shipping
-            </span>
-            <span className="kit-accordion-chevron" />
-          </div>
-          <div className="kit-accordion-content">
-            <span className="kit-type-body" data-text-color="primary">
-              Delivered in 3 to 5 days.
-            </span>
-          </div>
-        </div>
-        <div className="kit-accordion-item">
-          <div className="kit-accordion-trigger" data-disabled>
-            <span className="kit-accordion-title kit-type-body-strong">
-              Reviews
-            </span>
-            <span className="kit-accordion-chevron" />
-          </div>
+      </div>
+      <div className="kit-stack" data-gap="md">
+        <span className="kit-type-heading">Readers also liked</span>
+        <div className="kit-accordion-book-shelf">
+          <span>
+            <img
+              className="kit-picture"
+              src="/covers/peter-rabbit.jpg"
+              alt=""
+            />
+          </span>
+          <span>
+            <img
+              className="kit-picture"
+              src="/covers/secret-garden.jpg"
+              alt=""
+            />
+          </span>
+          <span>
+            <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
+          </span>
+          <span>
+            <img
+              className="kit-picture"
+              src="/covers/anne-of-green-gables.jpg"
+              alt=""
+            />
+          </span>
         </div>
       </div>
     </div>
@@ -301,8 +415,10 @@ const [open, setOpen] = useState<string[]>(['details', 'shipping']);
         <AccordionTitle>Details</AccordionTitle>
         <AccordionChevron />
       </AccordionTrigger>
-      <AccordionContent>
-        <Text>Paperback, 292 pages, 1883</Text>
+      <AccordionContent layout={{ flexDirection: 'row', gap: spacing.xxl }}>
+        <Fact value="Paperback" label="Format" />
+        <Fact value="256" label="Pages" />
+        <Fact value="1908" label="Year" />
       </AccordionContent>
     </AccordionItem>
     <AccordionItem value="shipping">
@@ -331,54 +447,104 @@ const [open, setOpen] = useState<string[]>(['details', 'shipping']);
 
 A group of filters says what is chosen while it is closed, and shows the choices when it is open. The value in the header is a component of the app: `useAccordionItem` tells it when to hide.
 
-<PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Filters</span>
-  </div>
-  <div className="kit-body">
-    <div className="kit-accordion">
-      <div className="kit-accordion-item" data-open>
-        <div className="kit-accordion-trigger">
-          <span className="kit-accordion-title kit-type-body-strong">
-            Format
-          </span>
-          <span className="kit-accordion-chevron" />
-        </div>
-        <div className="kit-accordion-content">
-          <div className="kit-row" data-wrap>
-            <span className="kit-chip" data-selected>
-              <span className="kit-type-body-strong">Paper</span>
+<PhonePreview view="bottom">
+  <div className="kit-accordion-screen kit-accordion-parasols">
+    <div className="kit-accordion-picture">
+      <img className="kit-picture" src="/parasols/beach.svg" alt="" />
+      <img
+        className="kit-picture"
+        src="/parasols/coral.svg"
+        alt=""
+        data-demo-color="coral"
+      />
+      <img
+        className="kit-picture"
+        src="/parasols/blue.svg"
+        alt=""
+        data-demo-color="blue"
+      />
+      <div
+        className="kit-accordion-picture-title kit-row"
+        data-justify="between"
+      >
+        <span className="kit-type-title">Parasols</span>
+        <span className="kit-accordion-parasols-counts kit-type-body-strong">
+          <span data-demo-color="coral">12 found</span>
+          <span data-demo-color="blue">8 found</span>
+        </span>
+      </div>
+    </div>
+    <div className="kit-body" data-safe-area="bottom">
+      <div className="kit-accordion kit-accordion-play kit-touch-area">
+        <div className="kit-accordion-item" data-demo-section="1">
+          <div className="kit-accordion-trigger">
+            <span className="kit-accordion-title kit-type-body-strong">
+              Shape
             </span>
-            <span className="kit-chip" data-pressable>
-              <span className="kit-type-body-strong">E-book</span>
+            <span
+              className="kit-accordion-closed-value kit-type-secondary"
+              data-text-color="secondary"
+            >
+              Round
             </span>
-            <span className="kit-chip" data-pressable>
-              <span className="kit-type-body-strong">Audio</span>
-            </span>
+            <span className="kit-accordion-chevron" />
+          </div>
+          <div className="kit-accordion-content">
+            <div className="kit-row" data-wrap>
+              <span className="kit-chip" data-selected>
+                <span className="kit-type-body-strong">Round</span>
+              </span>
+              <span className="kit-chip" data-pressable>
+                <span className="kit-type-body-strong">Square</span>
+              </span>
+              <span className="kit-chip" data-pressable>
+                <span className="kit-type-body-strong">Tilting</span>
+              </span>
+            </div>
           </div>
         </div>
-      </div>
-      <div className="kit-accordion-item">
-        <div className="kit-accordion-trigger">
-          <span className="kit-accordion-title kit-type-body-strong">
-            Language
-          </span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            English
-          </span>
-          <span className="kit-accordion-chevron" />
+        <div className="kit-accordion-item" data-open data-demo-section="2">
+          <div className="kit-accordion-trigger">
+            <span className="kit-accordion-title kit-type-body-strong">
+              Color
+            </span>
+            <span
+              className="kit-accordion-closed-value kit-type-secondary"
+              data-text-color="secondary"
+            >
+              Blue
+            </span>
+            <span className="kit-accordion-chevron" />
+          </div>
+          <div className="kit-accordion-content">
+            <div className="kit-row" data-wrap>
+              <span className="kit-chip" data-selected data-demo-color="coral">
+                <span className="kit-type-body-strong">Coral</span>
+              </span>
+              <span className="kit-chip" data-pressable>
+                <span className="kit-type-body-strong">Yellow</span>
+              </span>
+              <span className="kit-chip" data-pressable data-demo-color="blue">
+                <span className="kit-type-body-strong">Blue</span>
+              </span>
+            </div>
+          </div>
         </div>
-      </div>
-      <div className="kit-accordion-item">
-        <div className="kit-accordion-trigger">
-          <span className="kit-accordion-title kit-type-body-strong">
-            Sort by
-          </span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Newest
-          </span>
-          <span className="kit-accordion-chevron" />
+        <div className="kit-accordion-item">
+          <div className="kit-accordion-trigger">
+            <span className="kit-accordion-title kit-type-body-strong">
+              Size
+            </span>
+            <span
+              className="kit-accordion-closed-value kit-type-secondary"
+              data-text-color="secondary"
+            >
+              2 meters
+            </span>
+            <span className="kit-accordion-chevron" />
+          </div>
         </div>
+        <span className="kit-touch" aria-hidden="true" />
       </div>
     </div>
   </div>
@@ -392,34 +558,34 @@ function ClosedValue({ children }: { children: string }) {
 }
 
 <Accordion value={open} onChange={setOpen}>
-  <AccordionItem value="format">
+  <AccordionItem value="shape">
     <AccordionTrigger>
-      <AccordionTitle>Format</AccordionTitle>
-      <ClosedValue>{formatLabels[format]}</ClosedValue>
+      <AccordionTitle>Shape</AccordionTitle>
+      <ClosedValue>{shapeLabels[shape]}</ClosedValue>
       <AccordionChevron />
     </AccordionTrigger>
     <AccordionContent>
-      <ChipGroup options={formats} value={format} onChange={setFormat} />
+      <ChipGroup options={shapes} value={shape} onChange={setShape} />
     </AccordionContent>
   </AccordionItem>
-  <AccordionItem value="language">
+  <AccordionItem value="color">
     <AccordionTrigger>
-      <AccordionTitle>Language</AccordionTitle>
-      <ClosedValue>{languageLabels[language]}</ClosedValue>
+      <AccordionTitle>Color</AccordionTitle>
+      <ClosedValue>{colorLabels[color]}</ClosedValue>
       <AccordionChevron />
     </AccordionTrigger>
     <AccordionContent>
-      <ChipGroup options={languages} value={language} onChange={setLanguage} />
+      <ChipGroup options={colors} value={color} onChange={setColor} />
     </AccordionContent>
   </AccordionItem>
-  <AccordionItem value="sort">
+  <AccordionItem value="size">
     <AccordionTrigger>
-      <AccordionTitle>Sort by</AccordionTitle>
-      <ClosedValue>{sortLabels[sort]}</ClosedValue>
+      <AccordionTitle>Size</AccordionTitle>
+      <ClosedValue>{sizeLabels[size]}</ClosedValue>
       <AccordionChevron />
     </AccordionTrigger>
     <AccordionContent>
-      <ChipGroup options={sorts} value={sort} onChange={setSort} />
+      <ChipGroup options={sizes} value={size} onChange={setSize} />
     </AccordionContent>
   </AccordionItem>
 </Accordion>;
