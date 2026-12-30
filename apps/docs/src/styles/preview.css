@@ -738,12 +738,28 @@
 }
 
 /*
- * The "Tappable card" screen: one large book card, and the edge of the next one, in a row that
- * runs to the edge of the screen like a horizontal list.
+ * The "Tappable card" screen: the home of a reading app. An app bar, a row of filters, then one
+ * large book card and the edge of the next one. The two rows run to the edge of the screen, like
+ * horizontal lists.
  */
 .kit-pressable-books {
   display: flex;
   gap: var(--kit-spacing-md);
+}
+
+/* The row of filters over the cards: `Chip`s. */
+.kit-pressable-books[data-gap='sm'] {
+  gap: var(--kit-spacing-sm);
+}
+
+/* The app bar: the reader and a greeting, on the screen padding, then two actions. */
+.kit-app-bar.kit-pressable-books-bar {
+  gap: var(--kit-spacing-md);
+  padding-left: var(--kit-spacing-screen);
+}
+
+.kit-pressable-books-bar > .kit-stack {
+  gap: 0;
 }
 
 /*
@@ -763,10 +779,10 @@
 .kit-pressable-book-picture {
   display: block;
   width: 100%;
-  height: 208px;
+  height: 160px;
   border-radius: var(--kit-radius-sm);
   object-fit: cover;
-  object-position: 50% 92%;
+  object-position: 50% 74%;
 }
 
 .kit-pressable-book-text {
