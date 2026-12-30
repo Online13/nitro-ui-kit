@@ -5,7 +5,7 @@ description: An icon from an image, or an SF Symbol on iOS, tinted with one colo
 
 <PhonePreview frame="none">
   <div className="kit-body" data-align="center">
-    <div className="kit-stack" data-gap="xxl">
+    <div className="kit-stack kit-icon-demo" data-gap="xxl">
       <div className="kit-row" data-gap="xxl">
         <span className="kit-icon">
           <svg viewBox="0 0 24 24">
@@ -144,50 +144,100 @@ function SearchHint() {
 
 Pass a bundled image as `source`. The image keeps its ratio inside the square (`resizeMode` `contain`). The tint replaces the colors of the image: draw icons in one color, on a transparent background.
 
-<PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Library</span>
+<PhonePreview view="bottom">
+  <div className="kit-fill kit-icon-camp">
+    <img className="kit-picture" src="/camps/pine-ridge.svg" alt="" />
   </div>
-  <div className="kit-body kit-icon-empty" data-align="center" data-gap="lg">
-    <span className="kit-icon" data-size="48" data-color="onMuted">
-      <svg viewBox="0 0 24 24">
-        <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z" />
-      </svg>
-    </span>
-    <div className="kit-stack" data-align="center" data-gap="xs">
-      <span className="kit-type-heading">Your library is empty</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Books you add show up here, ready to read offline.
+  <div
+    className="kit-body kit-icon-camp-sheet"
+    data-safe-area="bottom"
+    data-gap="lg"
+  >
+    <div className="kit-stack" data-gap="xs">
+      <span className="kit-type-title">Pine Ridge</span>
+      <span
+        className="kit-type-secondary kit-icon-gear-count"
+        data-text-color="secondary"
+      >
+        <span data-demo-count="1">1 of 3 packed</span>
+        <span data-demo-count="2">2 of 3 packed</span>
+        <span data-demo-count="3">3 of 3 packed</span>
       </span>
     </div>
-    <span className="kit-button">
-      <span>Browse books</span>
-    </span>
+    <div className="kit-touch-area kit-icon-gear">
+      <div className="kit-icon-gear-item" data-packed>
+        <span className="kit-icon" data-size="48">
+          <svg viewBox="0 0 24 24">
+            <path
+              fillRule="evenodd"
+              d="M10.9 5.3 9.6 3l1.5-.9.9 1.6.9-1.6 1.5.9-1.3 2.3L22.5 21h-21zM12 11l-4.6 8h9.2z"
+            />
+          </svg>
+        </span>
+        <span className="kit-type-secondary">Tent</span>
+      </div>
+      <div className="kit-icon-gear-item" data-demo-press="1">
+        <span className="kit-icon" data-size="48">
+          <svg viewBox="0 0 24 24">
+            <path
+              fillRule="evenodd"
+              d="M12 1a5 5 0 0 0-5 5v1h1.7V6a3.3 3.3 0 0 1 6.6 0v1H17V6a5 5 0 0 0-5-5zM7.3 7h9.4l1.3 2.6H6zM7 10.8h10V18H7zM12 11.8c-1.5 1.6-2.1 2.4-2.1 3.3a2.1 2.1 0 0 0 4.2 0c0-.9-.6-1.7-2.1-3.3zM6 19.2h12V22H6z"
+            />
+          </svg>
+        </span>
+        <span className="kit-type-secondary">Lantern</span>
+      </div>
+      <div className="kit-icon-gear-item" data-demo-press="2">
+        <span className="kit-icon" data-size="48">
+          <svg viewBox="0 0 24 24">
+            <path
+              fillRule="evenodd"
+              d="M6 2h7.5v2H10v1.4h3.5v1.8H10v1.4h3.6l.4 1.7 5.2 2.2A3 3 0 0 1 21 15.3V17H5l1-6zM4.500 18.4H21V21a1 1 0 0 1-1 1h-3.5v-1.200h-4V22h-7a1 1 0 0 1-1-1z"
+            />
+          </svg>
+        </span>
+        <span className="kit-type-secondary">Boots</span>
+      </div>
+      <span className="kit-touch" aria-hidden />
+    </div>
   </div>
 </PhonePreview>
 
 ```tsx
-import bookSvg from '../assets/icons/book.svg';
+import bootsSvg from '../assets/icons/boots.svg';
+import lanternSvg from '../assets/icons/lantern.svg';
+import tentSvg from '../assets/icons/tent.svg';
 
-function EmptyLibrary({ onBrowse }: { onBrowse: () => void }) {
-  const theme = useTheme();
-  return (
-    <View
-      layout={{ alignItems: 'center', gap: spacing.lg, padding: spacing.xl }}
+const gear = [
+  { name: 'Tent', icon: tentSvg },
+  { name: 'Lantern', icon: lanternSvg },
+  { name: 'Boots', icon: bootsSvg },
+];
+```
+
+```tsx
+<View layout={{ flexDirection: 'row', gap: spacing.md }}>
+  {gear.map(({ name, icon }) => (
+    <Pressable
+      key={name}
+      onPress={() => togglePacked(name)}
+      layout={{
+        flex: 1,
+        alignItems: 'center',
+        gap: spacing.sm,
+        paddingVertical: spacing.lg,
+      }}
+      style={{ background: theme.surface, cornerRadius: radius.md }}
     >
-      <Icon source={bookSvg} size={48} color={theme.onMuted} />
-      <View layout={{ alignItems: 'center', gap: spacing.xs }}>
-        <Title>Your library is empty</Title>
-        <Text variant="secondary" textAlign="center">
-          Books you add show up here, ready to read offline.
-        </Text>
-      </View>
-      <Button onPress={onBrowse}>
-        <ButtonText>Browse books</ButtonText>
-      </Button>
-    </View>
-  );
-}
+      <Icon
+        source={icon}
+        size={48}
+        color={packed.includes(name) ? theme.accent : theme.onMuted}
+      />
+      <Text variant="secondary">{name}</Text>
+    </Pressable>
+  ))}
+</View>
 ```
 
 ### SF Symbol on iOS
@@ -195,111 +245,109 @@ function EmptyLibrary({ onBrowse }: { onBrowse: () => void }) {
 On iOS, `{ sfSymbol }` takes the name of an SF Symbol, as the SF Symbols app shows it. SF Symbols do not exist on Android: on a screen that runs on both platforms, pick the source per platform, as in `src/icons.ts` above. An SF Symbol is loaded once per symbol name, so an inline `{ sfSymbol: 'bell' }` does not load it again on each render.
 
 <PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Settings</span>
-  </div>
   <div className="kit-body">
-    <div className="kit-item-group">
-      <div className="kit-item">
+    <div className="kit-stack" data-gap="xs">
+      <span className="kit-type-title">Pebble</span>
+      <span className="kit-type-secondary" data-text-color="secondary">
+        Parked at home, 310 km of range
+      </span>
+    </div>
+    <div className="kit-icon-car-picture">
+      <img className="kit-picture" src="/cars/pebble.svg" alt="" />
+      <img
+        className="kit-picture kit-icon-car-lights"
+        src="/cars/pebble-lights.svg"
+        alt=""
+      />
+    </div>
+    <div className="kit-touch-area kit-item-group kit-icon-car">
+      <div className="kit-item" data-demo-press="1">
         <div className="kit-item-media" data-variant="icon">
-          <span className="kit-icon">
+          <span className="kit-icon" data-demo-state="before">
             <svg viewBox="0 0 24 24">
-              <path d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z" />
+              <path
+                fillRule="evenodd"
+                d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM8.9 6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2H8.9z"
+              />
+            </svg>
+          </span>
+          <span className="kit-icon" data-demo-state="after">
+            <svg viewBox="0 0 24 24">
+              <path
+                fillRule="evenodd"
+                d="M18 8H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.5 0 2.75 1.06 3.04 2.47h1.93C16.66 2.9 14.55 1 12 1 9.24 1 7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"
+              />
             </svg>
           </span>
         </div>
         <div className="kit-item-content">
-          <span className="kit-type-body-strong">Text size</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Large
+          <span className="kit-type-body-strong">Doors</span>
+          <span
+            className="kit-type-secondary kit-icon-car-value"
+            data-text-color="secondary"
+          >
+            <span data-demo-state="before">Locked</span>
+            <span data-demo-state="after">Unlocked</span>
           </span>
         </div>
       </div>
-      <div className="kit-item">
+      <div className="kit-item" data-demo-press="2">
         <div className="kit-item-media" data-variant="icon">
-          <span className="kit-icon">
+          <span className="kit-icon" data-demo-state="before">
             <svg viewBox="0 0 24 24">
-              <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z" />
+              <path
+                fillRule="evenodd"
+                d="M13 5c5 0 9 3.1 9 7s-4 7-9 7c-1.7-1.8-2.5-4.2-2.5-7s.8-5.2 2.5-7zM13.8 6.9c-1 1.4-1.5 3.1-1.5 5.1s.5 3.7 1.5 5.1c3.6-.3 6.4-2.5 6.4-5.1s-2.8-4.8-6.4-5.1zM2.2 6.2l6.3 1.3-.4 1.7-6.3-1.3zM1.9 11.1h6.3v1.8H1.9zM1.8 16.1l6.3-1.3.4 1.7-6.3 1.3z"
+              />
+            </svg>
+          </span>
+          <span className="kit-icon" data-demo-state="after">
+            <svg viewBox="0 0 24 24">
+              <path
+                fillRule="evenodd"
+                d="M13 5c5 0 9 3.1 9 7s-4 7-9 7c-1.7-1.8-2.5-4.2-2.5-7s.8-5.2 2.5-7zM2.2 6.2l6.3 1.3-.4 1.7-6.3-1.3zM1.9 11.1h6.3v1.8H1.9zM1.8 16.1l6.3-1.3.4 1.7-6.3 1.3z"
+              />
             </svg>
           </span>
         </div>
         <div className="kit-item-content">
-          <span className="kit-type-body-strong">Appearance</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Match the system
+          <span className="kit-type-body-strong">Headlights</span>
+          <span
+            className="kit-type-secondary kit-icon-car-value"
+            data-text-color="secondary"
+          >
+            <span data-demo-state="before">Off</span>
+            <span data-demo-state="after">On</span>
           </span>
         </div>
       </div>
-      <div className="kit-item">
-        <div className="kit-item-media" data-variant="icon">
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M14.4 6 14 4H5v17h2v-7h5.6l.4 2h7V6z" />
-            </svg>
-          </span>
-        </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Reading goal</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            30 books a year
-          </span>
-        </div>
-      </div>
-      <div className="kit-item">
-        <div className="kit-item-media" data-variant="icon">
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
-            </svg>
-          </span>
-        </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Reminders</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Every day at 9 PM
-          </span>
-        </div>
-      </div>
+      <span className="kit-touch" aria-hidden />
     </div>
   </div>
 </PhonePreview>
 
 ```tsx
 <ItemGroup>
-  <Item onPress={openTextSize}>
+  <Item onPress={toggleLock}>
     <ItemMedia variant="icon">
-      <Icon source={{ sfSymbol: 'textformat.size' }} />
+      <Icon source={{ sfSymbol: locked ? 'lock.fill' : 'lock.open.fill' }} />
     </ItemMedia>
     <ItemContent>
-      <ItemTitle>Text size</ItemTitle>
-      <ItemDescription>Large</ItemDescription>
+      <ItemTitle>Doors</ItemTitle>
+      <ItemDescription>{locked ? 'Locked' : 'Unlocked'}</ItemDescription>
     </ItemContent>
   </Item>
-  <Item onPress={openAppearance}>
+  <Item onPress={toggleLights}>
     <ItemMedia variant="icon">
-      <Icon source={{ sfSymbol: 'moon' }} />
+      <Icon
+        source={{
+          sfSymbol: lightsOn ? 'headlight.low.beam.fill' : 'headlight.low.beam',
+        }}
+      />
     </ItemMedia>
     <ItemContent>
-      <ItemTitle>Appearance</ItemTitle>
-      <ItemDescription>Match the system</ItemDescription>
-    </ItemContent>
-  </Item>
-  <Item onPress={openGoal}>
-    <ItemMedia variant="icon">
-      <Icon source={{ sfSymbol: 'flag' }} />
-    </ItemMedia>
-    <ItemContent>
-      <ItemTitle>Reading goal</ItemTitle>
-      <ItemDescription>30 books a year</ItemDescription>
-    </ItemContent>
-  </Item>
-  <Item onPress={openReminders}>
-    <ItemMedia variant="icon">
-      <Icon source={{ sfSymbol: 'bell' }} />
-    </ItemMedia>
-    <ItemContent>
-      <ItemTitle>Reminders</ItemTitle>
-      <ItemDescription>Every day at 9 PM</ItemDescription>
+      <ItemTitle>Headlights</ItemTitle>
+      <ItemDescription>{lightsOn ? 'On' : 'Off'}</ItemDescription>
     </ItemContent>
   </Item>
 </ItemGroup>
@@ -310,33 +358,12 @@ On iOS, `{ sfSymbol }` takes the name of an SF Symbol, as the SF Symbols app sho
 Give the icon the color of the text next to it: `theme.onMuted` next to `secondary` text, `theme.accent` next to `accent` text. At `size={20}`, the icon is as tall as a line of `secondary` text.
 
 <PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-icon-button">
-      <span className="kit-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
-        </svg>
-      </span>
-    </span>
-  </div>
-  <div className="kit-body" data-gap="xl">
-    <div className="kit-stack" data-gap="xs">
-      <span className="kit-type-large-title">Moby-Dick</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Herman Melville, 1851
-      </span>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-icon-aurora-picture">
+      <img className="kit-picture" src="/skies/aurora.svg" alt="" />
     </div>
-    <div className="kit-stack" data-gap="sm">
-      <div className="kit-row">
-        <span className="kit-icon" data-size="20" data-color="onMuted">
-          <svg viewBox="0 0 24 24">
-            <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z" />
-          </svg>
-        </span>
-        <span className="kit-type-secondary" data-text-color="secondary">
-          635 pages
-        </span>
-      </div>
+    <span className="kit-type-title">Northern lights tonight</span>
+    <div className="kit-touch-area kit-stack kit-icon-aurora" data-gap="sm">
       <div className="kit-row">
         <span className="kit-icon" data-size="20" data-color="onMuted">
           <svg viewBox="0 0 24 24">
@@ -344,26 +371,42 @@ Give the icon the color of the text next to it: `theme.onMuted` next to `seconda
           </svg>
         </span>
         <span className="kit-type-secondary" data-text-color="secondary">
-          11 hours to read
+          Best around 11 PM
         </span>
       </div>
       <div className="kit-row">
-        <span className="kit-icon" data-size="20" data-color="accent">
+        <span className="kit-icon" data-size="20" data-color="onMuted">
           <svg viewBox="0 0 24 24">
-            <path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
           </svg>
         </span>
-        <span className="kit-type-secondary" data-text-color="accent">
-          In your library
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Clear sky over Lofoten
         </span>
       </div>
-    </div>
-    <div className="kit-stack" data-gap="xs">
-      <span className="kit-type-heading">About</span>
-      <span>
-        Ishmael signs on to the whaler Pequod. Its captain, Ahab, hunts the
-        white whale that took his leg.
-      </span>
+      <div className="kit-icon-aurora-reminder" data-demo-press>
+        <div className="kit-row" data-demo-state="before">
+          <span className="kit-icon" data-size="20" data-color="onMuted">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z" />
+            </svg>
+          </span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Remind me
+          </span>
+        </div>
+        <div className="kit-row" data-demo-state="after">
+          <span className="kit-icon" data-size="20" data-color="accent">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+            </svg>
+          </span>
+          <span className="kit-type-secondary" data-text-color="accent">
+            Reminder set for 10:30 PM
+          </span>
+        </div>
+      </div>
+      <span className="kit-touch" aria-hidden />
     </div>
   </div>
 </PhonePreview>
@@ -373,17 +416,28 @@ Give the icon the color of the text next to it: `theme.onMuted` next to `seconda
   <View
     layout={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}
   >
-    <Icon source={icons.book} size={20} color={theme.onMuted} />
-    <Text variant="secondary">635 pages</Text>
+    <Icon source={icons.clock} size={20} color={theme.onMuted} />
+    <Text variant="secondary">Best around 11 PM</Text>
   </View>
   <View
     layout={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}
   >
-    <Icon source={icons.check} size={20} color={theme.accent} />
-    <Text variant="secondary" color="accent">
-      In your library
-    </Text>
+    <Icon source={icons.pin} size={20} color={theme.onMuted} />
+    <Text variant="secondary">Clear sky over Lofoten</Text>
   </View>
+  <Pressable
+    onPress={toggleReminder}
+    layout={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}
+  >
+    <Icon
+      source={reminder ? icons.bellFill : icons.bell}
+      size={20}
+      color={reminder ? theme.accent : theme.onMuted}
+    />
+    <Text variant="secondary" color={reminder ? 'accent' : 'secondary'}>
+      {reminder ? 'Reminder set for 10:30 PM' : 'Remind me'}
+    </Text>
+  </Pressable>
 </View>
 ```
 

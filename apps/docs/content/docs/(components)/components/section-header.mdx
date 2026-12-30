@@ -28,7 +28,10 @@ description: The header of a content section, with a title, an optional descript
               By number of editions
             </span>
           </div>
-          <div className="kit-section-header-actions" data-callout-part="5">
+          <div
+            className="kit-section-header-actions kit-touch-area"
+            data-callout-part="5"
+          >
             <span
               className="kit-button"
               data-variant="link"
@@ -36,6 +39,7 @@ description: The header of a content section, with a title, an optional descript
             >
               <span>See all</span>
             </span>
+            <span className="kit-touch" aria-hidden />
           </div>
         </div>
         <div className="kit-section-header">
@@ -130,118 +134,115 @@ A title alone:
 On a home screen, each section shows a few entries of a longer list. The header names the section, and its action opens the full list.
 
 <PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Discover</span>
-  </div>
-  <div className="kit-body" data-gap="lg">
-    <div className="kit-section-header">
-      <div className="kit-section-header-content">
-        <span className="kit-type-heading">Most published</span>
-        <span className="kit-type-caption" data-text-color="secondary">
-          By number of editions
-        </span>
+  <div className="kit-touch-area kit-section-header-shop">
+    <div className="kit-section-header-shop-screen" data-screen="home">
+      <div className="kit-app-bar">
+        <span className="kit-app-bar-title kit-type-title">Prints</span>
       </div>
-      <div className="kit-section-header-actions">
-        <span className="kit-button" data-variant="link" data-color="accent">
-          <span>See all</span>
-        </span>
-      </div>
-    </div>
-    <div className="kit-card-carousel">
-      <div className="kit-card">
-        <div className="kit-card-media" data-ratio="2:3">
-          <img
-            className="kit-card-image"
-            src="/covers/alice-in-wonderland.jpg"
-            alt=""
-          />
+      <div className="kit-body" data-gap="xl">
+        <div className="kit-stack" data-gap="lg">
+          <div className="kit-section-header">
+            <div className="kit-section-header-content">
+              <span className="kit-type-heading">New prints</span>
+              <span className="kit-type-caption" data-text-color="secondary">
+                Added this week
+              </span>
+            </div>
+            <div className="kit-section-header-actions">
+              <span
+                className="kit-button"
+                data-variant="link"
+                data-color="accent"
+              >
+                <span>See all</span>
+              </span>
+            </div>
+          </div>
+          <div className="kit-section-header-shop-row">
+            <div>
+              <img className="kit-picture" src="/prints/red-dunes.svg" alt="" />
+            </div>
+            <div>
+              <img className="kit-picture" src="/prints/quiet-sea.svg" alt="" />
+            </div>
+            <div>
+              <img
+                className="kit-picture"
+                src="/prints/cut-leaves.svg"
+                alt=""
+              />
+            </div>
+          </div>
         </div>
-        <div className="kit-card-content">
-          <span className="kit-type-body-strong" data-lines="1">
-            Alice in Wonderland
-          </span>
-          <span
-            className="kit-type-secondary"
-            data-text-color="secondary"
-            data-lines="1"
-          >
-            Lewis Carroll
-          </span>
-        </div>
-      </div>
-      <div className="kit-card">
-        <div className="kit-card-media" data-ratio="2:3">
-          <img
-            className="kit-card-image"
-            src="/covers/jungle-book.jpg"
-            alt=""
-          />
-        </div>
-        <div className="kit-card-content">
-          <span className="kit-type-body-strong" data-lines="1">
-            The Jungle Book
-          </span>
-          <span
-            className="kit-type-secondary"
-            data-text-color="secondary"
-            data-lines="1"
-          >
-            Rudyard Kipling
-          </span>
-        </div>
-      </div>
-      <div className="kit-card">
-        <div className="kit-card-media" data-ratio="2:3">
-          <img className="kit-card-image" src="/covers/dracula.jpg" alt="" />
-        </div>
-        <div className="kit-card-content">
-          <span className="kit-type-body-strong" data-lines="1">
-            Dracula
-          </span>
-          <span
-            className="kit-type-secondary"
-            data-text-color="secondary"
-            data-lines="1"
-          >
-            Bram Stoker
-          </span>
-        </div>
-      </div>
-      <div className="kit-card">
-        <div className="kit-card-media" data-ratio="2:3">
-          <img
-            className="kit-card-image"
-            src="/covers/treasure-island.jpg"
-            alt=""
-          />
-        </div>
-        <div className="kit-card-content">
-          <span className="kit-type-body-strong" data-lines="1">
-            Treasure Island
-          </span>
-          <span
-            className="kit-type-secondary"
-            data-text-color="secondary"
-            data-lines="1"
-          >
-            Robert Louis Stevenson
-          </span>
+        <div className="kit-section-header">
+          <div className="kit-section-header-content">
+            <span className="kit-type-heading">Back in print</span>
+            <span className="kit-type-caption" data-text-color="secondary">
+              Sold out last year
+            </span>
+          </div>
+          <div className="kit-section-header-actions">
+            <span
+              className="kit-button"
+              data-variant="link"
+              data-color="accent"
+            >
+              <span>See all</span>
+            </span>
+          </div>
         </div>
       </div>
     </div>
+    <div className="kit-section-header-shop-screen" data-screen="list">
+      <div className="kit-app-bar">
+        <span className="kit-icon-button">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+            </svg>
+          </span>
+        </span>
+        <span className="kit-app-bar-title kit-type-title">New prints</span>
+      </div>
+      <div className="kit-body">
+        <div className="kit-section-header-shop-grid">
+          <div>
+            <img className="kit-picture" src="/prints/red-dunes.svg" alt="" />
+          </div>
+          <div>
+            <img className="kit-picture" src="/prints/quiet-sea.svg" alt="" />
+          </div>
+          <div>
+            <img className="kit-picture" src="/prints/cut-leaves.svg" alt="" />
+          </div>
+          <div>
+            <img className="kit-picture" src="/prints/night-peaks.svg" alt="" />
+          </div>
+          <div>
+            <img className="kit-picture" src="/prints/three-pears.svg" alt="" />
+          </div>
+          <div>
+            <img
+              className="kit-picture"
+              src="/prints/quarter-turns.svg"
+              alt=""
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+    <span className="kit-touch" aria-hidden />
   </div>
 </PhonePreview>
 
 ```tsx
-function MostPublished({ books, onSeeAll }: MostPublishedProps) {
+function NewPrints({ prints, onSeeAll }: NewPrintsProps) {
   return (
     <View layout={{ gap: spacing.lg, paddingHorizontal: spacing.screen }}>
       <SectionHeader>
         <SectionHeaderContent>
-          <SectionHeaderTitle>Most published</SectionHeaderTitle>
-          <SectionHeaderDescription>
-            By number of editions
-          </SectionHeaderDescription>
+          <SectionHeaderTitle>New prints</SectionHeaderTitle>
+          <SectionHeaderDescription>Added this week</SectionHeaderDescription>
         </SectionHeaderContent>
         <SectionHeaderActions>
           <Button variant="link" color="accent" onPress={onSeeAll}>
@@ -249,7 +250,7 @@ function MostPublished({ books, onSeeAll }: MostPublishedProps) {
           </Button>
         </SectionHeaderActions>
       </SectionHeader>
-      <BookCarousel books={books} />
+      <PrintCarousel prints={prints} />
     </View>
   );
 }
@@ -269,54 +270,105 @@ On a detail screen, a header opens each block of content. Leave the description 
       </span>
     </span>
   </div>
-  <div className="kit-body" data-gap="xl">
-    <div className="kit-stack" data-gap="sm">
-      <div className="kit-section-header">
-        <div className="kit-section-header-content">
-          <span className="kit-type-heading">Summary</span>
+  <div className="kit-touch-area kit-section-header-coffee">
+    <div className="kit-section-header-coffee-scroll">
+      <div className="kit-body" data-gap="xl">
+        <div className="kit-row kit-section-header-coffee-top" data-gap="lg">
+          <div className="kit-section-header-coffee-picture">
+            <img className="kit-picture" src="/coffee/sidamo.svg" alt="" />
+          </div>
+          <div className="kit-stack kit-grow" data-gap="xs">
+            <span className="kit-type-title">Sidamo</span>
+            <span className="kit-type-secondary" data-text-color="secondary">
+              Ethiopia, light roast
+            </span>
+          </div>
+        </div>
+        <div className="kit-stack" data-gap="md">
+          <div className="kit-section-header">
+            <div className="kit-section-header-content">
+              <span className="kit-type-heading">Taste</span>
+            </div>
+          </div>
+          <div className="kit-stack kit-section-header-coffee-taste">
+            <div className="kit-row" data-gap="md">
+              <span className="kit-section-header-coffee-name">Fruity</span>
+              <span className="kit-section-header-coffee-bar">
+                <span style={{ width: '86%' }} />
+              </span>
+            </div>
+            <div className="kit-row" data-gap="md">
+              <span className="kit-section-header-coffee-name">Floral</span>
+              <span className="kit-section-header-coffee-bar">
+                <span style={{ width: '64%' }} />
+              </span>
+            </div>
+            <div className="kit-row" data-gap="md">
+              <span className="kit-section-header-coffee-name">Bitter</span>
+              <span className="kit-section-header-coffee-bar">
+                <span style={{ width: '22%' }} />
+              </span>
+            </div>
+          </div>
+        </div>
+        <div className="kit-stack" data-gap="md">
+          <div className="kit-section-header">
+            <div className="kit-section-header-content">
+              <span className="kit-type-heading">How to brew</span>
+              <span className="kit-type-caption" data-text-color="secondary">
+                For one cup, with a paper filter
+              </span>
+            </div>
+          </div>
+          <div className="kit-row kit-section-header-coffee-steps">
+            <div className="kit-surface kit-stack" data-gap="xxs">
+              <span className="kit-type-heading">18 g</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                Coffee
+              </span>
+            </div>
+            <div className="kit-surface kit-stack" data-gap="xxs">
+              <span className="kit-type-heading">300 ml</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                Water
+              </span>
+            </div>
+            <div className="kit-surface kit-stack" data-gap="xxs">
+              <span className="kit-type-heading">3 min</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                Time
+              </span>
+            </div>
+          </div>
         </div>
       </div>
-      <span className="kit-type-body">
-        A young heir travels to a desert planet, the only source of the most
-        valuable substance in the universe.
-      </span>
     </div>
-    <div className="kit-stack" data-gap="sm">
-      <div className="kit-section-header">
-        <div className="kit-section-header-content">
-          <span className="kit-type-heading">One edition</span>
-          <span className="kit-type-caption" data-text-color="secondary">
-            These details describe this edition, not the work as a whole.
-          </span>
-        </div>
-      </div>
-      <span className="kit-type-body">Chilton Books, 1965. 412 pages.</span>
-    </div>
+    <span className="kit-touch" aria-hidden />
   </div>
 </PhonePreview>
 
 ```tsx
-function BookSections({ book }: { book: Book }) {
+function CoffeeSections({ coffee }: { coffee: Coffee }) {
   return (
     <View layout={{ gap: spacing.xl, paddingHorizontal: spacing.screen }}>
-      <View layout={{ gap: spacing.sm }}>
+      <View layout={{ gap: spacing.md }}>
         <SectionHeader>
           <SectionHeaderContent>
-            <SectionHeaderTitle>Summary</SectionHeaderTitle>
+            <SectionHeaderTitle>Taste</SectionHeaderTitle>
           </SectionHeaderContent>
         </SectionHeader>
-        <Text>{book.summary}</Text>
+        <TasteBars taste={coffee.taste} />
       </View>
-      <View layout={{ gap: spacing.sm }}>
+      <View layout={{ gap: spacing.md }}>
         <SectionHeader>
           <SectionHeaderContent>
-            <SectionHeaderTitle>One edition</SectionHeaderTitle>
+            <SectionHeaderTitle>How to brew</SectionHeaderTitle>
             <SectionHeaderDescription>
-              These details describe this edition, not the work as a whole.
+              For one cup, with a paper filter
             </SectionHeaderDescription>
           </SectionHeaderContent>
         </SectionHeader>
-        <Text>{book.edition}</Text>
+        <BrewSteps steps={coffee.steps} />
       </View>
     </View>
   );
