@@ -7199,6 +7199,180 @@
   );
 }
 
+/*
+ * The "Label for another control" screen: the light of a living room. The pictures are the same
+ * room in three lights, stacked: `warm` at the bottom, and the two others fade over it.
+ */
+.kit-field-light-room {
+  position: relative;
+  height: 172px;
+  overflow: hidden;
+  border-radius: var(--kit-radius-md);
+}
+
+.kit-field-light-room > [data-demo-light] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+/*
+ * The loop lasts 6 seconds, 2 per light. A `kit-touch` presses `Daylight` (1 to 1.2), `Candle` (3
+ * to 3.2) and `Warm` (5 to 5.2), and the selection follows once the segment is back to its size,
+ * at 1.35, 3.35 and 5.35. Every segment runs the same keyframes: a delay starts them at its own
+ * time. With reduced motion, the room stays on `warm`.
+ */
+.kit-field-light {
+  --kit-field-light-loop: 6s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kit-field-light .kit-segment {
+    animation:
+      kit-field-light-selected var(--kit-field-light-loop) step-end infinite,
+      kit-field-light-press var(--kit-field-light-loop) infinite;
+  }
+  .kit-field-light .kit-segment[data-demo-light='daylight'] {
+    animation-delay:
+      -4.65s,
+      -5s;
+  }
+  .kit-field-light .kit-segment[data-demo-light='candle'] {
+    animation-delay:
+      -2.65s,
+      -3s;
+  }
+  .kit-field-light .kit-segment[data-demo-light='warm'] {
+    animation-delay:
+      -0.65s,
+      -1s;
+  }
+  .kit-field-light-room > [data-demo-light] {
+    animation: kit-field-light-fade var(--kit-field-light-loop) linear infinite;
+  }
+  .kit-field-light-room > [data-demo-light='daylight'] {
+    animation-delay: -4.65s;
+  }
+  .kit-field-light-room > [data-demo-light='candle'] {
+    animation-delay: -2.65s;
+  }
+  .kit-field-light > .kit-touch {
+    animation: kit-field-light-touch var(--kit-field-light-loop) infinite;
+  }
+}
+
+@keyframes kit-field-light-selected {
+  0% {
+    background-color: var(--kit-color-background);
+  }
+  33.33%,
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* A press takes `motion.press` (0.15, 2.5% of the loop). */
+@keyframes kit-field-light-press {
+  0% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  2.5%,
+  3.33% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  5.83%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-field-light-fade {
+  0% {
+    opacity: 0;
+  }
+  4%,
+  33.33% {
+    opacity: 1;
+  }
+  37.33%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/*
+ * The points are in the box under the app bar, after the label of each segment so that it stays
+ * readable: 44 after the middle, which is at 1/6, 1/2 and 5/6 of the track without its inset.
+ */
+@keyframes kit-field-light-touch {
+  0%,
+  5% {
+    top: 282px;
+    left: 358px;
+    opacity: 0;
+    scale: 1;
+  }
+  10%,
+  16.67% {
+    top: 282px;
+    left: 358px;
+    opacity: 1;
+    scale: 1;
+  }
+  18.33%,
+  20% {
+    scale: 0.85;
+  }
+  22.5%,
+  38% {
+    top: 282px;
+    left: 358px;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  48%,
+  50% {
+    top: 282px;
+    left: 123px;
+    scale: 1;
+  }
+  51.67%,
+  53.33% {
+    scale: 0.85;
+  }
+  55.83%,
+  72% {
+    top: 282px;
+    left: 123px;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  81%,
+  83.33% {
+    top: 282px;
+    left: 240px;
+    scale: 1;
+  }
+  85%,
+  86.67% {
+    scale: 0.85;
+  }
+  89.17%,
+  92% {
+    opacity: 1;
+    scale: 1;
+  }
+  96%,
+  100% {
+    top: 282px;
+    left: 240px;
+    opacity: 0;
+    scale: 1;
+  }
+}
+
 /* ---------- Switch ---------- */
 
 /*
