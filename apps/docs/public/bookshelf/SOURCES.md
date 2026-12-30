@@ -1,3 +1,3 @@
 # Bookshelf pictures
 
-The shelf and the plant on it, shown in the component previews of an app that keeps a library. They are drawn for these docs. The books are in `public/covers`.
+The pictures shown in a component preview of an app that lists novels. They are drawn for these docs. `wall.svg` is the wall and its shelf. The others are the backs of the books: the thickness is the number of pages, and the number next to the star is the rating.

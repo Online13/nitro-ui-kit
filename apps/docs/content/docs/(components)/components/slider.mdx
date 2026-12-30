@@ -214,50 +214,67 @@ Write the parts to restyle them, move them or leave one out. They take the props
 
 A `Field` gives each Slider a label, and its description shows the value during the drag. The setting is saved once, when the drag ends.
 
-<PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Display</span>
-  </div>
-  <div className="kit-body" data-gap="lg">
-    <div className="kit-field">
-      <span
-        className="kit-field-label kit-type-secondary"
-        data-text-color="primary"
-      >
-        Text size
-      </span>
-      <span className="kit-slider" style={{ '--kit-slider-value': 0.267 }}>
-        <span className="kit-slider-rail">
-          <span className="kit-slider-fill" />
-        </span>
-        <span className="kit-slider-thumb" />
-      </span>
-      <span
-        className="kit-field-description kit-type-caption"
-        data-text-color="secondary"
-      >
-        17 pt
-      </span>
+<PhonePreview view="bottom">
+  <div className="kit-slider-scene kit-slider-reader">
+    <div className="kit-slider-reader-page">
+      <img className="kit-picture" src="/chapters/river.svg" alt="" />
+      <div className="kit-slider-reader-text">
+        The Mole had been working very hard all the morning, spring-cleaning his
+        little home. First with brooms, then with dusters; then on ladders and
+        steps and chairs, with a brush and a pail of whitewash.
+      </div>
     </div>
-    <div className="kit-field">
-      <span
-        className="kit-field-label kit-type-secondary"
-        data-text-color="primary"
-      >
-        Brightness
-      </span>
-      <span className="kit-slider" style={{ '--kit-slider-value': 0.6 }}>
-        <span className="kit-slider-rail">
-          <span className="kit-slider-fill" />
+    <div className="kit-body" data-safe-area="bottom">
+      <div className="kit-field">
+        <span
+          className="kit-field-label kit-type-secondary"
+          data-text-color="primary"
+        >
+          Text size
         </span>
-        <span className="kit-slider-thumb" />
-      </span>
-      <span
-        className="kit-field-description kit-type-caption"
-        data-text-color="secondary"
-      >
-        60%
-      </span>
+        <div
+          className="kit-touch-area kit-slider-drag"
+          data-stepped
+          data-demo="size"
+        >
+          <span className="kit-slider">
+            <span className="kit-slider-rail">
+              <span className="kit-slider-fill" />
+            </span>
+            <span className="kit-slider-thumb" />
+          </span>
+          <span className="kit-touch" aria-hidden="true" />
+        </div>
+        <span
+          className="kit-field-description kit-type-caption"
+          data-text-color="secondary"
+        >
+          <span className="kit-slider-number" data-demo="size-text" /> pt
+        </span>
+      </div>
+      <div className="kit-field">
+        <span
+          className="kit-field-label kit-type-secondary"
+          data-text-color="primary"
+        >
+          Brightness
+        </span>
+        <div className="kit-touch-area kit-slider-drag" data-demo="light">
+          <span className="kit-slider">
+            <span className="kit-slider-rail">
+              <span className="kit-slider-fill" />
+            </span>
+            <span className="kit-slider-thumb" />
+          </span>
+          <span className="kit-touch" aria-hidden="true" />
+        </div>
+        <span
+          className="kit-field-description kit-type-caption"
+          data-text-color="secondary"
+        >
+          <span className="kit-slider-number" data-demo="light-text" />%
+        </span>
+      </div>
     </div>
   </div>
 </PhonePreview>
@@ -290,50 +307,110 @@ A `Field` gives each Slider a label, and its description shows the value during 
 
 A filter takes its limits in steps, so the values stay round: whole pages by fifty, whole stars.
 
-<PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Filters</span>
-  </div>
-  <div className="kit-body" data-gap="lg">
-    <div className="kit-field">
-      <span
-        className="kit-field-label kit-type-secondary"
-        data-text-color="primary"
-      >
-        Maximum length
-      </span>
-      <span className="kit-slider" style={{ '--kit-slider-value': 0.333 }}>
-        <span className="kit-slider-rail">
-          <span className="kit-slider-fill" />
-        </span>
-        <span className="kit-slider-thumb" />
-      </span>
-      <span
-        className="kit-field-description kit-type-caption"
-        data-text-color="secondary"
-      >
-        Up to 400 pages
-      </span>
+<PhonePreview view="bottom">
+  <div className="kit-slider-scene kit-slider-shelf">
+    <div className="kit-slider-shelf-wall">
+      <img className="kit-picture" src="/bookshelf/wall.svg" alt="" />
+      <div className="kit-slider-shelf-books">
+        <img
+          src="/bookshelf/frankenstein.svg"
+          alt=""
+          style={{ '--pages': 280, '--stars': 3 }}
+        />
+        <img
+          src="/bookshelf/middlemarch.svg"
+          alt=""
+          style={{ '--pages': 900, '--stars': 5 }}
+        />
+        <img
+          src="/bookshelf/alice.svg"
+          alt=""
+          style={{ '--pages': 200, '--stars': 4 }}
+        />
+        <img
+          src="/bookshelf/jane-eyre.svg"
+          alt=""
+          style={{ '--pages': 600, '--stars': 4 }}
+        />
+        <img
+          src="/bookshelf/treasure-island.svg"
+          alt=""
+          style={{ '--pages': 300, '--stars': 5 }}
+        />
+        <img
+          src="/bookshelf/moby-dick.svg"
+          alt=""
+          style={{ '--pages': 700, '--stars': 3 }}
+        />
+        <img
+          src="/bookshelf/secret-garden.svg"
+          alt=""
+          style={{ '--pages': 350, '--stars': 4 }}
+        />
+        <img
+          src="/bookshelf/dracula.svg"
+          alt=""
+          style={{ '--pages': 500, '--stars': 4 }}
+        />
+      </div>
     </div>
-    <div className="kit-field">
-      <span
-        className="kit-field-label kit-type-secondary"
-        data-text-color="primary"
-      >
-        Minimum rating
-      </span>
-      <span className="kit-slider" style={{ '--kit-slider-value': 0.75 }}>
-        <span className="kit-slider-rail">
-          <span className="kit-slider-fill" />
+    <div className="kit-body" data-safe-area="bottom">
+      <div className="kit-field">
+        <span
+          className="kit-field-label kit-type-secondary"
+          data-text-color="primary"
+        >
+          Maximum length
         </span>
-        <span className="kit-slider-thumb" />
-      </span>
-      <span
-        className="kit-field-description kit-type-caption"
-        data-text-color="secondary"
-      >
-        4 stars or more
-      </span>
+        <div
+          className="kit-touch-area kit-slider-drag"
+          data-stepped
+          data-demo="pages"
+        >
+          <span className="kit-slider">
+            <span className="kit-slider-rail">
+              <span className="kit-slider-fill" />
+            </span>
+            <span className="kit-slider-thumb" />
+          </span>
+          <span className="kit-touch" aria-hidden="true" />
+        </div>
+        <span
+          className="kit-field-description kit-type-caption"
+          data-text-color="secondary"
+        >
+          Up to <span className="kit-slider-number" data-demo="pages-text" />{' '}
+          pages
+        </span>
+      </div>
+      <div className="kit-field">
+        <span
+          className="kit-field-label kit-type-secondary"
+          data-text-color="primary"
+        >
+          Minimum rating
+        </span>
+        <div
+          className="kit-touch-area kit-slider-drag"
+          data-stepped
+          data-demo="rating"
+        >
+          <span className="kit-slider">
+            <span className="kit-slider-rail">
+              <span className="kit-slider-fill" />
+            </span>
+            <span className="kit-slider-thumb" />
+          </span>
+          <span className="kit-touch" aria-hidden="true" />
+        </div>
+        <span
+          className="kit-field-description kit-type-caption"
+          data-text-color="secondary"
+        >
+          <span className="kit-slider-number" data-demo="rating-text" /> stars
+          or more
+        </span>
+      </div>
     </div>
   </div>
 </PhonePreview>
@@ -367,36 +444,60 @@ A filter takes its limits in steps, so the values stay round: whole pages by fif
 
 A few speeds that are not at regular values: `options` puts them at equal distances, and the thumb stops only on them. The current one stands out with `renderItem`.
 
-<PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Audiobook</span>
-  </div>
-  <div className="kit-body" data-gap="lg">
-    <div className="kit-field">
-      <span
-        className="kit-field-label kit-type-secondary"
-        data-text-color="primary"
-      >
-        Playback speed
-      </span>
-      <div>
-        <span className="kit-slider" style={{ '--kit-slider-value': 0.5 }}>
-          <span className="kit-slider-rail">
-            <span className="kit-slider-fill" />
-          </span>
-          <span className="kit-slider-thumb" />
+<PhonePreview view="bottom">
+  <div className="kit-slider-scene kit-slider-tape">
+    <div className="kit-slider-tape-player">
+      <div className="kit-slider-tape-cassette">
+        <img className="kit-picture" src="/cassettes/time-machine.svg" alt="" />
+        <img
+          className="kit-slider-tape-reel"
+          src="/cassettes/reel.svg"
+          alt=""
+        />
+        <img
+          className="kit-slider-tape-reel"
+          src="/cassettes/reel.svg"
+          alt=""
+        />
+      </div>
+      <div className="kit-stack" data-gap="xxs" data-align="center">
+        <span className="kit-type-body-strong">Chapter 4</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          <span className="kit-slider-number" data-demo="speed-text" /> min left
         </span>
+      </div>
+    </div>
+    <div className="kit-body" data-safe-area="bottom">
+      <div className="kit-field">
         <span
-          className="kit-slider-steps kit-type-caption"
-          style={{ '--kit-slider-steps': 5 }}
-          data-text-color="secondary"
+          className="kit-field-label kit-type-secondary"
+          data-text-color="primary"
         >
-          <span>0.5x</span>
-          <span>1x</span>
-          <span data-text-color="accent">1.5x</span>
-          <span>2x</span>
-          <span>3x</span>
+          Playback speed
         </span>
+        <div
+          className="kit-touch-area kit-slider-drag"
+          data-stepped
+          data-demo="speed"
+        >
+          <span className="kit-slider">
+            <span className="kit-slider-rail">
+              <span className="kit-slider-fill" />
+            </span>
+            <span className="kit-slider-thumb" />
+          </span>
+          <span
+            className="kit-slider-steps kit-type-caption"
+            style={{ '--kit-slider-steps': 5 }}
+          >
+            <span style={{ '--step': 0 }}>0.5x</span>
+            <span style={{ '--step': 1 }}>1x</span>
+            <span style={{ '--step': 2 }}>1.5x</span>
+            <span style={{ '--step': 3 }}>2x</span>
+            <span style={{ '--step': 4 }}>3x</span>
+          </span>
+          <span className="kit-touch" aria-hidden="true" />
+        </div>
       </div>
     </div>
   </div>
