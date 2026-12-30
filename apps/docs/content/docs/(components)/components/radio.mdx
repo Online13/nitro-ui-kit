@@ -79,53 +79,71 @@ Without `onPress`, the Radio takes no press and only shows `selected`. In a pres
 
 A single choice between options that each need a description. Each row selects its option.
 
-<PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-icon-button">
-      <span className="kit-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
-        </svg>
-      </span>
-    </span>
-    <span className="kit-app-bar-title kit-type-heading">Plan</span>
-  </div>
-  <div className="kit-body" data-gap="lg">
-    <div className="kit-item-group">
-      <div className="kit-item" data-pressable>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Free</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Up to 3 shelves
-          </span>
-        </div>
-        <div className="kit-item-actions">
-          <span className="kit-radio">
-            <span className="kit-radio-circle">
-              <span className="kit-radio-dot" />
-            </span>
-          </span>
-        </div>
-      </div>
-      <div className="kit-item" data-pressable>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Pro</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Unlimited shelves
-          </span>
-        </div>
-        <div className="kit-item-actions">
-          <span className="kit-radio" data-selected>
-            <span className="kit-radio-circle">
-              <span className="kit-radio-dot" />
-            </span>
-          </span>
-        </div>
-      </div>
+<PhonePreview view="bottom">
+  <div className="kit-radio-library">
+    <div className="kit-radio-library-picture">
+      <img className="kit-picture" src="/shelves/room.svg" alt="" />
+      <img className="kit-picture" src="/shelves/bookcase.svg" alt="" />
+      <img
+        className="kit-picture"
+        src="/shelves/bookcase-top.svg"
+        alt=""
+        data-demo-shelves="top"
+      />
+      <img
+        className="kit-picture"
+        src="/shelves/bookcase-left.svg"
+        alt=""
+        data-demo-shelves="left"
+      />
+      <img
+        className="kit-picture"
+        src="/shelves/bookcase-right.svg"
+        alt=""
+        data-demo-shelves="right"
+      />
+      <img className="kit-picture" src="/shelves/front.svg" alt="" />
     </div>
-    <span className="kit-button">
-      <span>Continue</span>
-    </span>
+    <div className="kit-body" data-gap="lg" data-safe-area="bottom">
+      <div className="kit-touch-area">
+        <div className="kit-item-group">
+          <div className="kit-item" data-pressable data-demo-option="free">
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">Free</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                Up to 3 shelves
+              </span>
+            </div>
+            <div className="kit-item-actions">
+              <span className="kit-radio">
+                <span className="kit-radio-circle">
+                  <span className="kit-radio-dot" />
+                </span>
+              </span>
+            </div>
+          </div>
+          <div className="kit-item" data-pressable data-demo-option="pro">
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">Pro</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                Unlimited shelves
+              </span>
+            </div>
+            <div className="kit-item-actions">
+              <span className="kit-radio" data-selected>
+                <span className="kit-radio-circle">
+                  <span className="kit-radio-dot" />
+                </span>
+              </span>
+            </div>
+          </div>
+        </div>
+        <span className="kit-touch" aria-hidden="true" />
+      </div>
+      <span className="kit-button">
+        <span>Continue</span>
+      </span>
+    </div>
   </div>
 </PhonePreview>
 
@@ -168,124 +186,108 @@ function PlanPicker({ onContinue }: { onContinue: (plan: Plan) => void }) {
 
 An option the user cannot pick stays in the list, dimmed. Its row has no `onPress`, and its Radio is `disabled`.
 
-<PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-icon-button">
-      <span className="kit-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
-        </svg>
+<PhonePreview view="bottom">
+  <div className="kit-radio-crossing">
+    <div className="kit-radio-crossing-picture">
+      <img className="kit-picture" src="/crossings/bay.svg" alt="" />
+      <img
+        className="kit-radio-crossing-cabin"
+        src="/crossings/cable-car.svg"
+        alt=""
+      />
+      <img
+        className="kit-radio-crossing-ferry"
+        src="/crossings/ferry.svg"
+        alt=""
+      />
+      <img
+        className="kit-radio-crossing-taxi"
+        src="/crossings/water-taxi.svg"
+        alt=""
+      />
+      <span className="kit-type-title">Fern Island</span>
+      <span className="kit-radio-crossing-time kit-type-body-strong">
+        <span data-demo-time="ferry">Arrive at 10:25</span>
+        <span data-demo-time="taxi">Arrive at 10:08</span>
       </span>
-    </span>
-    <span className="kit-app-bar-title kit-type-heading">Download quality</span>
-  </div>
-  <div className="kit-body">
-    <span className="kit-type-secondary" data-text-color="secondary">
-      For the books you keep on this phone.
-    </span>
-    <div className="kit-item-group">
-      <div className="kit-item" data-pressable>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Standard</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Smaller files
-          </span>
+    </div>
+    <div className="kit-body" data-safe-area="bottom">
+      <div className="kit-touch-area">
+        <div className="kit-item-group">
+          <div className="kit-item" data-pressable data-demo-option="ferry">
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">Ferry</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                25 min, leaves at 10:00
+              </span>
+            </div>
+            <div className="kit-item-actions">
+              <span className="kit-radio" data-selected>
+                <span className="kit-radio-circle">
+                  <span className="kit-radio-dot" />
+                </span>
+              </span>
+            </div>
+          </div>
+          <div className="kit-item" data-pressable data-demo-option="taxi">
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">Water taxi</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                8 min, leaves at 10:00
+              </span>
+            </div>
+            <div className="kit-item-actions">
+              <span className="kit-radio">
+                <span className="kit-radio-circle">
+                  <span className="kit-radio-dot" />
+                </span>
+              </span>
+            </div>
+          </div>
+          <div className="kit-item">
+            <div className="kit-item-content" data-disabled>
+              <span className="kit-type-body-strong">Cable car</span>
+              <span className="kit-type-secondary" data-text-color="secondary">
+                Closed today, strong wind
+              </span>
+            </div>
+            <div className="kit-item-actions">
+              <span className="kit-radio" data-disabled>
+                <span className="kit-radio-circle">
+                  <span className="kit-radio-dot" />
+                </span>
+              </span>
+            </div>
+          </div>
         </div>
-        <div className="kit-item-actions">
-          <span className="kit-radio" data-selected>
-            <span className="kit-radio-circle">
-              <span className="kit-radio-dot" />
-            </span>
-          </span>
-        </div>
-      </div>
-      <div className="kit-item" data-pressable>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">High</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Sharper covers and pictures
-          </span>
-        </div>
-        <div className="kit-item-actions">
-          <span className="kit-radio">
-            <span className="kit-radio-circle">
-              <span className="kit-radio-dot" />
-            </span>
-          </span>
-        </div>
-      </div>
-      <div className="kit-item">
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Original</span>
-          <span className="kit-type-secondary" data-text-color="secondary">
-            Pro plan only
-          </span>
-        </div>
-        <div className="kit-item-actions">
-          <span className="kit-radio" data-disabled>
-            <span className="kit-radio-circle">
-              <span className="kit-radio-dot" />
-            </span>
-          </span>
-        </div>
+        <span className="kit-touch" aria-hidden="true" />
       </div>
     </div>
   </div>
 </PhonePreview>
 
 ```tsx
-type Quality = 'standard' | 'high' | 'original';
-
-const qualities: {
-  value: Quality;
-  label: string;
-  description: string;
-  pro: boolean;
-}[] = [
-  {
-    value: 'standard',
-    label: 'Standard',
-    description: 'Smaller files',
-    pro: false,
-  },
-  {
-    value: 'high',
-    label: 'High',
-    description: 'Sharper covers and pictures',
-    pro: false,
-  },
-  {
-    value: 'original',
-    label: 'Original',
-    description: 'Pro plan only',
-    pro: true,
-  },
+const crossings = [
+  { name: 'Ferry', detail: '25 min, leaves at 10:00', open: true },
+  { name: 'Water taxi', detail: '8 min, leaves at 10:00', open: true },
+  { name: 'Cable car', detail: 'Closed today, strong wind', open: false },
 ];
 
-function QualityPicker({ isPro }: { isPro: boolean }) {
-  const [quality, setQuality] = useState<Quality>('standard');
+function CrossingPicker() {
+  const [crossing, setCrossing] = useState('Ferry');
   return (
     <ItemGroup>
-      {qualities.map((option) => {
-        const available = isPro || !option.pro;
-        return (
-          <Item
-            key={option.value}
-            onPress={available ? () => setQuality(option.value) : undefined}
-          >
-            <ItemContent>
-              <ItemTitle>{option.label}</ItemTitle>
-              <ItemDescription>{option.description}</ItemDescription>
-            </ItemContent>
-            <ItemActions>
-              <Radio
-                selected={quality === option.value}
-                disabled={!available}
-              />
-            </ItemActions>
-          </Item>
-        );
-      })}
+      {crossings.map(({ name, detail, open }) => (
+        <Item key={name} onPress={open ? () => setCrossing(name) : undefined}>
+          <ItemContent style={{ opacity: open ? 1 : opacity.disabled }}>
+            <ItemTitle>{name}</ItemTitle>
+            <ItemDescription>{detail}</ItemDescription>
+          </ItemContent>
+          <ItemActions>
+            <Radio selected={crossing === name} disabled={!open} />
+          </ItemActions>
+        </Item>
+      ))}
     </ItemGroup>
   );
 }
