@@ -6052,6 +6052,624 @@
   }
 }
 
+/*
+ * The "Sort order" screen: a list of books under the group. A `kit-touch` presses `Latest`, then
+ * `Popular`: the rows change places, and each shows what the list is sorted by, its readers or its
+ * year. The indicator touches the end corner of a chip, beside its label, so the label stays
+ * readable. The chips and the indicator points are read with anchor positioning, as in the top
+ * preview.
+ *
+ * The loop lasts 5 seconds. In seconds: the indicator fades in (0.3 to 0.6), presses `Latest` (1 to
+ * 1.3), glides to `Popular` (2.6 to 3.2), presses (3.4 to 3.7) and fades out (4.1 to 4.4). The rows
+ * move for 0.4 at each release. A press takes `motion.press` (0.15, 3% of the loop).
+ */
+.kit-chip-group-sort {
+  --kit-chip-group-loop: 5s;
+  --kit-chip-group-clear: transparent;
+}
+.kit-chip-group-sort [data-demo-chip='popular'] {
+  anchor-name: --kit-chip-group-popular;
+  animation:
+    kit-chip-group-sort-press-2 var(--kit-chip-group-loop) infinite,
+    kit-chip-group-sort-off var(--kit-chip-group-loop) step-end infinite;
+}
+.kit-chip-group-sort [data-demo-chip='latest'] {
+  anchor-name: --kit-chip-group-latest;
+  animation:
+    kit-chip-group-sort-press-1 var(--kit-chip-group-loop) infinite,
+    kit-chip-group-sort-on var(--kit-chip-group-loop) step-end infinite;
+}
+
+/* The rows are 80 high: a cover of 48 by 64, and `paddingVertical: spacing.sm`. */
+.kit-chip-group-sort-list > .kit-item {
+  --row: 80px;
+  position: relative;
+  height: var(--row);
+  padding: var(--kit-spacing-sm) var(--kit-spacing-lg);
+  background: var(--kit-color-background);
+  animation: kit-chip-group-sort-move var(--kit-chip-group-loop) infinite;
+}
+.kit-chip-group-sort-list .kit-item-media {
+  width: 48px;
+  height: 64px;
+}
+/* From Alice, Treasure Island, The Secret Garden, Dracula to the last one, 1911, first. */
+.kit-chip-group-sort-list > [data-demo-row='1'] {
+  --to: calc(var(--row) * 3);
+}
+.kit-chip-group-sort-list > [data-demo-row='2'] {
+  --to: var(--row);
+}
+.kit-chip-group-sort-list > [data-demo-row='3'] {
+  --to: calc(var(--row) * -2);
+  z-index: 1;
+}
+.kit-chip-group-sort-list > [data-demo-row='4'] {
+  --to: calc(var(--row) * -2);
+  z-index: 1;
+}
+
+.kit-chip-group-sort-value {
+  display: grid;
+  justify-items: end;
+  font-variant-numeric: tabular-nums;
+}
+.kit-chip-group-sort-value > span {
+  grid-area: 1 / 1;
+}
+.kit-chip-group-sort-value > [data-demo-order='popular'] {
+  animation: kit-chip-group-sort-hide var(--kit-chip-group-loop) step-end
+    infinite;
+}
+.kit-chip-group-sort-value > [data-demo-order='latest'] {
+  visibility: hidden;
+  animation: kit-chip-group-sort-show var(--kit-chip-group-loop) step-end
+    infinite;
+}
+.kit-chip-group-sort > .kit-touch {
+  z-index: 2;
+  animation:
+    kit-chip-group-sort-touch var(--kit-chip-group-loop) infinite,
+    kit-chip-group-sort-touch-press var(--kit-chip-group-loop) infinite;
+}
+
+@keyframes kit-chip-group-sort-press-1 {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  23%,
+  26% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  29%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-chip-group-sort-press-2 {
+  0%,
+  68% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  71%,
+  74% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  77%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-chip-group-sort-touch-press {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  23%,
+  26% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  29%,
+  68% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  71%,
+  74% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  77%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-chip-group-sort-on {
+  0% {
+    border-color: var(--kit-color-border);
+    background-color: var(--kit-chip-group-clear);
+    color: var(--kit-color-text);
+  }
+  26% {
+    border-color: var(--kit-color-text);
+    background-color: var(--kit-color-text);
+    color: var(--kit-color-background);
+  }
+  74%,
+  100% {
+    border-color: var(--kit-color-border);
+    background-color: var(--kit-chip-group-clear);
+    color: var(--kit-color-text);
+  }
+}
+@keyframes kit-chip-group-sort-off {
+  0% {
+    border-color: var(--kit-color-text);
+    background-color: var(--kit-color-text);
+    color: var(--kit-color-background);
+  }
+  26% {
+    border-color: var(--kit-color-border);
+    background-color: var(--kit-chip-group-clear);
+    color: var(--kit-color-text);
+  }
+  74%,
+  100% {
+    border-color: var(--kit-color-text);
+    background-color: var(--kit-color-text);
+    color: var(--kit-color-background);
+  }
+}
+@keyframes kit-chip-group-sort-show {
+  0% {
+    visibility: hidden;
+  }
+  26% {
+    visibility: visible;
+  }
+  74%,
+  100% {
+    visibility: hidden;
+  }
+}
+@keyframes kit-chip-group-sort-hide {
+  0% {
+    visibility: visible;
+  }
+  26% {
+    visibility: hidden;
+  }
+  74%,
+  100% {
+    visibility: visible;
+  }
+}
+@keyframes kit-chip-group-sort-move {
+  0%,
+  26% {
+    translate: 0 0;
+    animation-timing-function: ease-in-out;
+  }
+  34%,
+  74% {
+    translate: 0 var(--to);
+    animation-timing-function: ease-in-out;
+  }
+  82%,
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes kit-chip-group-sort-touch {
+  0%,
+  6% {
+    left: calc(anchor(--kit-chip-group-latest right) - -9px);
+    top: calc(anchor(--kit-chip-group-latest bottom) - -20px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  12% {
+    left: calc(anchor(--kit-chip-group-latest right) - -9px);
+    top: calc(anchor(--kit-chip-group-latest bottom) - -20px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  18%,
+  52% {
+    left: calc(anchor(--kit-chip-group-latest right) - 1px);
+    top: calc(anchor(--kit-chip-group-latest bottom) - 3px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  64%,
+  82% {
+    left: calc(anchor(--kit-chip-group-popular right) - 1px);
+    top: calc(anchor(--kit-chip-group-popular bottom) - 3px);
+    opacity: 1;
+  }
+  88%,
+  100% {
+    left: calc(anchor(--kit-chip-group-popular right) - 1px);
+    top: calc(anchor(--kit-chip-group-popular bottom) - 3px);
+    opacity: 0;
+  }
+}
+
+/*
+ * The "Category" and "Optional filter" screens share one loop of three choices. What shows a choice
+ * has its number: `data-demo-chip` on a chip, `data-demo-result` on what the screen shows for it.
+ * The first one is chosen at the start, the second one from the first press, the third one from the
+ * second press, and the third press goes back to the first one. Without a chip, the second choice of
+ * the filter is none: `Adventure`, which is selected, is pressed and cleared (`deselectable`).
+ * The results of a choice come in with a short fade, as the photos of an app do.
+ *
+ * The loop lasts 6 seconds. In seconds: the indicator fades in (0.24 to 0.6) and presses three times
+ * (0.9 to 1.2, 2.7 to 3, 4.5 to 4.8), then fades out (5.1 to 5.4). The choice changes at each release,
+ * every 1.8 seconds (30% of the loop), so the third one runs the keyframes of the second one later.
+ */
+.kit-chip-group-choice {
+  --kit-chip-group-loop: 6s;
+  --kit-chip-group-clear: transparent;
+}
+.kit-chip-group-filter {
+  --kit-chip-group-clear: var(--kit-color-surface);
+}
+.kit-chip-group-choice [data-demo-chip='1'] {
+  anchor-name: --kit-chip-group-1;
+  animation:
+    kit-chip-group-choice-press var(--kit-chip-group-loop) infinite,
+    kit-chip-group-choice-off var(--kit-chip-group-loop) step-end infinite;
+  animation-delay: calc(var(--kit-chip-group-loop) * 0.6), 0s;
+}
+.kit-chip-group-filter [data-demo-chip='1'] {
+  animation-name: kit-chip-group-choice-press-twice, kit-chip-group-choice-off;
+  animation-delay: 0s;
+}
+.kit-chip-group-choice :is([data-demo-chip='2'], [data-demo-chip='3']) {
+  animation:
+    kit-chip-group-choice-press var(--kit-chip-group-loop) infinite,
+    kit-chip-group-choice-on var(--kit-chip-group-loop) step-end infinite;
+}
+.kit-chip-group-choice [data-demo-chip='2'] {
+  anchor-name: --kit-chip-group-2;
+}
+.kit-chip-group-choice [data-demo-chip='3'] {
+  anchor-name: --kit-chip-group-3;
+}
+.kit-chip-group-choice :is([data-demo-chip='3'], [data-demo-result='3']) {
+  animation-delay: calc(var(--kit-chip-group-loop) * 0.3);
+}
+
+.kit-chip-group-results {
+  display: grid;
+}
+.kit-chip-group-results > [data-demo-result] {
+  grid-area: 1 / 1;
+  opacity: 0;
+}
+.kit-chip-group-results > [data-demo-result='1'] {
+  opacity: 1;
+  animation: kit-chip-group-result-off var(--kit-chip-group-loop) infinite;
+}
+.kit-chip-group-results > :is([data-demo-result='2'], [data-demo-result='3']) {
+  animation-name: kit-chip-group-result-on;
+  animation-duration: var(--kit-chip-group-loop);
+  animation-iteration-count: infinite;
+}
+.kit-chip-group-results.kit-type-secondary {
+  justify-items: end;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Three posters fill the width of the content, with a gap of `spacing.md`. */
+.kit-chip-group-films {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--kit-spacing-md);
+}
+.kit-chip-group-poster {
+  display: block;
+  height: 160px;
+  overflow: hidden;
+  border-radius: var(--kit-radius-sm);
+}
+
+/* The library behind the filters, on `surface`: covers in a row that runs past the screen edge. */
+.kit-chip-group-filter {
+  background: var(--kit-color-surface);
+}
+.kit-chip-group-covers {
+  display: flex;
+  gap: var(--kit-spacing-md);
+  padding: var(--kit-spacing-md) var(--kit-spacing-screen);
+  overflow: hidden;
+}
+.kit-chip-group-covers > span {
+  flex: none;
+  width: 100px;
+  height: 132px;
+  overflow: hidden;
+  border-radius: var(--kit-radius-xs);
+}
+/* From the top, where the titles are. */
+:is(.kit-chip-group-covers, .kit-chip-group-sort-list) .kit-picture {
+  object-position: top;
+}
+.kit-chip-group-sheet {
+  padding-top: var(--kit-spacing-lg);
+  border-radius: var(--kit-radius-lg) var(--kit-radius-lg) 0 0;
+  background: var(--kit-color-background);
+  box-shadow: var(--kit-shadow);
+}
+
+.kit-chip-group-choice > .kit-touch {
+  animation:
+    kit-chip-group-choice-touch var(--kit-chip-group-loop) infinite,
+    kit-chip-group-choice-touch-press var(--kit-chip-group-loop) infinite;
+}
+.kit-chip-group-filter > .kit-touch {
+  animation-name:
+    kit-chip-group-filter-touch, kit-chip-group-choice-touch-press;
+}
+
+@keyframes kit-chip-group-choice-press {
+  0%,
+  15% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  17.5%,
+  20% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  22.5%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-chip-group-choice-press-twice {
+  0%,
+  15% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  17.5%,
+  20% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  22.5%,
+  75% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  77.5%,
+  80% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  82.5%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-chip-group-choice-touch-press {
+  0%,
+  15% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  17.5%,
+  20% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  22.5%,
+  45% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  47.5%,
+  50% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  52.5%,
+  75% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  77.5%,
+  80% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  82.5%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-chip-group-choice-on {
+  0% {
+    border-color: var(--kit-color-border);
+    background-color: var(--kit-chip-group-clear);
+    color: var(--kit-color-text);
+  }
+  20% {
+    border-color: var(--kit-color-text);
+    background-color: var(--kit-color-text);
+    color: var(--kit-color-background);
+  }
+  50%,
+  100% {
+    border-color: var(--kit-color-border);
+    background-color: var(--kit-chip-group-clear);
+    color: var(--kit-color-text);
+  }
+}
+@keyframes kit-chip-group-choice-off {
+  0% {
+    border-color: var(--kit-color-text);
+    background-color: var(--kit-color-text);
+    color: var(--kit-color-background);
+  }
+  20% {
+    border-color: var(--kit-color-border);
+    background-color: var(--kit-chip-group-clear);
+    color: var(--kit-color-text);
+  }
+  80%,
+  100% {
+    border-color: var(--kit-color-text);
+    background-color: var(--kit-color-text);
+    color: var(--kit-color-background);
+  }
+}
+@keyframes kit-chip-group-result-on {
+  0%,
+  20% {
+    opacity: 0;
+    translate: 0 8px;
+    animation-timing-function: ease-out;
+  }
+  25%,
+  50% {
+    opacity: 1;
+    translate: 0 0;
+    animation-timing-function: step-start;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@keyframes kit-chip-group-result-off {
+  0%,
+  20% {
+    opacity: 1;
+    translate: 0 0;
+    animation-timing-function: step-start;
+  }
+  20.01%,
+  80% {
+    opacity: 0;
+    translate: 0 8px;
+    animation-timing-function: ease-out;
+  }
+  85%,
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes kit-chip-group-choice-touch {
+  0%,
+  4% {
+    left: calc(anchor(--kit-chip-group-2 right) - -9px);
+    top: calc(anchor(--kit-chip-group-2 bottom) - -20px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    left: calc(anchor(--kit-chip-group-2 right) - -9px);
+    top: calc(anchor(--kit-chip-group-2 bottom) - -20px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  14%,
+  32% {
+    left: calc(anchor(--kit-chip-group-2 right) - 1px);
+    top: calc(anchor(--kit-chip-group-2 bottom) - 3px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  42%,
+  62% {
+    left: calc(anchor(--kit-chip-group-3 right) - 1px);
+    top: calc(anchor(--kit-chip-group-3 bottom) - 3px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  72%,
+  85% {
+    left: calc(anchor(--kit-chip-group-1 right) - 1px);
+    top: calc(anchor(--kit-chip-group-1 bottom) - 3px);
+    opacity: 1;
+  }
+  90%,
+  100% {
+    left: calc(anchor(--kit-chip-group-1 right) - 1px);
+    top: calc(anchor(--kit-chip-group-1 bottom) - 3px);
+    opacity: 0;
+  }
+}
+@keyframes kit-chip-group-filter-touch {
+  0%,
+  4% {
+    left: calc(anchor(--kit-chip-group-1 right) - -9px);
+    top: calc(anchor(--kit-chip-group-1 bottom) - -20px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    left: calc(anchor(--kit-chip-group-1 right) - -9px);
+    top: calc(anchor(--kit-chip-group-1 bottom) - -20px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  14%,
+  32% {
+    left: calc(anchor(--kit-chip-group-1 right) - 1px);
+    top: calc(anchor(--kit-chip-group-1 bottom) - 3px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  42%,
+  62% {
+    left: calc(anchor(--kit-chip-group-3 right) - 1px);
+    top: calc(anchor(--kit-chip-group-3 bottom) - 3px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  72%,
+  85% {
+    left: calc(anchor(--kit-chip-group-1 right) - 1px);
+    top: calc(anchor(--kit-chip-group-1 bottom) - 3px);
+    opacity: 1;
+  }
+  90%,
+  100% {
+    left: calc(anchor(--kit-chip-group-1 right) - 1px);
+    top: calc(anchor(--kit-chip-group-1 bottom) - 3px);
+    opacity: 0;
+  }
+}
+
+@supports not (anchor-name: --kit-chip-group-1) {
+  :is(.kit-chip-group-sort, .kit-chip-group-choice) > .kit-touch {
+    display: none;
+  }
+}
+
+/* Reduced motion: the first choice, with what it shows. */
+@media (prefers-reduced-motion: reduce) {
+  .kit-chip-group-sort
+    :is([data-demo-chip], [data-demo-row], [data-demo-order]),
+  .kit-chip-group-choice [data-demo-chip],
+  .kit-chip-group-choice [data-demo-result] {
+    animation: none;
+  }
+}
+
 /* ---------- Input ---------- */
 
 /*
@@ -9195,6 +9813,895 @@
   );
 }
 
+/*
+ * Touch, typing and error of the top preview, on one loop of 6 seconds. In seconds: a `kit-touch`
+ * fades in on the field (0.3 to 0.6), presses it (0.8 to 1) and fades out in place (1.2 to 1.5):
+ * it stays inside the `Input`, where no callout passes. The caret shows from 1. "mail.com" is
+ * typed from 1.6, and the address is full at 2.44: the error leaves with its callout, and `Field`
+ * takes one line less. A bottom margin keeps the figure at its place. "mail.com" is deleted from
+ * 4.8 to 5.2, and the error is back at the first letter. With reduced motion, every part shows.
+ */
+.kit-field-callouts {
+  --kit-field-callouts-loop: 6s;
+  --kit-field-callouts-foot: 0px;
+  --kit-field-callouts-error: calc(
+    var(--kit-type-caption-line) + var(--kit-spacing-xs)
+  );
+}
+
+/* The margin under the component when the legends are listed under it. */
+@container kit-callouts (width < 44rem) {
+  .kit-field-callouts {
+    --kit-field-callouts-foot: var(--kit-spacing-sm);
+  }
+}
+
+.kit-field-callouts .kit-typing {
+  --kit-typed: 4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kit-field-callouts .kit-typing {
+    animation: kit-field-callouts-typed var(--kit-field-callouts-loop) step-end
+      infinite;
+  }
+  .kit-field-callouts .kit-input-field {
+    animation: kit-field-callouts-border var(--kit-field-callouts-loop) step-end
+      infinite;
+  }
+  .kit-field-callouts .kit-field-error {
+    animation: kit-field-callouts-error var(--kit-field-callouts-loop) step-end
+      infinite;
+  }
+  .kit-field-callouts .kit-field-demo {
+    animation: kit-field-callouts-room var(--kit-field-callouts-loop) step-end
+      infinite;
+  }
+  .kit-field-callouts > [data-callout='5'] {
+    animation: kit-field-callouts-callout var(--kit-field-callouts-loop)
+      step-end infinite;
+  }
+  .kit-field-callouts > .kit-touch {
+    top: calc(
+      var(--kit-field-callouts-label) + var(--kit-spacing-xs) +
+        var(--kit-field-callouts-input) / 2
+    );
+    left: 66%;
+    animation: kit-field-callouts-touch var(--kit-field-callouts-loop) infinite;
+  }
+}
+
+@keyframes kit-field-callouts-typed {
+  0% {
+    --kit-typed: 4;
+    --kit-focused: 0;
+  }
+  16.67% {
+    --kit-typed: 4;
+    --kit-focused: 1;
+  }
+  26.67% {
+    --kit-typed: 5;
+  }
+  28.67% {
+    --kit-typed: 6;
+  }
+  30.67% {
+    --kit-typed: 7;
+  }
+  32.67% {
+    --kit-typed: 8;
+  }
+  34.67% {
+    --kit-typed: 9;
+  }
+  36.67% {
+    --kit-typed: 10;
+  }
+  38.67% {
+    --kit-typed: 11;
+  }
+  40.67% {
+    --kit-typed: 12;
+  }
+  80% {
+    --kit-typed: 11;
+  }
+  81% {
+    --kit-typed: 10;
+  }
+  82% {
+    --kit-typed: 9;
+  }
+  83% {
+    --kit-typed: 8;
+  }
+  84% {
+    --kit-typed: 7;
+  }
+  85% {
+    --kit-typed: 6;
+  }
+  86% {
+    --kit-typed: 5;
+  }
+  87% {
+    --kit-typed: 4;
+    --kit-focused: 1;
+  }
+  97%,
+  100% {
+    --kit-typed: 4;
+    --kit-focused: 0;
+  }
+}
+
+@keyframes kit-field-callouts-border {
+  0% {
+    border-color: var(--kit-color-destructive);
+  }
+  40.67% {
+    border-color: var(--kit-color-muted);
+  }
+  80%,
+  100% {
+    border-color: var(--kit-color-destructive);
+  }
+}
+
+@keyframes kit-field-callouts-error {
+  0% {
+    margin-top: 0;
+    visibility: visible;
+  }
+  40.67% {
+    margin-top: calc(-1 * var(--kit-field-callouts-error));
+    visibility: hidden;
+  }
+  80%,
+  100% {
+    margin-top: 0;
+    visibility: visible;
+  }
+}
+
+@keyframes kit-field-callouts-room {
+  40.67% {
+    margin-bottom: calc(
+      var(--kit-field-callouts-foot) + var(--kit-field-callouts-error)
+    );
+  }
+  80% {
+    margin-bottom: var(--kit-field-callouts-foot);
+  }
+}
+
+@keyframes kit-field-callouts-callout {
+  0% {
+    visibility: visible;
+  }
+  40.67% {
+    visibility: hidden;
+  }
+  80%,
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-field-callouts-touch {
+  0%,
+  5% {
+    opacity: 0;
+    scale: 1;
+  }
+  10%,
+  13.33% {
+    opacity: 1;
+    scale: 1;
+  }
+  15%,
+  16.67% {
+    opacity: 1;
+    scale: 0.85;
+  }
+  19%,
+  20% {
+    opacity: 1;
+    scale: 1;
+  }
+  25%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
+ * The text of a field that is typed in a use case. Several typed texts share one place at the start
+ * of the field, and one of them shows at a time.
+ */
+.kit-field-value {
+  display: grid;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  min-height: var(--kit-type-body-line);
+  white-space: nowrap;
+}
+
+.kit-field-value > * {
+  grid-area: 1 / 1;
+}
+
+/*
+ * The "Form with labels and help text" screen: a jersey to print. What is typed in the two fields
+ * shows on the back of the jersey. This is the picture, as wide as the screen and 116 high.
+ */
+.kit-field-jersey-back {
+  position: relative;
+  height: 116px;
+  overflow: hidden;
+}
+
+/* The site rounds the images of a page: this one runs to the edges of the screen. */
+.kit-field-jersey-back > img {
+  border-radius: 0;
+}
+
+/* The print is ink on the cloth, the same in both schemes. */
+.kit-field-jersey-name,
+.kit-field-jersey-number {
+  position: absolute;
+  right: 0;
+  left: 0;
+  color: #f7ecd2;
+  text-align: center;
+}
+
+.kit-field-jersey-name {
+  top: 32px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 22px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kit-field-jersey-number {
+  top: 52px;
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 60px;
+}
+
+/*
+ * The loop lasts 6 seconds. In seconds: a `kit-touch` fades in on the first field (0.2 to 0.4),
+ * presses it (0.6 to 0.8), and "Marlow" is typed (1.1 to 1.7). It presses the second field (2.4 to
+ * 2.6), fades out, and "7" is typed (3.1). Both stay until 5.7. With reduced motion, the fields
+ * are filled.
+ */
+.kit-field-jersey {
+  --kit-field-jersey-loop: 6s;
+}
+
+.kit-field-jersey [data-demo-typed='name'] {
+  --kit-typed: 6;
+}
+.kit-field-jersey [data-demo-typed='number'] {
+  --kit-typed: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kit-field-jersey [data-demo-typed='name'] {
+    animation: kit-field-jersey-name var(--kit-field-jersey-loop) step-end
+      infinite;
+  }
+  .kit-field-jersey [data-demo-typed='number'] {
+    animation: kit-field-jersey-number var(--kit-field-jersey-loop) step-end
+      infinite;
+  }
+  .kit-field-jersey [data-demo-focus='name'] {
+    animation-name: kit-field-jersey-name, kit-field-jersey-focus-name;
+  }
+  .kit-field-jersey [data-demo-focus='number'] {
+    animation-name: kit-field-jersey-number, kit-field-jersey-focus-number;
+  }
+  .kit-field-jersey > .kit-touch {
+    animation: kit-field-jersey-touch var(--kit-field-jersey-loop) infinite;
+  }
+}
+
+@keyframes kit-field-jersey-name {
+  0% {
+    --kit-typed: 0;
+  }
+  18.33% {
+    --kit-typed: 1;
+  }
+  20.33% {
+    --kit-typed: 2;
+  }
+  22.33% {
+    --kit-typed: 3;
+  }
+  24.33% {
+    --kit-typed: 4;
+  }
+  26.33% {
+    --kit-typed: 5;
+  }
+  28.33% {
+    --kit-typed: 6;
+  }
+  95%,
+  100% {
+    --kit-typed: 0;
+  }
+}
+
+@keyframes kit-field-jersey-number {
+  0% {
+    --kit-typed: 0;
+  }
+  51.67% {
+    --kit-typed: 1;
+  }
+  95%,
+  100% {
+    --kit-typed: 0;
+  }
+}
+
+@keyframes kit-field-jersey-focus-name {
+  0% {
+    --kit-focused: 0;
+  }
+  13.33% {
+    --kit-focused: 1;
+  }
+  43.33%,
+  100% {
+    --kit-focused: 0;
+  }
+}
+
+@keyframes kit-field-jersey-focus-number {
+  0% {
+    --kit-focused: 0;
+  }
+  43.33% {
+    --kit-focused: 1;
+  }
+  95%,
+  100% {
+    --kit-focused: 0;
+  }
+}
+
+/* The points are in the box under the app bar: the middle of each field, right of its text. */
+@keyframes kit-field-jersey-touch {
+  0%,
+  3.33% {
+    top: 176px;
+    left: 280px;
+    opacity: 0;
+    scale: 1;
+  }
+  6.67%,
+  10% {
+    opacity: 1;
+    scale: 1;
+  }
+  11.67%,
+  13.33% {
+    scale: 0.85;
+  }
+  15.83%,
+  31.67% {
+    top: 176px;
+    left: 280px;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  39%,
+  40% {
+    top: 284px;
+    left: 270px;
+    scale: 1;
+  }
+  41.67%,
+  43.33% {
+    scale: 0.85;
+  }
+  45.83%,
+  47% {
+    opacity: 1;
+    scale: 1;
+  }
+  50.33%,
+  100% {
+    top: 284px;
+    left: 270px;
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
+ * The "Error in place of the description" screen: the booking of a balloon flight. The card:
+ * `layout={{ flexDirection: 'row', alignItems: 'center', gap: spacing.lg, padding: spacing.md }}`,
+ * with a picture of 104 by 104.
+ */
+.kit-field-flight-card {
+  display: flex;
+  gap: var(--kit-spacing-lg);
+  align-items: center;
+  padding: var(--kit-spacing-md);
+}
+
+.kit-field-flight-picture {
+  flex: none;
+  width: 104px;
+  height: 104px;
+  overflow: hidden;
+  border-radius: var(--kit-radius-sm);
+}
+
+/* The description and the error share one place, and one shows at a time. */
+.kit-field-flight-message {
+  display: grid;
+}
+.kit-field-flight-message > * {
+  grid-area: 1 / 1;
+}
+
+/*
+ * The loop lasts 6 seconds. In seconds: a `kit-touch` fades in on the field (0.2 to 0.4), presses
+ * it (0.5 to 0.7) and fades out. "1" is typed (1.1), then "2" (1.3): 12 is too many, and the error
+ * takes the place of the description. "12" is deleted (3 and 3.15), "6" is typed (3.6), and the
+ * description is back. The button is enabled while the number is valid, and the `kit-touch`
+ * presses it (4.6 to 4.8). The field is empty again at 5.6. With reduced motion, the error shows.
+ */
+.kit-field-flight {
+  --kit-field-flight-loop: 6s;
+}
+
+.kit-field-flight [data-demo-typed='wrong'] {
+  --kit-typed: 2;
+}
+.kit-field-flight [data-demo-typed='right'] {
+  --kit-typed: 0;
+}
+.kit-field-flight [data-demo-placeholder],
+.kit-field-flight [data-demo-message='description'] {
+  visibility: hidden;
+}
+.kit-field-flight .kit-input-field {
+  border-color: var(--kit-color-destructive);
+}
+.kit-field-flight .kit-button {
+  opacity: var(--kit-opacity-disabled);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kit-field-flight [data-demo-typed='wrong'] {
+    animation: kit-field-flight-wrong var(--kit-field-flight-loop) step-end
+      infinite;
+  }
+  .kit-field-flight [data-demo-typed='right'] {
+    animation: kit-field-flight-right var(--kit-field-flight-loop) step-end
+      infinite;
+  }
+  .kit-field-flight [data-demo-placeholder] {
+    animation: kit-field-flight-hint var(--kit-field-flight-loop) step-end
+      infinite;
+  }
+  .kit-field-flight [data-demo-message='description'] {
+    animation: kit-field-flight-description var(--kit-field-flight-loop)
+      step-end infinite;
+  }
+  .kit-field-flight [data-demo-message='error'] {
+    animation: kit-field-flight-error var(--kit-field-flight-loop) step-end
+      infinite;
+  }
+  .kit-field-flight .kit-input-field {
+    animation: kit-field-flight-border var(--kit-field-flight-loop) step-end
+      infinite;
+  }
+  .kit-field-flight .kit-button {
+    animation:
+      kit-field-flight-valid var(--kit-field-flight-loop) step-end infinite,
+      kit-field-flight-press var(--kit-field-flight-loop) infinite;
+  }
+  .kit-field-flight > .kit-touch {
+    animation: kit-field-flight-touch var(--kit-field-flight-loop) infinite;
+  }
+}
+
+@keyframes kit-field-flight-wrong {
+  0% {
+    --kit-typed: 0;
+    --kit-focused: 0;
+  }
+  11.67% {
+    --kit-typed: 0;
+    --kit-focused: 1;
+  }
+  18.33% {
+    --kit-typed: 1;
+  }
+  21.67% {
+    --kit-typed: 2;
+  }
+  50% {
+    --kit-typed: 1;
+  }
+  52.5% {
+    --kit-typed: 0;
+    --kit-focused: 1;
+  }
+  60%,
+  100% {
+    --kit-typed: 0;
+    --kit-focused: 0;
+  }
+}
+
+@keyframes kit-field-flight-right {
+  0% {
+    --kit-typed: 0;
+    --kit-focused: 0;
+  }
+  60% {
+    --kit-typed: 1;
+    --kit-focused: 1;
+  }
+  93.33%,
+  100% {
+    --kit-typed: 0;
+    --kit-focused: 0;
+  }
+}
+
+@keyframes kit-field-flight-hint {
+  0% {
+    visibility: visible;
+  }
+  18.33% {
+    visibility: hidden;
+  }
+  52.5% {
+    visibility: visible;
+  }
+  60% {
+    visibility: hidden;
+  }
+  93.33%,
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-field-flight-description {
+  0% {
+    visibility: visible;
+  }
+  21.67% {
+    visibility: hidden;
+  }
+  50%,
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-field-flight-error {
+  0% {
+    visibility: hidden;
+  }
+  21.67% {
+    visibility: visible;
+  }
+  50%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-field-flight-border {
+  0% {
+    border-color: var(--kit-color-muted);
+  }
+  21.67% {
+    border-color: var(--kit-color-destructive);
+  }
+  50%,
+  100% {
+    border-color: var(--kit-color-muted);
+  }
+}
+
+@keyframes kit-field-flight-valid {
+  0% {
+    opacity: var(--kit-opacity-disabled);
+  }
+  18.33% {
+    opacity: 1;
+  }
+  21.67% {
+    opacity: var(--kit-opacity-disabled);
+  }
+  50% {
+    opacity: 1;
+  }
+  52.5% {
+    opacity: var(--kit-opacity-disabled);
+  }
+  60% {
+    opacity: 1;
+  }
+  93.33%,
+  100% {
+    opacity: var(--kit-opacity-disabled);
+  }
+}
+
+/* A press takes `motion.press` (0.15, 2.5% of the loop). */
+@keyframes kit-field-flight-press {
+  0%,
+  76.67% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  79.17%,
+  80% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  82.5%,
+  100% {
+    scale: 1;
+  }
+}
+
+/* The points are in the box under the app bar: the field, then the button beside its label. */
+@keyframes kit-field-flight-touch {
+  0%,
+  3.33% {
+    top: 204px;
+    left: 280px;
+    opacity: 0;
+    scale: 1;
+  }
+  6.67%,
+  8.33% {
+    opacity: 1;
+    scale: 1;
+  }
+  10%,
+  11.67% {
+    scale: 0.85;
+  }
+  14%,
+  15% {
+    top: 204px;
+    left: 280px;
+    opacity: 1;
+    scale: 1;
+  }
+  18.33% {
+    top: 204px;
+    left: 280px;
+    opacity: 0;
+  }
+  18.34%,
+  68% {
+    top: 288px;
+    left: 280px;
+    opacity: 0;
+  }
+  71.33% {
+    opacity: 1;
+  }
+  75%,
+  76.67% {
+    top: 288px;
+    left: 280px;
+    scale: 1;
+  }
+  79.17%,
+  80% {
+    scale: 0.85;
+  }
+  82.5%,
+  85% {
+    opacity: 1;
+    scale: 1;
+  }
+  88.33%,
+  100% {
+    top: 288px;
+    left: 280px;
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
+ * The "Label for another control" screen: the light of a living room. The pictures are the same
+ * room in three lights, stacked: `warm` at the bottom, and the two others fade over it.
+ */
+.kit-field-light-room {
+  position: relative;
+  height: 172px;
+  overflow: hidden;
+  border-radius: var(--kit-radius-md);
+}
+
+.kit-field-light-room > [data-demo-light] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+/*
+ * The loop lasts 6 seconds, 2 per light. A `kit-touch` presses `Daylight` (1 to 1.2), `Candle` (3
+ * to 3.2) and `Warm` (5 to 5.2), and the selection follows once the segment is back to its size,
+ * at 1.35, 3.35 and 5.35. Every segment runs the same keyframes: a delay starts them at its own
+ * time. With reduced motion, the room stays on `warm`.
+ */
+.kit-field-light {
+  --kit-field-light-loop: 6s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kit-field-light .kit-segment {
+    animation:
+      kit-field-light-selected var(--kit-field-light-loop) step-end infinite,
+      kit-field-light-press var(--kit-field-light-loop) infinite;
+  }
+  .kit-field-light .kit-segment[data-demo-light='daylight'] {
+    animation-delay:
+      -4.65s,
+      -5s;
+  }
+  .kit-field-light .kit-segment[data-demo-light='candle'] {
+    animation-delay:
+      -2.65s,
+      -3s;
+  }
+  .kit-field-light .kit-segment[data-demo-light='warm'] {
+    animation-delay:
+      -0.65s,
+      -1s;
+  }
+  .kit-field-light-room > [data-demo-light] {
+    animation: kit-field-light-fade var(--kit-field-light-loop) linear infinite;
+  }
+  .kit-field-light-room > [data-demo-light='daylight'] {
+    animation-delay: -4.65s;
+  }
+  .kit-field-light-room > [data-demo-light='candle'] {
+    animation-delay: -2.65s;
+  }
+  .kit-field-light > .kit-touch {
+    animation: kit-field-light-touch var(--kit-field-light-loop) infinite;
+  }
+}
+
+@keyframes kit-field-light-selected {
+  0% {
+    background-color: var(--kit-color-background);
+  }
+  33.33%,
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* A press takes `motion.press` (0.15, 2.5% of the loop). */
+@keyframes kit-field-light-press {
+  0% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  2.5%,
+  3.33% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  5.83%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-field-light-fade {
+  0% {
+    opacity: 0;
+  }
+  4%,
+  33.33% {
+    opacity: 1;
+  }
+  37.33%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/*
+ * The points are in the box under the app bar, after the label of each segment so that it stays
+ * readable: 44 after the middle, which is at 1/6, 1/2 and 5/6 of the track without its inset.
+ */
+@keyframes kit-field-light-touch {
+  0%,
+  5% {
+    top: 282px;
+    left: 358px;
+    opacity: 0;
+    scale: 1;
+  }
+  10%,
+  16.67% {
+    top: 282px;
+    left: 358px;
+    opacity: 1;
+    scale: 1;
+  }
+  18.33%,
+  20% {
+    scale: 0.85;
+  }
+  22.5%,
+  38% {
+    top: 282px;
+    left: 358px;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  48%,
+  50% {
+    top: 282px;
+    left: 123px;
+    scale: 1;
+  }
+  51.67%,
+  53.33% {
+    scale: 0.85;
+  }
+  55.83%,
+  72% {
+    top: 282px;
+    left: 123px;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  81%,
+  83.33% {
+    top: 282px;
+    left: 240px;
+    scale: 1;
+  }
+  85%,
+  86.67% {
+    scale: 0.85;
+  }
+  89.17%,
+  92% {
+    opacity: 1;
+    scale: 1;
+  }
+  96%,
+  100% {
+    top: 282px;
+    left: 240px;
+    opacity: 0;
+    scale: 1;
+  }
+}
+
 /* ---------- Switch ---------- */
 
 /*
@@ -9372,6 +10879,680 @@
 @media (prefers-reduced-motion: reduce) {
   .kit-switch-demo .kit-switch-track,
   .kit-switch-demo .kit-switch-thumb {
+    animation: none;
+  }
+}
+
+/*
+ * The use cases of the Switch page. In each one, a `kit-touch` presses the rows, away from the
+ * Switch, which stays in full view: the row takes the press. A pressed row is `muted`, as `Item`,
+ * and its Switch changes `motion.press` (0.15) after the release, in the same time, as in the top
+ * preview. With reduced motion, each preview shows the first frame of its loop.
+ *
+ * "Settings list": the lights of a living room, with pictures of `public/lights`. The picture of
+ * the room has every light off, and each light is a picture over it. The string lights stay on.
+ * The loop lasts 7.2 seconds. In seconds: the indicator presses "Floor lamp" (0.9 to 1.14), on
+ * from 1.29, then "Fireplace" (1.95 to 2.19), on from 2.34. It goes aside, comes back, and turns
+ * off the fireplace (4.3, off from 4.69), then the lamp (5.35, off from 5.74).
+ */
+.kit-switch-room {
+  --kit-switch-room-loop: 7.2s;
+  /* A row is a Switch (`sizes.hitTarget`) and its padding high. These are the first two middles. */
+  --kit-switch-room-row: calc(
+    var(--kit-size-hit-target) +
+      (var(--kit-spacing-md) + var(--kit-spacing-xxs)) * 2 +
+      var(--kit-size-hairline)
+  );
+  --kit-switch-room-lamp: calc(var(--kit-switch-room-row) / 2);
+  --kit-switch-room-fire: calc(var(--kit-switch-room-row) * 1.5);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.kit-switch-room-picture {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.kit-switch-room-picture > .kit-picture {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border-radius: 0;
+}
+.kit-switch-room-picture > .kit-picture[data-demo-light] {
+  opacity: 0;
+}
+.kit-switch-room-picture > .kit-type-title {
+  position: absolute;
+  top: 42px;
+  left: var(--kit-spacing-screen);
+  color: var(--kit-palette-white);
+}
+
+.kit-switch-room [data-demo-light] {
+  --kit-switch-room-press: kit-switch-room-lamp-press;
+  --kit-switch-room-track: kit-switch-room-lamp-track;
+  --kit-switch-room-thumb: kit-switch-room-lamp-thumb;
+  --kit-switch-room-light: kit-switch-room-lamp-light;
+}
+.kit-switch-room [data-demo-light='fire'] {
+  --kit-switch-room-press: kit-switch-room-fire-press;
+  --kit-switch-room-track: kit-switch-room-fire-track;
+  --kit-switch-room-thumb: kit-switch-room-fire-thumb;
+  --kit-switch-room-light: kit-switch-room-fire-light;
+}
+.kit-switch-room .kit-item[data-demo-light] {
+  animation: var(--kit-switch-room-press) var(--kit-switch-room-loop) step-end
+    infinite;
+}
+.kit-switch-room [data-demo-light] .kit-switch-track {
+  animation: var(--kit-switch-room-track) var(--kit-switch-room-loop) infinite;
+}
+.kit-switch-room [data-demo-light] .kit-switch-thumb {
+  animation: var(--kit-switch-room-thumb) var(--kit-switch-room-loop) infinite;
+}
+.kit-switch-room-picture > [data-demo-light] {
+  animation: var(--kit-switch-room-light) var(--kit-switch-room-loop) infinite;
+}
+/* The fire flickers. */
+.kit-switch-room-picture > [data-demo-light='fire'] {
+  animation:
+    var(--kit-switch-room-light) var(--kit-switch-room-loop) infinite,
+    kit-switch-room-flicker 0.9s ease-in-out infinite;
+}
+.kit-switch-room .kit-touch {
+  animation: kit-switch-room-touch var(--kit-switch-room-loop) infinite;
+}
+
+@keyframes kit-switch-room-lamp-press {
+  0% {
+    background: transparent;
+  }
+  12.5% {
+    background: var(--kit-color-muted);
+  }
+  15.833% {
+    background: transparent;
+  }
+  74.306% {
+    background: var(--kit-color-muted);
+  }
+  77.639% {
+    background: transparent;
+  }
+}
+
+@keyframes kit-switch-room-lamp-track {
+  0%,
+  17.917% {
+    background: var(--kit-color-border);
+    animation-timing-function: ease-out;
+  }
+  20%,
+  79.722% {
+    background: var(--kit-color-primary);
+    animation-timing-function: ease-out;
+  }
+  81.806%,
+  100% {
+    background: var(--kit-color-border);
+  }
+}
+
+@keyframes kit-switch-room-lamp-thumb {
+  0%,
+  17.917% {
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  20%,
+  79.722% {
+    translate: var(--kit-switch-travel) 0;
+    animation-timing-function: ease-out;
+  }
+  81.806%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes kit-switch-room-lamp-light {
+  0%,
+  17.917% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  22.083%,
+  79.722% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  83.889%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-switch-room-fire-press {
+  0% {
+    background: transparent;
+  }
+  27.083% {
+    background: var(--kit-color-muted);
+  }
+  30.417% {
+    background: transparent;
+  }
+  59.722% {
+    background: var(--kit-color-muted);
+  }
+  63.056% {
+    background: transparent;
+  }
+}
+
+@keyframes kit-switch-room-fire-track {
+  0%,
+  32.5% {
+    background: var(--kit-color-border);
+    animation-timing-function: ease-out;
+  }
+  34.583%,
+  65.139% {
+    background: var(--kit-color-primary);
+    animation-timing-function: ease-out;
+  }
+  67.222%,
+  100% {
+    background: var(--kit-color-border);
+  }
+}
+
+@keyframes kit-switch-room-fire-thumb {
+  0%,
+  32.5% {
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  34.583%,
+  65.139% {
+    translate: var(--kit-switch-travel) 0;
+    animation-timing-function: ease-out;
+  }
+  67.222%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes kit-switch-room-fire-light {
+  0%,
+  32.5% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  36.667%,
+  65.139% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  69.306%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-switch-room-flicker {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  30% {
+    filter: brightness(1.12);
+  }
+  55% {
+    filter: brightness(0.98);
+  }
+  75% {
+    filter: brightness(1.08);
+  }
+}
+
+@keyframes kit-switch-room-touch {
+  0%,
+  2.083% {
+    left: 72%;
+    top: calc(var(--kit-switch-room-fire) + 44px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  4.861% {
+    left: 72%;
+    top: calc(var(--kit-switch-room-fire) + 44px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  10.417% {
+    left: 56%;
+    top: var(--kit-switch-room-lamp);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  12.5%,
+  15.833% {
+    left: 56%;
+    top: var(--kit-switch-room-lamp);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  17.917% {
+    left: 56%;
+    top: var(--kit-switch-room-lamp);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  25% {
+    left: 56%;
+    top: var(--kit-switch-room-fire);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  27.083%,
+  30.417% {
+    left: 56%;
+    top: var(--kit-switch-room-fire);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  32.5% {
+    left: 56%;
+    top: var(--kit-switch-room-fire);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  40.972%,
+  50.694% {
+    left: 72%;
+    top: calc(var(--kit-switch-room-fire) + 44px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  52.778% {
+    left: 72%;
+    top: calc(var(--kit-switch-room-fire) + 44px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  57.639% {
+    left: 56%;
+    top: var(--kit-switch-room-fire);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  59.722%,
+  63.056% {
+    left: 56%;
+    top: var(--kit-switch-room-fire);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  65.139% {
+    left: 56%;
+    top: var(--kit-switch-room-fire);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  72.222% {
+    left: 56%;
+    top: var(--kit-switch-room-lamp);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  74.306%,
+  77.639% {
+    left: 56%;
+    top: var(--kit-switch-room-lamp);
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  79.722% {
+    left: 56%;
+    top: var(--kit-switch-room-lamp);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  87.5%,
+  100% {
+    left: 72%;
+    top: calc(var(--kit-switch-room-fire) + 44px);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
+ * "Setting that depends on another": a meditation app, with the lock screen of the phone at the
+ * time of the reminder, on a picture of `public/mornings`. The loop lasts 5.4 seconds. In seconds:
+ * the indicator presses "Daily reminder" (0.9 to 1.14). From 1.29, its Switch is on, the one of
+ * "Reminder sound" is no longer dimmed, and the notification comes, with a bell that rings (1.6 to
+ * 2.4). A second press (3.5 to 3.74) turns the reminder off, and all of it goes from 3.89.
+ */
+.kit-switch-reminder {
+  --kit-switch-reminder-loop: 5.4s;
+}
+
+.kit-switch-reminder-lock {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 141px;
+  overflow: hidden;
+  border-radius: var(--kit-radius-md);
+}
+.kit-switch-reminder-lock > .kit-picture {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+.kit-switch-reminder-lock > .kit-type-large-title {
+  position: relative;
+  margin-top: var(--kit-spacing-sm);
+  color: var(--kit-palette-white);
+}
+
+.kit-switch-reminder-notification {
+  position: absolute;
+  right: var(--kit-spacing-md);
+  bottom: var(--kit-spacing-md);
+  left: var(--kit-spacing-md);
+  display: flex;
+  align-items: center;
+  gap: var(--kit-spacing-md);
+  padding: var(--kit-spacing-sm) var(--kit-spacing-md);
+  border-radius: var(--kit-radius-md);
+  background: var(--kit-color-background);
+  opacity: 0;
+  animation: kit-switch-reminder-notification var(--kit-switch-reminder-loop)
+    infinite;
+}
+.kit-switch-reminder-bell {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--kit-size-hit-target) - var(--kit-spacing-xs));
+  height: calc(var(--kit-size-hit-target) - var(--kit-spacing-xs));
+  border-radius: var(--kit-radius-sm);
+  background: var(--kit-color-accent);
+}
+.kit-switch-reminder-bell > .kit-icon {
+  color: var(--kit-color-on-accent);
+  transform-origin: 50% 10%;
+  animation: kit-switch-reminder-ring var(--kit-switch-reminder-loop) infinite;
+}
+
+.kit-switch-reminder .kit-item[data-pressable] {
+  animation: kit-switch-reminder-press var(--kit-switch-reminder-loop) step-end
+    infinite;
+}
+.kit-switch-reminder [data-pressable] .kit-switch-track {
+  animation: kit-switch-reminder-track var(--kit-switch-reminder-loop) infinite;
+}
+.kit-switch-reminder [data-pressable] .kit-switch-thumb {
+  animation: kit-switch-reminder-thumb var(--kit-switch-reminder-loop) infinite;
+}
+/* The dimmed look is a style of the Switch: it changes at once. */
+.kit-switch-reminder .kit-switch[data-disabled] {
+  animation: kit-switch-reminder-enabled var(--kit-switch-reminder-loop)
+    step-end infinite;
+}
+.kit-switch-reminder .kit-touch {
+  animation: kit-switch-reminder-touch var(--kit-switch-reminder-loop) infinite;
+}
+
+@keyframes kit-switch-reminder-press {
+  0% {
+    background: transparent;
+  }
+  16.667% {
+    background: var(--kit-color-muted);
+  }
+  21.111% {
+    background: transparent;
+  }
+  64.815% {
+    background: var(--kit-color-muted);
+  }
+  69.259% {
+    background: transparent;
+  }
+}
+
+@keyframes kit-switch-reminder-track {
+  0%,
+  23.889% {
+    background: var(--kit-color-border);
+    animation-timing-function: ease-out;
+  }
+  26.667%,
+  72.037% {
+    background: var(--kit-color-primary);
+    animation-timing-function: ease-out;
+  }
+  74.815%,
+  100% {
+    background: var(--kit-color-border);
+  }
+}
+
+@keyframes kit-switch-reminder-thumb {
+  0%,
+  23.889% {
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  26.667%,
+  72.037% {
+    translate: var(--kit-switch-travel) 0;
+    animation-timing-function: ease-out;
+  }
+  74.815%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes kit-switch-reminder-enabled {
+  0% {
+    opacity: var(--kit-opacity-disabled);
+  }
+  23.889% {
+    opacity: 1;
+  }
+  72.037% {
+    opacity: var(--kit-opacity-disabled);
+  }
+}
+
+@keyframes kit-switch-reminder-notification {
+  0%,
+  23.889% {
+    opacity: 0;
+    translate: 0 16px;
+    scale: 0.96;
+    animation-timing-function: ease-out;
+  }
+  29.444%,
+  72.037% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  77.593%,
+  100% {
+    opacity: 0;
+    translate: 0 16px;
+    scale: 0.96;
+  }
+}
+
+@keyframes kit-switch-reminder-ring {
+  0%,
+  29.63% {
+    rotate: 0deg;
+    animation-timing-function: ease-in-out;
+  }
+  31.481% {
+    rotate: 16deg;
+    animation-timing-function: ease-in-out;
+  }
+  34.259% {
+    rotate: -16deg;
+    animation-timing-function: ease-in-out;
+  }
+  37.037% {
+    rotate: 13deg;
+    animation-timing-function: ease-in-out;
+  }
+  39.444% {
+    rotate: -10deg;
+    animation-timing-function: ease-in-out;
+  }
+  41.852% {
+    rotate: 6deg;
+    animation-timing-function: ease-in-out;
+  }
+  44.444%,
+  100% {
+    rotate: 0deg;
+  }
+}
+
+@keyframes kit-switch-reminder-touch {
+  0%,
+  2.778% {
+    left: 72%;
+    top: calc(100% - 20px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  6.481% {
+    left: 72%;
+    top: calc(100% - 20px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  13.889% {
+    left: 62%;
+    top: calc(
+      var(--kit-size-hit-target) / 2 + var(--kit-spacing-md) +
+        var(--kit-spacing-xxs)
+    );
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  16.667%,
+  21.111% {
+    left: 62%;
+    top: calc(
+      var(--kit-size-hit-target) / 2 + var(--kit-spacing-md) +
+        var(--kit-spacing-xxs)
+    );
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  23.889% {
+    left: 62%;
+    top: calc(
+      var(--kit-size-hit-target) / 2 + var(--kit-spacing-md) +
+        var(--kit-spacing-xxs)
+    );
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  37.037%,
+  52.778% {
+    left: 72%;
+    top: calc(100% - 20px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  55.556% {
+    left: 72%;
+    top: calc(100% - 20px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  62.037% {
+    left: 62%;
+    top: calc(
+      var(--kit-size-hit-target) / 2 + var(--kit-spacing-md) +
+        var(--kit-spacing-xxs)
+    );
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  64.815%,
+  69.259% {
+    left: 62%;
+    top: calc(
+      var(--kit-size-hit-target) / 2 + var(--kit-spacing-md) +
+        var(--kit-spacing-xxs)
+    );
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  72.037% {
+    left: 62%;
+    top: calc(
+      var(--kit-size-hit-target) / 2 + var(--kit-spacing-md) +
+        var(--kit-spacing-xxs)
+    );
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  85.185%,
+  100% {
+    left: 72%;
+    top: calc(100% - 20px);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-switch-room :is(*, .kit-item[data-demo-light], .kit-switch-track),
+  .kit-switch-reminder :is(*, .kit-item[data-pressable], .kit-switch-track) {
     animation: none;
   }
 }
