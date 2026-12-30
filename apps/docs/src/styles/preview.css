@@ -24150,38 +24150,6 @@
   padding: 0 var(--kit-spacing-screen) var(--kit-spacing-md);
 }
 
-/* A keyboard under the sheet, as high as the one of an iPhone 15 (336). It is not of the kit. */
-.kit-bottom-sheet-keyboard {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  gap: var(--kit-spacing-md);
-  height: 336px;
-  padding: var(--kit-spacing-md) var(--kit-spacing-xs);
-  background: var(--kit-color-border);
-}
-
-.kit-bottom-sheet-keyboard > div {
-  display: flex;
-  justify-content: center;
-  gap: var(--kit-spacing-xs);
-}
-
-.kit-bottom-sheet-keyboard span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: var(--kit-size-hit-target);
-  border-radius: var(--kit-radius-xs);
-  background: var(--kit-color-background);
-}
-
-.kit-bottom-sheet-keyboard span[data-space] {
-  width: 50%;
-  font-size: var(--kit-type-secondary-size);
-}
-
 /*
  * Top preview of the BottomSheet page: a sheet in a box 320 wide and 320 high that stands for the
  * screen. A `kit-touch` drags the handle down, which closes the sheet. It opens again after that.
@@ -24445,54 +24413,75 @@
   }
 }
 
+/* The use cases of the BottomSheet page: start */
+
 /*
- * Pages use case of the BottomSheet page: a `BottomSheetStack` with two pages. `options` has a
- * title and two rows, `move` a back button, a title and four rows. Both are placed under the
- * handle, one over the other: the panel clips them, and its height is the one of the shown page.
- * `kit-bottom-sheet-page-header` is the row of a title, with a `spacing.sm` gap and padding under
- * it.
+ * The use cases of the BottomSheet page. Each one is a `kit-bottom-sheet-scene`: a screen of an app,
+ * as high as the half view (426), or as the phone with `data-full`, the sheet above it, and a
+ * `kit-touch`. The indicator shows the gesture that opens the sheet, what is done in it, and the
+ * gesture that closes it. The points of the indicator are from the top left corner of the scene.
  *
- * The loop lasts 8 seconds. In seconds: the indicator fades in under `Move to a shelf` (0.32 to
- * 0.64), glides onto it (to 1.04), presses (1.24) and releases (1.6). The row is `muted` while
- * pressed. `push` runs once the press is over (1.76): the pages fade and the height of the panel
- * moves together, in `motion.sheet` (0.25, 3.125% of the loop), ease-in-out. The indicator fades
- * in under `Back` (3.04 to 3.36), glides onto it (to 3.76), presses (3.84), releases (4.16), and
- * `pop` runs (4.32). The button scales to `motion.pressScale` in `motion.press` (0.15, 1.875% of
- * the loop) while pressed. Rows are as wide as the panel, the button as wide as its label: the
- * indicator reads their centers with anchor positioning, and is hidden where it is not
- * supported.
+ * All of them follow the kit. A press scales a button in `motion.press` (0.15) and an item is `muted`
+ * while pressed, the action runs once the press is over, and the sheet opens and closes in
+ * `motion.sheet` (0.25), ease-out, with the backdrop. `kit-bottom-sheet-moving` holds the panel and
+ * the views of `BottomSheetFloating`. `data-turn` marks what is shown one at a time in one place.
+ *
+ * The animations are only set without `prefers-reduced-motion: reduce`: the rules outside of it draw
+ * the still state, with the sheet open.
  */
-.kit-bottom-sheet-pages-demo {
-  --kit-bottom-sheet-pages-loop: 8s;
-  --kit-bottom-sheet-pages-item: calc(
-    var(--kit-type-body-strong-line) +
-      (var(--kit-spacing-md) + var(--kit-spacing-xxs)) * 2
-  );
-  /* The handle, the title row, the rows, the space under them and the bottom safe area. */
-  --kit-bottom-sheet-pages-options: calc(
-    var(--kit-spacing-xl) + var(--kit-type-heading-line) +
-      var(--kit-spacing-sm) + var(--kit-bottom-sheet-pages-item) * 2 +
-      var(--kit-spacing-lg) + 34px
-  );
-  --kit-bottom-sheet-pages-move: calc(
-    var(--kit-spacing-xl) +
-      max(
-        var(--kit-size-hit-target) - var(--kit-spacing-md),
-        var(--kit-type-heading-line)
-      ) +
-      var(--kit-spacing-sm) + var(--kit-bottom-sheet-pages-item) * 4 +
-      var(--kit-spacing-lg) + 34px
-  );
-}
-
-.kit-bottom-sheet-pages-demo > .kit-bottom-sheet {
+.kit-bottom-sheet-scene {
   position: relative;
-  height: var(--kit-bottom-sheet-pages-options);
+  height: 426px;
   overflow: hidden;
-  animation: kit-bottom-sheet-pages-height var(--kit-bottom-sheet-pages-loop)
-    infinite;
 }
-
+/* From the top of the phone, under the status bar. The points are then those of the screen. */
+.kit-bottom-sheet-scene[data-full] {
+  position: static;
+  height: 852px;
+  margin-top: calc(-59px - var(--kit-status-gap));
+}
+.kit-screen:has(.kit-bottom-sheet-scene[data-full]) .kit-status {
+  z-index: 1;
+}
+.kit-screen:has(.kit-bottom-sheet-scene) .kit-home {
+  z-index: 3;
+}
+.kit-bottom-sheet-scene .kit-bottom-sheet-layer {
+  z-index: 1;
+  /* The screen is scaled: without it, a line of the app can show under the panel. */
+  bottom: -2px;
+  background: none;
+}
+.kit-bottom-sheet-scene
+  .kit-bottom-sheet-layer:not([data-no-backdrop])::before {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--kit-palette-black) 40%, transparent);
+  content: '';
+}
+.kit-bottom-sheet-scene > .kit-touch {
+  z-index: 4;
+}
+.kit-bottom-sheet-moving,
+.kit-bottom-sheet-moving > .kit-bottom-sheet {
+  position: relative;
+}
+.kit-bottom-sheet-moving {
+  display: flex;
+  flex-direction: column;
+}
+.kit-bottom-sheet-swap {
+  display: grid;
+}
+.kit-bottom-sheet-swap[data-align='end'] {
+  justify-items: end;
+}
+.kit-bottom-sheet-swap > * {
+  grid-area: 1 / 1;
+}
+.kit-bottom-sheet-swap > [data-turn='after'] {
+  opacity: 0;
+}
 .kit-bottom-sheet-page {
   position: absolute;
   top: var(--kit-spacing-xl);
@@ -24501,7 +24490,6 @@
   display: flex;
   flex-direction: column;
 }
-
 .kit-bottom-sheet-page-header {
   display: flex;
   align-items: center;
@@ -24509,207 +24497,2425 @@
   padding: 0 var(--kit-spacing-screen) var(--kit-spacing-sm);
 }
 
-.kit-bottom-sheet-pages-demo [data-demo-page='options'] {
-  animation: kit-bottom-sheet-pages-options var(--kit-bottom-sheet-pages-loop)
-    infinite;
+/*
+ * "Actions on an item": a stamp collection. The indicator presses the snail, which opens the sheet
+ * over it, then `Remove`: the row runs its action and closes the sheet. The stamp goes, the next
+ * ones move up one place, and the count follows. The loop ends as they come back.
+ */
+.kit-bottom-sheet-header {
+  height: 60px;
+  padding: 0 var(--kit-spacing-screen);
 }
-.kit-bottom-sheet-pages-demo [data-demo-page='move'] {
-  opacity: 0;
-  animation: kit-bottom-sheet-pages-move var(--kit-bottom-sheet-pages-loop)
-    infinite;
+/* A grid of three columns, 112 wide, with a gap of `spacing.md`. */
+.kit-bottom-sheet-stamp {
+  position: absolute;
+  top: 64px;
+  left: 16px;
+  width: 112px;
+  height: 134px;
+  margin: 0;
+  border-radius: 0;
+  filter: drop-shadow(0 1px 2px var(--kit-palette-black-alpha-20));
+}
+.kit-bottom-sheet-stamp:is([data-stamp='2'], [data-stamp='5']) {
+  left: 140px;
+}
+.kit-bottom-sheet-stamp:is([data-stamp='3'], [data-stamp='6']) {
+  left: 264px;
+}
+.kit-bottom-sheet-stamp:is(
+  [data-stamp='4'],
+  [data-stamp='5'],
+  [data-stamp='6']
+) {
+  top: 212px;
+}
+.kit-bottom-sheet-stamp[data-stamp='7'] {
+  top: 360px;
 }
 
-.kit-bottom-sheet-pages-demo [data-demo-press='push'] {
-  anchor-name: --kit-bottom-sheet-pages-push;
-  animation: kit-bottom-sheet-pages-row var(--kit-bottom-sheet-pages-loop)
-    step-end infinite;
-}
-.kit-bottom-sheet-pages-demo [data-demo-press='pop'] {
-  anchor-name: --kit-bottom-sheet-pages-pop;
-  animation: kit-bottom-sheet-pages-button var(--kit-bottom-sheet-pages-loop)
-    infinite;
-}
-
-.kit-bottom-sheet-pages-demo > .kit-touch {
-  animation:
-    kit-bottom-sheet-pages-touch var(--kit-bottom-sheet-pages-loop) infinite,
-    kit-bottom-sheet-pages-touch-press var(--kit-bottom-sheet-pages-loop)
+@media (prefers-reduced-motion: no-preference) {
+  .kit-bottom-sheet-scene[data-scene='stamps'] {
+    --kit-bottom-sheet-loop: 4.6s;
+  }
+  .kit-bottom-sheet-scene[data-scene='stamps'] .kit-bottom-sheet-moving {
+    animation: kit-bottom-sheet-stamps-move var(--kit-bottom-sheet-loop)
       infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='stamps'] .kit-bottom-sheet-layer::before {
+    animation: kit-bottom-sheet-stamps-dim var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='stamps'] > .kit-touch {
+    animation: kit-bottom-sheet-stamps-touch var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='stamps'] [data-turn='before'] {
+    animation: kit-bottom-sheet-stamps-before var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='stamps'] [data-turn='after'] {
+    animation: kit-bottom-sheet-stamps-after var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='stamps'] [data-demo-press='row'] {
+    animation: kit-bottom-sheet-stamps-row var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='stamps'] [data-stamp='2'] {
+    animation: kit-bottom-sheet-stamps-gone var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='stamps'] [data-stamp='3'],
+  .kit-bottom-sheet-scene[data-scene='stamps'] [data-stamp='5'],
+  .kit-bottom-sheet-scene[data-scene='stamps'] [data-stamp='6'] {
+    animation: kit-bottom-sheet-stamps-left var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='stamps'] [data-stamp='4'],
+  .kit-bottom-sheet-scene[data-scene='stamps'] [data-stamp='7'] {
+    animation: kit-bottom-sheet-stamps-up var(--kit-bottom-sheet-loop) infinite;
+  }
 }
 
-@keyframes kit-bottom-sheet-pages-height {
+@keyframes kit-bottom-sheet-stamps-move {
   0%,
-  22% {
-    height: var(--kit-bottom-sheet-pages-options);
-    animation-timing-function: ease-in-out;
+  18.478% {
+    translate: 0 100%;
+    animation-timing-function: ease-out;
   }
-  25.125%,
-  54% {
-    height: var(--kit-bottom-sheet-pages-move);
-    animation-timing-function: ease-in-out;
+  23.913%,
+  51.087% {
+    translate: 0 0;
+    animation-timing-function: ease-out;
   }
-  57.125%,
+  56.522%,
   100% {
-    height: var(--kit-bottom-sheet-pages-options);
+    translate: 0 100%;
   }
 }
-
-@keyframes kit-bottom-sheet-pages-options {
+@keyframes kit-bottom-sheet-stamps-dim {
   0%,
-  22% {
-    opacity: 1;
-    animation-timing-function: ease-in-out;
-  }
-  25.125%,
-  54% {
+  18.478% {
     opacity: 0;
-    animation-timing-function: ease-in-out;
+    animation-timing-function: ease-out;
   }
-  57.125%,
-  100% {
+  23.913%,
+  51.087% {
     opacity: 1;
+    animation-timing-function: ease-out;
   }
-}
-
-@keyframes kit-bottom-sheet-pages-move {
-  0%,
-  22% {
-    opacity: 0;
-    animation-timing-function: ease-in-out;
-  }
-  25.125%,
-  54% {
-    opacity: 1;
-    animation-timing-function: ease-in-out;
-  }
-  57.125%,
+  56.522%,
   100% {
     opacity: 0;
   }
 }
-
-/* `muted` while the finger is on the row. */
-@keyframes kit-bottom-sheet-pages-row {
-  0% {
-    background-color: transparent;
+@keyframes kit-bottom-sheet-stamps-row {
+  0%,
+  43.478% {
+    background: transparent;
+    animation-timing-function: step-end;
   }
-  15.5% {
-    background-color: var(--kit-color-muted);
+  43.913% {
+    background: var(--kit-color-muted);
+    animation-timing-function: step-end;
   }
-  20%,
+  48.261%,
   100% {
-    background-color: transparent;
+    background: transparent;
   }
 }
-
-@keyframes kit-bottom-sheet-pages-button {
+@keyframes kit-bottom-sheet-stamps-before {
   0%,
-  48% {
+  58.696% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  63.043%,
+  91.304% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  95.652%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes kit-bottom-sheet-stamps-after {
+  0%,
+  58.696% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  63.043%,
+  91.304% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  95.652%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes kit-bottom-sheet-stamps-gone {
+  0%,
+  10.87% {
+    scale: 1;
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  13.043%,
+  15.217% {
+    scale: var(--kit-motion-press-scale);
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  18.478%,
+  57.609% {
+    scale: 1;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  61.957%,
+  93.478% {
+    scale: 0.4;
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  97.826%,
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+@keyframes kit-bottom-sheet-stamps-left {
+  0%,
+  60.87% {
+    translate: 0 0;
+    animation-timing-function: ease-in-out;
+  }
+  67.391%,
+  91.304% {
+    translate: -124px 0;
+    animation-timing-function: ease-in-out;
+  }
+  97.826%,
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes kit-bottom-sheet-stamps-up {
+  0%,
+  60.87% {
+    translate: 0 0;
+    animation-timing-function: ease-in-out;
+  }
+  67.391%,
+  91.304% {
+    translate: 248px -148px;
+    animation-timing-function: ease-in-out;
+  }
+  97.826%,
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes kit-bottom-sheet-stamps-touch {
+  0%,
+  4.348% {
+    left: 222px;
+    top: 172px;
+    opacity: 0;
     scale: 1;
     animation-timing-function: ease-out;
   }
-  49.875%,
-  52% {
+  8.696%,
+  10.87% {
+    left: 222px;
+    top: 172px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  13.043%,
+  15.217% {
+    left: 222px;
+    top: 172px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  17.391%,
+  21.739% {
+    left: 222px;
+    top: 172px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  33.696%,
+  43.043% {
+    left: 300px;
+    top: 367px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  45.217%,
+  47.391% {
+    left: 300px;
+    top: 367px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  49.565%,
+  51.087% {
+    left: 300px;
+    top: 367px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  55.435%,
+  100% {
+    left: 300px;
+    top: 367px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+}
+
+/*
+ * "Options on pages": the player of an app that plays sounds to fall asleep. The indicator opens
+ * the options, presses `Stop after a while`, which goes to the second page: the pages fade while the
+ * panel grows to the height of the new one, in `motion.sheet`. Then it presses `30 minutes`, which
+ * closes the sheet, and the player says when the sound stops. The waves move on their own loops, one
+ * wave long.
+ */
+.kit-bottom-sheet-scene[data-scene='sound'] {
+  /* The handle, the title row, the rows, the space under them and the bottom safe area. */
+  --kit-bottom-sheet-options: 208px;
+  --kit-bottom-sheet-timer: 314px;
+}
+.kit-bottom-sheet-scene[data-scene='sound'] .kit-bottom-sheet {
+  height: var(--kit-bottom-sheet-timer);
+  overflow: hidden;
+}
+.kit-bottom-sheet-scene[data-scene='sound'] [data-demo-page='options'] {
+  opacity: 0;
+}
+.kit-bottom-sheet-sea,
+.kit-bottom-sheet-sea > .kit-picture {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border-radius: 0;
+}
+.kit-bottom-sheet-sea > [data-wave] {
+  position: absolute;
+  left: 0;
+  width: 786px;
+  max-width: none;
+  height: 220px;
+  margin: 0;
+  border-radius: 0;
+}
+.kit-bottom-sheet-sea > [data-wave='back'] {
+  top: 232px;
+}
+.kit-bottom-sheet-sea > [data-wave='middle'] {
+  top: 258px;
+  left: -60px;
+}
+.kit-bottom-sheet-sea > [data-wave='front'] {
+  top: 288px;
+  left: -20px;
+}
+/* On the picture, which is the same in both schemes. */
+.kit-bottom-sheet-player {
+  position: absolute;
+  right: 0;
+  bottom: 34px;
+  left: 0;
+  padding: 0 var(--kit-spacing-screen) 0 var(--kit-spacing-sm);
+  color: var(--kit-palette-white);
+}
+.kit-screen .kit-bottom-sheet-player .kit-icon {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kit-bottom-sheet-scene[data-scene='sound'] {
+    --kit-bottom-sheet-loop: 5.2s;
+  }
+  .kit-bottom-sheet-scene[data-scene='sound'] .kit-bottom-sheet-moving {
+    animation: kit-bottom-sheet-sound-move var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='sound'] .kit-bottom-sheet-layer::before {
+    animation: kit-bottom-sheet-sound-dim var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='sound'] > .kit-touch {
+    animation: kit-bottom-sheet-sound-touch var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='sound'] [data-turn='before'] {
+    animation: kit-bottom-sheet-sound-before var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='sound'] [data-turn='after'] {
+    animation: kit-bottom-sheet-sound-after var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='sound'] [data-demo-press='open'] {
+    animation: kit-bottom-sheet-sound-open var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='sound'] [data-demo-press='push'] {
+    animation: kit-bottom-sheet-sound-push var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='sound'] [data-demo-press='row'] {
+    animation: kit-bottom-sheet-sound-row var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='sound'] .kit-bottom-sheet {
+    animation: kit-bottom-sheet-sound-height var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='sound'] [data-demo-page='options'] {
+    animation: kit-bottom-sheet-sound-options var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='sound'] [data-demo-page='timer'] {
+    animation: kit-bottom-sheet-sound-timer var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-sea > [data-wave='back'] {
+    animation: kit-bottom-sheet-wave 9s linear infinite;
+  }
+  .kit-bottom-sheet-sea > [data-wave='middle'] {
+    animation: kit-bottom-sheet-wave 7s linear infinite;
+  }
+  .kit-bottom-sheet-sea > [data-wave='front'] {
+    animation: kit-bottom-sheet-wave 5s linear infinite;
+  }
+}
+
+@keyframes kit-bottom-sheet-sound-open {
+  0%,
+  9.615% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  11.538%,
+  13.462% {
     scale: var(--kit-motion-press-scale);
     animation-timing-function: ease-out;
   }
-  53.875%,
+  16.346%,
   100% {
     scale: 1;
   }
 }
-
-@keyframes kit-bottom-sheet-pages-touch {
+@keyframes kit-bottom-sheet-sound-move {
   0%,
-  4% {
-    left: 70%;
-    top: calc(anchor(--kit-bottom-sheet-pages-push center) + 28px);
+  16.346% {
+    translate: 0 100%;
+    animation-timing-function: ease-out;
+  }
+  21.154%,
+  64.423% {
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  69.231%,
+  100% {
+    translate: 0 100%;
+  }
+}
+@keyframes kit-bottom-sheet-sound-dim {
+  0%,
+  16.346% {
     opacity: 0;
     animation-timing-function: ease-out;
   }
-  8% {
-    left: 70%;
-    top: calc(anchor(--kit-bottom-sheet-pages-push center) + 28px);
+  21.154%,
+  64.423% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  69.231%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes kit-bottom-sheet-sound-push {
+  0%,
+  33.654% {
+    background: transparent;
+    animation-timing-function: step-end;
+  }
+  34.038% {
+    background: var(--kit-color-muted);
+    animation-timing-function: step-end;
+  }
+  37.885%,
+  100% {
+    background: transparent;
+  }
+}
+@keyframes kit-bottom-sheet-sound-row {
+  0%,
+  57.692% {
+    background: transparent;
+    animation-timing-function: step-end;
+  }
+  58.077% {
+    background: var(--kit-color-muted);
+    animation-timing-function: step-end;
+  }
+  61.923%,
+  100% {
+    background: transparent;
+  }
+}
+@keyframes kit-bottom-sheet-sound-height {
+  0%,
+  40.385% {
+    height: var(--kit-bottom-sheet-options);
+    animation-timing-function: ease-in-out;
+  }
+  45.192%,
+  76.923% {
+    height: var(--kit-bottom-sheet-timer);
+    animation-timing-function: ease-in-out;
+  }
+  77.115%,
+  100% {
+    height: var(--kit-bottom-sheet-options);
+  }
+}
+@keyframes kit-bottom-sheet-sound-timer {
+  0%,
+  40.385% {
+    opacity: 0;
+    animation-timing-function: ease-in-out;
+  }
+  45.192%,
+  76.923% {
     opacity: 1;
     animation-timing-function: ease-in-out;
   }
-  13%,
-  20% {
-    left: 60%;
-    top: anchor(--kit-bottom-sheet-pages-push center);
-    opacity: 1;
-    animation-timing-function: ease-in;
-  }
-  24% {
-    left: 60%;
-    top: anchor(--kit-bottom-sheet-pages-push center);
+  77.115%,
+  100% {
     opacity: 0;
   }
-  38% {
-    left: calc(anchor(--kit-bottom-sheet-pages-pop center) + 16px);
-    top: calc(anchor(--kit-bottom-sheet-pages-pop bottom) + 28px);
+}
+@keyframes kit-bottom-sheet-sound-options {
+  0%,
+  40.385% {
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  45.192%,
+  76.923% {
+    opacity: 0;
+    animation-timing-function: ease-in-out;
+  }
+  77.115%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes kit-bottom-sheet-sound-before {
+  0%,
+  64.423% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  68.269%,
+  95.192% {
     opacity: 0;
     animation-timing-function: ease-out;
   }
-  42% {
-    left: calc(anchor(--kit-bottom-sheet-pages-pop center) + 16px);
-    top: calc(anchor(--kit-bottom-sheet-pages-pop bottom) + 28px);
+  99.038%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes kit-bottom-sheet-sound-after {
+  0%,
+  64.423% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  68.269%,
+  95.192% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  99.038%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes kit-bottom-sheet-sound-touch {
+  0%,
+  3.846% {
+    left: 355px;
+    top: 366px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  7.692%,
+  9.615% {
+    left: 355px;
+    top: 366px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  11.538%,
+  13.462% {
+    left: 355px;
+    top: 366px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  15.385%,
+  19.231% {
+    left: 355px;
+    top: 366px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  28.846%,
+  33.269% {
+    left: 280px;
+    top: 303px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  35.192%,
+  37.115% {
+    left: 280px;
+    top: 303px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  39.038%,
+  42.308% {
+    left: 280px;
+    top: 303px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  50.962%,
+  57.308% {
+    left: 250px;
+    top: 258px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  59.231%,
+  61.154% {
+    left: 250px;
+    top: 258px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  63.077%,
+  64.423% {
+    left: 250px;
+    top: 258px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  68.269%,
+  100% {
+    left: 250px;
+    top: 258px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+}
+@keyframes kit-bottom-sheet-wave {
+  to {
+    translate: -131px 0;
+  }
+}
+
+/*
+ * "Steps": the page of a book. The indicator opens the sheet, picks `Finished`, and presses
+ * `Next step`, above the panel: the pages fade, the panel gets shorter, and the button above it
+ * comes down with it and becomes `Previous step`. `Move` closes the sheet, and the shelf changes on
+ * the page of the book.
+ */
+.kit-bottom-sheet-scene[data-scene='steps'] {
+  /* The handle, the title of the step, the page and the bottom safe area. */
+  --kit-bottom-sheet-shelves: 261px;
+  --kit-bottom-sheet-confirm: 205px;
+}
+.kit-bottom-sheet-scene[data-scene='steps'] .kit-bottom-sheet {
+  height: var(--kit-bottom-sheet-shelves);
+  overflow: hidden;
+}
+.kit-bottom-sheet-scene[data-scene='steps'] .kit-bottom-sheet-page {
+  top: 77px;
+}
+.kit-bottom-sheet-scene[data-scene='steps'] [data-demo-page='confirm'] {
+  gap: var(--kit-spacing-md);
+  padding: 0 var(--kit-spacing-screen);
+  opacity: 0;
+}
+.kit-bottom-sheet-scene[data-scene='steps']
+  :is([data-turn='two'], [data-turn='unpicked']) {
+  opacity: 0;
+}
+.kit-bottom-sheet-book {
+  padding: var(--kit-spacing-lg) var(--kit-spacing-screen);
+}
+.kit-bottom-sheet-book-cover {
+  flex: none;
+  overflow: hidden;
+  width: 124px;
+  height: 172px;
+  border-radius: var(--kit-radius-sm);
+}
+.kit-bottom-sheet-book-cover > .kit-picture {
+  margin: 0;
+}
+/* The shelf of the book, a pill on `muted`. */
+.kit-bottom-sheet-shelf {
+  align-self: flex-start;
+  margin-top: var(--kit-spacing-sm);
+  padding: var(--kit-spacing-xs) var(--kit-spacing-md);
+  border-radius: 999px;
+  background: var(--kit-color-muted);
+}
+.kit-bottom-sheet-shelf > .kit-bottom-sheet-swap {
+  justify-items: center;
+}
+.kit-bottom-sheet-about {
+  display: block;
+  padding: var(--kit-spacing-xs) var(--kit-spacing-screen);
+}
+.kit-bottom-sheet-action {
+  position: absolute;
+  right: var(--kit-spacing-screen);
+  bottom: calc(34px + var(--kit-spacing-sm));
+  left: var(--kit-spacing-screen);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kit-bottom-sheet-scene[data-scene='steps'] {
+    --kit-bottom-sheet-loop: 6.2s;
+  }
+  .kit-bottom-sheet-scene[data-scene='steps'] .kit-bottom-sheet-moving {
+    animation: kit-bottom-sheet-steps-move var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='steps'] .kit-bottom-sheet-layer::before {
+    animation: kit-bottom-sheet-steps-dim var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='steps'] > .kit-touch {
+    animation: kit-bottom-sheet-steps-touch var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='steps'] [data-turn='before'] {
+    animation: kit-bottom-sheet-steps-before var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='steps'] [data-turn='after'] {
+    animation: kit-bottom-sheet-steps-after var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='steps'] [data-demo-press='open'] {
+    animation: kit-bottom-sheet-steps-open var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='steps'] [data-demo-press='row'] {
+    animation: kit-bottom-sheet-steps-row var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='steps'] [data-demo-press='next'] {
+    animation: kit-bottom-sheet-steps-next var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='steps'] [data-demo-press='done'] {
+    animation: kit-bottom-sheet-steps-done var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='steps'] [data-turn='picked'] {
+    animation: kit-bottom-sheet-steps-picked var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='steps'] [data-turn='unpicked'] {
+    animation: kit-bottom-sheet-steps-unpicked var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='steps'] .kit-bottom-sheet {
+    animation: kit-bottom-sheet-steps-height var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='steps'] [data-demo-page='shelf'],
+  .kit-bottom-sheet-scene[data-scene='steps'] .kit-item [data-turn='one'] {
+    animation: kit-bottom-sheet-steps-one var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='steps'] [data-demo-page='confirm'],
+  .kit-bottom-sheet-scene[data-scene='steps'] [data-turn='two'] {
+    animation: kit-bottom-sheet-steps-two var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='steps']
+    .kit-bottom-sheet-floating
+    > .kit-bottom-sheet-swap
+    > [data-turn='one'] {
+    animation:
+      kit-bottom-sheet-steps-next var(--kit-bottom-sheet-loop) infinite,
+      kit-bottom-sheet-steps-one var(--kit-bottom-sheet-loop) infinite;
+  }
+}
+
+@keyframes kit-bottom-sheet-steps-open {
+  0%,
+  8.065% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  9.677%,
+  11.29% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  13.71%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-bottom-sheet-steps-move {
+  0%,
+  13.71% {
+    translate: 0 100%;
+    animation-timing-function: ease-out;
+  }
+  17.742%,
+  70.161% {
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  74.194%,
+  100% {
+    translate: 0 100%;
+  }
+}
+@keyframes kit-bottom-sheet-steps-dim {
+  0%,
+  13.71% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  17.742%,
+  70.161% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  74.194%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes kit-bottom-sheet-steps-row {
+  0%,
+  27.419% {
+    background: transparent;
+    animation-timing-function: step-end;
+  }
+  27.742% {
+    background: var(--kit-color-muted);
+    animation-timing-function: step-end;
+  }
+  30.968%,
+  100% {
+    background: transparent;
+  }
+}
+@keyframes kit-bottom-sheet-steps-next {
+  0%,
+  42.742% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  44.355%,
+  45.968% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  48.387%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-bottom-sheet-steps-done {
+  0%,
+  64.516% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  66.129%,
+  67.742% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  70.161%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-bottom-sheet-steps-height {
+  0%,
+  48.387% {
+    height: var(--kit-bottom-sheet-shelves);
+    animation-timing-function: ease-in-out;
+  }
+  52.419%,
+  77.419% {
+    height: var(--kit-bottom-sheet-confirm);
+    animation-timing-function: ease-in-out;
+  }
+  77.581%,
+  100% {
+    height: var(--kit-bottom-sheet-shelves);
+  }
+}
+@keyframes kit-bottom-sheet-steps-one {
+  0%,
+  48.387% {
     opacity: 1;
     animation-timing-function: ease-in-out;
   }
-  47%,
-  52% {
-    left: anchor(--kit-bottom-sheet-pages-pop center);
-    top: anchor(--kit-bottom-sheet-pages-pop center);
+  52.419%,
+  77.419% {
+    opacity: 0;
+    animation-timing-function: ease-in-out;
+  }
+  77.581%,
+  100% {
     opacity: 1;
+  }
+}
+@keyframes kit-bottom-sheet-steps-two {
+  0%,
+  48.387% {
+    opacity: 0;
+    animation-timing-function: ease-in-out;
+  }
+  52.419%,
+  77.419% {
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  77.581%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes kit-bottom-sheet-steps-picked {
+  0%,
+  30.645% {
+    opacity: 0;
+    animation-timing-function: step-end;
+  }
+  30.968%,
+  77.419% {
+    opacity: 1;
+    animation-timing-function: step-end;
+  }
+  77.742%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes kit-bottom-sheet-steps-unpicked {
+  0%,
+  30.645% {
+    opacity: 1;
+    animation-timing-function: step-end;
+  }
+  30.968%,
+  77.419% {
+    opacity: 0;
+    animation-timing-function: step-end;
+  }
+  77.742%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes kit-bottom-sheet-steps-before {
+  0%,
+  71.774% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  75%,
+  95.968% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  99.194%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes kit-bottom-sheet-steps-after {
+  0%,
+  71.774% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  75%,
+  95.968% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  99.194%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes kit-bottom-sheet-steps-touch {
+  0%,
+  3.226% {
+    left: 300px;
+    top: 362px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  6.452%,
+  8.065% {
+    left: 300px;
+    top: 362px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  9.677%,
+  11.29% {
+    left: 300px;
+    top: 362px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  12.903%,
+  16.129% {
+    left: 300px;
+    top: 362px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  23.387%,
+  27.097% {
+    left: 250px;
+    top: 367px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  28.71%,
+  30.323% {
+    left: 250px;
+    top: 367px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  31.935%,
+  33.065% {
+    left: 250px;
+    top: 367px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  40.323%,
+  42.742% {
+    left: 362px;
+    top: 154px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  44.355%,
+  45.968% {
+    left: 362px;
+    top: 154px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  47.581%,
+  50.806% {
+    left: 362px;
+    top: 154px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  59.677%,
+  64.516% {
+    left: 290px;
+    top: 360px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  66.129%,
+  67.742% {
+    left: 290px;
+    top: 360px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  69.355%,
+  70.161% {
+    left: 290px;
+    top: 360px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  73.387%,
+  100% {
+    left: 290px;
+    top: 360px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+}
+
+/*
+ * "Views outside the panel": the counter of an ice cream shop. The button opens the sheet, with its
+ * title on the backdrop, at the top of the screen, and the close button above the panel. The
+ * indicator presses `Pistachio`: a scoop drops on the cone, in view behind the backdrop. Then it
+ * presses the close button.
+ */
+/* The picture is light in both schemes, so the clock is black on it. */
+.kit-screen:has([data-scene='cone'], [data-scene='rename']) .kit-status {
+  color: var(--kit-palette-black);
+}
+.kit-bottom-sheet-counter {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 560px;
+}
+.kit-bottom-sheet-counter > img {
+  margin: 0;
+  border-radius: 0;
+}
+.kit-bottom-sheet-counter > [data-part] {
+  position: absolute;
+  max-width: none;
+}
+.kit-bottom-sheet-counter > [data-part='cone'] {
+  top: 318px;
+  left: 126px;
+  width: 140px;
+}
+.kit-bottom-sheet-counter > [data-part='first'] {
+  top: 216px;
+  left: 116px;
+  width: 160px;
+}
+.kit-bottom-sheet-counter > [data-part='second'] {
+  top: 122px;
+  left: 121px;
+  width: 150px;
+}
+.kit-bottom-sheet-order {
+  position: absolute;
+  top: 600px;
+  right: 0;
+  left: 0;
+}
+.kit-bottom-sheet-scene[data-scene='cone'] .kit-bottom-sheet-action {
+  bottom: calc(34px + var(--kit-spacing-lg));
+}
+.kit-bottom-sheet-flavor .kit-item-media .kit-picture {
+  object-fit: contain;
+  margin: 0;
+  border-radius: 0;
+}
+.kit-bottom-sheet-flavor .kit-item-media {
+  border-radius: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kit-bottom-sheet-scene[data-scene='cone'] {
+    --kit-bottom-sheet-loop: 5.4s;
+  }
+  .kit-bottom-sheet-scene[data-scene='cone'] .kit-bottom-sheet-moving {
+    animation: kit-bottom-sheet-cone-move var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='cone'] .kit-bottom-sheet-layer::before {
+    animation: kit-bottom-sheet-cone-dim var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='cone'] > .kit-touch {
+    animation: kit-bottom-sheet-cone-touch var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='cone'] [data-turn='before'] {
+    animation: kit-bottom-sheet-cone-before var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='cone'] [data-turn='after'] {
+    animation: kit-bottom-sheet-cone-after var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='cone'] [data-demo-press='open'] {
+    animation: kit-bottom-sheet-cone-open var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='cone'] [data-demo-press='row'] {
+    animation: kit-bottom-sheet-cone-row var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='cone'] [data-demo-press='close'] {
+    animation: kit-bottom-sheet-cone-close var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='cone'] .kit-bottom-sheet-title {
+    animation: kit-bottom-sheet-cone-title var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='cone'] [data-part='second'] {
+    animation: kit-bottom-sheet-cone-scoop var(--kit-bottom-sheet-loop) infinite;
+  }
+}
+
+@keyframes kit-bottom-sheet-cone-open {
+  0%,
+  9.259% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  11.111%,
+  12.963% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  15.741%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-bottom-sheet-cone-move {
+  0%,
+  15.741% {
+    translate: 0 100%;
+    animation-timing-function: ease-out;
+  }
+  20.37%,
+  65.741% {
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  70.37%,
+  100% {
+    translate: 0 100%;
+  }
+}
+@keyframes kit-bottom-sheet-cone-dim {
+  0%,
+  15.741% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  20.37%,
+  65.741% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  70.37%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes kit-bottom-sheet-cone-row {
+  0%,
+  32.407% {
+    background: transparent;
+    animation-timing-function: step-end;
+  }
+  32.778% {
+    background: var(--kit-color-muted);
+    animation-timing-function: step-end;
+  }
+  36.481%,
+  100% {
+    background: transparent;
+  }
+}
+@keyframes kit-bottom-sheet-cone-close {
+  0%,
+  59.259% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  61.111%,
+  62.963% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  65.741%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-bottom-sheet-cone-title {
+  0%,
+  15.741% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  20.37%,
+  65.741% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  70.37%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes kit-bottom-sheet-cone-scoop {
+  0%,
+  37.963% {
+    opacity: 0;
+    translate: 0 -90px;
     animation-timing-function: ease-in;
+  }
+  42.593% {
+    opacity: 1;
+    translate: 0 6px;
+    animation-timing-function: ease-out;
+  }
+  44.815% {
+    opacity: 1;
+    translate: 0 -4px;
+    animation-timing-function: ease-in-out;
+  }
+  46.667%,
+  92.593% {
+    opacity: 1;
+    translate: 0 0;
+    animation-timing-function: ease-in;
+  }
+  96.296% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -90px;
+  }
+}
+@keyframes kit-bottom-sheet-cone-before {
+  0%,
+  38.889% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  42.593%,
+  92.593% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  96.296%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes kit-bottom-sheet-cone-after {
+  0%,
+  38.889% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  42.593%,
+  92.593% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  96.296%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes kit-bottom-sheet-cone-touch {
+  0%,
+  3.704% {
+    left: 292px;
+    top: 792px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  7.407%,
+  9.259% {
+    left: 292px;
+    top: 792px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  11.111%,
+  12.963% {
+    left: 292px;
+    top: 792px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  14.815%,
+  18.519% {
+    left: 292px;
+    top: 792px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  27.778%,
+  32.037% {
+    left: 300px;
+    top: 640px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  33.889%,
+  35.741% {
+    left: 300px;
+    top: 640px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  37.593%,
+  45.37% {
+    left: 300px;
+    top: 640px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  54.63%,
+  59.259% {
+    left: 366px;
+    top: 559px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  61.111%,
+  62.963% {
+    left: 366px;
+    top: 559px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  64.815% {
+    left: 366px;
+    top: 559px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  68.519%,
+  100% {
+    left: 366px;
+    top: 559px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+}
+
+/*
+ * "List over a screen that stays usable": the libraries on the map of a city. The sheet has no
+ * backdrop and is always there. The indicator drags its handle from the first snap point (92, the
+ * title above the safe area) to the second one (45% of 852), drags the map, which moves above the
+ * open sheet, brings the sheet back down, then the map back to where it was.
+ */
+.kit-bottom-sheet-scene[data-scene='map'] .kit-bottom-sheet {
+  height: 383px;
+  overflow: hidden;
+}
+/* The bottom safe area of the panel, which stays in place and covers the end of the list. */
+.kit-bottom-sheet-inset {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 34px;
+  background: var(--kit-color-surface);
+}
+/* Larger than the screen, for the room the drag needs. */
+.kit-bottom-sheet-map {
+  position: absolute;
+  top: -80px;
+  left: -90px;
+  width: 640px;
+  height: 900px;
+}
+.kit-bottom-sheet-map > img {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+}
+.kit-preview[data-scheme='light'] .kit-bottom-sheet-map > [data-map='dark'],
+.kit-preview[data-scheme='dark'] .kit-bottom-sheet-map > [data-map='light'] {
+  display: none;
+}
+/* A pin, with its tip at `left` and `top`. */
+.kit-bottom-sheet-pin {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--kit-color-background);
+  border-radius: 50% 50% 50% 0;
+  background: var(--kit-color-accent);
+  translate: -50% -122%;
+  rotate: -45deg;
+}
+.kit-screen .kit-bottom-sheet-pin > .kit-icon {
+  color: var(--kit-color-on-accent);
+  rotate: 45deg;
+  scale: 0.85;
+}
+.kit-bottom-sheet-pin[data-pin='central'] {
+  top: 420px;
+  left: 214px;
+}
+.kit-bottom-sheet-pin[data-pin='harbor'] {
+  top: 372px;
+  left: 448px;
+}
+.kit-bottom-sheet-pin[data-pin='garden'] {
+  top: 246px;
+  left: 262px;
+}
+.kit-bottom-sheet-pin[data-pin='hill'] {
+  top: 640px;
+  left: 150px;
+}
+/* Where the reader stands. */
+.kit-bottom-sheet-me {
+  position: absolute;
+  top: 474px;
+  left: 296px;
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--kit-palette-white);
+  border-radius: 50%;
+  background: var(--kit-color-text);
+  box-shadow: 0 0 0 10px
+    color-mix(in srgb, var(--kit-color-text) 14%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kit-bottom-sheet-scene[data-scene='map'] {
+    --kit-bottom-sheet-loop: 6s;
+  }
+  .kit-bottom-sheet-scene[data-scene='map'] .kit-bottom-sheet-moving {
+    animation: kit-bottom-sheet-map-move var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='map'] .kit-bottom-sheet-map {
+    animation: kit-bottom-sheet-map-pan var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='map'] > .kit-touch {
+    animation: kit-bottom-sheet-map-touch var(--kit-bottom-sheet-loop) infinite;
+  }
+}
+
+@keyframes kit-bottom-sheet-map-move {
+  0%,
+  11.667% {
+    translate: 0 calc(100% - 92px);
+    animation-timing-function: ease-in-out;
+  }
+  21.667%,
+  62.5% {
+    translate: 0 0;
+    animation-timing-function: ease-in-out;
+  }
+  71.667%,
+  100% {
+    translate: 0 calc(100% - 92px);
+  }
+}
+@keyframes kit-bottom-sheet-map-pan {
+  0%,
+  38.333% {
+    translate: 0 0;
+    animation-timing-function: ease-in-out;
+  }
+  49.167%,
+  84.167% {
+    translate: -96px 70px;
+    animation-timing-function: ease-in-out;
+  }
+  94.167%,
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes kit-bottom-sheet-map-touch {
+  0%,
+  3.333% {
+    left: 196px;
+    top: 772px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  6.667%,
+  8.333% {
+    left: 196px;
+    top: 772px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  10%,
+  11.667% {
+    left: 196px;
+    top: 772px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-in-out;
+  }
+  21.667%,
+  22.5% {
+    left: 196px;
+    top: 481px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  24.167%,
+  25% {
+    left: 196px;
+    top: 481px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  33.333%,
+  35% {
+    left: 286px;
+    top: 250px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  36.667%,
+  38.333% {
+    left: 286px;
+    top: 250px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-in-out;
+  }
+  49.167%,
+  50% {
+    left: 190px;
+    top: 320px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  51.667% {
+    left: 190px;
+    top: 320px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  58.333%,
+  60% {
+    left: 196px;
+    top: 481px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  61.667%,
+  62.5% {
+    left: 196px;
+    top: 481px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-in-out;
+  }
+  71.667%,
+  72.5% {
+    left: 196px;
+    top: 772px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  74.167%,
+  74.167% {
+    left: 196px;
+    top: 772px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  80.833%,
+  81.667% {
+    left: 170px;
+    top: 430px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  83.333%,
+  84.167% {
+    left: 170px;
+    top: 430px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-in-out;
+  }
+  94.167%,
+  94.667% {
+    left: 266px;
+    top: 360px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  96.333%,
+  96.333% {
+    left: 266px;
+    top: 360px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  99.667%,
+  100% {
+    left: 266px;
+    top: 360px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+}
+
+/*
+ * "Short form": a list for a party. The indicator presses the pencil, which opens the sheet with the
+ * current name in the field, then the field: the keyboard opens, and the sheet rises with it. The
+ * end of the name is typed, `Save` closes the sheet, and the list has its new name.
+ */
+.kit-bottom-sheet-party {
+  height: 260px;
+}
+.kit-bottom-sheet-party > .kit-picture {
+  margin: 0;
+  border-radius: 0;
+}
+.kit-bottom-sheet-list-title {
+  padding: var(--kit-spacing-md) var(--kit-spacing-xs) var(--kit-spacing-xs)
+    var(--kit-spacing-screen);
+}
+/* The state with reduced motion: the new name is typed, above the keyboard. */
+.kit-bottom-sheet-scene[data-scene='rename'] .kit-bottom-sheet-moving {
+  translate: 0 calc(34px - 336px);
+}
+.kit-bottom-sheet-scene[data-scene='rename'] .kit-bottom-sheet-form {
+  --kit-typed: 11;
+  --kit-focused: 1;
+}
+/* The kit has no keyboard: this one is as high as the one of an iPhone 15 (336). */
+.kit-bottom-sheet-keyboard {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  height: 336px;
+  padding: 32px 3px 0;
+  --key: var(--kit-color-background);
+  background: var(--kit-palette-gray-200);
+}
+.kit-preview[data-scheme='dark'] .kit-bottom-sheet-keyboard {
+  --key: var(--kit-palette-gray-700);
+  background: var(--kit-palette-gray-850);
+}
+.kit-bottom-sheet-keyboard > div {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.kit-bottom-sheet-keyboard span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 33px;
+  height: 43px;
+  border-radius: 5px;
+  background: var(--key);
+  font-size: 22px;
+}
+.kit-bottom-sheet-keyboard span[data-key='space'] {
+  width: 200px;
+  font-size: var(--kit-type-secondary-size);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kit-bottom-sheet-scene[data-scene='rename'] {
+    --kit-bottom-sheet-loop: 6.4s;
+  }
+  .kit-bottom-sheet-scene[data-scene='rename'] .kit-bottom-sheet-moving {
+    animation: kit-bottom-sheet-rename-move var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='rename'] .kit-bottom-sheet-layer::before {
+    animation: kit-bottom-sheet-rename-dim var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='rename'] > .kit-touch {
+    animation: kit-bottom-sheet-rename-touch var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='rename'] [data-turn='before'] {
+    animation: kit-bottom-sheet-rename-before var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='rename'] [data-turn='after'] {
+    animation: kit-bottom-sheet-rename-after var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='rename'] [data-demo-press='open'] {
+    animation: kit-bottom-sheet-rename-open var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='rename'] [data-demo-press='save'] {
+    animation: kit-bottom-sheet-rename-save var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='rename'] .kit-bottom-sheet-form {
+    animation: kit-bottom-sheet-rename-typed var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='rename'] .kit-bottom-sheet-keyboard {
+    animation: kit-bottom-sheet-rename-keyboard var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  /* Each key is darker while it is pressed, at its own time in the loop. */
+  .kit-bottom-sheet-scene[data-scene='rename'] [data-key='space'] {
+    animation: kit-bottom-sheet-rename-key var(--kit-bottom-sheet-loop) 2.3s
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='rename'] [data-key='g'] {
+    animation: kit-bottom-sheet-rename-key var(--kit-bottom-sheet-loop) 2.42s
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='rename'] [data-key='a'] {
+    animation: kit-bottom-sheet-rename-key var(--kit-bottom-sheet-loop) 2.54s
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='rename'] [data-key='m'] {
+    animation: kit-bottom-sheet-rename-key var(--kit-bottom-sheet-loop) 2.66s
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='rename'] [data-key='e'] {
+    animation: kit-bottom-sheet-rename-key var(--kit-bottom-sheet-loop) 2.78s
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='rename'] [data-key='s'] {
+    animation: kit-bottom-sheet-rename-key var(--kit-bottom-sheet-loop) 2.9s
+      infinite;
+  }
+}
+
+@keyframes kit-bottom-sheet-rename-open {
+  0%,
+  7.812% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  9.375%,
+  10.937% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  13.281%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-bottom-sheet-rename-move {
+  0%,
+  13.281% {
+    translate: 0 100%;
+    animation-timing-function: ease-out;
+  }
+  17.188%,
+  28.125% {
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  32.031%,
+  61.719% {
+    translate: 0 calc(34px - 336px);
+    animation-timing-function: ease-out;
+  }
+  65.625%,
+  100% {
+    translate: 0 100%;
+  }
+}
+@keyframes kit-bottom-sheet-rename-dim {
+  0%,
+  13.281% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  17.188%,
+  61.719% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  65.625%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes kit-bottom-sheet-rename-keyboard {
+  0%,
+  28.125% {
+    translate: 0 100%;
+    animation-timing-function: ease-out;
+  }
+  32.031%,
+  61.719% {
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  65.625%,
+  100% {
+    translate: 0 100%;
+  }
+}
+@keyframes kit-bottom-sheet-rename-typed {
+  0%,
+  27.812% {
+    --kit-typed: 5;
+    --kit-focused: 0;
+    animation-timing-function: step-end;
+  }
+  28.125% {
+    --kit-typed: 5;
+    --kit-focused: 1;
+    animation-timing-function: step-end;
+  }
+  35.937% {
+    --kit-typed: 6;
+    --kit-focused: 1;
+    animation-timing-function: step-end;
+  }
+  37.812% {
+    --kit-typed: 7;
+    --kit-focused: 1;
+    animation-timing-function: step-end;
+  }
+  39.688% {
+    --kit-typed: 8;
+    --kit-focused: 1;
+    animation-timing-function: step-end;
+  }
+  41.562% {
+    --kit-typed: 9;
+    --kit-focused: 1;
+    animation-timing-function: step-end;
+  }
+  43.437% {
+    --kit-typed: 10;
+    --kit-focused: 1;
+    animation-timing-function: step-end;
+  }
+  45.312% {
+    --kit-typed: 11;
+    --kit-focused: 1;
+    animation-timing-function: step-end;
+  }
+  61.719% {
+    --kit-typed: 11;
+    --kit-focused: 0;
+    animation-timing-function: step-end;
+  }
+  66.406%,
+  100% {
+    --kit-typed: 5;
+    --kit-focused: 0;
+  }
+}
+@keyframes kit-bottom-sheet-rename-key {
+  0% {
+    background: var(--kit-palette-gray-400);
+    animation-timing-function: step-end;
+  }
+  1.562%,
+  100% {
+    background: var(--key);
+  }
+}
+@keyframes kit-bottom-sheet-rename-save {
+  0%,
+  56.25% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  57.812%,
+  59.375% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  61.719%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-bottom-sheet-rename-before {
+  0%,
+  62.5% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  65.625%,
+  96.094% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  99.219%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes kit-bottom-sheet-rename-after {
+  0%,
+  62.5% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  65.625%,
+  96.094% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  99.219%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes kit-bottom-sheet-rename-touch {
+  0%,
+  3.125% {
+    left: 371px;
+    top: 306px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  6.25%,
+  7.812% {
+    left: 371px;
+    top: 306px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  9.375%,
+  10.937% {
+    left: 371px;
+    top: 306px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  12.5%,
+  15.625% {
+    left: 371px;
+    top: 306px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  23.438%,
+  25% {
+    left: 210px;
+    top: 784px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  26.562%,
+  28.125% {
+    left: 210px;
+    top: 784px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  29.688%,
+  32.812% {
+    left: 210px;
+    top: 784px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  40.625%,
+  49.219% {
+    left: 372px;
+    top: 528px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  53.125%,
+  56.25% {
+    left: 366px;
+    top: 500px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  57.812%,
+  59.375% {
+    left: 366px;
+    top: 500px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  60.938%,
+  61.719% {
+    left: 366px;
+    top: 500px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  64.844%,
+  100% {
+    left: 366px;
+    top: 500px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+}
+
+/*
+ * "Short confirmation": the books borrowed from a library, under the shelf they come from. `Return`
+ * sends the book from its row to its place on the shelf, and the sheet confirms it. `OK` closes it.
+ * The loop ends as the book goes back to its row.
+ */
+.kit-bottom-sheet-bookcase > .kit-type-heading {
+  position: absolute;
+  top: var(--kit-spacing-lg);
+  left: var(--kit-spacing-screen);
+}
+/* The still state, with reduced motion: the book left the list. */
+.kit-bottom-sheet-loan[data-loan='1'] {
+  opacity: 0;
+}
+.kit-bottom-sheet-loan[data-loan='2'] {
+  translate: 0 -72px;
+}
+/* The plank of the shelf, under four covers of 72 by 108. */
+.kit-bottom-sheet-bookcase {
+  position: relative;
+  height: 212px;
+  background:
+    linear-gradient(#a8744c 0 0) no-repeat 0 174px / 100% 14px,
+    linear-gradient(#7d5234 0 0) no-repeat 0 188px / 100% 6px,
+    var(--kit-color-surface);
+}
+.kit-bottom-sheet-spine,
+.kit-bottom-sheet-gap {
+  position: absolute;
+  top: 66px;
+  left: 28px;
+  width: 72px;
+  height: 108px;
+  border-radius: var(--kit-radius-xs);
+}
+.kit-bottom-sheet-spine {
+  overflow: hidden;
+}
+.kit-bottom-sheet-spine > .kit-picture {
+  margin: 0;
+  border-radius: 0;
+}
+.kit-bottom-sheet-spine[data-place='2'] {
+  left: 116px;
+}
+:is(.kit-bottom-sheet-spine[data-place='3'], .kit-bottom-sheet-gap) {
+  left: 204px;
+}
+.kit-bottom-sheet-spine[data-place='4'] {
+  left: 292px;
+}
+.kit-bottom-sheet-gap {
+  border: 1.5px dashed var(--kit-palette-gray-500);
+}
+.kit-bottom-sheet-borrowed {
+  display: block;
+  padding: var(--kit-spacing-lg) var(--kit-spacing-screen) var(--kit-spacing-xs);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kit-bottom-sheet-scene[data-scene='return'] {
+    --kit-bottom-sheet-loop: 5s;
+  }
+  .kit-bottom-sheet-scene[data-scene='return'] .kit-bottom-sheet-moving {
+    animation: kit-bottom-sheet-return-move var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='return'] .kit-bottom-sheet-layer::before {
+    animation: kit-bottom-sheet-return-dim var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='return'] > .kit-touch {
+    animation: kit-bottom-sheet-return-touch var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='return'] [data-demo-press='open'] {
+    animation: kit-bottom-sheet-return-open var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='return'] [data-demo-press='ok'] {
+    animation: kit-bottom-sheet-return-ok var(--kit-bottom-sheet-loop) infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='return'] [data-place='3'] {
+    animation: kit-bottom-sheet-return-book var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='return'] [data-loan='1'] {
+    animation: kit-bottom-sheet-return-loan var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+  .kit-bottom-sheet-scene[data-scene='return'] [data-loan='2'] {
+    animation: kit-bottom-sheet-return-next var(--kit-bottom-sheet-loop)
+      infinite;
+  }
+}
+
+@keyframes kit-bottom-sheet-return-open {
+  0%,
+  10% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  12%,
+  14% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  17%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-bottom-sheet-return-move {
+  0%,
+  29% {
+    translate: 0 100%;
+    animation-timing-function: ease-out;
+  }
+  34%,
+  61% {
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  66%,
+  100% {
+    translate: 0 100%;
+  }
+}
+@keyframes kit-bottom-sheet-return-dim {
+  0%,
+  29% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  34%,
+  61% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  66%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes kit-bottom-sheet-return-ok {
+  0%,
+  54% {
+    scale: 1;
+    animation-timing-function: ease-out;
   }
   56%,
+  58% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  61%,
   100% {
-    left: anchor(--kit-bottom-sheet-pages-pop center);
-    top: anchor(--kit-bottom-sheet-pages-pop center);
+    scale: 1;
+  }
+}
+@keyframes kit-bottom-sheet-return-book {
+  0%,
+  15% {
+    translate: -200px 174px;
+    scale: 0.4;
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  17% {
+    translate: -200px 174px;
+    scale: 0.4;
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  27%,
+  92% {
+    translate: 0 0;
+    scale: 1;
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  96% {
+    translate: 0 0;
+    scale: 1;
+    opacity: 0;
+  }
+  100% {
+    translate: -200px 174px;
+    scale: 0.4;
     opacity: 0;
   }
 }
-
-@keyframes kit-bottom-sheet-pages-touch-press {
+@keyframes kit-bottom-sheet-return-loan {
   0%,
-  15% {
-    scale: 1;
+  17% {
+    opacity: 1;
     animation-timing-function: ease-out;
   }
-  15.5%,
-  20% {
-    scale: 0.85;
+  21%,
+  90% {
+    opacity: 0;
     animation-timing-function: ease-out;
   }
-  21.5%,
-  47.5% {
-    scale: 1;
-    animation-timing-function: ease-out;
-  }
-  48%,
-  52% {
-    scale: 0.85;
-    animation-timing-function: ease-out;
-  }
-  53.5%,
+  94%,
   100% {
+    opacity: 1;
+  }
+}
+@keyframes kit-bottom-sheet-return-next {
+  0%,
+  20% {
+    translate: 0 0;
+    animation-timing-function: ease-in-out;
+  }
+  26%,
+  84% {
+    translate: 0 -72px;
+    animation-timing-function: ease-in-out;
+  }
+  90%,
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes kit-bottom-sheet-return-touch {
+  0%,
+  4% {
+    left: 340px;
+    top: 314px;
+    opacity: 0;
     scale: 1;
+    animation-timing-function: ease-out;
   }
-}
-
-@supports not (anchor-name: --kit-bottom-sheet-pages-push) {
-  .kit-bottom-sheet-pages-demo > .kit-touch {
-    display: none;
+  8%,
+  10% {
+    left: 340px;
+    top: 314px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .kit-bottom-sheet-pages-demo > .kit-bottom-sheet,
-  .kit-bottom-sheet-pages-demo [data-demo-page],
-  .kit-bottom-sheet-pages-demo [data-demo-press] {
-    animation: none;
+  12%,
+  14% {
+    left: 340px;
+    top: 314px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  16%,
+  28% {
+    left: 340px;
+    top: 314px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  40%,
+  54% {
+    left: 290px;
+    top: 356px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  56%,
+  58% {
+    left: 290px;
+    top: 356px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  60%,
+  61% {
+    left: 290px;
+    top: 356px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  65%,
+  100% {
+    left: 290px;
+    top: 356px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
   }
 }
 
