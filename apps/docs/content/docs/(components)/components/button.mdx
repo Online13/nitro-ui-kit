@@ -337,7 +337,7 @@ function ReminderCard({
       </span>
     </span>
   </div>
-  <div className="kit-body" data-gap="lg">
+  <div className="kit-body kit-touch-area kit-button-album-demo" data-gap="lg">
     <div className="kit-row" data-gap="lg">
       <img
         className="kit-button-album-cover"
@@ -355,7 +355,7 @@ function ReminderCard({
       </div>
     </div>
     <div className="kit-row">
-      <span className="kit-button" data-flex>
+      <span className="kit-button" data-flex data-demo-press="1">
         <span className="kit-icon">
           <svg viewBox="0 0 24 24">
             <path d="M8 5v14l11-7z" />
@@ -375,7 +375,7 @@ function ReminderCard({
     <div className="kit-stack" data-gap="xs">
       <div className="kit-row" data-justify="between">
         <span className="kit-type-heading">Top songs</span>
-        <span className="kit-button" data-variant="ghost">
+        <span className="kit-button" data-variant="ghost" data-demo-press="2">
           <span>See all</span>
           <span className="kit-icon">
             <svg viewBox="0 0 24 24">
@@ -417,6 +417,7 @@ function ReminderCard({
         </div>
       </div>
     </div>
+    <span className="kit-touch" aria-hidden />
   </div>
 </PhonePreview>
 

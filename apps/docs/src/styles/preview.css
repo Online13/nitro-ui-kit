@@ -2274,6 +2274,125 @@
 }
 
 /*
+ * A `kit-touch` presses `Play`, whose icon is before the label, then `See all`, whose icon is
+ * after it. It touches beside the icon, never on it: right of `Play`, and on the text of
+ * `See all`. The points are measured from the body: its padding, the cover (120), the gaps and
+ * the rows of buttons.
+ *
+ * The loop lasts 4 seconds. In seconds: the indicator fades in on `Play` (0.2 to 0.4), presses
+ * (0.6) and releases (0.8), glides to `See all` (1.2 to 1.7), presses (1.9), releases (2.1), and
+ * fades out (2.6 to 2.8). A button scales in `motion.press` (0.15, 3.75% of the loop).
+ */
+.kit-button-album-demo {
+  --kit-button-album-loop: 4s;
+  --kit-button-album-play: calc(
+    var(--kit-spacing-md) + 120px + var(--kit-spacing-lg) +
+      var(--kit-size-hit-target) / 2
+  );
+  --kit-button-album-all: calc(
+    var(--kit-button-album-play) + var(--kit-size-hit-target) +
+      var(--kit-spacing-lg)
+  );
+}
+.kit-button-album-demo [data-demo-press='1'] {
+  animation: kit-button-album-press-1 var(--kit-button-album-loop) infinite;
+}
+.kit-button-album-demo [data-demo-press='2'] {
+  animation: kit-button-album-press-2 var(--kit-button-album-loop) infinite;
+}
+.kit-button-album-demo > .kit-touch {
+  animation: kit-button-album-touch var(--kit-button-album-loop) infinite;
+}
+
+@keyframes kit-button-album-press-1 {
+  0%,
+  15% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  18.75%,
+  20% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  23.75%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-button-album-press-2 {
+  0%,
+  47.5% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  51.25%,
+  52.5% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  56.25%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-button-album-touch {
+  0%,
+  5% {
+    top: var(--kit-button-album-play);
+    left: 41%;
+    opacity: 0;
+    scale: 1;
+  }
+  10%,
+  13% {
+    opacity: 1;
+    scale: 1;
+  }
+  15%,
+  20% {
+    scale: 0.85;
+  }
+  22%,
+  30% {
+    top: var(--kit-button-album-play);
+    left: 41%;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  42.5%,
+  45.5% {
+    top: var(--kit-button-album-all);
+    left: 78%;
+    scale: 1;
+  }
+  47.5%,
+  52.5% {
+    scale: 0.85;
+  }
+  54.5%,
+  65% {
+    opacity: 1;
+    scale: 1;
+  }
+  70%,
+  100% {
+    top: var(--kit-button-album-all);
+    left: 78%;
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-button-album-demo [data-demo-press] {
+    animation: none;
+  }
+}
+
+/*
  * The "Destructive action" screen: a list of 12 books, as covers in three columns, and over it the
  * confirmation that deletes the list. A `kit-touch` presses the delete button of the app bar, which
  * opens the confirmation, then the `destructive` button, which closes it and deletes the list. The
