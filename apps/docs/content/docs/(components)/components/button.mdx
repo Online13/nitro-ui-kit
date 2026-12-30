@@ -492,48 +492,81 @@ function InvitationCard({ hike, onJoin, onDecline }: InvitationCardProps) {
 <PhonePreview>
   <div className="kit-app-bar">
     <span className="kit-icon-button">
-      <span className="kit-icon">
+      <span className="kit-icon" data-color="onMuted">
         <svg viewBox="0 0 24 24">
           <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
         </svg>
       </span>
     </span>
   </div>
-  <div className="kit-body" data-gap="xl">
-    <div className="kit-stack" data-gap="xxs">
-      <span className="kit-type-large-title">Huckleberry Finn</span>
-      <span
-        className="kit-button"
-        data-variant="link"
-        data-color="accent"
-        data-self="start"
-      >
-        <span>Mark Twain</span>
-        <span className="kit-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
-          </svg>
-        </span>
+  <div className="kit-body" data-gap="lg">
+    <div className="kit-row" data-gap="lg">
+      <span className="kit-avatar" data-size="large">
+        <img className="kit-picture" src="/avatars/nora.svg" alt="" />
       </span>
+      <div className="kit-stack kit-grow" data-gap="xxs">
+        <span className="kit-type-title">Watercolor basics</span>
+        <div className="kit-touch-area kit-button-course-link">
+          <span className="kit-button" data-variant="link" data-color="accent">
+            <span>Nora Klein</span>
+            <span className="kit-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+              </svg>
+            </span>
+          </span>
+          <span className="kit-touch" aria-hidden />
+        </div>
+      </div>
     </div>
     <div className="kit-stack" data-gap="xs">
       <div className="kit-row" data-justify="between">
-        <span className="kit-type-heading">More by Mark Twain</span>
-        <span className="kit-button" data-variant="link" data-color="accent">
-          <span>See all</span>
-        </span>
+        <span className="kit-type-heading">Reviews</span>
+        <div className="kit-touch-area kit-button-course-link" data-turn="2">
+          <span className="kit-button" data-variant="link" data-color="accent">
+            <span>See all</span>
+          </span>
+          <span className="kit-touch" aria-hidden />
+        </div>
       </div>
-      <div className="kit-item-group">
-        <div className="kit-item">
-          <div className="kit-item-media" data-variant="image">
-            <img className="kit-picture" src="/covers/tom-sawyer.jpg" alt="" />
-          </div>
-          <div className="kit-item-content">
-            <span className="kit-type-body-strong">Tom Sawyer</span>
-            <span className="kit-type-secondary" data-text-color="secondary">
-              Mark Twain, 1876
+      <div className="kit-button-course-reviews">
+        <div
+          className="kit-surface kit-stack kit-button-course-review"
+          data-gap="md"
+        >
+          <div className="kit-row" data-gap="md">
+            <span className="kit-avatar">
+              <img className="kit-picture" src="/avatars/sam.svg" alt="" />
             </span>
+            <div className="kit-stack" data-gap="xxs">
+              <span className="kit-type-body-strong">Sam Reed</span>
+              <span className="kit-type-caption" data-text-color="secondary">
+                2 days ago
+              </span>
+            </div>
           </div>
+          <span className="kit-type-secondary">
+            I painted my first landscape after three lessons.
+          </span>
+        </div>
+        <div
+          className="kit-surface kit-stack kit-button-course-review"
+          data-gap="md"
+        >
+          <div className="kit-row" data-gap="md">
+            <span className="kit-avatar">
+              <img className="kit-picture" src="/avatars/maya.svg" alt="" />
+            </span>
+            <div className="kit-stack" data-gap="xxs">
+              <span className="kit-type-body-strong">Maya Lopez</span>
+              <span className="kit-type-caption" data-text-color="secondary">
+                Last week
+              </span>
+            </div>
+          </div>
+          <span className="kit-type-secondary">
+            Clear steps, and a pace that is easy to follow.
+          </span>
         </div>
       </div>
     </div>
@@ -541,17 +574,22 @@ function InvitationCard({ hike, onJoin, onDecline }: InvitationCardProps) {
 </PhonePreview>
 
 ```tsx
-<View layout={{ gap: spacing.xxs }}>
-  <Title size="large">Huckleberry Finn</Title>
-  <Button
-    variant="link"
-    color="accent"
-    onPress={showAuthor}
-    layout={{ alignSelf: 'flex-start' }}
-  >
-    <ButtonText>Mark Twain</ButtonText>
-    <ButtonIcon source={icons.chevronForward} />
-  </Button>
+<View
+  layout={{ flexDirection: 'row', alignItems: 'center', gap: spacing.lg }}
+>
+  <Avatar source={teacher.picture} size="large" />
+  <View layout={{ flex: 1, gap: spacing.xxs }}>
+    <Title size="medium">Watercolor basics</Title>
+    <Button
+      variant="link"
+      color="accent"
+      onPress={showTeacher}
+      layout={{ alignSelf: 'flex-start' }}
+    >
+      <ButtonText>Nora Klein</ButtonText>
+      <ButtonIcon source={icons.chevronForward} />
+    </Button>
+  </View>
 </View>
 
 <View
@@ -561,8 +599,8 @@ function InvitationCard({ hike, onJoin, onDecline }: InvitationCardProps) {
     justifyContent: 'space-between',
   }}
 >
-  <Title>More by Mark Twain</Title>
-  <Button variant="link" color="accent" onPress={showAll}>
+  <Title>Reviews</Title>
+  <Button variant="link" color="accent" onPress={showReviews}>
     <ButtonText>See all</ButtonText>
   </Button>
 </View>
