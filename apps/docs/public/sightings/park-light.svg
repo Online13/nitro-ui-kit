@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 393 426">
+  <path fill="#e9efdc" d="M0 0h393v426H0z" />
+  <path fill="#b4d596" d="M-10 -10H142C160 40 160 84 138 124 96 114 50 92 -10 108ZM262 268c40 6 70 4 140-4v90H180c10-20 74-42 82-86ZM276 200c40-28 70-32 126-30v74c-50 6-90 2-126-44Z" />
+  <path fill="#cfe5b4" d="M172 -10H300C296 50 300 100 330 144 300 154 276 170 254 188 230 154 196 136 164 132 184 90 186 40 172 -10Z" />
+  <path fill="#f0ece2" d="M326 -10h80v34h-80zM328 38h74v44h-68q-5-22-6-44zM338 96h64v44h-46q-12-20-18-44z" />
+  <path fill="none" stroke="#ffffff" stroke-width="10" d="M313 -10C308 60 322 122 352 160M318 31h90M326 89h80" />
+  <path fill="#efe3c0" d="M-20 196C10 168 52 176 84 186S146 184 170 206 178 252 150 268 104 282 88 306 30 340 -20 330Z" transform="translate(-4 -9) scale(1.045)" />
+  <path fill="#a5d5ec" d="M-20 196C10 168 52 176 84 186S146 184 170 206 178 252 150 268 104 282 88 306 30 340 -20 330Z" />
+  <path fill="#8dc7e4" d="M-20 222c40-22 86-14 112-6s40 14 30 28-44 18-60 40-40 30-82 26Z" />
+  <path fill="none" stroke="#d5dcc4" stroke-width="8" stroke-linecap="round" d="M-10 122C50 104 96 128 150 140S228 170 250 206 262 262 196 300 120 340 104 440M150 140C176 96 172 44 150 -10M250 206C300 170 340 156 410 160M250 206C290 250 330 262 410 254" />
+  <path fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" d="M-10 122C50 104 96 128 150 140S228 170 250 206 262 262 196 300 120 340 104 440M150 140C176 96 172 44 150 -10M250 206C300 170 340 156 410 160M250 206C290 250 330 262 410 254" />
+  <g fill="#93c07a"><circle cx="75" cy="72" r="5"/><circle cx="100" cy="75" r="6"/><circle cx="78" cy="84" r="5"/><circle cx="46" cy="82" r="8"/><circle cx="66" cy="60" r="5"/><circle cx="87" cy="47" r="6"/><circle cx="22" cy="77" r="6"/><circle cx="74" cy="50" r="6"/><circle cx="4" cy="82" r="6"/><circle cx="92" cy="89" r="6"/><circle cx="103" cy="38" r="6"/><circle cx="45" cy="29" r="6"/><circle cx="34" cy="41" r="5"/><circle cx="12" cy="43" r="7"/><circle cx="59" cy="40" r="8"/><circle cx="33" cy="87" r="7"/><circle cx="275" cy="269" r="8"/><circle cx="230" cy="307" r="5"/><circle cx="255" cy="333" r="5"/><circle cx="267" cy="331" r="8"/><circle cx="228" cy="292" r="7"/><circle cx="282" cy="291" r="5"/><circle cx="213" cy="273" r="6"/><circle cx="264" cy="289" r="8"/><circle cx="289" cy="304" r="8"/><circle cx="199" cy="318" r="7"/><circle cx="236" cy="272" r="5"/><circle cx="215" cy="335" r="6"/><circle cx="206" cy="298" r="6"/><circle cx="303" cy="202" r="6"/><circle cx="339" cy="238" r="6"/><circle cx="386" cy="204" r="8"/><circle cx="360" cy="196" r="7"/><circle cx="324" cy="201" r="6"/><circle cx="308" cy="227" r="6"/><circle cx="354" cy="207" r="7"/><circle cx="343" cy="180" r="7"/></g>
+  <g fill="none" stroke="#7fae62" stroke-width="2" stroke-linecap="round"><path d="M150 222v-9M154 223v-12M158 222v-8"/><path d="M158 240v-9M162 241v-12M166 240v-8"/><path d="M20 186v-9M24 187v-12M28 186v-8"/><path d="M40 184v-9M44 185v-12M48 184v-8"/></g>
+  <g font-family="system-ui, -apple-system, Roboto, sans-serif" font-size="13" font-weight="600">
+    <text x="24" y="302" fill="#3c7fa3" font-style="italic">Heron Pond</text>
+    <text x="196" y="40" fill="#55824a">Long Meadow</text>
+  </g>
+</svg>
