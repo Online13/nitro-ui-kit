@@ -2066,6 +2066,98 @@
   }
 }
 
+/*
+ * The "Link" screen: a course, with a link to its teacher under the title and a link at the end
+ * of the header of the reviews. The links have the only accent color of the screen.
+ *
+ * `kit-button-course-link` holds one link and its `kit-touch`, and is as wide as the link. The
+ * loop lasts 4 seconds, and the second link (`data-turn="2"`) runs it half a loop later. In
+ * seconds: the indicator fades in on the link (0.2 to 0.4), presses (0.6 to 0.9) and fades out
+ * (1.2 to 1.4). The link scales in `motion.press` (0.15, 3.75% of the loop).
+ */
+.kit-button-course-link {
+  --kit-button-course-loop: 4s;
+  --kit-button-course-delay: 0s;
+  display: flex;
+  align-self: flex-start;
+}
+.kit-button-course-link[data-turn='2'] {
+  --kit-button-course-delay: calc(var(--kit-button-course-loop) / 2);
+}
+.kit-button-course-link > .kit-button {
+  animation: kit-button-course-press var(--kit-button-course-loop)
+    var(--kit-button-course-delay) infinite;
+}
+/* Low on the link, so that the label stays readable. */
+.kit-button-course-link > .kit-touch {
+  top: 85%;
+  left: 60%;
+  animation: kit-button-course-touch var(--kit-button-course-loop)
+    var(--kit-button-course-delay) infinite;
+}
+
+@keyframes kit-button-course-press {
+  0%,
+  15% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  18.75%,
+  22.5% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  26.25%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-button-course-touch {
+  0%,
+  5% {
+    opacity: 0;
+    scale: 1;
+  }
+  10%,
+  12% {
+    opacity: 1;
+    scale: 1;
+  }
+  15%,
+  22.5% {
+    opacity: 1;
+    scale: 0.85;
+  }
+  25%,
+  30% {
+    opacity: 1;
+    scale: 1;
+  }
+  35%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-button-course-link > .kit-button {
+    animation: none;
+  }
+}
+
+/* The reviews: cards 288 wide in a row that runs past the screen edge. */
+.kit-button-course-reviews {
+  display: flex;
+  gap: var(--kit-spacing-md);
+}
+.kit-button-course-review {
+  flex: none;
+  width: 288px;
+  padding: var(--kit-spacing-lg);
+}
+
 /* ---------- Item ---------- */
 
 /*
