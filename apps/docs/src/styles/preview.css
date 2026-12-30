@@ -738,130 +738,74 @@
 }
 
 /*
- * The "Tappable card" screen: the feed of a reading app. A bar with the wordmark and a bell,
- * text tabs, two columns of posts and covers cut by the edges of the feed like a scrolled list,
- * and a bottom bar. Every card of the feed is a `kit-pressable`.
+ * The "Tappable card" screen: one large book card, and the edge of the next one, in a row that
+ * runs to the edge of the screen like a horizontal list.
  */
-.kit-pressable-feed-bar,
-.kit-pressable-feed-tabs {
+.kit-pressable-books {
   display: flex;
-  align-items: center;
-  /* The icon buttons are wider than their icons: the icons end on the screen padding. */
-  padding: 0 calc(var(--kit-spacing-screen) - 10px) 0 var(--kit-spacing-screen);
-}
-
-.kit-pressable-feed-bar {
-  justify-content: space-between;
-  height: 56px;
-}
-
-/* The word "folio" set in Yellowtail (Astigmatic, Apache License 2.0), drawn in `text`. */
-.kit-pressable-feed-logo {
-  width: 72px;
-  height: 43px;
-  background: var(--kit-color-text);
-  mask: url('../assets/folio-wordmark.svg') center / contain no-repeat;
-}
-
-.kit-pressable-feed-bell {
-  position: relative;
-}
-
-/* The unread dot, with a ring in the background color. */
-.kit-pressable-feed-bell::after {
-  content: '';
-  position: absolute;
-  top: 10px;
-  right: 11px;
-  width: 10px;
-  height: 10px;
-  border: 2px solid var(--kit-color-background);
-  border-radius: 50%;
-  background: var(--kit-color-destructive);
-}
-
-.kit-pressable-feed-tabs {
-  gap: var(--kit-spacing-xl);
-  margin-bottom: var(--kit-spacing-sm);
-  color: var(--kit-color-on-muted);
-}
-
-.kit-pressable-feed-tabs > .kit-icon-button {
-  margin-left: auto;
-}
-
-.kit-pressable-feed-tabs > [data-selected] {
-  color: var(--kit-color-text);
-  box-shadow:
-    0 var(--kit-spacing-xs) var(--kit-color-background),
-    0 calc(var(--kit-spacing-xs) + var(--kit-spacing-xxs)) var(--kit-color-text);
-}
-
-/* Takes the height between the tabs and the bottom bar, and cuts the last cards. */
-.kit-viewport > .kit-pressable-feed {
-  display: grid;
-  flex: 1;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--kit-spacing-sm);
-  align-items: start;
-  padding: 0 var(--kit-spacing-screen);
-  overflow: hidden;
-  /* Its cards don't make the viewport higher than the screen. */
-  contain: size;
-}
-
-/* A post: `layout={{ gap: spacing.md, padding: spacing.md }}`, `cornerRadius: radius.lg`. */
-.kit-pressable-post {
-  padding: var(--kit-spacing-md);
-  border-radius: var(--kit-radius-lg);
-}
-
-.kit-pressable-post-face {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-}
-
-.kit-pressable-feed-picture {
-  display: block;
-  width: 100%;
-  aspect-ratio: 2 / 3;
-  border-radius: var(--kit-radius-lg);
-  object-fit: cover;
-}
-
-/* The first picture of the second column, already scrolled: its top is out of the feed. */
-.kit-pressable-feed-picture[data-scrolled] {
-  height: 120px;
-  aspect-ratio: auto;
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
-  object-position: bottom;
-}
-
-/* The bottom bar, over the 34 point bottom safe area. */
-.kit-pressable-feed-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  padding: var(--kit-spacing-sm) var(--kit-spacing-screen) 34px;
+  gap: var(--kit-spacing-md);
 }
 
 /*
- * A `kit-touch` presses the first post, in a loop of 4 seconds. In seconds: it fades in under
- * the text (0.4 to 0.8), presses (1.2), releases (1.6), and fades out (2 to 2.4). The card
- * scales in `motion.press` (0.15, 3.75% of the loop), ease-out, and back.
+ * The card: `layout={{ width: 304, gap: spacing.md, padding: spacing.sm }}`, `radius.lg`. The
+ * picture has `radius.sm`: the corner of the card less its padding.
  */
-.kit-pressable-feed-demo > .kit-pressable {
-  animation: kit-pressable-feed-press 4s infinite;
-}
-.kit-pressable-feed-demo > .kit-touch {
-  top: 62%;
-  left: 68%;
-  animation: kit-pressable-feed-touch 4s infinite;
+.kit-pressable-book {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kit-spacing-md);
+  width: 304px;
+  padding: var(--kit-spacing-sm);
+  border-radius: var(--kit-radius-lg);
 }
 
-@keyframes kit-pressable-feed-press {
+/* The lower part of a cover, where its illustration is. */
+.kit-pressable-book-picture {
+  display: block;
+  width: 100%;
+  height: 208px;
+  border-radius: var(--kit-radius-sm);
+  object-fit: cover;
+  object-position: 50% 92%;
+}
+
+.kit-pressable-book-text {
+  padding: 0 var(--kit-spacing-sm) var(--kit-spacing-sm);
+  white-space: nowrap;
+}
+
+/* The people who read the book: round portraits that overlap, each with a ring in `surface`. */
+.kit-pressable-book-readers {
+  display: flex;
+  flex: none;
+}
+
+.kit-pressable-book-readers > img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--kit-color-surface);
+}
+
+.kit-pressable-book-readers > img + img {
+  margin-left: calc(var(--kit-spacing-sm) * -1);
+}
+
+/*
+ * A `kit-touch` presses the first card, in a loop of 4 seconds. In seconds: it fades in on
+ * the picture (0.4 to 0.8), presses (1.2), releases (1.6), and fades out (2 to 2.4). The card
+ * scales in `motion.press` (0.15, 3.75% of the loop), ease-out, and back.
+ */
+.kit-pressable-book-demo > .kit-pressable {
+  animation: kit-pressable-book-press 4s infinite;
+}
+.kit-pressable-book-demo > .kit-touch {
+  top: 50%;
+  left: 72%;
+  animation: kit-pressable-book-touch 4s infinite;
+}
+
+@keyframes kit-pressable-book-press {
   0%,
   30% {
     scale: 1;
@@ -878,7 +822,7 @@
   }
 }
 
-@keyframes kit-pressable-feed-touch {
+@keyframes kit-pressable-book-touch {
   0%,
   10% {
     opacity: 0;
@@ -907,7 +851,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kit-pressable-feed-demo > .kit-pressable {
+  .kit-pressable-book-demo > .kit-pressable {
     animation: none;
   }
 }
