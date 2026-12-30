@@ -1775,6 +1775,76 @@
 }
 
 /*
+ * The "Accent color" screen: a table to book, with the two buttons under its details. A `kit-touch`
+ * presses the `accent` one, beside its label, in a loop of 3 seconds. In seconds: it fades in (0.3
+ * to 0.6), presses (0.9 to 1.2) and fades out (1.65 to 1.95). The button scales in `motion.press`
+ * (0.15, 5% of the loop).
+ */
+.kit-button-booking {
+  --kit-button-booking-loop: 3s;
+}
+.kit-button-booking [data-demo-press='1'] {
+  animation: kit-button-booking-press var(--kit-button-booking-loop) infinite;
+}
+/* The middle of the last button, above the bottom safe area (34). */
+.kit-button-booking > .kit-touch {
+  top: calc(100% - 34px - var(--kit-size-hit-target) / 2);
+  left: 70%;
+  animation: kit-button-booking-touch var(--kit-button-booking-loop) infinite;
+}
+
+@keyframes kit-button-booking-press {
+  0%,
+  30% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  35%,
+  40% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  45%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-button-booking-touch {
+  0%,
+  10% {
+    opacity: 0;
+    scale: 1;
+  }
+  20%,
+  26% {
+    opacity: 1;
+    scale: 1;
+  }
+  30%,
+  40% {
+    opacity: 1;
+    scale: 0.85;
+  }
+  45%,
+  55% {
+    opacity: 1;
+    scale: 1;
+  }
+  65%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-button-booking [data-demo-press='1'] {
+    animation: none;
+  }
+}
+
+/*
  * Top preview of the Button page: a `kit-touch` taps the `data-demo-press="1"` button, which
  * shows its loading state, then taps the `data-demo-press="2"` button. Two equal columns, the
  * first button across both: the button centers are at known points of the box, for the
