@@ -12215,6 +12215,744 @@
   );
 }
 
+/*
+ * The use cases of the Card page. In each one, a `kit-touch` plays a loop in an app, and the app
+ * reacts once the press animation is over, as `onPress`. A press is `motion.press` (0.15) down,
+ * the same up. The indicator stays off the texts. With reduced motion, each preview shows the
+ * first frame of its loop.
+ *
+ * "Grid tile with an action": the favorites of a drinks app, two per row, with the pictures of
+ * `public/drinks`. The heart of the first card removes it, and the others take the
+ * places before them. Five cards take turns, four on the screen, so the grid never starts again.
+ * A turn lasts 2.6 seconds. In seconds: the indicator fades in (0.2 to 0.45), presses (0.73) and
+ * releases (1.04), the card fades out (1.2 to 1.4), the others move (1.46 to 1.82), and the next
+ * one fades in at the fourth place (1.82 to 2.08). The cards share one set of keyframes of five
+ * turns, moved by `animation-delay`.
+ */
+.kit-card-media[data-ratio='1:1'] {
+  aspect-ratio: 1;
+}
+.kit-card-media[data-ratio='4:5'] {
+  aspect-ratio: 4 / 5;
+}
+
+.kit-card-drinks {
+  --kit-card-drinks-turn: 2.6s;
+  --kit-card-drinks-column: calc((100% - var(--kit-spacing-lg)) / 2);
+  --kit-card-drinks-x: calc(100% + var(--kit-spacing-lg));
+  --kit-card-drinks-y: calc(100% + var(--kit-spacing-lg));
+  display: grid;
+}
+/* The cards share one cell: `translate` gives them their place. */
+.kit-card-drinks > .kit-card {
+  grid-area: 1 / 1;
+  width: var(--kit-card-drinks-column);
+  animation: kit-card-drinks-move calc(var(--kit-card-drinks-turn) * 5)
+    var(--kit-card-drinks-delay) infinite;
+}
+.kit-card-drinks > .kit-card .kit-icon-button {
+  animation: kit-card-drinks-press calc(var(--kit-card-drinks-turn) * 5)
+    var(--kit-card-drinks-delay) infinite;
+}
+.kit-card-drinks > .kit-card:nth-child(1) {
+  --kit-card-drinks-delay: calc(var(--kit-card-drinks-turn) * -4);
+}
+.kit-card-drinks > .kit-card:nth-child(2) {
+  --kit-card-drinks-delay: calc(var(--kit-card-drinks-turn) * -3);
+  translate: var(--kit-card-drinks-x) 0;
+}
+.kit-card-drinks > .kit-card:nth-child(3) {
+  --kit-card-drinks-delay: calc(var(--kit-card-drinks-turn) * -2);
+  translate: 0 var(--kit-card-drinks-y);
+}
+.kit-card-drinks > .kit-card:nth-child(4) {
+  --kit-card-drinks-delay: calc(var(--kit-card-drinks-turn) * -1);
+  translate: var(--kit-card-drinks-x) var(--kit-card-drinks-y);
+}
+.kit-card-drinks > .kit-card:nth-child(5) {
+  --kit-card-drinks-delay: 0s;
+  opacity: 0;
+}
+
+/* On the lower end edge of the heart: a `spacing.xs` from the corner of the picture. */
+.kit-card-drinks > .kit-touch {
+  top: calc(
+    (393px - var(--kit-spacing-screen) * 2 - var(--kit-spacing-lg)) / 2
+  );
+  left: var(--kit-card-drinks-column);
+  margin: calc((var(--kit-spacing-lg) + var(--kit-spacing-xs)) * -1) 0 0
+    calc((var(--kit-spacing-lg) + var(--kit-spacing-xs)) * -1);
+  animation: kit-card-drinks-touch var(--kit-card-drinks-turn) infinite;
+}
+
+@keyframes kit-card-drinks-move {
+  0%,
+  14% {
+    opacity: 0;
+    scale: 0.95;
+    translate: var(--kit-card-drinks-x) var(--kit-card-drinks-y);
+    animation-timing-function: ease-out;
+  }
+  16%,
+  31.2% {
+    opacity: 1;
+    scale: 1;
+    translate: var(--kit-card-drinks-x) var(--kit-card-drinks-y);
+    animation-timing-function: ease-in-out;
+  }
+  34%,
+  51.2% {
+    translate: 0 var(--kit-card-drinks-y);
+    animation-timing-function: ease-in-out;
+  }
+  54%,
+  71.2% {
+    translate: var(--kit-card-drinks-x) 0;
+    animation-timing-function: ease-in-out;
+  }
+  74%,
+  89.2% {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  90.8%,
+  100% {
+    opacity: 0;
+    scale: 0.95;
+    translate: 0 0;
+  }
+}
+
+@keyframes kit-card-drinks-press {
+  0%,
+  85.6% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  86.75%,
+  88% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  89.15%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-card-drinks-touch {
+  0%,
+  8% {
+    opacity: 0;
+    scale: 1;
+  }
+  17%,
+  28% {
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  33.75%,
+  40% {
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  45.75% {
+    opacity: 1;
+    scale: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
+ * "Carousel tile with two descriptions": a board game app, with the boxes of
+ * `public/board-games`, in cards 160 wide. The loop lasts 6 seconds. In seconds: the indicator
+ * touches the row (0.48) and drags it by one card (0.6 to 1.02), moves onto the second card, then
+ * at the start of the row, presses it (1.62 to 1.92), and its page comes from the end side (2.07
+ * to 2.4). It presses the back button (3.6 to 3.9), the page leaves (4.05 to 4.38), and it drags
+ * the row back (4.98 to 5.4).
+ */
+.kit-card-games {
+  --kit-card-games-loop: 6s;
+  --kit-card-games-width: 160px;
+  --kit-card-games-step: calc(
+    var(--kit-card-games-width) + var(--kit-spacing-lg)
+  );
+  /* The middle of the pictures, below their center. */
+  --kit-card-games-touch: 212px;
+  flex: 1;
+  overflow: hidden;
+}
+
+.kit-card-games-row {
+  display: flex;
+  gap: var(--kit-spacing-lg);
+  animation: kit-card-games-scroll var(--kit-card-games-loop) infinite;
+}
+.kit-card-games-row > .kit-card {
+  flex: none;
+  width: var(--kit-card-games-width);
+}
+.kit-card-games-row > .kit-card:nth-child(2) {
+  animation: kit-card-games-press var(--kit-card-games-loop) infinite;
+}
+
+.kit-card-games-page {
+  position: absolute;
+  inset: 0;
+  background: var(--kit-color-background);
+  translate: 100%;
+  animation: kit-card-games-page var(--kit-card-games-loop) infinite;
+}
+.kit-card-games-page .kit-picture {
+  width: 208px;
+  height: 208px;
+  border-radius: var(--kit-radius-md);
+}
+.kit-card-games-page [data-demo-back] {
+  animation: kit-card-games-back var(--kit-card-games-loop) infinite;
+}
+
+.kit-card-games > .kit-touch {
+  animation:
+    kit-card-games-touch var(--kit-card-games-loop) infinite,
+    kit-card-games-touch-press var(--kit-card-games-loop) infinite;
+}
+
+@keyframes kit-card-games-scroll {
+  0%,
+  10% {
+    translate: 0;
+    animation-timing-function: ease-in-out;
+  }
+  17%,
+  83% {
+    translate: calc(var(--kit-card-games-step) * -1);
+    animation-timing-function: ease-in-out;
+  }
+  90%,
+  100% {
+    translate: 0;
+  }
+}
+
+@keyframes kit-card-games-press {
+  0%,
+  27% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  29.5%,
+  32% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  34.5%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-card-games-page {
+  0%,
+  34.5% {
+    translate: 100%;
+    animation-timing-function: ease-out;
+  }
+  40%,
+  67.5% {
+    translate: 0;
+    animation-timing-function: ease-in;
+  }
+  73%,
+  100% {
+    translate: 100%;
+  }
+}
+
+@keyframes kit-card-games-back {
+  0%,
+  60% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  62.5%,
+  65% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  67.5%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-card-games-touch {
+  0%,
+  3% {
+    left: 290px;
+    top: var(--kit-card-games-touch);
+    opacity: 0;
+  }
+  7%,
+  10% {
+    left: 290px;
+    top: var(--kit-card-games-touch);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  17%,
+  18% {
+    left: calc(290px - var(--kit-card-games-step));
+    top: var(--kit-card-games-touch);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  25%,
+  42% {
+    left: 146px;
+    top: calc(var(--kit-card-games-touch) + 10px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  57%,
+  69% {
+    left: calc(var(--kit-spacing-md) + var(--kit-size-hit-target) / 2 + 8px);
+    top: calc(var(--kit-size-hit-target) / 2 + 10px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  80%,
+  83% {
+    left: 114px;
+    top: var(--kit-card-games-touch);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  90% {
+    left: calc(114px + var(--kit-card-games-step));
+    top: var(--kit-card-games-touch);
+    opacity: 1;
+  }
+  95%,
+  100% {
+    left: calc(114px + var(--kit-card-games-step));
+    top: var(--kit-card-games-touch);
+    opacity: 0;
+  }
+}
+
+/* Down for each drag and each press. */
+@keyframes kit-card-games-touch-press {
+  0%,
+  7% {
+    scale: 1;
+  }
+  9%,
+  17% {
+    scale: 0.85;
+  }
+  19%,
+  27% {
+    scale: 1;
+  }
+  29.5%,
+  32% {
+    scale: 0.85;
+  }
+  34.5%,
+  60% {
+    scale: 1;
+  }
+  62.5%,
+  65% {
+    scale: 0.85;
+  }
+  67.5%,
+  80% {
+    scale: 1;
+  }
+  82%,
+  90% {
+    scale: 0.85;
+  }
+  92%,
+  100% {
+    scale: 1;
+  }
+}
+
+/*
+ * "Extra content under the text": the best rides of a theme park, with the pictures of
+ * `public/rides`. The loop lasts 5 seconds. In seconds: the indicator presses the first card (0.7
+ * to 1), and its picture grows into the page of the ride (1.15 to 1.55), where the rating row has
+ * the number of visitors. It presses the back button (3.1 to 3.4), and the picture goes back to
+ * its place in the grid (3.55 to 3.95). `kit-card-rides-picture` starts over the picture of the
+ * card, of the same size, and shows only while the page is open.
+ */
+.kit-card-rides {
+  --kit-card-rides-loop: 5s;
+  --kit-card-rides-top: calc(
+    var(--kit-size-hit-target) + var(--kit-spacing-md)
+  );
+  --kit-card-rides-column: calc(
+    (393px - var(--kit-spacing-screen) * 2 - var(--kit-spacing-lg)) / 2
+  );
+  /* The height of the picture on the page of the ride. */
+  --kit-card-rides-open: 224px;
+  flex: 1;
+}
+.kit-card-rides-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--kit-spacing-lg);
+}
+.kit-card-rides-list {
+  animation: kit-card-rides-list var(--kit-card-rides-loop) infinite;
+}
+.kit-card-rides-grid > .kit-card:first-child {
+  animation: kit-card-rides-press var(--kit-card-rides-loop) infinite;
+}
+
+.kit-card-rides-page {
+  position: absolute;
+  inset: 0;
+}
+.kit-card-rides-page > .kit-app-bar,
+.kit-card-rides-page > .kit-stack {
+  opacity: 0;
+  animation: kit-card-rides-page var(--kit-card-rides-loop) infinite;
+}
+.kit-card-rides-page [data-demo-back] {
+  animation: kit-card-rides-back var(--kit-card-rides-loop) infinite;
+}
+.kit-card-rides-page > .kit-stack {
+  position: absolute;
+  top: calc(
+    var(--kit-card-rides-top) + var(--kit-card-rides-open) +
+      var(--kit-spacing-md)
+  );
+  left: var(--kit-spacing-screen);
+}
+.kit-card-rides-picture {
+  position: absolute;
+  top: var(--kit-card-rides-top);
+  left: var(--kit-spacing-screen);
+  overflow: hidden;
+  width: var(--kit-card-rides-column);
+  height: calc(var(--kit-card-rides-column) * 1.25);
+  border-radius: var(--kit-radius-sm);
+  opacity: 0;
+  animation: kit-card-rides-picture var(--kit-card-rides-loop) infinite;
+}
+
+.kit-card-rides > .kit-touch {
+  animation:
+    kit-card-rides-touch var(--kit-card-rides-loop) infinite,
+    kit-card-rides-touch-press var(--kit-card-rides-loop) infinite;
+}
+
+@keyframes kit-card-rides-press {
+  0%,
+  14% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  17%,
+  20% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  23%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-card-rides-list {
+  0%,
+  23% {
+    opacity: 1;
+  }
+  27%,
+  75% {
+    opacity: 0;
+  }
+  79%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-card-rides-page {
+  0%,
+  26% {
+    opacity: 0;
+  }
+  31%,
+  71% {
+    opacity: 1;
+  }
+  74%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-card-rides-picture {
+  0%,
+  22.99% {
+    width: var(--kit-card-rides-column);
+    height: calc(var(--kit-card-rides-column) * 1.25);
+    opacity: 0;
+  }
+  23% {
+    width: var(--kit-card-rides-column);
+    height: calc(var(--kit-card-rides-column) * 1.25);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  31%,
+  71% {
+    width: calc(393px - var(--kit-spacing-screen) * 2);
+    height: var(--kit-card-rides-open);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  79% {
+    width: var(--kit-card-rides-column);
+    height: calc(var(--kit-card-rides-column) * 1.25);
+    opacity: 1;
+  }
+  79.01%,
+  100% {
+    width: var(--kit-card-rides-column);
+    height: calc(var(--kit-card-rides-column) * 1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-card-rides-back {
+  0%,
+  62% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  65%,
+  68% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  71%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-card-rides-touch {
+  0%,
+  4% {
+    left: 156px;
+    top: 236px;
+    opacity: 0;
+  }
+  9%,
+  34% {
+    left: 156px;
+    top: 236px;
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  56%,
+  72% {
+    left: calc(var(--kit-spacing-md) + var(--kit-size-hit-target) / 2 + 8px);
+    top: calc(var(--kit-size-hit-target) / 2 + 10px);
+    opacity: 1;
+  }
+  78%,
+  100% {
+    left: calc(var(--kit-spacing-md) + var(--kit-size-hit-target) / 2 + 8px);
+    top: calc(var(--kit-size-hit-target) / 2 + 10px);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-card-rides-touch-press {
+  0%,
+  14% {
+    scale: 1;
+  }
+  17%,
+  20% {
+    scale: 0.85;
+  }
+  23%,
+  62% {
+    scale: 1;
+  }
+  65%,
+  68% {
+    scale: 0.85;
+  }
+  71%,
+  100% {
+    scale: 1;
+  }
+}
+
+/*
+ * "Wide card with a badge and a button": an event of the weekend, with the picture of
+ * `public/events`. `kit-card-event-swap` stacks what shows before and after the press,
+ * `data-demo-state` `open` and `joined`, in one cell. The loop lasts 4.5 seconds. In seconds: the
+ * indicator presses the button (0.72 to 0.99), and at 1.125 the badge has one spot less and the
+ * button is "You're going". It presses again (2.97 to 3.24), and the spot is free at 3.375. The
+ * indicator stays on the end edge of the button, off its label.
+ */
+.kit-card-event {
+  --kit-card-event-loop: 4.5s;
+}
+.kit-card-event-swap {
+  display: grid;
+  justify-items: start;
+  align-self: flex-start;
+}
+.kit-card-event-swap > [data-demo-state] {
+  grid-area: 1 / 1;
+  font-variant-numeric: tabular-nums;
+}
+.kit-card-event-swap > [data-demo-state='open'] {
+  animation: kit-card-event-open var(--kit-card-event-loop) step-end infinite;
+}
+.kit-card-event-swap > [data-demo-state='joined'] {
+  opacity: 0;
+  animation: kit-card-event-joined var(--kit-card-event-loop) step-end infinite;
+}
+.kit-card-event-swap > .kit-button[data-demo-state='open'] {
+  animation:
+    kit-card-event-open var(--kit-card-event-loop) step-end infinite,
+    kit-card-event-press var(--kit-card-event-loop) infinite;
+}
+.kit-card-event-swap > .kit-button[data-demo-state='joined'] {
+  animation:
+    kit-card-event-joined var(--kit-card-event-loop) step-end infinite,
+    kit-card-event-press var(--kit-card-event-loop) infinite;
+}
+.kit-card-event .kit-touch {
+  top: calc(100% - var(--kit-spacing-xs));
+  left: calc(100% - var(--kit-spacing-xs));
+  animation: kit-card-event-touch var(--kit-card-event-loop) infinite;
+}
+
+@keyframes kit-card-event-open {
+  0%,
+  75% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 0;
+  }
+}
+@keyframes kit-card-event-joined {
+  0%,
+  75% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-card-event-press {
+  0%,
+  16% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  19.33%,
+  22% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  25%,
+  66% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  69.33%,
+  72% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  75%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-card-event-touch {
+  0%,
+  5% {
+    opacity: 0;
+    scale: 1;
+  }
+  11%,
+  16% {
+    opacity: 1;
+    scale: 1;
+  }
+  19.33%,
+  22% {
+    opacity: 1;
+    scale: 0.85;
+  }
+  25%,
+  30% {
+    opacity: 1;
+    scale: 1;
+  }
+  36%,
+  55% {
+    opacity: 0;
+    scale: 1;
+  }
+  61%,
+  66% {
+    opacity: 1;
+    scale: 1;
+  }
+  69.33%,
+  72% {
+    opacity: 1;
+    scale: 0.85;
+  }
+  75%,
+  80% {
+    opacity: 1;
+    scale: 1;
+  }
+  86%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-card-drinks *,
+  .kit-card-games *,
+  .kit-card-rides *,
+  .kit-card-event * {
+    animation: none !important;
+  }
+}
+
 /* ---------- StateView ---------- */
 
 /*
@@ -17538,8 +18276,458 @@
   justify-content: center;
 }
 
+/*
+ * The "Loading the next page" screen: the journal of a mushroom picker, by month, down to the bottom
+ * of the screen. A `kit-touch` drags the list to its end, where the footer shows the Spinner. The
+ * next page takes the place of the footer, and a second drag shows it. The list then goes back to
+ * its start, and the footer comes back out of sight.
+ *
+ * The rows are 84 high (a 56 picture and the padding of `Item`), the months 48. The first page is
+ * 552 high, the footer 56 and the bottom safe area 34: in the 426 of the viewport, the end is a
+ * scroll of 216. The second drag is three rows long.
+ *
+ * The loop lasts 6.4 seconds, 8 `motion.pulse`, so the Spinner ends each loop on a full turn. In
+ * seconds: the indicator fades in (0.2 to 0.4), drags (0.5 to 1.05) and fades out (1.25). The next
+ * page is there at 3. The indicator fades in (3.3 to 3.5), drags (3.6 to 4.2) and fades out (4.4).
+ * The list goes back to its start from 5.4 to 5.9. With reduced motion, the list is at its end,
+ * with the Spinner.
+ */
+.kit-spinner-list {
+  --kit-spinner-list-loop: 6.4s;
+  height: 426px;
+  overflow: hidden;
+}
+
+.kit-spinner-list-content {
+  transform: translateY(-216px);
+}
+
+.kit-spinner-list-month {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 var(--kit-spacing-lg);
+}
+
+.kit-spinner-list .kit-item-media {
+  width: 56px;
+  height: 56px;
+}
+
+/* The footer and the next page start at the same place, and one shows at a time. */
+.kit-spinner-list-end {
+  display: grid;
+  align-items: start;
+}
+.kit-spinner-list-end > * {
+  grid-area: 1 / 1;
+}
+.kit-spinner-list-next {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kit-spinner-list-content {
+    animation: kit-spinner-list-scroll var(--kit-spinner-list-loop) infinite;
+  }
+  .kit-spinner-list .kit-spinner-footer {
+    animation: kit-spinner-list-loading var(--kit-spinner-list-loop) step-end
+      infinite;
+  }
+  .kit-spinner-list-next {
+    animation: kit-spinner-list-loaded var(--kit-spinner-list-loop) step-end
+      infinite;
+  }
+  .kit-spinner-list > .kit-touch {
+    left: 330px;
+    animation: kit-spinner-list-touch var(--kit-spinner-list-loop) infinite;
+  }
+}
+
+@keyframes kit-spinner-list-scroll {
+  0%,
+  7.8125% {
+    transform: translateY(0px);
+    animation-timing-function: ease-in-out;
+  }
+  16.4062%,
+  56.25% {
+    transform: translateY(-216px);
+    animation-timing-function: ease-in-out;
+  }
+  65.625%,
+  84.375% {
+    transform: translateY(-468px);
+    animation-timing-function: ease-in-out;
+  }
+  92.1875%,
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes kit-spinner-list-loading {
+  0% {
+    visibility: visible;
+  }
+  46.875% {
+    visibility: hidden;
+  }
+  92.1875%,
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-spinner-list-loaded {
+  0% {
+    visibility: hidden;
+  }
+  46.875% {
+    visibility: visible;
+  }
+  92.1875%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+/* The indicator moves with the list: 216, then 252. */
+@keyframes kit-spinner-list-touch {
+  0%,
+  3.125% {
+    top: 350px;
+    opacity: 0;
+    scale: 1;
+  }
+  6.25% {
+    top: 350px;
+    opacity: 1;
+    scale: 1;
+  }
+  7.8125% {
+    top: 350px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-in-out;
+  }
+  16.4062% {
+    top: 134px;
+    opacity: 1;
+    scale: 0.85;
+  }
+  17.9687% {
+    top: 134px;
+    opacity: 1;
+    scale: 1;
+  }
+  19.5312% {
+    top: 134px;
+    opacity: 0;
+    scale: 1;
+  }
+  20.3125%,
+  51.5625% {
+    top: 370px;
+    opacity: 0;
+    scale: 1;
+  }
+  54.6875% {
+    top: 370px;
+    opacity: 1;
+    scale: 1;
+  }
+  56.25% {
+    top: 370px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-in-out;
+  }
+  65.625% {
+    top: 118px;
+    opacity: 1;
+    scale: 0.85;
+  }
+  67.1875% {
+    top: 118px;
+    opacity: 1;
+    scale: 1;
+  }
+  68.75%,
+  100% {
+    top: 118px;
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
+ * The "Waiting for the first data" screen: a list of parcels. A `kit-touch` presses the first one,
+ * whose screen comes in from the right over the list, with only its back button and the Spinner.
+ * The data arrives: where the parcel is, with the van that drives to the door. The indicator then
+ * presses the back button. It stays clear of the texts and of the back icon.
+ *
+ * The loop lasts 6.4 seconds, 8 `motion.pulse`, so the Spinner ends each loop on a full turn. In
+ * seconds: the indicator fades in (0.3 to 0.5), presses (0.7 to 0.95) and fades out (1.3). The
+ * screen comes in from 1 to 1.35. The Spinner shows until 3, then the van drives until 4.2. The
+ * indicator presses the back button (5.05 to 5.3), and the screen goes out from 5.35 to 5.7. With
+ * reduced motion, the screen of the parcel stays, with the Spinner.
+ */
+.kit-spinner-parcel {
+  --kit-spinner-parcel-loop: 6.4s;
+  height: 367px;
+  overflow: hidden;
+}
+
+.kit-spinner-parcel-list,
+.kit-spinner-parcel-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--kit-color-background);
+}
+
+.kit-spinner-parcel-list .kit-app-bar {
+  margin-bottom: var(--kit-spacing-sm);
+}
+.kit-spinner-parcel-list .kit-item-media {
+  width: 64px;
+  height: 64px;
+}
+
+/* The details take the place of the Spinner, under the app bar. */
+.kit-spinner-parcel-details {
+  position: absolute;
+  inset: var(--kit-size-hit-target) 0 0;
+  visibility: hidden;
+}
+
+.kit-spinner-parcel-street {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+  border-radius: var(--kit-radius-md);
+}
+
+/* Before the door of the second house. */
+.kit-spinner-parcel-street > .kit-spinner-parcel-van {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  width: 116px;
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+  transform: translateX(96px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kit-spinner-parcel-list {
+    animation: kit-spinner-parcel-list var(--kit-spinner-parcel-loop) infinite;
+  }
+  .kit-spinner-parcel-screen {
+    animation: kit-spinner-parcel-screen var(--kit-spinner-parcel-loop) infinite;
+  }
+  .kit-spinner-parcel .kit-spinner-screen {
+    animation: kit-spinner-parcel-loading var(--kit-spinner-parcel-loop)
+      step-end infinite;
+  }
+  .kit-spinner-parcel-details {
+    animation: kit-spinner-parcel-loaded var(--kit-spinner-parcel-loop) step-end
+      infinite;
+  }
+  .kit-spinner-parcel-street > .kit-spinner-parcel-van {
+    animation: kit-spinner-parcel-van var(--kit-spinner-parcel-loop) infinite;
+  }
+  .kit-spinner-parcel [data-demo-press='1'] {
+    animation: kit-spinner-parcel-press var(--kit-spinner-parcel-loop) step-end
+      infinite;
+  }
+  .kit-spinner-parcel [data-demo-press='2'] {
+    animation: kit-spinner-parcel-back var(--kit-spinner-parcel-loop) infinite;
+  }
+  .kit-spinner-parcel > .kit-touch {
+    animation: kit-spinner-parcel-touch var(--kit-spinner-parcel-loop) infinite;
+  }
+}
+
+@keyframes kit-spinner-parcel-list {
+  0%,
+  15.625% {
+    transform: translateX(0);
+    animation-timing-function: ease-out;
+  }
+  21.0938%,
+  83.5937% {
+    transform: translateX(-30%);
+    animation-timing-function: ease-out;
+  }
+  89.0625%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes kit-spinner-parcel-screen {
+  0%,
+  15.625% {
+    transform: translateX(100%);
+    animation-timing-function: ease-out;
+  }
+  21.0938%,
+  83.5937% {
+    transform: translateX(0);
+    animation-timing-function: ease-out;
+  }
+  89.0625%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes kit-spinner-parcel-loading {
+  0% {
+    visibility: visible;
+  }
+  46.875% {
+    visibility: hidden;
+  }
+  89.0625%,
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-spinner-parcel-loaded {
+  0% {
+    visibility: hidden;
+  }
+  46.875% {
+    visibility: visible;
+  }
+  89.0625%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-spinner-parcel-van {
+  0%,
+  46.875% {
+    transform: translateX(-120px);
+    animation-timing-function: ease-out;
+  }
+  65.625%,
+  100% {
+    transform: translateX(96px);
+  }
+}
+
+/* An `Item` is `muted` while pressed, with no animation. */
+@keyframes kit-spinner-parcel-press {
+  0% {
+    background: none;
+  }
+  10.9375% {
+    background: var(--kit-color-muted);
+  }
+  14.8437%,
+  100% {
+    background: none;
+  }
+}
+
+/* A press takes `motion.press` (0.15). */
+@keyframes kit-spinner-parcel-back {
+  0%,
+  78.9062% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  81.25%,
+  82.8125% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  85.1562%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-spinner-parcel-touch {
+  0%,
+  4.6875% {
+    left: 318px;
+    top: 98px;
+    opacity: 0;
+    scale: 1;
+  }
+  7.8125%,
+  9.375% {
+    left: 318px;
+    top: 98px;
+    opacity: 1;
+    scale: 1;
+  }
+  10.9375%,
+  14.8437% {
+    left: 318px;
+    top: 98px;
+    opacity: 1;
+    scale: 0.85;
+  }
+  16.4062% {
+    left: 318px;
+    top: 98px;
+    opacity: 1;
+    scale: 1;
+  }
+  20.3125% {
+    left: 318px;
+    top: 98px;
+    opacity: 0;
+    scale: 1;
+  }
+  21.0938%,
+  71.875% {
+    left: 56px;
+    top: 40px;
+    opacity: 0;
+    scale: 1;
+  }
+  75%,
+  77.3438% {
+    left: 56px;
+    top: 40px;
+    opacity: 1;
+    scale: 1;
+  }
+  78.9062%,
+  82.8125% {
+    left: 56px;
+    top: 40px;
+    opacity: 1;
+    scale: 0.85;
+  }
+  84.375% {
+    left: 56px;
+    top: 40px;
+    opacity: 1;
+    scale: 1;
+  }
+  87.5%,
+  100% {
+    left: 56px;
+    top: 40px;
+    opacity: 0;
+    scale: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .kit-spinner > span {
+  .kit-spinner {
     animation: none;
   }
 }
@@ -26293,6 +27481,616 @@
   .kit-toast-demo > .kit-toast,
   .kit-toast-demo > [data-demo-press] {
     animation: none;
+  }
+}
+
+/*
+ * The use cases. `kit-message` shows and hides the toasts, on the loop of each screen: see Messages.
+ * With reduced motion, each screen stands still with its toast shown.
+ */
+.kit-toast-layer > .kit-message {
+  --slide: calc(var(--kit-spacing-xl) * -1);
+}
+.kit-message > .kit-toast {
+  display: block;
+}
+/* The Dynamic Island is over the toasts that slide under it. */
+.kit-toast-camp,
+.kit-toast-screens {
+  isolation: isolate;
+}
+.kit-screen:has(.kit-toast-camp, .kit-toast-screens) .kit-status {
+  z-index: 1;
+}
+/* As wide as the back button: the title is in the middle of the screen. */
+.kit-toast-camp > .kit-app-bar::after,
+.kit-toast-reader .kit-app-bar::after {
+  width: var(--kit-size-hit-target);
+  content: '';
+}
+/* A screen from the top of the phone, under the status bar, which stays over it. */
+.kit-toast-screens {
+  position: relative;
+  flex: none;
+  height: calc(367px + 59px + var(--kit-status-gap));
+  margin-top: calc(-59px - var(--kit-status-gap));
+  overflow: hidden;
+}
+.kit-toast-screen {
+  position: absolute;
+  inset: 0;
+  padding-top: calc(59px + var(--kit-status-gap));
+  background: var(--kit-color-background);
+}
+/* The site rounds the images of a page and gives them a margin: the box does it here. */
+.kit-toast-picture {
+  overflow: hidden;
+  border-radius: var(--kit-radius-md);
+}
+.kit-toast-picture > .kit-picture {
+  margin: 0;
+  border-radius: 0;
+}
+
+/*
+ * "Confirm what was done": the packing list of a weekend, shared with friends.
+ *
+ * The loop lasts 6 seconds. In seconds: the indicator shows beside the button (0.3 to 0.6), glides
+ * onto it, beside the label (to 1.2), presses (1.26), releases (1.5) and fades out (1.8 to 2.1). The
+ * toast comes when the press animation ends (1.65) and leaves after its 3 seconds (4.65).
+ */
+.kit-toast-camp {
+  --kit-message-loop: 6;
+  height: 100%;
+}
+.kit-toast-camp > .kit-body {
+  gap: var(--kit-spacing-lg);
+}
+.kit-toast-camp .kit-toast-picture {
+  height: 168px;
+}
+.kit-toast-camp-people {
+  display: flex;
+}
+.kit-toast-camp-people > .kit-avatar {
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--kit-color-background);
+}
+.kit-toast-camp-people > .kit-avatar + .kit-avatar {
+  margin-left: calc(var(--kit-spacing-sm) * -1);
+}
+.kit-toast-camp [data-demo-press] {
+  animation: kit-toast-camp-press 6s infinite;
+}
+.kit-toast-camp > .kit-touch {
+  animation: kit-toast-camp-touch 6s infinite;
+}
+@keyframes kit-toast-camp-press {
+  0%,
+  21% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  23.5%,
+  25% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  27.5%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-toast-camp-touch {
+  0%,
+  5% {
+    left: 88%;
+    top: 352px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    left: 88%;
+    top: 352px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  20%,
+  21% {
+    left: 76%;
+    top: 326px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  23.5%,
+  25% {
+    left: 76%;
+    top: 326px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  27.5%,
+  30% {
+    left: 76%;
+    top: 326px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in;
+  }
+  35%,
+  100% {
+    left: 76%;
+    top: 326px;
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
+ * "Say that a task is finished": a book is downloaded, and the toast comes on another screen.
+ *
+ * The loop lasts 9 seconds. In seconds: the indicator taps the cover (0.9 to 1.1) and the page of the
+ * book is pushed (1.25 to 1.65). It taps Download (2.6 to 2.8), and the button loads from 2.95. It
+ * taps back (3.9 to 4.1), and the page slides out (4.25 to 4.65). The file is saved a little later:
+ * the toast comes at 5.4 and leaves after its 3 seconds, at 8.4.
+ */
+.kit-toast-offline {
+  --kit-message-loop: 9;
+}
+.kit-toast-offline [data-screen='book'] {
+  box-shadow: 0 0 24px var(--kit-palette-black-alpha-20);
+  translate: 108% 0;
+  animation: kit-toast-offline-book 9s infinite;
+}
+.kit-toast-offline [data-screen='explore'] {
+  animation: kit-toast-offline-explore 9s infinite;
+}
+.kit-toast-offline-books {
+  display: flex;
+  gap: var(--kit-spacing-lg);
+  padding: var(--kit-spacing-md) var(--kit-spacing-screen);
+}
+.kit-toast-offline-books > div {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--kit-spacing-md);
+  width: 156px;
+}
+.kit-toast-offline-books .kit-toast-picture {
+  height: 234px;
+}
+.kit-toast-offline [data-screen='book'] .kit-body {
+  gap: var(--kit-spacing-lg);
+  padding-top: 0;
+}
+.kit-toast-offline [data-screen='book'] .kit-toast-picture {
+  width: 122px;
+  height: 183px;
+}
+/* The two states of the button, one over the other. */
+.kit-toast-offline-swap {
+  display: grid;
+  align-self: stretch;
+}
+.kit-toast-offline-swap > * {
+  grid-area: 1 / 1;
+}
+.kit-toast-offline [data-demo-press='cover'] {
+  animation: kit-toast-offline-press-cover 9s infinite;
+}
+.kit-toast-offline [data-demo-press='download'] {
+  animation: kit-toast-offline-press-download 9s infinite;
+}
+.kit-toast-offline [data-demo-press='back'] {
+  animation: kit-toast-offline-press-back 9s infinite;
+}
+.kit-toast-offline [data-demo-state='idle'] {
+  animation: kit-toast-offline-idle 9s step-end infinite;
+}
+.kit-toast-offline [data-demo-state='loading'] {
+  opacity: 0;
+  animation: kit-toast-offline-loading 9s step-end infinite;
+}
+.kit-toast-offline > .kit-touch {
+  animation: kit-toast-offline-touch 9s infinite;
+}
+@keyframes kit-toast-offline-press-cover {
+  0%,
+  10% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  11.67%,
+  12.22% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  13.89%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-toast-offline-press-download {
+  0%,
+  28.89% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  30.56%,
+  31.11% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  32.78%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-toast-offline-press-back {
+  0%,
+  43.33% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  45%,
+  45.56% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  47.22%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes kit-toast-offline-book {
+  0%,
+  13.89% {
+    translate: 108% 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  18.33%,
+  47.22% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  51.67%,
+  100% {
+    translate: 108% 0;
+  }
+}
+@keyframes kit-toast-offline-explore {
+  0%,
+  13.89% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  18.33%,
+  47.22% {
+    translate: -30% 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  51.67%,
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes kit-toast-offline-idle {
+  0% {
+    opacity: 1;
+  }
+  32.78% {
+    opacity: 0;
+  }
+  53.33%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes kit-toast-offline-loading {
+  0% {
+    opacity: 0;
+  }
+  32.78% {
+    opacity: var(--kit-opacity-disabled);
+  }
+  53.33%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes kit-toast-offline-touch {
+  0%,
+  1.67% {
+    left: 200px;
+    top: 330px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  4.44% {
+    left: 200px;
+    top: 330px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  10% {
+    left: 128px;
+    top: 300px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  11.67%,
+  12.22% {
+    left: 128px;
+    top: 300px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  13.89%,
+  18.89% {
+    left: 128px;
+    top: 300px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  26.67%,
+  28.89% {
+    left: 78%;
+    top: 398px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  30.56%,
+  31.11% {
+    left: 78%;
+    top: 398px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  32.78%,
+  35.56% {
+    left: 78%;
+    top: 398px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  42.78%,
+  43.33% {
+    left: 38px;
+    top: 97px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  45%,
+  45.56% {
+    left: 38px;
+    top: 97px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  47.22% {
+    left: 38px;
+    top: 97px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in;
+  }
+  50.56%,
+  100% {
+    left: 38px;
+    top: 97px;
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/*
+ * "A message with a picture": a book is read while a friend writes.
+ *
+ * The loop lasts 8 seconds. In seconds: the indicator drags the page up (0.8 to 1.5), and the message
+ * comes (2.1). It is read, then the indicator swipes it towards the top (4.6 to 4.8), beside the name:
+ * the toast follows it, and leaves from there. The indicator drags the page back down (6.3 to 7).
+ */
+.kit-toast-reader {
+  --kit-message-loop: 8;
+  --kit-toast-reader-scroll: -96px;
+  --kit-toast-reader-swipe: -44px;
+}
+.kit-toast-reader .kit-app-bar {
+  position: relative;
+  z-index: 1;
+  background: var(--kit-color-background);
+}
+/* The bar and the status bar over the page that scrolls. */
+.kit-toast-reader .kit-app-bar::before {
+  position: absolute;
+  inset: calc(-59px - var(--kit-status-gap)) 0 100%;
+  background: var(--kit-color-background);
+  content: '';
+}
+.kit-toast-reader .kit-toast-layer {
+  z-index: 1;
+}
+.kit-toast-reader .kit-toast-picture {
+  height: 176px;
+}
+.kit-toast-reader-page {
+  animation: kit-toast-reader-scroll 8s infinite;
+}
+.kit-toast-reader .kit-toast-message {
+  animation: kit-toast-reader-swipe 8s infinite;
+}
+.kit-toast-reader .kit-toast-message .kit-picture {
+  margin: 0;
+}
+.kit-toast-reader > .kit-touch {
+  z-index: 2;
+  animation: kit-toast-reader-touch 8s infinite;
+}
+@keyframes kit-toast-reader-scroll {
+  0%,
+  10% {
+    translate: 0 0;
+    animation-timing-function: ease-in-out;
+  }
+  18.75%,
+  78.75% {
+    translate: 0 var(--kit-toast-reader-scroll);
+    animation-timing-function: ease-in-out;
+  }
+  87.5%,
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes kit-toast-reader-swipe {
+  0%,
+  57.5% {
+    translate: 0 0;
+    animation-timing-function: ease-in;
+  }
+  60%,
+  65% {
+    translate: 0 var(--kit-toast-reader-swipe);
+    animation-timing-function: step-end;
+  }
+  66.25%,
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes kit-toast-reader-touch {
+  0%,
+  3.75% {
+    left: 88%;
+    top: 262px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  7.5% {
+    left: 88%;
+    top: 262px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  9.38%,
+  10% {
+    left: 88%;
+    top: 262px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-in-out;
+  }
+  18.75% {
+    left: 88%;
+    top: 166px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  22.5% {
+    left: 88%;
+    top: 166px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  48.75% {
+    left: calc(50% + 52px);
+    top: 88px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  53.75% {
+    left: calc(50% + 52px);
+    top: 88px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  55.62%,
+  57.5% {
+    left: calc(50% + 52px);
+    top: 88px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-in;
+  }
+  60% {
+    left: calc(50% + 52px);
+    top: calc(88px + var(--kit-toast-reader-swipe));
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  63.12% {
+    left: calc(50% + 52px);
+    top: calc(88px + var(--kit-toast-reader-swipe) - 12px);
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  71.25% {
+    left: 88%;
+    top: 166px;
+    opacity: 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  75% {
+    left: 88%;
+    top: 166px;
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  77.5%,
+  78.75% {
+    left: 88%;
+    top: 166px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-in-out;
+  }
+  87.5% {
+    left: 88%;
+    top: 262px;
+    opacity: 1;
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  91.25%,
+  100% {
+    left: 88%;
+    top: 262px;
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-toast-camp *,
+  .kit-toast-offline *,
+  .kit-toast-reader * {
+    animation: none !important;
   }
 }
 
