@@ -222,96 +222,159 @@ function BookRow({ book, onPress }: { book: Book; onPress: () => void }) {
 `ItemMedia` `variant="icon"` puts an icon on a `muted` square, so a column of rows lines up. The description shows the current value, and the chevron says the row opens a screen.
 
 <PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Settings</span>
-  </div>
-  <div className="kit-item" data-pressable>
-    <div className="kit-item-media" data-variant="icon">
-      <span className="kit-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M14.4 6 14 4H5v17h2v-7h5.6l.4 2h7V6z" />
-        </svg>
-      </span>
+  <div className="kit-touch-area kit-input-loop kit-input-screens kit-item-coffee">
+    <div className="kit-input-screen" data-screen="home">
+      <div className="kit-app-bar">
+        <span className="kit-icon-button">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+            </svg>
+          </span>
+        </span>
+        <span className="kit-app-bar-title kit-type-heading">
+          Coffee machine
+        </span>
+      </div>
+      <div className="kit-item-cup">
+        <img className="kit-picture" src="/coffee/mild.svg" alt="" />
+        <img className="kit-picture" src="/coffee/strong.svg" alt="" />
+      </div>
+      <div
+        className="kit-item"
+        data-beat="press"
+        style={{ '--from': 12, '--to': 14 }}
+      >
+        <div className="kit-item-media" data-variant="icon">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2c-5.33 4.55-8 8.48-8 11.8 0 4.98 3.8 8.2 8 8.2s8-3.22 8-8.2c0-3.32-2.67-7.25-8-11.8z" />
+            </svg>
+          </span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Strength</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            <span className="kit-input-swap">
+              <span data-beat="show" style={{ '--from': 0, '--to': 39 }}>
+                Mild
+              </span>
+              <span data-beat="show" style={{ '--from': 39, '--to': 97 }}>
+                Strong
+              </span>
+              <span data-beat="show" style={{ '--from': 97, '--to': 100 }}>
+                Mild
+              </span>
+            </span>
+          </span>
+        </div>
+        <div className="kit-item-actions">
+          <span className="kit-icon" data-size="20" data-color="onMuted">
+            <svg viewBox="0 0 24 24">
+              <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+            </svg>
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="icon">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.9 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z" />
+            </svg>
+          </span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Cup size</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Large, 240 ml
+          </span>
+        </div>
+        <div className="kit-item-actions">
+          <span className="kit-icon" data-size="20" data-color="onMuted">
+            <svg viewBox="0 0 24 24">
+              <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+            </svg>
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="icon">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M22 5.72l-4.6-3.86-1.29 1.53 4.6 3.86L22 5.72zM7.88 3.39 6.6 1.86 2 5.71l1.29 1.53 4.59-3.85zM12.5 8H11v6l4.75 2.85.75-1.23-4-2.37V8zM12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 16c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z" />
+            </svg>
+          </span>
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">First cup</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Every day at 7 AM
+          </span>
+        </div>
+        <div className="kit-item-actions">
+          <span className="kit-icon" data-size="20" data-color="onMuted">
+            <svg viewBox="0 0 24 24">
+              <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+            </svg>
+          </span>
+        </div>
+      </div>
     </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">Reading goal</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        20 books in 2026
-      </span>
+    <div className="kit-input-screen" data-screen="search">
+      <div className="kit-app-bar">
+        <span className="kit-icon-button">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+            </svg>
+          </span>
+        </span>
+        <span className="kit-app-bar-title kit-type-heading">Strength</span>
+      </div>
+      <div className="kit-item-cup">
+        <img className="kit-picture" src="/coffee/mild.svg" alt="" />
+        <img className="kit-picture" src="/coffee/strong.svg" alt="" />
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Mild</span>
+        </div>
+        <div className="kit-item-actions">
+          <span data-beat="show" style={{ '--from': 0, '--to': 39 }}>
+            <span className="kit-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+              </svg>
+            </span>
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Balanced</span>
+        </div>
+      </div>
+      <div
+        className="kit-item"
+        data-beat="press"
+        style={{ '--from': 37, '--to': 39 }}
+      >
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Strong</span>
+        </div>
+        <div className="kit-item-actions">
+          <span data-beat="show" style={{ '--from': 39, '--to': 97 }}>
+            <span className="kit-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+              </svg>
+            </span>
+          </span>
+        </div>
+      </div>
     </div>
-    <div className="kit-item-actions">
-      <span className="kit-icon" data-size="20" data-color="onMuted">
-        <svg viewBox="0 0 24 24">
-          <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
-        </svg>
-      </span>
-    </div>
-  </div>
-  <div className="kit-item" data-pressable>
-    <div className="kit-item-media" data-variant="icon">
-      <span className="kit-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
-        </svg>
-      </span>
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">Reminders</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Every day at 9 PM
-      </span>
-    </div>
-    <div className="kit-item-actions">
-      <span className="kit-icon" data-size="20" data-color="onMuted">
-        <svg viewBox="0 0 24 24">
-          <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
-        </svg>
-      </span>
-    </div>
-  </div>
-  <div className="kit-item" data-pressable>
-    <div className="kit-item-media" data-variant="icon">
-      <span className="kit-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
-        </svg>
-      </span>
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">Downloads</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        4 books, 86 MB
-      </span>
-    </div>
-    <div className="kit-item-actions">
-      <span className="kit-icon" data-size="20" data-color="onMuted">
-        <svg viewBox="0 0 24 24">
-          <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
-        </svg>
-      </span>
-    </div>
-  </div>
-  <div className="kit-item" data-pressable>
-    <div className="kit-item-media" data-variant="icon">
-      <span className="kit-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M20 15.31 23.31 12 20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69zM12 18V6c3.31 0 6 2.69 6 6s-2.69 6-6 6z" />
-        </svg>
-      </span>
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">Appearance</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Same as the system
-      </span>
-    </div>
-    <div className="kit-item-actions">
-      <span className="kit-icon" data-size="20" data-color="onMuted">
-        <svg viewBox="0 0 24 24">
-          <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
-        </svg>
-      </span>
-    </div>
+    <span className="kit-touch" aria-hidden="true" />
   </div>
 </PhonePreview>
 
@@ -349,16 +412,16 @@ function SettingsRow({
 }
 
 <SettingsRow
-  icon={icons.flag}
-  title="Reading goal"
-  value="20 books in 2026"
-  onPress={openGoal}
+  icon={icons.strength}
+  title="Strength"
+  value={strength}
+  onPress={openStrength}
 />
 <SettingsRow
-  icon={icons.bell}
-  title="Reminders"
-  value="Every day at 9 PM"
-  onPress={openReminders}
+  icon={icons.cup}
+  title="Cup size"
+  value="Large, 240 ml"
+  onPress={openCupSize}
 />
 ```
 
@@ -367,70 +430,93 @@ function SettingsRow({
 `ItemMedia` `variant="image"` clips its content to a 44 point square with `radius.sm` corners. Give the `Image` the full size of the square.
 
 <PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Reading</span>
-  </div>
-  <div className="kit-item" data-pressable>
-    <div className="kit-item-media" data-variant="image">
-      <img
-        className="kit-picture"
-        src="/covers/alice-in-wonderland.jpg"
-        alt=""
-      />
+  <div className="kit-touch-area kit-input-loop kit-item-museum">
+    <div className="kit-item-wall">
+      <div className="kit-item-paintings">
+        <div className="kit-item-room">
+          <span className="kit-type-title">Room 4</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Floor 2
+          </span>
+        </div>
+        <img src="/paintings/red-boat.svg" alt="" />
+        <img src="/paintings/three-pears.svg" alt="" />
+        <img src="/paintings/blue-mountain.svg" alt="" />
+      </div>
     </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">Alice in Wonderland</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Lewis Carroll, 42% read
-      </span>
+    <div
+      className="kit-item"
+      data-beat="press"
+      style={{ '--from': 74, '--to': 77 }}
+    >
+      <div className="kit-item-media" data-variant="image">
+        <img className="kit-picture" src="/paintings/red-boat.svg" alt="" />
+      </div>
+      <div className="kit-item-content">
+        <span className="kit-type-body-strong">The Red Boat</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Ida Moreau, 2 min
+        </span>
+      </div>
     </div>
-  </div>
-  <div className="kit-item" data-pressable>
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/treasure-island.jpg" alt="" />
+    <div
+      className="kit-item"
+      data-beat="press"
+      style={{ '--from': 10, '--to': 13 }}
+    >
+      <div className="kit-item-media" data-variant="image">
+        <img className="kit-picture" src="/paintings/three-pears.svg" alt="" />
+      </div>
+      <div className="kit-item-content">
+        <span className="kit-type-body-strong">Three Pears</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Jonas Lindt, 3 min
+        </span>
+      </div>
     </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">Treasure Island</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Robert Louis Stevenson, 18% read
-      </span>
+    <div
+      className="kit-item"
+      data-beat="press"
+      style={{ '--from': 42, '--to': 45 }}
+    >
+      <div className="kit-item-media" data-variant="image">
+        <img
+          className="kit-picture"
+          src="/paintings/blue-mountain.svg"
+          alt=""
+        />
+      </div>
+      <div className="kit-item-content">
+        <span className="kit-type-body-strong">Blue Mountain</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Aiko Tanabe, 4 min
+        </span>
+      </div>
     </div>
-  </div>
-  <div className="kit-item" data-pressable>
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">The Secret Garden</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Frances Hodgson Burnett, 75% read
-      </span>
-    </div>
-  </div>
-  <div className="kit-item" data-pressable>
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">The Jungle Book</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Rudyard Kipling, 9% read
-      </span>
-    </div>
+    <span className="kit-touch" aria-hidden="true" />
   </div>
 </PhonePreview>
 
 ```tsx
-function ReadingRow({ book, onPress }: { book: Book; onPress: () => void }) {
+function PaintingRow({
+  painting,
+  onPress,
+}: {
+  painting: Painting;
+  onPress: () => void;
+}) {
   return (
     <Item onPress={onPress}>
       <ItemMedia variant="image">
-        <Image image={book.cover} layout={{ width: '100%', height: '100%' }} />
+        <Image
+          image={painting.image}
+          layout={{ width: '100%', height: '100%' }}
+        />
       </ItemMedia>
       <ItemContent>
-        <ItemTitle numberOfLines={1}>{book.title}</ItemTitle>
+        <ItemTitle numberOfLines={1}>{painting.title}</ItemTitle>
         <ItemDescription numberOfLines={1}>
-          {`${book.author}, ${book.progress}% read`}
+          {`${painting.painter}, ${painting.minutes} min`}
         </ItemDescription>
       </ItemContent>
     </Item>
@@ -443,78 +529,121 @@ function ReadingRow({ book, onPress }: { book: Book; onPress: () => void }) {
 `ItemActions` holds what comes after the text. Here the row has no `onPress`, so only the button handles presses. For more than one action, set `layout.gap`.
 
 <PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Loans</span>
-  </div>
-  <div className="kit-body">
-    <span className="kit-type-secondary" data-text-color="secondary">
-      Renew a loan to keep the book 14 more days.
-    </span>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/dracula.jpg" alt="" />
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">Dracula</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Due in 3 days
+  <div className="kit-touch-area kit-input-loop kit-item-loans">
+    <div className="kit-app-bar">
+      <span className="kit-icon-button">
+        <span className="kit-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 6 15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6z" />
+          </svg>
+        </span>
       </span>
+      <span className="kit-app-bar-title kit-type-heading">Borrowed</span>
     </div>
-    <div className="kit-item-actions">
-      <span className="kit-button" data-variant="outline" data-size="small">
-        <span>Renew</span>
-      </span>
+    <div className="kit-item-weeks">
+      <div className="kit-item-weeks-line">
+        <span />
+        <span />
+        <span />
+        <span />
+        <span className="kit-item-pin" style={{ '--day': 9 }}>
+          <img src="/borrowed/telescope.svg" alt="" />
+        </span>
+        <span className="kit-item-pin" style={{ '--day': 12 }}>
+          <img src="/borrowed/tent.svg" alt="" />
+        </span>
+        <span className="kit-item-pin" style={{ '--day': 3 }} data-demo-pin>
+          <img src="/borrowed/ukulele.svg" alt="" />
+        </span>
+      </div>
+      <div
+        className="kit-row kit-type-caption"
+        data-justify="between"
+        data-text-color="secondary"
+      >
+        <span>Today</span>
+        <span>1 week</span>
+        <span>2 weeks</span>
+        <span>3 weeks</span>
+      </div>
     </div>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img
-        className="kit-picture"
-        src="/covers/alice-in-wonderland.jpg"
-        alt=""
-      />
+    <div className="kit-item">
+      <div className="kit-item-media" data-variant="image">
+        <img className="kit-picture" src="/borrowed/ukulele.svg" alt="" />
+      </div>
+      <div className="kit-item-content">
+        <span className="kit-type-body-strong">Ukulele</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          <span className="kit-input-swap">
+            <span data-beat="show" style={{ '--from': 0, '--to': 28 }}>
+              Due in 3 days
+            </span>
+            <span data-beat="show" style={{ '--from': 28, '--to': 96 }}>
+              Due in 17 days
+            </span>
+            <span data-beat="show" style={{ '--from': 96, '--to': 100 }}>
+              Due in 3 days
+            </span>
+          </span>
+        </span>
+      </div>
+      <div className="kit-item-actions">
+        <span
+          className="kit-button"
+          data-variant="outline"
+          data-size="small"
+          data-demo-press
+        >
+          <span>Renew</span>
+        </span>
+      </div>
     </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">Alice in Wonderland</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Due in 9 days
-      </span>
+    <div className="kit-item">
+      <div className="kit-item-media" data-variant="image">
+        <img className="kit-picture" src="/borrowed/telescope.svg" alt="" />
+      </div>
+      <div className="kit-item-content">
+        <span className="kit-type-body-strong">Telescope</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Due in 9 days
+        </span>
+      </div>
+      <div className="kit-item-actions">
+        <span className="kit-button" data-variant="outline" data-size="small">
+          <span>Renew</span>
+        </span>
+      </div>
     </div>
-    <div className="kit-item-actions">
-      <span className="kit-button" data-variant="outline" data-size="small">
-        <span>Renew</span>
-      </span>
+    <div className="kit-item">
+      <div className="kit-item-media" data-variant="image">
+        <img className="kit-picture" src="/borrowed/tent.svg" alt="" />
+      </div>
+      <div className="kit-item-content">
+        <span className="kit-type-body-strong">Tent</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Due in 12 days
+        </span>
+      </div>
+      <div className="kit-item-actions">
+        <span className="kit-button" data-variant="outline" data-size="small">
+          <span>Renew</span>
+        </span>
+      </div>
     </div>
-  </div>
-  <div className="kit-item">
-    <div className="kit-item-media" data-variant="image">
-      <img className="kit-picture" src="/covers/treasure-island.jpg" alt="" />
-    </div>
-    <div className="kit-item-content">
-      <span className="kit-type-body-strong">Treasure Island</span>
-      <span className="kit-type-secondary" data-text-color="secondary">
-        Due in 12 days
-      </span>
-    </div>
-    <div className="kit-item-actions">
-      <span className="kit-button" data-variant="outline" data-size="small">
-        <span>Renew</span>
-      </span>
-    </div>
+    <span className="kit-touch" aria-hidden="true" />
   </div>
 </PhonePreview>
 
 ```tsx
-import cover from '../assets/covers/dracula.png';
+import ukulele from '../assets/ukulele.png';
 
 <Item>
   <ItemMedia variant="image">
-    <Image image={cover} layout={{ width: '100%', height: '100%' }} />
+    <Image image={ukulele} layout={{ width: '100%', height: '100%' }} />
   </ItemMedia>
   <ItemContent>
-    <ItemTitle>Dracula</ItemTitle>
-    <ItemDescription>Due in 3 days</ItemDescription>
+    <ItemTitle>Ukulele</ItemTitle>
+    <ItemDescription>{`Due in ${daysLeft} days`}</ItemDescription>
   </ItemContent>
   <ItemActions>
     <Button variant="outline" size="small" onPress={renew}>
@@ -529,108 +658,127 @@ import cover from '../assets/covers/dracula.png';
 `ItemGroup` frames rows in a bordered box and draws a separator between them. Use one group per set of related rows.
 
 <PhonePreview>
-  <div className="kit-app-bar">
-    <span className="kit-app-bar-title kit-type-title">Shelves</span>
-  </div>
-  <div className="kit-body" data-gap="lg">
-    <div className="kit-item-group">
-      <div className="kit-item" data-pressable>
-        <div className="kit-item-media" data-variant="icon">
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z" />
-            </svg>
-          </span>
+  <div className="kit-touch-area kit-input-loop kit-item-packing">
+    <div className="kit-item-trip">
+      <div className="kit-stack" data-gap="xxs">
+        <span className="kit-type-title">Packing</span>
+        <span className="kit-type-secondary" data-text-color="secondary">
+          Oslo, 4 days
+        </span>
+      </div>
+      <div className="kit-item-bags">
+        <img src="/luggage/suitcase.svg" alt="" />
+        <img src="/luggage/backpack.svg" alt="" />
+        <img src="/luggage/tote.svg" alt="" data-demo-bag />
+      </div>
+    </div>
+    <div className="kit-item-packing-groups">
+      <div className="kit-item-group">
+        <div className="kit-item">
+          <div className="kit-item-media" data-variant="icon">
+            <span className="kit-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M17 6h-2V3c0-.55-.45-1-1-1h-4c-.55 0-1 .45-1 1v3H7c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2 0 .55.45 1 1 1s1-.45 1-1h6c0 .55.45 1 1 1s1-.45 1-1c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM9.5 18H8V9h1.5v9zm3.25 0h-1.5V9h1.5v9zm.75-12h-3V3.5h3V6zM16 18h-1.5V9H16v9z" />
+              </svg>
+            </span>
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Suitcase</span>
+          </div>
+          <div className="kit-item-actions" data-gap="xs">
+            <span className="kit-type-secondary" data-text-color="secondary">
+              14
+            </span>
+            <span className="kit-icon" data-size="20" data-color="onMuted">
+              <svg viewBox="0 0 24 24">
+                <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+              </svg>
+            </span>
+          </div>
         </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Reading</span>
+        <div className="kit-item">
+          <div className="kit-item-media" data-variant="icon">
+            <span className="kit-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 8v12c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2V8c0-1.86 1.28-3.41 3-3.86V2h3v2h4V2h3v2.14c1.72.45 3 2 3 3.86zM6 12v2h10v2h2v-4H6z" />
+              </svg>
+            </span>
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Backpack</span>
+          </div>
+          <div className="kit-item-actions" data-gap="xs">
+            <span className="kit-type-secondary" data-text-color="secondary">
+              6
+            </span>
+            <span className="kit-icon" data-size="20" data-color="onMuted">
+              <svg viewBox="0 0 24 24">
+                <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+              </svg>
+            </span>
+          </div>
         </div>
-        <div className="kit-item-actions" data-gap="xs">
-          <span className="kit-type-secondary" data-text-color="secondary">
-            3
-          </span>
-          <span className="kit-icon" data-size="20" data-color="onMuted">
-            <svg viewBox="0 0 24 24">
-              <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
-            </svg>
-          </span>
+        <div className="kit-item-added">
+          <div className="kit-item">
+            <div className="kit-item-media" data-variant="icon">
+              <span className="kit-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-1.99.9-1.99 2L3 20c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm0 10c-2.76 0-5-2.24-5-5h2c0 1.66 1.34 3 3 3s3-1.34 3-3h2c0 2.76-2.24 5-5 5z" />
+                </svg>
+              </span>
+            </div>
+            <div className="kit-item-content">
+              <span className="kit-type-body-strong">Bag 3</span>
+            </div>
+            <div className="kit-item-actions" data-gap="xs">
+              <span className="kit-type-secondary" data-text-color="secondary">
+                0
+              </span>
+              <span className="kit-icon" data-size="20" data-color="onMuted">
+                <svg viewBox="0 0 24 24">
+                  <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                </svg>
+              </span>
+            </div>
+          </div>
         </div>
       </div>
-      <div className="kit-item" data-pressable>
-        <div className="kit-item-media" data-variant="icon">
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z" />
-            </svg>
-          </span>
-        </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Want to read</span>
-        </div>
-        <div className="kit-item-actions" data-gap="xs">
-          <span className="kit-type-secondary" data-text-color="secondary">
-            12
-          </span>
-          <span className="kit-icon" data-size="20" data-color="onMuted">
-            <svg viewBox="0 0 24 24">
-              <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
-            </svg>
-          </span>
-        </div>
-      </div>
-      <div className="kit-item" data-pressable>
-        <div className="kit-item-media" data-variant="icon">
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-            </svg>
-          </span>
-        </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">Finished</span>
-        </div>
-        <div className="kit-item-actions" data-gap="xs">
-          <span className="kit-type-secondary" data-text-color="secondary">
-            48
-          </span>
-          <span className="kit-icon" data-size="20" data-color="onMuted">
-            <svg viewBox="0 0 24 24">
-              <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
-            </svg>
-          </span>
+      <div className="kit-item-group">
+        <div
+          className="kit-item"
+          data-beat="press"
+          style={{ '--from': 25, '--to': 28 }}
+        >
+          <div className="kit-item-media">
+            <span className="kit-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+              </svg>
+            </span>
+          </div>
+          <div className="kit-item-content">
+            <span className="kit-type-body-strong">Add a bag</span>
+          </div>
         </div>
       </div>
     </div>
-    <div className="kit-item-group">
-      <div className="kit-item" data-pressable>
-        <div className="kit-item-media">
-          <span className="kit-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
-            </svg>
-          </span>
-        </div>
-        <div className="kit-item-content">
-          <span className="kit-type-body-strong">New shelf</span>
-        </div>
-      </div>
-    </div>
+    <span className="kit-touch" aria-hidden="true" />
   </div>
 </PhonePreview>
 
 ```tsx
 <View layout={{ gap: spacing.lg, paddingHorizontal: spacing.screen }}>
   <ItemGroup>
-    {shelves.map((shelf) => (
-      <Item key={shelf.id} onPress={() => openShelf(shelf)}>
+    {bags.map((bag) => (
+      <Item key={bag.id} onPress={() => openBag(bag)}>
         <ItemMedia variant="icon">
-          <Icon source={shelf.icon} />
+          <Icon source={bag.icon} />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>{shelf.name}</ItemTitle>
+          <ItemTitle>{bag.name}</ItemTitle>
         </ItemContent>
         <ItemActions layout={{ gap: spacing.xs }}>
-          <Text variant="secondary">{`${shelf.count}`}</Text>
+          <Text variant="secondary">{`${bag.count}`}</Text>
           <Icon
             source={icons.chevronForward}
             size={sizes.icon - spacing.xs}
@@ -641,12 +789,12 @@ import cover from '../assets/covers/dracula.png';
     ))}
   </ItemGroup>
   <ItemGroup>
-    <Item onPress={createShelf}>
+    <Item onPress={addBag}>
       <ItemMedia>
         <Icon source={icons.add} />
       </ItemMedia>
       <ItemContent>
-        <ItemTitle>New shelf</ItemTitle>
+        <ItemTitle>Add a bag</ItemTitle>
       </ItemContent>
     </Item>
   </ItemGroup>
