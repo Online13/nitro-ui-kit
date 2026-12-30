@@ -11843,6 +11843,211 @@
 }
 
 /*
+ * The "Icon and text" screen: an app about house plants, a grid of two columns of pictures of
+ * `public/plants` that goes on under the button. A `kit-touch` presses the button, which adds a
+ * plant (`data-demo-new`) at the top of the first column: the column moves down by the height of
+ * its card (`--kit-fab-plants-shift`), then the plant shows in the place it left. At rest, the
+ * column is up by that height and the new plant is hidden.
+ *
+ * The indicator touches the lower edge of the button, under its text, so it hides neither the text
+ * nor the icon. The loop lasts 4 seconds. In seconds: the indicator fades in under the button (0.2
+ * to 0.4), glides onto it (to 0.72), presses (0.8) and releases (1): the plant is added (1.04 to
+ * 1.6) and the indicator fades out (1.3 to 1.6). The plant stays until 3.4, then the grid goes back
+ * (to 3.88). A press scales the button in `motion.press` (0.15, 3.75% of the loop), ease-out.
+ */
+.kit-fab-plants {
+  --kit-fab-plants-new: 168px;
+  --kit-fab-plants-shift: calc(
+    var(--kit-fab-plants-new) + var(--kit-spacing-sm) +
+      var(--kit-type-body-strong-line) + var(--kit-spacing-xxs) +
+      var(--kit-type-secondary-line) + var(--kit-spacing-lg)
+  );
+}
+
+/* The two texts share one place, so the row does not move. */
+.kit-fab-plants-count {
+  display: grid;
+  justify-items: end;
+}
+.kit-fab-plants-count > span {
+  grid-area: 1 / 1;
+}
+
+.kit-fab-plants-columns {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--kit-spacing-md);
+}
+.kit-fab-plants-column {
+  flex: 1;
+  min-width: 0;
+}
+
+.kit-fab-plants-picture {
+  display: block;
+  width: 100%;
+  height: 188px;
+  border-radius: var(--kit-radius-md);
+  object-fit: cover;
+}
+.kit-fab-plants-picture[data-plant='fern'] {
+  height: var(--kit-fab-plants-new);
+}
+.kit-fab-plants-picture[data-plant='snake-plant'] {
+  height: 150px;
+}
+
+.kit-fab-plants [data-demo-column] {
+  translate: 0 calc(var(--kit-fab-plants-shift) * -1);
+  animation: kit-fab-plants-column 4s infinite;
+}
+.kit-fab-plants [data-demo-new] {
+  opacity: 0;
+  animation: kit-fab-plants-new 4s infinite;
+}
+.kit-fab-plants [data-demo-state='before'] {
+  animation: kit-fab-plants-before 4s step-end infinite;
+}
+.kit-fab-plants [data-demo-state='after'] {
+  visibility: hidden;
+  animation: kit-fab-plants-after 4s step-end infinite;
+}
+.kit-fab-plants-button {
+  animation: kit-fab-plants-press 4s infinite;
+}
+/* From the bottom right of the screen: the space of the button (50) and its lower edge. */
+.kit-fab-plants-touch {
+  left: calc(100% - var(--kit-spacing-screen) - 52px);
+  animation: kit-fab-plants-touch 4s infinite;
+}
+
+@keyframes kit-fab-plants-column {
+  0%,
+  26% {
+    translate: 0 calc(var(--kit-fab-plants-shift) * -1);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+  }
+  37%,
+  87% {
+    translate: 0 0;
+    animation-timing-function: ease-in-out;
+  }
+  97%,
+  100% {
+    translate: 0 calc(var(--kit-fab-plants-shift) * -1);
+  }
+}
+
+@keyframes kit-fab-plants-new {
+  0%,
+  29% {
+    opacity: 0;
+    scale: 0.9;
+    animation-timing-function: ease-out;
+  }
+  40%,
+  85% {
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in;
+  }
+  88%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@keyframes kit-fab-plants-before {
+  0% {
+    visibility: visible;
+  }
+  26% {
+    visibility: hidden;
+  }
+  87%,
+  100% {
+    visibility: visible;
+  }
+}
+
+@keyframes kit-fab-plants-after {
+  0% {
+    visibility: hidden;
+  }
+  26% {
+    visibility: visible;
+  }
+  87%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes kit-fab-plants-press {
+  0%,
+  18% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  21.75%,
+  25% {
+    scale: var(--kit-motion-press-scale);
+    animation-timing-function: ease-out;
+  }
+  28.75%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes kit-fab-plants-touch {
+  0%,
+  5% {
+    top: calc(100% - 26px);
+    opacity: 0;
+    scale: 1;
+  }
+  10% {
+    top: calc(100% - 26px);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  18% {
+    top: calc(100% - 54px);
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  20%,
+  25% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  27%,
+  32.5% {
+    top: calc(100% - 54px);
+    opacity: 1;
+    scale: 1;
+  }
+  40%,
+  100% {
+    top: calc(100% - 54px);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-fab-plants [data-demo-column],
+  .kit-fab-plants [data-demo-new],
+  .kit-fab-plants [data-demo-state],
+  .kit-fab-plants-button {
+    animation: none;
+  }
+}
+
+/*
  * Top preview of the Fab page: a button with an icon alone, and under it one with a text, centered
  * in a column. The box is as wide as the button with a text, so the centers of the buttons are at
  * known points of the box, for the indicator. A `kit-touch` taps the first button
