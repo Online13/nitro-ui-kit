@@ -20,7 +20,7 @@ export const genres: readonly Genre[] = [
   { label: 'Biographies', subject: 'biography' },
 ];
 
-/** The subjects offered by Filters and sort, in its order: the first five genres. */
+/** The subjects offered by the filters sheet, in its order: the first five genres. */
 export const filterSubjects: readonly Genre[] = genres.slice(0, 5);
 
 /**

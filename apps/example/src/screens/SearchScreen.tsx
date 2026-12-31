@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { useSafeAreaInsets, View } from 'nitro-ui-renderer';
 import { BookRowSkeleton } from '../components/molecules/BookRowSkeleton';
 import { NetworkError } from '../components/organisms/NetworkError';
+import { FiltersSheet } from '../features/search/components/FiltersSheet';
 import { SearchHeader } from '../features/search/components/SearchHeader';
+import type { BottomSheetRef } from '../lib/ui/bottom-sheet';
 import { Button, ButtonText } from '../lib/ui/button';
 import {
   StateView,
@@ -22,9 +24,11 @@ import { SEARCH_DEBOUNCE_MS } from '../features/search/utils/filters';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { useBookSearch } from '../features/books/hooks/useBookLists';
 import { useAuthorMatches } from '../features/search/hooks/useAuthorMatches';
-import { useRootNavigation } from '../routes/hooks/useRootNavigation';
 import type { TabScreenProps } from '../routes/types';
-import { applySearchFilters } from '../features/search/utils/searchState';
+import {
+  applySearchFilters,
+  applySearchSort,
+} from '../features/search/utils/searchState';
 import {
   useSearchFilters,
   useSearchFocusRequest,
@@ -74,17 +78,18 @@ function SearchFailed({ onRetry }: { onRetry: () => void }) {
 }
 
 /**
- * Search tab: the search field and the filters, then the result count, the first matching author
- * and the books. The typed text is debounced; the filters come from Filters and sort through
- * `features/search/utils/searchState.ts`. Each new text or filter restarts at page 1.
+ * Search tab: the search field and the filters, then the result count and the sort, the first
+ * matching author and the books. The typed text is debounced. The filters button opens the filters
+ * sheet above the screen; the filters and the sort go through
+ * `features/search/utils/searchState.ts`. Each new text, filter or sort restarts at page 1.
  */
 export function SearchScreen({
   navigation,
 }: TabScreenProps<typeof routes.SEARCH>) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
-  const rootNavigation = useRootNavigation();
   const inputRef = useRef<InputRef>(null);
+  const filtersSheet = useRef<BottomSheetRef>(null);
   const [query, setQuery] = useState('');
   const filters = useSearchFilters();
   const text = useDebouncedValue(query, SEARCH_DEBOUNCE_MS).trim();
@@ -149,6 +154,7 @@ export function SearchScreen({
       <ResultList
         searchKey={booksKey}
         sort={filters.sort}
+        onChangeSort={applySearchSort}
         books={books}
         author={author}
         onRetryAuthor={authors.status === 'error' ? authors.retry : undefined}
@@ -167,9 +173,14 @@ export function SearchScreen({
         onChangeQuery={setQuery}
         filters={filters}
         onChangeFilters={applySearchFilters}
-        onPressFilters={() => rootNavigation.push(routes.FILTERS, { filters })}
+        onPressFilters={() => {
+          // The keyboard would cover the sheet.
+          inputRef.current?.blur();
+          filtersSheet.current?.open();
+        }}
       />
       <View layout={{ flexDirection: 'column', flex: 1 }}>{body}</View>
+      <FiltersSheet ref={filtersSheet} />
     </View>
   );
 }

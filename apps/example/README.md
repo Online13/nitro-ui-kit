@@ -35,7 +35,7 @@ Other screens open on top of the tabs:
 - **Subject**: the books of one genre.
 - **List**: the full list behind a "See all" link.
 - **Book details** and **Author profile**.
-- **Filters and sort**: the search settings, opened from Search.
+- **Filters**: the search filters, in a sheet above Search. The sort is in the results.
 
 The app also covers the cases where there is nothing to show: a search with no results, an empty favorites list, and a network error with a way to try again.
 

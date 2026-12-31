@@ -6,18 +6,41 @@ import { spacing } from '../../../lib/theme/theme';
 export interface FilterSectionProps {
   /** Section label, a strong line: smaller than a `SectionHeader` title. */
   label: string;
+  /** The chosen value, in secondary text at the end of the label line. Default: none. */
+  value?: string;
   /** Secondary line under the label. Default: none. */
   helper?: string;
   /** The control of the section. */
   children: ReactNode;
 }
 
-/** A labeled block of the Filters and sort form: the label, the optional helper text, the control. */
-export function FilterSection({ label, helper, children }: FilterSectionProps) {
+/** A labeled block of the filters sheet: the label and its value, the optional helper, the control. */
+export function FilterSection({
+  label,
+  value,
+  helper,
+  children,
+}: FilterSectionProps) {
   return (
     <View layout={{ gap: spacing.md }}>
       <View layout={{ gap: spacing.xs }}>
-        <Text variant="strong">{label}</Text>
+        <View
+          layout={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: spacing.md,
+          }}
+        >
+          <Text variant="strong" layout={{ flexShrink: 1 }}>
+            {label}
+          </Text>
+          {value !== undefined && (
+            <Text variant="secondary" numberOfLines={1}>
+              {value}
+            </Text>
+          )}
+        </View>
         {helper !== undefined && <Text variant="caption">{helper}</Text>}
       </View>
       {children}

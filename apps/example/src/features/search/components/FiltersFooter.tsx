@@ -1,21 +1,17 @@
 import { View } from 'nitro-ui-renderer';
 import { Button, ButtonText } from '../../../lib/ui/button';
-import { spacing, useTheme } from '../../../lib/theme/theme';
+import { spacing } from '../../../lib/theme/theme';
 
 export interface FiltersFooterProps {
   onReset: () => void;
   onApply: () => void;
-  /** Space under the buttons: the bottom safe area and the keyboard. */
-  paddingBottom: number;
 }
 
-/** The bar pinned at the bottom of Filters and sort: `Reset` and the wide `Show results`. */
-export function FiltersFooter({
-  onReset,
-  onApply,
-  paddingBottom,
-}: FiltersFooterProps) {
-  const theme = useTheme();
+/**
+ * The bar at the bottom of the filters sheet: `Reset` and the wide `Show results`. The sheet adds
+ * the bottom safe area under it.
+ */
+export function FiltersFooter({ onReset, onApply }: FiltersFooterProps) {
   return (
     <View
       layout={{
@@ -23,10 +19,8 @@ export function FiltersFooter({
         alignItems: 'center',
         gap: spacing.md,
         paddingHorizontal: spacing.screen,
-        paddingTop: spacing.md,
-        paddingBottom,
+        paddingVertical: spacing.md,
       }}
-      style={{ background: theme.background }}
     >
       <Button
         variant="ghost"
