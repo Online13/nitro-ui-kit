@@ -452,12 +452,13 @@ function MapTab() {
 | `insetBottom` | `number`                                                | `0`         | Points added under the button, for the bottom safe area or a tab bar. |
 | `disabled`    | `boolean`                                               | `false`     | Opacity `opacity.disabled`, and no press handling.                    |
 | `layout`      | `ViewProps['layout']`                                   | None        | Merged into the button layout, for example to place it on the left.   |
+| `ref`         | `Ref<ViewRef>`                                          | None        | The native view of the button, to measure it for example.             |
 
 ### FabIcon
 
-| Prop     | Type         | Default  | Description                                        |
-| -------- | ------------ | -------- | -------------------------------------------------- |
-| `source` | `IconSource` | Required | The icon, `sizes.icon` (24), in the content color. |
+| Prop     | Type         | Default  | Description                                                                                                |
+| -------- | ------------ | -------- | ---------------------------------------------------------------------------------------------------------- |
+| `source` | `IconSource` | Required | The icon, `sizes.icon` (24), in the content color. A new one fades in over the old one, in `motion.press`. |
 
 ### FabText
 
@@ -469,6 +470,7 @@ Takes the props of `ButtonText`: those of NitroUI `Text`, without `color`, `font
 
 ## Related
 
+- [FabGroup](/docs/components/fab-group)
 - [Button](/docs/components/button)
 - [IconButton](/docs/components/icon-button)
 - [Icon](/docs/components/icon)
