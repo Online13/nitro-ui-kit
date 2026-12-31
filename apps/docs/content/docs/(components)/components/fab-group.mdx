@@ -1,0 +1,412 @@
+---
+title: FabGroup
+description: A Fab that opens a few actions above it, for a screen with several main actions.
+status: new
+---
+
+<PhonePreview frame="none">
+  <div className="kit-callouts">
+    <div
+      className="kit-callouts-figure kit-fab-group-callouts"
+      data-markers="sides"
+    >
+      <div
+        className="kit-touch-area kit-fab-group kit-fab-group-demo"
+        data-callout-part="1"
+        data-callout-container="root"
+      >
+        <div
+          className="kit-fab-group-stack"
+          data-callout-part="3"
+          data-callout-container
+        >
+          <div className="kit-fab-group-item">
+            <span className="kit-fab-group-text">Add by hand</span>
+            <span className="kit-fab-group-icon">
+              <span className="kit-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
+                </svg>
+              </span>
+            </span>
+          </div>
+          <div
+            className="kit-fab-group-item"
+            data-callout-part="4"
+            data-callout-container
+          >
+            <span className="kit-fab-group-text" data-callout-part="5">
+              Search online
+            </span>
+            <span className="kit-fab-group-icon">
+              <span className="kit-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                </svg>
+              </span>
+            </span>
+          </div>
+          <div className="kit-fab-group-item">
+            <span className="kit-fab-group-text">Share</span>
+            <span className="kit-fab-group-icon" data-callout-part="6">
+              <span className="kit-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
+                </svg>
+              </span>
+            </span>
+          </div>
+        </div>
+        <span className="kit-fab" data-callout-part="2">
+          <span className="kit-fab-group-icons">
+            <span className="kit-icon" data-icon="closed">
+              <svg viewBox="0 0 24 24">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+              </svg>
+            </span>
+            <span className="kit-icon" data-icon="open">
+              <svg viewBox="0 0 24 24">
+                <path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+              </svg>
+            </span>
+          </span>
+        </span>
+        <span className="kit-touch" aria-hidden />
+      </div>
+      <span className="kit-callout" data-callout="1" data-side="start">
+        <span className="kit-callout-label">FabGroup</span>
+      </span>
+      <span className="kit-callout" data-callout="2" data-side="start">
+        <span className="kit-callout-label">FabGroupTrigger</span>
+      </span>
+      <span className="kit-callout" data-callout="3" data-side="start">
+        <span className="kit-callout-label">FabGroupContent</span>
+      </span>
+      <span className="kit-callout" data-callout="4" data-side="start">
+        <span className="kit-callout-label">FabGroupItem</span>
+      </span>
+      <span className="kit-callout" data-callout="5" data-side="start">
+        <span className="kit-callout-label">FabGroupItemText</span>
+      </span>
+      <span className="kit-callout" data-callout="6" data-side="end">
+        <span className="kit-callout-label">FabGroupItemIcon</span>
+      </span>
+    </div>
+  </div>
+</PhonePreview>
+
+`FabGroup` is built from parts:
+
+- `FabGroup`: holds the button and the actions together. It draws nothing.
+- `FabGroupTrigger`: the button, a [Fab](/docs/components/fab) with its look and its props, without `onPress`: a press on it opens the actions.
+- `FabGroupContent`: the actions, stacked above the button. The first one is next to the button, with `spacing.md` between the button and the actions, and between two actions.
+- `FabGroupItem`: one action, a row with its text and its icon.
+- `FabGroupItemText`: the text, in `Text` `secondary` in the `text` color, in a chip with `radius.xs` corners.
+- `FabGroupItemIcon`: the icon, `sizes.icon` (24), in a round button of `sizes.hitTarget` (44), centered on the `Fab`.
+
+The chip and the round button are on `surface`, with the `shadow` of the theme, in light and in dark. NitroUI draws shadows on Android from API 31 (Android 12): on an earlier version, they have none.
+
+The text is on the side of the part you write first: write `FabGroupItemText`, then `FabGroupItemIcon`. When the button is on the left half of the screen, the actions are aligned on the left, and their text goes to the right of their icon.
+
+**How it opens.** The actions open above the whole app, over the screen dimmed by a `Backdrop`. A copy of the button is drawn above the backdrop, at the place of the button, so the button stays bright. The actions fade in and move up `spacing.sm`, in `motion.press` seconds, the first one first, each one `motion.press / 5` after the one under it. Nothing changes in the layout of the screen.
+
+**How it closes.** A press beside the actions closes them and does nothing else. A press on the button closes them too, and so does the back action, the back button on Android and the VoiceOver escape gesture on iOS, and a change of the size of the window, such as a rotation. The actions fade out together.
+
+**What an action does.** A press on an action closes the group, then calls its `onPress` once the group has left the screen. So `onPress` can open another layer, or leave the screen, with nothing still closing above it.
+
+**The icon of the button.** `useFabGroup()` returns `isOpen`: give the `source` of the `FabIcon` from it, `isOpen ? icons.close : icons.plus`. When the `source` of a `FabIcon` changes, the old icon fades out while the new one fades in, in `motion.press` seconds.
+
+It is for 2 to 5 actions. With more, a [Menu](/docs/components/menu) or a [BottomSheet](/docs/components/bottom-sheet) is easier to read.
+
+The children of `FabGroupContent` are mounted only while the group is open: keep their state above it.
+
+On Android, a modal screen of `nitro-ui-navigation` has a window of its own, above the actions: a group opened from such a screen is under it.
+
+## Installation
+
+```npm
+npx nitro-ui-kit add fab-group
+```
+
+Also copies: `fab`, `button`, `spinner`, `icon`, `pressable`, `text`, `base-text`.
+
+It also installs the npm packages [`nitro-ui-layer`](/docs/components/layer), which shows the actions above the app, and `nitro-ui-pressable`, which `pressable` needs, when your app does not list them yet. Both have native code: build the app again after that.
+
+## Usage
+
+```tsx
+import { FabIcon } from '../components/ui/fab';
+import {
+  FabGroup,
+  FabGroupContent,
+  FabGroupItem,
+  FabGroupItemIcon,
+  FabGroupItemText,
+  FabGroupTrigger,
+  useFabGroup,
+} from '../components/ui/fab-group';
+```
+
+`useFabGroup()` reads the group around it: call it in a component of its own inside `FabGroupTrigger`, not in the screen that writes the `FabGroup`.
+
+```tsx
+function AddIcon() {
+  const { isOpen } = useFabGroup();
+  return <FabIcon source={isOpen ? icons.close : icons.plus} />;
+}
+
+<View layout={{ flex: 1 }}>
+  <BookList />
+  <FabGroup>
+    <FabGroupTrigger insetBottom={insets.bottom}>
+      <AddIcon />
+    </FabGroupTrigger>
+    <FabGroupContent>
+      <FabGroupItem onPress={addByHand}>
+        <FabGroupItemText>Add by hand</FabGroupItemText>
+        <FabGroupItemIcon source={icons.edit} />
+      </FabGroupItem>
+      <FabGroupItem onPress={searchOnline}>
+        <FabGroupItemText>Search online</FabGroupItemText>
+        <FabGroupItemIcon source={icons.search} />
+      </FabGroupItem>
+    </FabGroupContent>
+  </FabGroup>
+</View>;
+```
+
+`icons` holds one `IconSource` per icon, picked per platform. See [Icon](/docs/components/icon#usage).
+
+`FabGroupTrigger` takes the props of `Fab`: write the group after the content, give the bottom inset in `insetBottom`, and place it with `layout`, as a `Fab`.
+
+`style.background` of a `FabGroupItem` is the background of its round button and of its chip:
+
+```tsx
+<FabGroupItem onPress={scan} style={{ background: theme.muted }}>
+  <FabGroupItemText>Scan a barcode</FabGroupItemText>
+  <FabGroupItemIcon source={icons.camera} />
+</FabGroupItem>
+```
+
+The parts throw an error outside a `FabGroup`, and `FabGroupItemText` and `FabGroupItemIcon` outside a `FabGroupItem`.
+
+## Use cases
+
+### Ways to add a book
+
+A screen with one main task done in a few ways keeps one button. The group opens over the list, and the list stays where it is.
+
+<PhonePreview view="bottom">
+  <div className="kit-body" data-safe-area="bottom">
+    <div className="kit-item-group">
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img
+            className="kit-picture"
+            src="/covers/treasure-island.jpg"
+            alt=""
+          />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Treasure Island</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Robert Louis Stevenson
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/covers/secret-garden.jpg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">The Secret Garden</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Frances Hodgson Burnett
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/covers/jungle-book.jpg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">The Jungle Book</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Rudyard Kipling
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/covers/dracula.jpg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Dracula</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Bram Stoker
+          </span>
+        </div>
+      </div>
+      <div className="kit-item">
+        <div className="kit-item-media" data-variant="image">
+          <img className="kit-picture" src="/covers/tom-sawyer.jpg" alt="" />
+        </div>
+        <div className="kit-item-content">
+          <span className="kit-type-body-strong">Tom Sawyer</span>
+          <span className="kit-type-secondary" data-text-color="secondary">
+            Mark Twain
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span className="kit-layer-backdrop" />
+  <div className="kit-fab-group" data-placed>
+    <div className="kit-fab-group-stack">
+      <div className="kit-fab-group-item">
+        <span className="kit-fab-group-text">Add by hand</span>
+        <span className="kit-fab-group-icon">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
+            </svg>
+          </span>
+        </span>
+      </div>
+      <div className="kit-fab-group-item">
+        <span className="kit-fab-group-text">Search online</span>
+        <span className="kit-fab-group-icon">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+            </svg>
+          </span>
+        </span>
+      </div>
+      <div className="kit-fab-group-item">
+        <span className="kit-fab-group-text">Import a list</span>
+        <span className="kit-fab-group-icon">
+          <span className="kit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z" />
+            </svg>
+          </span>
+        </span>
+      </div>
+    </div>
+    <span className="kit-fab">
+      <span className="kit-fab-group-icons">
+        <span className="kit-icon" data-icon="closed">
+          <svg viewBox="0 0 24 24">
+            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+          </svg>
+        </span>
+        <span className="kit-icon" data-icon="open">
+          <svg viewBox="0 0 24 24">
+            <path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+          </svg>
+        </span>
+      </span>
+    </span>
+  </div>
+</PhonePreview>
+
+```tsx
+function AddIcon() {
+  const { isOpen } = useFabGroup();
+  return <FabIcon source={isOpen ? icons.close : icons.plus} />;
+}
+
+function Library({ books }: { books: Book[] }) {
+  const insets = useSafeAreaInsets();
+  const navigation = useNavigation<RootNavigation>();
+  return (
+    <View layout={{ flex: 1 }}>
+      <BookList books={books} />
+      <FabGroup>
+        <FabGroupTrigger insetBottom={insets.bottom}>
+          <AddIcon />
+        </FabGroupTrigger>
+        <FabGroupContent>
+          <FabGroupItem onPress={() => navigation.push(routes.NEW_BOOK)}>
+            <FabGroupItemText>Add by hand</FabGroupItemText>
+            <FabGroupItemIcon source={icons.edit} />
+          </FabGroupItem>
+          <FabGroupItem onPress={() => navigation.push(routes.SEARCH)}>
+            <FabGroupItemText>Search online</FabGroupItemText>
+            <FabGroupItemIcon source={icons.search} />
+          </FabGroupItem>
+          <FabGroupItem onPress={() => navigation.push(routes.IMPORT)}>
+            <FabGroupItemText>Import a list</FabGroupItemText>
+            <FabGroupItemIcon source={icons.list} />
+          </FabGroupItem>
+        </FabGroupContent>
+      </FabGroup>
+    </View>
+  );
+}
+```
+
+`onPress` is called once the group has left the screen, so the next screen opens with no group still closing above it.
+
+## Props
+
+### FabGroup
+
+| Prop       | Type        | Default  | Description                                      |
+| ---------- | ----------- | -------- | ------------------------------------------------ |
+| `children` | `ReactNode` | Required | One `FabGroupTrigger` and one `FabGroupContent`. |
+
+### FabGroupTrigger
+
+The props of [Fab](/docs/components/fab#props), without `onPress`: a press on the button opens the actions, and a press on its copy above the backdrop closes them.
+
+| Prop          | Type                                                    | Default     | Description                                                                 |
+| ------------- | ------------------------------------------------------- | ----------- | --------------------------------------------------------------------------- |
+| `children`    | `ReactNode`                                             | Required    | `FabIcon` and `FabText`, in any order. They can read `useFabGroup()`.       |
+| `color`       | `'primary' \| 'secondary' \| 'destructive' \| 'accent'` | `'primary'` | Theme colors, as in `Button`.                                               |
+| `insetBottom` | `number`                                                | `0`         | Points added under the button, for the bottom safe area or a tab bar.       |
+| `disabled`    | `boolean`                                               | `false`     | Opacity `opacity.disabled`, and no press handling: the actions do not open. |
+| `layout`      | `ViewProps['layout']`                                   | None        | Merged into the button layout, for example to place it on the left.         |
+
+### FabGroupContent
+
+| Prop       | Type        | Default  | Description                                               |
+| ---------- | ----------- | -------- | --------------------------------------------------------- |
+| `children` | `ReactNode` | Required | The `FabGroupItem`s. The first one is next to the button. |
+
+### FabGroupItem
+
+The props of NitroUI `View`, for the row, and:
+
+| Prop       | Type                 | Default  | Description                                                                               |
+| ---------- | -------------------- | -------- | ----------------------------------------------------------------------------------------- |
+| `children` | `ReactNode`          | Required | `FabGroupItemText` and `FabGroupItemIcon`. The text is on the side of the first one.      |
+| `onPress`  | `() => void`         | Required | Called once the group has left the screen.                                                |
+| `style`    | `ViewProps['style']` | None     | `background` is the background of the round button and of the chip: `surface` by default. |
+
+### FabGroupItemText
+
+The props of [Text](/docs/components/text), without `variant` and `color`. `numberOfLines` is 1 by default.
+
+### FabGroupItemIcon
+
+| Prop     | Type         | Default  | Description                                                          |
+| -------- | ------------ | -------- | -------------------------------------------------------------------- |
+| `source` | `IconSource` | Required | The icon, `sizes.icon` (24), in a round button of `sizes.hitTarget`. |
+
+### useFabGroup
+
+For the components inside a `FabGroup`. It returns:
+
+| Key      | Type         | Description                   |
+| -------- | ------------ | ----------------------------- |
+| `isOpen` | `boolean`    | Whether the actions are open. |
+| `close`  | `() => void` | Closes the actions.           |
+
+## Related
+
+- [Fab](/docs/components/fab)
+- [Menu](/docs/components/menu)
+- [BottomSheet](/docs/components/bottom-sheet)
+- [Layer](/docs/components/layer)

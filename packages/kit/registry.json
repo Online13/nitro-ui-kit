@@ -132,6 +132,15 @@
       "registryDependencies": ["button", "icon", "pressable"]
     },
     {
+      "name": "fab-group",
+      "type": "component",
+      "title": "FabGroup",
+      "description": "A Fab that opens a few actions above it, for a screen with several main actions. Composed of FabGroupTrigger, FabGroupContent, FabGroupItem, FabGroupItemText and FabGroupItemIcon.",
+      "files": [{ "path": "components/fab-group.tsx", "type": "component" }],
+      "dependencies": ["nitro-ui-layer@0.8.1"],
+      "registryDependencies": ["fab", "icon", "pressable", "text"]
+    },
+    {
       "name": "chip",
       "type": "component",
       "title": "Chip",
