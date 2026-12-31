@@ -4,8 +4,11 @@ import {
   firstPublishedLine,
 } from '../../utils/format';
 import { covers, motion, spacing } from '../../lib/theme/theme';
+import { icons } from '../../assets/icons';
 import { BookCover } from '../atoms/BookCover';
 import { FavoriteButton } from '../../services/favorites/components/FavoriteButton';
+import { useIsFavorite } from '../../services/favorites/hooks/useFavorites';
+import { toggleFavorite } from '../../services/favorites/toggle-favorite';
 import { MetricLine } from '../molecules/MetricLine';
 import { RatingLine } from '../molecules/RatingLine';
 import {
@@ -16,6 +19,14 @@ import {
   ItemMedia,
   ItemTitle,
 } from '../../lib/ui/item';
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuTrigger,
+} from '../../lib/ui/context-menu';
+import { MenuItem, MenuItemIcon, MenuItemText } from '../../lib/ui/menu';
+import { useRootNavigation } from '../../routes/hooks/useRootNavigation';
+import { routes } from '../../routes/route-names';
 import type { Book } from '../../types/book';
 
 /**
@@ -44,19 +55,70 @@ export interface BookRowProps {
    * left out without an edition count. `none`: no line. Default: 'rating'.
    */
   metric?: 'rating' | 'editions' | 'none';
+  /**
+   * A long press opens a `ContextMenu`: "Add to favorites" or "Remove from favorites", and "See
+   * author" when the book has an author id. Default: true.
+   */
+  menu?: boolean;
 }
 
 /**
  * One book in a list: the small typographic cover, the title on up to two lines, the description,
  * the metric line and the heart. The row has the screen margin on both sides. Pressed, it dims
- * and scales as the book cards do.
+ * and scales as the book cards do. Long pressed, it opens its menu, unless `menu` is false.
  */
-export function BookRow({
+export function BookRow({ menu = true, ...props }: BookRowProps) {
+  if (!menu) return <BookRowItem {...props} />;
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger>
+        {(open) => <BookRowItem {...props} onLongPress={open} />}
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        <BookRowMenuItems book={props.book} />
+      </ContextMenuContent>
+    </ContextMenu>
+  );
+}
+
+/** The actions of the menu of a row: add or remove the favorite, and open the author. */
+function BookRowMenuItems({ book }: { book: Book }) {
+  const navigation = useRootNavigation();
+  const isFavorite = useIsFavorite(book.workId);
+  const authorId = book.authorId;
+  return (
+    <>
+      <MenuItem onPress={() => toggleFavorite(book)}>
+        <MenuItemIcon source={isFavorite ? icons.heartFilled : icons.heart} />
+        <MenuItemText>
+          {isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+        </MenuItemText>
+      </MenuItem>
+      {authorId !== undefined && (
+        <MenuItem
+          onPress={() =>
+            navigation.push(routes.AUTHOR_PROFILE, {
+              authorId,
+              name: book.author,
+            })
+          }
+        >
+          <MenuItemIcon source={icons.person} />
+          <MenuItemText>See author</MenuItemText>
+        </MenuItem>
+      )}
+    </>
+  );
+}
+
+/** The row itself. `onLongPress` opens the menu. */
+function BookRowItem({
   book,
   onPress,
+  onLongPress,
   description = 'author-year',
   metric = 'rating',
-}: BookRowProps) {
+}: Omit<BookRowProps, 'menu'> & { onLongPress?: () => void }) {
   const descriptionText =
     description === 'author-year'
       ? authorYearLine(book.author, book.firstPublishYear)
@@ -68,6 +130,7 @@ export function BookRow({
   return (
     <Item
       onPress={onPress}
+      onLongPress={onLongPress}
       pressScale={motion.pressScale}
       pressOpacity={motion.pressOpacity}
       layout={{

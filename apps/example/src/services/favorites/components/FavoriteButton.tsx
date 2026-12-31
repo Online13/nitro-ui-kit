@@ -20,8 +20,9 @@ export interface FavoriteButtonProps {
 }
 
 /**
- * The heart `IconButton`, bound to the favorites store: filled when the book is a favorite.
- * Pressed, it scales to `HEART_PRESS_SCALE`, more than the other buttons.
+ * The heart `IconButton`, bound to the favorites store: filled when the book is a favorite. A press
+ * confirms the change with a toast. Pressed, it scales to `HEART_PRESS_SCALE`, more than the other
+ * buttons.
  */
 export function FavoriteButton({
   book,

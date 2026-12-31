@@ -5,6 +5,7 @@ import {
   useSyncExternalStore,
 } from 'react';
 import { favoritesStore } from '../favorites-store';
+import { toggleFavorite } from '../toggle-favorite';
 import type { Book } from '../../../types/book';
 
 /** The favorites, most recently added first. Re-renders on each change. */
@@ -24,7 +25,10 @@ export function useIsFavorite(workId: string): boolean {
   );
 }
 
-/** Reads and toggles the favorite state of one book. `toggle` saves the snapshot it gets now. */
+/**
+ * Reads and toggles the favorite state of one book. `toggle` saves the snapshot it gets now, and
+ * confirms the change with a toast.
+ */
 export function useFavorite(book: Book): {
   isFavorite: boolean;
   toggle: () => void;
@@ -36,7 +40,7 @@ export function useFavorite(book: Book): {
     latest.current = book;
   });
   const toggle = useCallback(() => {
-    favoritesStore.toggle(latest.current);
+    toggleFavorite(latest.current);
   }, []);
   return { isFavorite: favorite, toggle };
 }
