@@ -40,7 +40,19 @@ export interface ThemeColors {
   shelf: ColorValue;
 }
 
-export type Theme = ThemeColors;
+/** One shadow, as an entry of the NitroUI `boxShadow`. Lengths are in points. */
+export interface ShadowStyle {
+  offsetX: number;
+  offsetY: number;
+  blurRadius: number;
+  color: ColorValue;
+}
+
+/** What `useTheme()` returns: the colors, and the shadow, which changes with them. */
+export interface Theme extends ThemeColors {
+  /** Under a view that floats above the content: Fab. */
+  shadow: ShadowStyle;
+}
 
 /**
  * Base color palette: the only place where color values are written.
@@ -82,6 +94,11 @@ const palette = {
     400: '#ff453a',
     500: '#ff3b30',
   },
+  /** The transparent blacks of the shadows, by opacity in percent. */
+  blackAlpha: {
+    20: '#00000033',
+    50: '#00000080',
+  },
   /** Book colors of the typographic covers and the decorative spines, with their text color. */
   book: {
     orange: '#a84e1f',
@@ -106,7 +123,7 @@ const palette = {
 } as const;
 
 /** Semantic colors, in one place: each key gets a palette entry for light and for dark. */
-export const light: ThemeColors = {
+export const light: Theme = {
   background: palette.stone[50],
   surface: palette.white,
   text: palette.black,
@@ -122,10 +139,16 @@ export const light: ThemeColors = {
   destructive: palette.red[500],
   onDestructive: palette.white,
   shelf: palette.stone[300],
+  shadow: {
+    offsetX: 0,
+    offsetY: 4,
+    blurRadius: 12,
+    color: palette.blackAlpha[20],
+  },
 };
 
 /** Kept so the file stays a valid kit theme. Shelfmark is light only: `useTheme()` never returns it. */
-export const dark: ThemeColors = {
+export const dark: Theme = {
   background: palette.black,
   surface: palette.gray[900],
   text: palette.white,
@@ -141,6 +164,12 @@ export const dark: ThemeColors = {
   destructive: palette.red[400],
   onDestructive: palette.white,
   shelf: palette.gray[800],
+  shadow: {
+    offsetX: 0,
+    offsetY: 4,
+    blurRadius: 12,
+    color: palette.blackAlpha[50],
+  },
 };
 
 /**
@@ -257,6 +286,7 @@ export const spacing = {
 };
 
 export const radius = {
+  xs: 6,
   sm: 12,
   md: 16,
   lg: 20,
@@ -347,6 +377,8 @@ export const motion = {
   pressScale: 0.95,
   /** Opacity of a `Pressable` with `pressOpacity`, while pressed. */
   pressOpacity: 0.5,
+  /** BottomSheet: opening, closing, and going to a snap point, in seconds. */
+  sheet: 0.25,
   /** Skeleton pulse, in seconds. */
   pulse: 0.8,
   /** Skeleton dimmed opacity. */
