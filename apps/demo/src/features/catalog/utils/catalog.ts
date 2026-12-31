@@ -53,6 +53,11 @@ export const catalog: readonly CatalogSection[] = [
         description: 'Button that floats above the content',
       },
       {
+        route: routes.FAB_GROUP,
+        title: 'FabGroup',
+        description: 'Fab that opens a few actions',
+      },
+      {
         route: routes.CHIP,
         title: 'Chip',
         description: 'Tag, filter or selectable option',

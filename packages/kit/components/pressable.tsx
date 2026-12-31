@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState, type Ref } from 'react';
 import {
   AnimationCurve,
   type ViewProps,
@@ -9,6 +9,8 @@ import { Pressable as NativePressable } from 'nitro-ui-pressable';
 import { motion } from '@kit/theme/theme';
 
 export interface PressableProps extends ViewProps {
+  /** The native view, to measure it for example. */
+  ref?: Ref<ViewRef>;
   /**
    * Called after the finger lifts without having moved, once the press animation has ended: the
    * view reaches its pressed look, goes back, and then `onPress` runs. A finger that moves more
@@ -49,6 +51,7 @@ export interface PressableProps extends ViewProps {
  * outer one.
  */
 export function Pressable({
+  ref,
   onPress,
   onLongPress,
   delayLongPress,
@@ -70,6 +73,18 @@ export function Pressable({
   });
 
   const view = useRef<ViewRef>(null);
+  // The view goes to the press feedback and to the `ref` of the app. The callback never changes,
+  // so React does not set the ref again on each render: it reads the latest `ref` here.
+  const outerRef = useRef(ref);
+  useLayoutEffect(() => {
+    outerRef.current = ref;
+  });
+  const [setView] = useState(() => (node: ViewRef | null) => {
+    view.current = node;
+    const target = outerRef.current;
+    if (typeof target === 'function') target(node);
+    else if (target != null) target.current = node;
+  });
   // The feedback and the two events never change, so the native view keeps its callbacks.
   const [press] = useState(() => {
     const feedback = new PressFeedback(handlers);
@@ -87,7 +102,7 @@ export function Pressable({
   return (
     <NativePressable
       {...props}
-      ref={view}
+      ref={setView}
       disabled={disabled}
       onPressIn={press.onPressIn}
       onPressOut={press.onPressOut}

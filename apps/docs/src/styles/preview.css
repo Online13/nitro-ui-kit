@@ -35000,6 +35000,459 @@
   --kit-callout-x: calc(100% - var(--kit-spacing-lg) + var(--kit-spacing-xs));
 }
 
+/* ---------- FabGroup ---------- */
+
+/*
+ * `FabGroup`, open: `kit-fab-group-stack`, the actions, above a `kit-fab`, both aligned on the end.
+ * The stack is a column from the bottom: its first `kit-fab-group-item` is next to the button, with
+ * `spacing.md` between the button and the actions, and between two actions. An action is a
+ * `kit-fab-group-text`, the text in a chip, then a `kit-fab-group-icon`, the round button of
+ * `sizes.hitTarget`, centered on the `Fab` (56): 6 from its end. Both are on `surface`, with the
+ * `shadow` of the theme. `--kit-fab-group-background` gives another background, as
+ * `style.background` of `FabGroupItem`. `kit-fab-group-icons` holds the two icons of the button,
+ * `data-icon="closed"` and `"open"`: the open one shows. `data-placed` puts the group at the bottom
+ * right of the phone, above its bottom safe area (34), as `data-placed` of `kit-fab`.
+ */
+.kit-fab-group {
+  --kit-fab-group-fab: calc(var(--kit-size-hit-target) + var(--kit-spacing-md));
+  --kit-fab-group-inset: calc(
+    (var(--kit-fab-group-fab) - var(--kit-size-hit-target)) / 2
+  );
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--kit-spacing-md);
+}
+
+.kit-fab-group[data-placed] {
+  position: absolute;
+  right: var(--kit-spacing-screen);
+  bottom: calc(var(--kit-spacing-screen) + 34px);
+}
+
+.kit-fab-group-stack {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: var(--kit-spacing-md);
+  margin-right: var(--kit-fab-group-inset);
+}
+
+.kit-fab-group-item {
+  display: flex;
+  align-items: center;
+  gap: var(--kit-spacing-md);
+  transition: transform calc(var(--kit-motion-press) * 1s) ease-out;
+}
+
+/* Built on Pressable: while pressed, it scales to `motion.pressScale` in `motion.press`. */
+.kit-fab-group-item:active {
+  transform: scale(var(--kit-motion-press-scale));
+}
+
+.kit-fab-group-text {
+  padding: var(--kit-spacing-xs) var(--kit-spacing-sm);
+  border-radius: var(--kit-radius-xs);
+  background: var(--kit-fab-group-background, var(--kit-color-surface));
+  box-shadow: var(--kit-shadow);
+  color: var(--kit-color-text);
+  font-size: var(--kit-type-secondary-size);
+  line-height: var(--kit-type-secondary-line);
+  font-weight: var(--kit-type-secondary-weight);
+  white-space: nowrap;
+}
+
+.kit-fab-group-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--kit-size-hit-target);
+  height: var(--kit-size-hit-target);
+  border-radius: 50%;
+  background: var(--kit-fab-group-background, var(--kit-color-surface));
+  box-shadow: var(--kit-shadow);
+  color: var(--kit-color-text);
+}
+
+.kit-fab-group-icons {
+  position: relative;
+  width: var(--kit-size-icon);
+  height: var(--kit-size-icon);
+}
+
+.kit-fab-group-icons > .kit-icon {
+  position: absolute;
+  inset: 0;
+}
+
+.kit-fab-group-icons > [data-icon='closed'] {
+  opacity: 0;
+}
+
+/*
+ * Top preview of the FabGroup page: the group, open when the loop starts, with no backdrop. A
+ * `kit-touch` taps the icon of the second action, which closes the group, then the button, which
+ * opens it again. The group has a `spacing.md` padding, so the dashed outlines of `FabGroup`,
+ * `FabGroupContent` and `FabGroupItem` stay apart: `FabGroupContent` takes the `spacing.sm` offset
+ * of a root. The points are known from the box: the actions are 44 high, the button 56, all
+ * `spacing.md` apart, and the icons of the actions and the button have the same middle, 40 from the
+ * end of the box. The second action has the widest text, so its chip starts the stack.
+ *
+ * The loop lasts 6.4 seconds. In seconds: the indicator fades in right of the button (0.32 to
+ * 0.64), glides onto the icon of the second action (to 1.22), presses (1.28) and releases (1.6).
+ * The action scales to `motion.pressScale` and back. `onPress` of the `Pressable` runs `motion.press`
+ * (0.15, 2.34375% of the loop) after the release (1.75): the actions fade out and move down
+ * `spacing.sm` in `motion.press`, all together, and the cross of the button fades into a plus. The
+ * indicator glides onto the button (2.11 to 2.82), presses (2.88) and releases (3.2): the button
+ * scales and comes back (3.35). The actions fade in and move up, the first one first, each one 0.03
+ * (`motion.press / 5`) after the one under it, and the plus fades into the cross. The indicator
+ * glides back right of the button (3.71 to 4.22) and fades out (4.61 to 4.99).
+ */
+.kit-fab-group-demo {
+  --kit-fab-group-demo-loop: 6.4s;
+  /* The middle of the icons of the actions and of the button, from the end of the box. */
+  --kit-fab-group-demo-x: calc(
+    100% - var(--kit-spacing-md) - var(--kit-fab-group-fab) / 2
+  );
+  /* The middle of the second action, and of the button. */
+  --kit-fab-group-demo-second: calc(
+    var(--kit-spacing-md) * 2 + var(--kit-size-hit-target) * 1.5
+  );
+  --kit-fab-group-demo-button: calc(
+    var(--kit-spacing-md) * 4 + var(--kit-size-hit-target) * 3 +
+      var(--kit-fab-group-fab) / 2
+  );
+  padding: var(--kit-spacing-md);
+}
+
+.kit-fab-group-demo .kit-fab-group-item:nth-child(1) {
+  animation: kit-fab-group-demo-first var(--kit-fab-group-demo-loop) infinite;
+}
+.kit-fab-group-demo .kit-fab-group-item:nth-child(2) {
+  animation:
+    kit-fab-group-demo-second var(--kit-fab-group-demo-loop) infinite,
+    kit-fab-group-demo-action var(--kit-fab-group-demo-loop) infinite;
+}
+.kit-fab-group-demo .kit-fab-group-item:nth-child(3) {
+  animation: kit-fab-group-demo-third var(--kit-fab-group-demo-loop) infinite;
+}
+.kit-fab-group-demo > .kit-fab {
+  animation: kit-fab-group-demo-button var(--kit-fab-group-demo-loop) infinite;
+}
+.kit-fab-group-demo [data-icon='closed'] {
+  animation: kit-fab-group-demo-closed var(--kit-fab-group-demo-loop) infinite;
+}
+.kit-fab-group-demo [data-icon='open'] {
+  animation: kit-fab-group-demo-open var(--kit-fab-group-demo-loop) infinite;
+}
+.kit-fab-group-demo > .kit-touch {
+  animation:
+    kit-fab-group-demo-touch var(--kit-fab-group-demo-loop) infinite,
+    kit-fab-group-demo-touch-press var(--kit-fab-group-demo-loop) infinite;
+}
+
+/* The actions close together (27.34375 to 29.6875), and open 0.46875% (0.03) apart. */
+@keyframes kit-fab-group-demo-first {
+  0%,
+  27.34375% {
+    opacity: 1;
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  29.6875%,
+  52.34375% {
+    opacity: 0;
+    translate: 0 var(--kit-spacing-sm);
+    animation-timing-function: ease-out;
+  }
+  54.6875%,
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes kit-fab-group-demo-second {
+  0%,
+  27.34375% {
+    opacity: 1;
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  29.6875%,
+  52.8125% {
+    opacity: 0;
+    translate: 0 var(--kit-spacing-sm);
+    animation-timing-function: ease-out;
+  }
+  55.15625%,
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes kit-fab-group-demo-third {
+  0%,
+  27.34375% {
+    opacity: 1;
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  29.6875%,
+  53.28125% {
+    opacity: 0;
+    translate: 0 var(--kit-spacing-sm);
+    animation-timing-function: ease-out;
+  }
+  55.625%,
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* The press of the second action: from 1.28 to 1.43, held to 1.6, back at 1.75. */
+@keyframes kit-fab-group-demo-action {
+  0%,
+  20% {
+    transform: scale(1);
+    animation-timing-function: ease-out;
+  }
+  22.34375%,
+  25% {
+    transform: scale(var(--kit-motion-press-scale));
+    animation-timing-function: ease-out;
+  }
+  27.34375%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes kit-fab-group-demo-button {
+  0%,
+  45% {
+    transform: scale(1);
+    animation-timing-function: ease-out;
+  }
+  47.34375%,
+  50% {
+    transform: scale(var(--kit-motion-press-scale));
+    animation-timing-function: ease-out;
+  }
+  52.34375%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes kit-fab-group-demo-closed {
+  0%,
+  27.34375% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  29.6875%,
+  52.34375% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  54.6875%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-fab-group-demo-open {
+  0%,
+  27.34375% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  29.6875%,
+  52.34375% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  54.6875%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kit-fab-group-demo-touch {
+  0%,
+  5% {
+    left: calc(100% + var(--kit-spacing-xl));
+    top: var(--kit-fab-group-demo-button);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    left: calc(100% + var(--kit-spacing-xl));
+    top: var(--kit-fab-group-demo-button);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  19%,
+  33% {
+    left: var(--kit-fab-group-demo-x);
+    top: var(--kit-fab-group-demo-second);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  44%,
+  58% {
+    left: var(--kit-fab-group-demo-x);
+    top: var(--kit-fab-group-demo-button);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  66%,
+  72% {
+    left: calc(100% + var(--kit-spacing-xl));
+    top: var(--kit-fab-group-demo-button);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  78%,
+  100% {
+    left: calc(100% + var(--kit-spacing-xl));
+    top: var(--kit-fab-group-demo-button);
+    opacity: 0;
+  }
+}
+
+@keyframes kit-fab-group-demo-touch-press {
+  0%,
+  20% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  22.34375%,
+  25% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  27.34375%,
+  45% {
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  47.34375%,
+  50% {
+    scale: 0.85;
+    animation-timing-function: ease-out;
+  }
+  52.34375%,
+  100% {
+    scale: 1;
+  }
+}
+
+/*
+ * Callouts of the top preview. On the start side: `FabGroup` low on the start edge of its dashed
+ * outline, beside the button, `FabGroupTrigger` on the start edge of the button, `FabGroupContent`
+ * on the start edge of its outline, at the height of the third action, whose text is shorter,
+ * `FabGroupItem` on the start edge of the outline of the second action, above its chip, and
+ * `FabGroupItemText` in the start padding of that chip. On the end side: `FabGroupItemIcon` on the
+ * end of the icon of the third action. The callouts of the actions fade with them.
+ *
+ * The indicator taps the middle of the icon of the second action and of the button, and rests right
+ * of the button. It is 30 wide: its top stays under 75, below the line of `FabGroupItemIcon`, at
+ * 34, and it never goes left of the icons, where the lines of the start side end. So it crosses no
+ * line, no dot and no legend.
+ */
+.kit-fab-group-callouts {
+  --kit-fab-group-fab: calc(var(--kit-size-hit-target) + var(--kit-spacing-md));
+  --kit-fab-group-inset: calc(
+    (var(--kit-fab-group-fab) - var(--kit-size-hit-target)) / 2
+  );
+  /* The top of the button. */
+  --kit-fab-group-callouts-button: calc(
+    var(--kit-spacing-md) * 4 + var(--kit-size-hit-target) * 3
+  );
+}
+
+.kit-fab-group-callouts [data-callout-part='3'] {
+  outline-offset: var(--kit-spacing-sm);
+}
+
+.kit-fab-group-callouts > [data-callout='1'] {
+  --kit-callout-x: calc(var(--kit-spacing-sm) * -1);
+  --kit-callout-y: calc(
+    var(--kit-fab-group-callouts-button) + var(--kit-fab-group-fab)
+  );
+}
+
+.kit-fab-group-callouts > [data-callout='2'] {
+  --kit-callout-x: calc(
+    100% - var(--kit-spacing-md) - var(--kit-fab-group-fab)
+  );
+  --kit-callout-y: calc(
+    var(--kit-fab-group-callouts-button) + var(--kit-fab-group-fab) / 2
+  );
+}
+
+.kit-fab-group-callouts > [data-callout='3'] {
+  --kit-callout-x: calc(var(--kit-spacing-md) - var(--kit-spacing-sm));
+  --kit-callout-y: calc(var(--kit-spacing-md) + var(--kit-size-hit-target) / 2);
+}
+
+.kit-fab-group-callouts > [data-callout='4'] {
+  --kit-callout-x: calc(var(--kit-spacing-md) - var(--kit-spacing-xs));
+  --kit-callout-y: calc(
+    var(--kit-spacing-md) * 2 + var(--kit-size-hit-target) +
+      var(--kit-spacing-xs) / 2
+  );
+}
+
+.kit-fab-group-callouts > [data-callout='5'] {
+  --kit-callout-x: calc(var(--kit-spacing-md) + var(--kit-spacing-sm) / 2);
+  --kit-callout-y: calc(
+    var(--kit-spacing-md) * 2 + var(--kit-size-hit-target) * 1.5
+  );
+}
+
+.kit-fab-group-callouts > [data-callout='6'] {
+  --kit-callout-x: calc(
+    100% - var(--kit-spacing-md) - var(--kit-fab-group-inset)
+  );
+  --kit-callout-y: calc(var(--kit-spacing-md) + var(--kit-size-hit-target) / 2);
+}
+
+.kit-fab-group-callouts
+  > .kit-callout:not([data-callout='1'], [data-callout='2']) {
+  animation: kit-fab-group-callouts-actions 6.4s infinite;
+}
+
+@keyframes kit-fab-group-callouts-actions {
+  0%,
+  27.34375% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  29.6875%,
+  52.34375% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  54.6875%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Reduced motion: the group stays open. */
+@media (prefers-reduced-motion: reduce) {
+  .kit-fab-group-demo *,
+  .kit-fab-group-callouts > .kit-callout {
+    animation: none !important;
+  }
+}
+
 /* ---------- Select ---------- */
 
 /*
