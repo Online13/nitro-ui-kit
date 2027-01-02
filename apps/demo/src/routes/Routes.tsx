@@ -5,6 +5,7 @@ import { AvatarScreen } from '../screens/AvatarScreen';
 import { BaseTextScreen } from '../screens/BaseTextScreen';
 import { BottomSheetScreen } from '../screens/BottomSheetScreen';
 import { ButtonScreen } from '../screens/ButtonScreen';
+import { CalendarScreen } from '../screens/CalendarScreen';
 import { CardScreen } from '../screens/CardScreen';
 import { CheckboxScreen } from '../screens/CheckboxScreen';
 import { ChipGroupScreen } from '../screens/ChipGroupScreen';
@@ -86,6 +87,7 @@ export function Routes() {
           name={routes.RANGE_SLIDER}
           component={RangeSliderScreen}
         />
+        <Stack.Screen name={routes.CALENDAR} component={CalendarScreen} />
         {/* Display */}
         <Stack.Screen name={routes.ICON} component={IconScreen} />
         <Stack.Screen name={routes.AVATAR} component={AvatarScreen} />

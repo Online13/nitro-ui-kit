@@ -29,6 +29,7 @@ export const routes = {
   SELECT: 'Select',
   SLIDER: 'Slider',
   RANGE_SLIDER: 'RangeSlider',
+  CALENDAR: 'Calendar',
   // Display
   ICON: 'Icon',
   AVATAR: 'Avatar',
