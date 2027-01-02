@@ -16,7 +16,7 @@ import {
 import { Icon } from '../lib/ui/icon';
 import type { InputRef } from '../lib/ui/input';
 import { icons } from '../assets/icons';
-import { sizes, spacing, useTheme } from '../lib/theme/theme';
+import { spacing, useTheme } from '../lib/theme/theme';
 import { AuthorSection } from '../features/search/components/AuthorSection';
 import { NoResults } from '../features/search/components/NoResults';
 import { ResultList } from '../features/search/components/ResultList';
@@ -41,15 +41,10 @@ const SKELETON_ROWS = 6;
 
 /** Before any input: nothing is searched yet. */
 function SearchPrompt() {
-  const theme = useTheme();
   return (
     <StateView>
-      <StateViewMedia layout={{ marginBottom: spacing.lg }}>
-        <Icon
-          source={icons.search}
-          size={sizes.iconLarge}
-          color={theme.onMuted}
-        />
+      <StateViewMedia variant="icon">
+        <Icon source={icons.search} />
       </StateViewMedia>
       <StateViewTitle>Search the catalog</StateViewTitle>
       <StateViewDescription>

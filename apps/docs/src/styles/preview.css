@@ -12971,11 +12971,11 @@
 /* ---------- StateView ---------- */
 
 /*
- * `StateView` and its parts: a centered column that fills the free height, with a horizontal
- * padding of `spacing.xl`. Each part sets its own spacing: `spacing.xxl` under the media,
+ * `StateView` and its parts: a centered column that fills the free height, with a padding of
+ * `spacing.xl`. Each part sets its own spacing: `spacing.lg` under the media,
  * `spacing.sm` above the description, `spacing.xl` above the actions. The title is a
  * `kit-type-heading`, the description a `kit-type-secondary` in the `secondary` color. The
- * media holds a `kit-icon`, the actions hold `kit-button`s, each of its own width.
+ * media holds a picture, or a `kit-icon` on a `muted` square with `data-variant="icon"`, the actions hold `kit-button`s, each of its own width.
  */
 .kit-state-view {
   display: flex;
@@ -12983,7 +12983,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0 var(--kit-spacing-xl);
+  padding: var(--kit-spacing-xl);
   text-align: center;
 }
 
@@ -12991,10 +12991,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: var(--kit-spacing-xxl);
+  margin-bottom: var(--kit-spacing-lg);
+}
+.kit-state-view-media[data-variant='icon'] {
+  width: calc(var(--kit-size-icon) * 2);
+  height: calc(var(--kit-size-icon) * 2);
+  border-radius: var(--kit-radius-sm);
+  background: var(--kit-color-muted);
 }
 
 .kit-state-view-description {
+  max-width: calc(var(--kit-size-hit-target) * 9);
   margin-top: var(--kit-spacing-sm);
 }
 
@@ -13018,10 +13025,10 @@
  * anchor positioning, and the callout ends a `spacing.xs` before the text, or on the edge of the
  * first button. The description is read from its text, in an inline `span`: in the 320 wide
  * preview, its first line is the longest, so the start of the text is the start of the first
- * line. The heights are read from the box, down to the description: the 48 point icon (twice
- * `sizes.icon`), the `spacing.xxl` under the media, the title line, the `spacing.sm` above the
+ * line. The heights are read from the box, down to the description: the `spacing.xl` padding, the 48 point square
+ * (twice `sizes.icon`), the `spacing.lg` under the media, the title line, the `spacing.sm` above the
  * description, then its first line. The actions follow a description of any number of lines:
- * their height is read with anchor positioning too. The icon is named on its start edge, half its
+ * their height is read with anchor positioning too. The media is named on its start edge, half its
  * size before the middle. Where anchor positioning is not supported, the callouts are hidden.
  */
 .kit-state-view-callouts .kit-state-view > .kit-type-heading {
@@ -13037,7 +13044,7 @@
 
 .kit-state-view-callouts {
   --kit-state-view-callouts-title: calc(
-    var(--kit-size-icon) * 2 + var(--kit-spacing-xxl)
+    var(--kit-spacing-xl) + var(--kit-size-icon) * 2 + var(--kit-spacing-lg)
   );
 }
 
@@ -13048,7 +13055,7 @@
 
 .kit-state-view-callouts > [data-callout='2'] {
   --kit-callout-x: calc(50% - var(--kit-size-icon));
-  --kit-callout-y: var(--kit-size-icon);
+  --kit-callout-y: calc(var(--kit-spacing-xl) + var(--kit-size-icon));
 }
 
 .kit-state-view-callouts > [data-callout='3'] {

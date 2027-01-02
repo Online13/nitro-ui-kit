@@ -83,7 +83,7 @@ export function BookDetailsScreen({
         </AppBarActions>
       </AppBar>
       {notFound ? (
-        <StateView layout={{ paddingBottom: insets.bottom }}>
+        <StateView layout={{ paddingBottom: insets.bottom + spacing.xl }}>
           <StateViewTitle>Book not found</StateViewTitle>
           <StateViewDescription>
             Open Library has no record of this book any more. It may have been
@@ -129,7 +129,6 @@ export function BookDetailsScreen({
                 layout={{
                   flex: 0,
                   paddingHorizontal: 0,
-                  paddingVertical: spacing.xl,
                 }}
               />
             ) : (

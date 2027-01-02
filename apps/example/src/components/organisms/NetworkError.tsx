@@ -1,6 +1,6 @@
 import type { ViewProps } from 'nitro-ui-renderer';
 import { icons } from '../../assets/icons';
-import { sizes, spacing } from '../../lib/theme/theme';
+import { spacing } from '../../lib/theme/theme';
 import { Button, ButtonText } from '../../lib/ui/button';
 import {
   StateView,
@@ -29,8 +29,8 @@ export function NetworkError({ onRetry, layout }: NetworkErrorProps) {
   const navigation = useRootNavigation();
   return (
     <StateView layout={layout}>
-      <StateViewMedia layout={{ marginBottom: spacing.lg }}>
-        <Icon source={icons.noNetwork} size={sizes.iconLarge} />
+      <StateViewMedia variant="icon">
+        <Icon source={icons.noNetwork} />
       </StateViewMedia>
       <StateViewTitle>The catalog isn't responding</StateViewTitle>
       <StateViewDescription>

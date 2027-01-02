@@ -1,5 +1,4 @@
 import type { ViewProps } from 'nitro-ui-renderer';
-import { sizes, useTheme } from '../theme/theme';
 import type { IconSource } from '../theme/types';
 import { Button, ButtonText } from '../ui/button';
 import { Icon } from '../ui/icon';
@@ -16,7 +15,7 @@ export interface EmptyStateProps {
   title: string;
   /** What fills the view, or what to do next. Default: none. */
   description?: string;
-  /** Icon above the title, in `onMuted`. Default: none. */
+  /** Icon above the title, on a `muted` square. Default: none. */
   icon?: IconSource;
   /** A button that leads to the content, such as "Discover books". Default: none. */
   action?: { label: string; onPress: () => void };
@@ -32,12 +31,11 @@ export function EmptyState({
   action,
   layout,
 }: EmptyStateProps) {
-  const theme = useTheme();
   return (
     <StateView layout={layout}>
       {icon !== undefined && (
-        <StateViewMedia>
-          <Icon source={icon} size={sizes.icon * 2} color={theme.onMuted} />
+        <StateViewMedia variant="icon">
+          <Icon source={icon} />
         </StateViewMedia>
       )}
       <StateViewTitle>{title}</StateViewTitle>
