@@ -122,6 +122,11 @@ export const catalog: readonly CatalogSection[] = [
         title: 'RangeSlider',
         description: 'Low and high value, by dragging two thumbs',
       },
+      {
+        route: routes.CALENDAR,
+        title: 'Calendar',
+        description: 'A month to choose a day in',
+      },
     ],
   },
   {

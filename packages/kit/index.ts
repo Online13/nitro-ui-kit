@@ -30,6 +30,7 @@ export * from './components/divider';
 export * from './components/slider';
 export * from './components/range-slider';
 export * from './components/select';
+export * from './components/calendar';
 export * from './components/textarea';
 export * from './components/tabs';
 export * from './components/accordion';
