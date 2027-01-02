@@ -1,10 +1,10 @@
 /** Relevance, date (newest first publication first) or rating. */
 export type SearchSort = 'relevance' | 'new' | 'rating';
 
-/** MARC codes of the edition languages offered by Filters and sort. */
+/** MARC codes of the edition languages offered by the filters sheet. */
 export type SearchLanguage = 'fre' | 'eng';
 
-/** The Search filters. Filters and sort edits a copy of them, Search applies them. */
+/** The Search filters. The filters sheet edits a copy of them, Search applies them. */
 export interface SearchFilters {
   sort: SearchSort;
   /** Catalog subject term, for example `science fiction`. `null`: any subject. */

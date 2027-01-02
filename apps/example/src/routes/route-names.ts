@@ -10,7 +10,6 @@ export const routes = {
   LIST: 'List',
   BOOK_DETAILS: 'BookDetails',
   AUTHOR_PROFILE: 'AuthorProfile',
-  FILTERS: 'Filters',
   // Tabs
   DISCOVER: 'Discover',
   EXPLORE: 'Explore',

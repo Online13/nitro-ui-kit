@@ -11,7 +11,6 @@ import { BookDetailsScreen } from '../screens/BookDetailsScreen';
 import { DiscoverScreen } from '../screens/DiscoverScreen';
 import { ExploreScreen } from '../screens/ExploreScreen';
 import { FavoritesScreen } from '../screens/FavoritesScreen';
-import { FiltersScreen } from '../screens/FiltersScreen';
 import { ListScreen } from '../screens/ListScreen';
 import { OnboardingScreen } from '../screens/OnboardingScreen';
 import { SearchScreen } from '../screens/SearchScreen';
@@ -85,7 +84,6 @@ export function Routes() {
           name={routes.AUTHOR_PROFILE}
           component={AuthorProfileScreen}
         />
-        <Stack.Screen name={routes.FILTERS} component={FiltersScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

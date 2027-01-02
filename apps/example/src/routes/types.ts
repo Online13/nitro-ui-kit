@@ -4,7 +4,6 @@ import type {
 } from 'nitro-ui-navigation';
 import type { Book } from '../types/book';
 import type { RankingKind } from '../types/ranking';
-import type { SearchFilters } from '../types/search';
 import { routes } from './route-names';
 
 /**
@@ -34,8 +33,6 @@ export type RootRoutes = {
   [routes.BOOK_DETAILS]: { workId: string; snapshot: Book };
   /** `name`, when the previous screen knows it, is shown while the profile loads. */
   [routes.AUTHOR_PROFILE]: { authorId: string; name?: string };
-  /** A copy of the applied filters: the draft. */
-  [routes.FILTERS]: { filters: SearchFilters };
 };
 
 /** Navigation of the root stack: `push`, `replace`, `goBack`, `navigate`. */

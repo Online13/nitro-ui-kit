@@ -18,7 +18,7 @@ export interface SearchHeaderProps {
   filters: SearchFilters;
   /** Called with the filters without the removed chip's filter. */
   onChangeFilters: (filters: SearchFilters) => void;
-  /** The round filters button: opens Filters and sort. */
+  /** The round filters button: opens the filters sheet. */
   onPressFilters: () => void;
   /** Default: 'Title or author'. */
   placeholder?: string;

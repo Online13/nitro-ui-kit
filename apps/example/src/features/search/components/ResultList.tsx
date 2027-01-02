@@ -15,7 +15,7 @@ import { Text } from '../../../lib/ui/text';
 import { formatCount } from '../../../utils/format';
 import { spacing } from '../../../lib/theme/theme';
 import { AuthorCard, AuthorRetry } from './AuthorSection';
-import { sortLabel } from '../utils/filters';
+import { SortSelect } from './SortSelect';
 import { useRootNavigation } from '../../../routes/hooks/useRootNavigation';
 import type { PagedListState } from '../../../types/request';
 import type { AuthorMatch } from '../types';
@@ -25,8 +25,12 @@ import { routes } from '../../../routes/route-names';
 
 /** The rows of the result list, by type. */
 type Rows = {
-  /** "37 results" and "Sort: relevance". */
-  summary: { total: number | undefined; sort: SearchSort };
+  /** "37 results" and the sort. */
+  summary: {
+    total: number | undefined;
+    sort: SearchSort;
+    onChangeSort: (sort: SearchSort) => void;
+  };
   author: AuthorMatch;
   /** The author request failed: its retry. */
   authorError: { onRetry: () => void };
@@ -47,23 +51,27 @@ function resultCount(total: number): string {
   return `${formatCount(total)} ${total === 1 ? 'result' : 'results'}`;
 }
 
-function SummaryRow({ total, sort }: Rows['summary']) {
+/** The count, and the sort, which applies at once. The sort trigger is as high as a tap target. */
+function SummaryRow({ total, sort, onChangeSort }: Rows['summary']) {
   return (
     <View
       layout={{
         flexDirection: 'row',
         justifyContent: 'space-between',
+        alignItems: 'center',
         gap: spacing.md,
         paddingHorizontal: spacing.screen,
-        paddingBottom: spacing.sm,
       }}
     >
-      <Text variant="secondary" numberOfLines={1} iosRenderer="core-text">
+      <Text
+        variant="secondary"
+        numberOfLines={1}
+        iosRenderer="core-text"
+        layout={{ flexShrink: 1 }}
+      >
         {total === undefined ? '' : resultCount(total)}
       </Text>
-      <Text variant="secondary" numberOfLines={1} iosRenderer="core-text">
-        {`Sort: ${sortLabel(sort)}`}
-      </Text>
+      <SortSelect value={sort} onChange={onChangeSort} />
     </View>
   );
 }
@@ -149,7 +157,8 @@ function createRows() {
     isContentEqualByType: {
       summary: (before, after) =>
         before.data.total === after.data.total &&
-        before.data.sort === after.data.sort,
+        before.data.sort === after.data.sort &&
+        before.data.onChangeSort === after.data.onChangeSort,
       author: (before, after) => before.data === after.data,
       authorError: (before, after) =>
         before.data.onRetry === after.data.onRetry,
@@ -168,6 +177,8 @@ export interface ResultListProps {
   /** Names the search: a new key gives a new list, scrolled to the top. */
   searchKey: string;
   sort: SearchSort;
+  /** Applies another sort: Search restarts. */
+  onChangeSort: (sort: SearchSort) => void;
   /** The books of the search, with at least one loaded. */
   books: PagedListState<Book>;
   /** The first author of the search, if any. */
@@ -177,12 +188,13 @@ export interface ResultListProps {
 }
 
 /**
- * The results of a search in a NitroUI `List`: the summary, the author card, one `BookRow` per
- * book, and the next-page footer.
+ * The results of a search in a NitroUI `List`: the summary with the count and the sort, the
+ * author card, one `BookRow` per book, and the next-page footer.
  */
 export function ResultList({
   searchKey,
   sort,
+  onChangeSort,
   books,
   author,
   onRetryAuthor,
@@ -193,7 +205,11 @@ export function ResultList({
   const { items, total, loadingMore, loadMoreError, hasMore, loadMore } = books;
   useEffect(() => {
     const rows: ListItem<Rows>[] = [
-      { type: 'summary', key: 'summary', data: { total, sort } },
+      {
+        type: 'summary',
+        key: 'summary',
+        data: { total, sort, onChangeSort },
+      },
     ];
     if (author !== undefined) {
       rows.push({ type: 'author', key: author.authorId, data: author });
@@ -226,6 +242,7 @@ export function ResultList({
     items,
     total,
     sort,
+    onChangeSort,
     author,
     onRetryAuthor,
     loadingMore,

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import {
   ScrollView,
   ScrollViewContent,
@@ -11,6 +11,7 @@ import { NetworkError } from '../components/organisms/NetworkError';
 import { RatingLine } from '../components/molecules/RatingLine';
 import { Shelf } from '../components/atoms/Shelf';
 import { AppBar, AppBarActions, AppBarBackButton } from '../lib/ui/app-bar';
+import type { BottomSheetRef } from '../lib/ui/bottom-sheet';
 import { Button, ButtonIcon, ButtonText } from '../lib/ui/button';
 import { Chip } from '../lib/ui/chip';
 import {
@@ -41,6 +42,7 @@ import {
   SummarySkeleton,
 } from '../features/books/components/BookDetailsParts';
 import { useBookDetails } from '../features/books/hooks/useBookDetails';
+import { AuthorSheet } from '../features/authors/components/AuthorSheet';
 import type { RootScreenProps } from '../routes/types';
 import { routes } from '../routes/route-names';
 
@@ -50,7 +52,8 @@ const shelfWidth = covers.large.width + 2 * (spacing.xxl + spacing.xl);
 /**
  * Book details: the snapshot of the previous screen at once (cover, title, author, rating, year),
  * then the summary and subjects of the work, and the details of one edition. Each part loads on
- * its own, with its own placeholder and its own retry.
+ * its own, with its own placeholder and its own retry. A press on the author opens a sheet with the
+ * author and their books.
  */
 export function BookDetailsScreen({
   route,
@@ -118,7 +121,7 @@ export function BookDetailsScreen({
               <Shelf layout={{ alignSelf: 'center', width: shelfWidth }} />
             </View>
 
-            <Heading details={details} navigation={navigation} />
+            <Heading details={details} />
 
             {workUnreachable ? (
               <NetworkError
@@ -145,17 +148,12 @@ export function BookDetailsScreen({
 type Details = ReturnType<typeof useBookDetails>;
 type Navigation = RootScreenProps<typeof routes.BOOK_DETAILS>['navigation'];
 
-/** Title, author link, rating and first publication year. */
-function Heading({
-  details,
-  navigation,
-}: {
-  details: Details;
-  navigation: Navigation;
-}) {
+/** Title, author link, rating and first publication year. The author link opens `AuthorSheet`. */
+function Heading({ details }: { details: Details }) {
   const { book, author, rating, year } = details;
   const authorId = book.authorId;
   const caption = typography.secondary;
+  const sheet = useRef<BottomSheetRef>(null);
   return (
     <View layout={{ flexDirection: 'column', gap: spacing.xs }}>
       <View layout={{ flexDirection: 'column', gap: spacing.xxs }}>
@@ -171,21 +169,23 @@ function Heading({
         {author.status === 'ready' &&
           author.value !== undefined &&
           (authorId !== undefined ? (
-            <Button
-              variant="link"
-              color="accent"
-              size="small"
-              onPress={() =>
-                navigation.push(routes.AUTHOR_PROFILE, {
-                  authorId,
-                  name: author.value,
-                })
-              }
-              layout={{ alignSelf: 'flex-start' }}
-            >
-              <ButtonText>{author.value}</ButtonText>
-              <ButtonIcon source={icons.chevronForward} />
-            </Button>
+            <>
+              <Button
+                variant="link"
+                color="accent"
+                size="small"
+                onPress={() => sheet.current?.open()}
+                layout={{ alignSelf: 'flex-start' }}
+              >
+                <ButtonText>{author.value}</ButtonText>
+                <ButtonIcon source={icons.chevronForward} />
+              </Button>
+              <AuthorSheet
+                ref={sheet}
+                authorId={authorId}
+                name={author.value}
+              />
+            </>
           ) : (
             // No author id yet: the name, without the link.
             <AuthorLine>

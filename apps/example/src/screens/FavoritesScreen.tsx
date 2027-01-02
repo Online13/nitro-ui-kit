@@ -9,6 +9,16 @@ import { BookCover } from '../components/atoms/BookCover';
 import { FavoriteButton } from '../services/favorites/components/FavoriteButton';
 import { ScreenHeader } from '../components/molecules/ScreenHeader';
 import { Button, ButtonText } from '../lib/ui/button';
+import { FabIcon, FabText, fabSize } from '../lib/ui/fab';
+import {
+  FabGroup,
+  FabGroupContent,
+  FabGroupItem,
+  FabGroupItemIcon,
+  FabGroupItemText,
+  FabGroupTrigger,
+  useFabGroup,
+} from '../lib/ui/fab-group';
 import {
   Card,
   CardContent,
@@ -54,7 +64,8 @@ function countLine(count: number): string {
 /**
  * Favorites tab: the books saved on the device, in a three-column grid, most recently added first.
  * It reads the local store only, so it works offline. `useFavorites()` reads the storage
- * synchronously before the first render, so the grid never shows a partial list.
+ * synchronously before the first render, so the grid never shows a partial list. A `FabGroup`
+ * opens a random favorite, or the Search tab. It is hidden when there are no favorites.
  */
 export function FavoritesScreen({
   navigation,
@@ -97,36 +108,89 @@ export function FavoritesScreen({
   }
 
   return (
-    <ScrollView
-      layout={{ flex: 1 }}
-      style={{ background: theme.background }}
-      contentInsetAdjustmentBehavior="never"
-    >
-      <ScrollViewContent
-        layout={{
-          paddingTop: insets.top + spacing.lg,
-          paddingBottom: insets.bottom + spacing.xl,
-        }}
-      >
-        <ScreenHeader
-          title="Favorites"
-          subtitle={countLine(favorites.length)}
-        />
-        <View
+    <View layout={{ flex: 1 }} style={{ background: theme.background }}>
+      <ScrollView layout={{ flex: 1 }} contentInsetAdjustmentBehavior="never">
+        <ScrollViewContent
           layout={{
-            flexDirection: 'row',
-            flexWrap: 'wrap',
-            rowGap: spacing.lg,
-            marginTop: spacing.xl,
-            paddingHorizontal: spacing.screen - HALF_GAP,
+            paddingTop: insets.top + spacing.lg,
+            // Room for the button, so it never covers the last row.
+            paddingBottom:
+              insets.bottom + spacing.screen + fabSize + spacing.xl,
           }}
         >
-          {favorites.map((book) => (
-            <FavoriteTile key={book.workId} book={book} />
-          ))}
-        </View>
-      </ScrollViewContent>
-    </ScrollView>
+          <ScreenHeader
+            title="Favorites"
+            subtitle={countLine(favorites.length)}
+          />
+          <View
+            layout={{
+              flexDirection: 'row',
+              flexWrap: 'wrap',
+              rowGap: spacing.lg,
+              marginTop: spacing.xl,
+              paddingHorizontal: spacing.screen - HALF_GAP,
+            }}
+          >
+            {favorites.map((book) => (
+              <FavoriteTile key={book.workId} book={book} />
+            ))}
+          </View>
+        </ScrollViewContent>
+      </ScrollView>
+      <FavoritesActions
+        favorites={favorites}
+        insetBottom={insets.bottom}
+        onFindBooks={() => navigation.jumpTo(routes.SEARCH)}
+      />
+    </View>
+  );
+}
+
+/** The icon of the button: a compass, and a cross while the actions are open. */
+function NextReadIcon() {
+  const { isOpen } = useFabGroup();
+  return <FabIcon source={isOpen ? icons.close : icons.compass} />;
+}
+
+/**
+ * "Next read": "Surprise me" opens Book details of a random favorite, and "Find books" goes to the
+ * Search tab.
+ */
+function FavoritesActions({
+  favorites,
+  insetBottom,
+  onFindBooks,
+}: {
+  favorites: readonly Book[];
+  insetBottom: number;
+  onFindBooks: () => void;
+}) {
+  const rootNavigation = useRootNavigation();
+  const surprise = () => {
+    const book = favorites[Math.floor(Math.random() * favorites.length)];
+    if (book === undefined) return;
+    rootNavigation.push(routes.BOOK_DETAILS, {
+      workId: book.workId,
+      snapshot: book,
+    });
+  };
+  return (
+    <FabGroup>
+      <FabGroupTrigger insetBottom={insetBottom}>
+        <NextReadIcon />
+        <FabText>Next read</FabText>
+      </FabGroupTrigger>
+      <FabGroupContent>
+        <FabGroupItem onPress={surprise}>
+          <FabGroupItemText>Surprise me</FabGroupItemText>
+          <FabGroupItemIcon source={icons.shuffle} />
+        </FabGroupItem>
+        <FabGroupItem onPress={onFindBooks}>
+          <FabGroupItemText>Find books</FabGroupItemText>
+          <FabGroupItemIcon source={icons.search} />
+        </FabGroupItem>
+      </FabGroupContent>
+    </FabGroup>
   );
 }
 

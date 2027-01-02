@@ -1,4 +1,5 @@
 import { genreLabel } from '../../../utils/genres';
+import { yearRangeLabel } from './years';
 import type {
   SearchFilters,
   SearchLanguage,
@@ -6,7 +7,7 @@ import type {
 } from '../../../types/search';
 
 /**
- * The options and labels of the Search filters. Filters and sort edits a copy of the filters,
+ * The options and labels of the Search filters. The filters sheet edits a copy of the filters,
  * Search applies them. See `useSearchFilters()` in `../hooks/useSearchState.ts`.
  */
 
@@ -70,15 +71,9 @@ export function activeFilters(filters: SearchFilters): ActiveFilter[] {
     });
   }
   if (filters.yearFrom !== null || filters.yearTo !== null) {
-    const label =
-      filters.yearFrom === null
-        ? `Until ${filters.yearTo}`
-        : filters.yearTo === null
-          ? `From ${filters.yearFrom}`
-          : `${filters.yearFrom}–${filters.yearTo}`;
     chips.push({
       key: 'years',
-      label,
+      label: yearRangeLabel(filters.yearFrom, filters.yearTo),
       without: { ...filters, yearFrom: null, yearTo: null },
     });
   }

@@ -1,11 +1,12 @@
 import { defaultSearchFilters } from './filters';
-import type { SearchFilters } from '../../../types/search';
+import type { SearchFilters, SearchSort } from '../../../types/search';
 
 /**
  * Shared Search state, outside the navigation:
- * - The applied filters. Filters and sort gets a copy as its route param (a draft), and
- *   "Show results" calls `applySearchFilters(draft)` then goes back. Search reads them with
- *   `useSearchFilters()` and restarts at page 1 when they change.
+ * - The applied filters. The filters sheet edits a copy (a draft), and "Show results" calls
+ *   `applySearchFilters(draft)` then closes the sheet. The sort of the results calls
+ *   `applySearchSort(sort)`. Search reads them with `useSearchFilters()` and restarts at page 1
+ *   when they change.
  * - Focus requests. Discover's field calls `requestSearchFocus()` and opens the Search tab. Search
  *   focuses its field when `useSearchFocusRequest()` changes.
  * In memory only: lost when the app process ends. The hooks are in `../hooks/useSearchState.ts`.
@@ -34,6 +35,11 @@ export function getSearchFilters(): SearchFilters {
 export function applySearchFilters(next: SearchFilters): void {
   filters = next;
   notify();
+}
+
+/** Replaces the sort of the applied filters, and keeps the others. Search restarts at page 1. */
+export function applySearchSort(sort: SearchSort): void {
+  if (sort !== filters.sort) applySearchFilters({ ...filters, sort });
 }
 
 /** Asks Search to focus its field. Call it, then open the Search tab. */
