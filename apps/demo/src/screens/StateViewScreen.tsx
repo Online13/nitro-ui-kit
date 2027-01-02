@@ -5,6 +5,7 @@ import {
   StateViewActions,
   StateViewDescription,
   StateViewMedia,
+  type StateViewMediaVariant,
   StateViewTitle,
 } from '../lib/ui/state-view';
 import { Icon } from '../lib/ui/icon';
@@ -27,6 +28,11 @@ import { useTheme } from '../lib/theme/theme';
 /** Height of the frames: a part of a phone screen. */
 const FRAME_HEIGHT = 380;
 
+const mediaOptions: readonly SegmentedControlOption<StateViewMediaVariant>[] = [
+  { value: 'icon', label: 'icon' },
+  { value: 'default', label: 'default' },
+];
+
 type Actions = 'none' | 'one' | 'two';
 const actionOptions: readonly SegmentedControlOption<Actions>[] = [
   { value: 'none', label: 'None' },
@@ -41,6 +47,7 @@ export function StateViewScreen() {
     StateViewMedia: true,
     StateViewDescription: true,
   });
+  const [media, setMedia] = useState<StateViewMediaVariant>('icon');
   const [actions, setActions] = useState<Actions>('two');
   const playground = usePressLog();
   const emptyLog = usePressLog();
@@ -60,6 +67,13 @@ export function StateViewScreen() {
             <Control label="Parts around StateViewTitle">
               <FlagChips flags={flags} onChange={setFlags} />
             </Control>
+            <Control label="StateViewMedia variant: 'default' has no square, for an illustration">
+              <SegmentedControl
+                options={mediaOptions}
+                value={media}
+                onChange={setMedia}
+              />
+            </Control>
             <Control label="Buttons in StateViewActions: each one keeps its own width">
               <SegmentedControl
                 options={actionOptions}
@@ -72,8 +86,12 @@ export function StateViewScreen() {
       >
         <StateView>
           {flags.StateViewMedia && (
-            <StateViewMedia>
-              <Icon source={icons.heart} size={48} color={theme.onMuted} />
+            <StateViewMedia variant={media}>
+              {media === 'icon' ? (
+                <Icon source={icons.heart} />
+              ) : (
+                <Icon source={icons.heart} size={96} color={theme.accent} />
+              )}
             </StateViewMedia>
           )}
           <StateViewTitle>No favorites yet</StateViewTitle>

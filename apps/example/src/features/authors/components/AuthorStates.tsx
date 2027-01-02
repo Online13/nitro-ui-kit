@@ -23,7 +23,7 @@ export interface WorksMessageProps {
  */
 export function WorksMessage({ data, onRetry }: WorksMessageProps) {
   return (
-    <StateView layout={{ flex: 0, paddingVertical: spacing.xl }}>
+    <StateView layout={{ flex: 0 }}>
       {data.kind === 'empty' ? (
         <>
           <StateViewTitle>No works yet</StateViewTitle>

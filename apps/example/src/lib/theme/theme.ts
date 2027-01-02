@@ -310,8 +310,6 @@ export const sizes = {
   avatar: 96,
   /** Shelfmark: icon inside a line of text, the star of a rating. */
   iconInline: 14,
-  /** Shelfmark: icon of an empty or error state, the no network icon. */
-  iconLarge: 36,
   /** Shelfmark: thickness of a shelf bar. */
   shelf: 8,
   /** Shelfmark: thickness of a thin shelf bar, under a row of spines. */

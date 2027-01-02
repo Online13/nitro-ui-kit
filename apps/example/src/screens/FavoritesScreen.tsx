@@ -37,7 +37,7 @@ import {
 import { Icon } from '../lib/ui/icon';
 import { formatCount } from '../utils/format';
 import { icons } from '../assets/icons';
-import { covers, motion, sizes, spacing, useTheme } from '../lib/theme/theme';
+import { covers, motion, spacing, useTheme } from '../lib/theme/theme';
 import { useRootNavigation } from '../routes/hooks/useRootNavigation';
 import type { TabScreenProps } from '../routes/types';
 import { useFavorites } from '../services/favorites/hooks/useFavorites';
@@ -86,8 +86,8 @@ export function FavoritesScreen({
       >
         <ScreenHeader title="Favorites" />
         <StateView>
-          <StateViewMedia layout={{ marginBottom: spacing.lg }}>
-            <Icon source={icons.heart} size={sizes.iconLarge} />
+          <StateViewMedia variant="icon">
+            <Icon source={icons.heart} />
           </StateViewMedia>
           <StateViewTitle>No favorites yet</StateViewTitle>
           <StateViewDescription>

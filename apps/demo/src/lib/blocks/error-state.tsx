@@ -1,5 +1,4 @@
 import type { ViewProps } from 'nitro-ui-renderer';
-import { sizes, useTheme } from '../theme/theme';
 import type { IconSource } from '../theme/types';
 import { Button, ButtonText } from '../ui/button';
 import { Icon } from '../ui/icon';
@@ -18,7 +17,7 @@ export interface ErrorStateProps {
   title?: string;
   /** Default: "The content couldn't be loaded. Check your connection, then try again." */
   description?: string;
-  /** Icon above the title, in `onMuted`. Default: none. */
+  /** Icon above the title, on a `muted` square. Default: none. */
   icon?: IconSource;
   /** Merged into the `StateView` layout. */
   layout?: ViewProps['layout'];
@@ -32,12 +31,11 @@ export function ErrorState({
   icon,
   layout,
 }: ErrorStateProps) {
-  const theme = useTheme();
   return (
     <StateView layout={layout}>
       {icon !== undefined && (
-        <StateViewMedia>
-          <Icon source={icon} size={sizes.icon * 2} color={theme.onMuted} />
+        <StateViewMedia variant="icon">
+          <Icon source={icon} />
         </StateViewMedia>
       )}
       <StateViewTitle>{title}</StateViewTitle>

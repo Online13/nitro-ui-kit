@@ -135,7 +135,7 @@ export const colorTokens: ColorToken[] = [
     light: 'gray[100]',
     dark: 'gray[850]',
     usedBy:
-      '`Skeleton`. `Avatar` circle. `SegmentedControl` track. `Input` and `Textarea` `variant="filled"` field, and its border without an error. Pressed `Item`. `ItemMedia` `variant="icon"`. `SelectTrigger` `variant="filled"` field, and its border without `invalid`. Pressed `SelectItem`.',
+      '`Skeleton`. `Avatar` circle. `SegmentedControl` track. `Input` and `Textarea` `variant="filled"` field, and its border without an error. Pressed `Item`. `ItemMedia` `variant="icon"`. `StateViewMedia` `variant="icon"`. `SelectTrigger` `variant="filled"` field, and its border without `invalid`. Pressed `SelectItem`.',
   },
   {
     name: 'onMuted',
