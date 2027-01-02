@@ -43,7 +43,7 @@ function paletteVariables(): Record<string, string> {
  * - `--kit-motion-<key>`: a number, `--kit-motion-pulse` (seconds: `calc(var(--kit-motion-pulse) * 1s)`)
  * - `--kit-type-<variant>-size`, `-line`, `-weight`
  *
- * They are set on the preview root only, so they never mix with the site's `--color-fd-*`.
+ * They are set on the preview roots only, so they never mix with the site's `--color-fd-*`.
  */
 export function previewVariables(scheme: Scheme): Record<string, string> {
   const variables = paletteVariables();
