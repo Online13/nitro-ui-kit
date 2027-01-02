@@ -1,8 +1,10 @@
 import { intro, log, outro, spinner } from '@clack/prompts';
+import { checkAlias } from '../alias.ts';
 import type { CommandContext } from '../cli.ts';
 import { checkPeerDependencies, keptVersions } from '../compatibility.ts';
 import {
   CONFIG_FILE,
+  importAlias,
   readConfig,
   writeConfig,
   type Config,
@@ -39,6 +41,7 @@ export async function add(context: CommandContext): Promise<void> {
     throw new CliError('Name at least one item: nitro-ui-kit add <item...>');
   }
   const config = readConfig(context.cwd);
+  checkAlias(config, context.cwd);
   const names = pick ? await pickItems(config, context) : context.args;
   await addItems(names, config, context);
   outro(option ? 'Nothing was written.' : 'Done.');
@@ -85,8 +88,8 @@ async function pickItems(
 
 /**
  * Adds items to the app: resolves them and their dependencies, names the
- * registries the config does not know yet, writes their files with relative
- * imports, then installs their npm dependencies. Used by `add`, and by `init` for
+ * registries the config does not know yet, writes their files with the imports
+ * rewritten, then installs their npm dependencies. Used by `add`, and by `init` for
  * the theme. Stops before it writes anything when the app has a version of a
  * package that the items do not support.
  *
@@ -159,7 +162,7 @@ export async function addItems(
   if (keepExisting !== undefined) {
     resolved = resolved.map((item) => ({ ...item, requested: false }));
   }
-  const planned = planFiles(resolved, config.folders);
+  const planned = planFiles(resolved, config.folders, importAlias(config));
   if (dryRun) {
     logDryRun(decideFiles(planned, cwd), { diff: Boolean(diff) });
     logKeptVersions(resolved, cwd);

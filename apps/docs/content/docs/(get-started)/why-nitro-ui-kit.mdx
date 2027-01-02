@@ -26,7 +26,7 @@ Some components need more than NitroUI exposes. For them, we wrote two npm packa
 
 A component can also depend on a package that is not ours: `AppBar` depends on [`nitro-ui-navigation`](https://www.npmjs.com/package/nitro-ui-navigation). In both cases, `nitro-ui-kit add` installs the packages with the component. After a package with native code is installed, build the app again. You own the files of the component, and the native code stays in its package, which you upgrade like any other.
 
-The files use relative imports. The CLI rewrites the kit's internal imports to paths relative to where it writes each file, so the code works in any NitroUI app without a path alias.
+The files use relative imports. The CLI rewrites the kit's internal imports to paths relative to where it writes each file, so the code works in any NitroUI app without a path alias. An app that has an alias can [use it](/docs/configuration#alias) instead.
 
 ## Pieces that fit together
 

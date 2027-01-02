@@ -1,4 +1,5 @@
 import { intro, log, outro } from '@clack/prompts';
+import { checkAlias } from '../alias.ts';
 import {
   AGENTS_FILE,
   CLAUDE_FILE,
@@ -45,6 +46,7 @@ export const THEME_ITEM = 'theme';
  * - an invalid config with `--yes`: replaced with the default folders;
  * - an invalid config without `--yes`: replaced with the folders asked when the
  *   user agrees, else the command stops.
+ * The `alias` of a valid config is kept, also when it is overwritten.
  * `--registry` sets the `registry` written; without it, the registry of the
  * existing config is kept when that field is valid, else the default.
  *
@@ -67,6 +69,10 @@ export async function init(context: CommandContext): Promise<void> {
   }
 
   const existing = existingConfig(cwd);
+  // Before any write: the theme below is added with the alias of the config.
+  if (existing !== undefined && !('error' in existing)) {
+    checkAlias(existing, cwd);
+  }
   let overwrite: boolean;
   if (existing === undefined) {
     overwrite = true;
@@ -91,6 +97,9 @@ export async function init(context: CommandContext): Promise<void> {
     writeConfig(cwd, {
       registry: registry ?? existing?.registry ?? DEFAULT_REGISTRY,
       folders,
+      // Not asked, and the files already in the app use it.
+      ...(existing !== undefined &&
+        'alias' in existing && { alias: existing.alias }),
     });
     log.success(`Wrote ${CONFIG_FILE}.`);
   } else if (registry !== undefined && registry !== existing?.registry) {

@@ -76,7 +76,7 @@ To replace your theme with the kit theme, run `nitro-ui-kit add theme`. It asks 
 
 When `nitro-ui-kit.config.json` already exists, `init` asks `nitro-ui-kit.config.json already exists. Overwrite it?`. The default is No.
 
-- **Yes**: `init` asks for the folders again and writes a new config. It keeps the registry of the old config.
+- **Yes**: `init` asks for the folders again and writes a new config. It keeps the registry and the [`alias`](/docs/configuration#alias) of the old config.
 - **No**: `init` keeps the config as it is.
 
 With `--yes`, `init` keeps a valid config, folders and registry included. It replaces an invalid config with the default folders.
@@ -284,6 +284,8 @@ import { Icon } from './icon';
 import { Pressable } from './pressable';
 import { Spinner } from './spinner';
 ```
+
+If the config has an [`alias`](/docs/configuration#alias), the imports between two folders use it: `@/theme/types` instead of `../../theme/types`.
 
 A file of another registry gets the path to the folder of each file it imports: `./label` for a file of its own registry, `../pressable` for a kit component.
 

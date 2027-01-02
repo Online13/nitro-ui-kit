@@ -161,6 +161,7 @@ nitro-ui-kit diff
 | `registry` | no | Base URL of the default registry, or a [GitHub repository](#github-repositories), `owner/repo`. `add <name>` fetches `<registry>/<name>.json`. Defaults to `https://nitro-ui-kit.dev/r`. Point it at a local docs server to test registry changes. |
 | `folders` | yes | Target folder for each file type, relative to the app root and inside it (no `..`). One key per file type (`component`, `hook`, `theme`), all three required. `init` proposes `src/components/ui`, `src/hooks`, `src/theme`. |
 | `registries` | no | The other registries of the app: a kebab-case name for each URL or GitHub repository. `add` writes it. An existing config without it works as before. |
+| `alias` | no | One import alias and the folder it stands for, relative to the app root: `{ "@": "src" }`. Without it, the imports are relative. See [Import alias](#import-alias). |
 
 When the config already exists:
 
@@ -173,9 +174,12 @@ When the config already exists:
 
 ### Import alias
 
-Not implemented yet: see [#385](https://github.com/Online13/nitro-ui-kit/issues/385). Today the CLI always writes relative imports, which work in every app without any setting.
+The imports the CLI writes are relative by default: they work in every app without any setting. An app can ask for an alias with `alias`, one name and the folder it stands for: `{ "@": "src" }`.
 
-They stay the default. An app will be able to ask for an alias, with an optional `alias` field: `{ "@": "src" }`. An import between two target folders is then written `@/theme/theme`, and an import in the same folder stays relative. The app declares the alias in the `paths` of its `tsconfig.json`.
+- An import between two target folders uses it: `@/theme/theme`. An import inside one target folder stays relative, with the subfolders of the named registries: `./pressable`, `../text`. So does an import of a file outside the folder of the alias.
+- `add`, `--dry-run`, `--diff` and `init` check, before any write, that the `paths` of the app's `tsconfig.json` map `<alias>/*` to the same folder. They follow `extends` and `references`, and accept comments. If it is not mapped, they stop and print the lines to add. The CLI never edits `tsconfig.json`.
+- `init` does not ask for the alias, and keeps the one of a valid config, also when it overwrites the config.
+- `diff` compares with the alias. An app that adds the alias later sees its installed files as changed, until it adds them again.
 
 NitroUI does not document path aliases, but its bundler, Rolldown, reads `paths` from `tsconfig.json` by default. With NitroUI 0.8.0, the bundles of an app are the same with an alias and with relative imports: see [#158](https://github.com/Online13/nitro-ui-kit/issues/158).
 
@@ -225,7 +229,7 @@ import { sizes } from '@kit/theme/theme';
 ```
 
 - In `packages/kit`, `tsconfig.json` maps `@kit/*` to `./*`, so the sources type-check as they are.
-- When writing a file, the CLI replaces every `@kit/...` specifier in `import ... from`, a side-effect `import`, `export ... from` and `import()` with the relative path from the written file to the target file. For example, `@kit/theme/theme` in `src/components/ui/button.tsx` becomes `../../theme/theme`.
+- When writing a file, the CLI replaces every `@kit/...` specifier in `import ... from`, a side-effect `import`, `export ... from` and `import()` with the relative path from the written file to the target file. For example, `@kit/theme/theme` in `src/components/ui/button.tsx` becomes `../../theme/theme`, or `@/theme/theme` with an [alias](#import-alias).
 - Other specifiers (`react`, `nitro-ui-core`, npm packages) stay as they are.
 - Third-party registries use the same prefix, also to import a file of an item of another registry that they list by URL, such as a kit component. The target is in the folder of the registry that holds the file: the item itself, then the items it lists in `registryDependencies`, in that order. A specifier none of them holds, such as the theme, points to the folders of the default registry.
 
