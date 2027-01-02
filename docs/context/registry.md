@@ -171,7 +171,13 @@ When the config already exists:
 
 `nitro-ui-kit init --registry <url>` sets the `registry` written to the config, so an app can start on a local or third-party registry without editing the file. The value is validated like the `registry` field (an http or https URL, or `owner/repo`). An explicit `--registry` replaces the registry of an existing config, whether the config is kept or overwritten; without the flag, the existing registry is kept, else the default.
 
-There is no import alias. NitroUI does not document support for TypeScript path aliases, so the CLI writes relative imports, which work in every app.
+### Import alias
+
+Not implemented yet: see [#385](https://github.com/Online13/nitro-ui-kit/issues/385). Today the CLI always writes relative imports, which work in every app without any setting.
+
+They stay the default. An app will be able to ask for an alias, with an optional `alias` field: `{ "@": "src" }`. An import between two target folders is then written `@/theme/theme`, and an import in the same folder stays relative. The app declares the alias in the `paths` of its `tsconfig.json`.
+
+NitroUI does not document path aliases, but its bundler, Rolldown, reads `paths` from `tsconfig.json` by default. With NitroUI 0.8.0, the bundles of an app are the same with an alias and with relative imports: see [#158](https://github.com/Online13/nitro-ui-kit/issues/158).
 
 ## How `add` works
 
