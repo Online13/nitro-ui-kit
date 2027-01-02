@@ -21,6 +21,7 @@ description: The fields of nitro-ui-kit.config.json.
 | `registry`   | no       | `https://nitro-ui-kit.dev/r` |
 | `folders`    | yes      |                              |
 | `registries` | no       | None                         |
+| `alias`      | no       | None                         |
 
 ## registry
 
@@ -51,7 +52,7 @@ A folder must be inside the app root:
 
 Every file of an item has a type, and goes to the folder of that type. `button.tsx` goes to `src/components/ui/button.tsx`. `add` creates the folder if it does not exist.
 
-`add` also writes the imports between kit files as relative paths between these folders. A component in `src/components/ui` imports the theme from `../../theme/theme`.
+`add` also writes the imports between kit files as relative paths between these folders. A component in `src/components/ui` imports the theme from `../../theme/theme`. To use an import alias instead, see [`alias`](#alias).
 
 If you change a folder, the CLI doesn't move the files already written. Files written after the change go to the new folder, and their imports point to the new folders. Move the existing files yourself, so that the imports of new files find them.
 
@@ -80,6 +81,42 @@ The other registries the app uses: a name for each URL or [GitHub repository](/d
 - The registry of the `registry` field has no name and no subfolder.
 
 If you rename a registry, the CLI doesn't move the files already written. Rename their subfolders yourself.
+
+## alias
+
+The import alias of the app, and the folder it stands for, relative to the app root. With it, the imports between two folders of [`folders`](#folders) use the alias. Without it, they are relative paths.
+
+```json title="nitro-ui-kit.config.json"
+{
+  "registry": "https://nitro-ui-kit.dev/r",
+  "folders": {
+    "component": "src/components/ui",
+    "hook": "src/hooks",
+    "theme": "src/theme"
+  },
+  "alias": { "@": "src" }
+}
+```
+
+A component now imports the theme from `@/theme/theme`. Two files of the same folder still import each other with a relative path, such as `./pressable`, and so does a file outside the folder of the alias.
+
+Add the field by hand, then declare the same alias in the `tsconfig.json` of the app, which TypeScript and the bundler of NitroUI both read:
+
+```json title="tsconfig.json"
+{
+  "extends": "nitro-ui-cli/tsconfig.json",
+  "compilerOptions": {
+    "paths": { "@/*": ["./src/*"] }
+  },
+  "include": ["src"]
+}
+```
+
+- `add` and `init` check `tsconfig.json`, and the files it extends. When it does not map the alias to the same folder, they stop before they write anything, and show the lines to add. They never change `tsconfig.json`.
+- `include` must cover the files that use the alias. Otherwise the build stops with `Could not resolve '@/theme/theme'`.
+- The field holds one alias. Its name has no `/` and no `*`, and its folder is inside the app root.
+
+If you add or change the alias later, the CLI doesn't change the files already written. Their imports still work, but [`nitro-ui-kit diff`](/docs/cli#diff) lists them as changed. To write them again, add their items by name. Look at `nitro-ui-kit add <item> --diff` first: `add` also replaces your own changes.
 
 ## Errors
 

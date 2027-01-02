@@ -1,4 +1,5 @@
 import { posix } from 'node:path';
+import { normalizeFolder, type ImportAlias } from './config.ts';
 import { FILE_TYPES, TYPE_FOLDERS, type FileType } from './schema.ts';
 
 /** Prefix of registry imports: `@kit/<type folder>/<file>`. */
@@ -49,6 +50,10 @@ export function resolveKitImport(
  * when it is not the default one: its files are in a subfolder of that name, so
  * `@kit/components/card` becomes a path to `src/components/ui/acme/card`.
  *
+ * With `alias`, a specifier whose target folder is not the one of the written file
+ * (`alias.fromType`) uses the alias: `@kit/theme/theme` becomes `@/theme/theme`. A
+ * file outside the folder of the alias keeps its relative path.
+ *
  * `from` and `folders` are relative to the app root, with `/` separators.
  */
 export function rewriteKitImports(
@@ -56,6 +61,7 @@ export function rewriteKitImports(
   from: string,
   folders: Record<FileType, string>,
   registryOf: (specifier: string) => string | undefined = () => undefined,
+  alias?: ImportAlias & { fromType: FileType },
 ): string {
   return content.replace(
     SPECIFIER,
@@ -71,6 +77,16 @@ export function rewriteKitImports(
         registryOf(specifier) ?? '',
         ...rest,
       );
+      if (
+        alias &&
+        normalizeFolder(folders[type]) !==
+          normalizeFolder(folders[alias.fromType])
+      ) {
+        const inAlias = posix.relative(alias.folder, target);
+        if (!inAlias.startsWith('../')) {
+          return `${before}${quote}${alias.name}/${inAlias}${quote}`;
+        }
+      }
       let relative = posix.relative(posix.dirname(from), target);
       // `posix.relative` never starts with `./`. A path that does not climb out
       // with `..` gets `./`, even if it starts with a dot-named folder (`.hooks`).

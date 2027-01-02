@@ -6,7 +6,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
-import type { Config } from './config.ts';
+import type { Config, ImportAlias } from './config.ts';
 import { sameContent } from './compare.ts';
 import { CliError } from './errors.ts';
 import { resolveKitImport, rewriteKitImports } from './imports.ts';
@@ -23,7 +23,7 @@ export interface PlannedFile {
   file: BuiltFile;
   /** Target path, relative to the app root, with `/` separators. */
   target: string;
-  /** Content to write: the file's source with `@kit/*` imports made relative. */
+  /** Content to write: the file's source with its `@kit/*` imports rewritten. */
   content: string;
 }
 
@@ -48,11 +48,13 @@ export function targetPath(
  * An import points to the folder of the registry that holds the imported file:
  * the item itself, then the items it lists in `registryDependencies`, in that
  * order. An import that none of them holds, such as the theme, points to the
- * folders of the default registry.
+ * folders of the default registry. With `alias`, the imports between two target
+ * folders use it: see `rewriteKitImports`.
  */
 export function planFiles(
   resolved: ResolvedItem[],
   folders: Config['folders'],
+  alias?: ImportAlias,
 ): PlannedFile[] {
   const byUrl = new Map(resolved.map((entry) => [entry.url, entry]));
   return resolved.flatMap((entry) => {
@@ -77,7 +79,13 @@ export function planFiles(
         requested,
         file,
         target,
-        content: rewriteKitImports(file.content, target, folders, registryOf),
+        content: rewriteKitImports(
+          file.content,
+          target,
+          folders,
+          registryOf,
+          alias && { ...alias, fromType: file.type },
+        ),
       };
     });
   });

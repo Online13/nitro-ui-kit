@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { intro, log, outro, spinner } from '@clack/prompts';
 import type { CommandContext } from '../cli.ts';
 import { sameContent } from '../compare.ts';
-import { readConfig, type Config } from '../config.ts';
+import { importAlias, readConfig, type Config } from '../config.ts';
 import { CliError } from '../errors.ts';
 import { fullName, nameRegistries } from '../registries.ts';
 import {
@@ -162,7 +162,8 @@ export async function readDiff(
   }
 
   const files = new Map<string, ItemDiff['files']>();
-  for (const file of planFiles(resolved, config.folders)) {
+  const planned = planFiles(resolved, config.folders, importAlias(config));
+  for (const file of planned) {
     if (!isInstalled.has(file.item)) continue;
     const current = readFileSync(join(cwd, file.target), 'utf8');
     files.set(file.item, [

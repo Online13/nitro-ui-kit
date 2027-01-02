@@ -51,6 +51,9 @@ const registrySchema = z
     'Must be an http(s) URL or a GitHub repository (owner/repo)',
   );
 
+/** `@`, `~`, `@app`, `src`. */
+const ALIAS_NAME = /^[@~#$\w][\w$-]*$/;
+
 export const configSchema = z.object({
   registry: registrySchema.default(DEFAULT_REGISTRY),
   folders: z.object(
@@ -70,9 +73,40 @@ export const configSchema = z.object({
       registrySchema,
     )
     .optional(),
+  /**
+   * The import alias of the app, and the folder it stands for: `{ "@": "src" }`.
+   * Without it, the imports between kit files are relative.
+   */
+  alias: z
+    .record(z.string(), folder)
+    .refine(
+      (alias) => Object.keys(alias).length === 1,
+      'Must have exactly one alias',
+    )
+    .refine(
+      // Not in the key schema: zod would only say that the key is invalid.
+      (alias) => Object.keys(alias).every((name) => ALIAS_NAME.test(name)),
+      'An alias is a name without "/" or "*", such as "@"',
+    )
+    .optional(),
 });
 
 export type Config = z.infer<typeof configSchema>;
+
+/** An import alias: `name/theme/theme` is the file `theme/theme` of `folder`. */
+export interface ImportAlias {
+  name: string;
+  /** Relative to the app root, with `/` separators. */
+  folder: string;
+}
+
+/** The alias of the config, or `undefined` when its imports are relative. */
+export function importAlias({
+  alias,
+}: Pick<Config, 'alias'>): ImportAlias | undefined {
+  const [entry] = Object.entries(alias ?? {});
+  return entry && { name: entry[0], folder: normalizeFolder(entry[1]) };
+}
 
 export function configPath(cwd: string): string {
   return join(cwd, CONFIG_FILE);
