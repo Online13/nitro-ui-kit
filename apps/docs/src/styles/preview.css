@@ -1,7 +1,8 @@
 /*
  * Component previews (`PhonePreview`): the phone frame, and the drawing classes the mockups are
- * built with. Every value reads a `--kit-*` variable that `PhonePreview` sets from the kit theme
- * (`src/components/preview/variables.ts`), for the scheme of its light / dark toggle. Sizes are
+ * built with. Every value reads a `--kit-*` variable set from the kit theme
+ * (`src/components/preview/variables.ts`), for the scheme of the light / dark toggle, which all the
+ * previews share (`src/lib/preview-scheme.ts`). Sizes are
  * in points: the screen is 393 wide and scaled down as a whole.
  *
  * Only the `--kit-*` variables are read inside the screen: the site's `--color-fd-*` stay
@@ -10,6 +11,16 @@
  * This file holds what every component shares. A component page adds the classes of its
  * component in its own section at the end, named `kit-<component>`.
  */
+
+/* ---------- Scheme ---------- */
+
+/*
+ * What a color variable cannot say, such as another image in dark: `@variant kit-dark { ... }` in a
+ * rule, or a `kit-dark:` class. The scheme is the shared choice, on <html>, or the one a preview
+ * sets for itself with `data-scheme` (the wall of the landing page).
+ */
+@custom-variant kit-light (&:is(html:not([data-preview-scheme='dark']) .kit-preview:not([data-scheme]) *, .kit-preview[data-scheme='light'] *));
+@custom-variant kit-dark (&:is(html[data-preview-scheme='dark'] .kit-preview:not([data-scheme]) *, .kit-preview[data-scheme='dark'] *));
 
 /* ---------- Frame ---------- */
 
@@ -15040,9 +15051,15 @@
   height: 100%;
   object-fit: cover;
 }
-.kit-preview[data-scheme='light'] [data-map='dark'],
-.kit-preview[data-scheme='dark'] [data-map='light'] {
-  display: none;
+[data-map='dark'] {
+  @variant kit-light {
+    display: none;
+  }
+}
+[data-map='light'] {
+  @variant kit-dark {
+    display: none;
+  }
 }
 
 /* A pin: the picture of the place in a ring, with its name under it. */
@@ -33372,9 +33389,15 @@
   margin: 0;
   border-radius: 0;
 }
-.kit-preview[data-scheme='light'] .kit-bottom-sheet-map > [data-map='dark'],
-.kit-preview[data-scheme='dark'] .kit-bottom-sheet-map > [data-map='light'] {
-  display: none;
+.kit-bottom-sheet-map > [data-map='dark'] {
+  @variant kit-light {
+    display: none;
+  }
+}
+.kit-bottom-sheet-map > [data-map='light'] {
+  @variant kit-dark {
+    display: none;
+  }
 }
 /* A pin, with its tip at `left` and `top`. */
 .kit-bottom-sheet-pin {
@@ -33655,9 +33678,11 @@
   --key: var(--kit-color-background);
   background: var(--kit-palette-gray-200);
 }
-.kit-preview[data-scheme='dark'] .kit-bottom-sheet-keyboard {
-  --key: var(--kit-palette-gray-700);
-  background: var(--kit-palette-gray-850);
+.kit-bottom-sheet-keyboard {
+  @variant kit-dark {
+    --key: var(--kit-palette-gray-700);
+    background: var(--kit-palette-gray-850);
+  }
 }
 .kit-bottom-sheet-keyboard > div {
   display: flex;
@@ -34424,9 +34449,15 @@
 .kit-fab-birds-map > .kit-picture {
   border-radius: 0;
 }
-.kit-preview[data-scheme='light'] .kit-fab-birds [data-map='dark'],
-.kit-preview[data-scheme='dark'] .kit-fab-birds [data-map='light'] {
-  display: none;
+.kit-fab-birds [data-map='dark'] {
+  @variant kit-light {
+    display: none;
+  }
+}
+.kit-fab-birds [data-map='light'] {
+  @variant kit-dark {
+    display: none;
+  }
 }
 
 .kit-fab-birds > .kit-snackbar-tab-bar {

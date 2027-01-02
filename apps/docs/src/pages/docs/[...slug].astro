@@ -3,6 +3,7 @@ import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import Layout from '@/layouts/Layout.astro';
 import { findPath } from 'fumadocs-core/page-tree';
 import { Docs } from '@/components/docs';
+import { previewSchemeCss } from '@/lib/preview-scheme';
 import { source } from '@/lib/source';
 import { appName, getPageImageUrl, gitConfig, githubUrl } from '@/lib/shared';
 
@@ -45,6 +46,8 @@ if (breadcrumbs.at(-1)?.path !== page.url)
   type="article"
   breadcrumbs={breadcrumbs}
 >
+  {/* Before the previews, so their first paint has its colors. */}
+  <style is:inline set:html={previewSchemeCss} />
   <Docs
     client:load
     transition:persist="docs"

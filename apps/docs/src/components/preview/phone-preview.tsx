@@ -1,6 +1,7 @@
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { asMarkdown } from 'fumadocs-core/server';
-import { previewVariables, type Scheme } from './variables';
+import { setPreviewScheme, usePreviewScheme } from '@/lib/preview-scheme';
+import type { Scheme } from './variables';
 
 export interface PhonePreviewProps {
   /**
@@ -20,17 +21,38 @@ export interface PhonePreviewProps {
   children?: ReactNode;
 }
 
-/** The buttons of the toolbar toggle: an icon each, with the name of the scheme as its label. */
-const schemes: { value: Scheme; label: string; icon: ReactNode }[] = [
-  { value: 'light', label: 'Light', icon: <SunIcon /> },
-  { value: 'dark', label: 'Dark', icon: <MoonIcon /> },
+/**
+ * The buttons of the toolbar toggle: an icon each, with the name of the scheme as its label. Their
+ * look comes from the `kit-light` and `kit-dark` variants, not from the React state: the page is
+ * built in light, and the right button must be marked from the first paint.
+ */
+const schemes: {
+  value: Scheme;
+  label: string;
+  icon: ReactNode;
+  className: string;
+}[] = [
+  {
+    value: 'light',
+    label: 'Light',
+    icon: <SunIcon />,
+    className:
+      'kit-light:bg-fd-foreground kit-light:text-fd-background kit-dark:text-fd-muted-foreground',
+  },
+  {
+    value: 'dark',
+    label: 'Dark',
+    icon: <MoonIcon />,
+    className:
+      'kit-dark:bg-fd-foreground kit-dark:text-fd-background kit-light:text-fd-muted-foreground',
+  },
 ];
 
 /**
  * A phone frame holding an HTML/CSS mockup of kit components, with a light / dark toggle (a sun
- * and a moon icon) and, when the mockup has callouts, a button that hides and shows them. The screen is laid out in points (393 wide, like an iPhone 15) and scaled
+ * and a moon icon) shared by every preview of the site and, when the mockup has callouts, a button that hides and shows them. The screen is laid out in points (393 wide, like an iPhone 15) and scaled
  * down, so the mockup uses the token values as they are. Colors and sizes come from the kit theme,
- * as `--kit-*` variables.
+ * as `--kit-*` variables, which `previewSchemeCss` sets for the chosen scheme.
  */
 export function PhonePreview(props: PhonePreviewProps) {
   // The mockup has no Markdown form: the page text around it describes the component. Checked
@@ -45,15 +67,13 @@ function Preview({
   frame = 'phone',
   children,
 }: PhonePreviewProps) {
-  const [scheme, setScheme] = useState<Scheme>('light');
+  const scheme = usePreviewScheme();
   const [callouts, setCallouts] = useState(true);
 
   return (
     <div
       className="kit-preview not-prose my-6 overflow-hidden rounded-lg border bg-fd-card"
-      data-scheme={scheme}
       data-callouts={callouts ? undefined : 'off'}
-      style={previewVariables(scheme) as CSSProperties}
     >
       <div className="flex justify-end gap-2 border-b px-3 py-2">
         {/* Shown by `preview.css` only when the mockup has callouts. */}
@@ -85,12 +105,8 @@ function Preview({
               aria-label={option.label}
               title={option.label}
               aria-pressed={scheme === option.value}
-              onClick={() => setScheme(option.value)}
-              className={
-                scheme === option.value
-                  ? 'rounded-sm bg-fd-foreground px-2 py-1 text-fd-background'
-                  : 'rounded-sm px-2 py-1 text-fd-muted-foreground'
-              }
+              onClick={() => setPreviewScheme(option.value)}
+              className={`rounded-sm px-2 py-1 ${option.className}`}
             >
               {option.icon}
             </button>

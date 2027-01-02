@@ -7,6 +7,7 @@ import {
   christmasKey,
   christmasMonths,
 } from '@/lib/season';
+import { previewSchemeKey } from '@/lib/preview-scheme';
 import type { PageSeo } from '@/lib/seo';
 import '@/styles/global.css';
 
@@ -64,6 +65,23 @@ const webAnalyticsToken = 'a50eeec709ce4ede939df6f369656ece';
       setSeason();
       document.addEventListener('astro:after-swap', setSeason);
       window.addEventListener('storage', setSeason);
+    </script>
+    <script is:inline define:vars={{ previewSchemeKey }}>
+      // The color scheme of the previews (src/lib/preview-scheme.ts). As above, it runs before the
+      // first paint, after each change of page, and when another tab changes the choice.
+      const setScheme = () => {
+        let dark = false;
+        try {
+          dark = localStorage.getItem(previewSchemeKey) === 'dark';
+        } catch {
+          // No storage: no choice to read, the previews stay in light.
+        }
+        if (dark) document.documentElement.dataset.previewScheme = 'dark';
+        else delete document.documentElement.dataset.previewScheme;
+      };
+      setScheme();
+      document.addEventListener('astro:after-swap', setScheme);
+      window.addEventListener('storage', setScheme);
     </script>
     <Seo {...Astro.props} />
     <Font cssVariable="--ff-body" preload />
